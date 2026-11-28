@@ -7,7 +7,7 @@ one copy of each project skill and no forwarding adapters.
 | --- | --- | --- |
 | `.github/skills/` | Copilot (first) | The `drawio` skill, and project overlays or resources without a `SKILL.md` (`lsheng2-coding`, `lsheng2-ui-design`, the retained DAG project profile) |
 | `.agents/skills/` | Copilot (after `.github/skills/`), Codex | Project skills such as `r2-change-loop` and `web-design-guidelines`, the Codex-only role adapters, the OpenSpec skills |
-| `.claude/skills/` | Claude Code | Byte-identical copies of `.agents/skills/` entries (`r2-change-loop` by hand, the OpenSpec skills by `openspec init`), checked by `scripts/tests/test_skill_copies.py` |
+| `.claude/skills/` | Claude Code, Copilot | Byte-identical copies of `.agents/skills/` entries (`r2-change-loop` by hand, the OpenSpec skills by `openspec init`), checked by `scripts/tests/test_skill_copies.py` |
 
 ## Rules
 
@@ -22,10 +22,11 @@ one copy of each project skill and no forwarding adapters.
 - Every tool turns off the skills that the lanes in `AI_CONTRACT.md` §1 replace (the `openspec`
   router, `openspec-apply-change`, `openspec-explore` and `openspec-update-change`) and the
   Superpowers plugin with its SessionStart hook. Copilot uses `.github/copilot/settings.json`, which
-  also turns off the Codex role adapters, and Claude Code uses `.claude/settings.json`; both apply to
-  this repository only. Codex reads project settings only from a trusted `.codex/config.toml`, so
-  each machine lists the absolute `SKILL.md` paths under `[[skills.config]]` with `enabled = false`
-  in `~/.codex/config.toml`, where the Superpowers plugin is off for every repository. The
-  Superpowers method skills come from pinned copies in `~/.agents/skills/`.
+  also turns off the Codex role adapters, and Claude Code uses `.claude/settings.json`, whose
+  `enabledPlugins` Copilot also reads; both apply to this repository only. Codex reads project
+  settings only from a trusted `.codex/config.toml`, so each machine lists the absolute `SKILL.md`
+  paths under `[[skills.config]]` with `enabled = false` in `~/.codex/config.toml`, where the
+  Superpowers plugin is off for every repository. The Superpowers method skills come from pinned
+  copies in `~/.agents/skills/`.
 - Do not run `sync_agent_adapters.py --mode sync` from the user-level DAG planning skill in this
   repository: it recreates the retired forwarding adapters.
