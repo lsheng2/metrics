@@ -1,0 +1,11 @@
+{
+  "enabledPlugins": {
+    "superpowers@claude-plugins-official": false
+  },
+  "skillOverrides": {
+    "openspec": "off",
+    "openspec-apply-change": "off",
+    "openspec-explore": "off",
+    "openspec-update-change": "off"
+  }
+}

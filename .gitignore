@@ -2,6 +2,7 @@
 .idea
 .claude/*
 !.claude/skills/
+!.claude/settings.json
 .codebase-memory/
 .github/skills/lsheng2-coding/*.receipts.json
 
