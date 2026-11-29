@@ -27,6 +27,7 @@ commands and pre-commit gates. Use the `openspec` CLI directly; this loop needs 
 ## Open a session
 
 1. Run `git status --short` and `git log --oneline -20`. Leave changes you did not make alone.
+   This change's commits: `git log --oneline --grep "^OpenSpec-Change: <id>$"`.
 2. Read `tasks.md` > Now / Next / Blockers. It is the only session state. Do not create
    another plan or ledger file (for example `plan.md` or `docs/superpowers/**`).
 3. Run `openspec instructions apply --change "<id>" --json` for the task list and context files.
@@ -50,8 +51,9 @@ One milestone = one verified increment = one green commit.
    - the acceptance tests with `--junitxml=<junit.xml>`, then
      `python scripts/compute_done.py openspec/changes/<id>/feature_list.json <junit.xml>`
      to see which acceptance ids are still open.
-5. Green: commit (message names the milestone and the test ids), tick the milestone,
-   overwrite Now / Next / Blockers.
+5. Green: commit, tick the milestone, overwrite Now / Next / Blockers. The message names
+   the milestone and the test ids and ends with the trailer `OpenSpec-Change: <id>`;
+   changes share one trunk, so tooling attributes commits by this trailer.
 6. Red: fix forward. The same hypothesis may fail at most twice; then go to Recovery.
 
 ## Recovery

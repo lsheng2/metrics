@@ -21,6 +21,8 @@ It does not grant permissions beyond the current user request or higher-level in
   method rules in §4 supply implementation discipline; acceptance test ids decide done
   (`scripts/compute_done.py` on an R2 change's `feature_list.json`).
   One change has one authoritative `tasks.md`, one implementation coordinator and one evidence trail.
+  Every commit that implements an R2 change ends with the trailer `OpenSpec-Change: <change-id>`;
+  changes share one trunk, so tooling attributes commits by this trailer, not by branch.
   Delta-spec and archive authoring rules are in
   [repo context](.github/ai-governance/repo-context.md#openspec-authoring).
 - The current reporting ledger is
