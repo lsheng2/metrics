@@ -44,18 +44,23 @@ One milestone = one verified increment = one green commit.
    `feature_list.json` or `feature_list.json` itself.
    For behavior you add, write the focused failing test first.
 3. Implement the smallest change that turns those tests green.
-4. Verify, in this order:
+4. Verify the behavior, in this order:
    - focused tests for the touched modules, with the commands the repository contract names;
-   - `openspec validate "<id>" --strict`;
-   - the repository's pre-commit gates (for example size and whitespace checks);
    - the acceptance tests with `--junitxml=<junit.xml>`, then
      `python scripts/compute_done.py openspec/changes/<id>/feature_list.json <junit.xml>`
      to see which acceptance ids are still open.
-5. Green: tick the milestone, overwrite Now / Next / Blockers, and commit them with the code.
-   The message names the milestone and the test ids and ends with the trailer
-   `OpenSpec-Change: <id>`. Changes share one trunk, so tooling attributes commits by this
-   trailer; every milestone commit also edits `tasks.md`, so a gate can catch a lost trailer.
-6. Red: fix forward. The same hypothesis may fail at most twice; then go to Recovery.
+5. Green: record the state in the files you will commit. Tick the milestone, update any
+   status that mirrors it (for example a plan file the change's own checks read) and
+   overwrite Now / Next / Blockers. Then check that final tree:
+   - `openspec validate "<id>" --strict`;
+   - the change's own checks, if it has any;
+   - the repository's pre-commit gates (for example size and whitespace checks).
+6. All green: commit the code and the recorded state together. The message names the
+   milestone and the test ids and ends with the trailer `OpenSpec-Change: <id>`. Changes
+   share one trunk, so tooling attributes commits by this trailer; every milestone commit
+   also edits `tasks.md`, so a gate can catch a lost trailer.
+7. Red: fix forward, then verify again from step 4 (from step 5 if you changed only the
+   recorded state). The same hypothesis may fail at most twice; then go to Recovery.
 
 ## Recovery
 
