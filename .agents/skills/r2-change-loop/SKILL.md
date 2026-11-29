@@ -27,7 +27,8 @@ commands and pre-commit gates. Use the `openspec` CLI directly; this loop needs 
 ## Open a session
 
 1. Run `git status --short` and `git log --oneline -20`. Leave changes you did not make alone.
-   This change's commits: `git log --oneline --grep "^OpenSpec-Change: <id>$"`.
+   This change's commits (keep every flag, so git config cannot change the match):
+   `git log --oneline --no-notes --basic-regexp --encoding=UTF-8 --grep "^OpenSpec-Change: <id>$"`.
 2. Read `tasks.md` > Now / Next / Blockers. It is the only session state. Do not create
    another plan or ledger file (for example `plan.md` or `docs/superpowers/**`).
 3. Run `openspec instructions apply --change "<id>" --json` for the task list and context files.
