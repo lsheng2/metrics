@@ -51,9 +51,10 @@ One milestone = one verified increment = one green commit.
    - the acceptance tests with `--junitxml=<junit.xml>`, then
      `python scripts/compute_done.py openspec/changes/<id>/feature_list.json <junit.xml>`
      to see which acceptance ids are still open.
-5. Green: commit, tick the milestone, overwrite Now / Next / Blockers. The message names
-   the milestone and the test ids and ends with the trailer `OpenSpec-Change: <id>`;
-   changes share one trunk, so tooling attributes commits by this trailer.
+5. Green: tick the milestone, overwrite Now / Next / Blockers, and commit them with the code.
+   The message names the milestone and the test ids and ends with the trailer
+   `OpenSpec-Change: <id>`. Changes share one trunk, so tooling attributes commits by this
+   trailer; every milestone commit also edits `tasks.md`, so a gate can catch a lost trailer.
 6. Red: fix forward. The same hypothesis may fail at most twice; then go to Recovery.
 
 ## Recovery
@@ -69,7 +70,7 @@ Hand off at about 60% context use, at the end of a session, or when blocked.
 Overwrite this section of `tasks.md` (at most 15 lines):
 
     ## Now / Next / Blockers
-    Now: <milestone> committed (<sha>); <ids> green, <ids> red (<reason>)
+    Now: <milestone> committed; <ids> green, <ids> red (<reason>)
     Next: <one concrete next step>
     Blockers: <blocker, or "none">
     Assumptions: <decisions taken alone; list each one in the PR>
