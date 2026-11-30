@@ -86,6 +86,22 @@ Overwrite this section of `tasks.md` (at most 15 lines):
 Durable decisions go to `tasks.md` > Decisions (one line with the commit sha) or to an
 ADR / `design.md`. History stays in git, not in `tasks.md`.
 
+## Parallel work
+
+One agent running the milestones in order is the default. Run agents in parallel only after a
+person approved the split as a `## Parallel split` table in `tasks.md`: one row per package
+with the paths it owns, the frozen interface it needs and the contract tests that judge it.
+Never create a DAG plan, role nodes or per-agent ledgers for it.
+
+1. First commit the contract tests that freeze the shared interfaces, green on trunk.
+2. Each agent works in its own worktree and runs this loop for its row only. It edits only the
+   paths its row owns plus its own milestone lines in `tasks.md` (list each package's
+   milestones under its own heading so the ticks merge cleanly), and it ends with the
+   "End every session with" block instead of overwriting Now / Next / Blockers.
+3. Merge the packages back one at a time. The checks of milestone step 5 and the acceptance
+   tests, run on the merged tree, decide each merge; the session that merges then overwrites
+   Now / Next / Blockers.
+
 ## Stop and ask when
 
 - acceptance criteria must change;

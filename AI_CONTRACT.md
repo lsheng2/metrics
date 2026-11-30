@@ -27,7 +27,10 @@ It does not grant permissions beyond the current user request or higher-level in
   [repo context](.github/ai-governance/repo-context.md#openspec-authoring).
 - The current reporting ledger is
   [provider-neutral reporting tasks](openspec/changes/add-provider-neutral-project-reporting/tasks.md).
-  Skill-default plan/ledger locations must not create a second execution state.
+  Skill-default plan/ledger locations must not create a second execution state. In-flight changes
+  that already cite `.github/skills/lsheng2-dag-based-planning/templates/project-profile.md` may
+  finish under it; new work, parallel multi-agent work included, does not start a DAG plan
+  (`r2-change-loop` > Parallel work).
 - Reuse approved decisions. Before a coding packet identify its user outcome, producer/consumers,
   exact interface, owned files, environment, negative checks, expected cost and stopping condition.
 - Separate implementation, validation, external qualification and publication. An unchecked parent
