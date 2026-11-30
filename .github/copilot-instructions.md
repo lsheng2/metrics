@@ -54,7 +54,7 @@ development contract shared with Codex and Claude; this file is a routing index.
 2. Use `.github/agents/implementation-engineer.agent.md` to execute approved handoffs.
 3. Use `.github/agents/validation-engineer.agent.md` for test-plan signoff and stale/wrong-owner test review.
 4. Use `.github/agents/dashboard-debugger.agent.md` for runtime debugging across Django, tracker adapters, htmx partials, and templates.
-5. Use the `r2-change-loop` skill to execute an approved R2 OpenSpec change; its session state lives only in that change's `tasks.md`.
+5. Use the `r2-change-loop` skill to start and execute an R2 OpenSpec change; its session state lives only in that change's `tasks.md`.
 6. Use `.github/skills/drawio/` for complex architecture diagrams.
 7. Use `.github/ai-governance/` as the local BKM library for repeatable AI coding practices.
 

@@ -14,7 +14,7 @@ Copilot. Do not duplicate role definitions here.
 
 ## Other entries
 
-- `r2-change-loop`: executes an approved R2 OpenSpec change (`AI_CONTRACT.md` §1); mirrored byte
+- `r2-change-loop`: starts and executes an R2 OpenSpec change (`AI_CONTRACT.md` §1); mirrored byte
   for byte in `.claude/skills/`.
 - `web-design-guidelines`: upstream v1.1.0 installed with
   `npx skills add https://github.com/vercel-labs/agent-skills/tree/<release-tag>/skills/web-design-guidelines -a codex -y`;
