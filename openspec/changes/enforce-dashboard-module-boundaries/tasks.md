@@ -63,13 +63,15 @@
   列出的 8 条。验证：ai_host 与 PM 的聚焦测试；门禁。到关闭时仍未释放的，把本组移到后续变更。
 
 ## Now / Next / Blockers
-Now: Start 已提交；EXP-1..EXP-10 均为 xfail
-Next: Checkpoint 1 批准后执行 1.1
-Blockers: Checkpoint 1 须 owner 本人批准
-Assumptions: D9 的落点、D11 的分批与 D12 的方向反转由评审代 owner 拟定，须在 Checkpoint 1 确认
-Files: openspec/changes/enforce-dashboard-module-boundaries/**、scripts/tests/test_module_boundaries_acceptance.py
+Now: Checkpoint 1 已批准（2026-12-01，`33b2c60`）；EXP-1..EXP-10 均为 xfail
+Next: 执行 1.1（门禁与 ratchet，EXP-1..EXP-6）
+Blockers: none
+Assumptions: none；D9 的落点、D11 的分批与 D12 的方向反转已随 Checkpoint 1 确认
+Files: openspec/changes/enforce-dashboard-module-boundaries/tasks.md
 
 ## Decisions
+
+- Checkpoint 1: approved 2026-12-01 (33b2c60)
 
 ## Workflow follow-up
 
