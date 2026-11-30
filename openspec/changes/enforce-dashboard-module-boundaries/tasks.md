@@ -8,11 +8,15 @@
 - 验收：`& $PY -I scripts/validation/run_report_authoring_tests.py scripts/tests/test_module_boundaries_acceptance.py
   -q --tb=short -p no:cacheprovider -o asyncio_default_fixture_loop_scope=function -o xfail_strict=true
   --junitxml=<junit.xml>`，再运行 `& $PY scripts/compute_done.py openspec/changes/enforce-dashboard-module-boundaries/feature_list.json <junit.xml>`；
-- 门禁：先 `git fetch origin`，再运行 `& $PY -I scripts/check_module_boundaries.py --root . --gate --output <new.json>`；
+- 门禁跑两遍，都须退出 0，`--output` 每次用尚不存在的新文件：
+  1. `& $PY -I scripts/check_module_boundaries.py --root . --gate --base-ref HEAD --output <new.json>`，即逐提交的 ratchet；
+  2. 先 `git fetch origin`，再以默认的 `origin/main` 运行，即推送前检查。`origin/main` 还没有配置与基线时，这一遍会跳过
+     `baseline_widened` 与 `config_relaxed`，所以第 1 遍不能省；
 - 收尾检查：`npx --no-install openspec validate enforce-dashboard-module-boundaries --strict`、
   `& $PY scripts/check_file_size_limits.py --include-untracked`、`& $PY scripts/check_diff_whitespace.py --include-untracked`。
 
-修复违规的提交同时用 `--write-baseline`（文件搬迁时加 `--rename`）收缩基线，因为 `stale_baseline` 也会让门禁失败。
+修复违规的提交同时用 `--write-baseline --base-ref HEAD` 收缩基线，因为 `stale_baseline` 也会让门禁失败。`--rename OLD=NEW`
+要列出自所用 merge-base 以来的全部文件搬迁：以 `HEAD` 为基准时只有本提交的搬迁，以 `origin/main` 为基准时还包括尚未推送的提交中的搬迁。
 
 ## 1. M1 门禁与 ratchet
 

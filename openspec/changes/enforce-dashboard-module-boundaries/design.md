@@ -242,6 +242,8 @@ r21 §12.4 建议把两条 `models.py` 导入改经对方的 `app/api/`。但 bu
 
 - [本地 `origin/main` 过旧时，merge-base 也偏旧，可以重新放宽已修掉的违规] → 报告记录 `base.ref` 与 `merge_base`；`AI_CONTRACT.md` §4 要求运行门禁前先
   fetch；EXP-9 按 first-parent 历史检查基线条目数不增加。
+- [owner 推送之前，`origin/main` 没有配置与基线，以默认基准运行会跳过 `baseline_widened` 与 `config_relaxed`] → 每个里程碑的门禁与
+  `--write-baseline` 另以 `--base-ref HEAD` 运行，逐提交比较；EXP-9 同样以 `--base-ref HEAD` 运行。
 - [动态导入不可见] → 依靠代码评审；EXP-7 禁止生产代码改写 `sys.path`。
 - [没有 CI 和分支保护时，CODEOWNERS 不会被强制执行] → owner 审查三个规则文件。远端 CI 是本变更的非目标。
 - [收紧配置可能暴露旧违规，而这些违规不能补进基线] → 修掉，或登记有期限的例外。这是有意的约束：首次建立之后，基线只减不增。
