@@ -20,6 +20,7 @@
   - **护栏**：lane 分级、机械门禁、停止条件、一个生产写者；
   - **节拍**：一个里程碑 = 一个绿色提交；`tasks.md` 的 Now / Next / Blockers 是唯一的会话状态。
 - **lane**：R0（bug fix）、R1（模块内小改）、R2（公共契约、数据、安全、跨仓库、跨会话）、spike。只有 R2 走 OpenSpec change 和 `r2-change-loop`。
+- **怎样开始**：先定 lane，再按 §4.11 的模板写提示词。R2 仍然用 OpenSpec：`r2-change-loop` 先起草 change 和标为预期失败的验收测试，停在检查点 1 等人批准，批准后才执行。没有另建启动 skill。
 - **并行**：人工批准 `tasks.md` 中的 `## Parallel split` 表，契约测试先行，一个 agent 一个 worktree，逐个合并。新工作不再用 DAG。
 - **多 agent 并存**：Copilot CLI、Codex CLI / Desktop、Claude Code 都适用，因为流程在仓库文件和 git 里，不在工具状态里。但有三类状态是**每台机器**的：skill 与插件的可见性（Codex 的 skill 隐藏和插件开关、Claude 的用户级 skill 链接）、各工具对目录的信任、个人指令文件（§6、§7）。
 - **预期**：skill 读取量降到基线的 50% 以下，修复率不升，不出现第二套计划，change 按时 archive（§8）。
@@ -34,7 +35,7 @@
 | [`AI_CONTRACT.md`](../../AI_CONTRACT.md) | Dashboard 唯一的开发契约：lane、产品边界、方法规则、安全 | 所有 agent、人 |
 | `AGENTS.md`、`CLAUDE.md`、`.github/copilot-instructions.md` | 三类工具的入口，路由到契约（Copilot 入口还带有摘要，§6.4） | 各自的工具 |
 | AIB `docs/common/AI-Agent-Contract.md` | AIB 的契约（AIB 的 `AGENTS.md` 指向它） | AIB 中的 agent、人 |
-| [`.agents/skills/r2-change-loop/SKILL.md`](../../.agents/skills/r2-change-loop/SKILL.md) | R2 的执行循环 | agent |
+| [`.agents/skills/r2-change-loop/SKILL.md`](../../.agents/skills/r2-change-loop/SKILL.md) | R2 的起草与执行循环 | agent |
 | [`.github/skills/README.md`](../../.github/skills/README.md) | skill 放在哪个目录、各工具如何隐藏 skill | 维护者 |
 | [`.github/ai-governance/`](../../.github/ai-governance/README.md) | 本地 BKM 小文件：上下文加载、shell、收尾验证、注释 | agent 按需 |
 | [`.github/custom-agents.md`](../../.github/custom-agents.md)、`.github/agents/*.agent.md` | 4 个可选角色（两个仓库各一套） | Copilot |
@@ -54,8 +55,9 @@
 | plugin | 打包 skill、hook、agent 的扩展，按用户或仓库启用。Superpowers 是一个 plugin |
 | `feature_list.json` | R2 change 的验收清单：每个验收 id 对应一个 spec scenario 和若干验收测试 id。归验收负责人，没有状态字段 |
 | `compute_done.py` | `scripts/compute_done.py`：读 `feature_list.json` 和 JUnit XML，全部验收测试通过时退出 0 |
+| 预期失败标记 | 起草时验收测试先标为预期失败：pytest 用非 strict 的 `xfail`，其他测试框架用 skip。trunk 保持绿色，JUnit 记为 skipped，`compute_done.py` 判为未完成。哪个里程碑让测试变绿，就由它删掉标记 |
 | trailer | 提交消息末尾的 `OpenSpec-Change: <id>` 行。各 change 共用一个 trunk，工具按它把提交归属到 change |
-| 检查点 1 / 2 | 1：人工批准 proposal 和验收示例（一次性授权）；2：人工验收 |
+| 检查点 1 / 2 | 1：人工批准 proposal、验收示例和验收测试（一次性授权），agent 在 `tasks.md` > Decisions 记一行 `Checkpoint 1: approved <date> (<sha>)`；2：人工验收 |
 | 跨厂商评审 | 人工验收前，请另一个厂商的模型评审，只报阻断问题 |
 | DAG 计划 | 旧流程的 `plan.json`：节点、依赖、`owner_paths`、REPLAN。新工作不再使用 |
 | 里程碑 | `tasks.md` 中一个可验证的增量，对应一个绿色提交 |
@@ -161,7 +163,7 @@ SessionStart 注入 → brainstorming → writing-plans（docs/superpowers/plans
 | --- | --- | --- | --- | --- |
 | R0 bug fix | 恢复既定行为 | 先红的测试；修复；提交正文写明症状、根因、修复和测试 id。不开 OpenSpec change | 评审，可以由另一家的模型完成 | 复现测试先红后绿；同类调用点已检查 |
 | R1 小改 | 在一个模块（AIB 还包括一个 profile）内新增或调整行为 | 一页 brief，含验收例子，写在 PR 描述或提交正文。只有 `openspec/specs/` 的行为改变时，才开一个最小的 change | 评审 | 每个验收例子都有测试且通过；改了 spec 的，spec 已同步 |
-| R2 | 满足下表任一条 | OpenSpec change：proposal、delta specs、`tasks.md`、`feature_list.json`；用 `r2-change-loop` 执行 | 检查点 1：批准 proposal 和验收例子；检查点 2：验收 | `compute_done.py` 退出 0；人工验收；7 天内 archive |
+| R2 | 满足下表任一条 | OpenSpec change：proposal、delta specs、`tasks.md`、`feature_list.json` 和验收测试；用 `r2-change-loop` 起草和执行 | 检查点 1：批准 proposal、验收例子和验收测试；检查点 2：验收 | `compute_done.py` 退出 0；人工验收；7 天内 archive |
 | spike | 可行性未知 | 时间盒；结论不超过 1 页 | 读结论 | 结论回到 lane 选择 |
 
 R2 的触发条件，满足任一条即可：
@@ -212,17 +214,29 @@ Risks / rollback: <...>
 ### 4.3 R2 路径
 
 ```text
-需求 → 定 lane：R2
+需求 → 定 lane：R2（说出触发条件；说不出就是 R0 / R1）
 → 验收例子或非目标说不清：先用 grilling 逼问，不编造验收
-→ openspec-propose：proposal、delta specs、tasks.md（Milestones）
-→ 补 feature_list.json：验收 id → spec scenario → 验收测试 id
-→ 检查点 1：人工批准 proposal 和验收例子，一次给足范围和预算
-→ r2-change-loop：开场 → 里程碑循环（一个里程碑一个绿色提交）→ 交接 → 下一个会话 …
-→ compute_done.py 退出 0 → 一次跨厂商评审，只报阻断问题
+→ r2-change-loop「Start a change」（一个会话，不写产品代码）：
+    openspec new change → 按 openspec status 给的顺序写 proposal（含 Non-goals、Budget）、
+    delta specs（一个验收例子一个 scenario）、需要时才写的 design、
+    tasks.md（Milestones、Now / Next / Blockers、空的 Decisions）
+  → feature_list.json 和验收测试，测试先标为预期失败
+  → validate --strict、门禁、验收测试全部 xfailed / skipped → 提交（带 trailer）→ 停下
+→ 检查点 1：人批准验收例子及其测试 id、非目标、里程碑和预算，一次给足；
+  agent 在 Decisions 记一行 Checkpoint 1: approved <date> (<sha>) 并提交
+→ 开场 → 里程碑循环（一个里程碑一个绿色提交，让测试变绿的里程碑删掉它的标记）→ 交接 → 下一个会话 …
+→ strict xfail 下 compute_done.py 退出 0；验收测试相对批准时的版本只删了标记
+→ 一次跨厂商评审，只报阻断问题
 → 检查点 2：人工验收 → openspec archive（7 天内，delta 合入 openspec/specs/）→ 删除过程文件
 ```
 
-`feature_list.json` 归验收负责人，没有状态字段，状态由 `compute_done.py` 计算。执行的 agent 不修改它，也不修改它列出的测试。
+`feature_list.json` 归验收负责人，没有状态字段，状态由 `compute_done.py` 计算。执行的 agent 不修改它，也不修改它列出的测试；唯一的例外是删掉本里程碑让它变绿的那个测试的预期失败标记。
+
+**验收测试先写，先标为预期失败。** 验收测试是 R2 的 oracle：执行前写好，经人批准，然后冻结。如果只批准 proposal 就开工，验收测试只能由执行的 agent 边做边写，生成与判定又合到了一起。先写测试还能提早暴露问题：写不出测试，说明接口还没定，应该在 design 中定下来，或者拆分 change。标记方式在本机用 pytest 8.4.2 和 `compute_done.py` 验证过：
+- 非 strict 的 `xfail` 测试失败时，JUnit 记为 `<skipped type="pytest.xfail">`，`compute_done.py` 判为未完成，测试运行仍是绿的，trunk 保持绿色；
+- 执行和收尾时加 `-o xfail_strict=true`：等待中的 xfail 照旧记为 skipped；标记还在而测试已经通过（XPASS）则变成失败，提醒删掉标记；
+- 尚不存在的代码在测试函数体内 import：函数体内的 ImportError 算作 xfail，模块级 import 失败会让整个文件收集出错；
+- 其他测试框架用 skip。不能用把预期失败报告成通过的标记（例如 vitest 的 `test.fails`），否则 `compute_done.py` 会把还没实现的行为判为完成。
 
 OpenSpec 的 7 个 skill 只保留 3 个，另外 4 个由别的机制代替：
 
@@ -233,7 +247,7 @@ OpenSpec 的 7 个 skill 只保留 3 个，另外 4 个由别的机制代替：
 | `openspec-explore` | grilling，或 spike |
 | `openspec-update-change` | 直接编辑 change 的文件，再跑 `openspec validate "<id>" --strict` |
 
-保留的是 `openspec-propose`、`openspec-archive-change`、`openspec-sync-specs`，加上新写的 `r2-change-loop`。`r2-change-loop` 直接调用 `openspec` CLI，不依赖其他 skill。
+保留的是 `openspec-propose`、`openspec-archive-change`、`openspec-sync-specs`，加上新写的 `r2-change-loop`。`openspec-propose` 只用于 R1 需要的最小 change；R2 由 `r2-change-loop` 起草和执行，它直接调用 `openspec` CLI，不依赖其他 skill。
 
 ### 4.4 会话节拍
 
@@ -247,15 +261,16 @@ openspec instructions apply --change "<id>" --json
 # then read tasks.md > Now / Next / Blockers and run the focused smoke check the contract names
 ```
 
+- `tasks.md` > Decisions 里还没有 `Checkpoint 1: approved` 行，说明 change 还没批准：先完成「Start a change」。
 - 不是自己改的文件不要动。
 - trailer 查询要整条复制：这些参数保证 git 配置和 replace ref 都不会改变匹配结果。
 - smoke 开场就是红的，先报告，不要在红的基础上开工。
 
 里程碑循环（`r2-change-loop` 原文的缩写）：
 1. 取 `tasks.md` 中下一个没勾的里程碑。它跨了不止一个模块边界或不止一个验收 id，就先拆分。
-2. 自己新增的行为先写失败的 focused 测试。验收测试和 `feature_list.json` 不能改。
+2. 自己新增的行为先写失败的 focused 测试。验收测试和 `feature_list.json` 不能改，唯一的例外是删掉本里程碑让它变绿的测试的预期失败标记（以及只为标记服务的 import）。
 3. 做让测试变绿的最小改动。
-4. 验证行为：先跑 focused 测试，再跑验收测试（`--junitxml`）和 `compute_done.py`，看哪些验收 id 还没通过。
+4. 验证行为：先跑 focused 测试，再用 strict xfail（pytest `-o xfail_strict=true`）跑验收测试（`--junitxml`）和 `compute_done.py`，看哪些验收 id 还没通过。标记还在而测试已经通过，会报 XPASS(strict) 失败：删掉标记。
 5. 变绿后把状态写进要提交的文件：勾选里程碑，更新与它同步的状态，覆盖写 Now / Next / Blockers。然后对最终的文件树跑 `openspec validate --strict`、change 自带的检查和仓库的提交前门禁。
 6. 全绿：代码和状态一起提交。提交消息写明里程碑和测试 id，以 `OpenSpec-Change: <id>` 结尾。
 7. 变红：继续修复，从第 4 步重新验证。同一个假设最多失败两次，然后进入恢复：只还原自己改过的文件（`git restore -- <files>`），回到上一个绿色提交，换假设或把里程碑拆小。
@@ -275,9 +290,9 @@ Files: <files touched this session>
 - 每个会话结束时都给出 `done` / `not done` / `blockers` 三行，没有阻塞就写 `none`。
 
 停下来问人的条件：
-- 验收标准需要修改；
+- 验收标准或验收测试需要修改（人批准后，再记一行新的 `Checkpoint 1: approved`）；
 - 需要改 plan 范围之外的公共契约；
-- 连续两个里程碑超时；
+- 连续两个里程碑超时，或批准的预算用完；
 - 需要不可逆或破坏性的操作：执行数据迁移、force push、删除别人的工作、写外部系统。
 
 ### 4.5 并行
@@ -326,7 +341,7 @@ Files: <files touched this session>
 - 修掉阻断问题，其余记为 PR 中的后续事项。
 
 收尾：
-1. `compute_done.py` 在新生成的 JUnit 上退出 0，命令和结果摘要写进 PR 或提交。
+1. `compute_done.py` 在 strict xfail 下新生成的 JUnit 上退出 0，命令和结果摘要写进 PR 或提交；`git diff <最后一行 Checkpoint 1 中的 sha> -- <feature_list.json> <验收测试文件>` 只删除了预期失败标记和只为它们服务的 import。
 2. 人工验收（检查点 2）。
 3. `openspec archive "<id>" --yes` 把 delta 合入 `openspec/specs/`。验收后 7 天内完成；`openspec list --json` 能列出任务全部完成但还没 archive 的 change。
 4. 删除只为过程服务的临时文件，除非契约要求把它们留作证据。
@@ -335,7 +350,7 @@ Files: <files touched this session>
 
 | 类别 | skill / 插件 | 状态 | Copilot CLI | Codex CLI / Desktop | Claude Code |
 | --- | --- | --- | --- | --- | --- |
-| R2 执行 | `openspec-propose`、`openspec-archive-change`、`openspec-sync-specs`、`r2-change-loop` | 保留 | 仓库 `.agents/skills/` | 仓库 `.agents/skills/` | 仓库 `.claude/skills/`（字节相同的副本，`scripts/tests/test_skill_copies.py` 检查） |
+| OpenSpec / R2 | `openspec-propose`、`openspec-archive-change`、`openspec-sync-specs`、`r2-change-loop` | 保留 | 仓库 `.agents/skills/` | 仓库 `.agents/skills/` | 仓库 `.claude/skills/`（字节相同的副本，`scripts/tests/test_skill_copies.py` 检查） |
 | 由 lane 代替 | `openspec`、`openspec-apply-change`、`openspec-explore`、`openspec-update-change` | 隐藏 | 仓库 `.github/copilot/settings.json` 的 `disabledSkills` | 用户级 `~/.codex/config.toml`：每个检出、每个 skill 一张 `[[skills.config]]`，按绝对路径设 `enabled = false` | 仓库 `.claude/settings.json` 的 `skillOverrides` 设为 `"off"` |
 | 方法 | `test-driven-development`、`systematic-debugging`、`verification-before-completion`、`receiving-code-review`（obra/superpowers v7.0.2），`grilling`（mattpocock/skills v1.3.2） | 保留，按需加载 | `~/.agents/skills` | `~/.agents/skills` | `~/.claude/skills` 下指向 `~/.agents/skills` 的 junction |
 | 流程层插件 | Superpowers | 两个仓库中关闭 | 仓库设置 `enabledPlugins` 设为 false；用户级仍开着（R21） | 用户级关闭，对所有仓库生效 | 仓库设置 `enabledPlugins` 设为 false；用户级仍开着（R21） |
@@ -358,7 +373,7 @@ Files: <files touched this session>
 | AIB | `cache-immutable-runtime-assets` | 6/8 | `PLAN.R`、`CACHE.IMPL` 节点表 |
 
 - 它们可以按原计划做完。DAG skill 只能显式调用，或者按路径直接读。
-- 每个 change 在下一个里程碑之前补上 `feature_list.json`（D10），之后用 `r2-change-loop` 的完成判定。截至 11-30，5 个都还没有。
+- 每个 change 在下一个里程碑之前，按 `r2-change-loop`「Start a change」第 4–6 步为剩下的工作补上 `feature_list.json`、验收测试和批准记录（D10），之后用 `r2-change-loop` 的完成判定。截至 11-30，5 个都还没有。
 - 执行说明里指向 writing-plans、executing-plans 或 “Superpowers TDD” 的，改指 `r2-change-loop`（D10）。
 - 它们自己新增的 plan、replan 文件不算第二套计划；试点期间新开的 change 出现这类文件，判为 FAIL。
 - 两个仓库中的旧 overlay（`.github/skills/lsheng2-dag-based-planning/templates/project-profile.md`、`.github/skills/lsheng2-coding/review-rules/dag-plan-doc-review.md`）和 AIB 的 `.superpowers/sdd` 保留到这些 change 全部 archive。`sync_agent_adapters.py` 不要运行，它会重建已删除的 adapter（R6）。
@@ -373,11 +388,41 @@ Files: <files touched this session>
 - **验证按风险校准。** R0 的复现测试必须保留；可逆、低影响的文案或样式改动，不写镜像实现的测试。
 - **大窗口不等于可以塞满。** 上下文留给代码和测试输出，不留给历史 ledger。
 
+### 4.11 怎样启动：提示词
+
+以前开始一个长程功能或复杂修复，习惯是“先建一个 OpenSpec change”。现在第一步是**先定 lane**：
+- **R2 仍然用 OpenSpec。** 区别在于起草由 `r2-change-loop` 的「Start a change」完成：它在写 proposal 的同时写好 `feature_list.json` 和验收测试，停在检查点 1，人批准后才执行。`openspec-propose` 不知道 `feature_list.json`、验收测试和批准记录，所以只留给 R1 的最小 change。
+- **R0 / R1 不需要启动流程。** 一句写明终点的提示词就够了，规则在常驻的契约里；R1 只在 `openspec/specs/` 的行为改变时开一个最小的 change。
+- **复杂修复先按 R0 做**：用 `systematic-debugging` 写复现测试、找根因。根因落在公共契约、数据、安全或跨仓库上，或者明显要跨会话，再升级为 R2。可行性未知时先做 spike（结论不超过 1 页）。
+- **提示词给终点，不给路径**：目标与原因、验收例子、不做的事、约束和预算。步骤和文件修改顺序由模型提出。
+
+为什么不另建一个启动 skill：
+- lane 判定已经写在每个工具都常驻加载的契约里，R0 / R1 不需要 skill；
+- 新 skill 会和 `openspec-propose`、`r2-change-loop` 重叠，又要在 3 个工具 × 2 个仓库中注册和隐藏，还会增加 skill 读取量（C1）；
+- 起草放进 `r2-change-loop` 后，R2 从请求到 archive 只用一个 skill、一份 `tasks.md`。
+
+| 场景 | 提示词 |
+| --- | --- |
+| R0 bug fix | 修 bug（R0）：<现象>。复现：<步骤>；期望：<行为>。先写失败的复现测试、找到根因再修；提交正文写明症状、根因、修复和测试 id。 |
+| R1 小改 | R1：<目标>（模块：<模块>）。验收例子：Given … When … Then …；不做：<…>。 |
+| lane 不确定 | <需求>。先按契约判定 lane 并说明理由；R0 / R1 直接做，R2 就起草 change，停在检查点 1。 |
+| 需求还模糊 | 先用 grilling 逼问我，直到验收例子和不做的事都清楚，再起草 R2 change。 |
+| 启动 R2 | /r2-change-loop 启动一个 R2 change：<目标与原因>。用户和场景：<…>；验收例子（3–10 条）：<…>；不做：<…>；约束和预算：<…>。 |
+| 批准 | 批准 <id>。或者：批准 <id>，只改：<确切修改>。 |
+| 继续执行 | 继续 <id>（r2-change-loop）。 |
+| 并行 | 在这个 worktree 里只做 <id> 的 Parallel split 中的 P2。 |
+| 收尾 | 收尾 <id>：跑 compute_done，给我验收清单。验收后：<id> 验收通过，archive。 |
+
+- 显式调用 skill：Copilot CLI 和 Claude Code 用 `/r2-change-loop`；Codex CLI 用 `$r2-change-loop` 或 `/skills`；Codex Desktop 的调用方式没有验证过。通用写法是用自然语言点名：“用 r2-change-loop 启动 …”。
+- 批准只能由人给出。只列出确切修改的批准，只覆盖应用这些修改的那个提交；其他修改要重新给人看。
+- “继续”不需要复述上下文：agent 从 `tasks.md` 的 Now / Next / Blockers 和 trailer 查询接着做，换哪个工具都一样。
+
 ## 5 新旧对比与预期改进
 
 | 方面 | 旧流程 | 新流程 | 预期改进 |
 | --- | --- | --- | --- |
 | 入口与路由 | SessionStart 注入 Superpowers；`openspec` 路由 skill；很多工作被导向 brainstorming 和完整的 change | 先定 lane，只有 R2 开 change | R0 / R1 不再产生 OpenSpec 文档；fix 提交改 `openspec/` 的比例下降 |
+| 启动 | 先建一个 OpenSpec change 再实施；验收测试在实施中由执行的 agent 自己写 | 先定 lane；R2 由 `r2-change-loop` 起草 change 和预期失败的验收测试，停在检查点 1，批准后冻结 | 终点在执行前定下并经人批准，agent 不能边做边改终点；R0 / R1 不再为了开工写 OpenSpec 文档 |
 | 计划 | Superpowers plan、OpenSpec `tasks.md`、DAG `plan.json` 三份并存 | R2 的 `tasks.md` 是唯一计划（Milestones、Now / Next / Blockers、Decisions）；路径由模型提出 | 不再出现第二套计划（C3） |
 | 会话状态 | 追加式 ledger，按日期写叙事 | Now / Next / Blockers 不超过 15 行，覆盖写；历史在 git | 开场读取从数万 token 降到几百字 |
 | 完成判定 | prose、ledger 勾选、评审结论 | `compute_done.py` + 新生成的 JUnit + 人工验收 | “完成”可以复现；验收放到真实边界，F1 这类漏洞更早暴露 |
@@ -418,6 +463,7 @@ Files: <files touched this session>
 | 同名 skill | 先找到的生效，仓库先于个人 | 不去重，两份都列出（R7） | 企业 > 个人 > 项目 |
 | 隐藏 skill | `disabledSkills`：用户 `~/.copilot/settings.json`，或已信任仓库的 `.github/copilot/settings.json`，任一处列出即关闭 | 只能在 `~/.codex/config.toml` 中按 `SKILL.md` 绝对路径写 `[[skills.config]]`、`enabled = false`；项目 `.codex/config.toml` 中的这类配置即使信任也被忽略 | `.claude/settings.json` 的 `skillOverrides`（对插件带来的 skill 无效） |
 | 只能显式调用 | skill frontmatter `disable-model-invocation: true`。两个 DAG skill 没有用它，而是在用户级 `disabledSkills` 中完全关闭 | skill 自带 `agents/openai.yaml`：`policy.allow_implicit_invocation: false`（两个 DAG skill 用的就是它） | frontmatter `disable-model-invocation: true`，或 `skillOverrides` 设为 `"user-invocable-only"`。两个 DAG skill 不链接 |
+| 显式调用 skill | `/<name>` | CLI：`$<name>`，或用 `/skills` 选择；Desktop：未验证，用自然语言点名 | `/<name>` |
 | 关闭插件 | `enabledPlugins`：用户级、仓库 `.github/copilot/settings.json`，也读仓库 `.claude/settings.json` | 本机写在用户级 `~/.codex/config.toml`：`[plugins."<name>"] enabled = false`，对所有仓库生效 | `enabledPlugins`：用户级或仓库 `.claude/settings.json` |
 | 信任 | 交互启动时询问：选 No 直接退出；选 “Yes, and remember this folder” 记入 `~/.copilot/config.json` 的 `trustedFolders`；子目录继承。只有信任后仓库 `.github/copilot/settings.json` 才生效；`-p` 在未信任目录中运行时还跳过工作区 MCP 和仓库钩子 | 未信任时忽略项目 `.codex/` 层（配置、钩子、规则），并影响审批和沙箱。两个仓库都没有 `.codex/`，所以对本流程没有影响（Dashboard 在 Codex 中未设为信任，R19） | 首次在目录中启动时确认 |
 | 默认 shell（Windows） | PowerShell | PowerShell | Git Bash，没有时用 PowerShell |
@@ -448,7 +494,7 @@ Files: <files touched this session>
 2. **Copilot 会读所有入口。** 它读 `.github/copilot-instructions.md`、`AGENTS.md`、`CLAUDE.md`，以及 `.claude/` 下的 skill、agent、规则和 `settings.json` 中的插件开关与钩子，但不读 `~/.claude/*`，也不应用 Claude 的 `skillOverrides`（所以 Dashboard 的 Copilot 设置要单独列出 4 个 OpenSpec skill）。几个入口的内容不能互相矛盾。Dashboard 的 `AGENTS.md`、`CLAUDE.md` 只有十几行，只做路由；`.github/copilot-instructions.md` 还带有仓库事实和实施规则的摘要，改契约时要一起检查。
 3. **Claude 回退读 `AGENTS.md` 很脆弱。** AIB 目录或任何上级目录中只要出现 `CLAUDE.md`、`.claude/CLAUDE.md` 或 `CLAUDE.local.md`，Claude Code 就不再读 `AGENTS.md`。所以 AIB 不加 `CLAUDE.md`，也不要在 `D:\AIGC` 这样的上级目录放一个。个人的 `~/.claude/CLAUDE.md` 不影响回退。另一个办法是在 `/config` 中把 Project instructions 设为 `claude-md-and-agents-md`。
 4. **Codex 的 skill 配置按“机器 × 检出”生效。** 项目 `.codex/config.toml` 中的 `[[skills.config]]` 会被忽略，只能在 `~/.codex/config.toml` 中按绝对路径写。换目录、新建 worktree、换机器都要补写（R20）。
-5. **Codex Desktop 会沿用旧配置。** app-server 守护进程和旧线程都保留启动时的 skill 列表。改完配置：完全退出 Desktop（包括托盘）→ `codex app-server daemon restart` → 新建线程。Codex CLI 也可能连到同一个守护进程，自检时加 `--no-daemon`。Desktop 运行时会改写 `config.toml`，要在它退出后再编辑。
+5. **Codex Desktop 会沿用旧配置。** app-server 守护进程和旧线程都保留启动时的 skill 列表和描述。改完配置或仓库 skill 的描述（例如 11-30 给 `r2-change-loop` 加入「Start a change」）：完全退出 Desktop（包括托盘）→ `codex app-server daemon restart` → 新建线程。Codex CLI 也可能连到同一个守护进程，自检时加 `--no-daemon`。Desktop 运行时会改写 `config.toml`，要在它退出后再编辑。
 6. **信任按工具、按目录。** Copilot 只在信任的目录中应用仓库的 `disabledSkills` 和 `enabledPlugins`。交互模式中选 “Yes” 只信任本次会话，下次还会再问。用 `-p` 在未信任的目录中运行时，会看到被隐藏的 skill 和 Superpowers，工作区 MCP 和 Copilot 钩子也不加载（git 钩子不受影响）。每个 worktree 都要信任一次；也可以信任一个包含所有 worktree 的上级目录，但它下面的所有仓库都会被信任。
 7. **`~/.agents/skills` 是共用目录。** Copilot 和 Codex 都读它，Claude 通过 junction 读其中一部分。改一个 skill，三个工具同时受影响。外部 skill 的版本锁定记在 `~/.agents/.skill-lock.json`。
 8. **同名 skill 的优先级各不相同。** Copilot 仓库优先，Claude 个人优先，Codex 不去重。不要在个人目录放仓库 skill 的副本：在 Claude 中它会盖过仓库版本，在 Codex 中会出现两份。
@@ -667,7 +713,7 @@ Claude Code 中运行 `/context all` 和 `/skill-doctor`：能看到契约（Das
 1. **启动试点**（需要人操作）：Codex Desktop 当前任务结束后完全退出（包括托盘）→ `codex app-server daemon restart` → 在试点仓库新建线程做一个小任务 → `python "<pilot>\tools\pilot_metrics.py" preflight` 显示 READY → READY 之后的第一个完整日为第 1 天（S），最早 12-01。
 2. **中期与结束检查**：S+14 当天或之后采集中期窗口（S..S+13），S+28 当天或之后采集结束窗口（S..S+27），按 §8.4 决策。中期 PASS 且 C1、C2 每行都有结论时，可以提前结束。
 3. **清 archive 欠债**：Dashboard 的 8 个已完成 change 逐个确认验收后 archive（truth sync 到 `openspec/specs/`）；清完后加 archive 欠债门禁（R16）。
-4. **5 个进行中的 DAG change**：每个在下一个里程碑前补 `feature_list.json`（D10），之后按 `r2-change-loop` 推进。全部 archive 后，退役两个 DAG skill、角色 adapter 和 `.github/agents/*.agent.md` 中的 DAG 段落、`sync_agent_adapters.py`（R6）和 AIB 的 `.superpowers/sdd`（R5）。
+4. **5 个进行中的 DAG change**：每个在下一个里程碑前，按 `r2-change-loop`「Start a change」第 4–6 步为剩下的工作补上 `feature_list.json`、验收测试和批准记录（D10），之后按 `r2-change-loop` 推进。全部 archive 后，退役两个 DAG skill、角色 adapter 和 `.github/agents/*.agent.md` 中的 DAG 段落、`sync_agent_adapters.py`（R6）和 AIB 的 `.superpowers/sdd`（R5）。
 5. **补真实边界的测试**：从 F1 开始，为出站请求、持久化、跨模块契约这类边界补验收测试。这是 C2 能否守住的关键。
 6. **试点后统一配置**：统一 Copilot 用户级 `disabledSkills`（R14）；精简 Claude Code 用户级插件（R22）；决定 Codex 中角色 adapter 是否保留（R24）；修正 rubber-duck 绑定的不可用模型（R27）；统一三个工具的个人指令文件。
 7. **可移植性**：
