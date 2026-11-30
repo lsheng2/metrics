@@ -2,11 +2,11 @@
 
 ## Now / Next / Blockers
 
-Now: bounded LIVE.REPORT/CHART/RECOVERY and [independent evidence review](evidence/windows-live-acceptance-dev11-review.json) passed.
-Next: owner manual acceptance and the queued-governance publication decision; see [dev11 live receipt](evidence/windows-live-acceptance-dev11.json).
-Blockers: no model/configuration blocker; do not bundle unrelated mainline commits without owner authorization.
-Assumptions: Windows and the frozen source subset only; oversized and real multi-day history qualification remain open.
-Files: live receipt, live plan, runbook, validation guide and docs index.
+Now: dev11 bounded evidence is published; [external review disposition](external-review-disposition.md) confirms F14/F13/F7 remain functional gaps.
+Next: owner decisions in the disposition, then REVIEW.HOST; business recovery/trust stay in the [reporting ledger](../add-provider-neutral-project-reporting/tasks.md).
+Blockers: recovery/authority contract approval, F14/F13/F7 repairs, AIB evidence reconciliation and owner manual acceptance.
+Assumptions: planning only; Windows, one App/runtime; no KPI, wheel, deadline, 16-observation or risk-exception change is authorized here.
+Files: disposition, task ledgers and current validation guidance; historical receipts remain immutable.
 
 ### Real Provider/Model Acceptance (2026-11-28)
 
@@ -20,7 +20,10 @@ Synthetic PASS is not live E2E. Production services, external writes and KPI sta
 - [x] LIVE.REPORT - Real Jira summary accepted, real authoring applied, human/AI edits saved, revision 3 finalized and browser download matched.
 - [x] LIVE.CHART - Actual catalog/workflow/publish tools, explicit approval and local Grafana query passed; original preview/range preserved.
 - [x] LIVE.RECOVERY - Context/session continuity, exact-key replay, auth refusal/recovery, restart readback and normal zero-residue cleanup passed.
-- [ ] LIVE.CLOSE.R - Independent evidence review PASS; receipt publication awaits the separate queued-governance authorization.
+- [x] LIVE.CLOSE.R - Independent evidence review PASS; owner authorized all queued commits and receipt `1ebba98` is published in remote `b66e185`. This closes receipt publication only.
+- [ ] LIVE.HUMAN - Owner independently exercises the bounded flow and records acceptance; historical `human_acceptance: pending` is not a signature.
+- [ ] REVIEW.HOST - After owner approval, consume explicit AIB admission outcomes, correct persistent rejection classification, configure capacity and implement fenced drain. Scope and negative cases: [disposition](external-review-disposition.md).
+- [ ] REVIEW.JOIN - After AIB recovery and reporting recovery/trust gates, verify source join, private wheel and final immutable candidate; then same-stage recovery, approval/session continuity and normal shutdown. No new live/model budget is inferred.
 
 ### Historical Dev10 Functional And Usability Evidence (2026-11-27)
 
@@ -33,19 +36,13 @@ Use [PERF-SPEC-001](../../docs/current-baseline/performance-kpis.md); expired ca
 
 ### Authorized Editor Selection Repair (2026-11-25)
 
-Owner authorized a Dashboard-only selection repair, independent review and
-requalification, keeping AIB and every KPI/safety budget unchanged.
-The full r3 qualifier at `db00210` stopped on the original editor test:
-UI764PASS/1FAIL; later module/support lanes did not run. That failure remains.
-Two native diagnostic captures found a collapsed DOM caret but stale runtime
-AllSelection; the code-block command therefore converted the existing heading.
-New same-turn real-runtime regressions reproduced both caret and range variants.
-The shared Dashboard command boundary now reconciles valid text selections with
-public ProseMirror APIs, preserves special selections, and refuses cross-owner,
-unmappable or composing inputs. Original browser assertions and waits are unchanged.
-The over-cap editor entry was split; generated manifest schema2 binds all its
-first-party inputs. [Focused evidence](evidence/windows-editor-selection-repair.json)
-does not close `CLOSE.R` or `WIN.ACCEPT`; modified-source full qualification remains.
+Owner-authorized Dashboard-only repair retained AIB and every KPI/safety budget.
+The `db00210` qualifier's UI764PASS/1FAIL and unrun later lanes remain historical.
+Native captures and same-turn regressions reproduced stale AllSelection over a DOM caret/range.
+The public ProseMirror command boundary reconciles valid selections, preserves special selections,
+and refuses cross-owner, unmappable or composing inputs; original waits/assertions are unchanged.
+The split entry and schema2 manifest bind first-party inputs; [focused evidence](evidence/windows-editor-selection-repair.json)
+does not close `CLOSE.R` or `WIN.ACCEPT`, nor replace modified-source full qualification.
 
 ### Approved Page KPI Reassessment (2026-11-24)
 

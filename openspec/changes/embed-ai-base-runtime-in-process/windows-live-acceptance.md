@@ -1,6 +1,6 @@
 # Windows Real Provider And Model Acceptance
 
-Status: bounded execution and independent evidence review passed; publication and owner acceptance remain separate (2026-11-28).
+Status: bounded execution/review and receipt publication passed; owner acceptance and functional recovery/trust gaps remain open (updated 2026-11-29; see external-review-disposition.md).
 Profile source: repo-local. Agent routing mode: multiagent-configured.
 Docs impact: operations, configuration, validation.
 Task authority: this change's `tasks.md`, `LIVE.*` nodes only.

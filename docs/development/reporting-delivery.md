@@ -85,18 +85,21 @@ ambient `SSL_CERT_FILE` does not configure the embedded runtime's network policy
 
 ### Human Trial Boundary
 
-The dev10 synthetic functional milestone and [bounded Windows pilot](../../openspec/docs/validation/performance-reports/2026-11-27-2024-dev10-pilot-r2.md)
-pass within their recorded scope, not whole-product E2E or formal performance
-certification. Final functional delivery also requires actual provider/model
-business workflows. On 2026-11-28 the owner authorized the
-[live acceptance packet](../../openspec/changes/embed-ai-base-runtime-in-process/windows-live-acceptance.md):
-bounded read-only Jira, the existing configured model, a fresh owned D-drive
-instance, and explicit local report/Grafana publication. Keep raw enterprise
-evidence and secrets outside Git. Do not use the operator's running 8017 service,
-production database, provider writes, force refresh, scheduling or external
-publication. [Dev11 live execution](../../openspec/changes/embed-ai-base-runtime-in-process/evidence/windows-live-acceptance-dev11.json)
-passed one bounded real-source workflow; the original oversized member remained refused.
-Owner acceptance, large/changed-history coverage, C5, R4/R7 and full certification remain separate.
+The [dev10 pilot](../../openspec/docs/validation/performance-reports/2026-11-27-2024-dev10-pilot-r2.md)
+and [dev11 live receipt](../../openspec/changes/embed-ai-base-runtime-in-process/evidence/windows-live-acceptance-dev11.json)
+establish bounded results, not whole-product or performance certification.
+The [2026-11-28 authorization](../../openspec/changes/embed-ai-base-runtime-in-process/windows-live-acceptance.md)
+covers read-only Jira, the configured model and local report/Grafana publication
+in a fresh D-drive instance. No production/8017 service, provider writes,
+force refresh, scheduling or external publication; secrets and raw evidence stay outside Git.
+Oversized input remains refused; owner acceptance, changed-history coverage, C5/R4/R7 remain open.
+
+The [2026-11-29 review disposition](../../openspec/changes/embed-ai-base-runtime-in-process/external-review-disposition.md)
+records attempt lockout (F13), store-wide exposure/capacity lockout (F14) and
+missing semantic verification (F7). Proposed recovery/trust changes are not shipped.
+Do not delete keys, change stage/store or treat timeout as provider termination
+to recover. The configured model name is not verified provider-reported identity.
+Git publication is neither human acceptance nor permission to expand usage.
 
 The Dashboard editor command boundary synchronizes native text/caret selection
 into ProseMirror state before running toolbar commands. Report authoring and
