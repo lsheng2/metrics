@@ -15,6 +15,15 @@ Task path overrides older profile default openspec/docs: this change's status is
 Current AI runtime entry: MDB-2 [embed-ai-base-runtime-in-process](../embed-ai-base-runtime-in-process/tasks.md);
 execution-handoff.md, sdk-intake-plan.md and the SDK020/C0/BASE appendices are superseded history.
 
+## Now / Next / Blockers
+
+Now: 2026-11-29 [review disposition](../embed-ai-base-runtime-in-process/external-review-disposition.md) confirms F13 recovery and F7 trust gaps despite the bounded dev11 live PASS.
+Next: obtain approval for the recovery/trust contracts and acceptance-owner feature list before product changes.
+Blockers: original observation-budget amendment, trusted release evidence and trust-level semantics; AIB/host F14 gates are separate dependencies.
+Assumptions: Windows only; no changed KPI, old-request deadline, archive bytes or extra paid calls; implementation is not authorized by this review request.
+- [ ] SUMMARY.RECOVERY - Decouple deadline-bound observation from durable record limits; recover same-stage pending attempts with original-key queries and authoritative release proof. Include full journals and no-row races; coordinate with AIB and REVIEW.HOST.
+- [ ] SUMMARY.TRUST - Separate system-validated candidates, human adoption and deterministic facts; prevent unadopted narrative from advancing the trusted baseline, without relabelling historical accepted records.
+
 ## Current Execution
 
 2026-11-11 MDB-2取代AI接入前提：AI Base作为`ai-base-runtime`在Metrics进程内运行；未完成节点经
@@ -22,25 +31,17 @@ project_management同步task-run端口与`ai_profiles`精确`id@version`调用�
 connector、contract pack或doctor为前提；下列SDK/C0/BASE/SDK020回执及各附录与交付packet中的
 SDK/Base HTTP表述仅为已完成节点的历史证据或迁移前实现描述，与MDB-2冲突时以MDB-2为准。
 
-2026-11-08当前前沿已收口：用户批准修复真实使用审查发现的六项缺口，并补齐逐票会议确认
-和未保存编辑恢复。架构/接口/消费者/执行顺序见
-[standup-user-workflow.md](standup-user-workflow.md)，基线`bb0e841`。
-新上下文v3维护有界历史观察，会议日期独立于票数；AR走显式结构化命令；
-恢复草稿与Save/Finalize隔离。旧数据字节、13项无关改动、SDK和真实服务保持不变。
-本轮不是重做整周或扩展provider范围；依唯一`W6.USER.*`节点推进。
-`W6.USER.*`已全部完成限定验收：179项去重Python检查（含1项系统/环境）和18项Node，
-原生四日期Git链、真实采集合成传输/补录时间、浏览器重开恢复/AR闭环/丢回包等通过。
-独立最终复核无遗留P0-P3，54项限定清单交付；细节和未扩大资格见实施包Final Delivery Receipt。
+2026-11-08 `W6.USER.*` 限定收口：六项真实使用缺口、逐票确认及未保存编辑恢复见
+[standup-user-workflow.md](standup-user-workflow.md)（基线 `bb0e841`）及其 Final Delivery Receipt。
+179项去重Python检查和18项Node、原生四日期Git链与浏览器恢复/AR/丢回包通过，
+独立复核无遗留P0-P3，54项限定清单交付；旧字节、13项无关改动、SDK及真实服务不变。
+上下文v3、AR结构化命令与Save/Finalize隔离边界不变；未扩展整周或provider资格。
 
-2026-11-07源观察补充已完成限定实现、验证与复审：用户批准补齐
-“连续两次工单内容无变化”的自动显示。
-按[source-observation.md](source-observation.md)将source比较与AI摘要就绪分开，
-manual-only也显示`No source change`；不完整/不可用/无法比较分别提示，保留人工正文与格式。
-沿本方main，起点`ec9368b`，13项无关dirty文件保留；不改SDK、旧publication格式或真实数据。
-`W6.OBS.PLAN.R -> W6.OBS.CORE -> W6.OBS.ACCEPT.R`全部通过；
-112项业务测试和1项隔离Django/SDK检查、原生Git两日与中英文实际编辑器通过，
-最终独立复审无P0-P3项。截图、失败与指纹保留于实施包Delivery Receipt所列证据；
-不重跑整周/S1或真实Jira/模型，不把本节点当作所有父任务或生产部署已完成。
+2026-11-07 源观察限定收口见[source-observation.md](source-observation.md)：
+manual-only也显示`No source change`；不完整/不可用/无法比较分别提示，人工正文与格式不变。
+基线`ec9368b`，13项无关改动保留；SDK、旧publication及真实数据不变。
+`W6.OBS.PLAN.R/CORE/ACCEPT.R`通过：112项业务检查、1项隔离检查、原生Git两日和中英文编辑器；
+独立复审无P0-P3，Delivery Receipt保留截图/失败/指纹；不是整周/S1或生产部署验收。
 
 2026-11-07发布边界：用户确认以本方`origin/main`（`lsheng2/metrics`）为主线，
 授权限定提交上游评估、维护指南、实景手册索引及相应任务/当前说明。
