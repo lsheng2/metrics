@@ -23,10 +23,11 @@ one copy of each project skill and no forwarding adapters.
   router, `openspec-apply-change`, `openspec-explore` and `openspec-update-change`) and the
   Superpowers plugin with its SessionStart hook. Copilot uses `.github/copilot/settings.json`, which
   also turns off the Codex role adapters, and Claude Code uses `.claude/settings.json`, whose
-  `enabledPlugins` Copilot also reads; both apply to this repository only. Codex reads project
-  settings only from a trusted `.codex/config.toml`, so each machine lists the absolute `SKILL.md`
-  paths under `[[skills.config]]` with `enabled = false` in `~/.codex/config.toml`, where the
-  Superpowers plugin is off for every repository. The Superpowers method skills come from pinned
-  copies in `~/.agents/skills/`.
+  `enabledPlugins` Copilot also reads; both apply to this repository only. Codex ignores
+  `[[skills.config]]` in a project `.codex/config.toml`, even a trusted one (codex-cli
+  0.172.0), so each machine lists the absolute `SKILL.md` paths of each checkout and worktree
+  under `[[skills.config]]` with `enabled = false` in `~/.codex/config.toml`, where the
+  Superpowers plugin is off for every repository. The Superpowers method skills come from
+  pinned copies in `~/.agents/skills/`.
 - Do not run `sync_agent_adapters.py --mode sync` from the user-level DAG planning skill in this
   repository: it recreates the retired forwarding adapters.
