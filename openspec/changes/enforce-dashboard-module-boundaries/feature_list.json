@@ -1,0 +1,75 @@
+{
+  "change": "enforce-dashboard-module-boundaries",
+  "features": [
+    {
+      "id": "EXP-1",
+      "behavior": "A new import of another group's private file fails the gate with a new_violation",
+      "spec": "openspec/specs/module-boundary-gate/spec.md",
+      "scenario": "New private import fails the gate",
+      "acceptance_tests": ["scripts/tests/test_module_boundaries_acceptance.py::test_exp1_new_private_import_fails_gate"]
+    },
+    {
+      "id": "EXP-2",
+      "behavior": "Combining --gate and --write-baseline exits 2 and leaves the baseline bytes unchanged",
+      "spec": "openspec/specs/module-boundary-gate/spec.md",
+      "scenario": "Combined gate and write-baseline is refused",
+      "acceptance_tests": ["scripts/tests/test_module_boundaries_acceptance.py::test_exp2_combined_gate_and_write_baseline_refused"]
+    },
+    {
+      "id": "EXP-3",
+      "behavior": "Only an unexpired exception lets a new violation pass; --allow-new is gone",
+      "spec": "openspec/specs/module-boundary-gate/spec.md",
+      "scenario": "Exception expiry decides whether a new violation passes",
+      "acceptance_tests": ["scripts/tests/test_module_boundaries_acceptance.py::test_exp3_exception_expiry_decides_new_violation"]
+    },
+    {
+      "id": "EXP-4",
+      "behavior": "A moved file keeps its baseline entry only through a registered --rename",
+      "spec": "openspec/specs/module-boundary-gate/spec.md",
+      "scenario": "Moved file needs a registered rename",
+      "acceptance_tests": ["scripts/tests/test_module_boundaries_acceptance.py::test_exp4_moved_file_needs_registered_rename"]
+    },
+    {
+      "id": "EXP-5",
+      "behavior": "A baseline that grows beyond the merge-base baseline is rejected",
+      "spec": "openspec/specs/module-boundary-gate/spec.md",
+      "scenario": "Widened baseline is rejected",
+      "acceptance_tests": ["scripts/tests/test_module_boundaries_acceptance.py::test_exp5_widened_baseline_rejected"]
+    },
+    {
+      "id": "EXP-6",
+      "behavior": "A relaxed rule config fails unless an unexpired config_relaxed exception covers it",
+      "spec": "openspec/specs/module-boundary-gate/spec.md",
+      "scenario": "Relaxed config fails without a covering exception",
+      "acceptance_tests": ["scripts/tests/test_module_boundaries_acceptance.py::test_exp6_relaxed_config_needs_exception"]
+    },
+    {
+      "id": "EXP-7",
+      "behavior": "Production modules neither import scripts nor modify sys.path",
+      "spec": "openspec/specs/module-boundary-gate/spec.md",
+      "scenario": "Production modules cannot import scripts",
+      "acceptance_tests": ["scripts/tests/test_module_boundaries_acceptance.py::test_exp7_production_modules_cannot_import_scripts"]
+    },
+    {
+      "id": "EXP-8",
+      "behavior": "jira_history references the scope config by string without a new migration",
+      "spec": "openspec/specs/module-boundary-gate/spec.md",
+      "scenario": "Scope config foreign keys use a string reference",
+      "acceptance_tests": ["scripts/tests/test_module_boundaries_acceptance.py::test_exp8_scope_config_foreign_keys_use_string_reference"]
+    },
+    {
+      "id": "EXP-9",
+      "behavior": "The repository passes its own gate and the committed baseline never grows",
+      "spec": "openspec/specs/module-boundary-gate/spec.md",
+      "scenario": "Repository passes its gate and baseline never grows",
+      "acceptance_tests": ["scripts/tests/test_module_boundaries_acceptance.py::test_exp9_repository_passes_gate_and_baseline_never_grows"]
+    },
+    {
+      "id": "EXP-10",
+      "behavior": "No ui_web entry and no bug_metrics api import of downstream models remains in baseline or exceptions",
+      "spec": "openspec/specs/module-boundary-gate/spec.md",
+      "scenario": "Cleared module edges stay cleared",
+      "acceptance_tests": ["scripts/tests/test_module_boundaries_acceptance.py::test_exp10_cleared_module_edges_stay_cleared"]
+    }
+  ]
+}

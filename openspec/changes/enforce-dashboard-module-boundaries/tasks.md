@@ -1,0 +1,74 @@
+# Tasks
+
+验收例与测试 id 见 `feature_list.json`，验收测试在 `scripts/tests/test_module_boundaries_acceptance.py`。
+每个编号任务是一个里程碑，对应一个绿提交；提交尾注为 `OpenSpec-Change: enforce-dashboard-module-boundaries`。
+
+下文的命令约定（`$PY` 为 `docs/development/reporting-delivery.md` 指定的解释器）：
+
+- 验收：`& $PY -I scripts/validation/run_report_authoring_tests.py scripts/tests/test_module_boundaries_acceptance.py
+  -q --tb=short -p no:cacheprovider -o asyncio_default_fixture_loop_scope=function -o xfail_strict=true
+  --junitxml=<junit.xml>`，再运行 `& $PY scripts/compute_done.py openspec/changes/enforce-dashboard-module-boundaries/feature_list.json <junit.xml>`；
+- 门禁：先 `git fetch origin`，再运行 `& $PY -I scripts/check_module_boundaries.py --root . --gate --output <new.json>`；
+- 收尾检查：`npx --no-install openspec validate enforce-dashboard-module-boundaries --strict`、
+  `& $PY scripts/check_file_size_limits.py --include-untracked`、`& $PY scripts/check_diff_whitespace.py --include-untracked`。
+
+修复违规的提交同时用 `--write-baseline`（文件搬迁时加 `--rename`）收缩基线，因为 `stale_baseline` 也会让门禁失败。
+
+## 1. M1 门禁与 ratchet
+
+- [ ] 1.1 先写聚焦测试 `scripts/tests/test_check_module_boundaries.py`，覆盖配置校验、glob、归属、导入解析与报告排序；
+  再按 D1–D8 实现 `scripts/check_module_boundaries.py`，单文件不超过 400 行，必要时拆出 `scripts/module_boundaries_support.py`。
+  删除 EXP-1..EXP-6 的 xfail 标记。验证：聚焦测试；验收命令中 EXP-1..EXP-6 通过，`compute_done` 报告 6/10。
+- [ ] 1.2 新增 `.github/module-boundaries.json`（D2、D3）、`[]` 的 `.github/module-boundaries.exceptions.json` 与
+  `.github/CODEOWNERS`；用 `--write-baseline` 首次生成 `.github/module-boundaries.baseline.json`，提交说明写明实际条数及其与
+  原型 123 条的差异（D4）。`AI_CONTRACT.md` §2、§4 按 D9 末尾"AI_CONTRACT 措辞"一段更新，`.github/ai-governance/repo-context.md` 同步。
+  删除 EXP-9 的 xfail 标记。验证：门禁以 `--base-ref HEAD` 对真实仓库退出 0；验收中 EXP-9 通过，`compute_done` 报告 7/10。
+
+## 2. M2 去掉 scripts 依赖与 DK2
+
+- [ ] 2.1 DK2（D10）：`jira_history/models.py` 改用字符串外键并删除 `bug_metrics` 导入，收缩基线。删除 EXP-8 的 xfail 标记。
+  验证：jira_history 与 bug_metrics 的聚焦测试；门禁；验收中 EXP-8 通过，`compute_done` 报告 8/10。
+- [ ] 2.2 Grafana（D9）：6 个模块 `git mv` 到 `bug_metrics/app/domain/grafana/` 并改为包内导入；删除
+  `ai_dashboard_composition_rules.py` 的 `sys.path` 改写；`main()` 移到 `scripts/render_grafana_dashboard.py`；同步更新
+  `bug_metrics/tests/test_grafana_*.py`、引用它们的脚本、`ops/grafana/README.md` 与 `openspec/docs/backlog/chart-spec-catalog.md`。
+  验证：bug_metrics 的 Grafana 测试与相关脚本测试；门禁。
+- [ ] 2.3 service_lifecycle_engine（D9）：`git mv scripts/service_lifecycle_engine service_lifecycle_engine`；删除
+  `controlled_stop.py:11-15`，新增 `scripts/stop_owned_process.py`；按 D9 更新导入、`stop_command`、路径测试、
+  `windows-close-dag.json` 与现行文档；新增分组和两条 `config_relaxed` 例外。删除 EXP-7 的 xfail 标记。
+  验证：`scripts/tests/test_service_lifecycle_*.py`、launcher 测试，以及 ui_web、ai_host、PM 中引用该引擎的测试；门禁；
+  验收中 EXP-7 通过，`compute_done` 报告 9/10。
+
+## 3. M3 ui_web 与 bug_metrics 的 models 导入
+
+按 D11 分批：每批只在目标模块的 `app/api/` 增加公开名字，不改变行为，然后改 ui_web 的导入并收缩基线。
+每批验证：目标模块与 ui_web 的聚焦测试；门禁；基线中 ui_web 指向该目标模块的条目为 0。
+
+- [ ] 3.1 ui_web→tasks
+- [ ] 3.2 ui_web→project_management
+- [ ] 3.3 ui_web→forecast
+- [ ] 3.4 ui_web→pull_requests
+- [ ] 3.5 ui_web→velocity
+- [ ] 3.6 ui_web→bug_metrics；之后基线不含 path 以 `ui_web/` 开头的条目
+- [ ] 3.7 删除影响计数端口（D12）：去掉 `provider_profile_config.py:8` 与 `scope_config.py:7`。删除 EXP-10 的 xfail 标记。
+  验证：bug_metrics、provider_sync 与 jira_sync 的聚焦测试，删除影响的字段与计数不变；门禁；
+  验收中 EXP-10 通过，`compute_done` 报告 10/10。
+
+## 4. M4 ai_host→PM（须 owner 释放）
+
+- [ ] 4.1 owner 释放后，先补验收例并重新通过 Checkpoint 1；再经 PM 的 `app/api/` 暴露 ai_host 所需的能力，去掉 r21 §12.4
+  列出的 8 条。验证：ai_host 与 PM 的聚焦测试；门禁。到关闭时仍未释放的，把本组移到后续变更。
+
+## Now / Next / Blockers
+Now: Start 已提交；EXP-1..EXP-10 均为 xfail
+Next: Checkpoint 1 批准后执行 1.1
+Blockers: Checkpoint 1 须 owner 本人批准
+Assumptions: D9 的落点、D11 的分批与 D12 的方向反转由评审代 owner 拟定，须在 Checkpoint 1 确认
+Files: openspec/changes/enforce-dashboard-module-boundaries/**、scripts/tests/test_module_boundaries_acceptance.py
+
+## Decisions
+
+## Workflow follow-up
+
+- 人工验收前，请另一厂商的模型评审 spec delta、diff 与测试结果，只报阻断项。
+- Checkpoint 2：owner 人工验收，同时确认 M4 的处置。
+- 验收后 7 天内运行 `openspec archive enforce-dashboard-module-boundaries --yes`。
