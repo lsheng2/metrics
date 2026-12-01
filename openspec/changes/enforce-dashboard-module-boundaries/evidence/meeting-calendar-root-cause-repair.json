@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-02",
+  "scope": "Meeting restoration, immutable archive publication, read consistency and failure classification",
+  "status": "windows_functional_validation_pass",
+  "historical_incident_unique_trigger": "not established because the original request method/body/error code were not retained",
+  "implementation_roots_reproduced": [
+    {
+      "owner": "project_management/storage/paths.py:write_bytes",
+      "cause": "Link-then-unlink immutable publication creates a valid target with two hardlinks, which the safe reader rejects; failed cleanup can leave successful output unreadable",
+      "repair": "Existing immutable byte/conflict contract now uses atomic no-replace publication without additional hardlinks",
+      "red": ["atomic-publication-red.xml", "publication-http-red.xml"],
+      "green": ["atomic-publication-green.xml", "publication-http-green.xml"]
+    },
+    {
+      "owner": "project_management/storage/paths.py and report_preparations.py",
+      "cause": "Physical I/O availability was either wrapped as artifact corruption or escaped as raw OSError",
+      "repair": "Canonical archive I/O boundary and availability propagation to existing service mappers",
+      "red": ["storage-io-red.xml", "storage-write-red.xml", "filesystem-http-red.xml", "io-entrypoints-red.xml"],
+      "green": ["io-boundary-green.xml"]
+    },
+    {
+      "owner": "project_management/services/report_meetings.py:read",
+      "cause": "Old skipped journal state combined with newly restored/prepared occupancy was labeled corruption",
+      "repair": "Recheck the existing immutable journal revision/hash and return a revision conflict for mixed generations",
+      "red": ["calendar-snapshot-red.xml"],
+      "green": ["calendar-snapshot-green.xml"]
+    },
+    {
+      "owner": "project_management/services/report_meeting_occupancy.py",
+      "cause": "An allocated initial draft directory was read as a published draft before current.json existed",
+      "repair": "Full validation remains for published drafts; validated pending creation intents only reserve occupancy",
+      "red": ["draft-lifecycle-red-v2.xml", "retained-draft-intent-red.xml"],
+      "green": ["draft-lifecycle-green.xml"]
+    },
+    {
+      "owner": "ui_web/views/report_meetings.py:post",
+      "cause": "Full projection reads blocked valid restore commands before canonical command admission",
+      "repair": "POST builds lightweight authorized form context; the original service owns identity, lock, audit, CAS, replay and skip admission",
+      "red": ["command-authority-red.xml"],
+      "green": ["command-authority-green.xml"]
+    }
+  ],
+  "preserved_invariants": [
+    "No changed stored formats, migrations or public app/api signatures",
+    "No weaker hardlink, symlink, reparse or ownership checks",
+    "Immutable same-byte replay and concurrent-winner no-overwrite semantics",
+    "Root writer lock, audited meeting chain, policy/revision CAS and exact-command replay",
+    "Ten-second archive read budget and existing browser operation deadlines",
+    "No automatic request retries, new persistent index/cache, real provider/model calls or 8017 access",
+    "No automatic deletion or repair of suspicious historical artifacts"
+  ],
+  "source": {
+    "base_commit": "675bef720b2782dd6497e58d8b53c0f114a51062",
+    "qualification_snapshot": "frozen working-tree patch captured before both full suites",
+    "frozen_at": "2026-12-02T00:43:31+08:00",
+    "fingerprint_file": "source-fingerprint.json",
+    "fingerprint_sha256": "708CFC711A2E68EC4B0A0DA1DB41EF670D545BF5D6A940A685B2C7ED5B1100D5",
+    "sha256": {
+      "project_management/out/report_meetings.py": "B5863871A4C2070491F1469E7B803306A067CFEE426F02CFF020FC1D50B39102",
+      "project_management/services/report_continuity.py": "72E9A83C4F3D20D04AECCB941A229281A9D24D45ABC4DA8708B5657F7C2664E0",
+      "project_management/services/report_meeting_occupancy.py": "F83AC6353159D6EDFDB31E96C69FFBD90FE526041CCBC8CE19E208FD471EF3B7",
+      "project_management/services/report_meetings.py": "CDF73D2EDCBCD648D87953643F485B0F682B650DFC3C3DBA6F0D39DB0CEFBAE3",
+      "project_management/storage/atomic_publish.py": "85E173C451B26399BC451FEF2C0BB0D19E2315FC9C73439BFC195378D9E722BD",
+      "project_management/storage/paths.py": "6A70F579BA1E2843109EA438F2ACDA73178933B23FB60C295E8D4B9DEBFCC9F4",
+      "project_management/storage/report_drafts.py": "23ABD70002A7425C0D7912FC3B1E7717518D332534EE80D8E6D9FFF6E42D1C0F",
+      "project_management/storage/report_preparations.py": "90BDC611CFA93C24C1F5BF1ACB031913E37763C04A4FA6FDDEA43B63765F35A0",
+      "project_management/tests/test_atomic_publish.py": "BF999C74B538C33AED2862A5AFE50934FEEF5BC770532DD77265A891254F11FA",
+      "project_management/tests/test_report_meetings.py": "76B2FEDBB7AC35E74AEE0D7BE2E74F557F85B1BFAF7AE895F4DC4ADCB9C1970E",
+      "project_management/tests/test_report_storage_failures.py": "C9C070C74A95E2605408AE3439238BB8359CF3E5A2A5CCC94BB0E2DFB37A8971",
+      "ui_web/facades/report_meetings.py": "DF34BA19D59E213224C1F9CBA5328EFD3746EF22C607F95856BBFF7411E3BACD",
+      "ui_web/tests/test_report_meeting_browser.py": "74394676A605A8C1A1B86A8B77ABD7C600314D4CD7A51CA16D3C0B6AD2D3CAF6",
+      "ui_web/tests/test_report_meeting_views.py": "B79B167DCA1D716724801A799405BE3319D5E7CDE140645E6501979BC512A33D",
+      "ui_web/views/report_meetings.py": "A7F6EC6608EB72A639EFFD76051C84E72C895DCF3481ADE76C05D70B5AF9A9A6"
+    }
+  },
+  "environment": {
+    "interpreter": "D:/AIGC/d11-1128/venv/Scripts/python.exe",
+    "entrypoint": "-I scripts/validation/run_report_authoring_tests.py",
+    "python": "3.13.7",
+    "django": "6.0.7",
+    "pytest": "9.2.0",
+    "node": "26.13.1",
+    "browser_channel": "chrome",
+    "native_platform": "Windows",
+    "linux": "portable ABI/source checks only; no native qualification"
+  },
+  "evidence_root": "C:/Users/lsheng2/AppData/Local/Temp/meeting-root-cause-20261201-2254",
+  "full_suites": [
+    {
+      "selector": "project_management/tests",
+      "file": "pm-full.xml",
+      "sha256": "85A5AC02050B2A90A6403CA57D033050612E0AFBE41957897BDE830158DC2C71",
+      "summary": "1013 passed in 4507.91s (1:15:07)",
+      "unique_cases": 1013,
+      "xml_header_tests": 1175,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "exit_code": 0,
+      "outer_timeout_seconds": 7200
+    },
+    {
+      "selector": "All 43 ui_web/tests/test_project_*.py and test_report_*.py files, sorted, no deselection",
+      "file": "ui-full.xml",
+      "sha256": "EE0728948BB8F6D6CEDF9C385554AC25D4181C4B5E3A2A210E1DED5AB299CDD4",
+      "summary": "239 passed in 1666.75s (0:27:46)",
+      "unique_cases": 239,
+      "xml_header_tests": 266,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "exit_code": 0,
+      "outer_timeout_seconds": 3600
+    }
+  ],
+  "counting": {
+    "rule": "Count unique classname::name testcase elements, verified against collection and pytest summary; never add overlapping focused runs",
+    "framework_observation": "Installed pytest counts successful unittest subTest call reports in the XML header while retaining one testcase element for the parent method",
+    "discriminator": "junit-subtest-accounting.xml: one selected method with four subTests, pytest 1 passed, one testcase element, XML header tests=5",
+    "discriminator_sha256": "5997E9656B98C3C9089F5AF50DA9ED07AB0A81728A59CEAEF90397B0136CDD2F",
+    "raw_xml_rewritten": false
+  },
+  "additional_checks": {
+    "focused": {"file": "meeting-root-focused.xml", "passed": 57, "sha256": "A5D13170EB7602BE03097C1F1B53B3BA9300E772D26104C9F5A1A4C0C487C850"},
+    "browser_slice": {"file": "browser-final-slice.xml", "passed": 3, "sha256": "50830F981A4849305214D48466E258F8A682A43FDB8670E3D301A9645EC51C3A"},
+    "f17_acceptance": {"file": "f17-frozen-acceptance.xml", "passed": 10, "sha256": "E41C884E5E7BC730F68C1584928C7EE5B74EB55AE0DF5F967AF0DAB5D954F63D", "compute_done": "10/10 features done"},
+    "browser_qa": {"file": "qa-browser/report.json", "checks": 4, "failed": 0, "warnings": 0, "sha256": "6FDDD5C42278747FD65BAC91BD7E5101C310F5A0D368F92986EF83E896337F39"},
+    "browser_qa_fixture": {"file": "qa-browser-fixture.xml", "passed": 1, "sha256": "0C4C5B1BFB6079CC6DCEE1F78E19B62D835F3EE806A37E501DEB4D0CAD69C6EB"},
+    "npm_check": "Assets/editor vendor/CSS passed; contrast 152 pairs, zero failures/warnings",
+    "django": "Isolated no-dotenv check: no issues, zero silenced",
+    "module_gate": {"file": "frozen-origin-boundaries.json", "checked": 1338, "baseline": 65, "problems": 0, "fetch_completed": true},
+    "runtime_gate": {"file": "frozen-runtime-boundaries.json", "checked": 1338, "violations": 0},
+    "frozen_f17_contract": "Acceptance assertions, feature_list, boundary configuration, baseline and exceptions were not changed"
+  },
+  "independent_source_review": {
+    "state": "review-state.json",
+    "state_sha256": "209E4FBD9E3B3AFA69EF459A8681D16EA3CE6874BE8E8FB38D7DFE8D457CE69A",
+    "transcript": "review-r1.txt",
+    "transcript_sha256": "F3AC505881EF744896459D3D01FF8D46523467EB23D5360C37C126EC630A0599",
+    "agent_id": "01a23283-b593-7d21-9bf3-a4448e74d24e",
+    "model": "gpt-5.5",
+    "reasoning_effort": "xhigh",
+    "provider_note": "Provider-qualified Azure display name is not selectable in this host; actual model is recorded, not cross-vendor certification",
+    "clean_passes": 1,
+    "review_events": 1,
+    "fail_events": 0,
+    "unique_findings": 0,
+    "p0": 0,
+    "p1": 0,
+    "p2": 0,
+    "p3": 0,
+    "reviewer_tests": "32 passed in 5.33s; overlaps PM coverage",
+    "scope": "Frozen source and focused proof; full suites completed afterward without code/test changes"
+  },
+  "cleanup": {
+    "pm_and_ui": "Normal exit 0, no timeout/forced termination; owned parent PIDs no longer present",
+    "qa": "Normal exit 0; owned port 5996 had zero remaining listeners",
+    "source_hashes": "All 15 frozen code/test hashes rechecked after both full suites"
+  },
+  "retained_history": [
+    "Original uninstrumented m32-ui-full.xml remains unchanged",
+    "Earlier classification-only meeting-calendar-400-diagnosis.json is historical, not this follow-up's qualification",
+    "draft-lifecycle-red.xml is an initial fixture-attribute failure, not a product reproduction; corrected red is draft-lifecycle-red-v2.xml",
+    "All RED, fixture-failure and subsequent GREEN files remain separately named"
+  ],
+  "not_claimed": [
+    "Unique reconstruction of the original uninstrumented request",
+    "Linux native qualification or performance certification",
+    "Real provider/model execution, production migration or 8017 validation",
+    "Automatic repair of already suspicious on-disk data",
+    "F17 M4 release, cross-vendor review, human Checkpoint 2 or archive"
+  ]
+}

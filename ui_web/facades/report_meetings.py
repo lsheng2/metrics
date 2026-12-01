@@ -10,7 +10,7 @@ from ui_web.report_meeting_forms import MeetingChangeForm, MeetingQueryForm
 
 
 class ProjectReportMeetingsFacadeMixin:
-    def meeting_context(self, actor, project_id, stage_id, *, data=None, change_form=None):
+    def meeting_context(self, actor, project_id, stage_id, *, data=None, change_form=None, include_calendar=True):
         detail, stage = self._project_stage(actor, project_id, stage_id)
         series = self._series_page(actor, project_id, stage_id)
         choices = tuple((item.series_id, item.name) for item in series.items)
@@ -21,7 +21,8 @@ class ProjectReportMeetingsFacadeMixin:
         )
         calendar = None
         problem = None
-        if selected and query.is_valid():
+        valid_interval = selected is not None and query.is_valid()
+        if include_calendar and valid_interval:
             try:
                 calendar = self.meeting_service().read(actor, project_id, stage_id, **query.interval())
             except report_api.ReportError as error:
@@ -35,7 +36,7 @@ class ProjectReportMeetingsFacadeMixin:
             })
         labels = {'unrecorded': _('Unrecorded'), 'skipped': _('Skipped'), 'occupied': _('Existing report work')}
         refresh = reverse('ui_web:report_meetings', kwargs={'project_id': project_id, 'stage_id': stage_id})
-        if calendar is not None:
+        if valid_interval:
             refresh += '?' + urlencode(query.interval())
         return {
             'detail': detail, 'stage': stage, 'meeting_query_form': query,

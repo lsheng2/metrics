@@ -64,16 +64,19 @@
   列出的 8 条。验证：ai_host 与 PM 的聚焦测试；门禁。到关闭时仍未释放的，把本组移到后续变更。
 
 ## Now / Next / Blockers
-Now: 3.7 完成实现与验证；分配的 3.2–3.7 均完成，EXP-1..EXP-10 全绿。D12 由数据 owner 注册删除计数，基线 67→65；ui_web 条目和指定的两条下游 models 条目均为 0，例外仍为 `[]`。3.6 的 `fcd2023` 已快进推送并核实远端。
-Next: 本项快进推送并核实远端后停止实现，将 Close 材料交 owner；不执行 M4、外部评审或归档。
-Blockers: 分配的 M3 实现无阻断；M4、跨厂商评审、Checkpoint 2 与归档仍由 owner 释放。3.2 首轮会议恢复 400 的未解释风险保留在原提交与 Close follow-up。
-真实计数字段/隔离先确认不变，缺注册测试先红后绿；最终 bug_metrics/provider_sync/jira_sync/PM 入口和 UI 定向回归 `281 passed in 89.82s`，无 skip/deselect。覆盖无查询且可重复的 ready 注册、错误注册不覆盖原函数、缺失/不完整/负数/布尔计数拒绝预览与删除。
-最终验收 `10 passed in 43.99s`；compute_done 为 `10/10 features done`，退出 0；边界工具单元回归 `55 passed in 31.79s`。EXP-10 先出现 XPASS(strict)，随后仅删除其 xfail 标记，冻结断言和 feature_list 未改。
-HEAD 与 fetch 后 origin/main 两遍门禁均 checked 1335、violations 65、problems 0；runtime 边界门禁 checked 1335、violations 0；隔离 Django check 与 npm check（152 项对比度，0 失败/警告）通过。
-Assumptions: 不访问真实来源、模型或 8017，不改变输出字段、依赖版本、共享夹具或数据库模型。PM/报告全量证据绑定 3.2 的 `4fa69f8`；本项新增启动注册由 CLI、Django check、PM 入口及 UI 定向集合验证，不将旧全集结果冒充本次重跑。
-Docs impact: architecture/api；现行指南 `docs/development/module-boundaries.md` 记录公开值入口、计数 owner、启动注册、失败关闭和门禁操作，repo-context 已链接。无 supersession；spec 待 owner Close/归档。
-解释器：`D:/AIGC/d11-1128/venv/Scripts/python.exe`；入口：`-I scripts/validation/run_report_authoring_tests.py`；证据目录：`C:/Users/lsheng2/AppData/Local/Temp/f17-m3-finish-20261201-184903-912/`，本项为 `m37-*`。原失败证据保留不变。
-Files: 三个计数 API、两个 AppConfig、两个 bug_metrics 调用方、两组回归、EXP-10 标记、边界基线、现行指南及其索引、本台账。
+Now: 分配的 3.2–3.7 已完成并发布到 `675bef7`；后续会议恢复修复已完成实现及冻结源码的 Windows 全集验证。
+Next: 交付本次绿色修复与回执，按 owner 同意的流程合入主线；F17 Close、M4 和归档仍等待 owner。
+Blockers: 本次修复无已知阻断；原始单次 400 缺少方法/响应/底层错误码，不能唯一回溯其触发原因；Linux 未做原生资格验证。
+修复：无覆盖不可变发布、统一 I/O 异常边界、审计版本读后检查、创建中草稿保留记录、POST 命令与 GET 查询分离；不放宽安全、CAS、限额或超时。
+当前全集：PM `1013 passed in 4507.91s`，原 43 文件 UI `239 passed in 1666.75s`；退出 0，实际用例无 fail/error/skip/deselect。
+计数按唯一 `classname::name` 与 pytest 汇总核对；pytest 的成功 subTest 会增大 XML 顶层计数，原 XML 未改写，也不叠加定向用例。
+冻结 F17 验收 `10 passed in 45.59s`，compute_done `10/10 features done`；验收断言、feature_list、边界配置/基线/例外均未修改。
+独立源码评审 1/1 PASS，P0–P3=0，reviewer 自跑 32 项；属于同模型独立上下文，不冒充跨厂商评审或人工验收。
+门禁：module checked 1338、baseline 65、problems 0；runtime violations 0；Django check、npm check 及 4 项明暗/桌面/手机 QA 通过。
+Assumptions: 不访问真实来源、模型或 8017，不改变持久格式、公共 app/api 签名、依赖版本或数据库模型；不自动修复可疑历史文件。
+Docs impact: architecture/operations/user；`docs/development/report-meeting-diagnostics.md` 和现行报告指南已同步，旧分类修复回执保留为历史。
+解释器：`D:/AIGC/d11-1128/venv/Scripts/python.exe`；no-dotenv 入口不变；证据目录：`C:/Users/lsheng2/AppData/Local/Temp/meeting-root-cause-20261201-2254/`。
+回执：`evidence/meeting-calendar-root-cause-repair.json`；15 个代码/测试哈希在两套全集结束后再次一致，验证进程正常退出。
 
 ## Decisions
 
@@ -91,6 +94,12 @@ Files: 三个计数 API、两个 AppConfig、两个 bug_metrics 调用方、两�
 
 - PM 中本轮公开的展示辅助逻辑后续迁入 ui_web，按 3.2 的 owner 裁决作为后续变更处理，不在本次 F17 实现。
 - Close 材料保留 3.2 UI 首轮停会恢复 HTTP 400 的原始失败；单项、顺序与同集合复验通过不构成根因解释或修复声明。
+- 2026-12-01 owner 另行要求深挖该 400；R0 定向复现确认连续性服务把归档读取不可用误报为产物损坏。
+  当前分类、POST/重定向 GET 区分与证据边界见[会议日历排障](../../../docs/development/report-meeting-diagnostics.md)。
+  首次现场缺少响应体和底层错误码，仍不能把历史失败唯一归因为超时；不据本修复关闭 F17 的人工门禁。
+- 2026-12-02 续查：owner 同意继续定位并采用职责层修复、独立只读评审；已复现硬链接发布与安全读取冲突、
+  审计/占用混合版本、创建中草稿误读及内层 I/O 误分类。当前补丁保持格式、权限、CAS、限额与超时，
+  定向红绿证据在 `meeting-root-cause-20261201-2254`；冻结后的全集与源码评审已通过，主线合入见后续提交/交付记录。
 - 人工验收前，请另一厂商的模型评审 spec delta、diff 与测试结果，只报阻断项。
 - Checkpoint 2：owner 人工验收，同时确认 M4 的处置。
 - 验收后 7 天内运行 `openspec archive enforce-dashboard-module-boundaries --yes`。

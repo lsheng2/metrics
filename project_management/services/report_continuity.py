@@ -393,6 +393,8 @@ class ReportContinuityService:
             return ReportError('REPORT_LIMIT')
         if code in {'ARCHIVE_CAPTURE_CONFLICT', 'ARCHIVE_CHAIN_CONFLICT'}:
             return ReportError('REPORT_REVISION_CONFLICT')
-        if code in {'ARCHIVE_RAW_PAGE_MISSING', 'ARCHIVE_MANIFEST_INVALID', 'ARCHIVE_STORAGE_UNAVAILABLE', 'UNSAFE_PATH'}:
+        if code in {'ARCHIVE_STORAGE_UNAVAILABLE', 'ARCHIVE_READ_UNSUPPORTED'}:
+            return ReportError('REPORT_STORAGE_UNAVAILABLE')
+        if code in {'ARCHIVE_RAW_PAGE_MISSING', 'ARCHIVE_MANIFEST_INVALID', 'UNSAFE_PATH'}:
             return ReportError('REPORT_ARTIFACT_INVALID')
         return ReportError('REPORT_INVALID')

@@ -20,3 +20,11 @@ def read_meeting_history(series, identity):
         records.append(payload)
         previous = row.payload_hash
     return tuple(records), len(records), previous
+
+
+def require_meeting_history_unchanged(series, revision, revision_hash):
+    current = (ReportMeetingChange.objects.filter(series=series).order_by('-revision')
+               .values_list('revision', 'payload_hash').first())
+    expected = None if revision == 0 else (revision, revision_hash)
+    if current != expected:
+        raise ReportError('REPORT_MEETING_REVISION_CONFLICT')

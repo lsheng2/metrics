@@ -1,3 +1,4 @@
+from contextlib import contextmanager
 import hashlib
 import ntpath
 import os
@@ -7,9 +8,18 @@ import stat
 import uuid
 
 from project_management.app.domain.captures import ArchiveError
+from project_management.storage.atomic_publish import publish_immutable
 
 
 JSON_READ_LIMIT = 16 * 1024 * 1024
+
+
+@contextmanager
+def archive_io_errors():
+    try:
+        yield
+    except OSError:
+        raise ArchiveError('ARCHIVE_STORAGE_UNAVAILABLE') from None
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -37,6 +47,7 @@ def safe_relative_path(relative: str) -> tuple[str, ...]:
     return parts
 
 
+@archive_io_errors()
 def controlled_path(root: Path, relative: str) -> Path:
     root = Path(root).absolute()
     if root.drive.startswith('\\\\') or '..' in root.parts:
@@ -48,8 +59,6 @@ def controlled_path(root: Path, relative: str) -> Path:
             info = ancestor.lstat()
         except FileNotFoundError:
             continue
-        except OSError:
-            raise ArchiveError('ARCHIVE_STORAGE_UNAVAILABLE') from None
         if (not stat.S_ISDIR(info.st_mode) or stat.S_ISLNK(info.st_mode)
                 or getattr(info, 'st_file_attributes', 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT):
             raise ArchiveError('UNSAFE_PATH')
@@ -63,6 +72,7 @@ def controlled_path(root: Path, relative: str) -> Path:
     return target
 
 
+@archive_io_errors()
 def read_bytes(root: Path, relative: str, *, limit: int = JSON_READ_LIMIT) -> bytes:
     path = controlled_path(root, relative)
     try:
@@ -76,13 +86,12 @@ def read_bytes(root: Path, relative: str, *, limit: int = JSON_READ_LIMIT) -> by
             data = stream.read(limit + 1)
     except FileNotFoundError:
         raise ArchiveError('ARCHIVE_RAW_PAGE_MISSING') from None
-    except OSError:
-        raise ArchiveError('ARCHIVE_STORAGE_UNAVAILABLE') from None
     if len(data) > limit or len(data) != before.st_size:
         raise ArchiveError('ARCHIVE_MANIFEST_INVALID')
     return data
 
 
+@archive_io_errors()
 def write_bytes(root: Path, relative: str, data: bytes, *, immutable: bool = False, conflict_code: str = 'ARCHIVE_CAPTURE_CONFLICT') -> None:
     if type(data) is not bytes:
         raise ArchiveError('ARCHIVE_MANIFEST_INVALID')
@@ -102,16 +111,12 @@ def write_bytes(root: Path, relative: str, data: bytes, *, immutable: bool = Fal
         controlled_path(root, temporary.relative_to(root).as_posix())
         if immutable:
             try:
-                os.link(temporary, path)
+                publish_immutable(temporary, path)
             except FileExistsError:
                 if read_bytes(root, relative, limit=max(len(data), JSON_READ_LIMIT)) != data:
                     raise ArchiveError(conflict_code) from None
         else:
             os.replace(temporary, path)
-    except ArchiveError:
-        raise
-    except OSError:
-        raise ArchiveError('ARCHIVE_STORAGE_UNAVAILABLE') from None
     finally:
         try:
             if temporary.exists():
@@ -120,6 +125,7 @@ def write_bytes(root: Path, relative: str, data: bytes, *, immutable: bool = Fal
             pass
 
 
+@archive_io_errors()
 def tree_usage(root: Path) -> tuple[int, int]:
     root = root.absolute()
     inspect_components(root)
@@ -127,25 +133,23 @@ def tree_usage(root: Path) -> tuple[int, int]:
         return 0, 0
     total_bytes = 0
     total_files = 0
-    try:
-        for path in root.rglob('*'):
-            info = path.lstat()
-            if path.is_symlink() or getattr(info, 'st_file_attributes', 0) & getattr(stat, 'FILE_ATTRIBUTE_REPARSE_POINT', 0):
+    for path in root.rglob('*'):
+        info = path.lstat()
+        if path.is_symlink() or getattr(info, 'st_file_attributes', 0) & getattr(stat, 'FILE_ATTRIBUTE_REPARSE_POINT', 0):
+            raise ArchiveError('UNSAFE_PATH')
+        if stat.S_ISREG(info.st_mode):
+            if info.st_nlink > 1:
                 raise ArchiveError('UNSAFE_PATH')
-            if stat.S_ISREG(info.st_mode):
-                if info.st_nlink > 1:
-                    raise ArchiveError('UNSAFE_PATH')
-                total_files += 1
-                if total_files > 1000000:
-                    raise ArchiveError('ARCHIVE_QUOTA_EXCEEDED')
-                total_bytes += info.st_size
-            elif not stat.S_ISDIR(info.st_mode):
-                raise ArchiveError('UNSAFE_PATH')
-    except OSError:
-        raise ArchiveError('ARCHIVE_STORAGE_UNAVAILABLE') from None
+            total_files += 1
+            if total_files > 1000000:
+                raise ArchiveError('ARCHIVE_QUOTA_EXCEEDED')
+            total_bytes += info.st_size
+        elif not stat.S_ISDIR(info.st_mode):
+            raise ArchiveError('UNSAFE_PATH')
     return total_bytes, total_files
 
 
+@archive_io_errors()
 def ensure_empty_or_identity_root(root: Path) -> None:
     ensure_configured_archive_root(root)
     resolved = root.resolve()
@@ -158,6 +162,7 @@ def ensure_empty_or_identity_root(root: Path) -> None:
             raise ArchiveError('ARCHIVE_IDENTITY_MISMATCH')
 
 
+@archive_io_errors()
 def ensure_configured_archive_root(root: Path) -> None:
     root = Path(root)
     if not root.is_absolute():
@@ -168,8 +173,6 @@ def ensure_configured_archive_root(root: Path) -> None:
         root_info = root.lstat()
     except FileNotFoundError:
         raise ArchiveError('ARCHIVE_ROOT_UNCONFIGURED') from None
-    except OSError:
-        raise ArchiveError('ARCHIVE_STORAGE_UNAVAILABLE') from None
     if root.is_symlink() or not stat.S_ISDIR(root_info.st_mode):
         raise ArchiveError('ARCHIVE_CONFIG_INVALID')
     resolved = root.resolve()
@@ -207,6 +210,7 @@ def _reserved(part: str) -> bool:
     return bool(checker(part)) if checker is not None else False
 
 
+@archive_io_errors()
 def inspect_components(path):
     path = Path(path)
     if not path.is_absolute() or path.drive.startswith('\\\\') or '..' in path.parts:
@@ -216,10 +220,11 @@ def inspect_components(path):
             info = current.lstat()
         except FileNotFoundError:
             continue
-        if current.is_symlink() or getattr(info, 'st_file_attributes', 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+        if stat.S_ISLNK(info.st_mode) or getattr(info, 'st_file_attributes', 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT:
             raise ArchiveError('UNSAFE_PATH')
 
 
+@archive_io_errors()
 def validate_directory(path):
     inspect_components(path)
     if not Path(path).is_dir():

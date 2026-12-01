@@ -181,6 +181,8 @@ class ReportPreparationStore:
         except ArchiveError as error:
             if error.code == 'ARCHIVE_RAW_PAGE_MISSING':
                 return None
+            if error.code in {'ARCHIVE_STORAGE_UNAVAILABLE', 'ARCHIVE_READ_UNSUPPORTED'}:
+                raise
             raise ReportError('REPORT_ARTIFACT_INVALID') from None
 
     def _write(self, path, payload, admitted):
@@ -190,6 +192,8 @@ class ReportPreparationStore:
         try:
             write_bytes(self.runtime, path, data, immutable=True, conflict_code='ARCHIVE_CAPTURE_CONFLICT')
         except ArchiveError as error:
+            if error.code in {'ARCHIVE_STORAGE_UNAVAILABLE', 'ARCHIVE_READ_UNSUPPORTED'}:
+                raise
             if error.code != 'ARCHIVE_CAPTURE_CONFLICT' or self._read(path) != admitted:
                 raise ReportError('REPORT_ARTIFACT_INVALID') from None
 
@@ -199,7 +203,9 @@ class ReportPreparationStore:
         admit(self.archive_root, self.repository.stage_root, root, self.archive_limits, GrowthEstimate(len(data) + 8192, 2))
         try:
             write_bytes(self.runtime, path, data, immutable=False)
-        except ArchiveError:
+        except ArchiveError as error:
+            if error.code in {'ARCHIVE_STORAGE_UNAVAILABLE', 'ARCHIVE_READ_UNSUPPORTED'}:
+                raise
             raise ReportError('REPORT_ARTIFACT_INVALID') from None
 
     def _repair_from_intent(self, command_id, request_hash, slot_id, intent):

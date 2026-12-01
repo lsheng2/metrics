@@ -42,9 +42,8 @@ class ReportMeetingsView(ReportAccessMixin, View):
             facade = self.facade_factory()
             context = facade.meeting_context(
                 actor, str(project_id), str(stage_id), data=data, change_form=form,
+                include_calendar=False,
             )
-            if context['meeting_problem'] is not None:
-                return self.failure(request, context['meeting_problem'], context)
             if not form.is_valid():
                 return self.failure(request, report_api.ReportError('REPORT_INVALID'), context)
             result = facade.change_meetings(actor, str(project_id), str(stage_id), form)

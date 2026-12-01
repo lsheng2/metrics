@@ -11,7 +11,7 @@ from project_management.app.domain.report_meetings import (
 )
 from project_management.models_report_series import ReportMeetingChange
 from project_management.out.orm_repository import storage_errors
-from project_management.out.report_meetings import read_meeting_history
+from project_management.out.report_meetings import read_meeting_history, require_meeting_history_unchanged
 from project_management.services.report_meeting_occupancy import occupied_meetings
 
 
@@ -35,6 +35,8 @@ class ReportMeetingService:
                     occupied = occupied_meetings(repository, self.archive, series_id, dates)
         except ArchiveError as error:
             raise self.continuity._report_error(error) from None
+        with storage_errors():
+            require_meeting_history_unchanged(series, revision, revision_hash)
         for day in days:
             if day.state == 'skipped' and day.local_date in occupied:
                 raise ReportError('REPORT_ARTIFACT_INVALID')

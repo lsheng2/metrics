@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-01",
+  "lane": "R0",
+  "scope": "Meeting calendar archive-availability classification and browser failure evidence",
+  "repair_status": "validated",
+  "historical_incident_cause": "not uniquely established",
+  "confirmed_defect": {
+    "owner": "project_management/services/report_continuity.py:ReportContinuityService._report_error",
+    "producer": "project_management/storage/archive_read_view.py:GitArchiveReadView._active",
+    "consumer": "ui_web/views/report_meetings.py:ReportMeetingsView.failure",
+    "before": "ARCHIVE_STORAGE_UNAVAILABLE became REPORT_ARTIFACT_INVALID, HTTP 400, retryable=false",
+    "after": "Archive storage unavailable or unsupported reads become REPORT_STORAGE_UNAVAILABLE, HTTP 503",
+    "unchanged": [
+      "Ten-second archive read budget and existing navigation deadlines",
+      "Artifact and audit-chain integrity refusal",
+      "Archive-root lock, transaction, command replay and revision/policy CAS",
+      "Immutable saved and published report bytes",
+      "No automatic retry or real provider/model access"
+    ]
+  },
+  "source": {
+    "worktree": "D:/AIGC/scrum_dashboard-f17",
+    "base_commit": "675bef720b2782dd6497e58d8b53c0f114a51062",
+    "state": "uncommitted repair over base_commit",
+    "code_and_test_sha256": {
+      "project_management/services/report_continuity.py": "72E9A83C4F3D20D04AECCB941A229281A9D24D45ABC4DA8708B5657F7C2664E0",
+      "project_management/tests/test_report_meetings.py": "EC3452F8FD6F408FC935A7ED75A4D557D62028C04E9E3360FC9158E013686006",
+      "ui_web/tests/test_report_meeting_views.py": "7EF62770BE4B71EC592CF185F00BD88ECEA443C4C801BA36302EB5BA6EC1521B",
+      "ui_web/tests/test_report_meeting_browser.py": "7522866DB9C11F3AFE0C0BF091561BF532AEE6C5CF0533A76E0BB3427DF9385B"
+    },
+    "reuse_boundary": "The 85-case suite used these production and selected-test bytes. Later edits only corrected the separate browser test and documentation. F17 acceptance inputs and scanner-owned production imports remained unchanged."
+  },
+  "environment": {
+    "interpreter": "D:/AIGC/d11-1128/venv/Scripts/python.exe",
+    "python": "3.13.7",
+    "django": "6.0.7",
+    "pytest": "9.2.0",
+    "platform": "Windows",
+    "browser_channel": "chrome",
+    "entrypoint": "-I scripts/validation/run_report_authoring_tests.py",
+    "pytest_arguments": [
+      "-q", "--tb=short", "-p", "no:cacheprovider",
+      "-o", "asyncio_default_fixture_loop_scope=function"
+    ]
+  },
+  "evidence_root": "C:/Users/lsheng2/AppData/Local/Temp/meeting-400-investigation-20261201-2154",
+  "retained_failures": [
+    {
+      "path": "C:/Users/lsheng2/AppData/Local/Temp/f17-m3-finish-20261201-184903-912/m32-ui-full.xml",
+      "sha256": "94113BE0A53770C01B1446474EB281F1C5C07690EA43A160165E5CFE0490A03D",
+      "summary": "1 failed, 217 passed in 1457.47s",
+      "interpretation": "Original meeting-route 400 and zero restored rows; response body, error code and request phase were not captured"
+    },
+    {
+      "file": "read-deadline-red.xml",
+      "sha256": "FCF4B3528D85BD1B28C94C73EF7FDADD41C4580B890EAB88C524B5B6F579D868",
+      "summary": "2 failed, 1 passed in 25.05s",
+      "interpretation": "Before repair, real read-view deadline exhaustion reproduced 400 in pre-restore POST and post-restore GET; corrupt-chain counterexample passed"
+    },
+    {
+      "file": "meeting-browser-final.xml",
+      "sha256": "A018E43838E3C84B0E0381B33072E9B2EBBCE74FD39C4297F839500C0F887473",
+      "summary": "1 failed, 2 passed in 191.65s",
+      "interpretation": "New diagnostic test called synchronous ORM inside Playwright's event-loop thread after correctly preserving HTTP 503; corrected to inspect the rendered revision"
+    }
+  ],
+  "verification": [
+    {
+      "file": "meeting-regression.xml",
+      "sha256": "9E855DE63CD4B5F70C298AA1D3FB0B703134354A5F852C773CF2EE2B92E9D414",
+      "summary": "85 passed in 269.90s",
+      "junit_seconds": 269.898,
+      "passed": 85,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "selectors": [
+        "project_management/tests/test_report_meetings.py",
+        "project_management/tests/test_report_meeting_contracts.py",
+        "project_management/tests/test_report_meeting_resumption.py",
+        "project_management/tests/test_archive_read_limits.py",
+        "project_management/tests/test_git_read_batch.py",
+        "project_management/tests/test_report_history_core.py",
+        "project_management/tests/test_report_history_seed.py",
+        "project_management/tests/test_report_history_core_review_regressions.py",
+        "ui_web/tests/test_report_meeting_views.py"
+      ]
+    },
+    {
+      "file": "meeting-browser-verified.xml",
+      "sha256": "8C5DC385E560C1D91B99696DEC5CC71DD8E7E44087C5EBAB256E6380A0DEE5D5",
+      "summary": "3 passed in 189.98s",
+      "junit_seconds": 189.984,
+      "passed": 3,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "selectors": ["ui_web/tests/test_report_meeting_browser.py"]
+    },
+    {
+      "file": "f17-acceptance.xml",
+      "sha256": "2A7D2B7CB16E34C885F0F3D14E288F2E7374D05E634F8C2F7C9B79A80C9D9E41",
+      "summary": "10 passed in 53.77s",
+      "junit_seconds": 53.501,
+      "passed": 10,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "selectors": ["scripts/tests/test_module_boundaries_acceptance.py"],
+      "extra_arguments": ["-o", "xfail_strict=true"],
+      "compute_done": "10/10 features done; exit 0"
+    }
+  ],
+  "checks": {
+    "django": "Isolated no-dotenv check: no issues, zero silenced",
+    "module_boundaries_head": {"file": "boundaries-head.json", "checked": 1335, "baseline": 65, "problems": 0},
+    "module_boundaries_origin": {"file": "boundaries-origin.json", "checked": 1335, "baseline": 65, "problems": 0, "fetch_completed": true},
+    "runtime_boundaries": {"file": "runtime-boundaries.json", "checked": 1335, "violations": 0},
+    "openspec": "enforce-dashboard-module-boundaries --strict: valid"
+  },
+  "publication": "No commit, mainline integration or push performed for this separate R0 follow-up",
+  "not_claimed": [
+    "A unique root cause for the original uninstrumented 400",
+    "A current-source full UI or full project_management suite rerun",
+    "Performance qualification, real provider/model execution or production/8017 validation",
+    "F17 M4 release, external review, human acceptance or archive"
+  ]
+}

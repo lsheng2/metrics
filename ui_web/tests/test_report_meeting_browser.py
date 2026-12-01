@@ -5,6 +5,7 @@ from tempfile import TemporaryDirectory
 from uuid import uuid4
 
 import pytest
+from bs4 import BeautifulSoup
 from django.contrib.staticfiles.testing import StaticLiveServerTestCase
 from django.test import override_settings
 from django.urls import reverse
@@ -104,6 +105,96 @@ class TestReportMeetingBrowser(StaticLiveServerTestCase):
         with page.expect_navigation(wait_until='domcontentloaded'):
             query.locator('button[type="submit"]').click()
 
+    def change_calendar(self, page, action):
+        target = self.url('report_meetings')
+        stem = f'{action}-{uuid4().hex}'
+        evidence = {'action': action, 'post_status': None, 'page_status': None}
+        try:
+            with page.expect_navigation(wait_until='domcontentloaded') as navigation:
+                with page.expect_response(
+                    lambda response: response.request.method == 'POST'
+                    and response.url.split('?', 1)[0] == target,
+                ) as pending:
+                    page.locator(f'[data-meeting-change-form] button[value="{action}"]').click()
+                response = pending.value
+                evidence['post_status'] = response.status
+                if response.status != 302:
+                    body = BeautifulSoup(response.text(), 'html.parser')
+                    marker = body.select_one('[data-meeting-error]')
+                    evidence['error_code'] = marker['data-meeting-error'] if marker else None
+                    evidence['body_text'] = body.get_text('\n', strip=True)
+                self.assertEqual(302, response.status, json.dumps(evidence))
+            response = navigation.value
+            evidence['page_status'] = None if response is None else response.status
+            if response is not None and response.status != 200:
+                body = BeautifulSoup(response.text(), 'html.parser')
+                marker = body.select_one('[data-meeting-error]')
+                evidence['error_code'] = marker['data-meeting-error'] if marker else None
+                evidence['body_text'] = body.get_text('\n', strip=True)
+            self.assertEqual(200, evidence['page_status'], json.dumps(evidence))
+        except Exception:
+            try:
+                page.screenshot(path=str(self.evidence / f'{stem}-failed.png'), full_page=True, timeout=5000)
+            except Exception as capture_error:
+                evidence['capture_error'] = type(capture_error).__name__
+            raise
+        finally:
+            (self.evidence / f'{stem}-responses.json').write_text(
+                json.dumps(evidence, indent=2), encoding='utf-8',
+            )
+
+    def test_restore_outage_receipt_survives_later_success(self):
+        from project_management.app.api import reports as report_api
+        from project_management.storage.repository import CaptureArchiveRepository
+        from project_management.tests.test_report_meetings import calendar_read, change_request, mutate
+
+        fixture = self.fixture
+        meetings = report_api.ReportMeetingService(fixture.continuity)
+        mutate(fixture, meetings, change_request(fixture, calendar_read(fixture, meetings)))
+        open_view = CaptureArchiveRepository.open_read_view
+
+        def exhausted_read_view(repository):
+            view = open_view(repository)
+            view.clock = lambda: view.deadline
+            return view
+
+        with project_page(self.url('report_meetings')) as page:
+            page.set_default_navigation_timeout(120000)
+            self.calendar(page)
+            form = page.locator('[data-meeting-change-form]')
+            submitted = {name: form.locator(f'[name="{name}"]').input_value() for name in (
+                'command_id', 'expected_revision', 'expected_revision_hash', 'expected_series_policy_hash', 'reason',
+            )}
+            page.locator('[data-theme-choice="dark"]').click()
+            self.assertEqual('dark', page.locator('html').get_attribute('data-theme'))
+            page.set_viewport_size({'width': 390, 'height': 844})
+            with self.monkeypatch.context() as failure:
+                failure.setattr(CaptureArchiveRepository, 'open_read_view', exhausted_read_view)
+                with self.assertRaisesRegex(AssertionError, '"page_status": 503'):
+                    self.change_calendar(page, 'restore')
+            receipts = tuple(self.evidence.glob('restore-*-responses.json'))
+            self.assertEqual(1, len(receipts))
+            original = receipts[0].read_bytes()
+            failed = json.loads(original)
+            self.assertEqual(302, failed['post_status'])
+            self.assertEqual(503, failed['page_status'])
+            self.assertEqual('REPORT_STORAGE_UNAVAILABLE', failed['error_code'])
+            self.assertTrue(failed['body_text'].strip())
+            self.assertNotIn('csrfmiddlewaretoken', failed['body_text'])
+            self.assertTrue(page.evaluate('document.documentElement.scrollWidth <= innerWidth'))
+            self.calendar(page)
+            self.assertEqual('2', page.locator('[data-meeting-calendar]').get_attribute('data-revision'))
+            self.assertEqual(14, page.locator('[data-meeting-state="unrecorded"]').count())
+            form = page.locator('[data-meeting-change-form]')
+            for name, value in submitted.items():
+                form.locator(f'[name="{name}"]').evaluate('(node, value) => { node.value = value; }', value)
+            self.change_calendar(page, 'restore')
+            self.assertEqual('2', page.locator('[data-meeting-calendar]').get_attribute('data-revision'))
+            self.assertEqual(14, page.locator('[data-meeting-state="unrecorded"]').count())
+            self.assertEqual(2, len(tuple(self.evidence.glob('restore-*-responses.json'))))
+            self.assertEqual(original, receipts[0].read_bytes())
+            self.assertEqual([], self.sdk_calls)
+
     def test_skip_two_weeks_then_resume_real_editor_and_publication(self):
         fixture = self.fixture
         with project_page(self.url('project_stage_reports')) as page:
@@ -134,8 +225,7 @@ class TestReportMeetingBrowser(StaticLiveServerTestCase):
                 self.calendar(page)
                 form = page.locator('[data-meeting-change-form]')
                 form.locator('[name="reason"]').fill('Planning break')
-                with page.expect_navigation(wait_until='domcontentloaded'):
-                    form.locator('button[value="skip"]').click()
+                self.change_calendar(page, 'skip')
                 self.assertEqual(14, page.locator('[data-meeting-state="skipped"]').count())
                 page.screenshot(path=str(self.evidence / 'skipped-desktop.png'), full_page=True)
                 page.set_viewport_size({'width': 390, 'height': 844})
@@ -171,8 +261,7 @@ class TestReportMeetingBrowser(StaticLiveServerTestCase):
                     page.locator('[data-report-export-link]').click()
                 pending.value.save_as(self.evidence / filename)
             self.calendar(page)
-            with page.expect_navigation(wait_until='domcontentloaded'):
-                page.locator('[data-meeting-change-form] button[value="restore"]').click()
+            self.change_calendar(page, 'restore')
             self.assertEqual(14, page.locator('[data-meeting-state="unrecorded"]').count())
             page.screenshot(path=str(self.evidence / 'restored.png'), full_page=True)
 

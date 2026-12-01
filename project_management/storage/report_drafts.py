@@ -11,7 +11,7 @@ from project_management.app.domain.report_draft_values import (
 from project_management.app.domain.report_edits import validate_edit_targets
 from project_management.app.domain.report_templates import validate_template_document_snapshot
 from project_management.storage.admission import GrowthEstimate, admit
-from project_management.storage.paths import read_bytes, validate_uuid, write_bytes
+from project_management.storage.paths import archive_io_errors, controlled_path, read_bytes, validate_uuid, write_bytes
 from project_management.storage.report_draft_preparation_bindings import (
     binding_fields,
     preparation_binding,
@@ -55,8 +55,9 @@ class ReportDraftStore(ReportDraftCreateMixin):
     def read_intent(self, draft_id: str):
         return self._intent(self.root(draft_id), draft_id)
 
+    @archive_io_errors()
     def current_exists(self, draft_id: str) -> bool:
-        return (self.root(draft_id) / 'current.json').exists()
+        return controlled_path(self.root(draft_id), 'current.json').exists()
 
     def revision_payload(self, draft_id: str, revision: int):
         root = self.root(draft_id)

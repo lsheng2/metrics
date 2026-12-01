@@ -235,3 +235,64 @@ def test_skip_winning_after_preview_is_rechecked_inside_reservation(tmp_path, mo
     assert fixture.draft_service.list_drafts(
         fixture.actor, fixture.project.id, fixture.stage.id,
     ).items == ()
+
+
+@pytest.mark.django_db(transaction=True)
+@pytest.mark.parametrize('code', ['ARCHIVE_STORAGE_UNAVAILABLE', 'ARCHIVE_READ_UNSUPPORTED'])
+@pytest.mark.parametrize('operation', ['restore', 'preview'])
+def test_storage_outage_is_not_a_corrupt_calendar_or_baseline(tmp_path, monkeypatch, code, operation):
+    from project_management.app.domain.captures import ArchiveError
+    from project_management.storage.git import GitRunner
+
+    fixture = history_fixture(tmp_path)
+    meetings = report_api.ReportMeetingService(fixture.continuity)
+    mutate(fixture, meetings, change_request(fixture, calendar_read(fixture, meetings)))
+    restore = change_request(fixture, calendar_read(fixture, meetings), command=15009, action='restore')
+
+    def unavailable_git(*args, **kwargs):
+        raise ArchiveError(code)
+
+    with monkeypatch.context() as failure:
+        failure.setattr(GitRunner, 'run', unavailable_git)
+        with pytest.raises(report_api.ReportError) as error:
+            if operation == 'restore':
+                mutate(fixture, meetings, restore)
+            else:
+                fixture.continuity.preview(
+                    fixture.actor, fixture.project.id, fixture.stage.id,
+                    series_id=fixture.series.series_id, meeting_date='2026-11-03',
+                    template_selection=fixture.template_selection,
+                )
+        assert error.value.code == 'REPORT_STORAGE_UNAVAILABLE'
+
+    unchanged = calendar_read(fixture, meetings)
+    assert unchanged.revision == 1
+    assert len(unchanged.days) == 14
+    assert {day.state for day in unchanged.days} == {'skipped'}
+    resumed = mutate(fixture, meetings, restore)
+    assert resumed.revision == 2
+    assert resumed.replayed is False
+
+
+@pytest.mark.django_db(transaction=True)
+def test_retained_creation_intent_blocks_skip_without_published_draft_head(tmp_path):
+    fixture = history_fixture(tmp_path)
+    prepared = prepare_daily(fixture, 74, '2026-11-03', None)
+    draft = fixture.draft_service.create_authored(
+        fixture.actor, fixture.project.id, fixture.stage.id,
+        command_id=prepared.command_id, selection=prepared.selection,
+        template=fixture.template_selection, preparation_id=prepared.preparation_id,
+    )
+    runtime = (fixture.archive_root / 'projects' / fixture.project.id
+               / 'stages' / fixture.stage.id / 'runtime')
+    (runtime / 'report-drafts' / draft.draft_id / 'current.json').unlink()
+    (runtime / 'report-preparations' / prepared.preparation_id / 'context.json').unlink()
+    service = report_api.ReportMeetingService(fixture.continuity)
+    view = calendar_read(fixture, service, '2026-11-03', '2026-11-03')
+
+    assert view.days[0].state == 'occupied'
+    assert view.days[0].work_id == draft.draft_id
+    with pytest.raises(report_api.ReportError) as error:
+        mutate(fixture, service, change_request(fixture, view, command=15610))
+    assert error.value.code == 'REPORT_MEETING_OCCUPIED'
+    assert calendar_read(fixture, service, '2026-11-03', '2026-11-03').revision == 0
