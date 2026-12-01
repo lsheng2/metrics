@@ -71,7 +71,7 @@ def test_raw_terminal_observations_cannot_be_promoted_by_summary_edits(tmp_path,
 
 @pytest.fixture
 def registered_owner(monkeypatch):
-    from scripts.service_lifecycle_engine import platform_ops
+    from service_lifecycle_engine import platform_ops
     from scripts.validation import windows_host_process_identity as identity
 
     state = {

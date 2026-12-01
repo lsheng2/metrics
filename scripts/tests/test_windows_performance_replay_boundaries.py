@@ -234,7 +234,7 @@ def test_launch_intent_covers_prepublication_without_owning_foreign_parent(tmp_p
 
 
 def test_platform_adapter_declares_exact_resolved_command_before_os_spawn(monkeypatch):
-    from scripts.service_lifecycle_engine import PlatformOperationSet
+    from service_lifecycle_engine import PlatformOperationSet
     from scripts.validation import windows_host_processes as processes
 
     declarations = []

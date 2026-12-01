@@ -7,8 +7,8 @@ import time
 import uuid
 from urllib.parse import urlsplit
 
-from scripts.service_lifecycle_engine import StopResult
-from scripts.service_lifecycle_engine.provenance import command_fingerprint
+from service_lifecycle_engine import StopResult
+from service_lifecycle_engine.provenance import command_fingerprint
 from scripts.validation.project_full_stack_support import digest_file, json_lines, read_json, safe_url, write_json
 from scripts.validation.project_summary_support import worker_matches_process
 

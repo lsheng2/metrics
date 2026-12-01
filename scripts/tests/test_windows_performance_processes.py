@@ -134,7 +134,7 @@ def test_cleanup_requires_descendant_and_listener_absence_not_parent_exit_only()
 
 
 def test_stop_arms_derives_descendant_and_listener_absence_from_observations():
-    from scripts.service_lifecycle_engine.models import StopResult
+    from service_lifecycle_engine.models import StopResult
     from scripts.validation.windows_host_processes import stop_arms
 
     class Ops:
@@ -161,7 +161,7 @@ def test_stop_arms_derives_descendant_and_listener_absence_from_observations():
 
 
 def test_stop_arms_retains_descendant_exit_observation_before_stop(monkeypatch):
-    from scripts.service_lifecycle_engine.models import StopResult
+    from service_lifecycle_engine.models import StopResult
     from scripts.validation import windows_host_process_cleanup as cleanup
     from scripts.validation.windows_host_processes import stop_arms
 
@@ -208,7 +208,7 @@ def test_stop_arms_retains_descendant_exit_observation_before_stop(monkeypatch):
 
 
 def test_stop_arms_missing_pid_port_or_platform_observation_is_failure():
-    from scripts.service_lifecycle_engine.models import StopResult
+    from service_lifecycle_engine.models import StopResult
     from scripts.validation.windows_host_processes import stop_arms
 
     class Engine:
@@ -230,7 +230,7 @@ def test_stop_arms_missing_pid_port_or_platform_observation_is_failure():
 
 def test_owner_registration_rejects_descendant_native_creation_mismatch(monkeypatch):
     from scripts.validation import windows_host_process_identity as identity
-    from scripts.service_lifecycle_engine import platform_ops
+    from service_lifecycle_engine import platform_ops
 
     details = {
         321: {
@@ -339,8 +339,8 @@ def test_cleanup_native_observation_does_not_default_non_python_descendant_image
 @pytest.mark.skipif(sys.platform != "win32", reason="Windows Toolhelp inventory is required")
 def test_owned_toy_child_inventory_and_retained_exit_handle_survive_parent_exit(tmp_path):
     from ai_host.exit_processes import living_children
-    from scripts.service_lifecycle_engine import platform_ops
-    from scripts.service_lifecycle_engine.process_exit import observe_process_exit
+    from service_lifecycle_engine import platform_ops
+    from service_lifecycle_engine.process_exit import observe_process_exit
 
     ready = tmp_path / "ready.txt"
     release = tmp_path / "release.txt"
@@ -386,8 +386,8 @@ def test_owned_toy_child_inventory_and_retained_exit_handle_survive_parent_exit(
 
 @pytest.mark.skipif(sys.platform != "win32", reason="Windows command and creation sensors are required")
 def test_admitted_toy_interpreter_identity_matches_sensor_and_sle_registry(tmp_path):
-    from scripts.service_lifecycle_engine import PlatformOperationSet
-    from scripts.service_lifecycle_engine import platform_ops
+    from service_lifecycle_engine import PlatformOperationSet
+    from service_lifecycle_engine import platform_ops
     from scripts.validation import windows_host_environment as environment
     from scripts.validation.windows_host_processes import (
         classify_process_observations,

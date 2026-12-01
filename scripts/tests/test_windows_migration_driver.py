@@ -130,7 +130,7 @@ def test_stop_validation_resolves_and_verifies_process_receipts(tmp_path, monkey
     from scripts.validation import windows_migration_evidence as evidence
     from scripts.validation.project_full_stack_identity import create_launch, write_exit_receipt
     from scripts.validation.project_full_stack_support import write_json
-    from scripts.service_lifecycle_engine.provenance import command_fingerprint
+    from service_lifecycle_engine.provenance import command_fingerprint
 
     run = tmp_path / "11111111-1111-4111-8111-111111111111"
     before, raw = {}, {"classification": "normal"}

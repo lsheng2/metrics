@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from scripts.service_lifecycle_engine import PlatformOperationSet, ServiceLifecycleEngine, ServiceSpec
+from service_lifecycle_engine import PlatformOperationSet, ServiceLifecycleEngine, ServiceSpec
 from scripts.validation.project_full_stack_support import (
     DEFAULT_DATA_ROOT,
     REPO_ROOT,

@@ -22,7 +22,7 @@ those values as process-environment inputs.
 
 ## Generic Lifecycle Engine Role
 
-`scripts/service_lifecycle_engine` owns the project-neutral primitives:
+`service_lifecycle_engine` owns the project-neutral primitives:
 
 - `RuntimeInstanceIdentity`
 - `RuntimeResourceNamespace`

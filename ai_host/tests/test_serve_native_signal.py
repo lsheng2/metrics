@@ -11,7 +11,7 @@ from urllib.request import ProxyHandler, build_opener
 
 import pytest
 from ai_host.exit_processes import living_children
-from scripts.service_lifecycle_engine.process_exit import observe_process_exit
+from service_lifecycle_engine.process_exit import observe_process_exit
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -43,7 +43,7 @@ def send_native_break(process):
     script = """
 import json, sys, time
 sys.path.insert(0, sys.argv[1])
-from scripts.service_lifecycle_engine.controlled_stop import send_windows_control_event
+from service_lifecycle_engine.controlled_stop import send_windows_control_event
 sent_at = time.monotonic()
 result = send_windows_control_event(int(sys.argv[2]), 1)
 print(json.dumps({'sent_at': sent_at, **result}), flush=True)

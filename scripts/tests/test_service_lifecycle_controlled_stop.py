@@ -33,7 +33,7 @@ def test_stopServiceShouldFormatStopCommandWithPersistedIdentity(tmp_path):
             "command": ["python", "api.py"],
             "stop_command": [
                 "python",
-                "scripts/service_lifecycle_engine/controlled_stop.py",
+                "scripts/stop_owned_process.py",
                 "--pid",
                 "{pid}",
                 "--expected-start-marker",
@@ -57,7 +57,7 @@ def test_stopServiceShouldFormatStopCommandWithPersistedIdentity(tmp_path):
         (
             (
                 "python",
-                "scripts/service_lifecycle_engine/controlled_stop.py",
+                "scripts/stop_owned_process.py",
                 "--pid",
                 "12345",
                 "--expected-start-marker",

@@ -1,1 +1,18 @@
-[]
+[
+  {
+    "path": ".github/module-boundaries.json",
+    "rule": "config_relaxed",
+    "target": "files:service_lifecycle_engine:service_lifecycle_engine/**",
+    "wp": "enforce-dashboard-module-boundaries 2.3",
+    "reason": "New group for the framework-free library package moved out of scripts/ (design D9); needed until the group reaches origin/main, then delete this entry.",
+    "expires_on": "2026-12-15"
+  },
+  {
+    "path": ".github/module-boundaries.json",
+    "rule": "config_relaxed",
+    "target": "public:service_lifecycle_engine:service_lifecycle_engine/__init__.py",
+    "wp": "enforce-dashboard-module-boundaries 2.3",
+    "reason": "New group for the framework-free library package moved out of scripts/ (design D9); needed until the group reaches origin/main, then delete this entry.",
+    "expires_on": "2026-12-15"
+  }
+]

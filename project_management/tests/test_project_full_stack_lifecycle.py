@@ -14,7 +14,7 @@ import uuid
 
 import pytest
 
-from scripts.service_lifecycle_engine import ProcessExitObservation, ServiceLifecycleEngine, ServiceSpec, StopResult
+from service_lifecycle_engine import ProcessExitObservation, ServiceLifecycleEngine, ServiceSpec, StopResult
 from scripts.validation import project_full_stack
 from scripts.validation.project_full_stack_identity import (
     create_launch,

@@ -6,13 +6,8 @@ import os
 import signal
 import sys
 import time
-from pathlib import Path
 
-if __package__ in {None, ""}:
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-    from service_lifecycle_engine import platform_ops
-else:
-    from . import platform_ops
+from . import platform_ops
 
 
 CTRL_BREAK_EVENT = 1

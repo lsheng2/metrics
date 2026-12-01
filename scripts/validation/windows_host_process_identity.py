@@ -64,7 +64,7 @@ def process_identity(pid, created, command_line):
 def _split_command(command_line):
     if not command_line:
         return None
-    from scripts.service_lifecycle_engine import platform_ops
+    from service_lifecycle_engine import platform_ops
 
     return list(platform_ops.split_command_line(command_line))
 

@@ -10,7 +10,7 @@ import sys
 if __package__ in {None, ""}:
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from scripts.service_lifecycle_engine import PlatformOperationSet
+from service_lifecycle_engine import PlatformOperationSet
 from scripts.validation.project_full_stack_support import validate_data_root, write_json
 from scripts.validation.windows_migration_inventory import (
     MigrationSnapshot,

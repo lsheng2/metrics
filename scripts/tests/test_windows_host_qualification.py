@@ -62,7 +62,7 @@ def test_percentile_uses_original_nearest_rank_not_interpolation():
 
 def test_arm_cleanup_attempts_every_owner_and_refuses_unknown_exit_status():
     from scripts.validation.windows_host_processes import stop_arms
-    from scripts.service_lifecycle_engine.models import StopResult
+    from service_lifecycle_engine.models import StopResult
 
     class Engine:
         def __init__(self):

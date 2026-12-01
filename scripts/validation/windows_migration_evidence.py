@@ -6,8 +6,8 @@ from uuid import UUID
 
 from project_management.app.domain.report_publication_contracts import publication_path
 from project_management.storage.git import GitRunner
-from scripts.service_lifecycle_engine import PlatformOperationSet
-from scripts.service_lifecycle_engine.provenance import command_fingerprint
+from service_lifecycle_engine import PlatformOperationSet
+from service_lifecycle_engine.provenance import command_fingerprint
 from scripts.validation.project_full_stack_identity import current_launch_for_service, normal_stop_evidence, validate_manifest
 from scripts.validation.project_full_stack_support import read_json
 from scripts.validation.windows_migration_inventory import (

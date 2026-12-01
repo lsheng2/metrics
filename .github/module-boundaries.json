@@ -149,6 +149,10 @@
       "files": ["pull_requests/**"], "tests": ["pull_requests/tests/**"],
       "allow": [], "public": ["pull_requests/app/api/**"]
     },
+    "service_lifecycle_engine": {
+      "files": ["service_lifecycle_engine/**"], "tests": [],
+      "allow": [], "public": ["service_lifecycle_engine/__init__.py"]
+    },
     "tasks": {
       "files": ["tasks/**"], "tests": ["tasks/tests/**"],
       "allow": ["bug_metrics"], "public": ["tasks/app/api/**"]

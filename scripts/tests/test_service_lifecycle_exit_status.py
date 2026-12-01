@@ -95,7 +95,7 @@ def test_native_service_exit_is_preserved_in_result_and_termination_record(tmp_p
                 "print(json.dumps(dataclasses.asdict(e.stop_service('api',graceful_timeout_seconds=5)),default=str))"
             )
             stopped = subprocess.run(
-                [sys.executable, "-I", "-c", program, str(ROOT / "scripts"), str(tmp_path)],
+                [sys.executable, "-I", "-c", program, str(ROOT), str(tmp_path)],
                 check=True, capture_output=True, text=True, timeout=60,
             )
             result = SimpleNamespace(**json.loads(stopped.stdout.splitlines()[-1]))

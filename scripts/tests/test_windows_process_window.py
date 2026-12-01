@@ -400,7 +400,7 @@ def test_replay_binds_owned_terminal_raw_registry_and_cleanup_to_same_run(tmp_pa
 
 @pytest.mark.skipif(sys.platform != "win32", reason="Windows native process observation is required")
 def test_real_child_owner_registration_to_terminal_replay_join(tmp_path):
-    from scripts.service_lifecycle_engine import PlatformOperationSet
+    from service_lifecycle_engine import PlatformOperationSet
     from scripts.validation.windows_host_process_identity import classify_process_observations
     from scripts.validation.windows_host_process_identity import owned_process_identity_facts_from_state
     from scripts.validation.windows_host_process_window import capture_process_window

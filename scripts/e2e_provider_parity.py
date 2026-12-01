@@ -10,6 +10,10 @@ from datetime import date, timedelta
 from pathlib import Path
 from typing import Callable, Mapping, Sequence, TypeVar
 
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
 import e2e_bug_trend
 from e2e_provider_parity_validation import (
     assert_visible_dashboard_text,

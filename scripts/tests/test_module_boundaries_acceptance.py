@@ -369,7 +369,6 @@ def test_exp6_relaxed_config_needs_exception(tmp_path):
     _assert_passed(*repo.gate())
 
 
-@pytest.mark.xfail(reason="enforce-dashboard-module-boundaries EXP-7")
 def test_exp7_production_modules_cannot_import_scripts(tmp_path):
     config_bytes = (ROOT / CONFIG).read_bytes()
     groups = json.loads(config_bytes)["groups"]

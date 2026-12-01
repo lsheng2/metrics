@@ -459,9 +459,9 @@ def write_source_fingerprints(path: Path, source: Path) -> None:
         "scripts/e2e_bug_trend.services.json",
         "scripts/local_start_backend.ps1",
         "scripts/local_stop_backend.ps1",
-        "scripts/service_lifecycle_engine/engine.py",
-        "scripts/service_lifecycle_engine/stopping.py",
-        "scripts/service_lifecycle_engine/starting.py",
+        "service_lifecycle_engine/engine.py",
+        "service_lifecycle_engine/stopping.py",
+        "service_lifecycle_engine/starting.py",
     ]
     payload = {
         "root": str(source),

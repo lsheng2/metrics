@@ -6,7 +6,7 @@ from urllib.parse import urlparse
 from django.conf import settings
 from django.utils.translation import gettext
 
-from scripts.service_lifecycle_engine import (
+from service_lifecycle_engine import (
     FilesystemLifecycleStateStore,
     HealthProbeRequirement,
     LifecycleState,

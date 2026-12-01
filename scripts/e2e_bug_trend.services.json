@@ -17,7 +17,7 @@
       "name": "grafana",
       "preferred_ports": [3001, 3051, 3151, 3251, 3351],
       "command": ["{grafana_bin}", "server", "--homepath", "{grafana_homepath}", "--config", "{grafana_config}"],
-      "stop_command": ["{python}", "scripts/service_lifecycle_engine/controlled_stop.py", "--pid", "{pid}", "--expected-start-marker", "{process_start_marker}", "--expected-command-line", "{command_line}"],
+      "stop_command": ["{python}", "scripts/stop_owned_process.py", "--pid", "{pid}", "--expected-start-marker", "{process_start_marker}", "--expected-command-line", "{command_line}"],
       "host": "127.0.0.1",
       "cwd": "{workspace}",
       "health_url": "http://{host}:{port}/api/health",

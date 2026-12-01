@@ -9,7 +9,7 @@ import uuid
 
 from project_management.app.domain.captures import ArchiveError
 from project_management.storage.git_safety import validate_configuration, write_configuration
-from scripts.service_lifecycle_engine import FilesystemLifecycleStateStore, LifecycleStateStoreError, PlatformOperationSet
+from service_lifecycle_engine import FilesystemLifecycleStateStore, LifecycleStateStoreError, PlatformOperationSet
 from scripts.validation.project_full_stack import INSTANCE, PROJECT_NAME
 from scripts.validation.project_full_stack_support import (
     OWNER,

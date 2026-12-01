@@ -12,7 +12,7 @@ from ai_host.exit_processes import living_children
 from ai_host.tests.conformance_server import MetricsConformanceStream
 from ai_host.tests.conformance_runtime_probe import Events
 from ai_host.tests.test_serve_native_signal import send_native_break
-from scripts.service_lifecycle_engine.process_exit import observe_process_exit
+from service_lifecycle_engine.process_exit import observe_process_exit
 
 
 ROOT = Path(__file__).resolve().parents[2]

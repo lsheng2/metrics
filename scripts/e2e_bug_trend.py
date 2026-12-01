@@ -10,6 +10,10 @@ import uuid
 from pathlib import Path
 from typing import Callable, Mapping, Protocol, Sequence, TypeVar
 
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
 from dashboard_runtime_instance_profile import (
     ScrumDashboardRuntimeInstanceProfile,
     load_or_create_dashboard_runtime_instance_profile,

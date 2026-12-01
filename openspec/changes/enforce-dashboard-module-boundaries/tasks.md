@@ -36,7 +36,7 @@
   `ai_dashboard_composition_rules.py` 的 `sys.path` 改写；`main()` 移到 `scripts/render_grafana_dashboard.py`；同步更新
   `bug_metrics/tests/test_grafana_*.py`、引用它们的脚本、`ops/grafana/README.md` 与 `openspec/docs/backlog/chart-spec-catalog.md`。
   验证：bug_metrics 的 Grafana 测试与相关脚本测试；门禁。
-- [ ] 2.3 service_lifecycle_engine（D9）：`git mv scripts/service_lifecycle_engine service_lifecycle_engine`；删除
+- [x] 2.3 service_lifecycle_engine（D9）：`git mv scripts/service_lifecycle_engine service_lifecycle_engine`；删除
   `controlled_stop.py:11-15`，新增 `scripts/stop_owned_process.py`；按 D9 更新导入、`stop_command`、路径测试、
   `windows-close-dag.json` 与现行文档；新增分组和两条 `config_relaxed` 例外。删除 EXP-7 的 xfail 标记。
   验证：`scripts/tests/test_service_lifecycle_*.py`、launcher 测试，以及 ui_web、ai_host、PM 中引用该引擎的测试；门禁；
@@ -63,11 +63,11 @@
   列出的 8 条。验证：ai_host 与 PM 的聚焦测试；门禁。到关闭时仍未释放的，把本组移到后续变更。
 
 ## Now / Next / Blockers
-Now: 2.2 已提交；EXP-1..EXP-6、EXP-8、EXP-9 绿（验收 8 passed、2 xfailed，compute_done 8/10），EXP-7、EXP-10 仍为 xfail；基线 122→120；生产代码对 `scripts` 的依赖只剩 `ui_web/workbench_service_status.py:9`
-Next: 执行 2.3（`service_lifecycle_engine` 移为顶层库包，EXP-7）
+Now: 2.3 已提交；EXP-1..EXP-9 绿（验收 9 passed、1 xfailed，compute_done 9/10），EXP-10 仍为 xfail；基线 120→119；生产代码不再导入 `scripts`、不再改 `sys.path`
+Next: 等 owner 释放 M3；3.1 的提交顺手删除 `.github/module-boundaries.exceptions.json` 中 2.3 的两条 `config_relaxed` 例外（2026-12-15 到期）
 Blockers: none
-Assumptions: 违规先匹配基线、再匹配例外；`--write-baseline` 同样要求三个规则文件都存在（首个基线从 `[]` 写起）；`--root` 须是工作树顶层；`roots` 不能为空；例外的 rule 须是已知规则，基线的 rule 不能是 `config_relaxed`；保留原型的 `?` 通配；1.1 时门禁因缺配置退出 2，所以 1.1 的推送推迟到 1.2 的两遍门禁退出 0 之后；`bug_metrics/app/domain/` 与 `grafana/` 各加一个 `__init__.py`；ai_host 的 publication 测试单独成一个会话运行：同一会话先跑过任一 Django 数据库测试时，其中两个会因未关闭的 sqlite3 连接告警失败，在 `5db5c6c` 上同样复现，与本变更无关
-Files: scripts/check_module_boundaries.py、scripts/module_boundaries_support.py、scripts/tests/test_check_module_boundaries.py、scripts/tests/test_module_boundaries_acceptance.py、.github/module-boundaries.json、.github/module-boundaries.baseline.json、.github/module-boundaries.exceptions.json、.github/CODEOWNERS、AI_CONTRACT.md、.github/ai-governance/repo-context.md、jira_history/models.py、bug_metrics/app/domain/grafana/*、bug_metrics/app/api/ai_dashboard_composition_rules.py、bug_metrics/tests/test_grafana_render_config.py、scripts/render_grafana_dashboard.py、scripts/tests/test_render_grafana_dashboard.py、scripts/validate_grafana_artifacts.py、ops/grafana/README.md、openspec/docs/backlog/chart-spec-catalog.md、openspec/changes/enforce-dashboard-module-boundaries/tasks.md
+Assumptions: 违规先匹配基线、再匹配例外；`--write-baseline` 同样要求三个规则文件都存在（首个基线从 `[]` 写起）；`--root` 须是工作树顶层；`roots` 不能为空；例外的 rule 须是已知规则，基线的 rule 不能是 `config_relaxed`；保留原型的 `?` 通配；1.1 时门禁因缺配置退出 2，所以 1.1 的推送推迟到 1.2 的两遍门禁退出 0 之后；`bug_metrics/app/domain/` 与 `grafana/` 各加一个 `__init__.py`；ai_host 的 publication 测试单独成一个会话运行：同一会话先跑过任一 Django 数据库测试时，其中两个会因未关闭的 sqlite3 连接告警失败，在 `5db5c6c` 上同样复现，与本变更无关；2.3 的两条 `config_relaxed` 例外按预计清理时间设为 2026-12-15 到期；在飞 reporting 变更的 `early-ai-source.json:48` 与 embed 变更 `tasks.md:945` 的已完成条目是历史记录，不是现行文档或回归清单，保留旧路径
+Files: scripts/check_module_boundaries.py、scripts/module_boundaries_support.py、scripts/tests/test_check_module_boundaries.py、scripts/tests/test_module_boundaries_acceptance.py、.github/module-boundaries*.json、.github/CODEOWNERS、AI_CONTRACT.md、.github/ai-governance/repo-context.md、jira_history/models.py、bug_metrics/app/domain/grafana/*、bug_metrics/app/api/ai_dashboard_composition_rules.py、bug_metrics/tests/test_grafana_render_config.py、scripts/render_grafana_dashboard.py、scripts/tests/test_render_grafana_dashboard.py、scripts/validate_grafana_artifacts.py、ops/grafana/README.md、openspec/docs/backlog/chart-spec-catalog.md、service_lifecycle_engine/*、scripts/stop_owned_process.py、引用该引擎的 31 个文件（见 2.3 提交）、openspec/changes/enforce-dashboard-module-boundaries/tasks.md
 
 ## Decisions
 

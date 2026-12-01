@@ -8,7 +8,7 @@ import subprocess
 import time
 
 import httpx
-from scripts.service_lifecycle_engine import PlatformOperationSet, ServiceLifecycleEngine, ServiceSpec
+from service_lifecycle_engine import PlatformOperationSet, ServiceLifecycleEngine, ServiceSpec
 from scripts.validation.project_full_stack import start_sanitized
 from scripts.validation.project_full_stack_support import base_environment, write_json
 from scripts.validation.windows_host_process_cleanup import cleanup_is_normal, stop_arms

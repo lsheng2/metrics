@@ -19,8 +19,8 @@ from ai_host.tests.test_serve_native_failure import (
     free_port,
     json_events,
 )
-from scripts.service_lifecycle_engine import platform_ops
-from scripts.service_lifecycle_engine.process_exit import observe_process_exit
+from service_lifecycle_engine import platform_ops
+from service_lifecycle_engine.process_exit import observe_process_exit
 
 
 ROOT = Path(__file__).resolve().parents[2]

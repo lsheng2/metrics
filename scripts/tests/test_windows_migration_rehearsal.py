@@ -208,7 +208,7 @@ def test_snapshot_rejects_wrong_source_marker(tmp_path):
 
 @pytest.mark.parametrize(("matches", "message"), [(True, "live writer"), (False, "unknown ownership")])
 def test_snapshot_uses_platform_observation_for_stopped_processes(tmp_path, matches, message):
-    from scripts.service_lifecycle_engine import PlatformOperationSet
+    from service_lifecycle_engine import PlatformOperationSet
     from scripts.validation.windows_migration_rehearsal import snapshot_source_run
 
     old, _, _, run_dir = _fixture(tmp_path)
@@ -223,7 +223,7 @@ def test_snapshot_uses_platform_observation_for_stopped_processes(tmp_path, matc
 
 
 def test_snapshot_rejects_live_process_even_when_persisted_state_says_stopped(tmp_path):
-    from scripts.service_lifecycle_engine import PlatformOperationSet
+    from service_lifecycle_engine import PlatformOperationSet
     from scripts.validation.windows_migration_rehearsal import snapshot_source_run
 
     old, _, _, run_dir = _fixture(tmp_path)
