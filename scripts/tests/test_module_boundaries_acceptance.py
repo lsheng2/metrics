@@ -266,7 +266,6 @@ def _baseline_versions() -> list[str]:
     return versions
 
 
-@pytest.mark.xfail(reason="enforce-dashboard-module-boundaries EXP-1")
 def test_exp1_new_private_import_fails_gate(tmp_path):
     repo = _fixture(tmp_path)
     repo.write("beta/impl.py", PRIVATE_IMPORT)
@@ -278,7 +277,6 @@ def test_exp1_new_private_import_fails_gate(tmp_path):
     assert _problems(report, "new_violation", **PRIVATE)
 
 
-@pytest.mark.xfail(reason="enforce-dashboard-module-boundaries EXP-2")
 def test_exp2_combined_gate_and_write_baseline_refused(tmp_path):
     repo = _fixture(tmp_path)
     repo.write("beta/impl.py", PRIVATE_IMPORT)
@@ -295,7 +293,6 @@ def test_exp2_combined_gate_and_write_baseline_refused(tmp_path):
     assert repo.read_bytes(BASELINE) == before
 
 
-@pytest.mark.xfail(reason="enforce-dashboard-module-boundaries EXP-3")
 def test_exp3_exception_expiry_decides_new_violation(tmp_path):
     repo = _fixture(tmp_path)
     repo.write("beta/impl.py", PRIVATE_IMPORT)
@@ -313,7 +310,6 @@ def test_exp3_exception_expiry_decides_new_violation(tmp_path):
     _assert_passed(*repo.gate())
 
 
-@pytest.mark.xfail(reason="enforce-dashboard-module-boundaries EXP-4")
 def test_exp4_moved_file_needs_registered_rename(tmp_path):
     repo = _fixture(tmp_path, legacy=True)
     repo.git("mv", "beta/legacy.py", "beta/moved.py")
@@ -341,7 +337,6 @@ def test_exp4_moved_file_needs_registered_rename(tmp_path):
     assert wrong == 2
 
 
-@pytest.mark.xfail(reason="enforce-dashboard-module-boundaries EXP-5")
 def test_exp5_widened_baseline_rejected(tmp_path):
     repo = _fixture(tmp_path)
     repo.write("beta/impl.py", PRIVATE_IMPORT)
@@ -357,7 +352,6 @@ def test_exp5_widened_baseline_rejected(tmp_path):
     assert repo.read_bytes(BASELINE) == original
 
 
-@pytest.mark.xfail(reason="enforce-dashboard-module-boundaries EXP-6")
 def test_exp6_relaxed_config_needs_exception(tmp_path):
     repo = _fixture(tmp_path)
 
