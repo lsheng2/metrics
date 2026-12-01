@@ -2,9 +2,9 @@ import asyncio
 from copy import deepcopy
 from typing import List, Optional, Dict
 
-from tasks.app.domain.model.config import WorkflowConfig
-from tasks.app.domain.model.task import Task, EnrichmentOptions, TaskSearchCriteria, MemberGroup
-from tasks.out.convertors.task_conversion_utils import TaskConversionUtils
+from tasks.app.api.model import (
+    UNASSIGNED_MEMBER_GROUP_NAME, EnrichmentOptions, MemberGroup, Task, TaskSearchCriteria, WorkflowConfig
+)
 from ..convertors.member_convertor import MemberConvertor
 from ..convertors.task_convertor import TaskConvertor
 from ..data.member_data import MemberGroupData
@@ -151,7 +151,7 @@ class TasksFacade:
             return
 
         for task in tasks:
-            if task.assignment.member_group and task.assignment.member_group.name == TaskConversionUtils.UNASSIGNED_MEMBER_GROUP_NAME:
+            if task.assignment.member_group and task.assignment.member_group.name == UNASSIGNED_MEMBER_GROUP_NAME:
                 task.assignment.member_group = MemberGroup(id=member_group_id, name=member_group_id)
 
     def _apply_member_group_custom_filter(self, criteria: TaskSearchCriteria, member_group_id: Optional[str]):

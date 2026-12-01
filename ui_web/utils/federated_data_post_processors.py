@@ -1,7 +1,6 @@
 from typing import Optional, List, Any
 
-from tasks.app.domain.model.task import Task
-from tasks.out.convertors.task_conversion_utils import TaskConversionUtils
+from tasks.app.api.model import UNASSIGNED_MEMBER_GROUP_NAME, Task
 
 
 class MemberGroupTaskFilter:
@@ -19,7 +18,7 @@ class MemberGroupTaskFilter:
         tasks_assigned_to_member_group = []
         for task in tasks:
             assignee_id = self._get_assignee_id(task)
-            if member_group_id == TaskConversionUtils.UNASSIGNED_MEMBER_GROUP_NAME:
+            if member_group_id == UNASSIGNED_MEMBER_GROUP_NAME:
                 if self._is_assignee_of_unassigned_member_group(assignee_id):
                     tasks_assigned_to_member_group.append(task)
             elif self._is_assignee_of_group(assignee_id, member_group_id):

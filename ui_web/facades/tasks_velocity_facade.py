@@ -3,7 +3,7 @@ from typing import Dict, List, Optional, Callable
 
 from sd_metrics_lib.utils.time import TimeUnit
 
-from tasks.app.domain.model.task import EnrichmentOptions, WorkTimeExtractorType
+from tasks.app.api.model import EnrichmentOptions, WorkTimeExtractorType
 from velocity.app.api.api_for_velocity_calculation import ApiForVelocityCalculation
 from ..convertors.velocity_task_detail_convertor import VelocityTaskDetailConvertor
 from ..data.velocity_task_detail_data import TaskVelocityData

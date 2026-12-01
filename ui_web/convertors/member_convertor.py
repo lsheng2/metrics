@@ -2,7 +2,7 @@ from typing import List
 
 from sd_metrics_lib.utils.time import TimeUnit, TimePolicy
 
-from tasks.app.domain.model.task import MemberGroup
+from tasks.app.api.model import MemberGroup
 from ..data.member_data import MemberData, MemberGroupData
 
 

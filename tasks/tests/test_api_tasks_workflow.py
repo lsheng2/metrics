@@ -131,5 +131,27 @@ class TestApiTasksWorkflow(unittest.IsolatedAsyncioTestCase):
     
 
 
+class TestTasksPublicApi(unittest.TestCase):
+
+    def test_shouldExposeDomainTypesWhenOtherModulesImportThePublicModel(self):
+        from tasks.app.api import model
+        from tasks.app.domain.model import config, task
+        from tasks.out.convertors.task_conversion_utils import TaskConversionUtils
+
+        for name in ('Assignment', 'EnrichmentOptions', 'MemberGroup', 'Release', 'SystemMetadata', 'Task',
+                     'TaskSearchCriteria', 'TimeTracking', 'WorkTimeExtractorType'):
+            self.assertIs(getattr(task, name), getattr(model, name))
+        for name in ('MemberGroupConfig', 'SortingConfig', 'WorkflowConfig'):
+            self.assertIs(getattr(config, name), getattr(model, name))
+        self.assertEqual(TaskConversionUtils.UNASSIGNED_MEMBER_GROUP_NAME, model.UNASSIGNED_MEMBER_GROUP_NAME)
+
+    def test_shouldReturnTheConfiguredSettingsWhenOtherModulesReadTaskConfig(self):
+        from tasks.app.api import task_config
+        from tasks.container import tasks_container
+
+        self.assertIs(tasks_container.get_workflow_config(), task_config.get_workflow_config())
+        self.assertIs(tasks_container.get_sorting_config(), task_config.get_sorting_config())
+
+
 if __name__ == '__main__':
     unittest.main()

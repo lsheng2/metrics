@@ -1,7 +1,7 @@
 from collections import defaultdict
 from typing import List, Dict, Union, Optional, Callable
 
-from tasks.app.domain.model.config import WorkflowConfig, SortingConfig
+from tasks.app.api.model import WorkflowConfig, SortingConfig
 from ..data.hierarchical_item_data import HierarchicalItemData
 from ..data.task_data import TaskData
 from .task_sort_utils import TaskSortUtils

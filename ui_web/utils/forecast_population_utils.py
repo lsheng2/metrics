@@ -3,7 +3,7 @@ from sd_metrics_lib.utils.time import TimeUnit
 
 from forecast.app.domain.model.enums import VelocityStrategy, StoryPointsStrategy, SubjectType
 from forecast.app.domain.model.forecast import ForecastGenerationParameters, Subject
-from tasks.app.domain.model.task import Task
+from tasks.app.api.model import Task
 
 
 class ForecastPopulationUtils:

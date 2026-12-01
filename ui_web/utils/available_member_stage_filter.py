@@ -1,6 +1,6 @@
 from typing import List
 
-from tasks.app.domain.model.config import MemberGroupConfig
+from tasks.app.api.model import MemberGroupConfig
 
 
 class AvailableMemberStageFilter:

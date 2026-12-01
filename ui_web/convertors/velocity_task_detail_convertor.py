@@ -3,7 +3,7 @@ from typing import Dict, List, Optional
 from sd_metrics_lib.calculators.story_points import ProportionalStoryPointCalculator
 from sd_metrics_lib.utils.time import Duration, TimeUnit, TimePolicy
 
-from tasks.app.domain.model.task import Task
+from tasks.app.api.model import Task
 from ..data.task_data import AssigneeData, AssignmentData, TimeTrackingData, SystemMetadataData
 from ..data.velocity_task_detail_data import TaskVelocityData
 

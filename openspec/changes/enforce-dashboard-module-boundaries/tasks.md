@@ -47,7 +47,7 @@
 按 D11 分批：每批只在目标模块的 `app/api/` 增加公开名字，不改变行为，然后改 ui_web 的导入并收缩基线。
 每批验证：目标模块与 ui_web 的聚焦测试；门禁；基线中 ui_web 指向该目标模块的条目为 0。
 
-- [ ] 3.1 ui_web→tasks
+- [x] 3.1 ui_web→tasks
 - [ ] 3.2 ui_web→project_management
 - [ ] 3.3 ui_web→forecast
 - [ ] 3.4 ui_web→pull_requests
@@ -63,11 +63,11 @@
   列出的 8 条。验证：ai_host 与 PM 的聚焦测试；门禁。到关闭时仍未释放的，把本组移到后续变更。
 
 ## Now / Next / Blockers
-Now: 2.3 已提交；EXP-1..EXP-9 绿（验收 9 passed、1 xfailed，compute_done 9/10），EXP-10 仍为 xfail；基线 120→119；生产代码不再导入 `scripts`、不再改 `sys.path`
-Next: 等 owner 释放 M3；3.1 的提交顺手删除 `.github/module-boundaries.exceptions.json` 中 2.3 的两条 `config_relaxed` 例外（2026-12-15 到期）
+Now: 3.1 已提交；验收 9 passed、1 xfailed，compute_done 9/10；基线 119→97，ui_web 指向 tasks 的条目为 0；`.github/module-boundaries.exceptions.json` 恢复为 `[]`（2.3 的新分组已进入 origin/main `86e8ec4`）
+Next: 3.2 ui_web→project_management；开始前先看 `D:\AIGC\scrum_dashboard` 的 `git status --short` 与最近提交，与另一执行者的改动重叠即停下汇报
 Blockers: none
-Assumptions: 违规先匹配基线、再匹配例外；`--write-baseline` 同样要求三个规则文件都存在（首个基线从 `[]` 写起）；`--root` 须是工作树顶层；`roots` 不能为空；例外的 rule 须是已知规则，基线的 rule 不能是 `config_relaxed`；保留原型的 `?` 通配；1.1 时门禁因缺配置退出 2，所以 1.1 的推送推迟到 1.2 的两遍门禁退出 0 之后；`bug_metrics/app/domain/` 与 `grafana/` 各加一个 `__init__.py`；ai_host 的 publication 测试单独成一个会话运行：同一会话先跑过任一 Django 数据库测试时，其中两个会因未关闭的 sqlite3 连接告警失败，在 `5db5c6c` 上同样复现，与本变更无关；2.3 的两条 `config_relaxed` 例外按预计清理时间设为 2026-12-15 到期；在飞 reporting 变更的 `early-ai-source.json:48` 与 embed 变更 `tasks.md:945` 的已完成条目是历史记录，不是现行文档或回归清单，保留旧路径
-Files: scripts/check_module_boundaries.py、scripts/module_boundaries_support.py、scripts/tests/test_check_module_boundaries.py、scripts/tests/test_module_boundaries_acceptance.py、.github/module-boundaries*.json、.github/CODEOWNERS、AI_CONTRACT.md、.github/ai-governance/repo-context.md、jira_history/models.py、bug_metrics/app/domain/grafana/*、bug_metrics/app/api/ai_dashboard_composition_rules.py、bug_metrics/tests/test_grafana_render_config.py、scripts/render_grafana_dashboard.py、scripts/tests/test_render_grafana_dashboard.py、scripts/validate_grafana_artifacts.py、ops/grafana/README.md、openspec/docs/backlog/chart-spec-catalog.md、service_lifecycle_engine/*、scripts/stop_owned_process.py、引用该引擎的 31 个文件（见 2.3 提交）、openspec/changes/enforce-dashboard-module-boundaries/tasks.md
+Assumptions: M1–M2 的假设已获评审接受，全文见 `86e8ec4` 时的本节；ai_host 的 publication 测试仍单独成一个会话运行；3.1 只暴露常量 `UNASSIGNED_MEMBER_GROUP_NAME`，不暴露 `TaskConversionUtils` 整个类，因此 tasks 的 `app/api/model.py` 从本模块 `out/` 导入；两个配置访问函数放在 tasks 的 `app/api/task_config.py`，经 `tasks_container` 取值（先例：PM 的 `app/api/factories.py`）；`ui_web/container.py` 是组合根、测试边不检查，二者保留原导入；ui_web 带 `browser` 标记的测试未运行；`test_report_editor_accessibility_browser.py::TestReportEditorAccessibilityBrowser::test_fixed_template_content_is_static_readable_prose_not_readonly_widget` 读取被忽略的 `ui_web/frontend/node_modules/axe-core/axe.min.js`，工作树中没有这个文件，也不复制，所以它在工作树中失败，与 3.1 的改动无关；之后的聚焦运行若选到它，用 `--deselect` 去掉并列为未运行
+Files: tasks/app/api/model.py、tasks/app/api/task_config.py、tasks/tests/test_api_tasks_workflow.py、ui_web 的 17 个文件（见 3.1 提交）、.github/module-boundaries.baseline.json、.github/module-boundaries.exceptions.json、openspec/changes/enforce-dashboard-module-boundaries/tasks.md
 
 ## Decisions
 

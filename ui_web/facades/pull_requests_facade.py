@@ -3,8 +3,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from pull_requests.app.domain.model.pull_request import (
     PullRequest, PullRequestProjection, PullRequestRef, PullRequestSearchCriteria
 )
-from tasks.app.domain.model.config import SortingConfig
-from tasks.app.domain.model.task import Task
+from tasks.app.api.model import SortingConfig, Task
 from ..convertors.pull_request_convertor import PullRequestConvertor
 from ..data.pull_request_data import PullRequestData
 from ..utils.task_sort_utils import TaskSortUtils

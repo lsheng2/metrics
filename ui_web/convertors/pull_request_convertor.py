@@ -3,7 +3,7 @@ from typing import List, Optional
 from pull_requests.app.domain.model.pull_request import (
     Approval, ApprovalVote, GatewayResult, GatewayState, PullRequest
 )
-from tasks.app.domain.model.task import Task
+from tasks.app.api.model import Task
 from ..data.pull_request_data import ApprovalData, LinkedTaskData, PolicyResultData, PullRequestData
 from .task_convertor import to_release_data_list
 

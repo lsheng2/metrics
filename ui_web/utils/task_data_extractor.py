@@ -2,7 +2,7 @@ from typing import Union
 
 from sd_metrics_lib.utils.time import TimeUnit, TimePolicy, Duration
 
-from tasks.app.domain.model.task import Task
+from tasks.app.api.model import Task
 from ..data.task_data import TaskData
 
 

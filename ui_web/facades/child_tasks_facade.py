@@ -1,6 +1,6 @@
 from typing import List, Optional
 
-from tasks.app.domain.model.task import Task, TaskSearchCriteria, EnrichmentOptions
+from tasks.app.api.model import Task, TaskSearchCriteria, EnrichmentOptions
 from ..convertors.task_convertor import TaskConvertor
 from ..data.task_data import TaskData
 from ..utils.federated_data_fetcher import FederatedDataFetcher

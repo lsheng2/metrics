@@ -5,7 +5,7 @@ from django.utils.http import urlencode
 from django.views.generic import TemplateView
 
 from pull_requests.app.domain.model.pull_request import PullRequestRef
-from tasks.container import tasks_container
+from tasks.app.api.task_config import get_sorting_config, get_workflow_config
 from ..container import ui_web_container
 from ..data.hierarchical_item_data import HierarchicalItemData
 from ..data.task_data import TaskData
@@ -22,8 +22,8 @@ class CurrentTasksView(GracefulTemplateView):
         self.tasks_facade = ui_web_container.tasks_facade
         self.task_filter_facade = ui_web_container.task_filter_facade
         self.members_facade = ui_web_container.members_facade
-        self.workflow_config = tasks_container.get_workflow_config()
-        self.sorting_config = tasks_container.get_sorting_config()
+        self.workflow_config = get_workflow_config()
+        self.sorting_config = get_sorting_config()
 
     def get_template_names(self):
         if self.request.headers.get('HX-Target') == 'current-tasks-board':
@@ -111,7 +111,7 @@ class CurrentTasksStageView(GracefulTemplateView):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         self.tasks_facade = ui_web_container.tasks_facade
-        self.sorting_config = tasks_container.get_sorting_config()
+        self.sorting_config = get_sorting_config()
 
     def populate_context(self, context, **kwargs):
         context["release_column_enabled"] = self.tasks_facade.is_release_column_enabled()
@@ -153,7 +153,7 @@ class CurrentTasksChildrenView(TemplateView):
         super().__init__(**kwargs)
         self.tasks_facade = ui_web_container.tasks_facade
         self.child_tasks_facade = ui_web_container.child_tasks_facade
-        self.sorting_config = tasks_container.get_sorting_config()
+        self.sorting_config = get_sorting_config()
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)

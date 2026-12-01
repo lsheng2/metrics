@@ -5,7 +5,7 @@ from django.conf import settings
 from django.utils import timezone
 
 from tasks.app.api.api_for_task_search import ApiForTaskSearch
-from tasks.app.domain.model.task import Task, TaskSearchCriteria, EnrichmentOptions, WorkTimeExtractorType
+from tasks.app.api.model import Task, TaskSearchCriteria, EnrichmentOptions, WorkTimeExtractorType
 from ..convertors.member_convertor import MemberConvertor
 from ..data.member_data import MemberData
 from ..data.task_data import TaskData

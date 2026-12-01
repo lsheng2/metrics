@@ -2,8 +2,7 @@ from typing import Callable, List, Set, Union, Optional, Tuple, Any
 
 from natsort import natsort_keygen, ns
 
-from tasks.app.domain.model.config import SortingConfig
-from tasks.app.domain.model.task import Task
+from tasks.app.api.model import SortingConfig, Task
 from .task_data_extractor import TaskDataExtractor
 from ..data.task_data import TaskData
 

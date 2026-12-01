@@ -1,6 +1,6 @@
 from typing import List, Union
 
-from tasks.app.domain.model.config import WorkflowConfig
+from tasks.app.api.model import WorkflowConfig
 from ..convertors.task_convertor import TaskConvertor
 from ..data.hierarchical_item_data import HierarchicalItemData
 from ..data.task_data import TaskData
