@@ -39,6 +39,10 @@ oracle includes actual summary Git and assist-file persistence/reopen, accepted
 material/candidate verification, exact error translations, unchanged bytes/digests/
 keys and no repair-through-submit. Closure additionally requires isolated Django
 check, a newly built private wheel, and the existing module/size/whitespace gates.
+Proposal-owned builders supply provenance at initial construction, not by replacing
+an already-invalid legacy DTO. Required-field implementation must also migrate the
+existing shared test builders in `summary_fixtures.py` and `test_task_run_port.py`
+and their direct callers; production defaults or format fallbacks are prohibited.
 
 动机与范围见 `proposal.md`（Why / What Changes），行为要求见本变更的 9 个 delta spec；本文只写"怎么做"，按 capability
 名引用要求，不重复场景。未加模块前缀的 `app/`、`services/`、`out/`、`management/` 路径均位于 `project_management/` 下。

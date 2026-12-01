@@ -1,12 +1,13 @@
 """Proposed B2 acceptance at the actual summary/assist persistence owners."""
-from dataclasses import asdict, replace
+from dataclasses import asdict
 from datetime import UTC, datetime, timedelta
 
 import pytest
 
-from project_management.app.domain.capture_values import canonical_bytes, decode_json
+from project_management.app.domain.capture_values import canonical_bytes, decode_json, sha256_bytes
 from project_management.app.domain.report_contracts import ReportError
 from project_management.app.domain.summary_contracts import AnalysisError
+from project_management.app.domain.task_runs import TaskDispatch, TaskResultSummary, TaskRunResult, TaskRunSnapshot
 from project_management.services.summary_analysis import SummaryAnalysisService
 from project_management.services.report_assists import ReportAssistService
 from project_management.services.report_assist_records import read_assist_candidate, read_assist_observation
@@ -25,8 +26,27 @@ def _facts():
     )
 
 
-def _with_facts(value):
-    return replace(value, dispatch=replace(value.dispatch, provenance=_facts()))
+def _responses(case, attempt, output=None):
+    content = canonical_bytes(output if output is not None else case.output(attempt.prepared)).decode()
+    digest = sha256_bytes(content.encode())
+    dispatch = TaskDispatch(
+        provider='openai-compatible', model='scripted', runtime_version='test',
+        profile_definition_sha256=attempt.profile_definition_hash, tool_definition_sha256=None,
+        dispatched=True, uncertainty='dispatched', usage=None, provenance=_facts(),
+    )
+    common = dict(
+        run_id='run-fixture', profile_id=attempt.request.profile_id, profile_version=attempt.request.profile_version,
+        status='succeeded', source_input_sha256=attempt.prepared.input_hash,
+        input_sha256=attempt.prepared.input_hash, effective_input_sha256=attempt.prepared.input_hash,
+        dispatch=dispatch, error_code=None, retry=None,
+    )
+    return (
+        TaskRunSnapshot(**common, result=TaskResultSummary(
+            output_sha256=digest, output_schema_sha256=attempt.output_schema_hash, usage=None,
+        )),
+        TaskRunResult(**common, output_schema_sha256=attempt.output_schema_hash,
+                      output_sha256=digest, content_json=content, usage=None),
+    )
 
 
 def _damage(dispatch, mutation):
@@ -72,7 +92,7 @@ def test_summary_reopen_preserves_facts_or_refuses_without_rewrite(record, mutat
             *args, source, case.contract, case.principal(), datetime.now(UTC) + timedelta(minutes=5),
         ).attempt
         archive.claim_analysis_dispatch(*args, attempt.attempt_id)
-        snapshot, result = map(_with_facts, case.responses(attempt))
+        snapshot, result = _responses(case, attempt)
         archive.record_analysis_observation(*args, attempt.attempt_id, {'snapshot': snapshot})
         if record == 'accepted':
             archive.accept_analysis(*args, attempt.attempt_id, snapshot, result, case.contract)
@@ -119,12 +139,10 @@ def test_summary_reopen_preserves_facts_or_refuses_without_rewrite(record, mutat
 @pytest.mark.xfail(reason='B2 consumer durable assist observation and candidate')
 @pytest.mark.parametrize('record', ('observation', 'candidate'))
 @pytest.mark.parametrize('mutation', ('none', 'missing', 'future-format'))
-def test_assist_reopen_preserves_facts_or_refuses_without_rewrite(tmp_path, record, mutation):
+def test_assist_reopen_preserves_facts_or_refuses_without_rewrite(tmp_path, monkeypatch, record, mutation):
     expected = asdict(_facts())
+    monkeypatch.setattr(SummaryScenario, 'responses', _responses)
     env = make_assist_environment(tmp_path)
-    env.state['response_hook'] = lambda method, snapshot, result: _with_facts(
-        result if method == 'result' else snapshot,
-    )
     ready = submit(env)
     assert ready.state == 'candidate_ready'
     args = (env.archive.actor, env.archive.project.id, env.archive.stage.id, env.draft.draft_id)

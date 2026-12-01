@@ -2,7 +2,7 @@
 
 ## Now / Next / Blockers
 
-Now: Published follow-up is b5558d8 (private wheel4d5d123: consumers93/host24). B2 corrected design and proposed28-case consumer oracle include actual summary/assist durable reopen; strict pending run28xfail, unmasked failures are missing runtime/owned provenance types. Repeat review pending; no B2 product code or pin change.
+Now: Published product follow-up is b5558d8 (wheel4d5d123). Proposal6c7a9b3 now has independent initial-construction builders for required provenance, including summary/assist durable reopen; strict run28xfail, unmasked failures are missing types. Bounded rereview pending; no B2 product code or pin change.
 Next: finish independent B2 contract/oracle review and exact Checkpoint1 approval, then implement the typed adapter/durable-codec extension; historical DEV12-1/2 oracle baseline4ef59e1 is unchanged.
 Blockers: B2 contract/oracle approval, producer implementation/new private wheel and formal candidate/pin admission; F13/F7, host drain and human acceptance remain separate.
 Assumptions: no mainline promotion without the new admitted pin/hash; no released wheel, old intent, F17, M13, KPI, 16-observation or real-state changes. Owned files: adapter/settings/tests, classification/tests, ledger/spec/current guide.

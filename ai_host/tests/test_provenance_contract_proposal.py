@@ -1,12 +1,14 @@
 """Proposed B2 consumer oracle; not part of frozen DEV12-1/2."""
-from dataclasses import asdict, replace
+from dataclasses import asdict
+from datetime import UTC, datetime, timedelta
 
 import pytest
 
-from project_management.app.domain.capture_values import canonical_bytes, decode_json
+from ai_base_runtime.apps import DispatchObservation, ResultSummary, RunResult, RunSnapshot
+from ai_host.task_runs import RuntimeTaskRunPort
+from project_management.app.domain.capture_values import canonical_bytes, content_hash, decode_json
 from project_management.app.domain.task_run_codec import result_from_record, snapshot_from_record
-
-from ai_host.tests.test_task_run_port import PRINCIPAL, RecordingFacade, port, request, result, snapshot
+from project_management.app.domain.task_runs import TaskPrincipal, TaskRunAdmissionMetadata, TaskRunRequest
 
 
 FACTS = {
@@ -19,13 +21,43 @@ FACTS = {
 def _observation(kind, facts=None):
     from ai_base_runtime.apps import ExecutionProvenance
 
-    task = request()
-    value = snapshot(task, status='running') if kind == 'snapshot' else result(task)
-    dispatch = replace(value.dispatch, provenance=ExecutionProvenance(**(FACTS if facts is None else facts)))
-    runtime_port = port(RecordingFacade(replace(value, dispatch=dispatch)))
+    content = {'summary': 'Observed output'}
+    task = TaskRunRequest(
+        profile_id='metrics.project_summary', profile_version='1', profile_definition_sha256='a'*64,
+        output_schema_sha256='b'*64, input_json=canonical_bytes(content).decode(),
+        input_sha256=content_hash(content), client_run_key='proposal-key',
+        deadline_at=datetime.now(UTC) + timedelta(minutes=1), limits={}, minimum_result_retention_seconds=120,
+        correlation_id='proposal-correlation',
+    )
+    dispatch = DispatchObservation(
+        provider='openai-compatible', model='scripted', runtime_version='test',
+        profile_definition_digest='a'*64, dispatched=True, uncertainty='dispatched',
+        provenance=ExecutionProvenance(**(FACTS if facts is None else facts)),
+    )
+    common = dict(
+        run_id='proposal-run', app_id='metrics', profile_id=task.profile_id, profile_version=task.profile_version,
+        input_sha256=task.input_sha256, effective_input_sha256=task.input_sha256, dispatch=dispatch,
+    )
+    value = (RunSnapshot(**common, status='running', result=ResultSummary(), effective_deadline_at=task.deadline_at)
+             if kind == 'snapshot' else RunResult(
+                 **common, status='succeeded', output_schema_sha256='b'*64,
+                 output_sha256=content_hash(content), content=content, usage=None,
+             ))
+
+    class Facade:
+        def get(self, principal, run_id, *, timeout):
+            return value
+
+        def result(self, principal, run_id, *, timeout):
+            return value
+
+    principal = TaskPrincipal(subject='owner', runtime_subject='owner', display_name='Owner', anonymous=False)
+    runtime_port = RuntimeTaskRunPort(Facade(), admission_metadata=TaskRunAdmissionMetadata(
+        model_identity={'provider': 'openai-compatible', 'model': 'scripted'}, runtime_version='test',
+    ))
     if kind == 'snapshot':
-        return runtime_port.get(PRINCIPAL, task, value.run_id)
-    return runtime_port.result(PRINCIPAL, task, value.run_id)
+        return runtime_port.get(principal, task, value.run_id)
+    return runtime_port.result(principal, task, value.run_id)
 
 
 @pytest.mark.xfail(reason='B2-7 proposed consumer provenance round-trip')
