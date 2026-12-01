@@ -50,9 +50,10 @@ class TestSummaryAttemptAdmission(SummaryScenario, unittest.TestCase):
         failed_snapshot = replace(
             snapshot,
             status='failed',
+            dispatch=replace(snapshot.dispatch, dispatched=False, uncertainty='not_dispatched'),
             result=replace(snapshot.result, output_sha256=None, output_schema_sha256=None),
-            error_code='backend_failed',
-            retry='no',
+            error_code='backend_not_executed',
+            retry='observe',
         )
         failed = self.task_record(failed_snapshot)
         self.assertFalse(self.blocked(attempt, ({'snapshot': failed},)))

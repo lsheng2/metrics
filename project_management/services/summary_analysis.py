@@ -4,7 +4,7 @@ import time
 
 from project_management.app.domain.summary_contracts import AnalysisCancellation, AnalysisError, AnalysisStep
 from project_management.app.domain.task_run_codec import cancellation_from_record, snapshot_from_record
-from project_management.app.domain.task_run_observations import execution_is_settled
+from project_management.app.domain.task_run_observations import execution_is_settled, submit_was_rejected
 from project_management.app.domain.task_runs import TaskPrincipal, TaskRunError
 from project_management.services.summary_journal_reads import validate_principal
 
@@ -101,10 +101,11 @@ class SummaryAnalysisService:
                 return AnalysisStep('canceled', attempt_id, error_code=error.code)
             raise
         except TaskRunError as error:
-            state = 'rejected' if operation == 'submit' and error.retry == 'correct' else 'unknown'
             code = error.runtime_code or error.code
+            observation = {'code': code, 'retry': error.retry, 'operation': operation}
+            state = 'rejected' if submit_was_rejected(observation) else 'unknown'
             self.archive.record_analysis_observation(*arguments, {
-                'state': state, 'code': code, 'retry': error.retry, 'operation': operation,
+                **observation, 'state': state,
             })
             return AnalysisStep(state, attempt_id, error_code=code)
 

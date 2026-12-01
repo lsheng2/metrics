@@ -238,6 +238,7 @@ class ReportAssistService:
             state = self._snapshot_state(snapshot)
             if snapshot.status != 'succeeded' or not settled:
                 return self._record(args, {**observation, 'state': state})
+            observation['operation'] = 'result'
             result = self.task_run_port.result(principal, attempt.request, snapshot.run_id)
             observation['result'] = result
             output = self.contract.validate_result(attempt.prepared, attempt.request, snapshot, result)

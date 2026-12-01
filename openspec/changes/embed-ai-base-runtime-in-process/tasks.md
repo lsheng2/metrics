@@ -2,14 +2,14 @@
 
 ## Now / Next / Blockers
 
-Now: DEV12.A1 verified against the unchanged M12 private wheel: 71 passed/3 xfailed, including both business joins; branch only.
-Next: DEV12.A2 closed classifier and persistent recovery checks; acceptance baseline is 4ef59e1.
+Now: DEV12.A1/A2 verified on unchanged M12 private wheel: A1 71 passed/3 xfailed; A2 57 passed, including both business joins; branch only.
+Next: qualification owner freezes shared conformance/provenance slice and remaining SDK recovery fixtures, then independent review and paired candidate admission; oracle baseline 4ef59e1.
 Blockers: provenance contract approval, shared conformance, independent review and formal candidate admission remain separate.
 Assumptions: no mainline promotion without the new admitted pin/hash; no released wheel, old intent, F17, M13, KPI, 16-observation or real-state changes. Owned files: adapter/settings/tests, classification/tests, ledger/spec/current guide.
 Checkpoint 1: approved 2026-12-01 (source baseline `bcc7c3f`; owner instruction at 19:55 +08:00 implements the reviewed A1/A2 handoff).
 Budget: two implementation milestones, then a qualification decision. Feature list covers this slice only; 2/2 is not whole-change closure.
 - [x] DEV12.A1: fixed transport ceiling/original not_after; DEV12-1, task port, codec, settings and both runtime joins pass (dev12-a1.xml in session b61db720 files).
-- [ ] DEV12.A2: closed operation/code classifier; verify DEV12-2 and summary admission/journal/authoring recovery families.
+- [x] DEV12.A2: closed operation/code classifier; DEV12-2 and summary admission/journal/authoring recovery pass (dev12-a2.xml in session b61db720 files).
 - [ ] DEV12.QUALIFY: conformance/provenance, independent review, candidate and paired pin; REVIEW.HOST drain, REVIEW.JOIN, F13/F7/human gates remain open.
 ### Real Provider/Model Acceptance (2026-11-28)
 

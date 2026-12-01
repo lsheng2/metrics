@@ -29,7 +29,6 @@ CASES = (
 )
 
 
-@pytest.mark.xfail(reason='DEV12-2 authoritative rejection classification')
 def test_only_submit_rejection_is_proof_regardless_of_retry_advice():
     for code, retry, rejected in CASES:
         for operation in ('submit', 'lookup', 'get', 'result', 'cancel', 'observe', None):
@@ -39,7 +38,6 @@ def test_only_submit_rejection_is_proof_regardless_of_retry_advice():
 
 
 class TestSummaryAdmissionPersistence(SummaryScenario, unittest.TestCase):
-    @pytest.mark.xfail(reason='DEV12-2 persistent summary rejection')
     def test_summary_rejection_and_uncertainty_survive_reconstruction(self):
         for code, retry, rejected in CASES:
             attempt = self.attempt()
@@ -69,7 +67,6 @@ class TestSummaryAdmissionPersistence(SummaryScenario, unittest.TestCase):
             assert [call[0] for call in port.calls] == ['start', 'lookup']
 
 
-@pytest.mark.xfail(reason='DEV12-2 persistent authoring rejection')
 def test_authoring_rejection_and_uncertainty_survive_reconstruction(tmp_path):
     for index, (code, retry, rejected) in enumerate(CASES):
         env = make_assist_environment(tmp_path / str(index))

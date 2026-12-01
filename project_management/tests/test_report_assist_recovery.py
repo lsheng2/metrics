@@ -74,6 +74,23 @@ def test_shouldKeepUnverifiedRuntimeBindingUnknown(assist_environment):
     assert len(env.requests) == 1
 
 
+def test_result_refusal_records_actual_operation_not_submit(assist_environment):
+    env = assist_environment
+
+    def response(method, snapshot, result):
+        if method == 'result':
+            raise TaskRunError('admission_paused', retry='observe')
+        return snapshot
+
+    env.state['response_hook'] = response
+    status = submit(env)
+    assert status.state == 'observing'
+    with env.archive._report_repository(env.archive.actor, env.archive.project.id, env.archive.stage.id) as repo:
+        observation = ReportAssistStore(repo).observations(status.assist_id)[-1]
+    assert observation['operation'] == 'result'
+    assert observation['snapshot']['run_id']
+
+
 def test_shouldObserveCanceledRequestUntilRemoteExposureIsSettled(assist_environment):
     env = assist_environment
     env.state['drop_submit'] = True

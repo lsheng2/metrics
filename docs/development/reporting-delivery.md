@@ -23,9 +23,9 @@ The isolated dev12 branch requires the M12 private candidate: fixed `timeout_sec
 Start/lookup preserve stored request bytes and identity; authoring retains its original 180-second deadline and call timeout remains 30 seconds.
 Do not run this branch with released dev11 or add a compatibility fallback. Promote adapter and qualified pin/hash together.
 No formal dev12 admission, real-state migration or new runtime activation is authorized by the branch.
-Current execution priority is Windows. Linux, WSL and Linux-container validation
-are deferred; their interfaces and environment definitions remain available for
-later qualification and are not prerequisites for this Windows packet.
+The candidate uses one submit-operation/code allowlist for rejection proof, not retry advice; summary and authoring share it on write/read.
+Conflicts, undetermined admission, timeout, absent lookup and unknown codes retain uncertainty; result-call failures are not submit refusal evidence.
+Windows is the current priority; Linux/WSL/container validation is deferred, with interfaces retained for later qualification rather than this packet.
 
 Dev11 changes only model output-schema delivery relative to dev10; new-wheel/live gates are separate.
 The fresh Windows interpreter is `D:/AIGC/d11-1128/venv/Scripts/python.exe`.
