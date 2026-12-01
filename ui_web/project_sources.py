@@ -2,7 +2,7 @@ from dataclasses import dataclass
 
 from bug_metrics.app.api import ApiForBugTrend
 from bug_metrics.app.api.provider_profile_registry import ProjectProviderProfileRegistry
-from bug_metrics.models import BugTrendScopeProviderBinding
+from bug_metrics.app.api.scope_config import BINDING_STATUS_EXPLICIT
 from project_management.app.api import ScopeSelection
 
 
@@ -57,7 +57,7 @@ class ProjectSourceChoices:
     def _is_explicit_jira_binding(self, binding, profile):
         return (
             profile is not None
-            and binding.status == BugTrendScopeProviderBinding.STATUS_EXPLICIT
+            and binding.status == BINDING_STATUS_EXPLICIT
             and binding.provider_id == 'jira'
             and profile.provider_id == 'jira'
         )

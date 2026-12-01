@@ -3,8 +3,9 @@ from dataclasses import replace
 
 from django.conf import settings
 
-from bug_metrics.app.api.provider_profile_config import PROFILE_JSON_FIELDS, provider_profile_config_from_post
-from bug_metrics.provider_profile_security import without_profile_secret_values
+from bug_metrics.app.api.provider_profile_config import (
+    PROFILE_JSON_FIELDS, provider_profile_config_from_post, without_profile_secret_values,
+)
 
 from ..data.bug_trend_data import BugTrendProviderProfileRow, BugTrendProviderSetupEditor
 from .provider_scope_setup import provider_setup_options, provider_setup_template

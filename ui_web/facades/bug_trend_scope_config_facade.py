@@ -1,5 +1,5 @@
 from bug_metrics.app.api.scope_config import SEMANTIC_LIST_FIELDS, SavedScopeConfig, normalize_scope_list_values, saved_scope_config_from_dict
-from bug_metrics.models import JiraScopeConfig
+from bug_metrics.app.api import scope_config as scope_values
 from jira_sync.app.api.jira_query_builder import JiraScopeQueryBuilder
 
 from ..data.bug_trend_data import BugTrendProviderProfileChoice, BugTrendScopeBindingData, BugTrendScopeConfigProviderContext, BugTrendScopeLibraryRow, BugTrendScopeLibraryScopeData, BugTrendScopeOption
@@ -311,7 +311,7 @@ class BugTrendScopeConfigFacadeMixin:
             'jql': '',
             'owner_field': 'assignee',
             'timezone': 'UTC',
-            'bucket_granularity': JiraScopeConfig.GRANULARITY_WEEKLY,
+            'bucket_granularity': scope_values.GRANULARITY_WEEKLY,
             'enabled': False,
         }
         if profile_id:
@@ -417,7 +417,7 @@ class BugTrendScopeConfigFacadeMixin:
         source_mode = self._source_mode(post_data.get('source_mode', ''))
         query_builder_state = {}
         jql = post_data.get('jql', '')
-        if source_mode == JiraScopeConfig.SOURCE_MODE_QUERY_BUILDER:
+        if source_mode == scope_values.SOURCE_MODE_QUERY_BUILDER:
             query_builder_state = self._query_builder_state_from_post(post_data)
             jql = JiraScopeQueryBuilder().build(query_builder_state)
         payload = {field_name: post_data.get(field_name, '') for field_name in [
@@ -448,16 +448,16 @@ class BugTrendScopeConfigFacadeMixin:
         open_picker = str(query_data.get('open_picker', '') or '').strip() if query_data is not None else ''
         return {
             'mode': source_mode,
-            'custom_jql_active': source_mode == JiraScopeConfig.SOURCE_MODE_CUSTOM_JQL,
-            'query_builder_active': source_mode == JiraScopeConfig.SOURCE_MODE_QUERY_BUILDER,
-            'custom_jql_value': preview_config.jql if source_mode == JiraScopeConfig.SOURCE_MODE_CUSTOM_JQL else config.jql,
+            'custom_jql_active': source_mode == scope_values.SOURCE_MODE_CUSTOM_JQL,
+            'query_builder_active': source_mode == scope_values.SOURCE_MODE_QUERY_BUILDER,
+            'custom_jql_value': preview_config.jql if source_mode == scope_values.SOURCE_MODE_CUSTOM_JQL else config.jql,
             'query_builder_state': builder_state,
             'query_builder_jql': JiraScopeQueryBuilder().build(builder_state),
             'query_builder_project_options': self._query_builder_project_options(builder_state, metadata_options),
             'query_builder_controls': self._query_builder_controls(builder_state, metadata_options),
             'query_builder_custom_field_rows': self._query_builder_custom_field_rows(builder_state, metadata_options),
-            'custom_jql_mode': JiraScopeConfig.SOURCE_MODE_CUSTOM_JQL,
-            'query_builder_mode': JiraScopeConfig.SOURCE_MODE_QUERY_BUILDER,
+            'custom_jql_mode': scope_values.SOURCE_MODE_CUSTOM_JQL,
+            'query_builder_mode': scope_values.SOURCE_MODE_QUERY_BUILDER,
             'open_picker': open_picker,
         }
 
@@ -506,12 +506,12 @@ class BugTrendScopeConfigFacadeMixin:
 
     def _source_mode(self, raw_source_mode: str) -> str:
         source_mode = str(raw_source_mode or '').strip()
-        if source_mode == JiraScopeConfig.SOURCE_MODE_QUERY_BUILDER:
-            return JiraScopeConfig.SOURCE_MODE_QUERY_BUILDER
-        return JiraScopeConfig.SOURCE_MODE_CUSTOM_JQL
+        if source_mode == scope_values.SOURCE_MODE_QUERY_BUILDER:
+            return scope_values.SOURCE_MODE_QUERY_BUILDER
+        return scope_values.SOURCE_MODE_CUSTOM_JQL
 
     def _metadata_item_types(self, config: SavedScopeConfig) -> list[str]:
-        if self._source_mode(config.source_mode) == JiraScopeConfig.SOURCE_MODE_QUERY_BUILDER:
+        if self._source_mode(config.source_mode) == scope_values.SOURCE_MODE_QUERY_BUILDER:
             builder_issue_types = normalize_scope_list_values((config.query_builder_state or {}).get('issue_types', []))
             if builder_issue_types:
                 return builder_issue_types

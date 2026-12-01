@@ -53,7 +53,7 @@
 - [x] 3.3 ui_web→forecast
 - [x] 3.4 ui_web→pull_requests
 - [x] 3.5 ui_web→velocity
-- [ ] 3.6 ui_web→bug_metrics；之后基线不含 path 以 `ui_web/` 开头的条目
+- [x] 3.6 ui_web→bug_metrics；之后基线不含 path 以 `ui_web/` 开头的条目
 - [ ] 3.7 删除影响计数端口（D12）：去掉 `provider_profile_config.py:8` 与 `scope_config.py:7`。删除 EXP-10 的 xfail 标记。
   验证：bug_metrics、provider_sync 与 jira_sync 的聚焦测试，删除影响的字段与计数不变；门禁；
   验收中 EXP-10 通过，`compute_done` 报告 10/10。
@@ -64,14 +64,14 @@
   列出的 8 条。验证：ai_host 与 PM 的聚焦测试；门禁。到关闭时仍未释放的，把本组移到后续变更。
 
 ## Now / Next / Blockers
-Now: 3.5 完成；velocity 经 `app/api/model.py` 公开原值类型，3 个 UI 文件改用公开入口，基线 74→70，ui_web→velocity 条目为 0。3.4 的 `938bf47` 已无冲突快进并推送，远端 SHA 已核实。
-Next: 本项快进推送后，执行 3.6 ui_web→bug_metrics；先检查主副本状态与最近提交，只公开常量与函数，不新增 ORM/QuerySet 公开面。
+Now: 3.6 完成；bug_metrics 在既有 API 文件公开四个配置常量与原脱敏函数，3 个 UI 文件不再导入其私有文件。基线 70→67，ui_web 条目为 0。3.5 的 `699b6cd` 已无冲突快进并推送，远端 SHA 已核实。
+Next: 本项快进推送后，执行 3.7 D12 删除影响计数端口；先检查主副本状态与最近提交，保持删除影响字段/计数并验证缺注册时拒绝查询和删除。
 Blockers: M3 续做无阻断；M4 与 Close 仍未释放。3.2 首轮会议恢复 400 的未解释风险保留在原提交与 Close follow-up。
-聚焦测试先因缺少公开入口失败；一次重跑暴露新测试误用 MemberVelocityConfig，核对 builder 后仅修正新夹具，总配置与成员配置分开组装。之后单项通过；velocity 全集与 17 个关联 UI 文件 `191 passed in 36.18s`，无 skip/deselect，隔离 Django check 通过。
-验收 `9 passed, 1 xfailed in 42.61s`；compute_done 为 `9/10 features done`（退出 1，EXP-10 按计划未完成）；HEAD 与 fetch 后 origin/main 两遍门禁 checked 1332、violations 70、problems 0。
-Assumptions: 只重新导出原类型并迁移导入，不改变算法、界面、依赖版本或共享夹具；docs_impact 为 none，现行模块边界文档已经规定该公开入口规则。未重跑与本项无依赖的 PM/报告全量；其 3.2 证据在 `4fa69f8`。
-解释器：`D:/AIGC/d11-1128/venv/Scripts/python.exe`；入口：`-I scripts/validation/run_report_authoring_tests.py`；证据目录：`C:/Users/lsheng2/AppData/Local/Temp/f17-m3-finish-20261201-184903-912/`，本项为 `m35-*`。原失败证据保留不变。
-Files: velocity 公开值类型与真实报表回归、3 个 UI 导入文件、边界基线和本台账。
+两个新测试先红后绿；Scope/Profile/绑定/来源选择与关联 UI 回归 `211 passed in 76.11s`，无 skip/deselect，隔离 Django check 通过。Scope UI 文件保持原有 796 行，未增加豁免或放宽上限。
+验收 `9 passed, 1 xfailed in 45.96s`；compute_done 为 `9/10 features done`（退出 1，EXP-10 按计划未完成）；HEAD 与 fetch 后 origin/main 两遍门禁 checked 1332、violations 67、problems 0。
+Assumptions: 只公开原常量/函数并迁移导入，不新增 ORM/QuerySet 公开面，不改变算法、界面、依赖或共享夹具；docs_impact 为 none，现行模块边界文档已经规定该公开入口规则。未重跑与本项无依赖的 PM/报告全量；其 3.2 证据在 `4fa69f8`。
+解释器：`D:/AIGC/d11-1128/venv/Scripts/python.exe`；入口：`-I scripts/validation/run_report_authoring_tests.py`；证据目录：`C:/Users/lsheng2/AppData/Local/Temp/f17-m3-finish-20261201-184903-912/`，本项为 `m36-*`。原失败证据保留不变。
+Files: bug_metrics 两个 API 文件与两个回归文件、3 个 UI 导入文件、边界基线和本台账。
 
 ## Decisions
 

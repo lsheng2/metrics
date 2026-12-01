@@ -5,6 +5,7 @@ from django.db import transaction
 from django.db.models import F
 
 from bug_metrics.models import BugTrendAuditEvent, BugTrendScopeProviderBinding, ProviderProfileConfig
+from bug_metrics.provider_profile_security import without_profile_secret_values
 from provider_sync.models import ProviderAggregateArtifact, ProviderFact, ProviderFactSnapshot, ProviderSyncCursor
 
 from .provider_profile_config_payload import (

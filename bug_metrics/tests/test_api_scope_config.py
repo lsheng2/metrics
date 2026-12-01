@@ -11,6 +11,27 @@ from jira_sync.models import JiraSyncCursor
 
 
 class TestScopeConfigApi(TestCase):
+    def test_shouldUsePublicScopeValuesForModesAndExplicitBinding(self):
+        from bug_metrics.app.api import scope_config as public
+        from bug_metrics.app.api.scope_provider_binding import ScopeProviderBindingResolution
+
+        for mode, expected in (
+            (public.SOURCE_MODE_CUSTOM_JQL, 'custom_jql'),
+            (public.SOURCE_MODE_QUERY_BUILDER, 'query_builder'),
+        ):
+            config = public.saved_scope_config_from_dict({
+                'source_mode': mode,
+                'bucket_granularity': public.GRANULARITY_WEEKLY,
+            })
+            self.assertEqual(expected, config.source_mode)
+            self.assertEqual('weekly', config.bucket_granularity)
+
+        binding = ScopeProviderBindingResolution(
+            '7', 'synthetic-profile', 'jira', public.BINDING_STATUS_EXPLICIT, {}, [],
+        )
+        self.assertEqual('explicit', binding.status)
+        self.assertTrue(binding.is_resolved)
+
     def test_shouldLoadSavedScopeConfigFromJiraScopeConfigAuthority(self):
         # Given
         scope = self._create_scope(name='STDEL load', critical_high_values=['P1-Critical'])

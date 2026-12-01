@@ -6,6 +6,24 @@ from bug_metrics.app.api.provider_profile_registry import ChartRecipeRequirement
 
 
 class TestProjectProviderProfileRegistry(SimpleTestCase):
+    def test_shouldSanitizeDisplayValuesThroughPublicProfileApiWithoutMutatingSource(self):
+        from bug_metrics.app.api.provider_profile_config import without_profile_secret_values
+
+        source = {
+            'credential_ref': 'profile:synthetic',
+            'credentials': {'api_token': 'synthetic-only-token'},
+            'nested': [{'safe': 'visible', 'password': 'synthetic-only-password'}],
+        }
+
+        sanitized = without_profile_secret_values(source)
+
+        self.assertEqual({
+            'credential_ref': 'profile:synthetic',
+            'nested': [{'safe': 'visible'}],
+        }, sanitized)
+        self.assertEqual('synthetic-only-token', source['credentials']['api_token'])
+        self.assertEqual('synthetic-only-password', source['nested'][0]['password'])
+
     def test_shouldLoadJiraProfileFromVersionedConfigWithProviderFactsAndBindings(self):
         # Given
         registry = ProjectProviderProfileRegistry.load_default()
