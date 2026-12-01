@@ -12,8 +12,9 @@ Historical S0b measurements below are not new-candidate qualification.
 ### B2 typed observation extension pending approval
 
 The owner requested continued best-solution work at 2026-12-01 21:44 +08:00.
-This section prepares the consumer amendment; it is not Checkpoint 1 or permission
-to rewrite real records. The corresponding producer proposal is the B2 section in
+The owner approved v4 and continuation at22:42 +08:00 against6f73377/AIB979f190.
+This amendment is now frozen; it does not authorize rewriting real records.
+The corresponding producer contract is the B2 section in
 AIB's `extract-embeddable-agent-runtime/design.md`.
 
 `ai_host.task_runs` maps the new runtime `ExecutionProvenance` into a required

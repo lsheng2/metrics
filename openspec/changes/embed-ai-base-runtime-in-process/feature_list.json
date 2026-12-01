@@ -6,7 +6,9 @@
       "behavior": "The bounded candidate adapter preserves persisted request identity and absolute deadline across elapsed time, pause, restart and expiry.",
       "spec": "openspec/changes/embed-ai-base-runtime-in-process/specs/embedded-ai-runtime-host/spec.md",
       "scenario": "Candidate deadline mapping preserves the original request",
-      "acceptance_tests": ["ai_host/tests/test_dev12_deadline.py::test_persisted_request_replays_after_restart_pause_and_expiry"]
+      "acceptance_tests": [
+        "ai_host/tests/test_dev12_deadline.py::test_persisted_request_replays_after_restart_pause_and_expiry"
+      ]
     },
     {
       "id": "DEV12-2",
@@ -17,6 +19,42 @@
         "project_management/tests/test_dev12_admission.py::test_only_submit_rejection_is_proof_regardless_of_retry_advice",
         "project_management/tests/test_dev12_admission.py::TestSummaryAdmissionPersistence::test_summary_rejection_and_uncertainty_survive_reconstruction",
         "project_management/tests/test_dev12_admission.py::test_authoring_rejection_and_uncertainty_survive_reconstruction"
+      ]
+    },
+    {
+      "id": "DEV12-PROVENANCE",
+      "behavior": "Snapshot/result adapters and strict owned codecs preserve runtime provenance, without guessing or rewriting unsupported historical observations.",
+      "spec": "openspec/specs/embedded-ai-runtime-host/spec.md",
+      "scenario": "B2 typed observation extension pending approval",
+      "acceptance_tests": [
+        "ai_host/tests/test_provenance_contract_proposal.py::test_provenance_survives_adapter_and_durable_reconstruction[incomplete-snapshot]",
+        "ai_host/tests/test_provenance_contract_proposal.py::test_provenance_survives_adapter_and_durable_reconstruction[incomplete-result]",
+        "ai_host/tests/test_provenance_contract_proposal.py::test_provenance_survives_adapter_and_durable_reconstruction[multiple-snapshot]",
+        "ai_host/tests/test_provenance_contract_proposal.py::test_provenance_survives_adapter_and_durable_reconstruction[multiple-result]",
+        "ai_host/tests/test_provenance_contract_proposal.py::test_provenance_survives_adapter_and_durable_reconstruction[unobserved-snapshot]",
+        "ai_host/tests/test_provenance_contract_proposal.py::test_provenance_survives_adapter_and_durable_reconstruction[unobserved-result]",
+        "ai_host/tests/test_provenance_contract_proposal.py::test_unsupported_provenance_is_rejected_without_rewriting_record[missing-snapshot]",
+        "ai_host/tests/test_provenance_contract_proposal.py::test_unsupported_provenance_is_rejected_without_rewriting_record[missing-result]",
+        "ai_host/tests/test_provenance_contract_proposal.py::test_unsupported_provenance_is_rejected_without_rewriting_record[future-format-snapshot]",
+        "ai_host/tests/test_provenance_contract_proposal.py::test_unsupported_provenance_is_rejected_without_rewriting_record[future-format-result]",
+        "ai_host/tests/test_provenance_contract_proposal.py::test_unsupported_provenance_is_rejected_without_rewriting_record[extra-snapshot]",
+        "ai_host/tests/test_provenance_contract_proposal.py::test_unsupported_provenance_is_rejected_without_rewriting_record[extra-result]",
+        "ai_host/tests/test_provenance_contract_proposal.py::test_unsupported_provenance_is_rejected_without_rewriting_record[bool-counter-snapshot]",
+        "ai_host/tests/test_provenance_contract_proposal.py::test_unsupported_provenance_is_rejected_without_rewriting_record[bool-counter-result]",
+        "ai_host/tests/test_provenance_contract_proposal.py::test_unsupported_provenance_is_rejected_without_rewriting_record[inconsistent-snapshot]",
+        "ai_host/tests/test_provenance_contract_proposal.py::test_unsupported_provenance_is_rejected_without_rewriting_record[inconsistent-result]",
+        "project_management/tests/test_provenance_durable_proposal.py::test_summary_reopen_preserves_facts_or_refuses_without_rewrite[none-observation]",
+        "project_management/tests/test_provenance_durable_proposal.py::test_summary_reopen_preserves_facts_or_refuses_without_rewrite[none-accepted]",
+        "project_management/tests/test_provenance_durable_proposal.py::test_summary_reopen_preserves_facts_or_refuses_without_rewrite[missing-observation]",
+        "project_management/tests/test_provenance_durable_proposal.py::test_summary_reopen_preserves_facts_or_refuses_without_rewrite[missing-accepted]",
+        "project_management/tests/test_provenance_durable_proposal.py::test_summary_reopen_preserves_facts_or_refuses_without_rewrite[future-format-observation]",
+        "project_management/tests/test_provenance_durable_proposal.py::test_summary_reopen_preserves_facts_or_refuses_without_rewrite[future-format-accepted]",
+        "project_management/tests/test_provenance_durable_proposal.py::test_assist_reopen_preserves_facts_or_refuses_without_rewrite[none-observation]",
+        "project_management/tests/test_provenance_durable_proposal.py::test_assist_reopen_preserves_facts_or_refuses_without_rewrite[none-candidate]",
+        "project_management/tests/test_provenance_durable_proposal.py::test_assist_reopen_preserves_facts_or_refuses_without_rewrite[missing-observation]",
+        "project_management/tests/test_provenance_durable_proposal.py::test_assist_reopen_preserves_facts_or_refuses_without_rewrite[missing-candidate]",
+        "project_management/tests/test_provenance_durable_proposal.py::test_assist_reopen_preserves_facts_or_refuses_without_rewrite[future-format-observation]",
+        "project_management/tests/test_provenance_durable_proposal.py::test_assist_reopen_preserves_facts_or_refuses_without_rewrite[future-format-candidate]"
       ]
     }
   ]
