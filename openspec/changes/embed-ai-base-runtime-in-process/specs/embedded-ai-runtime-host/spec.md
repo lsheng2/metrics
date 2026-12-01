@@ -9,6 +9,23 @@ Django 与运行时共用一个 Host 白名单；宿主一致性套件和版本�
 
 ## ADDED Requirements
 
+### Requirement: Candidate observations preserve owned execution provenance
+The proposed B2 extension SHALL preserve runtime provenance in required
+Dashboard-owned typed snapshot/result observations, with an explicit nested
+format version and no inferred provider identity. It remains pending approval.
+
+#### Scenario: B2 typed observation extension pending approval
+- **WHEN** a candidate runtime observation crosses the host adapter and is reconstructed from durable bytes
+- **THEN** requested/reported identity, planned/wire mode and incomplete multi-round evidence SHALL remain distinct and unchanged
+- **AND** missing, extra, inconsistent or unsupported-format provenance SHALL be rejected without rewriting historical records
+
+#### Scenario: Summary and assist reopen their own durable provenance
+- **GIVEN** summary observations/accepted material or assist observations/candidates have been persisted and their service objects released
+- **WHEN** fresh readers reopen valid, missing-provenance or future-format records
+- **THEN** valid single/incomplete, multiple/complete and unobserved evidence SHALL preserve its distinct meaning
+- **AND** invalid summary, assist-observation and assist-candidate records SHALL map respectively to `ANALYSIS_RESULT_INVALID`, `REPORT_ARTIFACT_INVALID` and `REPORT_AI_RESULT_INVALID`
+- **AND** historical bytes, digests and request keys SHALL remain unchanged without another submission
+
 ### Requirement: Candidate task transport preserves business identity and admission evidence
 The host SHALL map persisted requests to `timeout_seconds=600.0` and
 `not_after=request.deadline_at`, identically for start and lookup. Refusal evidence SHALL

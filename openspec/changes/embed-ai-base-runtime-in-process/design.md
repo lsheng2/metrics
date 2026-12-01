@@ -9,6 +9,37 @@ Historical S0b measurements below are not new-candidate qualification.
 
 ## Context
 
+### B2 typed observation extension pending approval
+
+The owner requested continued best-solution work at 2026-12-01 21:44 +08:00.
+This section prepares the consumer amendment; it is not Checkpoint 1 or permission
+to rewrite real records. The corresponding producer proposal is the B2 section in
+AIB's `extract-embeddable-agent-runtime/design.md`.
+
+`ai_host.task_runs` maps the new runtime `ExecutionProvenance` into a required
+Dashboard-owned `TaskExecutionProvenance` on `TaskDispatch`. The owned value has
+`format_version=1` plus `planned_output_mode`, `wire_output_mode`, `request_intents`,
+`responses_observed`, `reported_model`, `reported_model_state` and
+`model_observation_complete`. Fields and invariants follow the producer contract;
+configured/requested `model` must never stand in for reported identity.
+
+Both snapshot and result codecs use exact nested shapes, preserve incomplete or
+multiple-identity evidence, and reject missing/extra/version-invalid records.
+Do not silently populate new fields on historical observations, recompute their
+hashes/signatures or reset request keys. Existing summary/assist error translations
+remain authoritative; invalid summary material/observations are
+`ANALYSIS_RESULT_INVALID`, assist observations `REPORT_ARTIFACT_INVALID`, and
+assist candidates `REPORT_AI_RESULT_INVALID`. Full observations/candidates retain
+provenance; compact `result_reference` remains a correlation/digest reference.
+Real-data handling and paired candidate admission require separate approval.
+
+`provenance-acceptance-proposal.json` and the marked test file are proposed
+additions, not a second task ledger or changes to frozen DEV12-1/2. Implementation
+oracle includes actual summary Git and assist-file persistence/reopen, accepted
+material/candidate verification, exact error translations, unchanged bytes/digests/
+keys and no repair-through-submit. Closure additionally requires isolated Django
+check, a newly built private wheel, and the existing module/size/whitespace gates.
+
 动机与范围见 `proposal.md`（Why / What Changes），行为要求见本变更的 9 个 delta spec；本文只写"怎么做"，按 capability
 名引用要求，不重复场景。未加模块前缀的 `app/`、`services/`、`out/`、`management/` 路径均位于 `project_management/` 下。
 

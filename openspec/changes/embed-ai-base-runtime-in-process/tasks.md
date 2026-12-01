@@ -2,9 +2,9 @@
 
 ## Now / Next / Blockers
 
-Now: DEV12.A1/A2 and SDK recovery/publication fixtures pass93, host24 on repaired private wheel4d5d123; AIB installed328 passed/2 xfailed. Independent follow-up review found no blocker. Branch only; no formal pin.
-Next: approve/freeze AIB B2 provenance, then final candidate qualification and paired pin; oracle baseline4ef59e1 remains unchanged and current slice is2/2.
-Blockers: new public/durable provenance approval and formal candidate/pin admission; F13/F7, host drain and human acceptance remain separate.
+Now: Published follow-up is b5558d8 (private wheel4d5d123: consumers93/host24). B2 corrected design and proposed28-case consumer oracle include actual summary/assist durable reopen; strict pending run28xfail, unmasked failures are missing runtime/owned provenance types. Repeat review pending; no B2 product code or pin change.
+Next: finish independent B2 contract/oracle review and exact Checkpoint1 approval, then implement the typed adapter/durable-codec extension; historical DEV12-1/2 oracle baseline4ef59e1 is unchanged.
+Blockers: B2 contract/oracle approval, producer implementation/new private wheel and formal candidate/pin admission; F13/F7, host drain and human acceptance remain separate.
 Assumptions: no mainline promotion without the new admitted pin/hash; no released wheel, old intent, F17, M13, KPI, 16-observation or real-state changes. Owned files: adapter/settings/tests, classification/tests, ledger/spec/current guide.
 Checkpoint 1: approved 2026-12-01 (source baseline `bcc7c3f`; owner instruction at 19:55 +08:00 implements the reviewed A1/A2 handoff).
 Budget: owner resumed direct qualification work at 20:37 +08:00 on 2026-12-01; no handoff unless review/dependency requires it. Feature list covers A1/A2 only; 2/2 is not whole-change closure.
