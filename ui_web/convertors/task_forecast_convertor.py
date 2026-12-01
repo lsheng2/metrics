@@ -1,4 +1,4 @@
-from forecast.app.domain.model.enums import TaskScope
+from forecast.app.api.model import TaskScope
 
 from ..data.task_forecast_data import TaskForecastRequestData
 

@@ -1,8 +1,9 @@
 from django.conf import settings
 from sd_metrics_lib.utils.time import TimeUnit
 
-from forecast.app.domain.model.enums import VelocityStrategy, StoryPointsStrategy, SubjectType
-from forecast.app.domain.model.forecast import ForecastGenerationParameters, Subject
+from forecast.app.api.model import (
+    ForecastGenerationParameters, StoryPointsStrategy, Subject, SubjectType, VelocityStrategy,
+)
 from tasks.app.api.model import Task
 
 

@@ -1,4 +1,5 @@
 import unittest
+from datetime import datetime
 from unittest.mock import AsyncMock
 
 from sd_metrics_lib.utils.time import TimePolicy, TimeUnit
@@ -104,6 +105,33 @@ class TestApiForecastEstimation(unittest.IsolatedAsyncioTestCase):
         forecast = result[0].forecast
         self.assertIsNotNone(forecast)
         self.assertEqual(expected_velocity, forecast.velocity)
+
+    async def test_shouldGenerateForecastThroughPublicValueTypes(self):
+        from forecast.app.api import model as public
+
+        task = (TaskBuilder.authentication_feature()
+                .with_story_points(8.0)
+                .assigned_to_senior_developer()
+                .with_no_time_spent()
+                .build())
+        self.velocity_repository.mock.get_velocity.return_value = 2.0
+        parameters = public.ForecastGenerationParameters(
+            velocity_strategy=public.VelocityStrategy.REAL_VELOCITY,
+            story_points_strategy=public.StoryPointsStrategy.DIRECT,
+            subject=public.Subject(public.SubjectType.MEMBER, 'john.doe'),
+            time_unit=TimeUnit.HOUR,
+            start_date=datetime(2026, 11, 30, 9),
+            task_scope=public.TaskScope.ALL,
+        )
+
+        result = await self.forecast_service.generate_forecasts_for_tasks([task], parameters)
+
+        self.assertEqual(1, len(result))
+        self.assertIsInstance(result[0].forecast, public.Forecast)
+        self.assertEqual(2.0, result[0].forecast.velocity)
+        self.assertEqual(4.0, result[0].forecast.estimation_time.time_delta)
+        self.assertEqual(TimeUnit.HOUR, result[0].forecast.estimation_time.time_unit)
+        self.assertEqual(parameters.subject, result[0].forecast.subject)
 
 
 if __name__ == '__main__':

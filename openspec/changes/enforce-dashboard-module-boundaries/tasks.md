@@ -50,7 +50,7 @@
 - [x] 3.1 ui_web→tasks
 - [x] 3.2.P Node 26.13.1 兼容与测试语言隔离（owner 于 2026-12-01 扩展授权）：验证既有 JQL bundle 并生成新的运行清单，保持版本/哈希/超时/进程隔离检查；核对前端/editor 锁定依赖的安装与构建、Python 依赖一致性；修复 UI 测试之间的语言状态泄漏。单独提交并同步 main 与工作树，不夹带 3.2 的未验证实现，也不改冻结的 EXP。
 - [x] 3.2 ui_web→project_management
-- [ ] 3.3 ui_web→forecast
+- [x] 3.3 ui_web→forecast
 - [ ] 3.4 ui_web→pull_requests
 - [ ] 3.5 ui_web→velocity
 - [ ] 3.6 ui_web→bug_metrics；之后基线不含 path 以 `ui_web/` 开头的条目
@@ -64,16 +64,14 @@
   列出的 8 条。验证：ai_host 与 PM 的聚焦测试；门禁。到关闭时仍未释放的，把本组移到后续变更。
 
 ## Now / Next / Blockers
-Now: 3.2 完成当前树验证；PM 的公开入口保留原对象与行为，ui_web→PM 的 10 条违规清零，基线 97→87。本提交仅收尾交接的改动与台账。
-Next: 3.2 快进合入并推送后，从 3.3 ui_web→forecast 继续；每项开始前检查主副本状态与最近提交。
-Blockers: M3 续做无阻断；M4 与 Close 仍未释放。UI 首轮会议恢复 400 的原因未证实，保留为 Close 风险，不宣称已修复。
-聚焦结果：模板 `9 passed in 0.65s`；PM 全量 `987 passed in 4744.07s`；UI 43 个指定文件的复验 `218 passed in 1492.54s`，含 axe，无 skip/deselect。UI 复验只加失败后页面捕获，未触发，没有修改源码、断言或超时。
-最终验收 `9 passed, 1 xfailed in 46.93s`；compute_done 为 `9/10 features done`（退出 1，EXP-10 按计划未完成）；HEAD 与 fetch 后 origin/main 两遍门禁 checked 1329、violations 87、problems 0；隔离 Django check、npm check（152 项对比度）通过。
-UI 历史失败：首轮 `1 failed, 217 passed in 1457.47s`，恢复后期望 14 行 unrecorded、实际 0，会议接口返回 400；现场在 `.tmp/dashboard-skips-20261106/browser-41d292ab-94a1-4364-94ca-b4e296df7d50/`，JUnit 为 `m32-ui-full.xml`。单项 `1 passed in 144.62s` 和中文在前的顺序复验 `2 passed in 156.01s` 未复现；没有代码、断言或超时变更，后续通过不替换或解释原失败。
-后续模块未改动基线：forecast、pull_requests、velocity 全集合计 `140 passed in 1.67s`（`m33-m35-baseline.xml`），不计为迁移完成。
-Assumptions: 3.2–3.6 只迁移公开导入，保持行为、冻结验收和权限边界；不访问真实来源、模型或 8017，不修改共享 runtime。PM 全量在现行 7200 秒窗口内正常结束。
-解释器：`D:/AIGC/d11-1128/venv/Scripts/python.exe`；入口：`-I scripts/validation/run_report_authoring_tests.py`；证据目录：`C:/Users/lsheng2/AppData/Local/Temp/f17-m3-finish-20261201-184903-912/`。先前兼容回执和失败证据保留不变。
-Files: 交接列出的 10 个 3.2 文件及本台账；其余模块仍只读。3.2 的 docs_impact 为 none：既有 PM 展示辅助能力改经公开接口，不改变操作或输出；展示逻辑迁回 ui_web 留作 Close follow-up。
+Now: 3.3 完成；forecast 经 `app/api/model.py` 公开原值类型，6 个 UI 文件改用公开入口，基线 87→79，ui_web→forecast 条目为 0。3.2 的 `4fa69f8` 已无冲突快进并推送，远端 SHA 已核实。
+Next: 本项快进推送后，执行 3.4 ui_web→pull_requests；先检查主副本状态与最近提交。
+Blockers: M3 续做无阻断；M4 与 Close 仍未释放。3.2 首轮会议恢复 400 的未解释风险保留在原提交与 Close follow-up。
+聚焦测试先因缺少公开入口失败，再转绿；forecast 全集与关联 UI（含布局、操作流程及图表）`122 passed in 42.10s`，无 skip/deselect，隔离 Django check 通过。
+验收 `9 passed, 1 xfailed in 46.01s`；compute_done 为 `9/10 features done`（退出 1，EXP-10 按计划未完成）；HEAD 与 fetch 后 origin/main 两遍门禁 checked 1330、violations 79、problems 0。
+Assumptions: 只重新导出原类型并迁移导入，不改变算法、界面、依赖版本或共享夹具；docs_impact 为 none，现行模块边界文档已经规定该公开入口规则。未重跑与本项无依赖的 PM/报告全量；其 3.2 证据在 `4fa69f8`。
+解释器：`D:/AIGC/d11-1128/venv/Scripts/python.exe`；入口：`-I scripts/validation/run_report_authoring_tests.py`；证据目录：`C:/Users/lsheng2/AppData/Local/Temp/f17-m3-finish-20261201-184903-912/`，本项为 `m33-*`。原失败证据保留不变。
+Files: forecast 公开值类型与估算回归、6 个 UI 导入文件、边界基线和本台账。
 
 ## Decisions
 

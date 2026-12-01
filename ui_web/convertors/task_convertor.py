@@ -2,7 +2,7 @@ from typing import List, Optional
 
 from sd_metrics_lib.utils.time import Duration, TimeUnit, TimePolicy
 
-from forecast.app.domain.model.forecast import Forecast
+from forecast.app.api.model import Forecast
 from tasks.app.api.model import Task, Assignment, Release, TimeTracking, SystemMetadata
 from ..data.member_data import MemberGroupData
 from ..data.task_data import (

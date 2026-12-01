@@ -4,8 +4,9 @@ from typing import Optional, List, Tuple
 from django.conf import settings
 from sd_metrics_lib.utils.time import TimeUnit
 
-from forecast.app.domain.model.enums import VelocityStrategy, StoryPointsStrategy, SubjectType, TaskScope
-from forecast.app.domain.model.forecast import Subject, ForecastGenerationParameters
+from forecast.app.api.model import (
+    ForecastGenerationParameters, StoryPointsStrategy, Subject, SubjectType, TaskScope, VelocityStrategy,
+)
 from ..convertors.task_convertor import TaskConvertor
 from ..convertors.task_forecast_chart_convertor import TaskForecastChartConvertor
 from ..convertors.task_forecast_convertor import TaskForecastConvertor

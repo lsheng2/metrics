@@ -2,7 +2,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Optional, List
 
-from forecast.app.domain.model.enums import TaskScope
+from forecast.app.api.model import TaskScope
 
 
 @dataclass(slots=True)

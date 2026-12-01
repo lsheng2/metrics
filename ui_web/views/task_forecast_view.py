@@ -1,6 +1,6 @@
 import asyncio
 
-from forecast.app.domain.model.enums import TaskScope
+from forecast.app.api.model import TaskScope
 from ..container import ui_web_container
 from ..utils.chart_json_utils import ChartJsonUtils
 from .graceful_template_view import GracefulTemplateView
