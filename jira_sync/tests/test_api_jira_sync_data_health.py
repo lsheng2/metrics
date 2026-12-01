@@ -1,13 +1,65 @@
 from datetime import datetime, timezone
+from unittest.mock import patch
 
 from django.test import TestCase
 
-from bug_metrics.models import JiraScopeConfig
+from bug_metrics.models import BugTrendAuditEvent, JiraScopeConfig
+from jira_history.models import JiraIssue
 from jira_sync.app.api import jira_sync_api
 from jira_sync.models import JiraSyncCursor
 
 
 class TestJiraSyncHealthApi(TestCase):
+    def test_shouldRegisterDeleteCounterWithoutQueriesOrInvalidReplacement(self):
+        from django.apps import apps
+        from bug_metrics.app.api import delete_impact
+
+        with patch.object(delete_impact, '_scope_counter', None):
+            with self.assertNumQueries(0):
+                apps.get_app_config('jira_sync').ready()
+                apps.get_app_config('jira_sync').ready()
+                with self.assertRaises(TypeError):
+                    delete_impact.register_scope_delete_counter(None)
+            self.assertEqual({'sync_cursors': 0}, delete_impact.scope_delete_counts(0))
+
+    def test_shouldCountScopeDeleteImpactThroughRegisteredOwner(self):
+        from bug_metrics.app.api.scope_config import ScopeConfigService
+
+        scope = JiraScopeConfig.objects.create(name='Synthetic delete', jql='project = SYNTH', enabled=False)
+        other = JiraScopeConfig.objects.create(name='Synthetic other', jql='project = OTHER', enabled=False)
+        JiraSyncCursor.objects.create(scope=scope)
+        JiraSyncCursor.objects.create(scope=other)
+        JiraIssue.objects.create(scope=scope, issue_key='SYNTH-1', issue_type='Bug')
+        JiraIssue.objects.create(scope=other, issue_key='OTHER-1', issue_type='Bug')
+
+        impact = ScopeConfigService().get_scope_delete_impact(scope.id)
+
+        self.assertEqual({
+            'scope_id': scope.id, 'scope_name': 'Synthetic delete', 'enabled': False,
+            'calculation_runs': 0, 'trend_buckets': 0, 'bucket_issues': 0, 'jira_issues': 1,
+            'jira_snapshots': 0, 'jira_transitions': 0, 'sync_cursors': 1,
+            'provider_bindings': 0, 'audit_events': 0,
+        }, impact.to_dict())
+        self.assertEqual(2, JiraSyncCursor.objects.count())
+
+    def test_shouldRefuseScopeDeletionWithoutCompleteOwnerCounts(self):
+        from bug_metrics.app.api import delete_impact
+        from bug_metrics.app.api.scope_config import ScopeConfigService
+
+        scope = JiraScopeConfig.objects.create(name='Synthetic refusal', jql='project = SYNTH', enabled=False)
+        service = ScopeConfigService()
+        for name, counter in (
+            ('unregistered', None), ('incomplete', lambda _: {}),
+            ('negative', lambda _: {'sync_cursors': -1}), ('boolean', lambda _: {'sync_cursors': False}),
+        ):
+            with self.subTest(counter=name), patch.object(delete_impact, '_scope_counter', counter):
+                with self.assertRaises(RuntimeError):
+                    service.get_scope_delete_impact(scope.id)
+                with self.assertRaises(RuntimeError):
+                    service.delete_archived_scope_config(scope.id, 'DELETE Synthetic refusal')
+            self.assertTrue(JiraScopeConfig.objects.filter(pk=scope.pk).exists())
+            self.assertFalse(BugTrendAuditEvent.objects.filter(scope=scope).exists())
+
     def test_shouldExposeLatestSyncHealthFromCursorWithoutWrites(self):
         # Given
         scope = JiraScopeConfig.objects.create(

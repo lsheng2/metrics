@@ -6,8 +6,8 @@ from django.db.models import F
 
 from bug_metrics.models import BugTrendAuditEvent, BugTrendScopeProviderBinding, ProviderProfileConfig
 from bug_metrics.provider_profile_security import without_profile_secret_values
-from provider_sync.models import ProviderAggregateArtifact, ProviderFact, ProviderFactSnapshot, ProviderSyncCursor
 
+from .delete_impact import provider_profile_delete_counts
 from .provider_profile_config_payload import (
     PROFILE_JSON_FIELDS,
     SavedProviderProfileConfig,
@@ -144,15 +144,16 @@ class ProviderProfileConfigService(ProviderProfilePersistenceMixin):
 
     def get_provider_profile_delete_impact(self, profile_id: str) -> ProviderProfileDeleteImpact:
         profile = self.get_provider_profile_config(profile_id)
+        counts = provider_profile_delete_counts(profile.provider_id, profile.profile_id)
         return ProviderProfileDeleteImpact(
             profile_id=profile.profile_id,
             provider_id=profile.provider_id,
             lifecycle_state=profile.lifecycle_state,
             scope_bindings=BugTrendScopeProviderBinding.objects.filter(profile_id=profile.profile_id).count(),
-            fact_snapshots=ProviderFactSnapshot.objects.filter(provider_id=profile.provider_id, profile_id=profile.profile_id).count(),
-            facts=ProviderFact.objects.filter(provider_id=profile.provider_id, profile_id=profile.profile_id).count(),
-            aggregate_artifacts=ProviderAggregateArtifact.objects.filter(provider_id=profile.provider_id, profile_id=profile.profile_id).count(),
-            sync_cursors=ProviderSyncCursor.objects.filter(provider_id=profile.provider_id, profile_id=profile.profile_id).count(),
+            fact_snapshots=counts['fact_snapshots'],
+            facts=counts['facts'],
+            aggregate_artifacts=counts['aggregate_artifacts'],
+            sync_cursors=counts['sync_cursors'],
             audit_events=BugTrendAuditEvent.objects.filter(request_summary__profile_id=profile.profile_id).count(),
         )
 

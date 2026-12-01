@@ -54,7 +54,7 @@
 - [x] 3.4 ui_web→pull_requests
 - [x] 3.5 ui_web→velocity
 - [x] 3.6 ui_web→bug_metrics；之后基线不含 path 以 `ui_web/` 开头的条目
-- [ ] 3.7 删除影响计数端口（D12）：去掉 `provider_profile_config.py:8` 与 `scope_config.py:7`。删除 EXP-10 的 xfail 标记。
+- [x] 3.7 删除影响计数端口（D12）：去掉 `provider_profile_config.py:8` 与 `scope_config.py:7`。删除 EXP-10 的 xfail 标记。
   验证：bug_metrics、provider_sync 与 jira_sync 的聚焦测试，删除影响的字段与计数不变；门禁；
   验收中 EXP-10 通过，`compute_done` 报告 10/10。
 
@@ -64,14 +64,16 @@
   列出的 8 条。验证：ai_host 与 PM 的聚焦测试；门禁。到关闭时仍未释放的，把本组移到后续变更。
 
 ## Now / Next / Blockers
-Now: 3.6 完成；bug_metrics 在既有 API 文件公开四个配置常量与原脱敏函数，3 个 UI 文件不再导入其私有文件。基线 70→67，ui_web 条目为 0。3.5 的 `699b6cd` 已无冲突快进并推送，远端 SHA 已核实。
-Next: 本项快进推送后，执行 3.7 D12 删除影响计数端口；先检查主副本状态与最近提交，保持删除影响字段/计数并验证缺注册时拒绝查询和删除。
-Blockers: M3 续做无阻断；M4 与 Close 仍未释放。3.2 首轮会议恢复 400 的未解释风险保留在原提交与 Close follow-up。
-两个新测试先红后绿；Scope/Profile/绑定/来源选择与关联 UI 回归 `211 passed in 76.11s`，无 skip/deselect，隔离 Django check 通过。Scope UI 文件保持原有 796 行，未增加豁免或放宽上限。
-验收 `9 passed, 1 xfailed in 45.96s`；compute_done 为 `9/10 features done`（退出 1，EXP-10 按计划未完成）；HEAD 与 fetch 后 origin/main 两遍门禁 checked 1332、violations 67、problems 0。
-Assumptions: 只公开原常量/函数并迁移导入，不新增 ORM/QuerySet 公开面，不改变算法、界面、依赖或共享夹具；docs_impact 为 none，现行模块边界文档已经规定该公开入口规则。未重跑与本项无依赖的 PM/报告全量；其 3.2 证据在 `4fa69f8`。
-解释器：`D:/AIGC/d11-1128/venv/Scripts/python.exe`；入口：`-I scripts/validation/run_report_authoring_tests.py`；证据目录：`C:/Users/lsheng2/AppData/Local/Temp/f17-m3-finish-20261201-184903-912/`，本项为 `m36-*`。原失败证据保留不变。
-Files: bug_metrics 两个 API 文件与两个回归文件、3 个 UI 导入文件、边界基线和本台账。
+Now: 3.7 完成实现与验证；分配的 3.2–3.7 均完成，EXP-1..EXP-10 全绿。D12 由数据 owner 注册删除计数，基线 67→65；ui_web 条目和指定的两条下游 models 条目均为 0，例外仍为 `[]`。3.6 的 `fcd2023` 已快进推送并核实远端。
+Next: 本项快进推送并核实远端后停止实现，将 Close 材料交 owner；不执行 M4、外部评审或归档。
+Blockers: 分配的 M3 实现无阻断；M4、跨厂商评审、Checkpoint 2 与归档仍由 owner 释放。3.2 首轮会议恢复 400 的未解释风险保留在原提交与 Close follow-up。
+真实计数字段/隔离先确认不变，缺注册测试先红后绿；最终 bug_metrics/provider_sync/jira_sync/PM 入口和 UI 定向回归 `281 passed in 89.82s`，无 skip/deselect。覆盖无查询且可重复的 ready 注册、错误注册不覆盖原函数、缺失/不完整/负数/布尔计数拒绝预览与删除。
+最终验收 `10 passed in 43.99s`；compute_done 为 `10/10 features done`，退出 0；边界工具单元回归 `55 passed in 31.79s`。EXP-10 先出现 XPASS(strict)，随后仅删除其 xfail 标记，冻结断言和 feature_list 未改。
+HEAD 与 fetch 后 origin/main 两遍门禁均 checked 1335、violations 65、problems 0；runtime 边界门禁 checked 1335、violations 0；隔离 Django check 与 npm check（152 项对比度，0 失败/警告）通过。
+Assumptions: 不访问真实来源、模型或 8017，不改变输出字段、依赖版本、共享夹具或数据库模型。PM/报告全量证据绑定 3.2 的 `4fa69f8`；本项新增启动注册由 CLI、Django check、PM 入口及 UI 定向集合验证，不将旧全集结果冒充本次重跑。
+Docs impact: architecture/api；现行指南 `docs/development/module-boundaries.md` 记录公开值入口、计数 owner、启动注册、失败关闭和门禁操作，repo-context 已链接。无 supersession；spec 待 owner Close/归档。
+解释器：`D:/AIGC/d11-1128/venv/Scripts/python.exe`；入口：`-I scripts/validation/run_report_authoring_tests.py`；证据目录：`C:/Users/lsheng2/AppData/Local/Temp/f17-m3-finish-20261201-184903-912/`，本项为 `m37-*`。原失败证据保留不变。
+Files: 三个计数 API、两个 AppConfig、两个 bug_metrics 调用方、两组回归、EXP-10 标记、边界基线、现行指南及其索引、本台账。
 
 ## Decisions
 
@@ -92,3 +94,11 @@ Files: bug_metrics 两个 API 文件与两个回归文件、3 个 UI 导入文�
 - 人工验收前，请另一厂商的模型评审 spec delta、diff 与测试结果，只报阻断项。
 - Checkpoint 2：owner 人工验收，同时确认 M4 的处置。
 - 验收后 7 天内运行 `openspec archive enforce-dashboard-module-boundaries --yes`。
+
+## Close Inputs
+
+- Spec delta：`specs/module-boundary-gate/spec.md`；完整实现范围用 `git diff --stat 6a64a54..<3.7 提交>`。
+- 本次最终证据：`m37-focused.xml`、`m37-acceptance.xml`、`m37-gate-unit.xml`、`m37-head.json`、`m37-origin.json`、`m37-runtime-boundaries.json`；原始摘要与 compute_done 输出见上文。
+- 未运行：仓库所有模块的统一全量、3.7 上的完整 PM/报告全集重跑、独立 `qa:browser` 命令及人工巡检、真实 provider/model、Linux/WSL 和现有 8017 服务。自动页面覆盖来自既有布局/操作流程门禁及 3.2 报告浏览器全集，不冒充人工验收。
+- Axe 已在 3.2.P 单项和 3.2 的 218 项 UI 全集中实跑；不再列为因资产缺失而跳过。
+- 原始 UI 失败：`m32-ui-full.xml` 为 `1 failed, 217 passed in 1457.47s`；停会恢复接口 400，实际 unrecorded 行数 0 而非 14。其后单项、顺序和完整复验均通过，但无根因结论或修复声明。

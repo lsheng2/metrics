@@ -4,7 +4,8 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from bug_metrics.models import BugTrendAuditEvent, BugTrendCalculationRun, BugTrendBucket, BugTrendBucketIssue, BugTrendScopeProviderBinding, JiraScopeConfig, SCOPE_SEMANTIC_LIST_FIELD_NAMES, normalize_query_builder_state, normalize_scope_list_values, normalize_scope_source_mode
 from jira_history.models import JiraIssue, JiraIssueSnapshot, JiraTransition
-from jira_sync.models import JiraSyncCursor
+
+from .delete_impact import scope_delete_counts
 
 
 SEMANTIC_LIST_FIELDS = SCOPE_SEMANTIC_LIST_FIELD_NAMES
@@ -170,6 +171,7 @@ class ScopeConfigService:
 
     def get_scope_delete_impact(self, scope_id: int) -> ScopeDeleteImpact:
         scope = JiraScopeConfig.objects.get(id=scope_id)
+        counts = scope_delete_counts(scope.id)
         return ScopeDeleteImpact(
             scope_id=scope.id,
             scope_name=scope.name,
@@ -180,7 +182,7 @@ class ScopeConfigService:
             jira_issues=JiraIssue.objects.filter(scope=scope).count(),
             jira_snapshots=JiraIssueSnapshot.objects.filter(scope=scope).count(),
             jira_transitions=JiraTransition.objects.filter(scope=scope).count(),
-            sync_cursors=JiraSyncCursor.objects.filter(scope=scope).count(),
+            sync_cursors=counts['sync_cursors'],
             provider_bindings=BugTrendScopeProviderBinding.objects.filter(scope=scope).count(),
             audit_events=BugTrendAuditEvent.objects.filter(scope=scope).count(),
         )

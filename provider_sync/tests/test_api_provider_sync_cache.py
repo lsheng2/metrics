@@ -1,10 +1,12 @@
 from datetime import date, datetime, timedelta, timezone as datetime_timezone
+from unittest.mock import patch
 
 from django.test import TestCase, override_settings
 from django.utils import timezone
 
 from bug_metrics.app.api import ProviderChartAggregateQuery, bug_trend_api
-from provider_sync.models import ProviderAggregateArtifact, ProviderSyncCursor
+from bug_metrics.models import BugTrendAuditEvent, ProviderProfileConfig
+from provider_sync.models import ProviderAggregateArtifact, ProviderFact, ProviderFactSnapshot, ProviderSyncCursor
 from provider_sync.app.api import (
     ProviderCacheIdentity,
     ProviderCacheSettings,
@@ -14,6 +16,94 @@ from provider_sync.app.api import (
 
 
 class TestProviderSyncCache(TestCase):
+    def test_shouldRegisterDeleteCounterWithoutQueriesOrInvalidReplacement(self):
+        from django.apps import apps
+        from bug_metrics.app.api import delete_impact
+
+        with patch.object(delete_impact, '_profile_counter', None):
+            with self.assertNumQueries(0):
+                apps.get_app_config('provider_sync').ready()
+                apps.get_app_config('provider_sync').ready()
+                with self.assertRaises(TypeError):
+                    delete_impact.register_provider_profile_delete_counter(None)
+            self.assertEqual({
+                'fact_snapshots': 0, 'facts': 0, 'aggregate_artifacts': 0, 'sync_cursors': 0,
+            }, delete_impact.provider_profile_delete_counts('jira', 'synthetic-empty'))
+
+    def test_shouldCountProviderDeleteImpactThroughRegisteredOwner(self):
+        from bug_metrics.app.api.provider_profile_config import ProviderProfileConfigService
+
+        profile = ProviderProfileConfig.objects.create(
+            profile_id='synthetic-delete', provider_id='jira', display_name='Synthetic delete',
+            lifecycle_state=ProviderProfileConfig.LIFECYCLE_ARCHIVED,
+        )
+        for provider_id, profile_id in (
+            ('jira', profile.profile_id), ('jira', 'synthetic-other'), ('hsdes', profile.profile_id),
+        ):
+            self._delete_impact_rows(provider_id, profile_id)
+        second = ProviderFactSnapshot.objects.create(
+            provider_id='jira', profile_id=profile.profile_id, freshness_status='live_synced',
+        )
+        for index in range(2):
+            ProviderFact.objects.create(
+                snapshot=second, provider_id='jira', profile_id=profile.profile_id, source_item_id=str(index),
+            )
+
+        impact = ProviderProfileConfigService().get_provider_profile_delete_impact(profile.profile_id)
+
+        self.assertEqual({
+            'profile_id': 'synthetic-delete', 'provider_id': 'jira', 'lifecycle_state': 'archived',
+            'scope_bindings': 0, 'fact_snapshots': 2, 'facts': 3, 'aggregate_artifacts': 1,
+            'sync_cursors': 1, 'audit_events': 0,
+        }, impact.to_dict())
+        self.assertEqual(4, ProviderFactSnapshot.objects.count())
+
+    def test_shouldRefuseProviderDeletionWithoutCompleteOwnerCounts(self):
+        from bug_metrics.app.api import delete_impact
+        from bug_metrics.app.api.provider_profile_config import ProviderProfileConfigService
+
+        profile = ProviderProfileConfig.objects.create(
+            profile_id='synthetic-refuse', provider_id='jira', display_name='Synthetic refusal',
+            lifecycle_state=ProviderProfileConfig.LIFECYCLE_ARCHIVED,
+        )
+        service = ProviderProfileConfigService()
+        for name, counter in (
+            ('unregistered', None),
+            ('incomplete', lambda *_: {'facts': 0}),
+            ('negative', lambda *_: {
+                'fact_snapshots': 0, 'facts': -1, 'aggregate_artifacts': 0, 'sync_cursors': 0,
+            }),
+            ('boolean', lambda *_: {
+                'fact_snapshots': 0, 'facts': False, 'aggregate_artifacts': 0, 'sync_cursors': 0,
+            }),
+        ):
+            with self.subTest(counter=name), patch.object(delete_impact, '_profile_counter', counter):
+                with self.assertRaises(RuntimeError):
+                    service.get_provider_profile_delete_impact(profile.profile_id)
+                with self.assertRaises(RuntimeError):
+                    service.delete_archived_provider_profile_config(
+                        profile.profile_id, 'DELETE synthetic-refuse',
+                    )
+            self.assertTrue(ProviderProfileConfig.objects.filter(pk=profile.pk).exists())
+            self.assertFalse(BugTrendAuditEvent.objects.filter(
+                request_summary__profile_id=profile.profile_id,
+            ).exists())
+
+    def _delete_impact_rows(self, provider_id, profile_id):
+        snapshot = ProviderFactSnapshot.objects.create(
+            provider_id=provider_id, profile_id=profile_id, freshness_status='live_synced',
+        )
+        ProviderFact.objects.create(
+            snapshot=snapshot, provider_id=provider_id, profile_id=profile_id,
+            source_item_id='synthetic-item',
+        )
+        ProviderAggregateArtifact.objects.create(
+            snapshot=snapshot, provider_id=provider_id, profile_id=profile_id,
+            chart_id='synthetic-chart', begin_ww='26WW01', end_ww='26WW01',
+            cache_identity_hash='synthetic-cache', freshness_status='live_synced',
+        )
+        ProviderSyncCursor.objects.create(provider_id=provider_id, profile_id=profile_id)
+
     def test_shouldBuildProviderAgnosticCacheIdentityForDifferentNativeQueries(self):
         # Given
         jira_identity = ProviderCacheIdentity(

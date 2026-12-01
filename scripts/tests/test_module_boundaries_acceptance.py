@@ -432,7 +432,6 @@ def test_exp9_repository_passes_gate_and_baseline_never_grows(tmp_path):
     assert all(older >= newer for older, newer in zip(counts, counts[1:])), counts
 
 
-@pytest.mark.xfail(reason="enforce-dashboard-module-boundaries EXP-10")
 def test_exp10_cleared_module_edges_stay_cleared():
     for relative in (BASELINE, EXCEPTIONS):
         entries = _repository_entries(relative)
