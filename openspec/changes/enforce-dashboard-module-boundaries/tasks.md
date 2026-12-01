@@ -72,6 +72,8 @@ Files: openspec/changes/enforce-dashboard-module-boundaries/tasks.md
 ## Decisions
 
 - Checkpoint 1: approved 2026-12-01 (33b2c60)
+- 推送：@lsheng2 于 2026-12-01（`6a64a54` 时）长期同意，把本变更门禁全绿的提交以快进方式推送到 `origin/main` 并核对远端 SHA，
+  不必逐次请示；强推、改写已推送的历史、打标签与发布仍须另行授权。
 
 ## Workflow follow-up
 
