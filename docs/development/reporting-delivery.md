@@ -19,7 +19,7 @@ The approved delivery order and interfaces are in
 The admitted `ai_host`, summary, report-assist and project-run package remains
 `ai-base-runtime==0.1.1.dev11` in `ai_host/runtime_artifact.json`, from AIB `d066c104e4394a570ba054098d3d6ed4b5597f2c`.
 Its SHA256 is `a05cbd5d8fdabcd48f7ec5c106432370b1d461f0e080a11e0fad04a67a6f9931`; this is not whole-AIB or performance certification.
-The isolated dev12 branch requires the M12 private candidate: fixed `timeout_seconds=600.0`, original `not_after=request.deadline_at`.
+The isolated dev12 branch requires the repaired M12 private candidate (`4d5d123` wheel hash prefix): fixed `timeout_seconds=600.0`, original `not_after=request.deadline_at`.
 Start/lookup preserve stored request bytes and identity; authoring retains its original 180-second deadline and call timeout remains 30 seconds.
 Do not run this branch with released dev11 or add a compatibility fallback. Promote adapter and qualified pin/hash together.
 No formal dev12 admission, real-state migration or new runtime activation is authorized by the branch.

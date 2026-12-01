@@ -69,7 +69,7 @@ def request_for(deadline):
     return RunSubmit(
         app_id="conformance", profile_id="conformance.summary", profile_version="1",
         input=content, input_sha256=canonical_digest(content), client_run_key=CLIENT_RUN_KEY,
-        deadline_at=deadline, limits={}, minimum_result_retention_seconds=600,
+        timeout_seconds=120.0, not_after=deadline, limits={}, minimum_result_retention_seconds=600,
     )
 
 
@@ -100,7 +100,7 @@ def seed_public_state(handle, state):
     )
     chat = ports.chat.message(owner, ChatMessageRequest(
         session_id=session.session_id, content="Apply the synthetic change.",
-        client_message_key=CLIENT_MESSAGE_KEY, deadline_at=deadline,
+        client_message_key=CLIENT_MESSAGE_KEY, timeout_seconds=120.0, not_after=deadline,
     ), timeout=3)
     wait_until = time.monotonic() + 15
     while not (pending := ports.approvals.list_pending(owner, app_id="conformance", limit=10, timeout=3)):
@@ -162,7 +162,7 @@ def verify_recovered_state(handle, state, *, mutate_identity=False):
         )
     repeated = ports.chat.message(owner, ChatMessageRequest(
         session_id=saved["session_id"], content="Apply the synthetic change.",
-        client_message_key=CLIENT_MESSAGE_KEY, deadline_at=deadline,
+        client_message_key=CLIENT_MESSAGE_KEY, timeout_seconds=120.0, not_after=deadline,
     ), timeout=3)
     assert repeated.run_id == saved["chat_run_id"]
     assert wire(ports.chat.history(owner, saved["session_id"], limit=10, timeout=3)) == saved["history"]

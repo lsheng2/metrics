@@ -84,7 +84,7 @@ def prepare():
     request = RunSubmit(
         app_id="conformance", profile_id="conformance.summary", profile_version="1",
         input={"number": 7}, input_sha256=canonical_digest({"number": 7}),
-        client_run_key="hard-exit-task", deadline_at=deadline, limits={},
+        client_run_key="hard-exit-task", timeout_seconds=120.0, not_after=deadline, limits={},
         minimum_result_retention_seconds=600,
     )
     context = start_blocking(build_runtime_settings(), MetricsHost(config), [package], start_timeout=15)
@@ -100,7 +100,7 @@ def prepare():
             )
             chat = ports.chat.message(principal, ChatMessageRequest(
                 session_id=session.session_id, content="Apply the synthetic change.",
-                client_message_key="hard-exit-chat", deadline_at=deadline,
+                client_message_key="hard-exit-chat", timeout_seconds=120.0, not_after=deadline,
             ), timeout=3)
             wait_until = time.monotonic() + 15
             while not (pending := ports.approvals.list_pending(principal, app_id="conformance", limit=10, timeout=3)):
