@@ -1,6 +1,6 @@
 from typing import Any, Dict, List, Optional, Tuple
 
-from pull_requests.app.domain.model.pull_request import (
+from pull_requests.app.api.model import (
     PullRequest, PullRequestProjection, PullRequestRef, PullRequestSearchCriteria
 )
 from tasks.app.api.model import SortingConfig, Task

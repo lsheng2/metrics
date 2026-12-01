@@ -51,7 +51,7 @@
 - [x] 3.2.P Node 26.13.1 兼容与测试语言隔离（owner 于 2026-12-01 扩展授权）：验证既有 JQL bundle 并生成新的运行清单，保持版本/哈希/超时/进程隔离检查；核对前端/editor 锁定依赖的安装与构建、Python 依赖一致性；修复 UI 测试之间的语言状态泄漏。单独提交并同步 main 与工作树，不夹带 3.2 的未验证实现，也不改冻结的 EXP。
 - [x] 3.2 ui_web→project_management
 - [x] 3.3 ui_web→forecast
-- [ ] 3.4 ui_web→pull_requests
+- [x] 3.4 ui_web→pull_requests
 - [ ] 3.5 ui_web→velocity
 - [ ] 3.6 ui_web→bug_metrics；之后基线不含 path 以 `ui_web/` 开头的条目
 - [ ] 3.7 删除影响计数端口（D12）：去掉 `provider_profile_config.py:8` 与 `scope_config.py:7`。删除 EXP-10 的 xfail 标记。
@@ -64,14 +64,14 @@
   列出的 8 条。验证：ai_host 与 PM 的聚焦测试；门禁。到关闭时仍未释放的，把本组移到后续变更。
 
 ## Now / Next / Blockers
-Now: 3.3 完成；forecast 经 `app/api/model.py` 公开原值类型，6 个 UI 文件改用公开入口，基线 87→79，ui_web→forecast 条目为 0。3.2 的 `4fa69f8` 已无冲突快进并推送，远端 SHA 已核实。
-Next: 本项快进推送后，执行 3.4 ui_web→pull_requests；先检查主副本状态与最近提交。
+Now: 3.4 完成；pull_requests 经 `app/api/model.py` 公开原值类型，5 个 UI 文件改用公开入口，基线 79→74，ui_web→pull_requests 条目为 0。3.3 的 `27774c9` 已无冲突快进并推送，远端 SHA 已核实。
+Next: 本项快进推送后，执行 3.5 ui_web→velocity；先检查主副本状态与最近提交。
 Blockers: M3 续做无阻断；M4 与 Close 仍未释放。3.2 首轮会议恢复 400 的未解释风险保留在原提交与 Close follow-up。
-聚焦测试先因缺少公开入口失败，再转绿；forecast 全集与关联 UI（含布局、操作流程及图表）`122 passed in 42.10s`，无 skip/deselect，隔离 Django check 通过。
-验收 `9 passed, 1 xfailed in 46.01s`；compute_done 为 `9/10 features done`（退出 1，EXP-10 按计划未完成）；HEAD 与 fetch 后 origin/main 两遍门禁 checked 1330、violations 79、problems 0。
+聚焦测试先因缺少公开入口失败，再转绿；PR 全集与 11 个关联 UI 文件 `157 passed in 30.96s`，无 skip/deselect，隔离 Django check 通过。真实搜索和评审门禁保留拒绝审批的阻断结果。
+验收 `9 passed, 1 xfailed in 41.40s`；compute_done 为 `9/10 features done`（退出 1，EXP-10 按计划未完成）；HEAD 与 fetch 后 origin/main 两遍门禁 checked 1331、violations 74、problems 0。
 Assumptions: 只重新导出原类型并迁移导入，不改变算法、界面、依赖版本或共享夹具；docs_impact 为 none，现行模块边界文档已经规定该公开入口规则。未重跑与本项无依赖的 PM/报告全量；其 3.2 证据在 `4fa69f8`。
-解释器：`D:/AIGC/d11-1128/venv/Scripts/python.exe`；入口：`-I scripts/validation/run_report_authoring_tests.py`；证据目录：`C:/Users/lsheng2/AppData/Local/Temp/f17-m3-finish-20261201-184903-912/`，本项为 `m33-*`。原失败证据保留不变。
-Files: forecast 公开值类型与估算回归、6 个 UI 导入文件、边界基线和本台账。
+解释器：`D:/AIGC/d11-1128/venv/Scripts/python.exe`；入口：`-I scripts/validation/run_report_authoring_tests.py`；证据目录：`C:/Users/lsheng2/AppData/Local/Temp/f17-m3-finish-20261201-184903-912/`，本项为 `m34-*`。原失败证据保留不变。
+Files: PR 公开值类型与搜索/门禁回归、5 个 UI 导入文件、边界基线和本台账。
 
 ## Decisions
 

@@ -1,6 +1,6 @@
 from typing import Dict, List, Optional
 
-from pull_requests.app.domain.model.pull_request import PullRequest
+from pull_requests.app.api.model import PullRequest
 from ..data.task_data import LinkedPullRequestData, TaskData
 
 

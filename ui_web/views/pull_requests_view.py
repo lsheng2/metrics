@@ -1,6 +1,6 @@
 import asyncio
 
-from pull_requests.app.domain.model.pull_request import PullRequestRef
+from pull_requests.app.api.model import PullRequestRef
 from ..container import ui_web_container
 from ..utils.pull_request_filter_utils import PullRequestFilterUtils
 from ..utils.pull_request_summary_utils import PullRequestSummaryUtils

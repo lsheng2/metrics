@@ -19,6 +19,26 @@ def gateway(review_inputs: ReviewInputs):
 
 class TestPolicyGateway(unittest.TestCase):
 
+    def test_shouldSearchReviewDetailsThroughPublicValueTypes(self):
+        from pull_requests.app.api import model as public
+
+        service = detail_search_service(ReviewInputs(
+            policy_evaluations=[policy_evaluation("reviewers", PolicyEvaluationStatus.REJECTED)],
+            current_approvals=[reviewer_vote("dev-1", public.ApprovalVote.REJECTED)],
+        ))
+        criteria = public.PullRequestSearchCriteria(target=public.PullRequestRef(
+            pull_request_id="1", repository_id="repo", project_id="proj", project_name="Project",
+        ))
+
+        results = asyncio.run(service.search(criteria, public.PullRequestProjection.REVIEW_DETAILS))
+
+        self.assertEqual(1, len(results))
+        self.assertIsInstance(results[0], public.PullRequest)
+        self.assertIsInstance(results[0].review.approvals[0], public.Approval)
+        self.assertIsInstance(results[0].review.gateway, public.GatewayResult)
+        self.assertEqual(public.GatewayState.BLOCKED, results[0].review.gateway.state)
+        self.assertEqual([GatewayBlocker.CHANGES_REQUESTED], results[0].review.gateway.blockers)
+
     def test_shouldReportBlockedWithCiWhenBuildFailed(self):
         # given
         review_inputs = ReviewInputs(policy_evaluations=[policy_evaluation("build", PolicyEvaluationStatus.REJECTED)])

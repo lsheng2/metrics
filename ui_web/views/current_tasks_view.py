@@ -4,7 +4,7 @@ from typing import Union, List
 from django.utils.http import urlencode
 from django.views.generic import TemplateView
 
-from pull_requests.app.domain.model.pull_request import PullRequestRef
+from pull_requests.app.api.model import PullRequestRef
 from tasks.app.api.task_config import get_sorting_config, get_workflow_config
 from ..container import ui_web_container
 from ..data.hierarchical_item_data import HierarchicalItemData

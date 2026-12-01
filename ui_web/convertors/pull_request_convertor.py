@@ -1,6 +1,6 @@
 from typing import List, Optional
 
-from pull_requests.app.domain.model.pull_request import (
+from pull_requests.app.api.model import (
     Approval, ApprovalVote, GatewayResult, GatewayState, PullRequest
 )
 from tasks.app.api.model import Task
