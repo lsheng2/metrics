@@ -1,19 +1,13 @@
-import sys
-from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 from unittest import TestCase
 
+from bug_metrics.app.domain.grafana import render_config as grafana_render_config
+
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-RENDER_CONFIG_PATH = REPO_ROOT / 'scripts' / 'grafana_render_config.py'
 ALLOWLIST_PATH = REPO_ROOT / 'openspec' / 'docs' / 'current-baseline' / 'grafana-approved-data-surfaces.json'
 IP_QUALITY_RENDER_CONFIG_PATH = REPO_ROOT / 'ops' / 'grafana' / 'render_configs' / 'ip_quality_dashboard.json'
 CURRENT_DASHBOARD_PATH = REPO_ROOT / 'ops' / 'grafana' / 'provider_parity_dashboard.json'
-
-spec = spec_from_file_location('grafana_render_config', RENDER_CONFIG_PATH)
-grafana_render_config = module_from_spec(spec)
-sys.modules[spec.name] = grafana_render_config
-spec.loader.exec_module(grafana_render_config)
 
 
 class TestGrafanaRenderConfig(TestCase):

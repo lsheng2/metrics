@@ -1,16 +1,12 @@
 from __future__ import annotations
 
 import json
-import sys
-import argparse
 from pathlib import Path
 from typing import Any
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-
-from grafana_artifact_contract import Finding, GrafanaAllowlist, load_allowlist, validate_artifact
-from grafana_render_columns import columns_for_target
-from grafana_render_config_contracts import REQUIRED_CHART_TARGET_FIELDS, REQUIRED_PANEL_FIELDS, REQUIRED_READINESS_TARGET_FIELDS, REQUIRED_ROOT_FIELDS
+from .artifact_contract import Finding, GrafanaAllowlist, load_allowlist, validate_artifact
+from .render_columns import columns_for_target
+from .render_config_contracts import REQUIRED_CHART_TARGET_FIELDS, REQUIRED_PANEL_FIELDS, REQUIRED_READINESS_TARGET_FIELDS, REQUIRED_ROOT_FIELDS
 
 
 def load_render_config(path: Path) -> dict[str, Any]:
@@ -356,23 +352,3 @@ def validate_readiness_target(path: Path, target_path: str, target: dict[str, An
     if target.get('render_shape') not in surface.approved_render_shapes:
         findings.append(Finding(path, f'{target_path} render_shape {target.get("render_shape")!r} is not approved for readiness surface'))
     return findings
-
-
-def main() -> None:
-    parser = argparse.ArgumentParser(description='Generate a Grafana dashboard from a Metrics render config.')
-    parser.add_argument('--render-config', required=True)
-    parser.add_argument('--allowlist', required=True)
-    parser.add_argument('--output', required=True)
-    args = parser.parse_args()
-    output_path = Path(args.output)
-    write_generated_dashboard(Path(args.render_config), Path(args.allowlist), output_path)
-    findings = validate_generated_dashboard(output_path, Path(args.allowlist))
-    for finding in findings:
-        print(f'FAIL {finding.path}: {finding.message}')
-    if findings:
-        raise SystemExit(1)
-    print(f'PASS generated Grafana dashboard: {output_path}')
-
-
-if __name__ == '__main__':
-    main()

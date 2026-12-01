@@ -8,7 +8,7 @@
 | `source` | [grafana-ai-dashboard-composition-design.zh.md](../future-target/grafana-ai-dashboard-composition-design.zh.md), [grafana-chart-render-contract-architecture.md](../current-baseline/grafana-chart-render-contract-architecture.md) |
 | `problem` | Future AI-generated Grafana dashboards need a stable catalog of approved chart specs, contract versions, data surfaces, and validation expectations before generation can be repeatable. |
 | `user_value` | Maintainers can ask AI to generate or modify dashboards without losing data-contract traceability or bypassing Grafana validation. |
-| `owner_paths` | `openspec/docs/`, `ops/grafana/`, `scripts/grafana_artifact_contract.py`, `openspec/docs/current-baseline/grafana-approved-data-surfaces.json` |
+| `owner_paths` | `openspec/docs/`, `ops/grafana/`, `bug_metrics/app/domain/grafana/artifact_contract.py`, `openspec/docs/current-baseline/grafana-approved-data-surfaces.json` |
 | `authority` | Grafana chart render contract, approved data surfaces, Bug Trend API payload contract |
 | `risk` | `medium`: without a catalog, AI can generate plausible dashboards that do not match approved data contracts. |
 | `trigger_to_start` | User asks to generate a second Grafana chart/dashboard, or a new chart family needs to reuse the Bug Trend contract pattern. |

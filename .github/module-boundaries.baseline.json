@@ -9,8 +9,6 @@
 {"path": "ai_host/task_runs.py", "rule": "not_public", "target": "project_management/app/domain/task_runs.py"},
 {"path": "bug_metrics/app/api/__init__.py", "rule": "not_allowed", "target": "provider_sync/app/api/__init__.py"},
 {"path": "bug_metrics/app/api/__init__.py", "rule": "not_public", "target": "jira_history/container.py"},
-{"path": "bug_metrics/app/api/ai_dashboard_composition_rules.py", "rule": "not_allowed", "target": "scripts/grafana_artifact_contract.py"},
-{"path": "bug_metrics/app/api/ai_dashboard_composition_rules.py", "rule": "not_allowed", "target": "scripts/grafana_render_config.py"},
 {"path": "bug_metrics/app/api/calculation.py", "rule": "not_public", "target": "jira_history/container.py"},
 {"path": "bug_metrics/app/api/provider_aggregate_jira.py", "rule": "not_public", "target": "jira_history/models.py"},
 {"path": "bug_metrics/app/api/provider_aggregates.py", "rule": "not_allowed", "target": "provider_sync/app/api/__init__.py"},

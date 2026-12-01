@@ -6,9 +6,9 @@ import argparse
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from grafana_artifact_contract import json_artifacts, load_allowlist, validate_artifact_root
+from bug_metrics.app.domain.grafana.artifact_contract import json_artifacts, load_allowlist, validate_artifact_root
 
 
 def main() -> None:

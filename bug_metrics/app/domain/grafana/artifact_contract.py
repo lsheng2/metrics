@@ -7,8 +7,8 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qsl, urlparse
 
-from grafana_evidence_contract import validate_panel_evidence_links
-from grafana_provider_chart_contract import ChartRecipe, load_provider_chart_recipes, validate_daily_metric_panel, validate_provider_chart_contract
+from .evidence_contract import validate_panel_evidence_links
+from .provider_chart_contract import ChartRecipe, load_provider_chart_recipes, validate_daily_metric_panel, validate_provider_chart_contract
 
 
 @dataclass(frozen=True, slots=True)
@@ -104,7 +104,7 @@ def validate_artifact(path: Path, allowlist: GrafanaAllowlist) -> list[Finding]:
         return [Finding(path, f"invalid JSON: {error}")]
 
     if is_render_config(payload):
-        from grafana_render_config import generate_dashboard, validate_render_config
+        from .render_config import generate_dashboard, validate_render_config
         findings = validate_node(path, "", payload, allowlist, None) + validate_render_config(payload, allowlist, path)
         if findings:
             return findings

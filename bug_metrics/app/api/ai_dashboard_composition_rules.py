@@ -1,6 +1,8 @@
-import sys
 from pathlib import Path
 from typing import List
+
+from bug_metrics.app.domain.grafana.artifact_contract import load_allowlist, validate_dashboard_payload, validate_node
+from bug_metrics.app.domain.grafana.render_config import generate_dashboard, validate_render_config
 
 from .ai_chart_definitions import AI_CHART_DEFINITIONS
 from .ai_dashboard_composition_contracts import (
@@ -14,14 +16,6 @@ from .ai_dashboard_composition_contracts import (
 )
 from .provider_aggregate_contracts import PROVIDER_CHART_EVIDENCE_CAPABILITIES
 from .provider_profiles import ProviderProfileReadinessService
-
-
-SCRIPTS_PATH = Path(__file__).resolve().parents[3] / 'scripts'
-if str(SCRIPTS_PATH) not in sys.path:
-    sys.path.insert(0, str(SCRIPTS_PATH))
-
-from scripts.grafana_artifact_contract import load_allowlist, validate_dashboard_payload, validate_node
-from scripts.grafana_render_config import generate_dashboard, validate_render_config
 
 
 GRAFANA_ALLOWLIST_PATH = Path('openspec/docs/current-baseline/grafana-approved-data-surfaces.json')
