@@ -3402,7 +3402,7 @@
       "format": "esm"
     },
     "../static/js/report_editor/fragment_codec.js": {
-      "bytes": 26864,
+      "bytes": 27592,
       "imports": [],
       "format": "esm"
     },
@@ -3440,7 +3440,7 @@
       "format": "esm"
     },
     "editor_selection.js": {
-      "bytes": 1314,
+      "bytes": 1342,
       "imports": [
         {
           "path": "node_modules/@milkdown/kit/lib/prose/state.js",
@@ -3451,7 +3451,7 @@
       "format": "esm"
     },
     "editor_commands.js": {
-      "bytes": 8423,
+      "bytes": 8630,
       "imports": [
         {
           "path": "node_modules/@milkdown/kit/lib/prose/history.js",
@@ -3487,7 +3487,7 @@
       "format": "esm"
     },
     "report_milkdown.js": {
-      "bytes": 12119,
+      "bytes": 12424,
       "imports": [
         {
           "path": "node_modules/@milkdown/kit/lib/core.js",

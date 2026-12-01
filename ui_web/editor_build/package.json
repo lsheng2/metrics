@@ -2,6 +2,9 @@
   "name": "scrum-dashboard-report-editor",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": "26.13.1"
+  },
   "scripts": {
     "build": "esbuild report_milkdown.js --bundle --format=iife --minify-whitespace --outfile=../static/js/report_editor/vendor/milkdown.bundle.js --metafile=../static/js/report_editor/vendor/milkdown.bundle.meta.json"
   },

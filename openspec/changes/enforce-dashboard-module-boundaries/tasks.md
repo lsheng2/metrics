@@ -48,6 +48,7 @@
 每批验证：目标模块与 ui_web 的聚焦测试；门禁；基线中 ui_web 指向该目标模块的条目为 0。
 
 - [x] 3.1 ui_web→tasks
+- [x] 3.2.P Node 26.13.1 兼容与测试语言隔离（owner 于 2026-12-01 扩展授权）：验证既有 JQL bundle 并生成新的运行清单，保持版本/哈希/超时/进程隔离检查；核对前端/editor 锁定依赖的安装与构建、Python 依赖一致性；修复 UI 测试之间的语言状态泄漏。单独提交并同步 main 与工作树，不夹带 3.2 的未验证实现，也不改冻结的 EXP。
 - [ ] 3.2 ui_web→project_management
 - [ ] 3.3 ui_web→forecast
 - [ ] 3.4 ui_web→pull_requests
@@ -63,17 +64,26 @@
   列出的 8 条。验证：ai_host 与 PM 的聚焦测试；门禁。到关闭时仍未释放的，把本组移到后续变更。
 
 ## Now / Next / Blockers
-Now: 3.1 已提交；验收 9 passed、1 xfailed，compute_done 9/10；基线 119→97，ui_web 指向 tasks 的条目为 0；`.github/module-boundaries.exceptions.json` 恢复为 `[]`（2.3 的新分组已进入 origin/main `86e8ec4`）
-Next: 3.2 ui_web→project_management；开始前先看 `D:\AIGC\scrum_dashboard` 的 `git status --short` 与最近提交，与另一执行者的改动重叠即停下汇报
-Blockers: none
-Assumptions: M1–M2 的假设已获评审接受，全文见 `86e8ec4` 时的本节；ai_host 的 publication 测试仍单独成一个会话运行；3.1 只暴露常量 `UNASSIGNED_MEMBER_GROUP_NAME`，不暴露 `TaskConversionUtils` 整个类，因此 tasks 的 `app/api/model.py` 从本模块 `out/` 导入；两个配置访问函数放在 tasks 的 `app/api/task_config.py`，经 `tasks_container` 取值（先例：PM 的 `app/api/factories.py`）；`ui_web/container.py` 是组合根、测试边不检查，二者保留原导入；ui_web 带 `browser` 标记的测试未运行；`test_report_editor_accessibility_browser.py::TestReportEditorAccessibilityBrowser::test_fixed_template_content_is_static_readable_prose_not_readonly_widget` 读取被忽略的 `ui_web/frontend/node_modules/axe-core/axe.min.js`，工作树中没有这个文件，也不复制，所以它在工作树中失败，与 3.1 的改动无关；之后的聚焦运行若选到它，用 `--deselect` 去掉并列为未运行
-Files: tasks/app/api/model.py、tasks/app/api/task_config.py、tasks/tests/test_api_tasks_workflow.py、ui_web 的 17 个文件（见 3.1 提交）、.github/module-boundaries.baseline.json、.github/module-boundaries.exceptions.json、openspec/changes/enforce-dashboard-module-boundaries/tasks.md
+Now: 3.2.P 的代码与工作树验证完成，作为独立兼容提交集成；项目 Node 为 26.13.1，npm 为 11.21.3。JQL 资格验证 6 个正向、5 个拒绝案例通过，bundle/许可证字节未改；前端与 editor 的依赖版本未漂移，安装、构建、资源哈希、CSS、152 项对比度和 pip check 均通过。
+Next: 核对兼容提交在 main/工作树的同步结果，再恢复 3.2 的 PM 全量、UI 指定全集及其余收尾；每个任务前仍须检查主副本状态与最近提交，重叠即停下协调。
+Blockers: Node 版本、语言状态泄漏和 axe 资产缺失均已解除；3.2 尚未完成全部复验，因此仍不能提交其 10 个遗留改动文件；M4 仍未释放。
+本轮定向结果：JQL 与两个原 capture 失败用例 `11 passed in 79.86s`；语言/模板/双语 `12 passed in 3.54s`；资格工具、国际化、CSRF、前端与 editor 资源 `28 passed in 16.45s`；原 axe 单项 `1 passed in 11.19s`，均无 skip/deselect。
+F17 验收 `9 passed, 1 xfailed in 52.45s`，compute_done 为 `9/10 features done`（退出 1，EXP-10 按计划未完成）；工作树两遍门禁均 checked 1329、violations 87、problems 0。兼容提交不修改基线；97→87 属于仍未提交的 3.2 工作。
+Assumptions: 本轮不是 3.2 全量通过或 F17 Close；不改冻结 EXP、历史导入回执、全局 Node、8017 服务或已准入的 Python runtime。Python Playwright 的内嵌 Node 属于其自身依赖，不用来替代 JQL Node；主线已有依赖与锁定版本一致，无需重装。
+验证解释器仍为 `D:/AIGC/d11-1128/venv/Scripts/python.exe`，Python 测试入口为 `-I scripts/validation/run_report_authoring_tests.py`；新证据在 `C:/Users/lsheng2/AppData/Local/Temp/dashboard-node26-20261201-163052-638/`（`jql-integration-green.xml`、`language-green.xml`、`component-regression.xml`、`axe-restored.xml`、`f17-acceptance.xml`、两份 boundaries JSON）；原失败/中止证据仍保留在 `f17-m3-codex-20261201-145536-227/`，不计为通过。
+JQL 持久资格回执为 `evidence/node-26.13.1-jql-qualification.json`；当前操作说明见 `docs/development/node-toolchain.md`。3.2 全量 PM 和完整 `test_project_*.py`/`test_report_*.py` 集合未在适配后重跑。
+Files: 本兼容提交只含 JQL 运行清单/资格工具/回归、UI 语言夹具/回归、两套 npm 元数据及生成资源元数据、当前文档、本台账和资格回执。原 10 个 3.2 文件补丁前后 SHA256 均为 `23b7da788ab951475ab0234a54fa4b9fe9d02aba193ab71b10e60e9ffb86f6f7`，不暂存进兼容提交。
 
 ## Decisions
 
 - Checkpoint 1: approved 2026-12-01 (33b2c60)
 - 推送：@lsheng2 于 2026-12-01（`6a64a54` 时）长期同意，把本变更门禁全绿的提交以快进方式推送到 `origin/main` 并核对远端 SHA，
   不必逐次请示；强推、改写已推送的历史、打标签与发布仍须另行授权。
+- 2026-12-01 接手复核：`3713aa0` 的 trailer 与删除例外原因齐全，规则相对 `86e8ec4` 无改动，例外为 `[]`，已提交基线 97 条且 ui_web→tasks 为 0；`*/container.py` 与测试边的跳过规则确已存在，未新增放宽项。
+- Axe browser test deselected in worktree runs (ignored axe.min.js absent); owner proxy accepted 2026-12-01; rerun before Close.
+- 2026-12-01 续接范围为 3.2–3.7；3.7 后停止，M4、跨厂商评审、axe 补跑、人工验收与归档由 owner 安排。本次验证阻断未获新增排除或额外测试修改授权。
+- 2026-12-01 owner 在当前会话扩展授权：项目适配 Node 26.13.1（主线与工作树及相关依赖组件），并修复原文件清单之外的测试语言隔离问题；以独立的 3.2.P 兼容提交同步，不把既有 3.2 未验证改动提前发布。冻结的 F17 验收例、M4 与 Close 的权限不变。
+- 2026-12-01 正常安装锁定的 frontend 依赖后，原 axe 单项已实际补跑通过；之后不再使用资产缺失的 deselect。Node 26.13.1 的新运行清单经资格工具生成，原 donor 导入记录保留 Node 22.18.0 的历史事实。
 
 ## Workflow follow-up
 

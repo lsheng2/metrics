@@ -3,9 +3,9 @@
   "generator": "ui_web/frontend/scripts/build-vendor.mjs",
   "build_command": "cd ui_web/frontend && npm ci && npm run build",
   "package_json": "ui_web/frontend/package.json",
-  "package_json_sha256": "34489bc8f5903ac6ceeef7afd5922241b871ecd187b2a2cdf7a50efc3db1121a",
+  "package_json_sha256": "b969a3b0f8dd320e5f3e276662f4889dc429ee794f25a98de8bd2e49f22c0a12",
   "package_lock": "ui_web/frontend/package-lock.json",
-  "package_lock_sha256": "27f12166c7c7e1b786ec4a7e628c662f22505702a57996cf218596280b1552ab",
+  "package_lock_sha256": "00a56d068cbde803a7200e7d922e9a1bd78aa3925f725f3e8c7c63bacfe2b01e",
   "packages": {
     "@fontsource-variable/geist-mono": "5.3.0",
     "@fontsource-variable/mona-sans": "5.3.0",

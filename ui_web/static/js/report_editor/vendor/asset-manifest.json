@@ -11,11 +11,11 @@
     "ui_web/editor_build/report_milkdown.js": "d10027b22979ff68bbb485c481915105c27fcf50506ecdc07d7569105a9fb5cb"
   },
   "package_json": "ui_web/editor_build/package.json",
-  "package_json_sha256": "68bdca80cfb329562beb46fad25355b3a4171a943ced9a66d0840c2231cf2863",
+  "package_json_sha256": "da4e4cb8be93f137f985c9755858ed2d11999f2243729ac90cd3bd38e2155669",
   "package_lock": "ui_web/editor_build/package-lock.json",
-  "package_lock_sha256": "7b8d1bc2f2206ba09808cf8cda78ad96fa2be573cbfda9a220191276016f8ea8",
+  "package_lock_sha256": "bb6563779c1051d96d3b96940f37dabf17c553caa2e002cd90e107a3772032a3",
   "metafile": "ui_web/static/js/report_editor/vendor/milkdown.bundle.meta.json",
-  "metafile_sha256": "904a43f854a0b0e419d1f0539cd06eba986bacf5adb83969b87525008b2ef276",
+  "metafile_sha256": "5e3a2cf3a64b63f37dc4759d4ac413ff1bb5ee0423b2eb14522cbd03504dbd40",
   "pinned_package": "@milkdown/kit@7.23.0",
   "bundler": "esbuild@0.28.2",
   "build_command": "cd ui_web/editor_build && npm run build"

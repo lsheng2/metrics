@@ -4,7 +4,7 @@
   "type": "module",
   "description": "Meridian design-system toolchain: design tokens, vendored runtime assets and frontend QA for the Django dashboard.",
   "engines": {
-    "node": ">=22"
+    "node": "26.13.1"
   },
   "scripts": {
     "build": "npm run build:tokens && npm run build:vendor",

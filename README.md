@@ -776,7 +776,8 @@ This ensures battle-tested metric calculations while maintaining clean architect
 
 ## Requirements
 
-- Python 3.9+
+- Python 3.13+ with the selected runtime environment
+- Node.js 26.13.1 for JQL and frontend tooling; see the [Node toolchain guide](docs/development/node-toolchain.md)
 - JIRA or Azure DevOps access with API permissions
 - Virtual environment (recommended)
 
@@ -790,4 +791,4 @@ This ensures battle-tested metric calculations while maintaining clean architect
 
 ---
 
-Built with Django 6.0, sd-metrics-lib 7.0, and modern web standards for sustainable software development metrics.
+Built with Django 6.0, sd-metrics-lib 7.1, and modern web standards for sustainable software development metrics.

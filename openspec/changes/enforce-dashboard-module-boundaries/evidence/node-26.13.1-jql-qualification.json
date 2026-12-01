@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "kind": "dashboard-jql-runtime-qualification",
+  "passed": true,
+  "node_version": "26.13.1",
+  "node_executable": "C:\\Program Files\\nodejs\\node.exe",
+  "positive_cases": 6,
+  "negative_cases": 5,
+  "bundle_sha256": "6754d16147630b8b56352306658b817d8565c2a99a03a123e3bef89aae578f45",
+  "licenses_sha256": "fe75f7cd9051ced02a4a1dc632e997237578eba898125ca3a7bd70e211e3e804",
+  "original_manifest_sha256": "6cb414cda2568196e8319d4121a3871de9c697a689790d123bedc608a291c813",
+  "qualified_manifest_sha256": "6cb414cda2568196e8319d4121a3871de9c697a689790d123bedc608a291c813",
+  "manifest_written": false
+}
