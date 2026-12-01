@@ -6,13 +6,14 @@ import pytest
 
 from ai_base_runtime import RuntimeCallTimeout, RuntimeNotRunning, RuntimeOperationError
 from ai_base_runtime.apps import (
-    DispatchObservation, ErrorInfo, ResultSummary, RunCancelResponse, RunResult,
+    DispatchObservation, ErrorInfo, ExecutionProvenance, ResultSummary, RunCancelResponse, RunResult,
     RunSnapshot, RunUsage,
 )
 from ai_base_runtime.contracts import canonical_digest, canonical_json
 
 from ai_host.task_runs import RuntimeTaskRunPort
 from project_management.app.domain.capture_values import canonical_bytes, content_hash
+from project_management.tests.task_run_provenance import provenance_values
 from project_management.app.domain.task_runs import (
     TaskPrincipal, TaskRunAdmissionMetadata, TaskRunError, TaskRunRequest, TaskRunResult, TaskRunSnapshot,
 )
@@ -51,8 +52,9 @@ def snapshot(task, **changes):
         dispatch=DispatchObservation(
             provider='openai-compatible', model='scripted', runtime_version='0.1.0',
             profile_definition_digest=DEFINITION, dispatched=False, uncertainty='unknown',
+            provenance=ExecutionProvenance(**provenance_values()),
         ),
-        result=ResultSummary(),
+        result=ResultSummary(), effective_deadline_at=task.deadline_at,
     )
     values.update(changes)
     return RunSnapshot(**values)
@@ -108,7 +110,8 @@ def test_start_preserves_request_identity_without_legacy_wire():
         )
         assert sent.app_id == 'metrics'
         assert sent.client_run_key == task.client_run_key
-        assert sent.deadline_at == task.deadline_at
+        assert sent.timeout_seconds == 600.0
+        assert sent.not_after == task.deadline_at
         assert sent.input == {'source': 'synthetic input'}
         assert sent.input_sha256 == task.input_sha256
         assert sent.correlation_id == task.correlation_id
@@ -144,6 +147,7 @@ def test_not_configured_runtime_observes_without_inventing_admission_identity():
     {'dispatch': DispatchObservation(
         provider='openai-compatible', model='scripted', runtime_version='0.1.0',
         profile_definition_digest='c' * 64,
+        provenance=ExecutionProvenance(**provenance_values()),
     )},
 ])
 def test_snapshot_mismatched_binding_is_rejected(changes):
@@ -173,7 +177,8 @@ def test_lookup_observes_original_request_without_admitting(found):
     method, principal, sent, timeout = facade.calls[0]
     assert (method, principal.id, timeout) == ('lookup', PRINCIPAL.runtime_subject, 30)
     assert sent.client_run_key == task.client_run_key
-    assert sent.deadline_at == task.deadline_at
+    assert sent.timeout_seconds == 600.0
+    assert sent.not_after == task.deadline_at
     assert sent.input_sha256 == task.input_sha256
 
 
@@ -205,6 +210,7 @@ def result(task, **changes):
         dispatch=DispatchObservation(
             provider='openai-compatible', model='scripted', runtime_version='0.1.0',
             profile_definition_digest=DEFINITION, dispatched=True, uncertainty='dispatched',
+            provenance=ExecutionProvenance(**provenance_values(observed=True)),
         ),
         usage=RunUsage(input_tokens=10, output_tokens=5, total_tokens=15, source='provider_reported'),
     )
@@ -258,9 +264,9 @@ def test_principal_is_not_coerced_from_arbitrary_objects():
 def test_failed_run_uses_code_registry_not_nonexistent_error_retry_attribute():
     task = request()
     value = port(RecordingFacade(snapshot(
-        task, status='failed', error=ErrorInfo(code='backend_failed'),
+        task, status='failed', error=ErrorInfo(code='backend_outcome_unknown'),
     ))).start(PRINCIPAL, task)
-    assert value.error_code == 'backend_failed'
+    assert value.error_code == 'backend_outcome_unknown'
     assert value.retry == 'observe'
 
 

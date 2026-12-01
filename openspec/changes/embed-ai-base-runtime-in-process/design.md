@@ -9,6 +9,45 @@ Historical S0b measurements below are not new-candidate qualification.
 
 ## Context
 
+### B2 typed observation extension pending approval
+
+The owner requested continued best-solution work at 2026-12-01 21:44 +08:00.
+The owner approved v4 and continuation at22:42 +08:00 against6f73377/AIB979f190.
+This amendment is now frozen; it does not authorize rewriting real records.
+Status: implemented in the bounded source packet; the heading remains the frozen
+scenario identifier, not a pending-approval status. Current reader guidance is
+[Task Execution Provenance](../../../docs/development/task-execution-provenance.md).
+The corresponding producer contract is the B2 section in
+AIB's `extract-embeddable-agent-runtime/design.md`.
+
+`ai_host.task_runs` maps the new runtime `ExecutionProvenance` into a required
+Dashboard-owned `TaskExecutionProvenance` on `TaskDispatch`. The owned value has
+`format_version=1` plus `planned_output_mode`, `wire_output_mode`, `request_intents`,
+`responses_observed`, `reported_model`, `reported_model_state` and
+`model_observation_complete`. Fields and invariants follow the producer contract;
+configured/requested `model` must never stand in for reported identity.
+
+Both snapshot and result codecs use exact nested shapes, preserve incomplete or
+multiple-identity evidence, and reject missing/extra/version-invalid records.
+Do not silently populate new fields on historical observations, recompute their
+hashes/signatures or reset request keys. Existing summary/assist error translations
+remain authoritative; invalid summary material/observations are
+`ANALYSIS_RESULT_INVALID`, assist observations `REPORT_ARTIFACT_INVALID`, and
+assist candidates `REPORT_AI_RESULT_INVALID`. Full observations/candidates retain
+provenance; compact `result_reference` remains a correlation/digest reference.
+Real-data handling and paired candidate admission require separate approval.
+
+The proposal inventory is retained as history; `feature_list.json` freezes the
+28-node consumer addition without changing DEV12-1/2. The implementation
+oracle includes actual summary Git and assist-file persistence/reopen, accepted
+material/candidate verification, exact error translations, unchanged bytes/digests/
+keys and no repair-through-submit. Closure additionally requires isolated Django
+check, a newly built private wheel, and the existing module/size/whitespace gates.
+Proposal-owned builders supply provenance at initial construction, not by replacing
+an already-invalid legacy DTO. Required-field implementation must also migrate the
+existing shared test builders in `summary_fixtures.py` and `test_task_run_port.py`
+and their direct callers; production defaults or format fallbacks are prohibited.
+
 动机与范围见 `proposal.md`（Why / What Changes），行为要求见本变更的 9 个 delta spec；本文只写"怎么做"，按 capability
 名引用要求，不重复场景。未加模块前缀的 `app/`、`services/`、`out/`、`management/` 路径均位于 `project_management/` 下。
 

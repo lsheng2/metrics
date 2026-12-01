@@ -15,6 +15,7 @@ from project_management.app.domain.task_runs import (
     TaskRunSnapshot,
 )
 from project_management.tests.project_run_fixtures import ManualRunEnvironment, default_item, second_item
+from project_management.tests.task_run_provenance import task_provenance
 
 
 class TypedTaskRunPort:
@@ -135,6 +136,7 @@ class TypedTaskRunPort:
             dispatched=dispatched,
             uncertainty=uncertainty,
             usage=None,
+            provenance=task_provenance(observed=dispatched),
         )
 
     def _content(self, request):

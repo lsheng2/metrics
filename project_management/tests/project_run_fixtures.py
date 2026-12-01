@@ -21,6 +21,7 @@ from project_management.app.api.capture_archive import (
 from project_management.app.api.reports import ReportDraftService, ReportRenderer
 from project_management.app.api.summary_analysis import SummaryAnalysisService
 from project_management.app.domain.capture_values import canonical_bytes
+from project_management.tests.task_run_provenance import task_provenance
 from project_management.app.domain.captures import ArchiveError
 from project_management.app.domain.source_resolution import SourceResolutionInput
 from project_management.app.domain.task_runs import (
@@ -309,6 +310,7 @@ class ProjectRunPort:
             dispatched=dispatched,
             uncertainty=uncertainty,
             usage=None,
+            provenance=task_provenance(observed=dispatched),
         )
 
     def content(self, request):

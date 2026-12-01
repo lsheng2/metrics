@@ -2,12 +2,15 @@
 
 ## Now / Next / Blockers
 
-Now: dev11 bounded evidence is published; [external review disposition](external-review-disposition.md) confirms F14/F13/F7 remain functional gaps.
-Next: owner decisions in the disposition, then REVIEW.HOST; business recovery/trust stay in the [reporting ledger](../add-provider-neutral-project-reporting/tasks.md).
-Blockers: recovery/authority contract approval, F14/F13/F7 repairs, AIB evidence reconciliation and owner manual acceptance.
-Assumptions: planning only; Windows, one App/runtime; no KPI, wheel, deadline, 16-observation or risk-exception change is authorized here.
-Files: disposition, task ledgers and current validation guidance; historical receipts remain immutable.
-
+Now: Owner2026-12-02 06:37 requested F17 mainline integration and joint testing. F17 was already on main/origin-main atcb5f32c. Isolated lsheng2/f17-b2-integration joins B2 consumer7e4c151 without conflicts/new product edits; AIB remainse2cd252. Fresh source87PASS, source host23PASS, private host24PASS and installed business92PASS; F17 10/10 and bounded consumer3/3. Receipt:evidence/f17-b2-integration-20261202.json.
+Next: Obtain formal candidate/version and paired pin authorization, then qualify that immutable candidate before promoting the integrated B2 branch to mainline. The prior runtime433PASS/2xfail is reused only because all174 runtime payload files match; it is not a new run.
+Blockers: None for this bounded integration packet. Formal candidate/pin authorization, F17 M4/Close, F13/F7, fenced drain, other Apps, post-dev12 M13 and human acceptance remain separate.
+Assumptions: no mainline promotion without the new admitted pin/hash; no released wheel, old intent, F17, M13, KPI, 16-observation or real-state changes. Owned files: adapter/settings/tests, classification/tests, ledger/spec/current guide.
+Checkpoint 1: approved 2026-12-01 (B2 baseline6f733774311529210e7899e3ecd88e13e4dc5df5, paired AIB979f190c239f449bd748caf02726e007377265a3; owner22:42 approved v4 and continuation). Earlier A1/A2 approval remainsbcc7c3f at19:55.
+Budget: eight B2 feature-oriented increments plus one joined qualification packet across owners; re-plan if exceeded. Feature list covers A1/A2 plus B2 consumer; this is not whole-change closure or release authority.
+- [x] DEV12.A1: fixed transport ceiling/original not_after; DEV12-1, task port, codec, settings and both runtime joins pass (dev12-a1.xml in session b61db720 files).
+- [x] DEV12.A2: closed operation/code classifier; DEV12-2 and summary admission/journal/authoring recovery pass (dev12-a2.xml in session b61db720 files).
+- [ ] DEV12.QUALIFY: bounded B2 provenance/conformance and independent source review pass, including all28 consumer cases and real reopen/no-rewrite negatives; formal candidate/pin, REVIEW.HOST drain, REVIEW.JOIN and F13/F7/human gates remain open.
 ### Real Provider/Model Acceptance (2026-11-28)
 
 The owner approved the [live acceptance packet](windows-live-acceptance.md):

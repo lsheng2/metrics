@@ -9,6 +9,43 @@ Django 与运行时共用一个 Host 白名单；宿主一致性套件和版本�
 
 ## ADDED Requirements
 
+### Requirement: Candidate observations preserve owned execution provenance
+The proposed B2 extension SHALL preserve runtime provenance in required
+Dashboard-owned typed snapshot/result observations, with an explicit nested
+format version and no inferred provider identity. It remains pending approval.
+
+#### Scenario: B2 typed observation extension pending approval
+- **WHEN** a candidate runtime observation crosses the host adapter and is reconstructed from durable bytes
+- **THEN** requested/reported identity, planned/wire mode and incomplete multi-round evidence SHALL remain distinct and unchanged
+- **AND** missing, extra, inconsistent or unsupported-format provenance SHALL be rejected without rewriting historical records
+
+#### Scenario: Summary and assist reopen their own durable provenance
+- **GIVEN** summary observations/accepted material or assist observations/candidates have been persisted and their service objects released
+- **WHEN** fresh readers reopen valid, missing-provenance or future-format records
+- **THEN** valid single/incomplete, multiple/complete and unobserved evidence SHALL preserve its distinct meaning
+- **AND** invalid summary, assist-observation and assist-candidate records SHALL map respectively to `ANALYSIS_RESULT_INVALID`, `REPORT_ARTIFACT_INVALID` and `REPORT_AI_RESULT_INVALID`
+- **AND** historical bytes, digests and request keys SHALL remain unchanged without another submission
+
+### Requirement: Candidate task transport preserves business identity and admission evidence
+The host SHALL map persisted requests to `timeout_seconds=600.0` and
+`not_after=request.deadline_at`, identically for start and lookup. Refusal evidence SHALL
+use explicit operation/code semantics, never retry advice.
+
+#### Scenario: Candidate deadline mapping preserves the original request
+- **GIVEN** a persisted authoring request with a 180-second absolute deadline
+- **WHEN** time advances and the runtime restarts, pauses and passes the original deadline
+- **THEN** the original key SHALL retain its run identity and deadline without another model dispatch
+- **AND** changing either transport deadline field SHALL conflict; an expired new key SHALL be refused.
+- **AND** the runtime ceiling SHALL remain 600 seconds and the blocking call limit 30 seconds.
+- **AND** candidate code SHALL NOT be promoted independently of its qualified runtime pin/hash.
+
+#### Scenario: Candidate admission evidence survives business reconstruction
+- **WHEN** an actual submit receives an authoritative admission refusal
+- **THEN** summary and authoring SHALL persist the refusal and permit subsequent work after reconstruction
+- **AND** classification SHALL depend on the operation and explicit code, not retry advice
+- **AND** conflicts, undetermined admission, timeout, missing lookup and unknown codes SHALL NOT prove nonexecution
+- **AND** the same refusal code from lookup/get/result/cancel SHALL NOT release a prior execution.
+
 ### Requirement: Metrics serves Django and the AI runtime from one composition root
 `manage.py serve` SHALL 是 Metrics 唯一的组合根和唯一受支持的启动方式，本地与容器部署相同：单进程，不 reload，默认绑定回环地址。它 SHALL 用一个线程化 WSGI 应用受理全部请求：路径等于挂载路径 `<URL 前缀>/ai` 或以挂载路径加 `/` 开头的请求交给运行时的 WSGI 适配器，其余路径（包括静态文件）交给 Django。Metrics SHALL NOT 保留 `metrics.wsgi`、`metrics.asgi` 或其他组合根，SHALL NOT 用 ASGI server 托管 Django。
 

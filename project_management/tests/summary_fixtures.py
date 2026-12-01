@@ -14,6 +14,7 @@ from project_management.app.domain.summary_input import build_initial_input
 from project_management.app.api.ai_profiles import load_task_profile
 from project_management.services.task_contracts import SummaryTaskContract
 from project_management.tests.capture_archive_fixtures import CaptureArchiveScenario
+from project_management.tests.task_run_provenance import task_provenance
 
 
 def summary_contract():
@@ -101,6 +102,7 @@ class SummaryScenario(CaptureArchiveScenario):
             provider='openai-compatible', model='scripted', runtime_version='0.1.0',
             profile_definition_sha256=attempt.profile_definition_hash, tool_definition_sha256=None,
             dispatched=True, uncertainty='dispatched', usage=None,
+            provenance=task_provenance(observed=True),
         )
         common = dict(
             run_id='run-fixture', profile_id=attempt.request.profile_id,

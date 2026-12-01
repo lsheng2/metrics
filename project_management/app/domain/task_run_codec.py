@@ -4,7 +4,7 @@ from datetime import datetime
 
 from .captures import ArchiveError
 from .task_runs import (
-    TaskDispatch, TaskPrincipal, TaskResultSummary, TaskRunCancellation,
+    TaskDispatch, TaskExecutionProvenance, TaskPrincipal, TaskResultSummary, TaskRunCancellation,
     TaskRunBinding, TaskRunRequest, TaskRunResult, TaskRunSnapshot, TaskUsage,
 )
 
@@ -50,6 +50,9 @@ def usage_from_record(value):
 def dispatch_from_record(value):
     data = _record(TaskDispatch, value)
     data['usage'] = usage_from_record(data['usage'])
+    data['provenance'] = _construct(
+        TaskExecutionProvenance, _record(TaskExecutionProvenance, data['provenance']),
+    )
     return _construct(TaskDispatch, data)
 
 
