@@ -2,9 +2,9 @@
 
 ## Now / Next / Blockers
 
-Now: Published product follow-up is b5558d8 (wheel4d5d123). Proposal6c7a9b3 now has independent initial-construction builders for required provenance, including summary/assist durable reopen; strict run28xfail, unmasked failures are missing types. Bounded rereview pending; no B2 product code or pin change.
-Next: finish independent B2 contract/oracle review and exact Checkpoint1 approval, then implement the typed adapter/durable-codec extension; historical DEV12-1/2 oracle baseline4ef59e1 is unchanged.
-Blockers: B2 contract/oracle approval, producer implementation/new private wheel and formal candidate/pin admission; F13/F7, host drain and human acceptance remain separate.
+Now: B2 freeze-readiness review PASS binds Dashboard6f73377/AIB979f190; read-only review did not rerun JUnit. Executor strict consumer oracle28xfail; product remainsb5558d8. Required-field fixtures and durable reopen are proposed, not implemented or owner-approved.
+Next: obtain exact owner Checkpoint1 for Dashboard6f73377/AIB979f190, then freeze additions and implement the typed adapter/durable codec after the producer contract; original DEV12-1/2 baseline4ef59e1 stays unchanged.
+Blockers: Exact B2 owner approval, producer implementation/new private wheel and formal candidate/pin admission. No F17 dependency for this packet; F13/F7, host drain and human acceptance remain separate.
 Assumptions: no mainline promotion without the new admitted pin/hash; no released wheel, old intent, F17, M13, KPI, 16-observation or real-state changes. Owned files: adapter/settings/tests, classification/tests, ledger/spec/current guide.
 Checkpoint 1: approved 2026-12-01 (source baseline `bcc7c3f`; owner instruction at 19:55 +08:00 implements the reviewed A1/A2 handoff).
 Budget: owner resumed direct qualification work at 20:37 +08:00 on 2026-12-01; no handoff unless review/dependency requires it. Feature list covers A1/A2 only; 2/2 is not whole-change closure.
