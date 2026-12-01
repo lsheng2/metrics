@@ -78,7 +78,6 @@ def _replace_test_git_record(case, root, path, value):
     scratch.unlink()
 
 
-@pytest.mark.xfail(reason='B2 consumer durable summary observation and accepted material')
 @pytest.mark.parametrize('record', ('observation', 'accepted'))
 @pytest.mark.parametrize('mutation', ('none', 'missing', 'future-format'))
 def test_summary_reopen_preserves_facts_or_refuses_without_rewrite(record, mutation):
@@ -136,7 +135,6 @@ def test_summary_reopen_preserves_facts_or_refuses_without_rewrite(record, mutat
         assert {p: case.git(git_root, 'show', f'main:{p}') for p in paths} == before
 
 
-@pytest.mark.xfail(reason='B2 consumer durable assist observation and candidate')
 @pytest.mark.parametrize('record', ('observation', 'candidate'))
 @pytest.mark.parametrize('mutation', ('none', 'missing', 'future-format'))
 def test_assist_reopen_preserves_facts_or_refuses_without_rewrite(tmp_path, monkeypatch, record, mutation):

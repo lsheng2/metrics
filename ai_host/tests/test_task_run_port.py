@@ -6,13 +6,14 @@ import pytest
 
 from ai_base_runtime import RuntimeCallTimeout, RuntimeNotRunning, RuntimeOperationError
 from ai_base_runtime.apps import (
-    DispatchObservation, ErrorInfo, ResultSummary, RunCancelResponse, RunResult,
+    DispatchObservation, ErrorInfo, ExecutionProvenance, ResultSummary, RunCancelResponse, RunResult,
     RunSnapshot, RunUsage,
 )
 from ai_base_runtime.contracts import canonical_digest, canonical_json
 
 from ai_host.task_runs import RuntimeTaskRunPort
 from project_management.app.domain.capture_values import canonical_bytes, content_hash
+from project_management.tests.task_run_provenance import provenance_values
 from project_management.app.domain.task_runs import (
     TaskPrincipal, TaskRunAdmissionMetadata, TaskRunError, TaskRunRequest, TaskRunResult, TaskRunSnapshot,
 )
@@ -51,6 +52,7 @@ def snapshot(task, **changes):
         dispatch=DispatchObservation(
             provider='openai-compatible', model='scripted', runtime_version='0.1.0',
             profile_definition_digest=DEFINITION, dispatched=False, uncertainty='unknown',
+            provenance=ExecutionProvenance(**provenance_values()),
         ),
         result=ResultSummary(), effective_deadline_at=task.deadline_at,
     )
@@ -145,6 +147,7 @@ def test_not_configured_runtime_observes_without_inventing_admission_identity():
     {'dispatch': DispatchObservation(
         provider='openai-compatible', model='scripted', runtime_version='0.1.0',
         profile_definition_digest='c' * 64,
+        provenance=ExecutionProvenance(**provenance_values()),
     )},
 ])
 def test_snapshot_mismatched_binding_is_rejected(changes):
@@ -207,6 +210,7 @@ def result(task, **changes):
         dispatch=DispatchObservation(
             provider='openai-compatible', model='scripted', runtime_version='0.1.0',
             profile_definition_digest=DEFINITION, dispatched=True, uncertainty='dispatched',
+            provenance=ExecutionProvenance(**provenance_values(observed=True)),
         ),
         usage=RunUsage(input_tokens=10, output_tokens=5, total_tokens=15, source='provider_reported'),
     )

@@ -934,7 +934,7 @@ and environment.
 
 ### Served Runtime Join
 
-`project_full_stack.py` starts one real `serve` process with its embedded runtime
+`project_full_stack.py` starts one real `serve` process with its embedded [runtime](task-execution-provenance.md)
 and one bounded loopback model fixture. `ProjectRunFixtureAppConfig` supplies
 synthetic Jira data only to this controlled validation composition. The general
 UI fixture does not replace provider access. Use a fresh external data root:

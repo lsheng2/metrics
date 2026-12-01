@@ -7,6 +7,7 @@ from types import MappingProxyType
 from typing import Protocol
 
 from .capture_values import canonical_bytes, decode_json, sha256_bytes
+from .task_provenance import TaskExecutionProvenance
 
 
 RUN_STATES = frozenset({'queued', 'running', 'succeeded', 'failed', 'timed_out', 'canceled', 'indeterminate'})
@@ -192,6 +193,7 @@ class TaskDispatch:
     dispatched: bool
     uncertainty: str
     usage: TaskUsage | None
+    provenance: TaskExecutionProvenance
 
     def __post_init__(self):
         for value in (self.provider, self.model, self.runtime_version):
@@ -200,6 +202,8 @@ class TaskDispatch:
         _digest(self.tool_definition_sha256, optional=True)
         if type(self.dispatched) is not bool or self.uncertainty not in {'not_dispatched', 'unknown', 'dispatched'}:
             raise ValueError('Invalid dispatch observation')
+        if not isinstance(self.provenance, TaskExecutionProvenance):
+            raise ValueError('Invalid task provenance')
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)

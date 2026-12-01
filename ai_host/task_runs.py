@@ -10,7 +10,7 @@ from ai_base_runtime.spi import Principal
 from ai_host.settings import TASK_EXECUTION_CEILING_SECONDS
 from project_management.app.domain.capture_values import decode_json, sha256_bytes
 from project_management.app.domain.task_runs import (
-    TaskDispatch, TaskPrincipal, TaskResultSummary, TaskRunCancellation,
+    TaskDispatch, TaskExecutionProvenance, TaskPrincipal, TaskResultSummary, TaskRunCancellation,
     TaskRunAdmissionMetadata, TaskRunError, TaskRunRequest, TaskRunResult, TaskRunSnapshot, TaskUsage,
 )
 
@@ -59,6 +59,16 @@ def _dispatch(value):
         profile_definition_sha256=value.profile_definition_digest,
         tool_definition_sha256=value.tool_definition_digest,
         dispatched=value.dispatched, uncertainty=value.uncertainty, usage=_usage(value.usage),
+        provenance=TaskExecutionProvenance(
+            format_version=1,
+            planned_output_mode=value.provenance.planned_output_mode,
+            wire_output_mode=value.provenance.wire_output_mode,
+            request_intents=value.provenance.request_intents,
+            responses_observed=value.provenance.responses_observed,
+            reported_model=value.provenance.reported_model,
+            reported_model_state=value.provenance.reported_model_state,
+            model_observation_complete=value.provenance.model_observation_complete,
+        ),
     )
 
 

@@ -1,0 +1,184 @@
+{
+  "acceptance": {
+    "M13": "Explicitly deferred until after dev12; two xfails are not passes.",
+    "consumer": {
+      "done": 3,
+      "total": 3
+    },
+    "runtime": {
+      "all_B2_done": true,
+      "done": 42,
+      "open": [
+        "EXP-30",
+        "EXP-31"
+      ],
+      "total": 44
+    }
+  },
+  "acceptance_eligible": false,
+  "checks": {
+    "independent_consumer": {
+      "errors": 0,
+      "failures": 0,
+      "passed": 64,
+      "path": "b2-independent-implementation-consumer.xml",
+      "sha256": "a8a579ca35f8abe261564e74453e764b858c2638500f5f26c0175faeba1f0b2b",
+      "skipped": 0,
+      "tests": 64
+    },
+    "independent_runtime": {
+      "errors": 0,
+      "failures": 0,
+      "passed": 63,
+      "path": "b2-independent-implementation-runtime.xml",
+      "sha256": "1dd4b4de7db69481e14536043cb164db4a9648ebff8031eb941a15c15c054723",
+      "skipped": 0,
+      "tests": 63
+    },
+    "independent_shared_ordering": {
+      "errors": 0,
+      "failures": 0,
+      "passed": 8,
+      "path": "b2-independent-shared-ordering.xml",
+      "sha256": "92f78e8bca0fd2b451a10f324b649870ee6e1d0aa590f1d33f22604a1291f717",
+      "skipped": 0,
+      "tests": 8
+    },
+    "installed_consumer": {
+      "errors": 0,
+      "failures": 0,
+      "passed": 81,
+      "path": "b2-private-joint-r2/c5aa3580-c324-4361-95e2-c44f8b16b9ca/evidence/installed-consumer-checks.xml",
+      "sha256": "77ed3e47871d170d322963c735190e14b3ce744349ca132f72fcaae4bf9b91ca",
+      "skipped": 0,
+      "tests": 81
+    },
+    "installed_runtime": {
+      "errors": 0,
+      "failures": 0,
+      "passed": 433,
+      "path": "b2-private-joint-r2/c5aa3580-c324-4361-95e2-c44f8b16b9ca/evidence/installed-runtime-final.xml",
+      "sha256": "6188632c17f018b48345bd005b531f1cd66fcf925197992d421f6f923d0ca06f",
+      "skipped": 2,
+      "tests": 435
+    },
+    "private_host": {
+      "errors": 0,
+      "failures": 0,
+      "passed": 24,
+      "path": "b2-private-joint-r2/c5aa3580-c324-4361-95e2-c44f8b16b9ca/evidence/wheel-tests.xml",
+      "sha256": "72363e601c47fe26355853535ae52c833ff16d1d88d319620d1e4edd0542acb7",
+      "skipped": 0,
+      "tests": 24
+    },
+    "source_consumer": {
+      "errors": 0,
+      "failures": 0,
+      "passed": 42,
+      "path": "b2-consumer-source-strict-r2.xml",
+      "sha256": "3983316528d056c116619db2d7c80ee8051c69f0b23f4311a09d632582eb2c9f",
+      "skipped": 0,
+      "tests": 42
+    },
+    "source_host": {
+      "errors": 0,
+      "failures": 0,
+      "passed": 23,
+      "path": "b2-source-joint/8d1f9acc-0e6a-409e-9399-23ffb6f1d646/evidence/source-tests.xml",
+      "sha256": "41d07db38eb86b8210ce81d9c6fe6c08bcedb4c69d42c51339dfa02782a67a02",
+      "skipped": 0,
+      "tests": 23
+    },
+    "source_runtime": {
+      "errors": 0,
+      "failures": 0,
+      "passed": 207,
+      "path": "b2-runtime-strict.xml",
+      "sha256": "ebdfc022c5652ce3a39a65a68272440d20109a34b6936c81b2b85b279bfef4f0",
+      "skipped": 2,
+      "tests": 209
+    }
+  },
+  "environment": {
+    "dependency_snapshot": "dev12-b2-installed-dependencies-20261202.json",
+    "dependency_snapshot_sha256": "5b77ae256dd87c3616d0533a8d82779f18064c0e70d47a1cc36515d9f12339ab",
+    "installed_lane": "AIB_RUNTIME_FORMAL_GATE=1; actual checkout root; isolated Python; no PYTHONPATH/source override.",
+    "test_extra": "github-copilot-sdk==1.0.29 installed offline only in the new private environment after the missing-extra failure.",
+    "wheelhouse_lock_sha256": "2edb26b0edb9f846814e3b17513b1987d1fc4d7079e732f32e88676080d4c71a"
+  },
+  "evidence": {
+    "failure_resolution": "First:19 origin-mode failures,20 missing-extra consequences,4 shared diagnostic-order regressions. Second:4 cold-probe checkout-root setup failures. Original failures preserved; assertions unchanged; final complete sweep passes.",
+    "first_attempt": {
+      "errors": 0,
+      "failures": 43,
+      "passed": 390,
+      "path": "b2-private-joint/9ce7e2d3-cc9c-4d88-af85-c37b292aa14b/evidence/installed-runtime-checks.xml",
+      "sha256": "037b7e6c1db2457c1bb157a38bc52d41927b8cab1feffae39cc62ea43cbf9d8f",
+      "skipped": 2,
+      "tests": 435
+    },
+    "installed_origins": {
+      "path": "b2-private-joint-r2/c5aa3580-c324-4361-95e2-c44f8b16b9ca/evidence/installed-runtime-final-origin.json",
+      "sha256": "a1fa8b6f634ccc004be9a29c17f834c0139be5881faace046207c21305ed2fbd"
+    },
+    "join_receipt": {
+      "path": "b2-private-joint-r2/c5aa3580-c324-4361-95e2-c44f8b16b9ca/evidence/aib-joint-development-receipt.json",
+      "sha256": "8be5f3bdd0ff92ee1e363469252645cf90329a217c0d49588e6533bbf44e8973"
+    },
+    "second_attempt": {
+      "errors": 0,
+      "failures": 4,
+      "passed": 429,
+      "path": "b2-private-joint-r2/c5aa3580-c324-4361-95e2-c44f8b16b9ca/evidence/installed-runtime-checks.xml",
+      "sha256": "4aff457e24682240ec497e13d17548fbdfde4971058616c2c3c0af2abb9b748d",
+      "skipped": 2,
+      "tests": 435
+    },
+    "session": "b61db720-d372-472f-aafe-8560db8fe177"
+  },
+  "formal_candidate_created": false,
+  "formal_pin_changed": false,
+  "independent_review": {
+    "agent_id": "c664465f-e376-4d36-9f00-699c612e48e5",
+    "blocking_findings": 0,
+    "different_vendor": false,
+    "limit": "Not independent installed-wheel, formal release or human acceptance signoff.",
+    "reviewer": "Validation Engineer / b2-provenance-contract-review",
+    "scope": "Bounded producer/consumer implementation plus shared assertion-order correction.",
+    "turns": [
+      7,
+      8
+    ]
+  },
+  "kind": "dev12-b2-private-wheel-qualification",
+  "private_wheel": {
+    "installed_module_origins_verified": 139,
+    "package_files_verified_after_all_tests": 174,
+    "runtime_test_inputs_verified": 203,
+    "sha256": "23b3aaefc37a5e7edf33cb9024d922f83608e0dfb944f49bf4a259708c3f2cf6",
+    "version": "0.1.1.dev11",
+    "warning": "Private diagnostic metadata only; not released dev11 or formal dev12."
+  },
+  "remaining_gates": [
+    "Explicit formal version/candidate authorization and immutable publication.",
+    "Paired consumer pin admission and final candidate qualification before mainline promotion.",
+    "Separate F13, F7, fenced host drain, other App and human acceptance gates.",
+    "Post-dev12 M13 and pre-existing broader-suite failures are not closed by this packet."
+  ],
+  "schema_version": 1,
+  "source": {
+    "aib": {
+      "base_commit": "52a9d4d47f14ae0ed489320050676ca81b066403",
+      "dirty": true,
+      "inventory_sha256": "ef7563c544e82009bcac86a8a3a6374f1003ce7eceefcce989091f06ff40cca1",
+      "unchanged_runtime_inputs_or_dashboard_python_files": 235
+    },
+    "dashboard": {
+      "base_commit": "e3e15903ef177dfdfa55c750691cf4b48fa83734",
+      "dirty": true,
+      "inventory_sha256": "15a7bfc44035d6291ad9dffd50911135710495bb92fd31602a5714367218a821",
+      "unchanged_runtime_inputs_or_dashboard_python_files": 1335
+    }
+  },
+  "status": "bounded-implementation-and-private-wheel-verified"
+}

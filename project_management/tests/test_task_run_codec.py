@@ -5,6 +5,7 @@ import hashlib
 import pytest
 
 from project_management.app.domain.capture_values import canonical_bytes, content_hash, decode_json
+from project_management.tests.task_run_provenance import task_provenance
 from project_management.app.domain.task_runs import (
     TaskDispatch, TaskPrincipal, TaskResultSummary, TaskRunRequest, TaskRunResult, TaskRunSnapshot,
 )
@@ -65,6 +66,7 @@ def test_snapshot_reader_rebuilds_owned_types_and_preserves_uncertainty():
             provider='openai-compatible', model='scripted', runtime_version='0.1.0',
             profile_definition_sha256='a' * 64, tool_definition_sha256=None,
             dispatched=False, uncertainty='unknown', usage=None,
+            provenance=task_provenance(),
         ),
         result=TaskResultSummary(output_sha256=None, output_schema_sha256=None, usage=None),
         error_code=None, retry=None,
@@ -91,6 +93,7 @@ def test_result_record_preserves_runtime_bytes_and_distinct_source_digest():
             provider='openai-compatible', model='scripted', runtime_version='0.1.1.dev1',
             profile_definition_sha256='a' * 64, tool_definition_sha256=None,
             dispatched=True, uncertainty='dispatched', usage=None,
+            provenance=task_provenance(observed=True),
         ),
         usage=None, error_code=None, retry=None,
     )

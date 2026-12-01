@@ -60,7 +60,6 @@ def _observation(kind, facts=None):
     return runtime_port.result(principal, task, value.run_id)
 
 
-@pytest.mark.xfail(reason='B2-7 proposed consumer provenance round-trip')
 @pytest.mark.parametrize('kind', ('snapshot', 'result'))
 @pytest.mark.parametrize('state', ('incomplete', 'multiple', 'unobserved'))
 def test_provenance_survives_adapter_and_durable_reconstruction(kind, state):
@@ -81,7 +80,6 @@ def test_provenance_survives_adapter_and_durable_reconstruction(kind, state):
     assert type(restored.dispatch.provenance).__module__.startswith('project_management.')
 
 
-@pytest.mark.xfail(reason='B2-7 proposed strict consumer format refusal')
 @pytest.mark.parametrize('kind', ('snapshot', 'result'))
 @pytest.mark.parametrize('mutation', ('missing', 'future-format', 'extra', 'bool-counter', 'inconsistent'))
 def test_unsupported_provenance_is_rejected_without_rewriting_record(kind, mutation):

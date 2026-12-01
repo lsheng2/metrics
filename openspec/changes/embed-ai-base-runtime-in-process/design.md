@@ -14,6 +14,9 @@ Historical S0b measurements below are not new-candidate qualification.
 The owner requested continued best-solution work at 2026-12-01 21:44 +08:00.
 The owner approved v4 and continuation at22:42 +08:00 against6f73377/AIB979f190.
 This amendment is now frozen; it does not authorize rewriting real records.
+Status: implemented in the bounded source packet; the heading remains the frozen
+scenario identifier, not a pending-approval status. Current reader guidance is
+[Task Execution Provenance](../../../docs/development/task-execution-provenance.md).
 The corresponding producer contract is the B2 section in
 AIB's `extract-embeddable-agent-runtime/design.md`.
 
@@ -34,8 +37,8 @@ assist candidates `REPORT_AI_RESULT_INVALID`. Full observations/candidates retai
 provenance; compact `result_reference` remains a correlation/digest reference.
 Real-data handling and paired candidate admission require separate approval.
 
-`provenance-acceptance-proposal.json` and the marked test file are proposed
-additions, not a second task ledger or changes to frozen DEV12-1/2. Implementation
+The proposal inventory is retained as history; `feature_list.json` freezes the
+28-node consumer addition without changing DEV12-1/2. The implementation
 oracle includes actual summary Git and assist-file persistence/reopen, accepted
 material/candidate verification, exact error translations, unchanged bytes/digests/
 keys and no repair-through-submit. Closure additionally requires isolated Django

@@ -2,15 +2,15 @@
 
 ## Now / Next / Blockers
 
-Now: Owner at2026-12-01 22:42 +08:00 approved v4 and continued B2 implementation against Dashboard6f73377/AIB979f190. The28-node consumer addition is frozen in feature_list.json; existing DEV12-1/2 entries are unchanged. Latest consumer evidence remains28xfail, not implementation PASS.
-Next: implement the typed adapter/durable codec and required-field fixtures after the producer contract; source/private-wheel checks precede any formal candidate/pin decision.
-Blockers: Producer implementation/new private wheel for consumer integration; no F17 dependency. Formal candidate/pin, F13/F7, host drain and human acceptance remain separate gates.
+Now: B2 owned DTO/strict codec/mapping and required fixtures pass the final private-wheel consumer81 cases, computing3/3. Producer433PASS/2M13xfail (42/44, all B2); host24PASS. Independent source review63+64PASS and shared-order follow-up8PASS found no blocker. Receipt:evidence/dev12-b2-private-20261202.json binds package/input/JUnit identities and preserves earlier failures.
+Next: Obtain explicit formal candidate/version authorization, then perform paired pin admission and final candidate qualification before promoting this branch to mainline.
+Blockers: Formal candidate/pin authorization and later human acceptance; no F17 or source implementation dependency remains for this bounded packet. F13/F7, fenced drain, other Apps and post-dev12 M13 remain separate.
 Assumptions: no mainline promotion without the new admitted pin/hash; no released wheel, old intent, F17, M13, KPI, 16-observation or real-state changes. Owned files: adapter/settings/tests, classification/tests, ledger/spec/current guide.
 Checkpoint 1: approved 2026-12-01 (B2 baseline6f733774311529210e7899e3ecd88e13e4dc5df5, paired AIB979f190c239f449bd748caf02726e007377265a3; owner22:42 approved v4 and continuation). Earlier A1/A2 approval remainsbcc7c3f at19:55.
 Budget: eight B2 feature-oriented increments plus one joined qualification packet across owners; re-plan if exceeded. Feature list covers A1/A2 plus B2 consumer; this is not whole-change closure or release authority.
 - [x] DEV12.A1: fixed transport ceiling/original not_after; DEV12-1, task port, codec, settings and both runtime joins pass (dev12-a1.xml in session b61db720 files).
 - [x] DEV12.A2: closed operation/code classifier; DEV12-2 and summary admission/journal/authoring recovery pass (dev12-a2.xml in session b61db720 files).
-- [ ] DEV12.QUALIFY: conformance/provenance, independent review, candidate and paired pin; REVIEW.HOST drain, REVIEW.JOIN, F13/F7/human gates remain open.
+- [ ] DEV12.QUALIFY: bounded B2 provenance/conformance and independent source review pass, including all28 consumer cases and real reopen/no-rewrite negatives; formal candidate/pin, REVIEW.HOST drain, REVIEW.JOIN and F13/F7/human gates remain open.
 ### Real Provider/Model Acceptance (2026-11-28)
 
 The owner approved the [live acceptance packet](windows-live-acceptance.md):
