@@ -22,7 +22,6 @@
 {"path": "bug_metrics/management/commands/seed_bug_trend_sample.py", "rule": "not_public", "target": "jira_history/models.py"},
 {"path": "forecast/out/tasks_api_repository.py", "rule": "not_public", "target": "tasks/app/domain/model/task.py"},
 {"path": "forecast/out/velocity_api_repository.py", "rule": "not_public", "target": "velocity/app/domain/model/velocity.py"},
-{"path": "jira_history/models.py", "rule": "not_allowed", "target": "bug_metrics/models.py"},
 {"path": "jira_sync/app/api/jira_query_builder.py", "rule": "not_public", "target": "bug_metrics/model_hashes.py"},
 {"path": "jira_sync/management/commands/dump_real_jira_bug_trend_fixture.py", "rule": "not_public", "target": "bug_metrics/container.py"},
 {"path": "jira_sync/management/commands/dump_real_jira_bug_trend_fixture.py", "rule": "not_public", "target": "bug_metrics/models.py"},

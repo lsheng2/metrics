@@ -1,14 +1,12 @@
 from django.db import models
 
-from bug_metrics.models import JiraScopeConfig
-
 
 def _empty_dict():
     return {}
 
 
 class JiraIssue(models.Model):
-    scope = models.ForeignKey(JiraScopeConfig, on_delete=models.CASCADE, related_name='jira_issues')
+    scope = models.ForeignKey('bug_metrics.JiraScopeConfig', on_delete=models.CASCADE, related_name='jira_issues')
     issue_key = models.CharField(max_length=80)
     summary = models.TextField(blank=True)
     issue_type = models.CharField(max_length=120, blank=True)
@@ -36,7 +34,7 @@ class JiraIssue(models.Model):
 
 
 class JiraIssueSnapshot(models.Model):
-    scope = models.ForeignKey(JiraScopeConfig, on_delete=models.CASCADE, related_name='jira_issue_snapshots')
+    scope = models.ForeignKey('bug_metrics.JiraScopeConfig', on_delete=models.CASCADE, related_name='jira_issue_snapshots')
     issue_key = models.CharField(max_length=80)
     synced_at = models.DateTimeField(auto_now_add=True)
     jira_updated_at = models.DateTimeField()
@@ -51,7 +49,7 @@ class JiraIssueSnapshot(models.Model):
 
 
 class JiraTransition(models.Model):
-    scope = models.ForeignKey(JiraScopeConfig, on_delete=models.CASCADE, related_name='jira_transitions')
+    scope = models.ForeignKey('bug_metrics.JiraScopeConfig', on_delete=models.CASCADE, related_name='jira_transitions')
     issue_key = models.CharField(max_length=80)
     transitioned_at = models.DateTimeField()
     field = models.CharField(max_length=120)

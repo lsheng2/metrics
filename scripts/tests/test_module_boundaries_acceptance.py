@@ -397,7 +397,6 @@ def test_exp7_production_modules_cannot_import_scripts(tmp_path):
     assert offenders == [], offenders
 
 
-@pytest.mark.xfail(reason="enforce-dashboard-module-boundaries EXP-8")
 def test_exp8_scope_config_foreign_keys_use_string_reference(django_db_blocker):
     from django.core.management import call_command
 
