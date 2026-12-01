@@ -23,7 +23,7 @@
 - [x] 1.1 先写聚焦测试 `scripts/tests/test_check_module_boundaries.py`，覆盖配置校验、glob、归属、导入解析与报告排序；
   再按 D1–D8 实现 `scripts/check_module_boundaries.py`，单文件不超过 400 行，必要时拆出 `scripts/module_boundaries_support.py`。
   删除 EXP-1..EXP-6 的 xfail 标记。验证：聚焦测试；验收命令中 EXP-1..EXP-6 通过，`compute_done` 报告 6/10。
-- [ ] 1.2 新增 `.github/module-boundaries.json`（D2、D3）、`[]` 的 `.github/module-boundaries.exceptions.json` 与
+- [x] 1.2 新增 `.github/module-boundaries.json`（D2、D3）、`[]` 的 `.github/module-boundaries.exceptions.json` 与
   `.github/CODEOWNERS`；用 `--write-baseline` 首次生成 `.github/module-boundaries.baseline.json`，提交说明写明实际条数及其与
   原型 123 条的差异（D4）。`AI_CONTRACT.md` §2、§4 按 D9 末尾"AI_CONTRACT 措辞"一段更新，`.github/ai-governance/repo-context.md` 同步。
   删除 EXP-9 的 xfail 标记。验证：门禁以 `--base-ref HEAD` 对真实仓库退出 0；验收中 EXP-9 通过，`compute_done` 报告 7/10。
@@ -63,11 +63,11 @@
   列出的 8 条。验证：ai_host 与 PM 的聚焦测试；门禁。到关闭时仍未释放的，把本组移到后续变更。
 
 ## Now / Next / Blockers
-Now: 1.1 已提交；EXP-1..EXP-6 绿（聚焦 55 passed；验收 6 passed、4 xfailed，compute_done 6/10），EXP-7..EXP-10 仍为 xfail
-Next: 执行 1.2（配置、例外、CODEOWNERS 与首个基线，EXP-9），之后把 1.1 与 1.2 一起推送
+Now: 1.2 已提交；EXP-1..EXP-6、EXP-9 绿（验收 7 passed、3 xfailed，compute_done 7/10），EXP-7、EXP-8、EXP-10 仍为 xfail；首个基线 123 条，与原型的 123 条逐条相同
+Next: 执行 2.1（DK2，EXP-8）
 Blockers: none
-Assumptions: 1.1 时仓库还没有配置，门禁对真实仓库以退出码 2 结束，所以 1.1 只 ff 合入本地 main，推送等 1.2 的两遍门禁退出 0；违规先匹配基线、再匹配例外；`--write-baseline` 同样要求三个规则文件都存在（首个基线从 `[]` 写起）；`--root` 须是工作树顶层；`roots` 不能为空；例外的 rule 须是已知规则，基线的 rule 不能是 `config_relaxed`；保留原型的 `?` 通配
-Files: scripts/check_module_boundaries.py、scripts/module_boundaries_support.py、scripts/tests/test_check_module_boundaries.py、scripts/tests/test_module_boundaries_acceptance.py、openspec/changes/enforce-dashboard-module-boundaries/tasks.md
+Assumptions: 违规先匹配基线、再匹配例外；`--write-baseline` 同样要求三个规则文件都存在（首个基线从 `[]` 写起）；`--root` 须是工作树顶层；`roots` 不能为空；例外的 rule 须是已知规则，基线的 rule 不能是 `config_relaxed`；保留原型的 `?` 通配；1.1 时门禁因缺配置退出 2，所以 1.1 的推送推迟到 1.2 的两遍门禁退出 0 之后
+Files: scripts/check_module_boundaries.py、scripts/module_boundaries_support.py、scripts/tests/test_check_module_boundaries.py、scripts/tests/test_module_boundaries_acceptance.py、.github/module-boundaries.json、.github/module-boundaries.baseline.json、.github/module-boundaries.exceptions.json、.github/CODEOWNERS、AI_CONTRACT.md、.github/ai-governance/repo-context.md、openspec/changes/enforce-dashboard-module-boundaries/tasks.md
 
 ## Decisions
 

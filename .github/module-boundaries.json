@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "roots": ["."],
+  "exclude": [
+    ".git/**", ".tmp/**", ".venv*/**", "venv/**", "state/**", "screenshots/**",
+    "tmp_ui_validation/**", "**/__pycache__/**", "**/node_modules/**", "provider_sync/out/_jql/**"
+  ],
+  "roles": {
+    "composition": [
+      "*/container.py",
+      "metrics/urls.py", "metrics/settings/**",
+      "ai_host/__init__.py", "ai_host/apps.py", "ai_host/management/__init__.py",
+      "ai_host/management/commands/__init__.py",
+      "scripts/**", "manage.py"
+    ]
+  },
+  "checks": {"test_edges": false},
+  "groups": {
+    "ai_host": {
+      "files": ["ai_host/**"], "tests": ["ai_host/tests/**"],
+      "allow": ["project_management", "bug_metrics", "metrics"],
+      "public": ["ai_host/pane.py"]
+    },
+    "bug_metrics": {
+      "files": ["bug_metrics/**"], "tests": ["bug_metrics/tests/**"],
+      "allow": ["jira_history"], "public": ["bug_metrics/app/api/**"]
+    },
+    "forecast": {
+      "files": ["forecast/**"], "tests": ["forecast/tests/**"],
+      "allow": ["tasks", "velocity"], "public": ["forecast/app/api/**"]
+    },
+    "jira_history": {
+      "files": ["jira_history/**"], "tests": ["jira_history/tests/**"],
+      "allow": [], "public": ["jira_history/app/api/**"]
+    },
+    "jira_sync": {
+      "files": ["jira_sync/**"], "tests": ["jira_sync/tests/**"],
+      "allow": ["bug_metrics", "jira_history"], "public": ["jira_sync/app/api/**"]
+    },
+    "metrics": {
+      "files": ["metrics/**"], "tests": ["metrics/tests/**"],
+      "allow": [], "public": ["metrics/auth.py"]
+    },
+    "project_management": {
+      "files": [], "tests": ["project_management/tests/**"],
+      "allow": ["bug_metrics"], "public": ["project_management/app/api/**"]
+    },
+    "project_management.container": {
+      "files": ["project_management/container.py"], "tests": [],
+      "allow": [], "public": ["project_management/container.py"]
+    },
+    "project_management.root": {
+      "files": [
+        "project_management/__init__.py", "project_management/apps.py",
+        "project_management/app/__init__.py", "project_management/app/api/__init__.py",
+        "project_management/app/api/factories.py", "project_management/app/api/ai_profiles.py",
+        "project_management/app/api/spreadsheet.py", "project_management/ai_profiles/**",
+        "project_management/management/**", "project_management/migrations/**",
+        "project_management/services/__init__.py"
+      ],
+      "tests": [],
+      "allow": ["project_management.*"],
+      "public": [
+        "project_management/__init__.py", "project_management/apps.py",
+        "project_management/app/__init__.py", "project_management/app/api/__init__.py",
+        "project_management/app/api/factories.py", "project_management/app/api/ai_profiles.py",
+        "project_management/app/api/spreadsheet.py", "project_management/ai_profiles/**",
+        "project_management/management/**", "project_management/migrations/**",
+        "project_management/services/__init__.py"
+      ]
+    },
+    "project_management.reporting": {
+      "files": [
+        "project_management/app/api/report*.py", "project_management/services/report_*.py",
+        "project_management/storage/report_*.py", "project_management/reporting/**"
+      ],
+      "tests": [],
+      "allow": [
+        "project_management.summary", "project_management.capture", "project_management.runs",
+        "project_management.runs.values", "project_management.storage", "project_management.values",
+        "project_management.out"
+      ],
+      "public": [
+        "project_management/app/api/reports.py", "project_management/app/api/report_meetings.py",
+        "project_management/app/api/report_preparation.py", "project_management/app/api/report_queries.py"
+      ]
+    },
+    "project_management.summary": {
+      "files": ["project_management/app/api/summary_*.py", "project_management/services/summary_*.py"],
+      "tests": [],
+      "allow": [
+        "project_management.capture", "project_management.runs", "project_management.runs.values",
+        "project_management.storage", "project_management.values", "project_management.out"
+      ],
+      "public": ["project_management/app/api/summary_*.py"]
+    },
+    "project_management.capture": {
+      "files": [
+        "project_management/app/api/capture_archive.py", "project_management/app/api/project_capture.py",
+        "project_management/services/capture*.py", "project_management/services/archive_*.py",
+        "project_management/services/source_resolution.py", "project_management/storage/archive_read_*.py"
+      ],
+      "tests": [],
+      "allow": [
+        "project_management.runs.values", "project_management.storage", "project_management.values",
+        "project_management.out"
+      ],
+      "public": ["project_management/app/api/capture_archive.py", "project_management/app/api/project_capture.py"]
+    },
+    "project_management.runs": {
+      "files": [
+        "project_management/runtime.py", "project_management/app/api/project_runs.py",
+        "project_management/app/api/run_factories.py", "project_management/app/api/task_runtime.py",
+        "project_management/services/project_*.py", "project_management/services/task_contracts.py"
+      ],
+      "tests": [],
+      "allow": [
+        "project_management.runs.values", "project_management.storage", "project_management.values",
+        "project_management.out"
+      ],
+      "public": ["project_management/app/api/project_runs.py", "project_management/app/api/task_runtime.py"]
+    },
+    "project_management.runs.values": {
+      "files": ["project_management/app/domain/run_*.py", "project_management/app/domain/task_run*.py"],
+      "tests": [],
+      "allow": ["project_management.values"],
+      "public": ["project_management/app/domain/run_*.py", "project_management/app/domain/task_run*.py"]
+    },
+    "project_management.storage": {
+      "files": ["project_management/storage/*.py"], "tests": [],
+      "allow": ["project_management.values"], "public": ["project_management/storage/*.py"]
+    },
+    "project_management.values": {
+      "files": ["project_management/app/domain/*.py", "project_management/app/spi/*.py"], "tests": [],
+      "allow": ["project_management.runs.values"],
+      "public": ["project_management/app/domain/*.py", "project_management/app/spi/*.py"]
+    },
+    "project_management.out": {
+      "files": ["project_management/out/*.py", "project_management/models.py", "project_management/models_*.py"],
+      "tests": [],
+      "allow": ["project_management.storage", "project_management.values"],
+      "public": ["project_management/out/*.py", "project_management/models.py", "project_management/models_*.py"]
+    },
+    "provider_sync": {
+      "files": ["provider_sync/**"], "tests": ["provider_sync/tests/**"],
+      "allow": ["bug_metrics", "project_management"], "public": ["provider_sync/app/api/**"]
+    },
+    "pull_requests": {
+      "files": ["pull_requests/**"], "tests": ["pull_requests/tests/**"],
+      "allow": [], "public": ["pull_requests/app/api/**"]
+    },
+    "tasks": {
+      "files": ["tasks/**"], "tests": ["tasks/tests/**"],
+      "allow": ["bug_metrics"], "public": ["tasks/app/api/**"]
+    },
+    "ui_web": {
+      "files": ["ui_web/**"], "tests": ["ui_web/tests/**"],
+      "allow": ["*"], "public": []
+    },
+    "velocity": {
+      "files": ["velocity/**"], "tests": ["velocity/tests/**"],
+      "allow": ["tasks"], "public": ["velocity/app/api/**"]
+    },
+    "tooling": {
+      "files": ["scripts/**", "manage.py"], "tests": ["scripts/tests/**", "conftest.py"],
+      "allow": ["*"], "public": []
+    }
+  }
+}

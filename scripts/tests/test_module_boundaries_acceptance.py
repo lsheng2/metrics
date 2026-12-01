@@ -421,7 +421,6 @@ def test_exp8_scope_config_foreign_keys_use_string_reference(django_db_blocker):
     ]
 
 
-@pytest.mark.xfail(reason="enforce-dashboard-module-boundaries EXP-9")
 def test_exp9_repository_passes_gate_and_baseline_never_grows(tmp_path):
     output = tmp_path / "repository.json"
     done = _run([

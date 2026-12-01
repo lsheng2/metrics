@@ -1,0 +1,4 @@
+# The module boundary rule files change only with the owner's review (enforce-dashboard-module-boundaries D5).
+/.github/module-boundaries.json @lsheng2
+/.github/module-boundaries.baseline.json @lsheng2
+/.github/module-boundaries.exceptions.json @lsheng2

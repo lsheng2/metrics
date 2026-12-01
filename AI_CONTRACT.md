@@ -41,7 +41,9 @@ It does not grant permissions beyond the current user request or higher-level in
 ## 2. Preserve The Product Boundaries
 
 - Dashboard is a modular monolith. Modules communicate through public `app/api/` boundaries.
-  Domain logic stays framework-free; structured values use `@dataclass(slots=True)`.
+  The enforced boundary map is `.github/module-boundaries.json`; a framework-free library package
+  exposes only its package root. Domain logic stays framework-free; structured values use
+  `@dataclass(slots=True)`.
 - `project_management` owns projects/stages, accepted summaries, report editing and publication;
   `provider_sync` and provider adapters own external access. Chiplet is an instance, not a default.
 - Reuse existing libraries and module APIs. Keep provider-specific authentication, IDs, queries and
@@ -118,6 +120,10 @@ It does not grant permissions beyond the current user request or higher-level in
 - Inspect the actual HTTP result/state before waiting for navigation. Preserve failed responses,
   screenshots and logs under unique names. A later pass does not explain an earlier failure.
 - Before review/commit, run the scoped size/whitespace gates and inspect staged bytes and paths.
+  Run the module boundary gate after `git fetch origin`:
+  `python -I scripts/check_module_boundaries.py --root . --gate --output <new.json>`. Its baseline
+  only shrinks, file moves need `--rename OLD=NEW`, and a new violation or relaxed rule needs a
+  dated entry in `.github/module-boundaries.exceptions.json`.
   Django integration changes also require isolated `check` or its recorded equivalent.
 - UI changes also pass the frontend gates in §7 and the Definition of Done of the frontend design
   requirements before any completion claim.

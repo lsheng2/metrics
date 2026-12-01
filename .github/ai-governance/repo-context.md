@@ -30,7 +30,7 @@ Planned MVP owner additions:
 
 ## Architecture Rules
 
-1. Modules communicate through public APIs under `app/api/`.
+1. Modules communicate through public APIs under `app/api/`. The enforced boundary map is `.github/module-boundaries.json`, checked by `scripts/check_module_boundaries.py`; a framework-free library package exposes only its package root.
 2. Domain code remains pure Python and framework-free.
 3. UI uses semantic HTML, htmx, the Meridian design system and Chart.js (via `DashboardCharts`), plus the approved local Milkdown report editor. UI work follows `openspec/docs/current-baseline/frontend-design-requirements.md`.
 4. Dataclasses use `@dataclass(slots=True)`.
@@ -50,6 +50,7 @@ python -m pytest path\to\test_file.py::TestClass::test_method -q
 python manage.py check
 python scripts/check_file_size_limits.py --include-untracked
 python scripts/check_diff_whitespace.py --include-untracked
+git fetch origin; python -I scripts/check_module_boundaries.py --root . --gate --output <new.json>
 npm --prefix ui_web/frontend run check   # UI changes: token/vendor drift, Stylelint, WCAG contrast
 ```
 
