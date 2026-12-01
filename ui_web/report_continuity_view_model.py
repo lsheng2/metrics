@@ -1,9 +1,9 @@
 import json
 
 from project_management.app.api import reports as report_api
-from project_management.reporting.fragment_renderers import rich_fragment_to_html
-from project_management.reporting.observations import history_entries, source_observation_label
-from project_management.app.domain.report_observation_history import all_observations
+from project_management.app.api.reports import (
+    all_observations, history_entries, rich_fragment_to_html, source_observation_label,
+)
 from ui_web.report_forms import new_command_id
 
 

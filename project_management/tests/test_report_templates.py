@@ -1,6 +1,10 @@
 import pytest
 
+from project_management.app.api import report_meetings as meeting_api
 from project_management.app.api import reports as report_api
+from project_management.app.domain import report_authoring_fragments, report_meeting_snapshot
+from project_management.app.domain import report_observation_history, report_recovery
+from project_management.reporting import fragment_renderers, observations
 from project_management.reporting.templates import RegisteredTemplate, load_default_registry, template_hash
 from project_management.tests.report_render_fixtures import (
     daily_template,
@@ -167,3 +171,21 @@ def test_renderer_public_api_exports_actual_values_and_service():
     assert 'TemplateDefinition' in exported
     assert 'RenderedReport' in exported
     assert report_api.ReportRenderer().template_definition(daily_template()).template_id == 'daily-standup'
+
+
+def test_report_public_api_exports_the_view_helpers_ui_web_uses():
+    expected = {
+        'RECOVERY_LIMIT': report_recovery.RECOVERY_LIMIT,
+        'REQUEST_KEYS': report_recovery.REQUEST_KEYS,
+        'all_observations': report_observation_history.all_observations,
+        'history_entries': observations.history_entries,
+        'rich_fragment_to_html': fragment_renderers.rich_fragment_to_html,
+        'rich_text_fragment_plain_text': report_authoring_fragments.rich_text_fragment_plain_text,
+        'source_observation_label': observations.source_observation_label,
+    }
+
+    for name, value in expected.items():
+        assert name in report_api.__all__
+        assert getattr(report_api, name) is value
+    assert 'meeting_skip_text' in meeting_api.__all__
+    assert meeting_api.meeting_skip_text is report_meeting_snapshot.meeting_skip_text

@@ -6,7 +6,7 @@ from django.views import View
 from project_management.app.api import ProjectError, reports as report_api
 from project_management.app.api.capture_archive import ArchiveError
 from project_management.app.api.report_factories import build_report_service
-from project_management.app.domain.report_recovery import RECOVERY_LIMIT, REQUEST_KEYS
+from project_management.app.api.reports import RECOVERY_LIMIT, REQUEST_KEYS
 from ui_web.project_access import ProjectAccessError, private_no_store
 from ui_web.report_authoring_forms import reject_duplicate_json_keys
 from ui_web.report_authoring_responses import report_status

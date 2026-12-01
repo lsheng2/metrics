@@ -49,7 +49,7 @@
 
 - [x] 3.1 ui_web→tasks
 - [x] 3.2.P Node 26.13.1 兼容与测试语言隔离（owner 于 2026-12-01 扩展授权）：验证既有 JQL bundle 并生成新的运行清单，保持版本/哈希/超时/进程隔离检查；核对前端/editor 锁定依赖的安装与构建、Python 依赖一致性；修复 UI 测试之间的语言状态泄漏。单独提交并同步 main 与工作树，不夹带 3.2 的未验证实现，也不改冻结的 EXP。
-- [ ] 3.2 ui_web→project_management
+- [x] 3.2 ui_web→project_management
 - [ ] 3.3 ui_web→forecast
 - [ ] 3.4 ui_web→pull_requests
 - [ ] 3.5 ui_web→velocity
@@ -64,16 +64,16 @@
   列出的 8 条。验证：ai_host 与 PM 的聚焦测试；门禁。到关闭时仍未释放的，把本组移到后续变更。
 
 ## Now / Next / Blockers
-Now: 3.2.P 代码提交 `d3a4e62` 已快进合入 main；项目 Node 为 26.13.1，npm 为 11.21.3。JQL 资格验证 6 个正向、5 个拒绝案例通过，bundle/许可证字节未改；前端与 editor 的依赖版本未漂移，安装、构建、资源哈希、CSS、152 项对比度和 pip check 均通过。
-Next: 核对兼容提交在 main/工作树的同步结果，再恢复 3.2 的 PM 全量、UI 指定全集及其余收尾；每个任务前仍须检查主副本状态与最近提交，重叠即停下协调。
-Blockers: Node 版本、语言状态泄漏和 axe 资产缺失均已解除；3.2 尚未完成全部复验，因此仍不能提交其 10 个遗留改动文件；M4 仍未释放。
-本轮定向结果：JQL 与两个原 capture 失败用例 `11 passed in 79.86s`；语言/模板/双语 `12 passed in 3.54s`；资格工具、国际化、CSRF、前端与 editor 资源 `28 passed in 16.45s`；原 axe 单项 `1 passed in 11.19s`，均无 skip/deselect。
-F17 验收 `9 passed, 1 xfailed in 52.45s`，compute_done 为 `9/10 features done`（退出 1，EXP-10 按计划未完成）；工作树两遍门禁均 checked 1329、violations 87、problems 0。兼容提交不修改基线；97→87 属于仍未提交的 3.2 工作。
-Assumptions: 本轮不是 3.2 全量通过或 F17 Close；不改冻结 EXP、历史导入回执、全局 Node、8017 服务或已准入的 Python runtime。Python Playwright 的内嵌 Node 属于其自身依赖，不用来替代 JQL Node；主线已有依赖与锁定版本一致，无需重装。
-验证解释器仍为 `D:/AIGC/d11-1128/venv/Scripts/python.exe`，Python 测试入口为 `-I scripts/validation/run_report_authoring_tests.py`；新证据在 `C:/Users/lsheng2/AppData/Local/Temp/dashboard-node26-20261201-163052-638/`（`jql-integration-green.xml`、`language-green.xml`、`component-regression.xml`、`axe-restored.xml`、`f17-acceptance.xml`、两份 boundaries JSON）；原失败/中止证据仍保留在 `f17-m3-codex-20261201-145536-227/`，不计为通过。
-JQL 持久资格回执为 `evidence/node-26.13.1-jql-qualification.json`；当前操作说明见 `docs/development/node-toolchain.md`。3.2 全量 PM 和完整 `test_project_*.py`/`test_report_*.py` 集合未在适配后重跑。
-主线合入后的隔离复检为 `15 passed in 7.24s`（真实 JQL、语言 POST、历史模板、语言隔离）；JQL 资格复检 6+5 通过，npm check 的 152 项对比度无失败/警告，HEAD 门禁 checked 1329、violations 97、problems 0。证据为同一临时目录的 `main-post-ff.xml`、`main-jql-qualification.json`、`main-boundaries-head.json`。后续文档订正不改变这些已验证代码或输入。
-Files: 本兼容提交只含 JQL 运行清单/资格工具/回归、UI 语言夹具/回归、两套 npm 元数据及生成资源元数据、当前文档、本台账和资格回执。原 10 个 3.2 文件补丁前后 SHA256 均为 `23b7da788ab951475ab0234a54fa4b9fe9d02aba193ab71b10e60e9ffb86f6f7`，不暂存进兼容提交。
+Now: 3.2 完成当前树验证；PM 的公开入口保留原对象与行为，ui_web→PM 的 10 条违规清零，基线 97→87。本提交仅收尾交接的改动与台账。
+Next: 3.2 快进合入并推送后，从 3.3 ui_web→forecast 继续；每项开始前检查主副本状态与最近提交。
+Blockers: M3 续做无阻断；M4 与 Close 仍未释放。UI 首轮会议恢复 400 的原因未证实，保留为 Close 风险，不宣称已修复。
+聚焦结果：模板 `9 passed in 0.65s`；PM 全量 `987 passed in 4744.07s`；UI 43 个指定文件的复验 `218 passed in 1492.54s`，含 axe，无 skip/deselect。UI 复验只加失败后页面捕获，未触发，没有修改源码、断言或超时。
+最终验收 `9 passed, 1 xfailed in 46.93s`；compute_done 为 `9/10 features done`（退出 1，EXP-10 按计划未完成）；HEAD 与 fetch 后 origin/main 两遍门禁 checked 1329、violations 87、problems 0；隔离 Django check、npm check（152 项对比度）通过。
+UI 历史失败：首轮 `1 failed, 217 passed in 1457.47s`，恢复后期望 14 行 unrecorded、实际 0，会议接口返回 400；现场在 `.tmp/dashboard-skips-20261106/browser-41d292ab-94a1-4364-94ca-b4e296df7d50/`，JUnit 为 `m32-ui-full.xml`。单项 `1 passed in 144.62s` 和中文在前的顺序复验 `2 passed in 156.01s` 未复现；没有代码、断言或超时变更，后续通过不替换或解释原失败。
+后续模块未改动基线：forecast、pull_requests、velocity 全集合计 `140 passed in 1.67s`（`m33-m35-baseline.xml`），不计为迁移完成。
+Assumptions: 3.2–3.6 只迁移公开导入，保持行为、冻结验收和权限边界；不访问真实来源、模型或 8017，不修改共享 runtime。PM 全量在现行 7200 秒窗口内正常结束。
+解释器：`D:/AIGC/d11-1128/venv/Scripts/python.exe`；入口：`-I scripts/validation/run_report_authoring_tests.py`；证据目录：`C:/Users/lsheng2/AppData/Local/Temp/f17-m3-finish-20261201-184903-912/`。先前兼容回执和失败证据保留不变。
+Files: 交接列出的 10 个 3.2 文件及本台账；其余模块仍只读。3.2 的 docs_impact 为 none：既有 PM 展示辅助能力改经公开接口，不改变操作或输出；展示逻辑迁回 ui_web 留作 Close follow-up。
 
 ## Decisions
 
@@ -85,9 +85,12 @@ Files: 本兼容提交只含 JQL 运行清单/资格工具/回归、UI 语言夹
 - 2026-12-01 续接范围为 3.2–3.7；3.7 后停止，M4、跨厂商评审、axe 补跑、人工验收与归档由 owner 安排。本次验证阻断未获新增排除或额外测试修改授权。
 - 2026-12-01 owner 在当前会话扩展授权：项目适配 Node 26.13.1（主线与工作树及相关依赖组件），并修复原文件清单之外的测试语言隔离问题；以独立的 3.2.P 兼容提交同步，不把既有 3.2 未验证改动提前发布。冻结的 F17 验收例、M4 与 Close 的权限不变。
 - 2026-12-01 正常安装锁定的 frontend 依赖后，原 axe 单项已实际补跑通过；之后不再使用资产缺失的 deselect。Node 26.13.1 的新运行清单经资格工具生成，原 donor 导入记录保留 Node 22.18.0 的历史事实。
+- 2026-12-01 owner 明确要求继续直到已分配任务完成；本轮执行交接的 3.2–3.7，逐项绿提交并快进推送。3.7 后交付 Close 材料，不执行未释放的 M4、外部评审或归档。
 
 ## Workflow follow-up
 
+- PM 中本轮公开的展示辅助逻辑后续迁入 ui_web，按 3.2 的 owner 裁决作为后续变更处理，不在本次 F17 实现。
+- Close 材料保留 3.2 UI 首轮停会恢复 HTTP 400 的原始失败；单项、顺序与同集合复验通过不构成根因解释或修复声明。
 - 人工验收前，请另一厂商的模型评审 spec delta、diff 与测试结果，只报阻断项。
 - Checkpoint 2：owner 人工验收，同时确认 M4 的处置。
 - 验收后 7 天内运行 `openspec archive enforce-dashboard-module-boundaries --yes`。

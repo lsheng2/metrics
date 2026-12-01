@@ -77,7 +77,12 @@ from project_management.app.domain.report_publication_contracts import (
     PublicationManifest, ReportPublication, ReportPublicationArtifacts,
 )
 from project_management.app.domain.report_edits import original_target_text, source_key_hash, text_hash
+from project_management.app.domain.report_authoring_fragments import rich_text_fragment_plain_text
+from project_management.app.domain.report_observation_history import all_observations
+from project_management.app.domain.report_recovery import RECOVERY_LIMIT, REQUEST_KEYS
+from project_management.reporting.fragment_renderers import rich_fragment_to_html
 from project_management.reporting.html import ReportRenderer
+from project_management.reporting.observations import history_entries, source_observation_label
 from project_management.services.report_continuity import ReportContinuityService
 from project_management.services.report_drafts import ReportDraftService
 from project_management.services.report_assists import ReportAssistService
@@ -93,6 +98,7 @@ from project_management.services.report_recovery import ReportRecoveryService
 
 __all__ = [
     'ReportRecoveryService',
+    'RECOVERY_LIMIT', 'REQUEST_KEYS',
     'ReportReadiness', 'report_readiness',
     'ReportMeetingService',
     'AssistStatus',
@@ -172,5 +178,7 @@ __all__ = [
     'meeting_identity',
     'template_document_presentation_hash',
     'template_fill_policy_hash',
+    'all_observations', 'history_entries', 'source_observation_label',
+    'rich_fragment_to_html', 'rich_text_fragment_plain_text',
     'validate_report_template_revision',
 ]

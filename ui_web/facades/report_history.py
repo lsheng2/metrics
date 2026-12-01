@@ -3,7 +3,7 @@ import json
 from django.utils.translation import gettext as _
 
 from project_management.app.api import reports as report_api
-from project_management.reporting.fragment_renderers import rich_fragment_to_html
+from project_management.app.api.reports import rich_fragment_to_html
 from ui_web.report_forms import ReportLinkedRevisionCreateForm, ReportRevisionCreateForm, new_command_id
 from ui_web.report_continuity_view_model import pinned_matrix
 from ui_web.report_series_forms import ReportSeriesCreateForm, ReportSeriesPolicyForm, ReportWeeklyDraftCreateForm

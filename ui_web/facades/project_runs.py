@@ -3,9 +3,8 @@ from dataclasses import dataclass
 from django.urls import reverse
 
 from project_management.app.api import ProjectError
-from project_management.app.api.project_runs import RunError
+from project_management.app.api.project_runs import RunError, build_run_read_service, get_project_runtime
 from project_management.app.api.report_queries import ReportOperationsRead
-from project_management.runtime import get_project_runtime, build_run_read_service
 from ui_web.project_run_forms import ProjectRunRevisionForm, run_submit_form
 
 

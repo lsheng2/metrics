@@ -11,7 +11,7 @@ from django.utils.translation import gettext as _
 from django.views import View
 
 from project_management.app.api import ProjectError
-from project_management.container import build_project_api
+from project_management.app.api.factories import build_project_api
 from ui_web.facades.project_management import ProjectManagementFacade
 from ui_web.project_access import ProjectAccessError, private_no_store, project_access_response, project_actor
 from ui_web.project_language_returns import same_origin_next
