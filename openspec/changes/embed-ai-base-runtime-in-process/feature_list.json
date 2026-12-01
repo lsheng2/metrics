@@ -1,0 +1,23 @@
+{
+  "change": "embed-ai-base-runtime-in-process",
+  "features": [
+    {
+      "id": "DEV12-1",
+      "behavior": "The bounded candidate adapter preserves persisted request identity and absolute deadline across elapsed time, pause, restart and expiry.",
+      "spec": "openspec/changes/embed-ai-base-runtime-in-process/specs/embedded-ai-runtime-host/spec.md",
+      "scenario": "Candidate deadline mapping preserves the original request",
+      "acceptance_tests": ["ai_host/tests/test_dev12_deadline.py::test_persisted_request_replays_after_restart_pause_and_expiry"]
+    },
+    {
+      "id": "DEV12-2",
+      "behavior": "Only authoritative submit refusals release the business attempt; conflicts and unknown outcomes remain blocking after reconstruction.",
+      "spec": "openspec/changes/embed-ai-base-runtime-in-process/specs/embedded-ai-runtime-host/spec.md",
+      "scenario": "Candidate admission evidence survives business reconstruction",
+      "acceptance_tests": [
+        "project_management/tests/test_dev12_admission.py::test_only_submit_rejection_is_proof_regardless_of_retry_advice",
+        "project_management/tests/test_dev12_admission.py::TestSummaryAdmissionPersistence::test_summary_rejection_and_uncertainty_survive_reconstruction",
+        "project_management/tests/test_dev12_admission.py::test_authoring_rejection_and_uncertainty_survive_reconstruction"
+      ]
+    }
+  ]
+}
