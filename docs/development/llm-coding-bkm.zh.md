@@ -617,7 +617,7 @@ git config --show-origin --get-regexp "^trailer\."   # AIB: must print nothing
 
 ### 7.2 步骤
 
-1. **装工具。** git（≥2.45，R35）、PowerShell 7、Node.js（OpenSpec 2.2.0 要求 ≥22.20，本机 26.13.1）、Python（AIB 的 `packages/runtime` 和 `apps/*` 要求 ≥3.13，本机 AIB venv 是 3.14；Dashboard 没有声明最低版本，本机报表环境是 3.13）、OpenSpec 2.2.0（`npm i -g @fission-ai/openspec@2.2.0`），以及要用的 agent 工具。agent 工具按官方文档安装（例如 `npm i -g @github/copilot`、`npm i -g @openai/codex`；Claude Code 用官方安装脚本或 npm 包 `@anthropic-ai/claude-code`），然后跑 `--version` 记下版本。
+1. **装工具。** git（≥2.45，R35）、PowerShell 7、Node.js（OpenSpec 2.2.0 要求 ≥22.20，本机 26.13.1）、Python（AIB 的 `packages/runtime` 和 `apps/*` 要求 ≥3.13，本机 AIB venv 是 3.14；Dashboard 已准入的 runtime 要求 ≥3.13，本机报表环境是 3.13）、OpenSpec 2.2.0（`npm i -g @fission-ai/openspec@2.2.0`），以及要用的 agent 工具。agent 工具按官方文档安装（例如 `npm i -g @github/copilot`、`npm i -g @openai/codex`；Claude Code 用官方安装脚本或 npm 包 `@anthropic-ai/claude-code`），然后跑 `--version` 记下版本。
 2. **clone 仓库，准备密钥。** 路径可以与本机不同，后面的 Codex 配置用实际路径。Dashboard 从 `.env.example` 复制出 `.env`；AIB 按需建 `services/app-service/.env.local`。密钥不进仓库、文档和聊天记录。
 3. **换行。** 两个仓库的 `.gitattributes` 只处理个别文件，其余靠 `core.autocrlf`：Windows 保持 Git for Windows 默认的 `true`，Linux 不设或设为 `input`。不要为了消除差异去改 `.gitattributes`。
 4. **AIB 钩子。** 在每个 AIB clone 中运行 `git config --local core.hooksPath .githooks`（Windows 也可以 `pwsh scripts/setup-hooks.ps1`）。两个钩子在仓库中是可执行文件（`100755`），Linux 上不用再 `chmod`。验证：在没有暂存改动时运行 `git commit --allow-empty -m "bad message"`，应被 `commit-msg` 拒绝。如果提交成功，说明钩子没有生效，用 `git reset --soft HEAD~1` 撤掉这个空提交，再检查 `core.hooksPath`。钩子按 `.venv/Scripts/python.exe`、`.venv/bin/python`、`python3`、`python` 的顺序找解释器，Windows 和 Linux 都不用改。

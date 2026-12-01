@@ -64,7 +64,7 @@
   列出的 8 条。验证：ai_host 与 PM 的聚焦测试；门禁。到关闭时仍未释放的，把本组移到后续变更。
 
 ## Now / Next / Blockers
-Now: 3.2.P 的代码与工作树验证完成，作为独立兼容提交集成；项目 Node 为 26.13.1，npm 为 11.21.3。JQL 资格验证 6 个正向、5 个拒绝案例通过，bundle/许可证字节未改；前端与 editor 的依赖版本未漂移，安装、构建、资源哈希、CSS、152 项对比度和 pip check 均通过。
+Now: 3.2.P 代码提交 `d3a4e62` 已快进合入 main；项目 Node 为 26.13.1，npm 为 11.21.3。JQL 资格验证 6 个正向、5 个拒绝案例通过，bundle/许可证字节未改；前端与 editor 的依赖版本未漂移，安装、构建、资源哈希、CSS、152 项对比度和 pip check 均通过。
 Next: 核对兼容提交在 main/工作树的同步结果，再恢复 3.2 的 PM 全量、UI 指定全集及其余收尾；每个任务前仍须检查主副本状态与最近提交，重叠即停下协调。
 Blockers: Node 版本、语言状态泄漏和 axe 资产缺失均已解除；3.2 尚未完成全部复验，因此仍不能提交其 10 个遗留改动文件；M4 仍未释放。
 本轮定向结果：JQL 与两个原 capture 失败用例 `11 passed in 79.86s`；语言/模板/双语 `12 passed in 3.54s`；资格工具、国际化、CSRF、前端与 editor 资源 `28 passed in 16.45s`；原 axe 单项 `1 passed in 11.19s`，均无 skip/deselect。
@@ -72,6 +72,7 @@ F17 验收 `9 passed, 1 xfailed in 52.45s`，compute_done 为 `9/10 features don
 Assumptions: 本轮不是 3.2 全量通过或 F17 Close；不改冻结 EXP、历史导入回执、全局 Node、8017 服务或已准入的 Python runtime。Python Playwright 的内嵌 Node 属于其自身依赖，不用来替代 JQL Node；主线已有依赖与锁定版本一致，无需重装。
 验证解释器仍为 `D:/AIGC/d11-1128/venv/Scripts/python.exe`，Python 测试入口为 `-I scripts/validation/run_report_authoring_tests.py`；新证据在 `C:/Users/lsheng2/AppData/Local/Temp/dashboard-node26-20261201-163052-638/`（`jql-integration-green.xml`、`language-green.xml`、`component-regression.xml`、`axe-restored.xml`、`f17-acceptance.xml`、两份 boundaries JSON）；原失败/中止证据仍保留在 `f17-m3-codex-20261201-145536-227/`，不计为通过。
 JQL 持久资格回执为 `evidence/node-26.13.1-jql-qualification.json`；当前操作说明见 `docs/development/node-toolchain.md`。3.2 全量 PM 和完整 `test_project_*.py`/`test_report_*.py` 集合未在适配后重跑。
+主线合入后的隔离复检为 `15 passed in 7.24s`（真实 JQL、语言 POST、历史模板、语言隔离）；JQL 资格复检 6+5 通过，npm check 的 152 项对比度无失败/警告，HEAD 门禁 checked 1329、violations 97、problems 0。证据为同一临时目录的 `main-post-ff.xml`、`main-jql-qualification.json`、`main-boundaries-head.json`。后续文档订正不改变这些已验证代码或输入。
 Files: 本兼容提交只含 JQL 运行清单/资格工具/回归、UI 语言夹具/回归、两套 npm 元数据及生成资源元数据、当前文档、本台账和资格回执。原 10 个 3.2 文件补丁前后 SHA256 均为 `23b7da788ab951475ab0234a54fa4b9fe9d02aba193ab71b10e60e9ffb86f6f7`，不暂存进兼容提交。
 
 ## Decisions
