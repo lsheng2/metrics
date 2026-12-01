@@ -31,6 +31,32 @@ class TestApiVelocityReportGeneration(unittest.IsolatedAsyncioTestCase):
         
         self.report_service = ReportGenerationService(self.velocity_calculator)
 
+    async def test_shouldGenerateReportsThroughPublicValueTypes(self):
+        from sd_metrics_lib.utils.time import TimeUnit
+        from tasks.app.api.model import TaskSearchCriteria
+        from velocity.app.api import model as public
+        from velocity.app.domain.model.config import CalculationConfig, VelocityConfig, WorkflowConfig
+
+        member_config = public.MemberVelocityConfig(4.0, {"junior": 1.0}, {}, "junior")
+        config = VelocityConfig(CalculationConfig(20, 1.0), WorkflowConfig(["Done"]), member_config)
+        self.task_repository.mock.search.return_value = []
+        calculator = VelocityReportCalculator(
+            self.task_repository, config, MemberGroupResolver(member_config), TaskSearchCriteria,
+        )
+        parameters = public.ReportGenerationParameters(
+            time_unit=TimeUnit.MONTH,
+            number_of_periods=2,
+            report_type=public.ReportType.MEMBER_GROUP_SCOPE,
+            task_filter=public.TaskFilter(include_all_statuses=True),
+        )
+
+        reports = await ReportGenerationService(calculator).generate_velocity_report(parameters)
+
+        self.assertEqual(2, len(reports))
+        for report in reports:
+            self.assertIsInstance(report, public.VelocityReport)
+            self.assertEqual((0, 0), (report.velocity, report.story_points))
+
     async def test_shouldGenerateSprintPlanningReportForDevelopmentTeam(self):
         parameters = (ReportParametersBuilder.sprint_planning_report()
                      .for_scope("development-team")

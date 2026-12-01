@@ -1,7 +1,7 @@
 from datetime import date, datetime
 from typing import List, Optional
 
-from velocity.app.domain.model.velocity import VelocityReport
+from velocity.app.api.model import VelocityReport
 from ..data.velocity_report_data import VelocityReportData
 
 

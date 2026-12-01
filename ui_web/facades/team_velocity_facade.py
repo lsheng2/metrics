@@ -2,7 +2,7 @@ from typing import Dict, Optional, List
 
 from sd_metrics_lib.utils.time import TimeUnit
 
-from velocity.app.domain.model.velocity import ReportGenerationParameters, ReportType, TaskFilter
+from velocity.app.api.model import ReportGenerationParameters, ReportType, TaskFilter
 from ..convertors.member_convertor import MemberConvertor
 from ..convertors.velocity_chart_convertor import VelocityChartConvertor
 from ..convertors.velocity_report_convertor import VelocityReportConvertor
