@@ -16,7 +16,6 @@ from project_management.app.domain.capture_values import canonical_bytes, decode
 from project_management.app.domain.task_run_codec import request_from_record
 
 
-@pytest.mark.xfail(reason='DEV12-1 fixed deadline mapping')
 def test_persisted_request_replays_after_restart_pause_and_expiry(tmp_path):
     clock = ControlledClock(datetime.now(UTC))
     business = replace(request(), deadline_at=clock.utc_now() + timedelta(seconds=180))

@@ -52,6 +52,8 @@ HOST_EXIT_LOG_HANDLERS = (
     ('django.utils.log', 'AdminEmailHandler'),
 )
 RUNTIME_LIMIT_VALUES = (4, 60, 65_536, 65_536, 16_384)
+# Fixed transport identity; the persisted business deadline may only shorten it.
+TASK_EXECUTION_CEILING_SECONDS = 600.0
 MODEL_SETTING_NAMES = (
     'METRICS_AI_MODEL_BASE_URL',
     'METRICS_AI_MODEL_NAME',
@@ -83,6 +85,7 @@ def build_runtime_settings():
 
     return RuntimeSettings(
         limits=RuntimeLimits(
+            max_run_duration_seconds=TASK_EXECUTION_CEILING_SECONDS,
             max_concurrent_runs=RUNTIME_LIMIT_VALUES[0],
             max_tool_duration_seconds=RUNTIME_LIMIT_VALUES[1],
             max_captured_output_bytes=RUNTIME_LIMIT_VALUES[2],

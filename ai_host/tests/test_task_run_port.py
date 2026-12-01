@@ -52,7 +52,7 @@ def snapshot(task, **changes):
             provider='openai-compatible', model='scripted', runtime_version='0.1.0',
             profile_definition_digest=DEFINITION, dispatched=False, uncertainty='unknown',
         ),
-        result=ResultSummary(),
+        result=ResultSummary(), effective_deadline_at=task.deadline_at,
     )
     values.update(changes)
     return RunSnapshot(**values)
@@ -108,7 +108,8 @@ def test_start_preserves_request_identity_without_legacy_wire():
         )
         assert sent.app_id == 'metrics'
         assert sent.client_run_key == task.client_run_key
-        assert sent.deadline_at == task.deadline_at
+        assert sent.timeout_seconds == 600.0
+        assert sent.not_after == task.deadline_at
         assert sent.input == {'source': 'synthetic input'}
         assert sent.input_sha256 == task.input_sha256
         assert sent.correlation_id == task.correlation_id
@@ -173,7 +174,8 @@ def test_lookup_observes_original_request_without_admitting(found):
     method, principal, sent, timeout = facade.calls[0]
     assert (method, principal.id, timeout) == ('lookup', PRINCIPAL.runtime_subject, 30)
     assert sent.client_run_key == task.client_run_key
-    assert sent.deadline_at == task.deadline_at
+    assert sent.timeout_seconds == 600.0
+    assert sent.not_after == task.deadline_at
     assert sent.input_sha256 == task.input_sha256
 
 
@@ -258,9 +260,9 @@ def test_principal_is_not_coerced_from_arbitrary_objects():
 def test_failed_run_uses_code_registry_not_nonexistent_error_retry_attribute():
     task = request()
     value = port(RecordingFacade(snapshot(
-        task, status='failed', error=ErrorInfo(code='backend_failed'),
+        task, status='failed', error=ErrorInfo(code='backend_outcome_unknown'),
     ))).start(PRINCIPAL, task)
-    assert value.error_code == 'backend_failed'
+    assert value.error_code == 'backend_outcome_unknown'
     assert value.retry == 'observe'
 
 

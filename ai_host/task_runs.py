@@ -7,6 +7,7 @@ from ai_base_runtime.apps import RunCancelResponse, RunResult, RunSnapshot, RunS
 from ai_base_runtime.contracts import canonical_digest, canonical_json
 from ai_base_runtime.spi import Principal
 
+from ai_host.settings import TASK_EXECUTION_CEILING_SECONDS
 from project_management.app.domain.capture_values import decode_json, sha256_bytes
 from project_management.app.domain.task_runs import (
     TaskDispatch, TaskPrincipal, TaskResultSummary, TaskRunCancellation,
@@ -35,7 +36,8 @@ def _request(value):
     return RunSubmit(
         app_id=APP_ID, profile_id=value.profile_id, profile_version=value.profile_version,
         input=content, input_sha256=canonical_digest(content),
-        client_run_key=value.client_run_key, deadline_at=value.deadline_at,
+        client_run_key=value.client_run_key,
+        timeout_seconds=TASK_EXECUTION_CEILING_SECONDS, not_after=value.deadline_at,
         limits=value.limits,
         minimum_result_retention_seconds=value.minimum_result_retention_seconds,
         correlation_id=value.correlation_id,
