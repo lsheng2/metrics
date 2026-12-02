@@ -110,7 +110,7 @@ def run_tests(arguments, *, allow_loopback=True, network_attempts=None, runtime_
                 patch.object(socket, 'socketpair', guarded_socketpair(socket.socketpair)):
             settings.configure(**test_settings(Path(temporary)))
             django.setup()
-            return int(pytest.main(arguments))
+            return int(pytest.main(['-p', 'scripts.validation.report_test_lane_guard', *arguments]))
 
 
 if __name__ == '__main__':

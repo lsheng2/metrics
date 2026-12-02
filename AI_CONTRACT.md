@@ -110,6 +110,9 @@ It does not grant permissions beyond the current user request or higher-level in
   database, browser or Base fixture. Mutable state remains isolated between scenarios.
 - Use explicit test paths: default pytest discovery does not cover all modules, including
   `project_management` and `provider_sync`. Collection, empty selections and skips are not acceptance.
+  Keep `ai_host` in a separate pytest process from other modules; its file-backed database fixture
+  is part of the test contract. Follow the [validation lane policy](.github/ai-governance/validation-lane-policy.md)
+  before long runs; the supported reporting runner rejects mixed host/non-host selections.
 - Reporting, `ui_web` and `project_management` tests run with the selected runtime interpreter through
   the isolated no-dotenv entry in [development and validation](docs/development/reporting-delivery.md).
   Do not accidentally run migrated consumers in the retained legacy `.venv` or test against the

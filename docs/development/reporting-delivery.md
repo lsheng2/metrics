@@ -514,10 +514,10 @@ owned `qt/<run-id-hex>/<lane>` hierarchy for pytest working directories. This
 leaves room for UUID-heavy native archive fixtures on Windows without changing
 their persistent Git layout or any safety threshold. Arbitrarily deep Git
 repository roots are not certified by this validation layout.
-Keep the explicit module lanes in separate processes: `ai_host` uses a
-file-backed test database for real worker-thread callbacks. Mixing another
-module's database setup into that lane can select an in-memory store whose
-close behavior is different.
+Keep module lanes in separate processes. `ai_host` needs file-backed SQLite for
+worker-thread callbacks; mixing fixture owners can select the wrong database.
+The no-dotenv runner rejects selected host/non-host mixtures before fixtures (exit4).
+Use `--collect-only` for preflight; see the [validation lane policy](../../.github/ai-governance/validation-lane-policy.md).
 Startup readiness polls treat malformed/truncated HTTP like other transient
 transport failures, while retaining the original absolute deadline and owned
 process check. SLE reports such probes as unreachable; normal API reads remain

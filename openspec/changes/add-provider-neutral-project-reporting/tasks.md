@@ -3,18 +3,11 @@
 > For agentic workers: execute this OpenSpec tasks file with r2-change-loop, TDD and bounded validation.
 > Do not execute parent summaries as one giant task.
 
-Goal: user-defined projects/stages for Jira and HSD-ES, followed by generic project reporting.
-Architecture: Dashboard host, project_management business owner, existing provider APIs, in-process ai-base-runtime.
-Tech stack: current Python3.13/Django6.0.7, Bulma/htmx, ORM/SQLite, pytest.
-Spec: specs/project-reporting/spec.md and design.md.
-Current AI runtime entry: MDB-2 [embed-ai-base-runtime-in-process](../embed-ai-base-runtime-in-process/tasks.md);
-execution-handoff.md, sdk-intake-plan.md and the SDK020/C0/BASE appendices are superseded history.
-
 ## Now / Next / Blockers
 
-Now: R3 dispatch-state correction passes42 strict focused cases, including native Git before/after-claim expiry and faithful journal doubles. Independent re-review and fresh whole-packet validation remain pending.
-Next: rerun fresh SUMMARY acceptance/affected consumers, compute all7 IDs from new JUnit, and obtain the narrow independent re-review.
-Blockers: both8c04c9b full runs were stopped before source edits and are incomplete, not passes. Further features need the next approved oracle/budget; host drain/UI/final joined gates and configuration-authorization cleanup remain mandatory.
+Now: R3 passed independent8-case re-review; frozen acceptance19 passed/2 storage failures. Mixed consumers1323 passed/24 failed/2 errors used the wrong DB. A later host run was invalidated by a runner edit; the prevention packet now passes44 tooling and18 host checks.
+Next: commit the prevention packet, then instrument the four failed storage cases without concurrent owned tests; refresh separate lanes from frozen inputs. Assertions, timeouts and KPI stay unchanged.
+Blockers: original storage failures remain unexplained despite2 diagnostic passes; native-chat422 is proved baseline classC, not a new regression. Prior8c04c9b runs were stopped/incomplete. Further features need an approved oracle/budget; host drain/UI/final joined gates and configuration-authorization cleanup remain mandatory.
 Assumptions: Windows only; dev12 and Dashboard/F17 main remain immutable. No original deadline/archive-byte rewrite, real-data migration, real provider/model call or publication. One task ledger remains authoritative.
 Evidence: `D:\AIGC\m13-1202\evidence\review-r3-dispatch-boundary-green-v2.xml` has42 PASS. RED and initial fixture failure are recorded below; final fresh results decide packet acceptance. Frozen assertions remain unchanged. Docs impact:none for the timeout correction, which restores documented zero-dispatch/uncertainty semantics.
 - [ ] SUMMARY.RECOVERY - Decouple deadline-bound observation from durable record limits; recover same-stage pending attempts with original-key queries and authoritative release proof. Include full journals and no-row races; coordinate with AIB and REVIEW.HOST.
@@ -30,15 +23,17 @@ common isolated command; its seven-milestone budget covers three business waves.
 - [x] SUMMARY-2 - Durable historical settlement and acceptance fences; verify SUMMARY-2 selectors.
 - [x] SUMMARY-3 - Missing lookup remains unknown; verify SUMMARY-3 selector.
 - [x] SUMMARY-4 - Exclude unadopted narrative; reviewed exact-contract selection and ownership gates pass.
-- [x] REVIEW-R3 - Blocking I/O budgets and durable dispatch-state correction;42 strict checks preserve pre-claim zero writes and post-claim uncertainty. Independent re-review pending.
+- [x] REVIEW-R3 - Blocking I/O budgets and durable dispatch-state correction;42 strict checks and independent8-case re-review preserve pre-claim zero writes and post-claim uncertainty.
 - [x] SUMMARY-5 - Append-only adoption and independent candidate progression;16 strict checks including supplemental guards pass.
 - [x] SUMMARY-6 - Owner, capture, content and caller-CAS adoption fences;5 frozen negative cases pass.
 - [x] SUMMARY-7 - Immutable historical replay without retrospective trust;2 strict cases pass, XPASS marker removed.
+- [x] VALIDATION.LANES - Durable BKM and executable host/non-host isolation guard; RED2 failed/3 passed, final44 tooling/18 host checks passed (`validation-lane-guard-final.xml`, `validation-lane-host-consumers.xml`). No frozen oracle changes.
 
 ## Decisions
 
 - Checkpoint 1: approved 2026-12-02 (715e80d36dc27ca182b2bdc668f80e6fb126c6e3); owner approved exact APIs,21 acceptance cases,SUMMARY-D1 and continued execution, with explicit failure/design attribution.
 - 2026-12-02 owner authorized agreed external-review fixes: narrow profiles ownership/exact resolver (R1/R2), observation-only timeout plumbing (R3), and supplemental replay/interleaving checks. Frozen21 assertions remain unchanged; one corrective R3 milestone supplements the original seven-ID budget. Details: design, External Review Disposition.
+- 2026-12-02 owner requested durable project memory or gates against repeated validation mistakes; add a bounded runner guard and shared BKM, not a new business feature or changed acceptance oracle.
 
 ### SUMMARY-D1 Assertion Amendments
 
@@ -52,6 +47,10 @@ Approved basis: "replace only old assertions that equate automatic candidate acc
 | A / module-boundary gate | No new forbidden imports. | Unchanged; two new trust-reader imports are rejected (`summary-4-boundaries.json`); resolve the public profile-contract boundary before commit. |
 | A / pre-claim observation timeout | Timeout returns unknown without dispatch. | Unchanged; production now tracks durable claim before writing observations. Native Git RED: `review-r3-dispatch-boundary-red.xml` (2 failed,1 passed). |
 | A / `test_lost_dispatch_claim_observes_instead_of_admitting` | Lost claim performs lookup, never start. | Unchanged; the strengthened double exposed a fixture returning False without another writer's dispatch. Model that durable claim, as production requires; no assertion removed. Initial focused run: `review-r3-dispatch-boundary-green.xml` (1 failed,41 passed). |
+| D / combined `project_management` + `ai_host` command | Host concurrency requires a file-backed SQLite test database. | Unchanged; mixed discovery selected in-memory DB instead of `ai_host/tests/conftest.py`. Run separate processes as `docs/development/reporting-delivery.md` requires; retain the failed combined report. |
+| A / validation guard's child entrypoints | Native exit/browser helpers keep their existing interface. | Unchanged; initial plugin keyword broke helper injection (2 RED exit cases plus browser failure). Register through pytest's `-p` argument instead;18 host checks pass. The mid-edit host run remains diagnostic, not source-frozen qualification. |
+| C / five native-chat stop triggers | Chat admission must return HTTP200. | Unchanged; identical command fails HTTP422 on clean419d377 archive copy and d49398a. Evidence: `summary-chat-baseline-419d377.xml` / `summary-chat-current-d49398a.xml` (5 failed each); no baseline/main edits or stash. |
+| Pending attribution / four native Git failures | Existing storage assertions. | Unchanged; `summary-final-acceptance-d49398a.xml`, `summary-final-consumers-d49398a.xml` and `summary-storage-failure-attribution-d49398a.json` retain failures; no C/D dismissal without proof. |
 
 Both B assertions fail under external `summary_d1_mutation.py` (automatic unadopted promotion), exactly at the amended assertions: `summary-4-d1-mutation.xml`. Normal execution passes both plus the other journal cases in `summary-4-baseline-probe.xml` (8 PASS including frozen narrative cases). A's failure/correction is retained in `summary-4-green-probe.xml` / `summary-4-consumers-probe.xml`.
 
