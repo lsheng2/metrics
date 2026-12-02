@@ -12,20 +12,37 @@ from project_management.storage.git import GitResult, GitRunner
 from project_management.storage.paths import read_bytes
 
 
-def test_cached_reads_do_not_bypass_the_shared_deadline():
+@pytest.mark.parametrize('operation', ['cached', 'dispatch'])
+def test_cached_reads_do_not_bypass_the_shared_deadline(operation):
     now = [0.0]
     root = Path('unused')
+    calls = []
+
+    def run(*args, **kwargs):
+        calls.append(args)
+        return GitResult(0, b'\0R\0' + b'a' * 40 + b'\0\0' + b'b' * 40 + b'\0')
+
     repository = SimpleNamespace(
         project=None, stage=None, owner_subject='test', root=root, stage_root=root,
         runtime=root, archive=root, objects=root, config=None,
-        git=SimpleNamespace(run=lambda *args, **kwargs: GitResult(0, b'\0R\0' + b'a' * 40 + b'\0\0' + b'b' * 40 + b'\0')),
+        git=SimpleNamespace(run=run),
     )
     with GitArchiveReadView(repository, clock=lambda: now[0]) as view:
         assert view.validated(('sample',), lambda: {'a': 1}) == {'a': 1}
         now[0] = 11.0
         with pytest.raises(ArchiveError) as error:
-            view.validated(('sample',), lambda: {'a': 2})
+            if operation == 'cached':
+                view.validated(('sample',), lambda: {'a': 2})
+            else:
+                view._run(['cat-file', '--batch'])
         assert error.value.code == 'ARCHIVE_STORAGE_UNAVAILABLE'
+        from project_management.tests.test_git_failure_diagnostics import diagnostic
+        record = diagnostic(error.value)
+        assert record['failures'] == ['view_deadline_expired']
+        assert record['view']['initial_budget_seconds'] == 10
+        assert record['view']['remaining_seconds'] == -1
+        assert record['pid'] is None
+        assert len(calls) == 1
 
 
 @pytest.mark.parametrize('parent', [b'b' * 40, b'b' * 40 + b' ' + b'c' * 40])

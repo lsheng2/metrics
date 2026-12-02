@@ -7,6 +7,7 @@ import threading
 import time
 
 from project_management.app.domain.captures import ArchiveError
+from project_management.storage.git_diagnostics import GitEvidence, PipeState, fail, operation_category
 
 
 ATTRIBUTES = b'* -text -filter\n'
@@ -66,9 +67,14 @@ class GitRunner:
         timeout: float | None = None,
     ) -> GitResult:
         effective_output_limit = self.output_limit if output_limit is None else output_limit
+        evidence = GitEvidence(
+            operation_category(arguments), self.timeout if timeout is None else min(self.timeout, timeout),
+            creation_flags=getattr(subprocess, 'CREATE_NO_WINDOW', 0),
+        )
         command = [self.executable, '-C', str(self.root)]
         for key, value in {**OPTIONS, 'core.hooksPath': str(self.hooks)}.items():
             command.extend(['-c', f'{key}={value}'])
+        started = time.monotonic()
         try:
             process = subprocess.Popen(
                 [*command, *arguments],
@@ -76,69 +82,128 @@ class GitRunner:
                 stdin=subprocess.PIPE if input_data is not None else subprocess.DEVNULL,
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE,
-                creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0),
+                creationflags=evidence.creation_flags,
             )
         except OSError:
-            raise ArchiveError('ARCHIVE_STORAGE_UNAVAILABLE') from None
+            evidence.spawn_seconds = time.monotonic() - started
+            evidence.failures.append('spawn_failed')
+            fail(evidence, self.executable)
+        evidence.spawn_seconds = time.monotonic() - started
+        evidence.pid = process.pid
         outputs = [bytearray(), bytearray()]
         exceeded = threading.Event()
-        failed = threading.Event()
+        names = ['stdout', 'stderr']
         threads = [
-            threading.Thread(target=self._drain, args=(stream, destination, exceeded, effective_output_limit), daemon=True)
-            for stream, destination in zip((process.stdout, process.stderr), outputs)
+            threading.Thread(target=self._drain, args=(
+                stream, destination, exceeded, effective_output_limit, evidence.pipes[name],
+            ), daemon=True)
+            for name, stream, destination in zip(names, (process.stdout, process.stderr), outputs)
         ]
         if input_data is not None:
-            threads.append(threading.Thread(target=self._send, args=(process.stdin, input_data, failed), daemon=True))
+            names.append('stdin')
+            threads.append(threading.Thread(
+                target=self._send, args=(process.stdin, input_data, evidence.pipes['stdin']), daemon=True,
+            ))
         for thread in threads:
             thread.start()
-        timed_out = self._wait(process, exceeded, timeout)
-        for thread in threads:
-            thread.join(timeout=5)
+        try:
+            self._wait(process, exceeded, timeout, evidence)
+        except (OSError, subprocess.TimeoutExpired):
+            evidence.failures.append('process_wait_or_cleanup_failed')
+        finally:
+            started = time.monotonic()
+            for name, thread in zip(names, threads):
+                thread.join(timeout=5)
+                evidence.pipes[name].alive = thread.is_alive()
+            evidence.pipe_join_seconds = time.monotonic() - started
+        evidence.returncode = process.returncode
+        for name, state in evidence.pipes.items():
+            if state.io_failed:
+                evidence.failures.append(f'{name}_{"write" if name == "stdin" else "read"}_failed')
+            if state.close_failed:
+                evidence.failures.append(f'{name}_close_failed')
+        if any(state.alive for state in evidence.pipes.values()):
+            evidence.failures.append('pipe_join_incomplete')
         if exceeded.is_set():
-            raise ArchiveError(output_limit_code)
-        if timed_out or failed.is_set() or any(thread.is_alive() for thread in threads):
-            raise ArchiveError('ARCHIVE_STORAGE_UNAVAILABLE')
+            evidence.failures.append('output_limit_exceeded')
+        if process.returncode:
+            evidence.failures.append('nonzero_exit')
+        if any(item != 'nonzero_exit' for item in evidence.failures):
+            fail(evidence, self.executable, output_limit_code if exceeded.is_set() else 'ARCHIVE_STORAGE_UNAVAILABLE')
         if check and process.returncode:
-            raise ArchiveError('ARCHIVE_STORAGE_UNAVAILABLE')
+            fail(evidence, self.executable)
         return GitResult(process.returncode, bytes(outputs[0]), bytes(outputs[1]))
 
-    def _send(self, stream, data, failed):
+    def _send(self, stream, data, state: PipeState):
+        state.started = True
         try:
             stream.write(data)
         except OSError:
-            failed.set()
+            state.io_failed = True
         finally:
             try:
                 stream.close()
             except OSError:
-                failed.set()
+                state.close_failed = True
+            state.finished = True
 
-    def _drain(self, stream, destination: bytearray, exceeded: threading.Event, output_limit: int) -> None:
+    def _drain(self, stream, destination: bytearray, exceeded: threading.Event,
+               output_limit: int, state: PipeState) -> None:
+        state.started = True
         try:
             while chunk := stream.read(65536):
                 if len(destination) + len(chunk) > output_limit:
                     exceeded.set()
+                    state.limit_exceeded = True
                     return
                 destination.extend(chunk)
+        except OSError:
+            state.io_failed = True
         finally:
-            stream.close()
+            try:
+                stream.close()
+            except OSError:
+                state.close_failed = True
+            state.finished = True
 
-    def _wait(self, process, exceeded: threading.Event, timeout=None) -> bool:
+    def _wait(self, process, exceeded: threading.Event, timeout, evidence: GitEvidence) -> bool:
+        started = time.monotonic()
         deadline = time.monotonic() + (self.timeout if timeout is None else min(self.timeout, timeout))
         timed_out = False
+        cleanup_started = None
         try:
             while process.poll() is None:
-                if exceeded.is_set() or time.monotonic() >= deadline:
-                    timed_out = not exceeded.is_set()
+                timed_out = time.monotonic() >= deadline
+                if exceeded.is_set() or timed_out:
+                    cleanup_started = time.monotonic()
+                    evidence.wait_seconds = cleanup_started - started
                     process.kill()
                     break
                 try:
                     process.wait(timeout=min(0.01, max(0, deadline - time.monotonic())))
                 except subprocess.TimeoutExpired:
                     pass
+            if cleanup_started is None:
+                cleanup_started = time.monotonic()
+                evidence.wait_seconds = cleanup_started - started
             process.wait(timeout=5)
+        except (OSError, subprocess.TimeoutExpired):
+            evidence.failures.append('process_wait_failed' if cleanup_started is None else 'process_cleanup_failed')
+            raise
         finally:
-            if process.poll() is None:
-                process.kill()
-                process.wait(timeout=5)
+            if timed_out:
+                evidence.failures.append('process_deadline')
+            if cleanup_started is None:
+                cleanup_started = time.monotonic()
+                evidence.wait_seconds = cleanup_started - started
+            try:
+                if process.poll() is None:
+                    process.kill()
+                    process.wait(timeout=5)
+            except (OSError, subprocess.TimeoutExpired):
+                if 'process_cleanup_failed' not in evidence.failures:
+                    evidence.failures.append('process_cleanup_failed')
+                raise
+            finally:
+                evidence.process_cleanup_seconds = time.monotonic() - cleanup_started
         return timed_out

@@ -4,11 +4,13 @@ from functools import wraps
 import hashlib
 from threading import RLock
 import time
+from uuid import uuid4
 
 from project_management.app.domain.captures import ArchiveError
 from project_management.app.spi.archive_reads import ArchiveBlobRequest
 from project_management.storage.archive_read_history import head_tree, read_history, read_tree
 from project_management.storage.git_read_batch import expression, fetch_blobs, inspect_blobs, object_id
+from project_management.storage.git_diagnostics import GitEvidence, ReadBudget, fail, read_budget
 from project_management.storage.paths import read_bytes
 from project_management.storage.read_workers import ordered_read_map
 
@@ -29,6 +31,8 @@ class GitArchiveReadView:
                       'archive', 'objects', 'config', 'git'):
             setattr(self, field, getattr(repository, field))
         self.clock = clock
+        self.initial_budget = timeout
+        self.correlation_id = uuid4().hex
         self.deadline = clock() + timeout
         self.max_bytes, self.max_objects = max_bytes, max_objects
         self._lock = RLock()
@@ -57,12 +61,23 @@ class GitArchiveReadView:
     def _run(self, arguments, **kwargs):
         remaining = self.deadline - self.clock()
         if remaining <= 0:
-            raise ArchiveError('ARCHIVE_STORAGE_UNAVAILABLE')
-        return self.git.run(arguments, timeout=remaining, **kwargs)
+            self._read_failure('view_deadline_expired', remaining)
+        with read_budget(self._budget(remaining)):
+            return self.git.run(arguments, timeout=remaining, **kwargs)
 
     def _active(self):
-        if self._closed or self.clock() >= self.deadline:
-            raise ArchiveError('ARCHIVE_STORAGE_UNAVAILABLE')
+        remaining = self.deadline - self.clock()
+        if self._closed or remaining <= 0:
+            self._read_failure('view_closed' if self._closed else 'view_deadline_expired', remaining)
+
+    def _budget(self, remaining):
+        return ReadBudget(self.correlation_id, self.initial_budget, remaining)
+
+    def _read_failure(self, reason, remaining):
+        evidence = GitEvidence(
+            'read-view', self.initial_budget, view=self._budget(remaining), failures=[reason],
+        )
+        fail(evidence, getattr(self.git, 'executable', None))
 
     def head(self):
         self._active()
