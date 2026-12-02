@@ -52,6 +52,8 @@ class ProjectRunRecoveryService:
         with self.run_service.execution_lock(*arguments):
             if self.run_service.get(*arguments, operation_id) != operation:
                 raise RunError('RUN_REVISION_CONFLICT')
+            if operation.cancel_requested:
+                self.run_service.archive.request_analysis_cancel(*arguments, attempt_id)
             return analysis.recover(*arguments, attempt_id, principal=binding.principal)
 
     def reconcile_interrupted(self) -> tuple[str, ...]:
