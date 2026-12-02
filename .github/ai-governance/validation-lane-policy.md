@@ -32,6 +32,14 @@ case, rather than launching a whole suite to discover a database mismatch.
 
 ## Resource And Evidence Discipline
 
+Installed-candidate qualification first proves its documented environment contract:
+non-editable wheel origin/hash, required archived design/plan/matrix authorities,
+declared offline assets and extras, and the required read-only package boundary.
+Use existing metadata/authority checks before a full sweep. A copied package alone
+is not a complete qualification workspace. Apply write protection only to the owned
+private environment, never the shared admitted interpreter. Test helpers may inject
+source paths unless their explicit installed/formal mode is selected.
+
 - Keep conformance/resource observers in their documented separate process.
   Separate data directories alone do not isolate process-wide fixtures.
 - Diagnose timing-sensitive native Git failures with one owned workload at a
