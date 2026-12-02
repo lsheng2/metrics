@@ -2,15 +2,15 @@
 
 ## Now / Next / Blockers
 
-Now: Approved immutable dev12/de8c007/c90b1a7d candidate passes offline installation, runtime433/2M13xfail, business92, host24, fullPM1029, installer37 and native4; independent30PASS. Paired receipt:evidence/dev12-candidate-admission-20261202.json. Evidence parser's valid equals-form rejection reproduced3FAIL, repaired with93PASS; raw PM evidence unchanged.
-Next: Qualified pin/F17+B2 is approved for main promotion; continue M13 and prepare the frozen F13/F7/drain slices. Final independent parser/docs/receipt review16PASS released the candidate conditions.
-Blockers: None for the bounded candidate/main admission. F13/F7 still need their concrete acceptance freeze; F17 M4/Close, other Apps, Linux, real data/services and human acceptance stay separate.
-Assumptions: mainline promotion preserves the exact candidate/hash and consumer inventory; released wheels, old intents, F17, KPI and real state remain unchanged. F13/F7 acceptance semantics are frozen before product edits.
+Now: Published dev12/c90b1a7d and protected main419d377 remain unchanged. Subsequent M13/F13/F7/drain work is implemented and privately qualified: runtime1282PASS, final helper6PASS, reporting1100 outer PASS/SUMMARY7/7, copied migration4keys/3deletions/1retained. Host306PASS plus5 baseline C and2 corrected pin-environment D findings remain explicitly reported.
+Next: Independent final disposition is PASS_WITH_GAPS/overall BLOCKED, not whole-topic approval. Follow the single reporting [execution frontier](../add-provider-neutral-project-reporting/tasks.md#now--next--blockers) for owner disposition of historical attribution; do not restart completed implementation slices.
+Blockers: Four historical native failures remain unclassified; fresh full PASS is not attribution. Instrumented CPython crash, existing planning C exceptions, final human acceptance and publication/real-data authorization remain separate. F17 M4/Close, other Apps and Linux stay outside this closure packet.
+Assumptions: Private candidate ea372942 is unpublished and does not replace dev12 or change main pins. Existing real-model receipts are historical, not rerun by this synthetic qualification. Human acceptance is not delegated to automated tests.
 Checkpoint 1: approved 2026-12-01 (B2 baseline6f733774311529210e7899e3ecd88e13e4dc5df5, paired AIB979f190c239f449bd748caf02726e007377265a3; owner22:42 approved v4 and continuation). Earlier A1/A2 approval remainsbcc7c3f at19:55.
 Budget: eight B2 feature-oriented increments plus one joined qualification packet across owners; re-plan if exceeded. Feature list covers A1/A2 plus B2 consumer; this is not whole-change closure or release authority.
 - [x] DEV12.A1: fixed transport ceiling/original not_after; DEV12-1, task port, codec, settings and both runtime joins pass (dev12-a1.xml in session b61db720 files).
 - [x] DEV12.A2: closed operation/code classifier; DEV12-2 and summary admission/journal/authoring recovery pass (dev12-a2.xml in session b61db720 files).
-- [ ] DEV12.QUALIFY: bounded B2 provenance/conformance and independent source review pass, including all28 consumer cases and real reopen/no-rewrite negatives; formal candidate/pin, REVIEW.HOST drain, REVIEW.JOIN and F13/F7/human gates remain open.
+- [ ] DEV12.QUALIFY: published dev12 qualification remains historical and valid; later private M13/F13/F7/drain implementation and qualification evidence is linked above. Independent final review retains whole-packet attribution and human gates; do not treat this parent as unfinished dev12 implementation.
 ### Real Provider/Model Acceptance (2026-11-28)
 
 The owner approved the [live acceptance packet](windows-live-acceptance.md):
@@ -25,8 +25,8 @@ Synthetic PASS is not live E2E. Production services, external writes and KPI sta
 - [x] LIVE.RECOVERY - Context/session continuity, exact-key replay, auth refusal/recovery, restart readback and normal zero-residue cleanup passed.
 - [x] LIVE.CLOSE.R - Independent evidence review PASS; owner authorized all queued commits and receipt `1ebba98` is published in remote `b66e185`. This closes receipt publication only.
 - [ ] LIVE.HUMAN - Owner independently exercises the bounded flow and records acceptance; historical `human_acceptance: pending` is not a signature.
-- [ ] REVIEW.HOST - After owner approval, consume explicit AIB admission outcomes, correct persistent rejection classification, configure capacity and implement fenced drain. Scope and negative cases: [disposition](external-review-disposition.md).
-- [ ] REVIEW.JOIN - After AIB recovery and reporting recovery/trust gates, verify source join, private wheel and final immutable candidate; then same-stage recovery, approval/session continuity and normal shutdown. No new live/model budget is inferred.
+- [x] REVIEW.HOST - Typed refusal/capacity behavior and fenced opt-in maintenance drain are implemented; refusal, natural completion, deadline and installed restart/key replay checks pass. No timeout or failed inventory authorizes migration. Evidence and remaining packet gates are in the reporting frontier.
+- [ ] REVIEW.JOIN - Source4, immutable private runtime1282, reporting1100, host306 and copied-data migration proofs are recorded; baseline C/pin-environment D exceptions are explicit. Independent readiness review is PASS_WITH_GAPS; unresolved historical attribution and human/publication gates remain open. No new live/model budget is inferred.
 
 ### Historical Dev10 Functional And Usability Evidence (2026-11-27)
 
