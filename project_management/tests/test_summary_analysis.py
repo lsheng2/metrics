@@ -43,6 +43,8 @@ class MemoryJournal:
         return True
 
     def record_analysis_observation(self, *args, **kwargs):
+        if not self.attempt.dispatched:
+            raise AnalysisError('ANALYSIS_INVALID')
         self.observations.append(decode_json(canonical_bytes(args[-1])))
 
     def accept_analysis(self, actor, project_id, stage_id, attempt_id, snapshot, result, contract, *, cancel_requested=None):
@@ -132,7 +134,12 @@ class TestSummaryAnalysis(SummaryScenario, unittest.TestCase):
 
     def test_lost_dispatch_claim_observes_instead_of_admitting(self):
         service = self.service(lambda method, *args: None if method == 'lookup' else self.fail('Unexpected admission'))
-        self.journal.claim_analysis_dispatch = lambda *args, **kwargs: False
+
+        def lose_claim(*args, **kwargs):
+            self.journal.attempt = replace(self.value, dispatched=True)
+            return False
+
+        self.journal.claim_analysis_dispatch = lose_claim
         self.assertEqual('unknown', self.advance(service).state)
         self.assertEqual(['lookup'], [call[0] for call in self.port.calls])
 

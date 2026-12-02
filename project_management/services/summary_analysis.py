@@ -93,6 +93,7 @@ class SummaryAnalysisService:
         arguments = (actor, project_id, stage_id, attempt_id)
         attempt = self._attempt(arguments, principal)
         snapshot, _ = self._observations(arguments, attempt)
+        dispatched = attempt.dispatched
         operation = 'observe'
         try:
             if attempt.cancel_requested:
@@ -106,6 +107,7 @@ class SummaryAnalysisService:
             remaining()
             if not attempt.dispatched:
                 claimed = self.archive.claim_analysis_dispatch(*arguments, cancel_requested=cancel_requested)
+                dispatched = True
                 operation = 'submit' if claimed else 'observe'
             if snapshot is None:
                 if operation == 'submit':
@@ -147,9 +149,10 @@ class SummaryAnalysisService:
             code = error.runtime_code or error.code
             observation = {'code': code, 'retry': error.retry, 'operation': operation}
             state = 'rejected' if submit_was_rejected(observation) else 'unknown'
-            self._record_observation(arguments, {
-                **observation, 'state': state,
-            })
+            if dispatched:
+                self._record_observation(arguments, {
+                    **observation, 'state': state,
+                })
             return AnalysisStep(state, attempt_id, error_code=code)
 
     def cancel(self, actor, project_id, stage_id, attempt_id, *, principal, timeout_seconds=10,

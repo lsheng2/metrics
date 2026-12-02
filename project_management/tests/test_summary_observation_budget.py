@@ -96,6 +96,8 @@ def test_slow_runtime_io_consumes_observation_budget_without_changing_request(me
     assert port.elapsed == 5
     assert journal.accepted is None
     assert journal.attempt.request == attempt.request
+    assert journal.observations[-1]['state'] == 'unknown'
+    assert journal.observations[-1]['code'] == 'runtime_call_timeout'
     assert all(request == attempt.request and 0 < timeout <= 5 for _, request, timeout in port.calls)
     assert [name for name, _, _ in port.calls].count('start') == (method == 'start')
 
@@ -118,6 +120,7 @@ def test_exhausted_budget_does_not_claim_or_dispatch():
     assert step.error_code == 'runtime_call_timeout'
     assert not journal.attempt.dispatched
     assert not port.calls
+    assert not journal.observations
 
 
 def test_result_returned_at_budget_expiry_is_not_accepted():
