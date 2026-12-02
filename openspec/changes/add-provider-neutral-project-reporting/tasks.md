@@ -5,11 +5,11 @@
 
 ## Now / Next / Blockers
 
-Now: bounded source-read cleanup verified: two-capture phase11->5 Git calls, no per-snapshot show, one shared history/view and unchanged10s budget. Fresh complete affected-consumer run156PASS/3049.42s; frozen SUMMARY acceptance7/7 without oracle changes. This is not whole-topic closure.
-Next: verify the F13/F7 user-facing recovery/trust consumers, then freeze and implement the existing approved host-drain contract, source/private-wheel join and independent final review. Four technical checkpoints cover cleanup, user flow, drain and joined review; re-plan if a new durable contract becomes necessary.
+Now: cleanup committed4ff9bac:11->5 source-read Git calls,156PASS/3049.42s and frozen SUMMARY7/7. USER-FLOW.D1 review projection RED4/GREEN18 verifies owner-before-open, corruption refusal, detached return values and native exact adoption without candidate rewrite. No UI or whole-topic completion is claimed.
+Next: wire the verified review projection into an optional explicit review UI, then same-stage recovery; host drain and joined review follow. Four technical checkpoints cover cleanup, user flow, drain and joined review; re-plan if a new durable contract becomes necessary.
 Blockers: UI/drain/final joined/human gates remain open. Historical four native failures and platform stalls retain their original unclassified evidence; the new156-case pass is not retrospective attribution or a C/D waiver.
 Assumptions: Windows only; dev12 and Dashboard/F17 main remain immutable. No original deadline/archive-byte rewrite, real-data migration, real provider/model call or publication. One task ledger remains authoritative.
-Evidence: `D:\AIGC\m13-1202\evidence\cleanup-source-read-{red,green,consumers}-fbe52a8.xml`:1 expected RED,16 focused GREEN,156 consumer GREEN; boundaries JSON passes1356 files against its unchanged baseline. Historical profiling receipts remain in `summary-storage-profiling-findings-20261202.md`. Docs impact:none: internal read strategy only; durable bytes, APIs, trust, budgets and user operations are unchanged.
+Evidence: `D:\AIGC\m13-1202\evidence\cleanup-source-read-{red,green,consumers}-fbe52a8.xml` and `summary-review-projection-{red,green}-4ff9bac.xml`. The156-case receipt is reused for unchanged existing methods; the new projection and affected verification/adoption consumers pass18 fresh cases. Docs impact:API; current project-reporting guide and summary-recovery-trust delta describe the projection. No durable format, trust or deadline amendment.
 - [ ] SUMMARY.RECOVERY - Decouple deadline-bound observation from durable record limits; recover same-stage pending attempts with original-key queries and authoritative release proof. Include full journals and no-row races; coordinate with AIB and REVIEW.HOST.
 - [ ] SUMMARY.TRUST - Separate system-validated candidates, human adoption and deterministic facts; prevent unadopted narrative from advancing the trusted baseline, without relabelling historical accepted records.
 
@@ -35,6 +35,7 @@ common isolated command; its seven-milestone budget covers three business waves.
 - CLEANUP-D1: retain Git business evidence and accepted-history persistence for this closure; AIB owns live execution but M13 may compact full task rows, so runtime retention cannot replace durable business evidence. Remove repeated physical reads instead of introducing another store or data migration.
 - CLEANUP-D2: retain explicit content/revision-bound adoption and SUMMARY-D1; reporting publication must never silently adopt unseen original candidates. Batch review may compose explicit selections, but no implicit trust promotion or new adoption contract is authorized by implementation convenience.
 - CLOSE-D1: finish the four technical checkpoints above; preserve main/dev12, real data and existing services. Other-App product migrations, Linux and F17 M4/Close remain outside the prior approved closure scope; no new performance waiver or historical-failure reclassification.
+- USER-FLOW.D1 (delegated): add read-only `read_analysis_review(actor, project_id, stage_id, summary_id)` returning exact verified candidate/revision/hash, original evidence and existing trust level. The owner check precedes storage access; corrupted records fail closed; reads do not adopt or mutate history. UI uses this projection and the existing CAS-bound adoption API, never reconstructs a digest from rendered text. Frozen SUMMARY tests remain unchanged.
 - Checkpoint 1: approved 2026-12-02 (715e80d36dc27ca182b2bdc668f80e6fb126c6e3); owner approved exact APIs,21 acceptance cases,SUMMARY-D1 and continued execution, with explicit failure/design attribution.
 - 2026-12-02 owner authorized agreed external-review fixes: narrow profiles ownership/exact resolver (R1/R2), observation-only timeout plumbing (R3), and supplemental replay/interleaving checks. Frozen21 assertions remain unchanged; one corrective R3 milestone supplements the original seven-ID budget. Details: design, External Review Disposition.
 - 2026-12-02 owner requested durable memory/gates against validation mistakes (e34cff3); aftere44fc46 explicitly resumed deeper debugging toward closure. Continue causal experiments; this does not change frozen acceptance, main/dev12 immutability or real-data permissions.
@@ -141,12 +142,9 @@ DAILY.REPLAN对增量入口作amend：
 ASSIST.REPLAN准入：先执行导出样本，再执行原整周/跨周；
 完整provider/import/deployment与真实来源/模型资格继续保留，不由本节点关闭。
 
-2026-11-06 `W6.AUTHOR.EXPORT.SAMPLE`限定资格完成，源码基线`2759d46`。
-派生Markdown/Excel下载不改原六文件，也不重新渲染已发布HTML；实现合同见
-[export-execution.md](export-execution.md)，回执见[export-delivery.md](export-delivery.md)。
-最终转换17 tests、真实Git三票/两日1 test、HTTP2 tests、实际浏览器下载/复制及中文手机2 tests、
-旧保存/生命周期等28 tests与Node状态3 tests通过。一个P2行数上限遗漏已通过反例修复和限定复审。
-Excel是明确声明的文本表格导出，颜色继续由HTML/JSON保真；Outlook/native-client未资格。
+2026-11-06 `W6.AUTHOR.EXPORT.SAMPLE`限定资格及`2759d46`证据见
+[export-execution.md](export-execution.md)和[export-delivery.md](export-delivery.md)。
+派生导出不改原六文件或重渲染已发布HTML；Excel为文本表格，HTML/JSON保真颜色，Outlook/native-client未资格。
 2026-11-06 `W6.AUTHOR.JOIN`操作/连续性链路实际通过：
 `aa2fb399-4557-4342-b725-8de2dab91aba`保留六个日期及周报，共七份publication；
 最终公开API重读42个原始文件hash一致，三次合成Base派发后不再推理。

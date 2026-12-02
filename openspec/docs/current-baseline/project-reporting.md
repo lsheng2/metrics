@@ -99,6 +99,11 @@ Jira响应与模型输出均为明确的合成内容。首日三次派发产生�
 也不会把最新可信基线回退到旧候选。新写入与prepare/accept共用stage写锁，竞争返回已有的
 `ARCHIVE_BUSY`。较新的未采纳候选仍推进候选CAS，但不替换最后人工采纳的基线。
 历史请求按其原始基线重建、验证与重放，不改写历史字节，也不追认为人工采纳。
+`read_analysis_review(actor, project_id, stage_id, summary_id)`提供只读审核投影：
+`AnalysisReview`包含候选ID、revision、source key、capture ID、canonical candidate SHA256、
+当前信任级别、原候选及原输入证据。先验证owner，再读取并验证历史合同和持久记录；
+损坏记录不作为可审核候选返回。返回的候选/证据与存储隔离，读取不产生采纳记录。
+提交采纳时使用该投影的revision/hash，不从HTML、用户改写文字或模型原始JSON排版反推摘要。
 人工采纳的用户界面、标签和完整操作验收仍未交付；服务接口通过不等于用户流程已闭环。
 Profile定义与校验器由共享的`project_management.profiles`能力管理，公开入口为
 `app/api/ai_profiles.py`。历史读取按持久化的ID、version、definition hash和

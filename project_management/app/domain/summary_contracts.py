@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from typing import Mapping
+from typing import Literal, Mapping
 
 from project_management.app.domain.captures import SourceChainKey
 from project_management.app.domain.task_runs import TaskPrincipal, TaskRunRequest
@@ -75,6 +75,18 @@ class AcceptedSummary:
     input_hash: str
     candidate: Mapping
     run_result: Mapping
+
+
+@dataclass(frozen=True, slots=True)
+class AnalysisReview:
+    summary_id: str
+    revision: int
+    source_key: SourceChainKey
+    target_capture_id: str
+    candidate_sha256: str
+    trust_level: Literal['system_validated', 'human_adopted']
+    candidate: Mapping[str, object]
+    evidence: tuple[Mapping[str, object], ...]
 
 
 @dataclass(frozen=True, slots=True)

@@ -62,6 +62,14 @@ Adoption SHALL bind the current candidate revision and canonical candidate SHA25
 The application SHALL record adoption separately without rewriting existing candidate
 records, and SHALL make exact adoption replay write-free.
 
+#### Scenario: Review exposes exact verified content without adopting it
+- **GIVEN** a persisted candidate and its original evidence
+- **WHEN** the current owner requests a review projection
+- **THEN** the projection contains the verified candidate, canonical candidate SHA256, revision, original evidence and existing trust classification
+- **AND** reading or mutating the returned projection does not write or alter stored records
+- **AND** a foreign owner is rejected before archive access, and corrupted candidate material is not exposed as validated
+- **AND** the projection's revision and hash bind the existing explicit adoption command without rewriting the candidate
+
 #### Scenario: Adoption selects a durable trusted baseline
 - **GIVEN** a candidate and an explicit adoption command matching its revision and content
 - **WHEN** the archive is reopened and another unadopted candidate is generated

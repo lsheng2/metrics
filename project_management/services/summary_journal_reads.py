@@ -8,7 +8,7 @@ from project_management.app.domain.capture_values import (
 )
 from project_management.app.domain.captures import SourceChainKey
 from project_management.app.domain.summary_contracts import (
-    AcceptedSummary, AnalysisAttempt, AnalysisError, PreparedAnalysis,
+    AcceptedSummary, AnalysisAttempt, AnalysisError, AnalysisReview, PreparedAnalysis,
 )
 from project_management.app.domain.summary_input import MAX_CHAIN, complete_source
 from project_management.storage.paths import validate_uuid
@@ -202,6 +202,20 @@ class SummaryJournalReads:
         with repository.open_read_view() as view:
             item, _ = self._verified_summary_by_id(view, summary_id)
             return 'human_adopted' if self._analysis_is_adopted(view, item) else 'system_validated'
+
+    def read_analysis_review(self, actor, project_id, stage_id, summary_id):
+        repository = self._read_repository(actor, project_id, stage_id)
+        with repository.open_read_view() as view:
+            item, _ = self._verified_summary_by_id(view, summary_id)
+            summary = item.summary
+            source_input = decode_json(item.prepared.input_content.encode('utf-8'))
+            return AnalysisReview(
+                summary_id=summary.summary_id, revision=summary.revision,
+                source_key=item.attempt.source_key, target_capture_id=summary.target_capture_id,
+                candidate_sha256=content_hash(summary.candidate),
+                trust_level='human_adopted' if self._analysis_is_adopted(view, item) else 'system_validated',
+                candidate=deepcopy(summary.candidate), evidence=tuple(deepcopy(source_input['evidence'])),
+            )
 
     def read_analysis_observations(self, actor, project_id, stage_id, attempt_id):
         repository = self._read_repository(actor, project_id, stage_id)
