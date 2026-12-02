@@ -2229,3 +2229,63 @@ msgstr[1] "还有 %(count)s 项"
 
 msgid "Refresh metadata to load Jira candidates for bug types, priorities, statuses, resolutions and fields."
 msgstr "刷新元数据以加载 Jira 的缺陷类型、优先级、状态、解决结果和字段候选项。"
+
+msgid "Review AI summary"
+msgstr "审核 AI 摘要"
+
+msgid "Human adopted"
+msgstr "已人工采纳"
+
+msgid "Not human reviewed"
+msgstr "尚未人工审核"
+
+msgid "System validation is not proof of factual accuracy. Adoption records your review and selects a trusted narrative baseline; it does not override provider facts."
+msgstr "系统校验不代表事实准确。采纳会记录您的审核并选定可信叙述基线，但不会覆盖来源系统的事实。"
+
+msgid "Saving or publishing a report does not adopt its AI candidates."
+msgstr "保存或发布报告不会自动采纳其中的 AI 候选内容。"
+
+msgid "AI candidate"
+msgstr "AI 候选内容"
+
+msgid "What"
+msgstr "事项概述"
+
+msgid "Current position"
+msgstr "当前进展"
+
+msgid "Next actions"
+msgstr "后续行动"
+
+msgid "Blockers"
+msgstr "阻碍事项"
+
+msgid "Limitations"
+msgstr "局限说明"
+
+msgid "Complete candidate and binding"
+msgstr "完整候选内容与绑定信息"
+
+msgid "Original evidence"
+msgstr "原始证据"
+
+msgid "Adopt this exact candidate"
+msgstr "采纳当前确切版本"
+
+msgid "AI summary review is temporarily unavailable."
+msgstr "AI 摘要审核暂时不可用。"
+
+msgid "The candidate or source changed. Review the current candidate before adopting."
+msgstr "候选内容或来源已发生变化，请重新审核当前候选内容后再采纳。"
+
+msgid "The AI summary review could not be verified."
+msgstr "无法验证此次 AI 摘要审核。"
+
+msgid "Explicitly named owner"
+msgstr "明确指定的负责人"
+
+msgid "Suggested owner"
+msgstr "建议负责人"
+
+msgid "Owner unknown"
+msgstr "负责人未知"

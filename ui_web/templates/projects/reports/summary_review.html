@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% load i18n dashboard_format %}
+
+{% block title %}{% trans "Review AI summary" %} - {{ review.source_key.stable_id }}{% endblock %}
+{% block page_title %}{% trans "Review AI summary" %}{% endblock %}
+{% block breadcrumbs %}<a href="{% url 'ui_web:projects' %}">{% trans "Projects" %}</a><a href="{% url 'ui_web:project_stage_reports' project_id stage_id %}">{% trans "Back to stage" %}</a>{% endblock %}
+
+{% block content %}
+<article class="block project-reports" data-summary-trust="{{ review.trust_level }}">
+    <header class="page-header">
+        <div>
+            <h2 class="page-header__title">{% trans "Review AI summary" %}</h2>
+            <p class="page-header__meta"><code>{{ review.source_key.stable_id }}</code> · {% trans "Revision" %} {{ review.revision }} · {{ trust_label|status_tag }}</p>
+        </div>
+        <div class="page-header__actions">{% include "projects/language_switcher.html" %}</div>
+    </header>
+    <div class="message is-info">
+        <div class="message-body">
+            {% trans "System validation is not proof of factual accuracy. Adoption records your review and selects a trusted narrative baseline; it does not override provider facts." %}
+            {% trans "Saving or publishing a report does not adopt its AI candidates." %}
+        </div>
+    </div>
+    <section class="card" aria-labelledby="summary-candidate-title">
+        <header class="card-header"><h3 class="card-header-title" id="summary-candidate-title">{% trans "AI candidate" %}</h3></header>
+        <div class="card-content">
+            <dl class="description-list">
+                <dt>{% trans "What" %}</dt><dd>{{ review.candidate.what }}</dd>
+                <dt>{% trans "Current position" %}</dt><dd>{{ review.candidate.current_position }}</dd>
+                <dt>{% trans "Verification" %}</dt><dd>{{ review.candidate.verification }}</dd>
+                <dt>{% trans "Next actions" %}</dt>
+                <dd><ul>{% for action in review.candidate.next_actions %}
+                    <li>{{ action.action }}
+                        {% if action.owner_basis == "explicit" %} — {% trans "Explicitly named owner" %}: {{ action.owner_id }}
+                        {% elif action.owner_basis == "suggested" %} — {% trans "Suggested owner" %}: {{ action.owner_id }}
+                        {% else %} — {% trans "Owner unknown" %}{% endif %}
+                        {% if action.owner_quote %}<blockquote>{{ action.owner_quote }}</blockquote>{% endif %}
+                    </li>
+                {% empty %}<li>{{ None|or_dash }}</li>{% endfor %}</ul></dd>
+                <dt>{% trans "Blockers" %}</dt><dd>{{ review.candidate.blockers|join:", "|or_dash }}</dd>
+                <dt>{% trans "Limitations" %}</dt><dd>{{ review.candidate.limitations|join:", "|or_dash }}</dd>
+            </dl>
+            <details class="disclosure is-flush">
+                <summary class="disclosure__summary"><span class="disclosure__title">{% trans "Complete candidate and binding" %}</span></summary>
+                <div class="disclosure__body"><pre class="disclosure__text">{{ candidate_json }}</pre></div>
+            </details>
+        </div>
+    </section>
+    <section class="card" aria-labelledby="summary-evidence-title">
+        <header class="card-header">
+            <h3 class="card-header-title" id="summary-evidence-title">{% trans "Original evidence" %}</h3>
+            <span class="card-header-meta">{{ evidence_entries|length }}</span>
+        </header>
+        <div class="card-content">
+            {% for entry in evidence_entries %}
+                <details class="disclosure is-flush">
+                    <summary class="disclosure__summary"><span class="disclosure__title"><code>{{ entry.ref_id }}</code></span></summary>
+                    <div class="disclosure__body"><pre class="disclosure__text">{{ entry.text }}</pre></div>
+                </details>
+            {% endfor %}
+        </div>
+    </section>
+    <div class="buttons">
+        {% if review.trust_level != "human_adopted" %}
+            <form method="post" class="dashboard-action-form">
+                {% csrf_token %}
+                {{ form.expected_revision }}{{ form.expected_content_sha256 }}
+                <button class="button is-primary" type="submit">{% trans "Adopt this exact candidate" %}</button>
+            </form>
+        {% endif %}
+        <a class="button" href="{% url 'ui_web:project_stage_reports' project_id stage_id %}">{% trans "Back to stage" %}</a>
+    </div>
+</article>
+{% endblock %}

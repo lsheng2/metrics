@@ -124,6 +124,12 @@
     font-size: var(--text-xs);
 }
 
+.disclosure__text {
+    padding: var(--space-3);
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
 .disclosure__aside {
     display: flex;
     align-items: center;

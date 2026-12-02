@@ -67,6 +67,7 @@ from .views.project_run_views import (
     ProjectRunSubmitView,
 )
 from .views.task_forecast_view import TaskForecastView
+from .views.summary_review import SummaryReviewView
 from .views.team_velocity_view import TeamVelocityView, TeamVelocityTasksView
 from .views.workbench_view import WorkbenchGrafanaSelectionView, WorkbenchView
 
@@ -137,6 +138,8 @@ urlpatterns = [
           ProjectRunCancelView.as_view(), name='project_run_cancel'),
      path(_base_prefix + 'projects/<uuid:project_id>/stages/<uuid:stage_id>/reports/runs/<uuid:operation_id>/resume/',
           ProjectRunResumeView.as_view(), name='project_run_resume'),
+     path(_base_prefix + 'projects/<uuid:project_id>/stages/<uuid:stage_id>/reports/summaries/<uuid:summary_id>/review/',
+          SummaryReviewView.as_view(), name='summary_review'),
      path(_base_prefix + 'projects/<uuid:project_id>/stages/<uuid:stage_id>/reports/drafts/<uuid:draft_id>/',
           ReportDraftEditView.as_view(), name='report_draft_edit'),
      path(_base_prefix + 'projects/<uuid:project_id>/stages/<uuid:stage_id>/reports/drafts/<uuid:draft_id>/save/',

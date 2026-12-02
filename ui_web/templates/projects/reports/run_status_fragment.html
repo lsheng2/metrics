@@ -74,7 +74,7 @@
                                 <td data-label="{% trans "Source" %}"><code title="{{ item.source_key_hash }}">{{ item.source_key_hash|slice:":12" }}</code></td>
                                 <td data-label="{% trans "State" %}">{{ item.state|status_tag }}</td>
                                 <td data-label="{% trans "Attempt" %}">{% if item.attempt_id %}<code title="{{ item.attempt_id }}">{{ item.attempt_id }}</code>{% else %}{{ item.attempt_id|or_dash }}{% endif %}</td>
-                                <td data-label="{% trans "Summary" %}">{% if item.accepted_summary_id %}<code title="{{ item.accepted_summary_id }}">{{ item.accepted_summary_id }}</code>{% else %}{{ item.accepted_summary_id|or_dash }}{% endif %}</td>
+                                <td data-label="{% trans "Summary" %}">{% if item.accepted_summary_id %}<a href="{% url 'ui_web:summary_review' detail.project.id stage.id item.accepted_summary_id %}" title="{{ item.accepted_summary_id }}">{% trans "Review AI summary" %}</a>{% else %}{{ item.accepted_summary_id|or_dash }}{% endif %}</td>
                                 <td data-label="{% trans "Error" %}">{% if item.error_code %}<code>{{ item.error_code }}</code>{% else %}{{ item.error_code|or_dash }}{% endif %}</td>
                             </tr>
                         {% endfor %}
