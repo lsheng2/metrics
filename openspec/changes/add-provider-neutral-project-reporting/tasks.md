@@ -12,11 +12,11 @@ execution-handoff.md, sdk-intake-plan.md and the SDK020/C0/BASE appendices are s
 
 ## Now / Next / Blockers
 
-Now: SUMMARY-5 committed3b65ce6. SUMMARY-6's5 frozen negative cases pass under strict xfail; the already-tested safe adoption implementation needed no further product change. This is not F13/F7 closure.
-Next: verify SUMMARY-7 immutable history and remove its now-obsolete xfail marker; then fresh whole-packet regression and independent review.
-Blockers: none for SUMMARY-7. Host drain/UI/final joined gates remain mandatory. Configuration authorizations expire2026-12-09; no source-edge exceptions were added.
+Now: SUMMARY-5/6 committed3b65ce6/9664816. SUMMARY-7's2 immutable-history cases pass strictly; the obsolete marker/import are removed without changing assertions. All milestone selectors are green, but fresh whole-packet validation is still required.
+Next: run fresh SUMMARY acceptance plus affected-consumer regression, compute all7 IDs from new JUnit, and obtain independent delta review before re-planning the user-flow/drain frontier.
+Blockers: no current code blocker; the seven-ID budget plus authorized R3 correction is used. Further feature work needs the next approved oracle/budget. Host drain/UI/final joined gates and configuration-authorization cleanup remain mandatory.
 Assumptions: Windows only; dev12 and Dashboard/F17 main remain immutable. No original deadline/archive-byte rewrite, real-data migration, real provider/model call or publication. One task ledger remains authoritative.
-Evidence: `D:\AIGC\m13-1202\evidence\summary-6-focused.xml` has5 PASS; `summary-5-focused.xml` has16 PASS including adopted-replay and lock guards. No product changes in SUMMARY-6; reuse unaffected R3/SUMMARY-4/5 evidence until fresh whole-packet validation. Frozen assertions remain unchanged.
+Evidence: `D:\AIGC\m13-1202\evidence\summary-7-focused.xml` has2 PASS; SUMMARY-6 has5 PASS and SUMMARY-5 has16 PASS. No product changes in SUMMARY-6/7; final fresh results, not reused milestone counts, decide packet acceptance. Frozen assertions remain unchanged.
 - [ ] SUMMARY.RECOVERY - Decouple deadline-bound observation from durable record limits; recover same-stage pending attempts with original-key queries and authoritative release proof. Include full journals and no-row races; coordinate with AIB and REVIEW.HOST.
 - [ ] SUMMARY.TRUST - Separate system-validated candidates, human adoption and deterministic facts; prevent unadopted narrative from advancing the trusted baseline, without relabelling historical accepted records.
 
@@ -33,7 +33,7 @@ common isolated command; its seven-milestone budget covers three business waves.
 - [x] REVIEW-R3 - Repair SUMMARY-1 blocking I/O budgets; original requests and cancellation ceilings preserved.
 - [x] SUMMARY-5 - Append-only adoption and independent candidate progression;16 strict checks including supplemental guards pass.
 - [x] SUMMARY-6 - Owner, capture, content and caller-CAS adoption fences;5 frozen negative cases pass.
-- [ ] SUMMARY-7 - Immutable historical replay without retrospective trust; verify SUMMARY-7 file.
+- [x] SUMMARY-7 - Immutable historical replay without retrospective trust;2 strict cases pass, XPASS marker removed.
 
 ## Decisions
 

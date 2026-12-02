@@ -2,8 +2,6 @@ from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 import json
 
-import pytest
-
 from project_management.app.domain.task_run_codec import result_from_record, snapshot_from_record
 from project_management.tests.summary_legacy_fixture import legacy_summary_archive
 
@@ -34,7 +32,6 @@ def test_prechange_two_revision_history_remains_readable_and_replayable():
         replay_original_history(scenario, root, archive, fixture)
 
 
-@pytest.mark.xfail(reason='SUMMARY-7: pending acceptance-owner freeze')
 def test_prechange_automatic_baselines_are_not_retroactively_human_adopted():
     with legacy_summary_archive() as (scenario, root, archive, fixture):
         replay_original_history(scenario, root, archive, fixture)
