@@ -33,7 +33,7 @@ class TestSummaryDeltaJournal(ReportSourceScenario, unittest.TestCase):
                 first.snapshot, facts=dict(first.snapshot.facts, status='In Analysis'),
             ))
             attempt2 = self.prepare(archive, first.source_key).attempt
-            self.assertEqual((1, accepted1.summary_id),
+            self.assertEqual((1, None),
                              (attempt2.prepared.expected_revision, attempt2.prepared.base_summary_id))
             accepted2, _, _ = self.accept(archive, attempt2)
             report = self.read_report_source(archive, second.capture_id)
@@ -98,7 +98,7 @@ class TestSummaryDeltaJournal(ReportSourceScenario, unittest.TestCase):
             self.capture_summary_source(archive, snapshot=first.snapshot)
             current = self.prepare(archive, first.source_key).attempt
             value = json.loads(current.prepared.input_content)
-            self.assertEqual(accepted1.summary_id, value['baseline']['summary_id'])
+            self.assertIsNone(value['baseline']['summary_id'])
             self.assertIn('comment:204', value['delta']['added_ids'])
             self.assertIn('comment:204', value['delta']['deleted_ids'])
             row = next(item for item in value['evidence'] if item['source_id'] == '204')

@@ -1,3 +1,5 @@
+from dataclasses import replace
+
 from project_management.app.domain.capture_values import canonical_bytes, content_hash, sha256_bytes
 from project_management.app.domain.summary_contracts import AnalysisError, PreparedAnalysis
 from project_management.app.domain.summary_input import (
@@ -5,14 +7,21 @@ from project_management.app.domain.summary_input import (
 )
 
 
-def build_analysis_input(project_id, stage, source_key, chain, snapshots, profile_revision, baseline=None):
+def build_analysis_input(project_id, stage, source_key, chain, snapshots, profile_revision, baseline=None,
+                         *, expected_revision=None):
     if not chain or len(chain) != len(snapshots):
         raise AnalysisError('ANALYSIS_SOURCE_CHANGED')
     if len(chain) > MAX_CHAIN:
         raise AnalysisError('ANALYSIS_CHAIN_LIMIT')
     _validate_chain(stage, source_key, chain, snapshots)
+    if baseline is not None and (type(baseline.revision) is not int or baseline.revision < 1):
+        raise AnalysisError('ANALYSIS_SOURCE_CHANGED')
+    revision = (0 if baseline is None else baseline.revision) if expected_revision is None else expected_revision
+    if type(revision) is not int or revision < 0 or baseline is not None and revision < baseline.revision:
+        raise AnalysisError('ANALYSIS_ACCEPTANCE_CONFLICT')
     if baseline is None and len(chain) == 1:
-        return build_initial_input(project_id, stage, source_key, chain[0], snapshots[0], profile_revision)
+        return replace(build_initial_input(project_id, stage, source_key, chain[0], snapshots[0], profile_revision),
+                       expected_revision=revision)
     binding = {
         'project_id': project_id, 'stage_id': stage.id, 'provider': source_key.provider_id,
         'site': stage.descriptor.endpoint, 'stable_id': source_key.stable_id,
@@ -45,7 +54,7 @@ def build_analysis_input(project_id, stage, source_key, chain, snapshots, profil
     if len(payload) > MAX_INPUT_BYTES:
         raise AnalysisError('ANALYSIS_INPUT_LIMIT')
     return PreparedAnalysis(source_key, target.capture_id, target.source_hash,
-                            value['baseline']['accepted_revision'], value['baseline']['summary_id'],
+                            revision, value['baseline']['summary_id'],
                             payload.decode('utf-8'), sha256_bytes(payload))
 
 

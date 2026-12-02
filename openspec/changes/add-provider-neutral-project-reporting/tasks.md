@@ -7,21 +7,16 @@ Goal: user-defined projects/stages for Jira and HSD-ES, followed by generic proj
 Architecture: Dashboard host, project_management business owner, existing provider APIs, in-process ai-base-runtime.
 Tech stack: current Python3.13/Django6.0.7, Bulma/htmx, ORM/SQLite, pytest.
 Spec: specs/project-reporting/spec.md and design.md.
-profile_source: repo-local (.github/skills/lsheng2-dag-based-planning/templates/project-profile.md).
-agent_routing_mode: multiagent-configured. Coordinator owns plan/integration; one implementation
-agent owns the active source packet; independent reviews cover completed behavior boundaries.
-Debugger skipped unless a distinct failure needs diagnosis. No parallel source writers.
-Task path overrides older profile default openspec/docs: this change's status is maintained only here.
 Current AI runtime entry: MDB-2 [embed-ai-base-runtime-in-process](../embed-ai-base-runtime-in-process/tasks.md);
 execution-handoff.md, sdk-intake-plan.md and the SDK020/C0/BASE appendices are superseded history.
 
 ## Now / Next / Blockers
 
-Now: SUMMARY-1/2 committed f9aab53/3ff4a23. SUMMARY-3 preserves full uncertain journals without new writes/dispatch;26 strict focused checks and32 probe checks pass. Frozen assertions remain unchanged; service recovery is not end-to-end F13 closure.
-Next: implement SUMMARY-4 by separating candidate revision from trusted baseline; inventory SUMMARY-D1 test amendments before changing old automatic-baseline assertions.
-Blockers: none for SUMMARY-4. Host drain/UI/final joined gates remain mandatory; publication and real-data migration remain separately controlled.
+Now: SUMMARY-4 plus reviewed R1/R2 pass35 strict focused checks and the boundary gate (1349 files,62 existing violations,zero new). Shared profiles resolve exact immutable contracts and reject unsupported admission; this is not F13/F7 closure.
+Next: repair R3 observation budgets using slow-I/O RED/GREEN tests, then continue SUMMARY-5/6/7 and the independent review.
+Blockers: R3 remains open despite frozen SUMMARY-1 passing. Host drain/UI/final joined gates remain mandatory. Configuration authorizations expire2026-12-09; no source-edge exceptions were added.
 Assumptions: Windows only; dev12 and Dashboard/F17 main remain immutable. No original deadline/archive-byte rewrite, real-data migration, real provider/model call or publication. One task ledger remains authoritative.
-Evidence: `D:\AIGC\m13-1202\evidence\summary-3-red.xml` preserves both failing uncertainty subcases; `summary-3-focused.xml` has26 PASS and `summary-3-green-probe.xml` has32 PASS. SUMMARY-2 terminal branches are unchanged; their25-case evidence is reused until final fresh joined acceptance.
+Evidence: `D:\AIGC\m13-1202\evidence\summary-4-reviewed-focused.xml` has35 PASS; `review-r12-red.xml`/`review-r2-admission-red.xml` preserve failures. D1 mutation remains valid. R3 supersedes the earlier bounded-wait claim, not the separate settlement evidence.
 - [ ] SUMMARY.RECOVERY - Decouple deadline-bound observation from durable record limits; recover same-stage pending attempts with original-key queries and authoritative release proof. Include full journals and no-row races; coordinate with AIB and REVIEW.HOST.
 - [ ] SUMMARY.TRUST - Separate system-validated candidates, human adoption and deterministic facts; prevent unadopted narrative from advancing the trusted baseline, without relabelling historical accepted records.
 
@@ -34,7 +29,8 @@ common isolated command; its seven-milestone budget covers three business waves.
 - [x] SUMMARY-1 - Deadline-bound waiting; verify the design's SUMMARY-1 selectors.
 - [x] SUMMARY-2 - Durable historical settlement and acceptance fences; verify SUMMARY-2 selectors.
 - [x] SUMMARY-3 - Missing lookup remains unknown; verify SUMMARY-3 selector.
-- [ ] SUMMARY-4 - Exclude unadopted narrative from model input; verify SUMMARY-4 selector.
+- [x] SUMMARY-4 - Exclude unadopted narrative; reviewed exact-contract selection and ownership gates pass.
+- [ ] REVIEW-R3 - Repair SUMMARY-1 blocking I/O budgets; retain original requests and add slow-I/O checks.
 - [ ] SUMMARY-5 - Append-only adoption and independent candidate progression; verify SUMMARY-5 selector.
 - [ ] SUMMARY-6 - Owner, capture, content and caller-CAS adoption fences; verify SUMMARY-6 selector.
 - [ ] SUMMARY-7 - Immutable historical replay without retrospective trust; verify SUMMARY-7 file.
@@ -42,6 +38,20 @@ common isolated command; its seven-milestone budget covers three business waves.
 ## Decisions
 
 - Checkpoint 1: approved 2026-12-02 (715e80d36dc27ca182b2bdc668f80e6fb126c6e3); owner approved exact APIs,21 acceptance cases,SUMMARY-D1 and continued execution, with explicit failure/design attribution.
+- 2026-12-02 owner authorized agreed external-review fixes: narrow profiles ownership/exact resolver (R1/R2), observation-only timeout plumbing (R3), and supplemental replay/interleaving checks. Frozen21 assertions remain unchanged; one corrective R3 milestone supplements the original seven-ID budget. Details: design, External Review Disposition.
+
+### SUMMARY-D1 Assertion Amendments
+
+Approved basis: "replace only old assertions that equate automatic candidate acceptance with a trusted baseline" (design,SUMMARY-D1; checkpoint above). Frozen SUMMARY tests are not amended.
+
+| Class / existing test | Old assertion | New assertion |
+| --- | --- | --- |
+| B / `TestSummaryDeltaJournal.test_shouldAdvanceAcceptedRevisionAndReadItInReport` | Automatic candidate1 becomes candidate2's baseline. | Candidate2 retains revision1 CAS but has no trusted baseline before adoption; all report/replay/revision assertions stay. |
+| B / `TestSummaryDeltaJournal.test_shouldPreserveChangesAcrossFailedAnalysis` | Automatic candidate1 supplies baseline identity. | Unadopted baseline identity is None; all intermediate evidence/delta and acceptance assertions stay. |
+| A / `TestSummaryDelta.test_shouldRejectBrokenBaselineIncompleteSegmentAndOversizedHistory` | Boolean baseline revision raises `ANALYSIS_SOURCE_CHANGED`. | Unchanged; fixed the new CAS validation's error precedence, not the test. |
+| A / module-boundary gate | No new forbidden imports. | Unchanged; two new trust-reader imports are rejected (`summary-4-boundaries.json`); resolve the public profile-contract boundary before commit. |
+
+Both B assertions fail under external `summary_d1_mutation.py` (automatic unadopted promotion), exactly at the amended assertions: `summary-4-d1-mutation.xml`. Normal execution passes both plus the other journal cases in `summary-4-baseline-probe.xml` (8 PASS including frozen narrative cases). A's failure/correction is retained in `summary-4-green-probe.xml` / `summary-4-consumers-probe.xml`.
 
 ## Current Execution
 
@@ -72,22 +82,10 @@ p95为3.101s，门槛仍为3.5s。S0/S1、preview/detail与Save的正式20样本
 运行代码与冻结S0数据hash未变。独立最终证据复核READY，`W6.PERF.ACCEPT.R`通过；
 不重跑整周/S1，不改真实服务，不把本次性能合格当完整Dashboard/live/deployment资格。
 
-2026-11-06诊断与实施历史：停会与两周恢复已以`d21250a`提交，回执见
-[meeting-skips-delivery.md](meeting-skips-delivery.md)。
-用户随后报告语言切换近一分钟；实际语言POST为0.005s，后续工作台GET为39.602s，
-独立profile为34.664s/169次Git调用，约27.937s花在Git调用。
-本轮按要求建立[读取性能架构](report-read-performance.md)与[执行/验收计划](performance-execution.md)。
-用户当时批准从`W6.PERF.READ`开始实施；不重跑原周、不切换原服务。
-克隆原路径31.602s/169 Git；批量读取后8 Git，仍有本地文件读取和重复解析成本。
-33项定向服务tests和4个subtests通过；有界本地并发实验及新增消费者见执行计划的READ amendment。
-证据根`.tmp/dashboard-read-performance-20261106/`，当时READ/COMMAND/最终SLO尚未关闭。
-READ核心两轮限定复审未留阻断项并准入COMMAND实施，不代表最终SLO关闭。
-JSON/成功动作不再预构建工作台；HTML失败保留绑定输入，4项组合HTTP与13项受影响
-HTTP/form检查通过。baseline/period/skip等共享读取消费者当时仍在验证。
-本次实现的scope/refreeze更新见`performance-execution.md`的READ amendment；
-未把少量约3秒的样本或只完成的小规模夹具当成100份S1/20样本资格。
-上述为实施过程而非当前任务状态；
-历史段落中的“尚未profile”以这条已测证据为准，不改写历史回执。
+2026-11-06停会/恢复的历史回执见[meeting-skips-delivery.md](meeting-skips-delivery.md)。
+后续Git读取性能的诊断、计数、READ amendment和中间失败完整保留在
+[读取性能架构](report-read-performance.md)与[执行/验收计划](performance-execution.md)；
+该过程记录不取代上面的最终performance-delivery回执，也不授权重跑原周或切换真实服务。
 
 此前入口：用户同意的精简正文与独立完整审计附件已完成限定实现/验证/复审，
 基线`9dff849`，见[呈现交付](presentation-delivery.md)与[版本化契约](standup-presentation.md)。

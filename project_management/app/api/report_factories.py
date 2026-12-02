@@ -2,8 +2,7 @@ from functools import lru_cache
 from django.conf import settings
 
 from project_management.app.api.factories import build_capture_archive_service, build_project_api
-from project_management.app.api.ai_profiles import load_task_profile
-from project_management.services.task_contracts import AuthoringTaskContract, SummaryTaskContract
+from project_management.app.api.ai_profiles import load_task_contract
 from project_management.out.preparation_links import DjangoPreparationLinkBuilder
 from project_management.reporting.html import ReportRenderer
 from project_management.services.report_completion import ReportCompletionService
@@ -122,12 +121,12 @@ def build_report_completion_service(*, project_api=None, archive=None, contract=
 
 @lru_cache(maxsize=1)
 def _default_contract():
-    return SummaryTaskContract(load_task_profile('metrics.project_summary'))
+    return load_task_contract('metrics.project_summary')
 
 
 @lru_cache(maxsize=1)
 def _authoring_contract():
-    return AuthoringTaskContract(load_task_profile('metrics.report_authoring'))
+    return load_task_contract('metrics.report_authoring')
 
 
 def build_report_assist_service(*, draft_service=None, task_runs=None, principal_resolver=None):

@@ -91,7 +91,16 @@ Jira响应与模型输出均为明确的合成内容。首日三次派发产生�
 目标是帮助每日站会持续了解指定阶段内的每个工单：问题是什么、最新状态/阻塞、
 下一行动与负责人及其来源证据，而不是只提供图表或聊天。
 应用负责范围、采集、原文历史、累计delta、候选校验和报告；AI Base负责受控AI计算。
-未变化且摘要有效时不调用模型，有变化时以最后成功接受摘要为基线，避免重复总结旧历史。
+未变化且摘要有效时不调用模型。候选通过系统校验不等于人工采纳：
+未采纳叙述不会成为下一次模型输入的可信基线；候选revision仍独立递增并用于CAS。
+`read_analysis_trust`验证持久候选后返回`system_validated`，不相信模型自报的可信度。
+历史请求按其原始基线重建、验证与重放，不改写历史字节，也不追认为人工采纳。
+人工采纳的写入和用户操作仍在后续里程碑，不属于当前候选隔离增量的完成范围。
+Profile定义与校验器由共享的`project_management.profiles`能力管理，公开入口为
+`app/api/ai_profiles.py`。历史读取按持久化的ID、version、definition hash和
+output-schema hash选择不可变定义，不能用当前版本替代。当前打包支持summary v3、
+authoring v1；升级须新增定义文件并保留已准入版本，不能原地覆盖。未知版本或hash
+不匹配明确拒绝；新summary intent与历史读取使用同一支持目录，不依赖进程缓存。
 完整业务背景、从旧独立实现转向Dashboard/基座的原因和API需求映射，
 见[基座handoff第0节](../../changes/add-provider-neutral-project-reporting/ai-base-review-handoff.md)。
 这些是后续交付目标，不扩大上文W1的已实现范围。

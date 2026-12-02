@@ -4,6 +4,38 @@ Status: accepted direction; implementation is staged by tasks.md.
 
 ## Proposed F13/F7 Acceptance Packet
 
+### External Review Disposition
+
+The 2026-12-02 external review of e6da4bf plus dirty SUMMARY-4 is accepted:
+R1 ownership, R2 exact historical selection, and R3 blocking observation budgets
+are defects, not reasons to weaken frozen assertions or change performance KPIs.
+The owner's subsequent instruction authorizes these fixes. SUMMARY-4 remains
+the current increment; a corrective REVIEW-R3 increment precedes SUMMARY-5.
+
+`project_management.profiles` owns the existing JSON definitions, loader and
+task validators. Its sole public entry is `app/api/ai_profiles.py`; summary,
+reporting and runs may use it, never the private validators. Current selection
+and exact historical selection share one finite packaged catalog. Existing
+summary v3 and authoring v1 definitions are pinned by canonical digest; an upgrade
+adds a new file/catalog entry while retaining admitted definitions unchanged.
+`load_task_contract(id, version=..., definition_sha256=...,
+output_schema_sha256=...)` requires the entire exact tuple or no exact fields
+(current selection). Missing versions/digest mismatch fail explicitly. New
+summary intent admission uses the same catalog; historical material resolves
+each original request independently of the caller's current contract.
+
+Governance qualification: AI_CONTRACT section4 requires dated configuration
+authorizations for owner reassignment. The twelve exact `config_relaxed` entries
+authorize only this reviewed map change through2026-12-09; there are no code-edge
+exceptions, added baseline violations, broad root allow, or checker changes.
+Three stale baseline entries are removed. Delete these transitional configuration
+authorizations after the owner map is integrated; they are not permanent waivers.
+
+R3 keeps execution request/key/deadline unchanged: only local observation gets
+an absolute monotonic budget, recalculated before each blocking I/O and bounded
+by the existing call ceiling. Supplemental slow-I/O, adopted-replay and adoption
+interleaving checks do not replace or amend the frozen21 acceptance cases.
+
 Status: owner-frozen at715e80d on2026-12-02; implementation proceeds one ID at a time.
 The `feature_list.json`
 covers only the reopened SUMMARY.RECOVERY/TRUST business slice, not all historical
@@ -113,6 +145,13 @@ assertions. The exact path is admitted, and historical observations use the
 existing bounded, single-head batch-read API. The ten-second control budget and
 ordinary16/17 writer limits are unchanged. Each attempt has at most one immutable
 terminal settlement; conflicting or uncertain proof cannot overwrite it.
+
+SUMMARY-4 regression attribution: the initial probe changed the error code for a
+boolean historical baseline revision. This was class A, not an obsolete test:
+baseline identity errors still use `ANALYSIS_SOURCE_CHANGED`; only the independent
+candidate CAS uses `ANALYSIS_ACCEPTANCE_CONFLICT`. The original assertion stayed
+unchanged. `summary-4-green-probe.xml` retains the failure; the corrected domain,
+material-integrity and immutable-history checks pass in `summary-4-consumers-probe.xml`.
 
 The two retained AIB class-C failures have a separate fixture defect: a non-formal
 parent does not imply a source-importing child. Both real helper guards accept

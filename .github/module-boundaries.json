@@ -53,8 +53,8 @@
       "files": [
         "project_management/__init__.py", "project_management/apps.py",
         "project_management/app/__init__.py", "project_management/app/api/__init__.py",
-        "project_management/app/api/factories.py", "project_management/app/api/ai_profiles.py",
-        "project_management/app/api/spreadsheet.py", "project_management/ai_profiles/**",
+        "project_management/app/api/factories.py",
+        "project_management/app/api/spreadsheet.py",
         "project_management/management/**", "project_management/migrations/**",
         "project_management/services/__init__.py"
       ],
@@ -63,8 +63,8 @@
       "public": [
         "project_management/__init__.py", "project_management/apps.py",
         "project_management/app/__init__.py", "project_management/app/api/__init__.py",
-        "project_management/app/api/factories.py", "project_management/app/api/ai_profiles.py",
-        "project_management/app/api/spreadsheet.py", "project_management/ai_profiles/**",
+        "project_management/app/api/factories.py",
+        "project_management/app/api/spreadsheet.py",
         "project_management/management/**", "project_management/migrations/**",
         "project_management/services/__init__.py"
       ]
@@ -78,7 +78,7 @@
       "allow": [
         "project_management.summary", "project_management.capture", "project_management.runs",
         "project_management.runs.values", "project_management.storage", "project_management.values",
-        "project_management.out"
+        "project_management.out", "project_management.profiles"
       ],
       "public": [
         "project_management/app/api/reports.py", "project_management/app/api/report_meetings.py",
@@ -90,7 +90,8 @@
       "tests": [],
       "allow": [
         "project_management.capture", "project_management.runs", "project_management.runs.values",
-        "project_management.storage", "project_management.values", "project_management.out"
+        "project_management.storage", "project_management.values", "project_management.out",
+        "project_management.profiles"
       ],
       "public": ["project_management/app/api/summary_*.py"]
     },
@@ -111,14 +112,23 @@
       "files": [
         "project_management/runtime.py", "project_management/app/api/project_runs.py",
         "project_management/app/api/run_factories.py", "project_management/app/api/task_runtime.py",
-        "project_management/services/project_*.py", "project_management/services/task_contracts.py"
+        "project_management/services/project_*.py"
       ],
       "tests": [],
       "allow": [
         "project_management.runs.values", "project_management.storage", "project_management.values",
-        "project_management.out"
+        "project_management.out", "project_management.profiles"
       ],
       "public": ["project_management/app/api/project_runs.py", "project_management/app/api/task_runtime.py"]
+    },
+    "project_management.profiles": {
+      "files": [
+        "project_management/app/api/ai_profiles.py", "project_management/ai_profiles/**",
+        "project_management/services/task_contracts.py"
+      ],
+      "tests": [],
+      "allow": ["project_management.values", "project_management.runs.values"],
+      "public": ["project_management/app/api/ai_profiles.py"]
     },
     "project_management.runs.values": {
       "files": ["project_management/app/domain/run_*.py", "project_management/app/domain/task_run*.py"],

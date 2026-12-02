@@ -15,6 +15,8 @@ from project_management.storage.paths import validate_uuid
 from project_management.app.domain.task_run_codec import principal_from_record, request_from_record
 from project_management.app.domain.task_runs import TaskPrincipal
 from project_management.app.spi.archive_reads import ArchiveBlobRequest
+from project_management.app.api.ai_profiles import load_task_contract
+from project_management.services.summary_material import verified_accepted_material
 
 
 def validate_principal(principal, owner_subject):
@@ -160,6 +162,44 @@ class SummaryJournalReads:
     def read_analysis_attempt(self, actor, project_id, stage_id, attempt_id):
         repository = self._read_repository(actor, project_id, stage_id)
         return self._analysis_attempt(repository, attempt_id)
+
+    def _verified_summary_by_id(self, repository, summary_id):
+        validate_uuid(summary_id)
+        paths = repository.list_files('accepted_summaries')
+        contents = repository.read_files(tuple(ArchiveBlobRequest(repository.head(), path) for path in paths))
+        matches = []
+        for path, data in zip(paths, contents, strict=True):
+            envelope = self._decode_analysis_envelope(data, 'accepted')
+            value = envelope['payload'].get('summary')
+            if not isinstance(value, dict):
+                raise AnalysisError('ANALYSIS_INVALID')
+            if value.get('summary_id') != summary_id:
+                continue
+            attempt = self._analysis_attempt(repository, envelope['attempt_id'])
+            request = attempt.request
+            contract = load_task_contract(
+                request.profile_id, version=request.profile_version,
+                definition_sha256=request.profile_definition_sha256,
+                output_schema_sha256=request.output_schema_sha256,
+            )
+            chain = tuple(self._source_chain(repository, attempt.source_key, repository.head()))
+            material = verified_accepted_material(
+                self, repository, attempt.source_key, contract, chain, through_revision=value.get('revision'),
+            )
+            selected = next((item for item in material if item.summary.summary_id == summary_id), None)
+            if (selected is None
+                    or path != f'accepted_summaries/{content_hash(attempt.source_key)}/{selected.summary.revision:08d}.json'):
+                raise AnalysisError('ANALYSIS_RESULT_INVALID')
+            matches.append((selected, material))
+        if len(matches) != 1:
+            raise AnalysisError('ANALYSIS_INVALID')
+        return matches[0]
+
+    def read_analysis_trust(self, actor, project_id, stage_id, summary_id):
+        repository = self._read_repository(actor, project_id, stage_id)
+        with repository.open_read_view() as view:
+            self._verified_summary_by_id(view, summary_id)
+            return 'system_validated'
 
     def read_analysis_observations(self, actor, project_id, stage_id, attempt_id):
         repository = self._read_repository(actor, project_id, stage_id)

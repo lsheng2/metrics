@@ -6,6 +6,7 @@ from project_management.app.domain.summary_contracts import AcceptedSummary, Ana
 from project_management.app.domain.summary_delta import build_analysis_input
 from project_management.app.domain.summary_input import MAX_CHAIN
 from project_management.app.domain.task_run_codec import result_from_record, snapshot_from_record
+from project_management.app.api.ai_profiles import load_task_contract
 
 
 @dataclass(frozen=True, slots=True)
@@ -41,20 +42,27 @@ def verified_accepted_material(archive, repository, source_key, contract, chain,
     for accepted, envelope in history:
         attempt = archive._analysis_attempt(repository, envelope['attempt_id'])
         try:
+            request = attempt.request
+            historical_contract = load_task_contract(
+                request.profile_id, version=request.profile_version,
+                definition_sha256=request.profile_definition_sha256,
+                output_schema_sha256=request.output_schema_sha256,
+            )
             snapshot = envelope['payload']['snapshot']
-            candidate = contract.validate_result(
+            candidate = historical_contract.validate_result(
                 attempt.prepared, attempt.request, snapshot_from_record(snapshot),
                 result_from_record(accepted.run_result),
             )
-            contract.validate_request(attempt.request)
-            baseline = verified[-1].summary if verified else None
-            expected_revision = 0 if baseline is None else baseline.revision
+            historical_contract.validate_request(attempt.request)
+            expected_revision = verified[-1].summary.revision if verified else 0
+            baseline_id = attempt.prepared.base_summary_id
+            baseline = next((item.summary for item in verified if item.summary.summary_id == baseline_id), None)
             if (not attempt.dispatched or attempt.source_key != source_key
                     or accepted.summary_id != str(uuid5(UUID(attempt.attempt_id), 'accepted'))
                     or accepted.revision != expected_revision + 1
                     or attempt.prepared.expected_revision != expected_revision
-                    or attempt.prepared.base_summary_id != (None if baseline is None else baseline.summary_id)
-                    or accepted.profile_definition_hash != contract.definition_hash
+                    or baseline_id != (None if baseline is None else baseline.summary_id)
+                    or accepted.profile_definition_hash != historical_contract.definition_hash
                     or accepted.input_hash != attempt.prepared.input_hash
                     or accepted.target_capture_id != attempt.prepared.target_capture_id
                     or accepted.source_hash != attempt.prepared.source_hash
@@ -65,7 +73,7 @@ def verified_accepted_material(archive, repository, source_key, contract, chain,
                 raise AnalysisError('ANALYSIS_SOURCE_CHANGED')
             prepared = build_analysis_input(
                 repository.project.id, repository.stage, source_key, chain[:index + 1], snapshots[:index + 1],
-                contract.profile_ref, baseline,
+                historical_contract.profile_ref, baseline, expected_revision=expected_revision,
             )
             if prepared != attempt.prepared:
                 raise AnalysisError('ANALYSIS_RESULT_INVALID')

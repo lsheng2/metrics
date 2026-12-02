@@ -9,6 +9,7 @@ from project_management.app.domain.summary_contracts import (
 )
 from project_management.app.domain.summary_attempts import attempt_blocks_new_input
 from project_management.app.domain.summary_delta import build_analysis_input
+from project_management.app.api.ai_profiles import load_task_contract
 from project_management.app.domain.summary_input import unchanged_since
 from project_management.app.domain.task_run_codec import cancellation_from_record, snapshot_from_record
 from project_management.app.domain.task_run_observations import execution_is_settled
@@ -34,6 +35,10 @@ class SummaryJournal(SummaryJournalReads):
     def prepare_analysis(self, actor, project_id, stage_id, source_key, contract, principal, deadline_at,
                          *, cancel_requested=None):
         validate_principal(principal, actor.subject)
+        contract = load_task_contract(
+            contract.profile.id, version=contract.profile.version,
+            definition_sha256=contract.definition_hash, output_schema_sha256=contract.output_schema_hash,
+        )
         with self._analysis_repository(actor, project_id, stage_id) as repository:
             chain, snapshots = self._analysis_source(repository, source_key)
             material = verified_accepted_material(self, repository, source_key, contract, chain, snapshots)
@@ -45,7 +50,8 @@ class SummaryJournal(SummaryJournalReads):
                     if all(complete_source(snapshot) for snapshot in snapshots[start:]):
                         return AnalysisPreparation('no_work', accepted=accepted)
             prepared = build_analysis_input(project_id, repository.stage, source_key, chain, snapshots,
-                                            contract.profile_ref, accepted)
+                                            contract.profile_ref,
+                                            expected_revision=accepted.revision if accepted else 0)
             contract.validate_input(decode_json(prepared.input_content.encode('utf-8')))
             attempt_id = str(uuid.uuid5(uuid.UUID(stage_id), prepared.input_hash))
             intent_path = f'analysis_attempts/{attempt_id}/intent.json'
@@ -178,11 +184,11 @@ class SummaryJournal(SummaryJournalReads):
                 raise AnalysisError('ANALYSIS_ACCEPTANCE_CONFLICT')
             material = verified_accepted_material(self, repository, attempt.source_key, contract, chain, sources)
             existing = material[-1].summary if material else None
-            if (attempt.prepared.expected_revision != (existing.revision if existing else 0)
-                    or attempt.prepared.base_summary_id != (existing.summary_id if existing else None)):
+            if attempt.prepared.expected_revision != (existing.revision if existing else 0):
                 raise AnalysisError('ANALYSIS_ACCEPTANCE_CONFLICT')
             rebuilt = build_analysis_input(project_id, repository.stage, attempt.source_key, chain, sources,
-                                           contract.profile_ref, existing)
+                                           contract.profile_ref,
+                                           expected_revision=existing.revision if existing else 0)
             if rebuilt != attempt.prepared:
                 raise AnalysisError('ANALYSIS_ACCEPTANCE_CONFLICT')
             accepted = AcceptedSummary(str(uuid.uuid5(uuid.UUID(attempt_id), 'accepted')), rebuilt.expected_revision + 1,

@@ -45,7 +45,6 @@ def accepted_blobs(scenario, root):
     }
 
 
-@pytest.mark.xfail(reason='SUMMARY-4: pending acceptance-owner freeze')
 @pytest.mark.parametrize('narrative', [
     'Validation passed on build r8.',
     'No validation rerun is required.',
