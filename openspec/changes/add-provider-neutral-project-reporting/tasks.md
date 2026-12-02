@@ -18,8 +18,8 @@ execution-handoff.md, sdk-intake-plan.md and the SDK020/C0/BASE appendices are s
 ## Now / Next / Blockers
 
 Now: AIB M13/D12 source is committed as cc42b7a. The final21-case proposal has1 PASS/20 XFAIL, zero errors and unchanged input hashes; each failure is attributed to missing behavior. Independent source-review findings are resolved. No Dashboard product code changed; compute_done reports0/7 features done.
-Next: obtain owner checkpoint1 for the exact APIs,21 cases and SUMMARY-D1, then start SUMMARY-1 under the seven-milestone/three-wave budget in design.md.
-Blockers: concrete oracle/API freeze and proposed SUMMARY-D1 assertion amendment are not approved; do not infer them from isolation-branch permission. Host drain/UI/final joined gates remain mandatory.
+Next: implement SUMMARY-1 under the approved seven-milestone/three-wave budget; distinguish design defects from missing implementation and retain frozen assertions.
+Blockers: none for SUMMARY-1. Host drain/UI/final joined gates remain mandatory; publication and real-data migration remain separately controlled.
 Assumptions: Windows only; dev12 and Dashboard/F17 main remain immutable. No original deadline/archive-byte rewrite, real-data migration, real provider/model call or publication. One task ledger remains authoritative.
 Evidence: `D:\AIGC\m13-1202\evidence\summary-proposal-freeze-readiness.json` binds the21-case `summary-proposal-corrected-r2.*` inputs, results and failure attribution; `summary-proposal-compute-done.log` confirms0/7. Original13-case RED and20-case strict-xfail inputs/results remain preserved separately.
 - [ ] SUMMARY.RECOVERY - Decouple deadline-bound observation from durable record limits; recover same-stage pending attempts with original-key queries and authoritative release proof. Include full journals and no-row races; coordinate with AIB and REVIEW.HOST.
@@ -27,7 +27,7 @@ Evidence: `D:\AIGC\m13-1202\evidence\summary-proposal-freeze-readiness.json` bin
 
 ## SUMMARY Implementation Milestones
 
-Pending owner checkpoint1. Execute in order, one acceptance ID and green commit
+Owner checkpoint1 approved. Execute in order, one acceptance ID and green commit
 per milestone. The design's sequence table defines each focused selector and the
 common isolated command; its seven-milestone budget covers three business waves.
 
@@ -40,6 +40,8 @@ common isolated command; its seven-milestone budget covers three business waves.
 - [ ] SUMMARY-7 - Immutable historical replay without retrospective trust; verify SUMMARY-7 file.
 
 ## Decisions
+
+- Checkpoint 1: approved 2026-12-02 (715e80d36dc27ca182b2bdc668f80e6fb126c6e3); owner approved exact APIs,21 acceptance cases,SUMMARY-D1 and continued execution, with explicit failure/design attribution.
 
 ## Current Execution
 
