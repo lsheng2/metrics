@@ -26,7 +26,9 @@ def _env(tmp_path: Path) -> dict[str, str]:
     return env
 
 
-def _run_pytest_fixture(tmp_path: Path, body: str, *, name: str = "test_sample.py") -> dict:
+def _run_pytest_fixture(
+    tmp_path: Path, body: str, *, name: str = "test_sample.py", joined_outputs: tuple[str, ...] = (),
+) -> dict:
     root = tmp_path / "synthetic-not-qualification"
     root.mkdir()
     test_path = root / name
@@ -49,6 +51,9 @@ def _run_pytest_fixture(tmp_path: Path, body: str, *, name: str = "test_sample.p
         "--junitxml",
         str(raw),
     ]
+    for option in joined_outputs:
+        index = args.index(option)
+        args[index:index + 2] = [f"{option}={args[index + 1]}"]
     completed = subprocess.run(
         [str(PYTHON), "-m", "pytest", *args],
         cwd=root,
@@ -147,6 +152,41 @@ def test_reconciles_actual_pytest_subtest_aggregate_bug_without_touching_raw(pas
     assert record["proof"]["raw_total_accepted_as"] == "parents_plus_passed_subtests"
     checked = validate_reconciled_junit(record, pytest_args=passing_subtest_run["args"], repo_root=passing_subtest_run["root"])
     assert checked["tests"] == 2
+
+
+@pytest.mark.parametrize("joined_outputs", [
+    ("--junitxml",), ("--execution-inventory",), ("--junitxml", "--execution-inventory"),
+])
+def test_reconciles_actual_pytest_equals_output_arguments(tmp_path: Path, joined_outputs: tuple[str, ...]) -> None:
+    from scripts.validation.pytest_junit_reconciliation import reconcile_junit, validate_reconciled_junit
+
+    run = _run_pytest_fixture(tmp_path, "def test_real_run():\n    assert True\n", joined_outputs=joined_outputs)
+    assert run["completed"].returncode == 0, run["completed"].stderr
+    before = run["raw"].read_bytes(), run["inventory"].read_bytes()
+    record = reconcile_junit(
+        run["raw"], run["inventory"], run["root"] / "derived.xml",
+        pytest_args=run["args"], repo_root=run["root"],
+    )
+    assert validate_reconciled_junit(record, pytest_args=run["args"], repo_root=run["root"])["tests"] == 1
+    assert (run["raw"].read_bytes(), run["inventory"].read_bytes()) == before
+
+
+@pytest.mark.parametrize("option", ["--junitxml", "--execution-inventory"])
+@pytest.mark.parametrize("mutation", ["mixed_duplicate", "joined_duplicate", "empty", "wrong"])
+def test_output_identity_rejects_ambiguous_or_mismatched_equals_arguments(tmp_path: Path, option: str, mutation: str) -> None:
+    from scripts.validation.pytest_execution_inventory import output_paths_match
+
+    raw, inventory = tmp_path / "raw.xml", tmp_path / "inventory.json"
+    values = {"--junitxml": raw, "--execution-inventory": inventory}
+    args = [f"{key}={value}" for key, value in values.items()]
+    if mutation == "mixed_duplicate":
+        args.extend([option, str(values[option])])
+    elif mutation == "joined_duplicate":
+        args.append(f"{option}={values[option]}")
+    else:
+        replacement = "" if mutation == "empty" else str(tmp_path / "wrong")
+        args[tuple(values).index(option)] = f"{option}={replacement}"
+    assert not output_paths_match(args, raw, inventory)
 
 
 @pytest.mark.parametrize(

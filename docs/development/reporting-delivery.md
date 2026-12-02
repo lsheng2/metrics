@@ -16,19 +16,19 @@ The approved delivery order and interfaces are in
 
 ## Environment
 
-The admitted `ai_host`, summary, report-assist and project-run package remains
-`ai-base-runtime==0.1.1.dev11` in `ai_host/runtime_artifact.json`, from AIB `d066c104e4394a570ba054098d3d6ed4b5597f2c`.
-Its SHA256 is `a05cbd5d8fdabcd48f7ec5c106432370b1d461f0e080a11e0fad04a67a6f9931`; this is not whole-AIB or performance certification.
-The isolated dev12 branch requires the repaired M12 private candidate (`4d5d123` wheel hash prefix): fixed `timeout_seconds=600.0`, original `not_after=request.deadline_at`.
+The selected integration candidate for `ai_host`, summary, report-assist and project runs is
+`ai-base-runtime==0.1.1.dev12` in `ai_host/runtime_artifact.json`, from AIB `de8c0079958111dc13cc325ed3c0df5a6955bdbe`.
+Its SHA256 is `c90b1a7d6332ebbb701ae7fe9fd03d574983596d14abbe9f8de3c34c7d3639b9`; candidate qualification is not whole-AIB or performance certification.
+The adapter uses fixed `timeout_seconds=600.0` and the original `not_after=request.deadline_at`.
 Start/lookup preserve stored request bytes and identity; authoring retains its original 180-second deadline and call timeout remains 30 seconds.
 Do not run this branch with released dev11 or add a compatibility fallback. Promote adapter and qualified pin/hash together.
-No formal dev12 admission, real-state migration or new runtime activation is authorized by the branch.
+Owner approval covers dev12 candidate/pin/main admission after qualification, not real-state migration or existing runtime activation.
 The candidate uses one submit-operation/code allowlist for rejection proof, not retry advice; summary and authoring share it on write/read.
 Conflicts, undetermined admission, timeout, absent lookup and unknown codes retain uncertainty; result-call failures are not submit refusal evidence.
 Windows is the current priority; Linux/WSL/container validation is deferred, with interfaces retained for later qualification rather than this packet.
 
-Dev11 changes only model output-schema delivery relative to dev10; new-wheel/live gates are separate.
-The fresh Windows interpreter is `D:/AIGC/d11-1128/venv/Scripts/python.exe`.
+Historical dev11 changed only model output-schema delivery relative to dev10; new-wheel/live gates are separate.
+The current isolated dev12 consumer interpreter is `D:/AIGC/d12-1202/venv-r2/Scripts/python.exe`.
 Installed checks passed: offline installation, installer37, Dashboard36 and
 runtime/backend78 (separate optional-Copilot test environment). Bounded real-source
 business execution passed separately; see the live acceptance receipt below.

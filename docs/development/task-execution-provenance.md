@@ -11,8 +11,8 @@ The strict readers reject missing/extra fields, unsupported versions and
 inconsistent facts without modifying historical bytes, hashes or run keys.
 Summary readers retain `ANALYSIS_RESULT_INVALID`; assist observations retain
 `REPORT_ARTIFACT_INVALID` and candidates retain `REPORT_AI_RESULT_INVALID`.
-There is no backfill or legacy-format fallback. B2 source/private-wheel checks do
-not authorize a formal pin or migration of real records. Deploying AIB domain v4
+There is no backfill or legacy-format fallback. The selected dev12 candidate is
+bound by the [runtime manifest](../../ai_host/runtime_artifact.json). Deploying AIB domain v4
 against v2/v3 stores is refused; rollout handling remains separately approved.
 
 The adapter owns the explicit runtime-to-domain mapping in `ai_host/task_runs.py`.
@@ -27,12 +27,17 @@ file-reopen tests in `test_provenance_contract_proposal.py` and
 the [isolated reporting test entry](reporting-delivery.md). Source evidence and
 private-wheel evidence do not replace formal candidate admission.
 The [bounded qualification receipt](../../openspec/changes/embed-ai-base-runtime-in-process/evidence/dev12-b2-private-20261202.json)
-records the installed consumer slice and independent source review, not release
-or human acceptance. The existing mainline pin is unchanged.
+records the earlier private-wheel consumer slice and independent source review,
+not the later immutable dev12 admission or human acceptance.
 The [F17 integration receipt](../../openspec/changes/embed-ai-base-runtime-in-process/evidence/f17-b2-integration-20261202.json)
 adds merged-tree meeting/storage regressions, boundary ratchets and installed
 summary/authoring/publication/restart checks. It does not release F17 M4 or
-promote the integrated B2 branch or its private wheel to mainline.
+qualify a later formal candidate or authorize real-state migration.
 
 The approved contract and its setup-only test amendment remain in the
 [embedded-runtime design](../../openspec/changes/embed-ai-base-runtime-in-process/design.md).
+
+The [immutable dev12 admission receipt](../../openspec/changes/embed-ai-base-runtime-in-process/evidence/dev12-candidate-admission-20261202.json)
+binds the selected wheel to fresh installation, runtime433/2 deferred M13 xfails,
+business92, shared-host24 and full project-management1029 checks. Candidate
+admission does not close F13/F7, host drain, M13, deployment or human acceptance.

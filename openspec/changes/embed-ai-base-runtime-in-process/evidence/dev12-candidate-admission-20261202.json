@@ -1,0 +1,150 @@
+{
+  "candidate": {
+    "classification": "dashboard-candidate",
+    "fullAibQualification": false,
+    "genericCapabilities": [],
+    "sourceCommit": "de8c0079958111dc13cc325ed3c0df5a6955bdbe",
+    "sourceTree": "6843b4a239d2a918eecf7cf3fd8b4e3db22aa9ad",
+    "version": "0.1.1.dev12",
+    "wheelFile": "ai_base_runtime-0.1.1.dev12-py3-none-any.whl",
+    "wheelSha256": "c90b1a7d6332ebbb701ae7fe9fd03d574983596d14abbe9f8de3c34c7d3639b9"
+  },
+  "checks": {
+    "full_project_management": {
+      "error": 0,
+      "failure": 0,
+      "passed": 1029,
+      "path": "evidence/project-management-dev12.verified.xml",
+      "sha256": "f4f58083ceed04c1af7a8b084b6753ab3e5c3b5a59083855d47d711ce3b8b900",
+      "skipped": 0,
+      "tests": 1029
+    },
+    "independent_review": {
+      "error": 0,
+      "failure": 0,
+      "passed": 30,
+      "path": "review/independent-b2-0738-45d7/admission-consumer.xml",
+      "sha256": "7f9d03dc6aba90e9099267a12d627ef44399459be5ee575af4d75c73a348a6ff",
+      "skipped": 0,
+      "tests": 30
+    },
+    "installed_business": {
+      "error": 0,
+      "failure": 0,
+      "passed": 92,
+      "path": "evidence/business-dev12.xml",
+      "sha256": "0c00cfbf95abdc867d51aa27ce118eea23305d1163cb2631339aad44b1e4c7b0",
+      "skipped": 0,
+      "tests": 92
+    },
+    "installed_runtime": {
+      "error": 0,
+      "failure": 0,
+      "passed": 433,
+      "path": "evidence/runtime-dev12-r2.xml",
+      "sha256": "8c6adcacc1c5f16aee4289cc00082e90a7d4478786cf80c6177c1e733a9f4f9f",
+      "skipped": 2,
+      "tests": 435
+    },
+    "installer_unit": {
+      "error": 0,
+      "failure": 0,
+      "passed": 37,
+      "path": "evidence/installer-unit-dev12.xml",
+      "sha256": "ba6826388ef18483f2030780d541af89c3da3ed16f00453c631f302fbe0f893f",
+      "skipped": 0,
+      "tests": 37
+    },
+    "native_failure": {
+      "error": 0,
+      "failure": 0,
+      "passed": 4,
+      "path": "evidence/native-failure-dev12.xml",
+      "sha256": "eda3ba426a571146a842561a44e9f20c6f709ede70210984872b216ea993b972",
+      "skipped": 0,
+      "tests": 4
+    },
+    "shared_host": {
+      "error": 0,
+      "failure": 0,
+      "passed": 24,
+      "path": "evidence/host-dev12.xml",
+      "sha256": "e14619f5134e196e4518769e9d5182adddd322d81a0f6c6a061c2e98fb1c4090",
+      "skipped": 0,
+      "tests": 24
+    }
+  },
+  "consumer": {
+    "base_commit": "4a66c90d29089aa842de4f03e51564645c2a4150",
+    "identity_note": "Tested consumer bytes bind the candidate commit; final promotion must preserve this inventory.",
+    "input_inventory": {
+      "path": "evidence/consumer-inputs-dev12.json",
+      "sha256": "0d0f92477269b7523137167bec712b4cdecff97a6a490b4ce3ffa8d3791da478"
+    },
+    "python_file_count": 1344,
+    "tested_pin_changes": true
+  },
+  "independent_review": {
+    "agent_id": "c664465f-e376-4d36-9f00-699c612e48e5",
+    "blocking_findings": 0,
+    "conditions": "Full PM normalized checks passed; current docs and paired receipt must be checked before promotion.",
+    "different_vendor": false,
+    "result": "PASS_WITH_FOLLOWUP",
+    "turn": 9
+  },
+  "installation": {
+    "path": "evidence/install-dev12-r2.json",
+    "sha256": "40ed27afb52a89c5d695caa3b27bab1fd6b6f50424c7d43f30dd9e91e6bb1226"
+  },
+  "kind": "immutable-dev12-dashboard-candidate-admission",
+  "loaded_runtime_modules_verified": 142,
+  "not_claimed": [
+    "Whole-AIB, full Windows coverage, performance, other Apps or Linux qualification.",
+    "F13/F7, fenced host drain, M13 or F17 M4/Close completion.",
+    "Human acceptance, real provider/model budget, real-state migration or service activation."
+  ],
+  "owner_approval": "2026-12-02 07:10 +08:00: candidate/pin/main admission after qualification",
+  "final_review": {
+    "agent_id": "c664465f-e376-4d36-9f00-699c612e48e5", "turn": 10, "result": "PASS",
+    "remaining_candidate_conditions": "Satisfied: full PM, final docs, paired receipt and parser correction independently checked.",
+    "path": "review/independent-equals-0852-a4c1/parser-review.xml",
+    "sha256": "16d98341c0868414c7d9b498582339258a78aaf2dba2a4d703287861867c52f6", "passed": 16
+  },
+  "postprocessor_fix": {
+    "behavior": "Accept pytest --option=value as well as --option value; reject duplicate mixed spellings, empty values and mismatched paths.",
+    "red": {"path": "evidence/reconciliation-equals-red.xml", "sha256": "10edcaa3bc36d80ddf206c32ad504d54b58c999e503ef1869400c1a24c940037", "failed": 3, "passed": 8},
+    "green": {"path": "evidence/reconciliation-equals-green.xml", "sha256": "f46c60a92a0a9c5bf9e13685a82babe753b8b311b4172389e803ead84a552edb", "passed": 93},
+    "reuse": "Only post-execution output_paths_match and its tests changed after full PM. Collection, execution, raw XML, inventory and all PM product/test bytes are unchanged; this is not a new PM run."
+  },
+  "package_files_verified": 174,
+  "preserved_failures": {
+    "installer_r1": {
+      "path": "evidence/install-dev12-r1.json",
+      "sha256": "88ca75d4b46ef12d2d4eefeaa3b3c54bbd77e0b315cf05ee232bf9c5472cd73a"
+    },
+    "resolution": "Install r1 included build-only setuptools with vendored metadata; fresh r2 omits only that build wheel. Runtime r1 lacked waitress; isolated test dependency added, complete r2 rerun passed. Wheel bytes and assertions unchanged.",
+    "runtime_r1": {
+      "error": 0,
+      "failure": 10,
+      "passed": 423,
+      "path": "evidence/runtime-dev12.xml",
+      "sha256": "d281378eb5c9494ec0a1c5a391f2cef28f9b4434fb73ef6be10dafe7d3458ce7",
+      "skipped": 2,
+      "tests": 435
+    }
+  },
+  "project_management_reconciliation": {
+    "path": "evidence/project-management-dev12.reconciliation.json",
+    "sha256": "739d3b4e51dd1f0ac926eb0ab5a56fd1355829f4956860e69fb65fa98b3513d4"
+  },
+  "runtime_identity_and_dependencies": {
+    "path": "evidence/runtime-dev12-r2.json",
+    "sha256": "500c0848d7b0b34bf139755ca9226bb74b09905a5a99525ae4d50dc462cbbc77"
+  },
+  "runtime_wheelhouse_lock": {
+    "path": "inputs/runtime-wheelhouse-lock.json",
+    "sha256": "14325dde451aa85ee55606203643a4589400bd9f2e6f4658fa9661eff1acf589"
+  },
+  "schema_version": 1,
+  "status": "bounded-candidate-admission-passed"
+}

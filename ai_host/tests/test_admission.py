@@ -79,8 +79,8 @@ print(json.dumps({key: record[key] for key in ('distribution', 'version', 'wheel
     record = json.loads(result.stdout)
 
     assert record['distribution'] == 'ai-base-runtime'
-    assert record['version'] == '0.1.1.dev11'
-    assert record['wheelSha256'] == 'a05cbd5d8fdabcd48f7ec5c106432370b1d461f0e080a11e0fad04a67a6f9931'
+    assert record['version'] == '0.1.1.dev12'
+    assert record['wheelSha256'] == 'c90b1a7d6332ebbb701ae7fe9fd03d574983596d14abbe9f8de3c34c7d3639b9'
 
 
 def test_shouldRejectTamperedRuntimeArtifact(tmp_path):

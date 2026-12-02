@@ -23,10 +23,15 @@ def junit_identity(nodeid: str) -> str:
 
 def output_paths_match(args, raw: Path, inventory: Path) -> bool:
     for option, expected in (("--junitxml", raw), ("--execution-inventory", inventory)):
-        if args.count(option) != 1:
-            return False
-        index = args.index(option) + 1
-        if index >= len(args) or Path(args[index]) != expected:
+        values = []
+        for index, value in enumerate(args):
+            if value == option:
+                if index + 1 >= len(args):
+                    return False
+                values.append(args[index + 1])
+            elif value.startswith(option + "="):
+                values.append(value[len(option) + 1:])
+        if len(values) != 1 or not values[0] or Path(values[0]) != expected:
             return False
     return True
 

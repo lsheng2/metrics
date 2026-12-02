@@ -2,10 +2,10 @@
 
 ## Now / Next / Blockers
 
-Now: Owner2026-12-02 06:37 requested F17 mainline integration and joint testing. F17 was already on main/origin-main atcb5f32c. Isolated lsheng2/f17-b2-integration joins B2 consumer7e4c151 without conflicts/new product edits; AIB remainse2cd252. Fresh source87PASS, source host23PASS, private host24PASS and installed business92PASS; F17 10/10 and bounded consumer3/3. Receipt:evidence/f17-b2-integration-20261202.json.
-Next: Obtain formal candidate/version and paired pin authorization, then qualify that immutable candidate before promoting the integrated B2 branch to mainline. The prior runtime433PASS/2xfail is reused only because all174 runtime payload files match; it is not a new run.
-Blockers: None for this bounded integration packet. Formal candidate/pin authorization, F17 M4/Close, F13/F7, fenced drain, other Apps, post-dev12 M13 and human acceptance remain separate.
-Assumptions: no mainline promotion without the new admitted pin/hash; no released wheel, old intent, F17, M13, KPI, 16-observation or real-state changes. Owned files: adapter/settings/tests, classification/tests, ledger/spec/current guide.
+Now: Approved immutable dev12/de8c007/c90b1a7d candidate passes offline installation, runtime433/2M13xfail, business92, host24, fullPM1029, installer37 and native4; independent30PASS. Paired receipt:evidence/dev12-candidate-admission-20261202.json. Evidence parser's valid equals-form rejection reproduced3FAIL, repaired with93PASS; raw PM evidence unchanged.
+Next: Qualified pin/F17+B2 is approved for main promotion; continue M13 and prepare the frozen F13/F7/drain slices. Final independent parser/docs/receipt review16PASS released the candidate conditions.
+Blockers: None for the bounded candidate/main admission. F13/F7 still need their concrete acceptance freeze; F17 M4/Close, other Apps, Linux, real data/services and human acceptance stay separate.
+Assumptions: mainline promotion preserves the exact candidate/hash and consumer inventory; released wheels, old intents, F17, KPI and real state remain unchanged. F13/F7 acceptance semantics are frozen before product edits.
 Checkpoint 1: approved 2026-12-01 (B2 baseline6f733774311529210e7899e3ecd88e13e4dc5df5, paired AIB979f190c239f449bd748caf02726e007377265a3; owner22:42 approved v4 and continuation). Earlier A1/A2 approval remainsbcc7c3f at19:55.
 Budget: eight B2 feature-oriented increments plus one joined qualification packet across owners; re-plan if exceeded. Feature list covers A1/A2 plus B2 consumer; this is not whole-change closure or release authority.
 - [x] DEV12.A1: fixed transport ceiling/original not_after; DEV12-1, task port, codec, settings and both runtime joins pass (dev12-a1.xml in session b61db720 files).
