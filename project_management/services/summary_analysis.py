@@ -2,6 +2,7 @@ from datetime import UTC, datetime
 import math
 import time
 
+from project_management.app.domain.capture_values import canonical_bytes
 from project_management.app.domain.summary_contracts import AnalysisCancellation, AnalysisError, AnalysisStep
 from project_management.app.domain.task_run_codec import cancellation_from_record, snapshot_from_record
 from project_management.app.domain.task_run_observations import execution_is_settled, submit_was_rejected
@@ -82,7 +83,10 @@ class SummaryAnalysisService:
             else:
                 snapshot = self.task_run_port.get(principal, attempt.request, snapshot.run_id)
             self.contract.validate_snapshot(attempt.request, snapshot)
-            self.archive.record_analysis_observation(*arguments, {'snapshot': snapshot})
+            observation = {'snapshot': snapshot}
+            recorded = self.archive.read_analysis_observations(*arguments)
+            if not recorded or canonical_bytes(recorded[-1]) != canonical_bytes(observation):
+                self.archive.record_analysis_observation(*arguments, observation)
             if snapshot.status in {'queued', 'running'}:
                 return AnalysisStep(snapshot.status, attempt_id, error_code=snapshot.error_code)
             if snapshot.dispatch.uncertainty == 'unknown':

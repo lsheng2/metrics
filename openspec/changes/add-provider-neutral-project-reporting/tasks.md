@@ -17,11 +17,11 @@ execution-handoff.md, sdk-intake-plan.md and the SDK020/C0/BASE appendices are s
 
 ## Now / Next / Blockers
 
-Now: AIB M13/D12 source is committed as cc42b7a. The final21-case proposal has1 PASS/20 XFAIL, zero errors and unchanged input hashes; each failure is attributed to missing behavior. Independent source-review findings are resolved. No Dashboard product code changed; compute_done reports0/7 features done.
-Next: implement SUMMARY-1 under the approved seven-milestone/three-wave budget; distinguish design defects from missing implementation and retain frozen assertions.
-Blockers: none for SUMMARY-1. Host drain/UI/final joined gates remain mandatory; publication and real-data migration remain separately controlled.
+Now: SUMMARY-1 has deadline-driven bounded waits and repeated-snapshot coalescing;44 focused checks pass and compute_done reports1/7. Frozen tests changed only by removing two xfail markers. AIB M13/D12 remains cc42b7a.
+Next: implement SUMMARY-2 durable historical settlement with original deadline/capture acceptance fences.
+Blockers: none for SUMMARY-2. Host drain/UI/final joined gates remain mandatory; publication and real-data migration remain separately controlled.
 Assumptions: Windows only; dev12 and Dashboard/F17 main remain immutable. No original deadline/archive-byte rewrite, real-data migration, real provider/model call or publication. One task ledger remains authoritative.
-Evidence: `D:\AIGC\m13-1202\evidence\summary-proposal-freeze-readiness.json` binds the21-case `summary-proposal-corrected-r2.*` inputs, results and failure attribution; `summary-proposal-compute-done.log` confirms0/7. Original13-case RED and20-case strict-xfail inputs/results remain preserved separately.
+Evidence: `D:\AIGC\m13-1202\evidence\summary-1-focused.xml` has44 PASS; `summary-1-done.log` confirms1/7. Frozen RED attribution remains in `summary-proposal-freeze-readiness.json` and `summary-proposal-corrected-r2.*`; original13/20-case evidence is unchanged.
 - [ ] SUMMARY.RECOVERY - Decouple deadline-bound observation from durable record limits; recover same-stage pending attempts with original-key queries and authoritative release proof. Include full journals and no-row races; coordinate with AIB and REVIEW.HOST.
 - [ ] SUMMARY.TRUST - Separate system-validated candidates, human adoption and deterministic facts; prevent unadopted narrative from advancing the trusted baseline, without relabelling historical accepted records.
 
@@ -31,7 +31,7 @@ Owner checkpoint1 approved. Execute in order, one acceptance ID and green commit
 per milestone. The design's sequence table defines each focused selector and the
 common isolated command; its seven-milestone budget covers three business waves.
 
-- [ ] SUMMARY-1 - Deadline-bound waiting; verify the design's SUMMARY-1 selectors.
+- [x] SUMMARY-1 - Deadline-bound waiting; verify the design's SUMMARY-1 selectors.
 - [ ] SUMMARY-2 - Durable historical settlement and acceptance fences; verify SUMMARY-2 selectors.
 - [ ] SUMMARY-3 - Missing lookup remains unknown; verify SUMMARY-3 selector.
 - [ ] SUMMARY-4 - Exclude unadopted narrative from model input; verify SUMMARY-4 selector.

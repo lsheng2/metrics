@@ -47,7 +47,6 @@ def worker_with_controlled_wait(environment, operation):
     return worker, waits
 
 
-@pytest.mark.xfail(reason='SUMMARY-1: pending acceptance-owner freeze')
 def test_waits_for_twenty_five_second_result_without_redispatch(tmp_path):
     environment = ManualRunEnvironment(tmp_path / 'archive', policy=RunPolicy(timeout_seconds=60))
     port = DelayedResultPort(environment.contract, environment.clock)
@@ -74,7 +73,6 @@ def test_waits_for_twenty_five_second_result_without_redispatch(tmp_path):
     assert completed.item_results[0].accepted_summary_id is not None
 
 
-@pytest.mark.xfail(reason='SUMMARY-1: pending acceptance-owner freeze')
 def test_never_terminal_observation_stops_at_original_deadline(tmp_path):
     environment = ManualRunEnvironment(tmp_path / 'archive', policy=RunPolicy(timeout_seconds=60))
     port = DelayedResultPort(environment.contract, environment.clock, succeeds_after=None)

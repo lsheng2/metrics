@@ -18,9 +18,10 @@ from project_management.services.project_runs import replace_item
 
 
 class ProjectRunWorker:
-    def __init__(self, run_service, *, monotonic=None, daily_preparation_service=None):
+    def __init__(self, run_service, *, monotonic=None, wait=None, daily_preparation_service=None):
         self.run_service = run_service
         self.monotonic = monotonic or time.monotonic
+        self.wait = wait or time.sleep
         self.daily_preparation_service = daily_preparation_service
 
     def execute(self, actor, project_id, stage_id, operation_id):
@@ -188,9 +189,27 @@ class ProjectRunWorker:
                                      cancel_phase)
 
     def _advance_attempt(self, actor, project_id, stage_id, operation, current_result, key_hash, cancel_phase):
-        _, policy, binding, _, _ = self.run_service.operation_request(actor, project_id, stage_id, operation.operation_id)
+        _, _, binding, _, _ = self.run_service.operation_request(actor, project_id, stage_id, operation.operation_id)
         step = None
-        for _ in range(policy.max_observations_per_attempt):
+        try:
+            attempt = self.run_service.archive.read_analysis_attempt(
+                actor, project_id, stage_id, current_result.attempt_id,
+            )
+        except AnalysisError as error:
+            return self._record_item(actor, project_id, stage_id, operation, key_hash,
+                                     ItemRunResult(key_hash, 'pending', current_result.attempt_id,
+                                                   error_code=error.code))
+        deadline = min(parse_instant(operation.deadline_at), attempt.request.deadline_at)
+        monotonic_deadline = self.monotonic() + max(0, (deadline - self.run_service.clock()).total_seconds())
+
+        def remaining():
+            return min((deadline - self.run_service.clock()).total_seconds(),
+                       monotonic_deadline - self.monotonic())
+
+        while remaining() > 0:
+            if self._cancel_requested(actor, project_id, stage_id, operation.operation_id):
+                return self._cancel_attempt(actor, project_id, stage_id, operation, key_hash,
+                                            current_result.attempt_id, cancel_phase)
             try:
                 step = self.run_service.analysis_service.advance(
                     actor,
@@ -206,6 +225,9 @@ class ProjectRunWorker:
                                                        error_code=error.code))
             if step.state not in {'queued', 'running'}:
                 break
+            seconds = remaining()
+            if seconds > 0:
+                self.wait(min(1, seconds))
         if step is None or step.state in {'queued', 'running'}:
             return self._record_item(actor, project_id, stage_id, operation, key_hash,
                                      ItemRunResult(key_hash, 'pending', current_result.attempt_id,

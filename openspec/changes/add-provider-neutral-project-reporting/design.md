@@ -4,12 +4,13 @@ Status: accepted direction; implementation is staged by tasks.md.
 
 ## Proposed F13/F7 Acceptance Packet
 
-Status: proposed, not frozen and not implemented. The new `feature_list.json`
+Status: owner-frozen at715e80d on2026-12-02; implementation proceeds one ID at a time.
+The `feature_list.json`
 covers only the reopened SUMMARY.RECOVERY/TRUST business slice, not all historical
-reporting delivery or host/deployment acceptance. Owner checkpoint1 is still required.
-Docs impact for this proposal-only packet: none. Current user/architecture guides
-continue to describe the unchanged product; implementation must update the
-affected trust, recovery and operations guides before claiming delivery.
+reporting delivery or host/deployment acceptance. Checkpoint1 is recorded in tasks.
+Docs impact: architecture/user/operations. Current behavior is synchronized in
+`openspec/docs/current-baseline/project-reporting.md` as each increment completes;
+unimplemented trust/recovery behavior below remains a target, not a delivery claim.
 `SUMMARY-1..7` map to 21 executable cases in the three `test_summary_*_proposal.py`
 files. They use the actual worker/service and native Git journal; only runtime
 execution and the worker's business clock are controlled external boundaries.
@@ -47,7 +48,7 @@ never retrospectively human-adopted. Latest candidate revision and latest adopte
 baseline identity are distinct concurrency inputs. A later unadopted candidate
 must not erase the last adopted baseline or make a valid CAS impossible.
 
-Proposed decision SUMMARY-D1 requires owner approval: replace only old assertions
+Owner-approved decision SUMMARY-D1: replace only old assertions
 that equate automatic candidate acceptance with a trusted baseline, and their
 directly dependent fixtures. For example, the unadopted first candidate in
 `test_shouldAdvanceAcceptedRevisionAndReadItInReport` may no longer be the next
@@ -87,6 +88,22 @@ commit that milestone with the tasks state. Run the whole acceptance packet and
 | Trust/adoption/history | SUMMARY-5 | `test_summary_trust_proposal.py -k adoption_selects_trusted_baseline` |
 | Trust/adoption/history | SUMMARY-6 | `test_summary_trust_proposal.py -k adoption_rejects_stale_revision_or_content` |
 | Trust/adoption/history | SUMMARY-7 | `test_summary_legacy_proposal.py` |
+
+### Frozen RED Attribution
+
+The21-case frozen run had1 historical-replay PASS and20 expected failures.
+Its tracebacks, rather than the xfail labels, determine the attribution:
+
+| Cases | Root cause | Classification |
+| --- | --- | --- |
+| 2 waiting cases | Worker lacks the proposed wait boundary; existing count-bounded busy loop was also reproduced before the proposal. | Design defect plus missing implementation, not a reason to weaken the deadline oracle. |
+| 7 journal/fence cases | Service writes every observation into the16/17-slot append-only journal and has no separate terminal settlement. | Design coupling; ordinary and historical recovery must be addressed separately. |
+| 4 unadopted narrative cases | Automatic candidate acceptance becomes the next baseline. | Trust-boundary design defect, not general semantic hallucination detection. |
+| 6 adoption and1 trust-read case | Proposed adoption/read APIs do not exist. | Missing approved implementation; downstream assertions remain unexecuted until these APIs exist. |
+
+Two non-discriminating test designs (32 waits could pass; capture rejection hid a
+missing caller-CAS check) and immutable-fixture setup defects were corrected before
+owner freeze. No frozen assertion is changed to obtain GREEN.
 
 2026-11-11 AI接入由[MDB-2](../embed-ai-base-runtime-in-process/design.md)取代：AI Base作为`ai-base-runtime`
 在Metrics进程内运行，W4.REPLAN/W5经project_management同步task-run端口与`ai_profiles`精确`id@version`调用；
