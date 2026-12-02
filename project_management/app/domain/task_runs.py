@@ -110,7 +110,7 @@ class TaskRunPort(Protocol):
     def admission_metadata(self) -> TaskRunAdmissionMetadata:
         ...
 
-    def start(self, principal: TaskPrincipal, request: 'TaskRunRequest'):
+    def start(self, principal: TaskPrincipal, request: 'TaskRunRequest', *, timeout=None):
         ...
 
     def lookup(self, principal: TaskPrincipal, request: 'TaskRunRequest', *, timeout=None):
@@ -119,7 +119,7 @@ class TaskRunPort(Protocol):
     def get(self, principal: TaskPrincipal, request: 'TaskRunRequest', run_id: str, *, timeout=None):
         ...
 
-    def result(self, principal: TaskPrincipal, request: 'TaskRunRequest', run_id: str):
+    def result(self, principal: TaskPrincipal, request: 'TaskRunRequest', run_id: str, *, timeout=None):
         ...
 
     def cancel(self, principal: TaskPrincipal, run_id: str, *, timeout=None):

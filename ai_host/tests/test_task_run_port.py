@@ -32,6 +32,22 @@ def port(facade):
     return RuntimeTaskRunPort(facade, admission_metadata=ADMISSION)
 
 
+@pytest.mark.parametrize('method', ['start', 'result'])
+@pytest.mark.parametrize('timeout', [0.25, 300])
+def test_observation_timeout_is_bounded_without_changing_execution_identity(method, timeout):
+    task = request()
+    facade = RecordingFacade(snapshot(task) if method == 'start' else result(task))
+    runtime_port = port(facade)
+    arguments = (PRINCIPAL, task) if method == 'start' else (PRINCIPAL, task, 'run-fixed')
+    getattr(runtime_port, method)(*arguments, timeout=timeout)
+    assert facade.calls[0][-1] == min(30, timeout)
+    if method == 'start':
+        submitted = facade.calls[0][2]
+        assert submitted.timeout_seconds == 600
+        assert submitted.not_after == task.deadline_at
+        assert submitted.client_run_key == task.client_run_key
+
+
 def request():
     value = {'source': 'synthetic input'}
     return TaskRunRequest(

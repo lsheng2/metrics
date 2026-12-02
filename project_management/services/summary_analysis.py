@@ -71,32 +71,54 @@ class SummaryAnalysisService:
                 raise
             self.archive._record_analysis_settlement(*arguments, observation, self.contract)
 
-    def advance(self, actor, project_id, stage_id, attempt_id, *, principal, cancel_requested=None):
+    def advance(self, actor, project_id, stage_id, attempt_id, *, principal, cancel_requested=None,
+                observation_budget=None):
+        if observation_budget is None:
+            observation_deadline = time.monotonic() + 30
+            observation_budget = lambda: observation_deadline - time.monotonic()
+
+        def remaining():
+            seconds = observation_budget()
+            if type(seconds) not in (int, float) or not math.isfinite(seconds):
+                raise AnalysisError('ANALYSIS_INVALID')
+            if seconds <= 0:
+                raise TaskRunError('RUN_UNAVAILABLE', runtime_code='runtime_call_timeout', retry='observe')
+            return seconds
+
+        def call(method, *args):
+            if cancel_requested is not None and cancel_requested():
+                raise AnalysisError('ANALYSIS_CANCELED')
+            return method(*args, timeout=remaining())
+
         arguments = (actor, project_id, stage_id, attempt_id)
         attempt = self._attempt(arguments, principal)
-        if attempt.cancel_requested:
-            canceled = self.cancel(*arguments, principal=principal)
-            return AnalysisStep(canceled.state, attempt_id, error_code=canceled.error_code)
-        if not attempt.dispatched and attempt.request.deadline_at <= self.clock():
-            raise AnalysisError('ANALYSIS_DEADLINE_EXPIRED')
         snapshot, _ = self._observations(arguments, attempt)
         operation = 'observe'
         try:
+            if attempt.cancel_requested:
+                canceled = self.cancel(
+                    *arguments, principal=principal, timeout_seconds=min(10, remaining()),
+                    observation_budget=observation_budget,
+                )
+                return AnalysisStep(canceled.state, attempt_id, error_code=canceled.error_code)
+            if not attempt.dispatched and attempt.request.deadline_at <= self.clock():
+                raise AnalysisError('ANALYSIS_DEADLINE_EXPIRED')
+            remaining()
             if not attempt.dispatched:
                 claimed = self.archive.claim_analysis_dispatch(*arguments, cancel_requested=cancel_requested)
                 operation = 'submit' if claimed else 'observe'
             if snapshot is None:
                 if operation == 'submit':
-                    snapshot = self.task_run_port.start(principal, attempt.request)
+                    snapshot = call(self.task_run_port.start, principal, attempt.request)
                 else:
-                    snapshot = self.task_run_port.lookup(principal, attempt.request)
+                    snapshot = call(self.task_run_port.lookup, principal, attempt.request)
                     if snapshot is None:
                         self._record_observation(
                             arguments, {'state': 'unknown', 'operation': 'lookup'},
                         )
                         return AnalysisStep('unknown', attempt_id)
             else:
-                snapshot = self.task_run_port.get(principal, attempt.request, snapshot.run_id)
+                snapshot = call(self.task_run_port.get, principal, attempt.request, snapshot.run_id)
             self.contract.validate_snapshot(attempt.request, snapshot)
             self._record_observation(arguments, {'snapshot': snapshot})
             if snapshot.status in {'queued', 'running'}:
@@ -108,8 +130,11 @@ class SummaryAnalysisService:
             if attempt.request.deadline_at <= self.clock():
                 raise AnalysisError('ANALYSIS_DEADLINE_EXPIRED')
             operation = 'result'
-            result = self.task_run_port.result(principal, attempt.request, snapshot.run_id)
+            result = call(self.task_run_port.result, principal, attempt.request, snapshot.run_id)
             self.contract.validate_result(attempt.prepared, attempt.request, snapshot, result)
+            remaining()
+            if attempt.request.deadline_at <= self.clock():
+                raise AnalysisError('ANALYSIS_DEADLINE_EXPIRED')
             accepted = self.archive.accept_analysis(
                 *arguments, snapshot, result, self.contract, cancel_requested=cancel_requested,
             )
@@ -127,7 +152,8 @@ class SummaryAnalysisService:
             })
             return AnalysisStep(state, attempt_id, error_code=code)
 
-    def cancel(self, actor, project_id, stage_id, attempt_id, *, principal, timeout_seconds=10):
+    def cancel(self, actor, project_id, stage_id, attempt_id, *, principal, timeout_seconds=10,
+               observation_budget=None):
         if (type(timeout_seconds) not in (int, float)
                 or not math.isfinite(timeout_seconds) or timeout_seconds <= 0):
             raise AnalysisError('ANALYSIS_INVALID')
@@ -135,6 +161,8 @@ class SummaryAnalysisService:
 
         def call(method, *args):
             remaining = deadline - time.monotonic()
+            if observation_budget is not None:
+                remaining = min(remaining, observation_budget())
             if remaining <= 0:
                 raise TaskRunError('RUN_UNAVAILABLE', runtime_code='runtime_call_timeout', retry='observe')
             return method(*args, timeout=remaining)

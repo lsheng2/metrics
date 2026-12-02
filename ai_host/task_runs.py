@@ -1,3 +1,5 @@
+import math
+
 from ai_base_runtime import (
     RuntimeBusy, RuntimeCallTimeout, RuntimeFault, RuntimeNotRunning,
     RuntimeStartTimeout,
@@ -145,6 +147,11 @@ class RuntimeTaskRunPort:
         return self._admission_metadata
 
     def _call(self, method, principal, argument, *, timeout=CALL_TIMEOUT_SECONDS):
+        if timeout is None:
+            timeout = CALL_TIMEOUT_SECONDS
+        if type(timeout) not in (int, float) or not math.isfinite(timeout) or timeout <= 0:
+            raise _invalid()
+        timeout = min(CALL_TIMEOUT_SECONDS, timeout)
         try:
             return method(_principal(principal), argument, timeout=timeout)
         except RuntimeFault as error:
@@ -155,9 +162,9 @@ class RuntimeTaskRunPort:
                 code = 'RUN_UNAVAILABLE'
             raise TaskRunError(code, runtime_code=error.code, retry=error.retry) from None
 
-    def start(self, principal, request):
+    def start(self, principal, request, *, timeout=CALL_TIMEOUT_SECONDS):
         submitted = _request(request)
-        return _snapshot(request, self._call(self._task_runs.start, principal, submitted))
+        return _snapshot(request, self._call(self._task_runs.start, principal, submitted, timeout=timeout))
 
     def lookup(self, principal, request, *, timeout=CALL_TIMEOUT_SECONDS):
         value = self._call(self._task_runs.lookup, principal, _request(request), timeout=timeout)
@@ -166,8 +173,8 @@ class RuntimeTaskRunPort:
     def get(self, principal, request, run_id, *, timeout=CALL_TIMEOUT_SECONDS):
         return _snapshot(request, self._call(self._task_runs.get, principal, run_id, timeout=timeout), run_id)
 
-    def result(self, principal, request, run_id):
-        return _result(request, self._call(self._task_runs.result, principal, run_id), run_id)
+    def result(self, principal, request, run_id, *, timeout=CALL_TIMEOUT_SECONDS):
+        return _result(request, self._call(self._task_runs.result, principal, run_id, timeout=timeout), run_id)
 
     def cancel(self, principal, run_id, *, timeout=CALL_TIMEOUT_SECONDS):
         value = self._call(self._task_runs.cancel, principal, run_id, timeout=timeout)

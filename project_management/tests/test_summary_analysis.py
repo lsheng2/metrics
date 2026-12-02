@@ -67,7 +67,8 @@ class RecordingPort:
         self.calls.append((method, args))
         return self.handler(method, *args)
 
-    def start(self, principal, request):
+    def start(self, principal, request, *, timeout=None):
+        self.timeouts.append(timeout)
         return self._call('start', principal, request)
 
     def lookup(self, principal, request, *, timeout=None):
@@ -78,7 +79,8 @@ class RecordingPort:
         self.timeouts.append(timeout)
         return self._call('get', principal, request, run_id)
 
-    def result(self, principal, request, run_id):
+    def result(self, principal, request, run_id, *, timeout=None):
+        self.timeouts.append(timeout)
         return self._call('result', principal, request, run_id)
 
     def cancel(self, principal, run_id, *, timeout=None):

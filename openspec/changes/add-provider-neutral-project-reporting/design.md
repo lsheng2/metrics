@@ -36,6 +36,17 @@ an absolute monotonic budget, recalculated before each blocking I/O and bounded
 by the existing call ceiling. Supplemental slow-I/O, adopted-replay and adoption
 interleaving checks do not replace or amend the frozen21 acceptance cases.
 
+R3 uses a remaining-budget callable closing over the worker's absolute monotonic
+deadline and original wall-clock deadline, so injected clocks share the same
+budget origin. It is not persisted in TaskRunRequest. Every runtime I/O receives
+the freshly remaining timeout; the host clamps it to30 seconds. Standalone
+recovery gets one30-second observation window, independently of the already
+expired execution deadline, preserving late terminal settlement. Existing cancel
+control remains at most10 seconds. Result return also rechecks both budgets.
+This is bounded external waiting, not a hard-real-time guarantee for local Git
+bookkeeping. `review-r3-red.xml` reproduces the31-second return for a5-second
+task; `review-r3-result-fence-red.xml` covers expiry exactly at result return.
+
 Status: owner-frozen at715e80d on2026-12-02; implementation proceeds one ID at a time.
 The `feature_list.json`
 covers only the reopened SUMMARY.RECOVERY/TRUST business slice, not all historical

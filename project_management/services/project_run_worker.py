@@ -218,6 +218,7 @@ class ProjectRunWorker:
                     current_result.attempt_id,
                     principal=self._analysis_principal(binding),
                     cancel_requested=lambda: self._cancel_requested(actor, project_id, stage_id, operation.operation_id),
+                    observation_budget=remaining,
                 )
             except AnalysisError as error:
                 return self._record_item(actor, project_id, stage_id, operation, key_hash,

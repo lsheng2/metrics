@@ -33,8 +33,8 @@ class TypedTaskRunPort:
             runtime_version='0.1.0-test',
         )
 
-    def start(self, principal, request):
-        self._record('start', principal, request)
+    def start(self, principal, request, *, timeout=None):
+        self._record('start', principal, request, timeout=timeout)
         if self.snapshot_mode == 'unknown':
             snapshot = self._snapshot(
                 request,
@@ -60,8 +60,8 @@ class TypedTaskRunPort:
             self.snapshots[request.client_run_key] = snapshot
         return snapshot
 
-    def result(self, principal, request, run_id):
-        self._record('result', principal, request, run_id)
+    def result(self, principal, request, run_id, *, timeout=None):
+        self._record('result', principal, request, run_id, timeout=timeout)
         if self.on_result is not None:
             callback = self.on_result
             self.on_result = None
