@@ -15,10 +15,11 @@ from project_management.app.domain.task_run_codec import cancellation_from_recor
 from project_management.app.domain.task_run_observations import execution_is_settled
 from project_management.services.summary_journal_reads import SummaryJournalReads, complete_source, validate_principal
 from project_management.services.summary_material import verified_accepted_material
+from project_management.services.summary_adoption import SummaryAdoptions
 from project_management.storage.admission import admit, finalize_growth
 
 
-class SummaryJournal(SummaryJournalReads):
+class SummaryJournal(SummaryAdoptions, SummaryJournalReads):
     @contextmanager
     def _analysis_repository(self, actor, project_id, stage_id, *, observation=False):
         access = self._stage_for_read if observation else self._stage_for_write
@@ -49,8 +50,9 @@ class SummaryJournal(SummaryJournalReads):
                     start = next(index for index, row in enumerate(chain) if row.capture_id == accepted.target_capture_id)
                     if all(complete_source(snapshot) for snapshot in snapshots[start:]):
                         return AnalysisPreparation('no_work', accepted=accepted)
+            baseline = self._trusted_analysis_baseline(repository, source_key, material)
             prepared = build_analysis_input(project_id, repository.stage, source_key, chain, snapshots,
-                                            contract.profile_ref,
+                                            contract.profile_ref, baseline,
                                             expected_revision=accepted.revision if accepted else 0)
             contract.validate_input(decode_json(prepared.input_content.encode('utf-8')))
             attempt_id = str(uuid.uuid5(uuid.UUID(stage_id), prepared.input_hash))
@@ -186,8 +188,9 @@ class SummaryJournal(SummaryJournalReads):
             existing = material[-1].summary if material else None
             if attempt.prepared.expected_revision != (existing.revision if existing else 0):
                 raise AnalysisError('ANALYSIS_ACCEPTANCE_CONFLICT')
+            baseline = self._trusted_analysis_baseline(repository, attempt.source_key, material)
             rebuilt = build_analysis_input(project_id, repository.stage, attempt.source_key, chain, sources,
-                                           contract.profile_ref,
+                                           contract.profile_ref, baseline,
                                            expected_revision=existing.revision if existing else 0)
             if rebuilt != attempt.prepared:
                 raise AnalysisError('ANALYSIS_ACCEPTANCE_CONFLICT')

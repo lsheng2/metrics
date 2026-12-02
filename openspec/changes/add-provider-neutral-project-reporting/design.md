@@ -91,6 +91,18 @@ never retrospectively human-adopted. Latest candidate revision and latest adopte
 baseline identity are distinct concurrency inputs. A later unadopted candidate
 must not erase the last adopted baseline or make a valid CAS impossible.
 
+The append-only record lives at `analysis_adoptions/<source-key-hash>/<revision>.json`
+under existing Git admission/quota/locking. It binds the authenticated owner,
+project/stage, original attempt, candidate id/revision/content digest, capture/source
+hash and profile digest, with an aware server timestamp. Exact replay validates
+owner and the supplied revision/digest before considering the old record. New
+adoption requires the latest candidate and current complete capture; active
+capture or concurrent prepare/accept retains the existing `ARCHIVE_BUSY` outcome.
+Historical verification uses the record's original baseline, not today's adoption.
+Supplemental native-storage barrier tests hold the real write fence during both
+prepare and accept, reject competing adoption without writes, then retry after
+release and replay the original acceptance without changing its bytes.
+
 Owner-approved decision SUMMARY-D1: replace only old assertions
 that equate automatic candidate acceptance with a trusted baseline, and their
 directly dependent fixtures. For example, the unadopted first candidate in

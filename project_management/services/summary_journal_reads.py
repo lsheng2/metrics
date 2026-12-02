@@ -198,8 +198,8 @@ class SummaryJournalReads:
     def read_analysis_trust(self, actor, project_id, stage_id, summary_id):
         repository = self._read_repository(actor, project_id, stage_id)
         with repository.open_read_view() as view:
-            self._verified_summary_by_id(view, summary_id)
-            return 'system_validated'
+            item, _ = self._verified_summary_by_id(view, summary_id)
+            return 'human_adopted' if self._analysis_is_adopted(view, item) else 'system_validated'
 
     def read_analysis_observations(self, actor, project_id, stage_id, attempt_id):
         repository = self._read_repository(actor, project_id, stage_id)

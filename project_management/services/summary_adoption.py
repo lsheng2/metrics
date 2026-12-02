@@ -1,0 +1,81 @@
+from datetime import UTC, datetime
+import uuid
+
+from project_management.app.domain.capture_values import canonical_bytes, content_hash
+from project_management.app.domain.captures import ArchiveError
+from project_management.app.domain.summary_contracts import AnalysisError
+
+
+class SummaryAdoptions:
+    def _adoption_path(self, item):
+        return f'analysis_adoptions/{content_hash(item.attempt.source_key)}/{item.summary.revision:08d}.json'
+
+    def _adoption_binding(self, repository, item):
+        summary = item.summary
+        return {
+            'project_id': repository.project.id, 'stage_id': repository.stage.id,
+            'owner_subject': repository.owner_subject,
+            'source_key_hash': content_hash(item.attempt.source_key),
+            'summary_id': summary.summary_id, 'revision': summary.revision,
+            'candidate_sha256': content_hash(summary.candidate),
+            'target_capture_id': summary.target_capture_id, 'source_hash': summary.source_hash,
+            'profile_definition_sha256': summary.profile_definition_hash,
+        }
+
+    def _validate_adoption(self, repository, item, path):
+        record = self._analysis_envelope(repository, path, 'adopted')
+        try:
+            binding = dict(record['payload'])
+            adopted_at = datetime.fromisoformat(binding.pop('adopted_at'))
+            if (record['attempt_id'] != item.attempt.attempt_id or adopted_at.utcoffset() is None
+                    or canonical_bytes(binding) != canonical_bytes(self._adoption_binding(repository, item))):
+                raise ValueError
+        except (KeyError, TypeError, ValueError):
+            raise AnalysisError('ANALYSIS_INVALID') from None
+
+    def _analysis_is_adopted(self, repository, item):
+        path = self._adoption_path(item)
+        if path not in repository.list_files(path):
+            return False
+        self._validate_adoption(repository, item, path)
+        return True
+
+    def _trusted_analysis_baseline(self, repository, source_key, material):
+        items = {self._adoption_path(item): item for item in material}
+        adopted = []
+        for path in repository.list_files(f'analysis_adoptions/{content_hash(source_key)}'):
+            if path not in items:
+                raise AnalysisError('ANALYSIS_INVALID')
+            item = items[path]
+            self._validate_adoption(repository, item, path)
+            adopted.append(item.summary)
+        return max(adopted, key=lambda summary: summary.revision) if adopted else None
+
+    def adopt_analysis(self, actor, project_id, stage_id, summary_id, *,
+                       expected_revision, expected_content_sha256):
+        with self._analysis_repository(actor, project_id, stage_id, observation=True) as repository:
+            with repository.open_read_view() as view:
+                item, _ = self._verified_summary_by_id(view, summary_id)
+                summary = item.summary
+                if (type(expected_revision) is not int or expected_revision != summary.revision
+                        or expected_content_sha256 != content_hash(summary.candidate)):
+                    raise AnalysisError('ANALYSIS_ACCEPTANCE_CONFLICT')
+                if self._analysis_is_adopted(view, item):
+                    return
+                self._stage_for_write(actor, project_id, stage_id)
+                if (repository.runtime / 'active-capture.json').exists():
+                    raise ArchiveError('ARCHIVE_BUSY')
+                try:
+                    chain, _ = self._analysis_source(view, item.attempt.source_key)
+                except AnalysisError:
+                    raise AnalysisError('ANALYSIS_ACCEPTANCE_CONFLICT') from None
+                if (len(self._analysis_accepted_paths(view, item.attempt.source_key)) != summary.revision
+                        or chain[-1].capture_id != summary.target_capture_id
+                        or chain[-1].source_hash != summary.source_hash):
+                    raise AnalysisError('ANALYSIS_ACCEPTANCE_CONFLICT')
+                payload = self._adoption_binding(view, item)
+                payload['adopted_at'] = datetime.now(UTC).isoformat()
+            envelope = self._analysis_event(item.attempt.attempt_id, 'adopted', payload)
+            record_id = str(uuid.uuid5(uuid.UUID(summary.summary_id), 'adopted'))
+            self._commit_analysis_event(repository, record_id, 'analysis_adoptions',
+                                        self._adoption_path(item), envelope)

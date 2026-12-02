@@ -93,9 +93,13 @@ Jira响应与模型输出均为明确的合成内容。首日三次派发产生�
 应用负责范围、采集、原文历史、累计delta、候选校验和报告；AI Base负责受控AI计算。
 未变化且摘要有效时不调用模型。候选通过系统校验不等于人工采纳：
 未采纳叙述不会成为下一次模型输入的可信基线；候选revision仍独立递增并用于CAS。
-`read_analysis_trust`验证持久候选后返回`system_validated`，不相信模型自报的可信度。
+`read_analysis_trust`验证持久候选及独立采纳记录后返回`system_validated`或`human_adopted`，
+不相信模型自报的可信度。`adopt_analysis`要求当前owner、candidate revision/content hash
+以及当前capture一致，向原Git归档追加采纳记录，不改写候选；已认证的精确旧采纳重放不写入，
+也不会把最新可信基线回退到旧候选。新写入与prepare/accept共用stage写锁，竞争返回已有的
+`ARCHIVE_BUSY`。较新的未采纳候选仍推进候选CAS，但不替换最后人工采纳的基线。
 历史请求按其原始基线重建、验证与重放，不改写历史字节，也不追认为人工采纳。
-人工采纳的写入和用户操作仍在后续里程碑，不属于当前候选隔离增量的完成范围。
+人工采纳的用户界面、标签和完整操作验收仍未交付；服务接口通过不等于用户流程已闭环。
 Profile定义与校验器由共享的`project_management.profiles`能力管理，公开入口为
 `app/api/ai_profiles.py`。历史读取按持久化的ID、version、definition hash和
 output-schema hash选择不可变定义，不能用当前版本替代。当前打包支持summary v3、
@@ -703,7 +707,8 @@ UI、worker 和 CLI 复用 ProviderAccessService，不直连 Jira 数据库，�
 Git归档、锁和空间占用配额，不另建一份attempt数据库。
 
 当前切片支持首次完整输入、100版本/64证据/65536字节以内的累计delta与无变化复用。
-累计输入从最后已接受摘要到目标采集保留中间版本，新增后删除或变更后恢复也不丢失；
+累计输入从最后人工采纳摘要到目标采集保留中间版本；没有采纳时从完整来源链开始，
+新增后删除或变更后恢复也不丢失；
 接受版本递增，报告读取重新核验同一输入与前序接受记录。原始source hash不包含coverage，
 所以每个保留版本都须另查完整性；partial/access-lost或中间A→B→A不能算无变化。
 超长/超限多版本/未支持附件与依赖不会静默裁剪；完整索引、导入及大输入仍属后续W4/W5工作。

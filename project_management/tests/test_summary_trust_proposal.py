@@ -74,7 +74,6 @@ def test_unadopted_narrative_never_becomes_trusted_baseline(scenario, narrative)
             assert second.revision == candidate.revision + 1
 
 
-@pytest.mark.xfail(reason='SUMMARY-5: pending acceptance-owner freeze')
 def test_adoption_selects_trusted_baseline_without_rewriting_candidate(scenario):
     with scenario.archive_service() as (root, archive):
         key = scenario.capture_source(archive)

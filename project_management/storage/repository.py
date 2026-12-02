@@ -24,7 +24,10 @@ from project_management.storage.paths import (
 
 
 BRANCH = 'main'
-NAMESPACES = {'captures', 'bootstrap', 'source_resolution', 'analysis_attempts', 'accepted_summaries', 'report_publications'}
+NAMESPACES = {
+    'captures', 'bootstrap', 'source_resolution', 'analysis_attempts', 'accepted_summaries',
+    'analysis_adoptions', 'report_publications',
+}
 REPORT_PUBLICATION_FILES = {'snapshot.json', 'template.json', 'edits.json', 'report.html', 'report.txt', 'manifest.json'}
 
 
@@ -266,7 +269,7 @@ class CaptureArchiveRepository(StageRepository):
             raise ArchiveError('ARCHIVE_MANIFEST_INVALID')
         if namespace == 'source_resolution' and (record_id != 'first' or set(files) != {'source_resolution/first.json'}):
             raise ArchiveError('UNSAFE_PATH')
-        if namespace in {'analysis_attempts', 'accepted_summaries'}:
+        if namespace in {'analysis_attempts', 'accepted_summaries', 'analysis_adoptions'}:
             validate_uuid(record_id)
         if namespace == 'report_publications':
             validate_uuid(record_id)
@@ -291,7 +294,7 @@ class CaptureArchiveRepository(StageRepository):
                 )
                 if not valid:
                     raise ArchiveError('UNSAFE_PATH')
-            if namespace == 'accepted_summaries' and not (
+            if namespace in {'accepted_summaries', 'analysis_adoptions'} and not (
                 len(parts) == 3 and re.fullmatch('[a-f0-9]{64}', parts[1])
                 and re.fullmatch('[0-9]{8}\\.json', parts[2]) and int(parts[2][:8]) > 0
             ):

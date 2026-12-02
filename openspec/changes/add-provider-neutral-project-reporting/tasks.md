@@ -12,11 +12,11 @@ execution-handoff.md, sdk-intake-plan.md and the SDK020/C0/BASE appendices are s
 
 ## Now / Next / Blockers
 
-Now: SUMMARY-4/R1/R2 committed5da054f. R3 passes86 strict focused checks including all9 frozen recovery cases and2 installed-runtime business joins; the boundary gate has1350 files,62 existing violations,zero new. This is not F13/F7 closure.
-Next: implement SUMMARY-5 append-only adoption, then SUMMARY-6/7 with adopted-replay and interleaving checks; obtain independent delta review.
-Blockers: none for SUMMARY-5. Host drain/UI/final joined gates remain mandatory. Configuration authorizations expire2026-12-09; no source-edge exceptions were added.
+Now: SUMMARY-4/R1/R2 committed5da054f and R3 committedd0c4950. SUMMARY-5 passes16 strict checks: durable adoption, independent candidate/trusted-baseline progression, authorized replay and actual prepare/accept lock contention. This is not F13/F7 closure.
+Next: verify SUMMARY-6 negative cases and SUMMARY-7 immutable history, removing only their passing markers; then fresh whole-packet regression and independent review.
+Blockers: none for SUMMARY-6. Host drain/UI/final joined gates remain mandatory. Configuration authorizations expire2026-12-09; no source-edge exceptions were added.
 Assumptions: Windows only; dev12 and Dashboard/F17 main remain immutable. No original deadline/archive-byte rewrite, real-data migration, real provider/model call or publication. One task ledger remains authoritative.
-Evidence: `D:\AIGC\m13-1202\evidence\review-r3-focused.xml` has86 PASS and `review-r3-runtime-join.xml` has2 PASS; REDs preserve slow-I/O/expiry failures. `summary-4-reviewed-focused.xml` has35 PASS. Frozen assertions are unchanged; SUMMARY-7's remaining marker is removed only at its verified milestone.
+Evidence: `D:\AIGC\m13-1202\evidence\summary-5-focused.xml` has16 PASS; original SUMMARY-5 RED remains in the frozen proposal/review receipts. R3 waiting/settlement code is unchanged; reuse its86-case receipt until final joined acceptance. Frozen assertions remain unchanged.
 - [ ] SUMMARY.RECOVERY - Decouple deadline-bound observation from durable record limits; recover same-stage pending attempts with original-key queries and authoritative release proof. Include full journals and no-row races; coordinate with AIB and REVIEW.HOST.
 - [ ] SUMMARY.TRUST - Separate system-validated candidates, human adoption and deterministic facts; prevent unadopted narrative from advancing the trusted baseline, without relabelling historical accepted records.
 
@@ -31,7 +31,7 @@ common isolated command; its seven-milestone budget covers three business waves.
 - [x] SUMMARY-3 - Missing lookup remains unknown; verify SUMMARY-3 selector.
 - [x] SUMMARY-4 - Exclude unadopted narrative; reviewed exact-contract selection and ownership gates pass.
 - [x] REVIEW-R3 - Repair SUMMARY-1 blocking I/O budgets; original requests and cancellation ceilings preserved.
-- [ ] SUMMARY-5 - Append-only adoption and independent candidate progression; verify SUMMARY-5 selector.
+- [x] SUMMARY-5 - Append-only adoption and independent candidate progression;16 strict checks including supplemental guards pass.
 - [ ] SUMMARY-6 - Owner, capture, content and caller-CAS adoption fences; verify SUMMARY-6 selector.
 - [ ] SUMMARY-7 - Immutable historical replay without retrospective trust; verify SUMMARY-7 file.
 
