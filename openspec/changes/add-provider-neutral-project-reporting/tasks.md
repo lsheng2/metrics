@@ -17,11 +17,11 @@ execution-handoff.md, sdk-intake-plan.md and the SDK020/C0/BASE appendices are s
 
 ## Now / Next / Blockers
 
-Now: SUMMARY-1 is committed f9aab53; SUMMARY-2 has durable terminal settlement, exact path admission and batched historical reads. Its25 focused checks and21 consumer checks pass; frozen assertions remain unchanged. AIB M13/D12 remains cc42b7a.
-Next: implement SUMMARY-3 without converting absent lookup or unproven execution into released risk.
-Blockers: none for SUMMARY-3. Host drain/UI/final joined gates remain mandatory; publication and real-data migration remain separately controlled.
+Now: SUMMARY-1/2 committed f9aab53/3ff4a23. SUMMARY-3 preserves full uncertain journals without new writes/dispatch;26 strict focused checks and32 probe checks pass. Frozen assertions remain unchanged; service recovery is not end-to-end F13 closure.
+Next: implement SUMMARY-4 by separating candidate revision from trusted baseline; inventory SUMMARY-D1 test amendments before changing old automatic-baseline assertions.
+Blockers: none for SUMMARY-4. Host drain/UI/final joined gates remain mandatory; publication and real-data migration remain separately controlled.
 Assumptions: Windows only; dev12 and Dashboard/F17 main remain immutable. No original deadline/archive-byte rewrite, real-data migration, real provider/model call or publication. One task ledger remains authoritative.
-Evidence: `D:\AIGC\m13-1202\evidence\summary-2-focused.xml` has25 PASS and `summary-2-consumers-probe.xml` has21 PASS. The6-failure first probe is retained; attribution is in design. AIB's2 class-C negative-fixture defects are isolated in `formal-lane-negative-diagnosis.json`, without changing their assertions.
+Evidence: `D:\AIGC\m13-1202\evidence\summary-3-red.xml` preserves both failing uncertainty subcases; `summary-3-focused.xml` has26 PASS and `summary-3-green-probe.xml` has32 PASS. SUMMARY-2 terminal branches are unchanged; their25-case evidence is reused until final fresh joined acceptance.
 - [ ] SUMMARY.RECOVERY - Decouple deadline-bound observation from durable record limits; recover same-stage pending attempts with original-key queries and authoritative release proof. Include full journals and no-row races; coordinate with AIB and REVIEW.HOST.
 - [ ] SUMMARY.TRUST - Separate system-validated candidates, human adoption and deterministic facts; prevent unadopted narrative from advancing the trusted baseline, without relabelling historical accepted records.
 
@@ -33,7 +33,7 @@ common isolated command; its seven-milestone budget covers three business waves.
 
 - [x] SUMMARY-1 - Deadline-bound waiting; verify the design's SUMMARY-1 selectors.
 - [x] SUMMARY-2 - Durable historical settlement and acceptance fences; verify SUMMARY-2 selectors.
-- [ ] SUMMARY-3 - Missing lookup remains unknown; verify SUMMARY-3 selector.
+- [x] SUMMARY-3 - Missing lookup remains unknown; verify SUMMARY-3 selector.
 - [ ] SUMMARY-4 - Exclude unadopted narrative from model input; verify SUMMARY-4 selector.
 - [ ] SUMMARY-5 - Append-only adoption and independent candidate progression; verify SUMMARY-5 selector.
 - [ ] SUMMARY-6 - Owner, capture, content and caller-CAS adoption fences; verify SUMMARY-6 selector.

@@ -134,6 +134,26 @@ class TestSummaryAnalysis(SummaryScenario, unittest.TestCase):
         self.assertEqual('unknown', self.advance(service).state)
         self.assertEqual(['lookup'], [call[0] for call in self.port.calls])
 
+    def test_absent_lookup_preserves_full_uncertain_history_without_more_writes(self):
+        for repeated in (True, False):
+            with self.subTest(repeated=repeated):
+                service = self.service(
+                    lambda method, *args: None if method == 'lookup' else self.fail('Unexpected admission'),
+                )
+                self.journal.attempt = replace(self.value, dispatched=True)
+                self.journal.observations = [
+                    {'state': 'unknown', 'operation': 'lookup', **({} if repeated else {'code': f'transport_{index}'})}
+                    for index in range(16)
+                ]
+                before = deepcopy(self.journal.observations)
+
+                self.assertEqual('unknown', self.advance(service).state)
+
+                self.assertEqual(before, self.journal.observations)
+                self.assertIsNone(self.journal.accepted)
+                self.assertEqual(['lookup'], [call[0] for call in self.port.calls])
+                self.assertEqual(self.value.request, self.port.calls[0][1][1])
+
     def test_shouldNotSubmitBeforeTheDurableClaimSucceeds(self):
         service = self.service(lambda *args: self.fail('No port call may occur'))
         self.journal.claim_failure = True

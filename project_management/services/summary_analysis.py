@@ -56,14 +56,18 @@ class SummaryAnalysisService:
             raise AnalysisError('ANALYSIS_RESULT_INVALID')
         return latest, acknowledgement
 
-    def _record_snapshot(self, arguments, observation, *, cancellation=False):
+    def _record_observation(self, arguments, observation, *, cancellation=False):
         recorded = self.archive.read_analysis_observations(*arguments)
         if recorded and canonical_bytes(recorded[-1]) == canonical_bytes(observation):
+            return
+        snapshot = observation.get('snapshot')
+        terminal = snapshot is not None and execution_is_settled(snapshot)
+        if len(recorded) >= 16 and not terminal and not cancellation:
             return
         try:
             self.archive.record_analysis_observation(*arguments, observation, cancellation=cancellation)
         except AnalysisError as error:
-            if error.code != 'ANALYSIS_OBSERVATION_LIMIT' or not execution_is_settled(observation['snapshot']):
+            if error.code != 'ANALYSIS_OBSERVATION_LIMIT' or not terminal:
                 raise
             self.archive._record_analysis_settlement(*arguments, observation, self.contract)
 
@@ -87,14 +91,14 @@ class SummaryAnalysisService:
                 else:
                     snapshot = self.task_run_port.lookup(principal, attempt.request)
                     if snapshot is None:
-                        self.archive.record_analysis_observation(
-                            *arguments, {'state': 'unknown', 'operation': 'lookup'},
+                        self._record_observation(
+                            arguments, {'state': 'unknown', 'operation': 'lookup'},
                         )
                         return AnalysisStep('unknown', attempt_id)
             else:
                 snapshot = self.task_run_port.get(principal, attempt.request, snapshot.run_id)
             self.contract.validate_snapshot(attempt.request, snapshot)
-            self._record_snapshot(arguments, {'snapshot': snapshot})
+            self._record_observation(arguments, {'snapshot': snapshot})
             if snapshot.status in {'queued', 'running'}:
                 return AnalysisStep(snapshot.status, attempt_id, error_code=snapshot.error_code)
             if snapshot.dispatch.uncertainty == 'unknown':
@@ -118,7 +122,7 @@ class SummaryAnalysisService:
             code = error.runtime_code or error.code
             observation = {'code': code, 'retry': error.retry, 'operation': operation}
             state = 'rejected' if submit_was_rejected(observation) else 'unknown'
-            self.archive.record_analysis_observation(*arguments, {
+            self._record_observation(arguments, {
                 **observation, 'state': state,
             })
             return AnalysisStep(state, attempt_id, error_code=code)
@@ -146,8 +150,8 @@ class SummaryAnalysisService:
             if snapshot is None:
                 snapshot = call(self.task_run_port.lookup, principal, attempt.request)
                 if snapshot is None:
-                    self.archive.record_analysis_observation(
-                        *arguments, {'state': 'cancel_requested', 'operation': 'lookup'},
+                    self._record_observation(
+                        arguments, {'state': 'cancel_requested', 'operation': 'lookup'},
                     )
                     return AnalysisCancellation('cancel_requested', attempt_id, None, None)
                 self.contract.validate_snapshot(attempt.request, snapshot)
@@ -165,7 +169,7 @@ class SummaryAnalysisService:
             observation = {'snapshot': current}
             if new_acknowledgement:
                 observation.update(run_id=current.run_id, cancel=acknowledgement)
-            self._record_snapshot(arguments, observation, cancellation=new_acknowledgement)
+            self._record_observation(arguments, observation, cancellation=new_acknowledgement)
             state = current.status if execution_is_settled(current) else 'cancel_requested'
             return AnalysisCancellation(state, attempt_id, current.run_id, acknowledgement.canceled)
         except TaskRunError as error:
@@ -178,8 +182,8 @@ class SummaryAnalysisService:
                 observation['snapshot'] = snapshot
             if new_acknowledgement:
                 observation['cancel'] = acknowledgement
-            self.archive.record_analysis_observation(
-                *arguments, observation, cancellation=new_acknowledgement,
+            self._record_observation(
+                arguments, observation, cancellation=new_acknowledgement,
             )
             return AnalysisCancellation(
                 'cancel_requested', attempt_id, run_id,

@@ -185,7 +185,6 @@ def test_full_historical_journal_can_record_authoritative_settlement(scenario, h
             assert step.accepted is not None
 
 
-@pytest.mark.xfail(reason='SUMMARY-3: pending acceptance-owner freeze')
 def test_full_unknown_journal_keeps_absent_lookup_unknown_without_redispatch(scenario):
     with scenario.archive_service() as (_, archive):
         _, attempt, arguments = prepare_attempt(scenario, archive)
