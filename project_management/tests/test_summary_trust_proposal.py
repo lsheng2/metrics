@@ -130,7 +130,6 @@ def test_adoption_selects_trusted_baseline_without_rewriting_candidate(scenario)
         assert all(current_blobs[path] == blob for path, blob in original_blobs.items())
 
 
-@pytest.mark.xfail(reason='SUMMARY-6: pending acceptance-owner freeze')
 @pytest.mark.parametrize('mismatch', [
     'revision', 'expected_revision', 'content', 'capture', 'owner',
 ])
