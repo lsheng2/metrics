@@ -2,6 +2,92 @@
 
 Status: accepted direction; implementation is staged by tasks.md.
 
+## Proposed F13/F7 Acceptance Packet
+
+Status: proposed, not frozen and not implemented. The new `feature_list.json`
+covers only the reopened SUMMARY.RECOVERY/TRUST business slice, not all historical
+reporting delivery or host/deployment acceptance. Owner checkpoint1 is still required.
+Docs impact for this proposal-only packet: none. Current user/architecture guides
+continue to describe the unchanged product; implementation must update the
+affected trust, recovery and operations guides before claiming delivery.
+`SUMMARY-1..7` map to 21 executable cases in the three `test_summary_*_proposal.py`
+files. They use the actual worker/service and native Git journal; only runtime
+execution and the worker's business clock are controlled external boundaries.
+
+Keep the existing `SummaryAnalysisService.advance` interface. Add an injectable
+`wait(seconds)` boundary to `ProjectRunWorker` beside its existing monotonic clock;
+the default uses bounded sleeping, and tests advance time only through that boundary.
+Ordinary polling
+must not consume all durable terminal capacity. A full historical16/17-entry
+journal remains readable and gets a separately bounded settlement path, without
+rewriting its original records or admitting another execution. The low-level
+16/17 append-only writer retains its contract; coalescing belongs to the service.
+Historical test seeding bypasses observation-admission policy through the native
+event writer, then verifies exact counts and original Git blob identities.
+`read_analysis_observations` includes the durable final settlement, so reopen and
+write-free repeat checks exercise the actual consumer-visible evidence. Missing lookup
+remains unknown. Result adoption stays inside the original deadline and capture
+fence; later terminal evidence may settle execution but cannot accept stale content.
+
+Proposed public archive methods:
+
+- `adopt_analysis(actor, project_id, stage_id, summary_id, *, expected_revision,
+  expected_content_sha256)` records explicit adoption after existing owner,
+  current-capture and candidate-CAS checks. The SHA256 is `content_hash(candidate)`;
+  mismatch uses existing `ANALYSIS_ACCEPTANCE_CONFLICT`. Exact replay is write-free.
+  Authenticated exact replay is checked before current-capture/revision validation;
+  it never appends another adoption or makes an old candidate the latest baseline.
+- `read_analysis_trust(actor, project_id, stage_id, summary_id)` returns
+  `system_validated` or `human_adopted` from verified candidate/adoption records,
+  never from model-supplied metadata. Read operations do not write history.
+
+Adoption is an append-only application record, not a rewrite or migration of old
+accepted records. Existing automatically accepted records are system-validated,
+never retrospectively human-adopted. Latest candidate revision and latest adopted
+baseline identity are distinct concurrency inputs. A later unadopted candidate
+must not erase the last adopted baseline or make a valid CAS impossible.
+
+Proposed decision SUMMARY-D1 requires owner approval: replace only old assertions
+that equate automatic candidate acceptance with a trusted baseline, and their
+directly dependent fixtures. For example, the unadopted first candidate in
+`test_shouldAdvanceAcceptedRevisionAndReadItInReport` may no longer be the next
+trusted `base_summary_id`; fixtures testing a trusted delta must explicitly adopt.
+Keep candidate revision, source-authority, idempotency, cancellation and old-byte
+assertions. Inventory each affected assertion before implementation. In particular,
+retain the immutable pre-change two-revision fixture from protected source419d377:
+its original native-Git head and file hashes are checked, and both old requests
+remain replayable. Only its path-bound host root is initialized in the new temporary
+location, preserving the original root UUID; no committed archive byte is rewritten.
+The fixture does not use future candidate-generation code to fabricate old history.
+
+Budget: seven single-ID verified milestones in three business waves, then
+independent review and existing-consumer regression. Each milestone ends in its
+own green commit; three waves do not mean three implementation commits. Re-plan
+after seven milestones, or earlier if this requires a new AIB result or another
+persistence engine. Host drain,
+UI adoption/labels and final joined acceptance remain separate mandatory nodes,
+not waived by these21 cases. No semantic omniscience, additional LLM judge, real
+provider call, published-wheel change, protected-main edit or real-data migration.
+
+The implementation sequence below starts only after owner checkpoint1. Run each
+listed selector through the selected interpreter's isolated no-dotenv entry:
+`python -I -B scripts\validation\run_report_authoring_tests.py <selectors> -q
+-o xfail_strict=true --junitxml=<unique-external-junit.xml>`. Paths below have the
+prefix `project_management\tests\`. Remove only the passing milestone's expected
+failure markers, run its affected-consumer checks and the repository gates, then
+commit that milestone with the tasks state. Run the whole acceptance packet and
+`scripts\compute_done.py` before claiming the seven-ID business slice complete.
+
+| Wave | Milestone / acceptance ID | Focused verification selectors |
+| --- | --- | --- |
+| Waiting | SUMMARY-1 | `test_summary_recovery_proposal.py -k "waits_for_twenty_five_second or never_terminal"` |
+| Historical settlement | SUMMARY-2 | `test_summary_recovery_proposal.py -k "record_authoritative_settlement or cannot_accept_stale_content"` |
+| Historical settlement | SUMMARY-3 | `test_summary_recovery_proposal.py -k keeps_absent_lookup_unknown` |
+| Trust/adoption/history | SUMMARY-4 | `test_summary_trust_proposal.py -k unadopted_narrative` |
+| Trust/adoption/history | SUMMARY-5 | `test_summary_trust_proposal.py -k adoption_selects_trusted_baseline` |
+| Trust/adoption/history | SUMMARY-6 | `test_summary_trust_proposal.py -k adoption_rejects_stale_revision_or_content` |
+| Trust/adoption/history | SUMMARY-7 | `test_summary_legacy_proposal.py` |
+
 2026-11-11 AI接入由[MDB-2](../embed-ai-base-runtime-in-process/design.md)取代：AI Base作为`ai-base-runtime`
 在Metrics进程内运行，W4.REPLAN/W5经project_management同步task-run端口与`ai_profiles`精确`id@version`调用；
 下文SDK、contract pack、注册、connector与handoff段落仅为历史背景。

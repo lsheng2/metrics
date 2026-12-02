@@ -17,12 +17,29 @@ execution-handoff.md, sdk-intake-plan.md and the SDK020/C0/BASE appendices are s
 
 ## Now / Next / Blockers
 
-Now: 2026-11-29 [review disposition](../embed-ai-base-runtime-in-process/external-review-disposition.md) confirms F13 recovery and F7 trust gaps despite the bounded dev11 live PASS.
-Next: obtain approval for the recovery/trust contracts and acceptance-owner feature list before product changes.
-Blockers: original observation-budget amendment, trusted release evidence and trust-level semantics; AIB/host F14 gates are separate dependencies.
-Assumptions: Windows only; no changed KPI, old-request deadline, archive bytes or extra paid calls; implementation is not authorized by this review request.
+Now: AIB M13/D12 source is committed as cc42b7a. The final21-case proposal has1 PASS/20 XFAIL, zero errors and unchanged input hashes; each failure is attributed to missing behavior. Independent source-review findings are resolved. No Dashboard product code changed; compute_done reports0/7 features done.
+Next: obtain owner checkpoint1 for the exact APIs,21 cases and SUMMARY-D1, then start SUMMARY-1 under the seven-milestone/three-wave budget in design.md.
+Blockers: concrete oracle/API freeze and proposed SUMMARY-D1 assertion amendment are not approved; do not infer them from isolation-branch permission. Host drain/UI/final joined gates remain mandatory.
+Assumptions: Windows only; dev12 and Dashboard/F17 main remain immutable. No original deadline/archive-byte rewrite, real-data migration, real provider/model call or publication. One task ledger remains authoritative.
+Evidence: `D:\AIGC\m13-1202\evidence\summary-proposal-freeze-readiness.json` binds the21-case `summary-proposal-corrected-r2.*` inputs, results and failure attribution; `summary-proposal-compute-done.log` confirms0/7. Original13-case RED and20-case strict-xfail inputs/results remain preserved separately.
 - [ ] SUMMARY.RECOVERY - Decouple deadline-bound observation from durable record limits; recover same-stage pending attempts with original-key queries and authoritative release proof. Include full journals and no-row races; coordinate with AIB and REVIEW.HOST.
 - [ ] SUMMARY.TRUST - Separate system-validated candidates, human adoption and deterministic facts; prevent unadopted narrative from advancing the trusted baseline, without relabelling historical accepted records.
+
+## SUMMARY Implementation Milestones
+
+Pending owner checkpoint1. Execute in order, one acceptance ID and green commit
+per milestone. The design's sequence table defines each focused selector and the
+common isolated command; its seven-milestone budget covers three business waves.
+
+- [ ] SUMMARY-1 - Deadline-bound waiting; verify the design's SUMMARY-1 selectors.
+- [ ] SUMMARY-2 - Durable historical settlement and acceptance fences; verify SUMMARY-2 selectors.
+- [ ] SUMMARY-3 - Missing lookup remains unknown; verify SUMMARY-3 selector.
+- [ ] SUMMARY-4 - Exclude unadopted narrative from model input; verify SUMMARY-4 selector.
+- [ ] SUMMARY-5 - Append-only adoption and independent candidate progression; verify SUMMARY-5 selector.
+- [ ] SUMMARY-6 - Owner, capture, content and caller-CAS adoption fences; verify SUMMARY-6 selector.
+- [ ] SUMMARY-7 - Immutable historical replay without retrospective trust; verify SUMMARY-7 file.
+
+## Decisions
 
 ## Current Execution
 
@@ -31,37 +48,20 @@ project_management同步task-run端口与`ai_profiles`精确`id@version`调用�
 connector、contract pack或doctor为前提；下列SDK/C0/BASE/SDK020回执及各附录与交付packet中的
 SDK/Base HTTP表述仅为已完成节点的历史证据或迁移前实现描述，与MDB-2冲突时以MDB-2为准。
 
-2026-11-08 `W6.USER.*` 限定收口：六项真实使用缺口、逐票确认及未保存编辑恢复见
-[standup-user-workflow.md](standup-user-workflow.md)（基线 `bb0e841`）及其 Final Delivery Receipt。
-179项去重Python检查和18项Node、原生四日期Git链与浏览器恢复/AR/丢回包通过，
-独立复核无遗留P0-P3，54项限定清单交付；旧字节、13项无关改动、SDK及真实服务不变。
-上下文v3、AR结构化命令与Save/Finalize隔离边界不变；未扩展整周或provider资格。
-
-2026-11-07 源观察限定收口见[source-observation.md](source-observation.md)：
-manual-only也显示`No source change`；不完整/不可用/无法比较分别提示，人工正文与格式不变。
-基线`ec9368b`，13项无关改动保留；SDK、旧publication及真实数据不变。
-`W6.OBS.PLAN.R/CORE/ACCEPT.R`通过：112项业务检查、1项隔离检查、原生Git两日和中英文编辑器；
-独立复审无P0-P3，Delivery Receipt保留截图/失败/指纹；不是整周/S1或生产部署验收。
+已完成的 `W6.USER.*` 和 `W6.OBS.*` 的历史细节、计数和不变项分别保留在
+[用户流程回执](standup-user-workflow.md)和[源观察回执](source-observation.md)；
+这些限定资格不关闭当前 SUMMARY、整周/provider 或生产部署门槛。
 
 2026-11-07发布边界：用户确认以本方`origin/main`（`lsheng2/metrics`）为主线，
 授权限定提交上游评估、维护指南、实景手册索引及相应任务/当前说明。
 不向`upstream`（`clutcher/metrics`）推送；真实截图/报告和无关代码改动不纳入。
 本次仅发布已完成工作的非敏感文档，不rebase、不切换产品服务、不扩大业务资格。
 
-2026-11-07上游同步评估完成：实际GitHub/API/fetch确认`clutcher/metrics`最新Release为
-1.22（07-14），main为`dce92c9`（07-17 UTC），均已包含在本地`1158307`。
-本地/上游独有提交数为152/0；9项近期功能/修复已在历史中，74项定向回归通过。
-按用户“存在有价值新提交才rebase”的条件，本轮裁定no-op，不重放/强推现有主线。
-收益、证据与未来执行规则见[上游评估](upstream-sync-review.md)和
-[维护指南](../../../docs/development/upstream-sync.md)。不改变既有业务任务门槛。
+2026-11-07上游评估裁定no-op，不重放/强推主线；完整依据见
+[上游评估](upstream-sync-review.md)和[维护指南](../../../docs/development/upstream-sync.md)。
 
-2026-11-07文档交付：用户授权真实Jira只读演示，并缩小为三天（开会/停会/恢复）。
-原生capture API完成两次16票采集，实际UI完成模板/系列、32份两日人工note、
-中间停会及两次本地Git定稿；12个原文件与16份继承note校验通过。
-仅文档/本地演示脚本，无产品源码改动、真实模型、Jira写入或数据远端推送。
-真实截图/报告位于Git忽略的本地目录，入口见
-[实景手册](../../../docs/onboarding/daily-standup-real-demo.zh.md)。
-此记录不勾选更广泛的live/AI/部署门槛，也不把演示日期当历史来源时间。
+2026-11-07限定只读演示见[实景手册](../../../docs/onboarding/daily-standup-real-demo.zh.md)；
+它不是更广泛的live/AI/部署资格，也不授权本轮读取真实来源、推送数据或调用模型。
 
 2026-11-07最新前沿：性能实现已以`60d791b`推送并核对远端。READ/REPLAN/COMMAND完成；
 用户授权新建Ego验证空间后，10次实际语言切换全部通过，点击至目标语言与全部列表

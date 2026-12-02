@@ -1,0 +1,82 @@
+{
+  "change": "add-provider-neutral-project-reporting",
+  "features": [
+    {
+      "id": "SUMMARY-1",
+      "behavior": "A valid 25-second task can finish after more than 16 observations without redispatch or a changed deadline.",
+      "spec": "openspec/specs/summary-recovery-trust/spec.md",
+      "scenario": "Delayed result within the original deadline",
+      "acceptance_tests": [
+        "project_management.tests.test_summary_recovery_proposal::test_waits_for_twenty_five_second_result_without_redispatch",
+        "project_management.tests.test_summary_recovery_proposal::test_never_terminal_observation_stops_at_original_deadline"
+      ]
+    },
+    {
+      "id": "SUMMARY-2",
+      "behavior": "A full historical observation journal retains an authoritative terminal settlement path after reopening.",
+      "spec": "openspec/specs/summary-recovery-trust/spec.md",
+      "scenario": "Full historical journal receives authoritative settlement",
+      "acceptance_tests": [
+        "project_management.tests.test_summary_recovery_proposal::test_full_historical_journal_can_record_authoritative_settlement[running]",
+        "project_management.tests.test_summary_recovery_proposal::test_full_historical_journal_can_record_authoritative_settlement[unknown]",
+        "project_management.tests.test_summary_recovery_proposal::test_full_historical_journal_can_record_authoritative_settlement[indeterminate]",
+        "project_management.tests.test_summary_recovery_proposal::test_full_historical_journal_can_record_authoritative_settlement[cancel]",
+        "project_management.tests.test_summary_recovery_proposal::test_full_journal_settlement_cannot_accept_stale_content[deadline]",
+        "project_management.tests.test_summary_recovery_proposal::test_full_journal_settlement_cannot_accept_stale_content[capture]"
+      ]
+    },
+    {
+      "id": "SUMMARY-3",
+      "behavior": "Absent lookup remains unknown with a full journal and cannot cause another submission or unbounded duplicate records.",
+      "spec": "openspec/specs/summary-recovery-trust/spec.md",
+      "scenario": "Absent lookup with a full unknown journal",
+      "acceptance_tests": [
+        "project_management.tests.test_summary_recovery_proposal::test_full_unknown_journal_keeps_absent_lookup_unknown_without_redispatch"
+      ]
+    },
+    {
+      "id": "SUMMARY-4",
+      "behavior": "A system-validated but unadopted narrative does not become a trusted baseline, while candidate revision still advances.",
+      "spec": "openspec/specs/summary-recovery-trust/spec.md",
+      "scenario": "Unadopted narratives do not become trusted baselines",
+      "acceptance_tests": [
+        "project_management.tests.test_summary_trust_proposal::test_unadopted_narrative_never_becomes_trusted_baseline[unsupported]",
+        "project_management.tests.test_summary_trust_proposal::test_unadopted_narrative_never_becomes_trusted_baseline[contradictory]",
+        "project_management.tests.test_summary_trust_proposal::test_unadopted_narrative_never_becomes_trusted_baseline[overgeneralized]",
+        "project_management.tests.test_summary_trust_proposal::test_unadopted_narrative_never_becomes_trusted_baseline[plan-as-completion]"
+      ]
+    },
+    {
+      "id": "SUMMARY-5",
+      "behavior": "Explicit adoption is durable and idempotent, preserves old candidate bytes, and remains the baseline after another unadopted candidate.",
+      "spec": "openspec/specs/summary-recovery-trust/spec.md",
+      "scenario": "Adoption selects a durable trusted baseline",
+      "acceptance_tests": [
+        "project_management.tests.test_summary_trust_proposal::test_adoption_selects_trusted_baseline_without_rewriting_candidate"
+      ]
+    },
+    {
+      "id": "SUMMARY-6",
+      "behavior": "A superseded revision, mismatched content, changed capture or foreign owner cannot adopt a candidate or advance trust.",
+      "spec": "openspec/specs/summary-recovery-trust/spec.md",
+      "scenario": "Stale adoption fails without advancing trust",
+      "acceptance_tests": [
+        "project_management.tests.test_summary_trust_proposal::test_adoption_rejects_stale_revision_or_content_without_advancing_trust[revision]",
+        "project_management.tests.test_summary_trust_proposal::test_adoption_rejects_stale_revision_or_content_without_advancing_trust[expected_revision]",
+        "project_management.tests.test_summary_trust_proposal::test_adoption_rejects_stale_revision_or_content_without_advancing_trust[content]",
+        "project_management.tests.test_summary_trust_proposal::test_adoption_rejects_stale_revision_or_content_without_advancing_trust[capture]",
+        "project_management.tests.test_summary_trust_proposal::test_adoption_rejects_stale_revision_or_content_without_advancing_trust[owner]"
+      ]
+    },
+    {
+      "id": "SUMMARY-7",
+      "behavior": "Immutable pre-change automatic-baseline histories remain readable and replayable, without becoming human-adopted or future trusted baselines.",
+      "spec": "openspec/specs/summary-recovery-trust/spec.md",
+      "scenario": "Historical automatic baselines remain historical",
+      "acceptance_tests": [
+        "project_management.tests.test_summary_legacy_proposal::test_prechange_two_revision_history_remains_readable_and_replayable",
+        "project_management.tests.test_summary_legacy_proposal::test_prechange_automatic_baselines_are_not_retroactively_human_adopted"
+      ]
+    }
+  ]
+}
