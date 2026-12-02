@@ -10,6 +10,8 @@ from project_management.app.domain.summary_contracts import (
 from project_management.app.domain.summary_attempts import attempt_blocks_new_input
 from project_management.app.domain.summary_delta import build_analysis_input
 from project_management.app.domain.summary_input import unchanged_since
+from project_management.app.domain.task_run_codec import cancellation_from_record, snapshot_from_record
+from project_management.app.domain.task_run_observations import execution_is_settled
 from project_management.services.summary_journal_reads import SummaryJournalReads, complete_source, validate_principal
 from project_management.services.summary_material import verified_accepted_material
 from project_management.storage.admission import admit, finalize_growth
@@ -99,12 +101,12 @@ class SummaryJournal(SummaryJournalReads):
             if not attempt.dispatched:
                 raise AnalysisError('ANALYSIS_INVALID')
             paths = self._analysis_observation_paths(repository, attempt_id)
-            cancellation_recorded = any('cancel' in self._analysis_envelope(repository, path, 'observation')['payload']
-                                        for path in paths)
             sequence = len(paths) + 1
             if cancellation:
                 if not attempt.cancel_requested:
                     raise AnalysisError('ANALYSIS_CANCELED')
+                cancellation_recorded = any('cancel' in self._analysis_envelope(repository, path, 'observation')['payload']
+                                            for path in paths)
                 if cancellation_recorded or sequence > 17:
                     raise AnalysisError('ANALYSIS_OBSERVATION_LIMIT')
             elif sequence > 16:
@@ -112,6 +114,38 @@ class SummaryJournal(SummaryJournalReads):
             self._append_analysis(repository, attempt_id, 'observation', observation,
                                   f'analysis_attempts/{attempt_id}/observations/{sequence:08d}.json',
                                   event_name=f'observation:{sequence:08d}')
+
+    def _record_analysis_settlement(self, actor, project_id, stage_id, attempt_id, observation, contract):
+        with self._analysis_repository(actor, project_id, stage_id, observation=True) as repository:
+            attempt = self._analysis_attempt(repository, attempt_id)
+            if not attempt.dispatched or len(self._analysis_observation_paths(repository, attempt_id)) not in {16, 17}:
+                raise AnalysisError('ANALYSIS_INVALID')
+            try:
+                data = decode_json(canonical_bytes(observation))
+                snapshot = snapshot_from_record(data['snapshot'])
+                if 'cancel' in data:
+                    acknowledgment = cancellation_from_record(data['cancel'])
+                    if (not attempt.cancel_requested or acknowledgment.run_id != snapshot.run_id
+                            or data.get('run_id') != snapshot.run_id):
+                        raise ValueError
+            except (KeyError, TypeError, ValueError):
+                raise AnalysisError('ANALYSIS_RESULT_INVALID') from None
+            contract.validate_snapshot(attempt.request, snapshot)
+            if not execution_is_settled(snapshot):
+                raise AnalysisError('ANALYSIS_RESULT_INVALID')
+            for previous in self._analysis_observations(repository, attempt_id):
+                if 'snapshot' in previous:
+                    recorded = snapshot_from_record(previous['snapshot'])
+                    contract.validate_snapshot(attempt.request, recorded)
+                    if recorded.run_id != snapshot.run_id:
+                        raise AnalysisError('ANALYSIS_RESULT_INVALID')
+            path = f'analysis_attempts/{attempt_id}/settlement.json'
+            if path in repository.list_files(f'analysis_attempts/{attempt_id}'):
+                existing = self._analysis_envelope(repository, path, 'settlement')
+                if existing['attempt_id'] != attempt_id or canonical_bytes(existing['payload']) != canonical_bytes(data):
+                    raise AnalysisError('ANALYSIS_RESULT_INVALID')
+                return
+            self._append_analysis(repository, attempt_id, 'settlement', data, path)
 
     def accept_analysis(self, actor, project_id, stage_id, attempt_id, snapshot, result, contract,
                         *, cancel_requested=None):

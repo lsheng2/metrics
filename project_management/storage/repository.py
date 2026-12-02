@@ -283,7 +283,9 @@ class CaptureArchiveRepository(StageRepository):
                 if len(parts) < 3:
                     raise ArchiveError('UNSAFE_PATH')
                 validate_uuid(parts[1])
-                valid = (len(parts) == 3 and parts[2] in {'intent.json', 'dispatch.json', 'cancel.json'}) or (
+                valid = (len(parts) == 3 and parts[2] in {
+                    'intent.json', 'dispatch.json', 'cancel.json', 'settlement.json',
+                }) or (
                     len(parts) == 4 and parts[2] == 'observations'
                     and re.fullmatch('[0-9]{8}\\.json', parts[3]) and int(parts[3][:8]) > 0
                 )

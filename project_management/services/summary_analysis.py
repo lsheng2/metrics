@@ -56,6 +56,17 @@ class SummaryAnalysisService:
             raise AnalysisError('ANALYSIS_RESULT_INVALID')
         return latest, acknowledgement
 
+    def _record_snapshot(self, arguments, observation, *, cancellation=False):
+        recorded = self.archive.read_analysis_observations(*arguments)
+        if recorded and canonical_bytes(recorded[-1]) == canonical_bytes(observation):
+            return
+        try:
+            self.archive.record_analysis_observation(*arguments, observation, cancellation=cancellation)
+        except AnalysisError as error:
+            if error.code != 'ANALYSIS_OBSERVATION_LIMIT' or not execution_is_settled(observation['snapshot']):
+                raise
+            self.archive._record_analysis_settlement(*arguments, observation, self.contract)
+
     def advance(self, actor, project_id, stage_id, attempt_id, *, principal, cancel_requested=None):
         arguments = (actor, project_id, stage_id, attempt_id)
         attempt = self._attempt(arguments, principal)
@@ -83,16 +94,15 @@ class SummaryAnalysisService:
             else:
                 snapshot = self.task_run_port.get(principal, attempt.request, snapshot.run_id)
             self.contract.validate_snapshot(attempt.request, snapshot)
-            observation = {'snapshot': snapshot}
-            recorded = self.archive.read_analysis_observations(*arguments)
-            if not recorded or canonical_bytes(recorded[-1]) != canonical_bytes(observation):
-                self.archive.record_analysis_observation(*arguments, observation)
+            self._record_snapshot(arguments, {'snapshot': snapshot})
             if snapshot.status in {'queued', 'running'}:
                 return AnalysisStep(snapshot.status, attempt_id, error_code=snapshot.error_code)
             if snapshot.dispatch.uncertainty == 'unknown':
                 return AnalysisStep('unknown', attempt_id, error_code=snapshot.error_code)
             if snapshot.status != 'succeeded':
                 return AnalysisStep(snapshot.status, attempt_id, error_code=snapshot.error_code)
+            if attempt.request.deadline_at <= self.clock():
+                raise AnalysisError('ANALYSIS_DEADLINE_EXPIRED')
             operation = 'result'
             result = self.task_run_port.result(principal, attempt.request, snapshot.run_id)
             self.contract.validate_result(attempt.prepared, attempt.request, snapshot, result)
@@ -155,9 +165,7 @@ class SummaryAnalysisService:
             observation = {'snapshot': current}
             if new_acknowledgement:
                 observation.update(run_id=current.run_id, cancel=acknowledgement)
-            self.archive.record_analysis_observation(
-                *arguments, observation, cancellation=new_acknowledgement,
-            )
+            self._record_snapshot(arguments, observation, cancellation=new_acknowledgement)
             state = current.status if execution_is_settled(current) else 'cancel_requested'
             return AnalysisCancellation(state, attempt_id, current.run_id, acknowledgement.canceled)
         except TaskRunError as error:

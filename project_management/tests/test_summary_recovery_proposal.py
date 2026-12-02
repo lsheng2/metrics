@@ -132,7 +132,6 @@ def journal_blobs(scenario, root):
     return {parts[3]: parts[2] for line in lines if (parts := line.split(None, 3))}
 
 
-@pytest.mark.xfail(reason='SUMMARY-2: pending acceptance-owner freeze')
 @pytest.mark.parametrize('history', ['running', 'unknown', 'indeterminate', 'cancel'])
 def test_full_historical_journal_can_record_authoritative_settlement(scenario, history):
     with scenario.archive_service() as (root, archive):
@@ -204,7 +203,6 @@ def test_full_unknown_journal_keeps_absent_lookup_unknown_without_redispatch(sce
         assert archive.read_analysis_observations(*arguments) == before
 
 
-@pytest.mark.xfail(reason='SUMMARY-2: pending acceptance-owner freeze')
 @pytest.mark.parametrize('fence', ['deadline', 'capture'])
 def test_full_journal_settlement_cannot_accept_stale_content(scenario, fence):
     with scenario.archive_service() as (root, archive):

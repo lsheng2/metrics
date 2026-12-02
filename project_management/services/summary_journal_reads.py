@@ -14,6 +14,7 @@ from project_management.app.domain.summary_input import MAX_CHAIN, complete_sour
 from project_management.storage.paths import validate_uuid
 from project_management.app.domain.task_run_codec import principal_from_record, request_from_record
 from project_management.app.domain.task_runs import TaskPrincipal
+from project_management.app.spi.archive_reads import ArchiveBlobRequest
 
 
 def validate_principal(principal, owner_subject):
@@ -23,7 +24,10 @@ def validate_principal(principal, owner_subject):
 
 class SummaryJournalReads:
     def _analysis_envelope(self, repository, path, kind):
-        value = decode_json(repository.read_file(path))
+        return self._decode_analysis_envelope(repository.read_file(path), kind)
+
+    def _decode_analysis_envelope(self, data, kind):
+        value = decode_json(data)
         if (not isinstance(value, dict) or type(value.get('schema_version')) is not int
                 or value['schema_version'] != 2 or value.get('kind') != kind
                 or not isinstance(value.get('payload'), dict)):
@@ -164,9 +168,15 @@ class SummaryJournalReads:
 
     def _analysis_observations(self, repository, attempt_id):
         observations = []
-        for path in self._analysis_observation_paths(repository, attempt_id):
-            envelope = self._analysis_envelope(repository, path, 'observation')
-            if envelope['attempt_id'] != attempt_id:
-                raise AnalysisError('ANALYSIS_INVALID')
-            observations.append(deepcopy(envelope['payload']))
+        with repository.open_read_view() as view:
+            paths = list(self._analysis_observation_paths(view, attempt_id))
+            settlement = f'analysis_attempts/{attempt_id}/settlement.json'
+            if settlement in view.list_files(f'analysis_attempts/{attempt_id}'):
+                paths.append(settlement)
+            contents = view.read_files(tuple(ArchiveBlobRequest(view.head(), path) for path in paths))
+            for path, data in zip(paths, contents, strict=True):
+                envelope = self._decode_analysis_envelope(data, 'settlement' if path == settlement else 'observation')
+                if envelope['attempt_id'] != attempt_id:
+                    raise AnalysisError('ANALYSIS_INVALID')
+                observations.append(deepcopy(envelope['payload']))
         return tuple(observations)

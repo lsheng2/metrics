@@ -105,6 +105,21 @@ Two non-discriminating test designs (32 waits could pass; capture rejection hid 
 missing caller-CAS check) and immutable-fixture setup defects were corrected before
 owner freeze. No frozen assertion is changed to obtain GREEN.
 
+SUMMARY-2 implementation diagnosis: five initial failures exposed an omitted
+storage allowlist entry for the new exact `settlement.json` path. The sixth exposed
+per-record Git reads exhausting the existing ten-second cancellation control
+window. These were implementation/integration defects, not invalid acceptance
+assertions. The exact path is admitted, and historical observations use the
+existing bounded, single-head batch-read API. The ten-second control budget and
+ordinary16/17 writer limits are unchanged. Each attempt has at most one immutable
+terminal settlement; conflicting or uncertain proof cannot overwrite it.
+
+The two retained AIB class-C failures have a separate fixture defect: a non-formal
+parent does not imply a source-importing child. Both real helper guards accept
+the legitimate installed package and reject actual checkout contamination.
+`formal-lane-negative-diagnosis.json` preserves the four isolation experiments;
+this does not relabel the original failing full-suite evidence as PASS.
+
 2026-11-11 AI接入由[MDB-2](../embed-ai-base-runtime-in-process/design.md)取代：AI Base作为`ai-base-runtime`
 在Metrics进程内运行，W4.REPLAN/W5经project_management同步task-run端口与`ai_profiles`精确`id@version`调用；
 下文SDK、contract pack、注册、connector与handoff段落仅为历史背景。
