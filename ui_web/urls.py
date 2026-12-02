@@ -62,6 +62,7 @@ from .views.report_templates import (
 )
 from .views.project_run_views import (
     ProjectRunCancelView,
+    ProjectRunRecoverAttemptView,
     ProjectRunResumeView,
     ProjectRunStatusView,
     ProjectRunSubmitView,
@@ -138,6 +139,8 @@ urlpatterns = [
           ProjectRunCancelView.as_view(), name='project_run_cancel'),
      path(_base_prefix + 'projects/<uuid:project_id>/stages/<uuid:stage_id>/reports/runs/<uuid:operation_id>/resume/',
           ProjectRunResumeView.as_view(), name='project_run_resume'),
+     path(_base_prefix + 'projects/<uuid:project_id>/stages/<uuid:stage_id>/reports/runs/<uuid:operation_id>/attempts/<uuid:attempt_id>/recover/',
+          ProjectRunRecoverAttemptView.as_view(), name='project_run_recover_attempt'),
      path(_base_prefix + 'projects/<uuid:project_id>/stages/<uuid:stage_id>/reports/summaries/<uuid:summary_id>/review/',
           SummaryReviewView.as_view(), name='summary_review'),
      path(_base_prefix + 'projects/<uuid:project_id>/stages/<uuid:stage_id>/reports/drafts/<uuid:draft_id>/',

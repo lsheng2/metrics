@@ -15,6 +15,36 @@ msgstr ""
 msgid "Project key"
 msgstr "项目键"
 
+msgid "Recover AI outcome"
+msgstr "查询 AI 执行结果"
+
+msgid "AI recovery observation"
+msgstr "AI 执行结果恢复观察"
+
+msgid "AI recovery could not be verified."
+msgstr "无法验证 AI 恢复结果。"
+
+msgid "The original deadline has expired. No summary was accepted."
+msgstr "原截止时间已过，本次未接纳摘要。"
+
+msgid "Review the summary before relying on its narrative."
+msgstr "请先审核摘要，再使用其中的叙述。"
+
+msgid "The execution outcome is still unknown."
+msgstr "执行结果仍然未知。"
+
+msgid "No summary was accepted by this observation."
+msgstr "本次观察未接纳任何摘要。"
+
+msgid "Execution outcome"
+msgstr "执行结果"
+
+msgid "The original run history and deadline are unchanged."
+msgstr "原运行历史和截止时间保持不变。"
+
+msgid "Recovery does not start another task. An unresolved execution is not proof that risk has been cleared."
+msgstr "恢复不会启动另一个任务。尚未确定的执行结果不能作为风险已解除的证明。"
+
 msgid "Project name"
 msgstr "项目名称"
 

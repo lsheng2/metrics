@@ -5,6 +5,7 @@ from django.views import View
 
 from project_management.app.api import ProjectError
 from project_management.app.api.project_runs import RunError
+from project_management.app.api.summary_analysis import AnalysisError
 from ui_web.facades.project_runs import default_project_run_facade
 from ui_web.project_access import ProjectAccessError
 from ui_web.project_run_forms import ProjectRunRevisionForm, ProjectRunSubmitForm
@@ -82,6 +83,38 @@ class ProjectRunCancelView(ProjectRunAccessMixin, View):
 class ProjectRunResumeView(ProjectRunCancelView):
     def post(self, request, project_id, stage_id, operation_id):
         return self._mutate(request, project_id, stage_id, operation_id, 'resume')
+
+
+class ProjectRunRecoverAttemptView(ProjectRunAccessMixin, View):
+    def post(self, request, project_id, stage_id, operation_id, attempt_id):
+        try:
+            actor = self.actor(request)
+            if request.GET:
+                raise RunError('RUN_INVALID')
+            reject_unexpected_keys(request.POST, set(ProjectRunRevisionForm.base_fields))
+            form = ProjectRunRevisionForm(request.POST)
+            if not form.is_valid():
+                raise RunError('RUN_INVALID')
+            facade = self.facade_factory()
+            arguments = actor, str(project_id), str(stage_id), str(operation_id)
+            step = None
+            code = None
+            try:
+                step = facade.recover_attempt(*arguments, str(attempt_id), form)
+            except AnalysisError as error:
+                if error.code != 'ANALYSIS_DEADLINE_EXPIRED':
+                    raise
+                code = error.code
+            context = facade.status_context(*arguments)
+            context.update(recovery_attempt_id=str(attempt_id), recovery_step=step, recovery_error=code)
+            return self.render_private(request, 'projects/reports/run.html', context)
+        except AnalysisError as error:
+            return self.ui_error_response(
+                request, f'{_("AI recovery could not be verified.")} ({error.code})',
+                409 if error.code == 'ANALYSIS_ACCEPTANCE_CONFLICT' else 400,
+            )
+        except (ProjectAccessError, ProjectError, RunError) as error:
+            return self.error_response(request, error)
 
 
 def reject_unexpected_keys(data, expected):

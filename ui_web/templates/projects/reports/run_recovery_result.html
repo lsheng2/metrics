@@ -1,0 +1,24 @@
+{% load i18n %}
+<section class="message is-info" aria-labelledby="run-recovery-title" role="status">
+    <div class="message-body">
+        <h3 id="run-recovery-title">{% trans "AI recovery observation" %}</h3>
+        <p>{% trans "Attempt" %}: <code>{{ recovery_attempt_id }}</code></p>
+        {% if recovery_error %}
+            <p>{% trans "The original deadline has expired. No summary was accepted." %}</p>
+            <p><code>{{ recovery_error }}</code></p>
+        {% elif recovery_step.accepted %}
+            <p>{% trans "Review the summary before relying on its narrative." %}</p>
+            <p><a href="{% url 'ui_web:summary_review' detail.project.id stage.id recovery_step.accepted.summary_id %}">{% trans "Review AI summary" %}</a></p>
+        {% else %}
+            {% if recovery_step.state == "unknown" %}
+                <p>{% trans "The execution outcome is still unknown." %}</p>
+            {% else %}
+                <p>{% trans "No summary was accepted by this observation." %}</p>
+            {% endif %}
+            <p>{% trans "Execution outcome" %}: <code>{{ recovery_step.state }}</code></p>
+            {% if recovery_step.error_code %}<p>{% trans "Error" %}: <code>{{ recovery_step.error_code }}</code></p>{% endif %}
+        {% endif %}
+        <p>{% trans "The original run history and deadline are unchanged." %}</p>
+        <p>{% trans "Recovery does not start another task. An unresolved execution is not proof that risk has been cleared." %}</p>
+    </div>
+</section>

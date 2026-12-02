@@ -80,6 +80,9 @@ class ProjectRunFacade:
             'cancel_form': ProjectRunRevisionForm(initial={'expected_revision': operation.revision}),
             'resume_form': ProjectRunRevisionForm(initial={'expected_revision': operation.revision}),
             'runtime_ready': self.runtime_ready,
+            'can_recover_attempts': self.runtime_ready and operation.state in {
+                'draft_ready', 'partial', 'canceled', 'failed',
+            },
             'project_language_return_url': reverse('ui_web:project_run_status', kwargs={
                 'project_id': project_id,
                 'stage_id': stage_id,
@@ -107,6 +110,14 @@ class ProjectRunFacade:
 
     def submit_form(self, stage, data=None):
         return run_submit_form(stage, data)
+
+    def recover_attempt(self, actor, project_id, stage_id, operation_id, attempt_id, form):
+        if not self.runtime_ready:
+            raise RunError('RUN_UNAVAILABLE')
+        return self._service().recover_attempt(
+            actor, project_id, stage_id, operation_id, attempt_id,
+            expected_revision=form.cleaned_data['expected_revision'],
+        )
 
     def revision_form(self, data=None):
         return ProjectRunRevisionForm(data)

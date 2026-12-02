@@ -73,7 +73,18 @@
                             <tr>
                                 <td data-label="{% trans "Source" %}"><code title="{{ item.source_key_hash }}">{{ item.source_key_hash|slice:":12" }}</code></td>
                                 <td data-label="{% trans "State" %}">{{ item.state|status_tag }}</td>
-                                <td data-label="{% trans "Attempt" %}">{% if item.attempt_id %}<code title="{{ item.attempt_id }}">{{ item.attempt_id }}</code>{% else %}{{ item.attempt_id|or_dash }}{% endif %}</td>
+                                <td data-label="{% trans "Attempt" %}">
+                                    {% if item.attempt_id %}
+                                        <code title="{{ item.attempt_id }}">{{ item.attempt_id|truncatechars:16 }}</code>
+                                        {% if can_recover_attempts and item.state != "accepted" and item.state != "no_work" %}
+                                            <form method="post" action="{% url 'ui_web:project_run_recover_attempt' detail.project.id stage.id operation.operation_id item.attempt_id %}" class="dashboard-action-form">
+                                                {% csrf_token %}
+                                                <input type="hidden" name="expected_revision" value="{{ operation.revision }}">
+                                                <button class="button" type="submit">{% trans "Recover AI outcome" %}</button>
+                                            </form>
+                                        {% endif %}
+                                    {% else %}{{ item.attempt_id|or_dash }}{% endif %}
+                                </td>
                                 <td data-label="{% trans "Summary" %}">{% if item.accepted_summary_id %}<a href="{% url 'ui_web:summary_review' detail.project.id stage.id item.accepted_summary_id %}" title="{{ item.accepted_summary_id }}">{% trans "Review AI summary" %}</a>{% else %}{{ item.accepted_summary_id|or_dash }}{% endif %}</td>
                                 <td data-label="{% trans "Error" %}">{% if item.error_code %}<code>{{ item.error_code }}</code>{% else %}{{ item.error_code|or_dash }}{% endif %}</td>
                             </tr>
