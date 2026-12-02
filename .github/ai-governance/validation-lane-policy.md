@@ -40,6 +40,11 @@ is not a complete qualification workspace. Apply write protection only to the ow
 private environment, never the shared admitted interpreter. Test helpers may inject
 source paths unless their explicit installed/formal mode is selected.
 
+Release-pinned witnesses belong to that release's interpreter and manifest.
+A private candidate does not satisfy an assertion pinned to published dev12.
+Keep that assertion unchanged, preserve the mismatch, and run it in its required
+release lane; separately record any candidate-bound supplemental lifecycle proof.
+
 - Keep conformance/resource observers in their documented separate process.
   Separate data directories alone do not isolate process-wide fixtures.
 - Diagnose timing-sensitive native Git failures with one owned workload at a
