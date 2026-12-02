@@ -5,11 +5,11 @@
 
 ## Now / Next / Blockers
 
-Now: owner requested broader architecture cleanup, superseding the next probe. Session artifact `architecture-cleanup-review-20261202.md` separates redundant work from essential authority checks; no feature was disabled. Q1 (Git hot-state ownership) and Q2 (consolidated human review) were presented, but owner was unavailable.
-Next: obtain Q1/Q2 decisions and freeze an exact R2 cleanup scope/oracle/budget before changing persistence or SUMMARY-D1. Remove proven redundancy, not guarantees; declared multi-app capabilities are not globally unnecessary merely because Dashboard tasks do not use them.
-Blockers: broad direction is not an approved replacement durable/trust contract; unanswered defaults are not approval. Native stall ownership and all four original failures remain open. Full acceptance remains5/7; UI/drain/final joined/human gates remain open.
+Now: bounded source-read cleanup verified: two-capture phase11->5 Git calls, no per-snapshot show, one shared history/view and unchanged10s budget. Fresh complete affected-consumer run156PASS/3049.42s; frozen SUMMARY acceptance7/7 without oracle changes. This is not whole-topic closure.
+Next: verify the F13/F7 user-facing recovery/trust consumers, then freeze and implement the existing approved host-drain contract, source/private-wheel join and independent final review. Four technical checkpoints cover cleanup, user flow, drain and joined review; re-plan if a new durable contract becomes necessary.
+Blockers: UI/drain/final joined/human gates remain open. Historical four native failures and platform stalls retain their original unclassified evidence; the new156-case pass is not retrospective attribution or a C/D waiver.
 Assumptions: Windows only; dev12 and Dashboard/F17 main remain immutable. No original deadline/archive-byte rewrite, real-data migration, real provider/model call or publication. One task ledger remains authoritative.
-Evidence: `D:\AIGC\m13-1202\evidence\summary-storage-profiling-findings-20261202.md` links raw receipts, the failed/main-thread profile and exact operation costs (e.g.31/45 Git calls for completed prepares). Initial cProfile tree and Yappi ctx_id=0 shortcut are not trusted as main-thread attribution; explicit filtering and worker exclusion pass. Docs impact:none; only diagnostics/status changed.
+Evidence: `D:\AIGC\m13-1202\evidence\cleanup-source-read-{red,green,consumers}-fbe52a8.xml`:1 expected RED,16 focused GREEN,156 consumer GREEN; boundaries JSON passes1356 files against its unchanged baseline. Historical profiling receipts remain in `summary-storage-profiling-findings-20261202.md`. Docs impact:none: internal read strategy only; durable bytes, APIs, trust, budgets and user operations are unchanged.
 - [ ] SUMMARY.RECOVERY - Decouple deadline-bound observation from durable record limits; recover same-stage pending attempts with original-key queries and authoritative release proof. Include full journals and no-row races; coordinate with AIB and REVIEW.HOST.
 - [ ] SUMMARY.TRUST - Separate system-validated candidates, human adoption and deterministic facts; prevent unadopted narrative from advancing the trusted baseline, without relabelling historical accepted records.
 
@@ -31,10 +31,13 @@ common isolated command; its seven-milestone budget covers three business waves.
 
 ## Decisions
 
+- 2026-12-02 23:33 owner delegated technical decisions and authorized autonomous continuation of cleanup and the prior M13/F13/F7/drain/join scope; record each decision. Delegation is not evidence that the owner performed human acceptance.
+- CLEANUP-D1: retain Git business evidence and accepted-history persistence for this closure; AIB owns live execution but M13 may compact full task rows, so runtime retention cannot replace durable business evidence. Remove repeated physical reads instead of introducing another store or data migration.
+- CLEANUP-D2: retain explicit content/revision-bound adoption and SUMMARY-D1; reporting publication must never silently adopt unseen original candidates. Batch review may compose explicit selections, but no implicit trust promotion or new adoption contract is authorized by implementation convenience.
+- CLOSE-D1: finish the four technical checkpoints above; preserve main/dev12, real data and existing services. Other-App product migrations, Linux and F17 M4/Close remain outside the prior approved closure scope; no new performance waiver or historical-failure reclassification.
 - Checkpoint 1: approved 2026-12-02 (715e80d36dc27ca182b2bdc668f80e6fb126c6e3); owner approved exact APIs,21 acceptance cases,SUMMARY-D1 and continued execution, with explicit failure/design attribution.
 - 2026-12-02 owner authorized agreed external-review fixes: narrow profiles ownership/exact resolver (R1/R2), observation-only timeout plumbing (R3), and supplemental replay/interleaving checks. Frozen21 assertions remain unchanged; one corrective R3 milestone supplements the original seven-ID budget. Details: design, External Review Disposition.
 - 2026-12-02 owner requested durable memory/gates against validation mistakes (e34cff3); aftere44fc46 explicitly resumed deeper debugging toward closure. Continue causal experiments; this does not change frozen acceptance, main/dev12 immutability or real-data permissions.
-- 2026-12-02 independent I/O review recommends retaining10s; no timeout amendment is approved. The bounded follow-up is inconclusive, not acceptance. Unavailable owner input is not consent; do not describe the5/7 qualification or unfinished UI/drain/joined work as closed.
 
 ### SUMMARY-D1 Assertion Amendments
 
@@ -77,12 +80,9 @@ SDK/Base HTTP表述仅为已完成节点的历史证据或迁移前实现描述�
 2026-11-07限定只读演示见[实景手册](../../../docs/onboarding/daily-standup-real-demo.zh.md)；
 它不是更广泛的live/AI/部署资格，也不授权本轮读取真实来源、推送数据或调用模型。
 
-2026-11-07最新前沿：性能实现已以`60d791b`推送并核对远端。READ/REPLAN/COMMAND完成；
-用户授权新建Ego验证空间后，10次实际语言切换全部通过，点击至目标语言与全部列表
-p95为3.101s，门槛仍为3.5s。S0/S1、preview/detail与Save的正式20样本结果见
-[performance-delivery.md](performance-delivery.md)。浏览器与隔离服务正常退出、零外部连接，
-运行代码与冻结S0数据hash未变。独立最终证据复核READY，`W6.PERF.ACCEPT.R`通过；
-不重跑整周/S1，不改真实服务，不把本次性能合格当完整Dashboard/live/deployment资格。
+2026-11-07历史性能资格：`60d791b`的READ/REPLAN/COMMAND与`W6.PERF.ACCEPT.R`回执、
+原始样本、3.5s门槛和正常清理证据见[performance-delivery.md](performance-delivery.md)；
+该限定资格不是完整Dashboard/live/deployment资格，也不授权重跑整周/S1或修改真实服务。
 
 2026-11-06停会/恢复的历史回执见[meeting-skips-delivery.md](meeting-skips-delivery.md)。
 后续Git读取性能的诊断、计数、READ amendment和中间失败完整保留在

@@ -101,7 +101,10 @@ class ArchiveReads:
         return SourceChainPage(tuple(selected), cursor)
 
     def _source_chain(self, repository, source_key, head=None):
-        items = [row for manifest in self._manifests(repository, head) for row in manifest.snapshots
+        return self._source_chain_from_manifests(self._manifests(repository, head), source_key)
+
+    def _source_chain_from_manifests(self, manifests, source_key):
+        items = [row for manifest in manifests for row in manifest.snapshots
                  if self._source_key(manifest.intent, row.identity) == source_key]
         items.sort(key=lambda row: row.sequence)
         previous = None

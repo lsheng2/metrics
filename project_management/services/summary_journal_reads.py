@@ -38,28 +38,30 @@ class SummaryJournalReads:
         return value
 
     def _analysis_source(self, repository, source_key):
-        head = repository.head()
-        manifests = self._manifests(repository, head)
-        if not manifests:
-            raise AnalysisError('ANALYSIS_SOURCE_INCOMPLETE')
-        current = manifests[-1]
-        chain = tuple(self._source_chain(repository, source_key, head))
-        if len(chain) > MAX_CHAIN:
-            raise AnalysisError('ANALYSIS_CHAIN_LIMIT')
-        if (not chain or not current.complete or current.membership.coverage.state != 'complete'
-                or current.intent.capture_id != chain[-1].capture_id
-                or source_key.rule_hash != repository.stage.definition_hash
-                or not any(self._source_key(current.intent, member) == source_key for member in current.membership.items)):
-            raise AnalysisError('ANALYSIS_SOURCE_INCOMPLETE')
-        snapshots = []
-        for reference in chain:
-            snapshot = decode_snapshot(repository.read_file(reference.git_path, head))
-            if self._source_hash(snapshot) != reference.source_hash or snapshot.identity != reference.identity:
-                raise AnalysisError('ANALYSIS_SOURCE_CHANGED')
-            snapshots.append(snapshot)
-        if not complete_source(snapshots[-1]):
-            raise AnalysisError('ANALYSIS_SOURCE_INCOMPLETE')
-        return chain, tuple(snapshots)
+        with repository.open_read_view() as view:
+            head = view.head()
+            manifests = self._manifests(view, head)
+            if not manifests:
+                raise AnalysisError('ANALYSIS_SOURCE_INCOMPLETE')
+            current = manifests[-1]
+            chain = tuple(self._source_chain_from_manifests(manifests, source_key))
+            if len(chain) > MAX_CHAIN:
+                raise AnalysisError('ANALYSIS_CHAIN_LIMIT')
+            if (not chain or not current.complete or current.membership.coverage.state != 'complete'
+                    or current.intent.capture_id != chain[-1].capture_id
+                    or source_key.rule_hash != view.stage.definition_hash
+                    or not any(self._source_key(current.intent, member) == source_key for member in current.membership.items)):
+                raise AnalysisError('ANALYSIS_SOURCE_INCOMPLETE')
+            contents = view.read_files(tuple(ArchiveBlobRequest(head, reference.git_path) for reference in chain))
+            snapshots = []
+            for reference, data in zip(chain, contents, strict=True):
+                snapshot = decode_snapshot(data)
+                if self._source_hash(snapshot) != reference.source_hash or snapshot.identity != reference.identity:
+                    raise AnalysisError('ANALYSIS_SOURCE_CHANGED')
+                snapshots.append(snapshot)
+            if not complete_source(snapshots[-1]):
+                raise AnalysisError('ANALYSIS_SOURCE_INCOMPLETE')
+            return chain, tuple(snapshots)
 
     def _analysis_attempt(self, repository, attempt_id):
         validate_uuid(attempt_id)
