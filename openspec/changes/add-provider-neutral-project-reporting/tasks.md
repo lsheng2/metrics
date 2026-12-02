@@ -5,11 +5,11 @@
 
 ## Now / Next / Blockers
 
-Now: STOPPED at qualification, not product completion. Review fixes and prevention are committed (d49398a/e34cff3). Correct separate lanes clear18 DB/cleanup cases;5 chat cases are proved classC. Four storage cases pass serially but original failures remain unattributed.
-Next: owner-directed native-Git/platform investigation or a stable validation environment, then fresh source-frozen lanes. No further full-suite retries or KPI/deadline changes without a causal hypothesis; next business features still need approved oracle/budget.
-Blockers: clean419d377's synthetic Git SPI probe fails at sample532/533 (215.990s); Trace2 records Git2.53.0.windows.2 taking10.478s internally. This is not per-case baseline proof for the4 original failures. Full acceptance remains5/7; UI/drain/final joined/human gates remain open.
+Now: independent review confirms four storage failures remain unresolved and10s aggregate/30s per-command limits are not inconsistent. Its real-read discriminator stopped at301.62s:1 PASS, adoption incomplete, exit2;1146 Git calls/170 view calls, no storage failure or heartbeat gap>0.1s. This is diagnostic only.
+Next: owner availability-policy decision or correlated evidence from an actual stall; stop repeated inconclusive probes/full-suite retries. Keep10s unless an exact contract amendment is approved; a longer bound would be a tradeoff, not a demonstrated root-cause fix.
+Blockers: no narrow product fix follows from the evidence; original four failures cannot be waived as C/D. The1000-call differential and bounded real-read probe did not reproduce the stall. Full acceptance remains5/7; UI/drain/final joined/human gates remain open.
 Assumptions: Windows only; dev12 and Dashboard/F17 main remain immutable. No original deadline/archive-byte rewrite, real-data migration, real provider/model call or publication. One task ledger remains authoritative.
-Evidence: `D:\AIGC\m13-1202\evidence\summary-regression-attribution-e34cff3.json` enumerates all27 failing/erroring cases (28 events):D18/C5/unresolved4. Separate corrected lanes pass16 host+2 reporting cases. Original receipts and serial/baseline traces remain; assertions, deadlines and KPI are unchanged. Docs impact:validation operations, shared lane policy and runner gate.
+Evidence: `D:\AIGC\m13-1202\evidence\summary-regression-attribution-e34cff3.json` retains D18/C5/unresolved4. New `summary-real-read-discriminator-e44fc46.{json,xml,log}` records unchanged code/limits,0.518s slowest call, normal monitor cleanup and the deliberate window exit; independent3-check receipt: `summary-independent-io-contract-e44fc46-20261202-2219.xml`. Docs impact:none for this diagnostic-only packet; current behavior and human guides are unchanged.
 - [ ] SUMMARY.RECOVERY - Decouple deadline-bound observation from durable record limits; recover same-stage pending attempts with original-key queries and authoritative release proof. Include full journals and no-row races; coordinate with AIB and REVIEW.HOST.
 - [ ] SUMMARY.TRUST - Separate system-validated candidates, human adoption and deterministic facts; prevent unadopted narrative from advancing the trusted baseline, without relabelling historical accepted records.
 
@@ -33,7 +33,8 @@ common isolated command; its seven-milestone budget covers three business waves.
 
 - Checkpoint 1: approved 2026-12-02 (715e80d36dc27ca182b2bdc668f80e6fb126c6e3); owner approved exact APIs,21 acceptance cases,SUMMARY-D1 and continued execution, with explicit failure/design attribution.
 - 2026-12-02 owner authorized agreed external-review fixes: narrow profiles ownership/exact resolver (R1/R2), observation-only timeout plumbing (R3), and supplemental replay/interleaving checks. Frozen21 assertions remain unchanged; one corrective R3 milestone supplements the original seven-ID budget. Details: design, External Review Disposition.
-- 2026-12-02 owner requested durable project memory or gates against repeated validation mistakes; add a bounded runner guard and shared BKM, not a new business feature or changed acceptance oracle.
+- 2026-12-02 owner requested durable memory/gates against validation mistakes (e34cff3); aftere44fc46 explicitly resumed deeper debugging toward closure. Continue causal experiments; this does not change frozen acceptance, main/dev12 immutability or real-data permissions.
+- 2026-12-02 independent I/O review recommends retaining10s; no timeout amendment is approved. The bounded follow-up is inconclusive, not acceptance. Unavailable owner input is not consent; do not describe the5/7 qualification or unfinished UI/drain/joined work as closed.
 
 ### SUMMARY-D1 Assertion Amendments
 
