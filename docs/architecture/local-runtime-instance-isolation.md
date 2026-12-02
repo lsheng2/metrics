@@ -90,6 +90,37 @@ interpreter fails instead of choosing another environment.
 3. The Dashboard service uses `manage.py serve --host 127.0.0.1 --port <owned> --stop-file <owned>` and its stop command creates only that owned stop-file.
 4. Shared-consumed external services are not stopped by Dashboard lifecycle.
 
+### Fenced Maintenance Drain
+
+The integration candidate supports `manage.py serve --port <owned-port>
+--stop-file <absolute-owned-stop-file> --drain-timeout-seconds 600`.
+Use the selected admitted interpreter and an isolated state copy for qualification.
+The option is explicit: ordinary stop keeps its existing cancellation semantics and
+short HTTP deadlines. Zero disables maintenance drain; other values must be finite,
+positive and at most 600 seconds. The bound starts with the host stop budget, not after HTTP cleanup.
+
+On stop, HTTP admission returns the existing 503 response and AIB admission is paused
+through its public operations facade. HTTP streams/listeners retain their existing
+bounded cleanup. Project notifications already queued are retained; existing tasks
+may finish without a cancellation request. New downstream tasks not yet admitted
+can be refused, so draining does not promise a complete multi-item report.
+Success requires no active project worker, unresolved project-runtime cleanup, task/chat
+runs, admissions in flight, pending cleanup or persistent exposure. Expiry or a
+failed inventory read is not release evidence: cleanup continues, exit is 3, and no
+migration is authorized. The active-work watchdog remains bounded; final cleanup
+returns to its short bound even when no project runtime exists.
+
+Require both `serve_maintenance_drain` with `drain_completed: true` and process exit
+0 before proceeding offline. The receipt alone is not proof of final runtime close.
+Migration is never automatic: dry-run and back up the offline copy first, use the
+separately qualified M13 migration/candidate, then verify counts and restart.
+Drain proves quiescence of this runtime, not acceptance or release of historical
+business attempts; their unknown states and original identities remain unchanged.
+Released dev12 must not be modified or treated as the M13 compaction candidate.
+Real-state migration still requires separate owner approval.
+
+### Launcher Stop Ownership
+
 Grafana's stop command uses SLE's controlled-stop helper with its persisted PID,
 start marker and command identity. The helper sends a targeted Windows control
 event; missing/mismatched identity or unsupported events are errors.

@@ -13,15 +13,30 @@ class StopOutcome:
     http_result: object | None
     runtime_result: object | None
     cleanup_errors: tuple[str, ...]
+    drain_completed: bool | None = None
 
 
-def stop_owned_resources(*, handle, server, server_thread, project_runtime, budget, requests=None):
+def stop_owned_resources(*, handle, server, server_thread, project_runtime, budget, requests=None,
+                         drain_timeout_seconds=0):
     errors = []
     http_result = None
     project_result = None
     runtime_result = getattr(handle, 'stop_result', None)
+    drain_completed = False if drain_timeout_seconds else None
+    admission_paused = False
     if requests is not None:
         requests.stop_accepting()
+    if drain_timeout_seconds:
+        budget.project_requested(active=True)
+        try:
+            remaining = min(budget.http_close_deadline,
+                            budget.started_at + drain_timeout_seconds) - time.monotonic()
+            if remaining <= 0:
+                raise TimeoutError('admission_pause_deadline')
+            handle.blocking.operations.pause_admission(timeout=remaining)
+            admission_paused = True
+        except Exception:
+            errors.append('runtime_admission_pause_failed')
     if server is not None:
         try:
             _stop_listener(server, budget.http_close_deadline)
@@ -57,6 +72,17 @@ def stop_owned_resources(*, handle, server, server_thread, project_runtime, budg
     if server_thread is not None:
         if not join_until(server_thread, budget.server_deadline):
             errors.append('server_thread_alive')
+    if admission_paused:
+        from ai_host.maintenance import wait_for_drained_work
+        try:
+            empty = wait_for_drained_work(
+                handle.blocking.operations, project_runtime, budget.started_at + drain_timeout_seconds,
+            )
+            drain_completed = empty and not errors
+        except Exception:
+            errors.append('runtime_drain_failed')
+        if not drain_completed:
+            errors.append('runtime_drain_incomplete')
     if project_runtime is not None:
         try:
             budget.project_requested(active=project_runtime.request_stop())
@@ -73,6 +99,8 @@ def stop_owned_resources(*, handle, server, server_thread, project_runtime, budg
         if project_result is None:
             from project_management.app.domain.run_contracts import RuntimeStopResult
             project_result = RuntimeStopResult(False, None, ())
+    elif drain_timeout_seconds:
+        budget.project_returned()
     runtime_result = getattr(handle, 'stop_result', runtime_result)
     if runtime_result is not None and not runtime_result.completed:
         errors.append('runtime_stop_incomplete')
@@ -82,6 +110,7 @@ def stop_owned_resources(*, handle, server, server_thread, project_runtime, budg
         http_result=http_result,
         runtime_result=runtime_result,
         cleanup_errors=tuple(errors),
+        drain_completed=drain_completed,
     )
 
 

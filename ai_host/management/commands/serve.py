@@ -25,6 +25,8 @@ class Command(BaseCommand):
         parser.add_argument('--port', type=int, required=True)
         parser.add_argument('--stop-file')
         parser.add_argument('--lifetime-seconds', type=float)
+        parser.add_argument('--drain-timeout-seconds', type=float, default=0,
+                            help='Wait up to 600 seconds for fenced maintenance drain on stop; 0 uses normal stop.')
 
     def handle(self, *args, **options):
         self._stop_event = threading.Event()
@@ -34,6 +36,7 @@ class Command(BaseCommand):
             options = dict(options)
             options['stop_file'] = self._stop_file(options.get('stop_file'))
             options['lifetime_seconds'] = self._lifetime(options.get('lifetime_seconds'))
+            options['drain_timeout_seconds'] = self._drain_timeout(options.get('drain_timeout_seconds', 0))
         except ValueError:
             self._exit(1, message='serve startup failed (configuration_invalid).')
             return
@@ -188,8 +191,14 @@ class Command(BaseCommand):
                         project_runtime=project_runtime if installed_project_runtime else None,
                         budget=budget,
                         requests=None if app is None else app.requests,
+                        drain_timeout_seconds=options.get('drain_timeout_seconds', 0),
                     )
                     self._write_stop_event(outcome.project_result)
+                    if outcome.drain_completed is not None:
+                        self.stdout.write(json.dumps({
+                            'schema_version': 1, 'event': 'serve_maintenance_drain',
+                            'drain_completed': outcome.drain_completed,
+                        }, separators=(',', ':')))
                     if installed_project_runtime and project_runtime is not None:
                         clear_project_runtime(project_runtime)
                         installed_project_runtime = False
@@ -271,6 +280,7 @@ class Command(BaseCommand):
             http_result=outcome.http_result,
             runtime_result=stop_result,
             cleanup_errors=errors,
+            drain_completed=outcome.drain_completed,
         )
 
     def _install_signal_handlers(self, stop_event):
@@ -326,6 +336,13 @@ class Command(BaseCommand):
             return None
         if type(value) not in {int, float} or not math.isfinite(value) or value <= 0:
             raise ValueError('--lifetime-seconds must be positive')
+        return float(value)
+
+    def _drain_timeout(self, value):
+        from ai_host.settings import TASK_EXECUTION_CEILING_SECONDS
+        if (type(value) not in {int, float} or not math.isfinite(value)
+                or not 0 <= value <= TASK_EXECUTION_CEILING_SECONDS):
+            raise ValueError('--drain-timeout-seconds must be between 0 and 600')
         return float(value)
 
     def _error_code(self, error):

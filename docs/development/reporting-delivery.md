@@ -22,7 +22,7 @@ Its SHA256 is `c90b1a7d6332ebbb701ae7fe9fd03d574983596d14abbe9f8de3c34c7d3639b9`
 The adapter uses fixed `timeout_seconds=600.0` and the original `not_after=request.deadline_at`.
 Start/lookup preserve stored request bytes and identity; authoring retains its original 180-second deadline and call timeout remains 30 seconds.
 Do not run this branch with released dev11 or add a compatibility fallback. Promote adapter and qualified pin/hash together.
-Owner approval covers dev12 candidate/pin/main admission after qualification, not real-state migration or existing runtime activation.
+Owner approval covers dev12 candidate/pin/main admission after qualification, not real-state migration or existing runtime activation; [maintenance drain](../architecture/local-runtime-instance-isolation.md#fenced-maintenance-drain) is explicit and separately qualified.
 The candidate uses one submit-operation/code allowlist for rejection proof, not retry advice; summary and authoring share it on write/read.
 Conflicts, undetermined admission, timeout, absent lookup and unknown codes retain uncertainty; result-call failures are not submit refusal evidence.
 Windows is the current priority; Linux/WSL/container validation is deferred, with interfaces retained for later qualification rather than this packet.

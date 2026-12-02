@@ -1,5 +1,27 @@
 ## ADDED Requirements
 
+### Requirement: Maintenance drain is explicit and fail closed
+The host SHALL support an explicit bounded maintenance drain without changing ordinary-stop cancellation.
+It SHALL reject new HTTP and runtime admission before waiting and SHALL NOT use timeout or an empty
+task list alone as evidence that persistent exposure has ended. Migration SHALL remain offline and separately authorized.
+
+#### Scenario: An admitted execution finishes during maintenance
+- **GIVEN** maintenance drain is enabled and an execution is already admitted
+- **WHEN** stop is requested
+- **THEN** new requests are refused, existing execution may complete naturally, and queued project notifications are retained
+- **AND** a complete drain requires empty task, chat, admission, cleanup and exposure inventories plus a stopped project worker without unresolved operations.
+
+#### Scenario: Unknown work or a failed observation reaches the bound
+- **GIVEN** work remains unresolved or inventory cannot be verified
+- **WHEN** maintenance drain cannot prove completion within its original stop-relative bound
+- **THEN** the host reports incomplete drain and exit 3, performs bounded cleanup, and does not migrate or release exposure.
+
+#### Scenario: Ordinary stop and final cleanup remain bounded
+- **GIVEN** maintenance drain is disabled, or a requested drain has returned
+- **WHEN** the host performs final cleanup
+- **THEN** ordinary stop retains its cancellation behavior and existing HTTP deadlines
+- **AND** final cleanup uses the short watchdog bound even without a project runtime.
+
 ### Requirement: User projects are provider-neutral durable containers
 The application SHALL allow a trusted local operator to create, list, inspect and archive named projects without any predefined Chiplet project, scope, identifier or model prompt.
 

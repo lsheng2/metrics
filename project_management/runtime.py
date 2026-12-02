@@ -53,6 +53,14 @@ class ProjectRunRuntime:
             )
             self._thread.start()
 
+    def request_drain(self):
+        with self._condition:
+            self._accepting = False
+            if self.run_service.notifier is self.notifier:
+                self.run_service.notifier = None
+            self._condition.notify_all()
+            return self._active is not None or bool(self._pending)
+
     def request_stop(self):
         with self._condition:
             if self._stopping.is_set():
@@ -135,7 +143,7 @@ class ProjectRunRuntime:
     def _next_notification(self):
         with self._condition:
             while not self._pending:
-                if self._stopping.is_set():
+                if not self._accepting:
                     return None
                 self._condition.wait(timeout=0.2)
             notification = self._pending.popleft()
