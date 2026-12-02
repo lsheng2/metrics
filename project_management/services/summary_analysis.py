@@ -3,6 +3,7 @@ import math
 import time
 
 from project_management.app.domain.capture_values import canonical_bytes
+from project_management.app.api.ai_profiles import load_task_contract
 from project_management.app.domain.summary_contracts import AnalysisCancellation, AnalysisError, AnalysisStep
 from project_management.app.domain.task_run_codec import cancellation_from_record, snapshot_from_record
 from project_management.app.domain.task_run_observations import execution_is_settled, submit_was_rejected
@@ -16,6 +17,20 @@ class SummaryAnalysisService:
         self.contract = contract
         self.task_run_port = task_run_port
         self.clock = clock or (lambda: datetime.now(UTC))
+
+    def recover(self, actor, project_id, stage_id, attempt_id, *, principal):
+        validate_principal(principal, actor.subject)
+        attempt = self.archive.read_analysis_attempt(actor, project_id, stage_id, attempt_id)
+        if attempt.principal != principal:
+            raise AnalysisError('ANALYSIS_PRINCIPAL_MISMATCH')
+        if not attempt.dispatched:
+            raise AnalysisError('ANALYSIS_ATTEMPT_PENDING')
+        contract = load_task_contract(
+            attempt.request.profile_id, version=attempt.request.profile_version,
+            definition_sha256=attempt.profile_definition_hash, output_schema_sha256=attempt.output_schema_hash,
+        )
+        recovery = SummaryAnalysisService(self.archive, contract, self.task_run_port, clock=self.clock)
+        return recovery.advance(actor, project_id, stage_id, attempt_id, principal=principal)
 
     def prepare(self, actor, project_id, stage_id, source_key, *, principal, deadline_at, cancel_requested=None):
         validate_principal(principal, actor.subject)

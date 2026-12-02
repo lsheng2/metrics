@@ -1,9 +1,12 @@
 from dataclasses import replace
 
+from project_management.app.domain.capture_values import content_hash
 from project_management.app.domain.captures import ArchiveError
 from project_management.app.domain.contracts import ProjectActor
 from project_management.app.domain.run_admission_values import original_operation_from_record, validate_stored_request
 from project_management.app.domain.run_contracts import RunError
+from project_management.app.domain.run_values import TERMINAL_STATES, validate_uuid_text
+from project_management.app.domain.summary_contracts import AnalysisError
 from project_management.storage.project_operation_discovery import (
     list_operation_locations,
     read_operation_recovery_candidate,
@@ -13,6 +16,43 @@ from project_management.storage.project_operation_discovery import (
 class ProjectRunRecoveryService:
     def __init__(self, run_service):
         self.run_service = run_service
+
+    def recover_attempt(self, actor, project_id, stage_id, operation_id, attempt_id, *, expected_revision):
+        arguments = actor, project_id, stage_id
+        operation = self.run_service.get(*arguments, operation_id)
+        validate_uuid_text(attempt_id)
+        if type(expected_revision) is not int:
+            raise RunError('RUN_INVALID')
+        if operation.revision != expected_revision:
+            raise RunError('RUN_REVISION_CONFLICT')
+        if operation.state not in TERMINAL_STATES:
+            raise RunError('RUN_BUSY')
+        item = next((row for row in operation.item_results if row.attempt_id == attempt_id), None)
+        if item is None:
+            raise RunError('RUN_NOT_FOUND')
+        if item.state in {'accepted', 'no_work'}:
+            raise RunError('RUN_INVALID')
+        analysis = self.run_service.analysis_service
+        if analysis is None:
+            raise RunError('RUN_UNAVAILABLE')
+        attempt = self.run_service.archive.read_analysis_attempt(*arguments, attempt_id)
+        if not attempt.dispatched:
+            raise AnalysisError('ANALYSIS_ATTEMPT_PENDING')
+        if item.source_key_hash != content_hash(attempt.source_key):
+            raise RunError('RUN_STORAGE_INVALID')
+        binding = self.run_service.operation_request(*arguments, operation_id)[2]
+        if binding is None or (
+            binding.profile_id, binding.profile_version,
+            binding.profile_definition_sha256, binding.output_schema_sha256,
+        ) != (
+            attempt.request.profile_id, attempt.request.profile_version,
+            attempt.profile_definition_hash, attempt.output_schema_hash,
+        ):
+            raise AnalysisError('ANALYSIS_CONTRACT_INVALID')
+        with self.run_service.execution_lock(*arguments):
+            if self.run_service.get(*arguments, operation_id) != operation:
+                raise RunError('RUN_REVISION_CONFLICT')
+            return analysis.recover(*arguments, attempt_id, principal=binding.principal)
 
     def reconcile_interrupted(self) -> tuple[str, ...]:
         root = self.run_service.archive.config.root

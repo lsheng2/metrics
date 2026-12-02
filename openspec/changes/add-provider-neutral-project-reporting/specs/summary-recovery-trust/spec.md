@@ -34,6 +34,13 @@ and request bytes. Cancellation acknowledgement alone SHALL NOT count as settlem
 - **WHEN** the original deadline has been reached or a newer capture exists
 - **THEN** terminal execution evidence is persisted but content acceptance fails under the existing deadline or capture-conflict result
 
+#### Scenario: An owner recovers a dispatched attempt after its operation ends
+- **GIVEN** a terminal operation containing an unresolved dispatched analysis attempt
+- **WHEN** its owner supplies the exact operation revision and attempt identity
+- **THEN** recovery observes the original request through its exact historical contract without reopening the operation or dispatching again
+- **AND** expired succeeded execution can settle durably but cannot contribute accepted content
+- **AND** an absent lookup remains unknown, while foreign owners, stale revisions, unrelated attempts and undispatched intents are refused before runtime calls
+
 ### Requirement: Missing execution evidence remains unknown
 The application SHALL NOT convert an absent lookup, missing run, conflict, timeout,
 expired local wait or cancellation acknowledgement into proof of nonexecution.

@@ -175,6 +175,14 @@ class ProjectRunService:
         store = self._store(actor, project_id, stage_id)
         return store.request_record(operation_id_value)
 
+    def recover_attempt(self, actor, project_id, stage_id, operation_id_value, attempt_id, *, expected_revision):
+        try:
+            return ProjectRunRecoveryService(self).recover_attempt(
+                actor, project_id, stage_id, operation_id_value, attempt_id, expected_revision=expected_revision,
+            )
+        except (ArchiveError, ProjectError) as error:
+            raise self._run_error(error, missing_as_not_found=True) from None
+
     def capture_context(self, operation):
         return AccessContext(
             ProjectActor(operation.actor_subject),
