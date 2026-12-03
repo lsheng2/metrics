@@ -217,7 +217,7 @@ qualify these cases. N6's late child shares the normal capture/import prelude
 before application imports, but still makes its first admission attempt only
 after entering the application phase.
 
-The reviewed private qualification copy has an issued profile and a verified
+An earlier reviewed private qualification copy has an issued profile and a verified
 full-input manifest. Its first N1 run failed after root exit0 because the final
 Job observation remained nonempty; the exact remaining members and their
 timeline were not recorded, so attribution remains open. Original-Job emergency
@@ -235,6 +235,13 @@ or reclassifying the failed N1. N1/N3/nested oracles retain their deadlines and
 final assertions; N2 still immediately records its proven live descendant as a
 sticky leak. Corrected qualification needs a new explicitly bound candidate and
 the cumulative prior debit, never a reset or continuation of the failed packet.
+
+The corrected packet subsequently passed N1 and N2, then stopped when the outer
+N3 pytest runner exceeded its original deadline. Original-Job cleanup proved
+empty, not normal success; N4 through P3 remain unexecuted. NUL child output and
+a handshake-only wait cannot distinguish an early child exception from a hang.
+A separately authorized diagnostic may retain child logs without changing the
+oracle or deadline; it does not resume the failed packet or count as qualification.
 
 See [environment and validation](reporting-delivery.md#environment) and the
 [ownership delta](../../openspec/changes/add-provider-neutral-project-reporting/specs/owned-workload-capabilities/spec.md)
