@@ -101,14 +101,16 @@ from .runtime_instance_conformance import (
 from .state_recording import build_external_service_state
 from .state_store import FilesystemLifecycleStateStore, LifecycleStateStore
 from ._owned_values import (
-    AbortResult, AdmissionError, EntryProofError, LaunchSpec, NativeExit,
+    AbortResult, AdmissionError, ControlReceipt, EntryProofError, LaunchSpec, NativeExit,
     ProcessScopeSnapshot, RootObservation, ScopeOpenError, ScopeStateError,
     StdioSpec, StopFile, StopRequest, UnsupportedProfileError, WorkloadResult,
 )
 from ._host_observer import HostObservationScope
 from ._ownership import OwnedRoot, WorkloadScope
+from ._control_session import ControlSession
 
 __all__ = [
+    "ControlReceipt", "ControlSession",
     "AbortResult", "AdmissionError", "EntryProofError", "HostObservationScope",
     "LaunchSpec", "NativeExit", "OwnedRoot", "ProcessScopeSnapshot",
     "RootObservation", "ScopeOpenError", "ScopeStateError", "StdioSpec",

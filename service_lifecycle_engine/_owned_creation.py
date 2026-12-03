@@ -6,6 +6,7 @@ from subprocess import list2cmdline
 from threading import RLock
 
 from . import _owned_win32 as win
+from . import _control_state
 from ._owned_cleanup import raise_failures
 
 _creation_lock = RLock()
@@ -108,8 +109,9 @@ def create_process(spec, *, job_handle):
             block = C.create_unicode_buffer(environment)
             command = C.create_unicode_buffer(list2cmdline(spec.argv))
             phase = "create"
+            flags = 0x00080400 | (0x200 if _control_state.launching.get() is not None else 0)
             win.checked(kernel.CreateProcessW(
-                None, command, None, None, True, 0x00080400, block, str(spec.cwd),
+                None, command, None, None, True, flags, block, str(spec.cwd),
                 C.byref(startup), C.byref(process.information)))
         except BaseException as cause:
             errors = resources.close()

@@ -94,6 +94,18 @@ def open_console():
         raise failure from cause
 
 
+def send_control(console, process, event):
+    if console.closed or console.uncertain or not console.allocated:
+        raise ScopeStateError("closed or uncertain console")
+    group = process.information.dwProcessId
+    if not group:
+        raise ScopeStateError("missing original creation group")
+    if event not in ("break", "interrupt"):
+        raise ValueError("invalid console event")
+    win.checked(console.kernel.GenerateConsoleCtrlEvent(
+        1 if event == "break" else 0, group if event == "break" else 0))
+
+
 def invalidate_console(console):
     console.uncertain = True
 

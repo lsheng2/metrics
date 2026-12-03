@@ -933,15 +933,20 @@ must release only this still-owned allocation; GC must not detach implicitly.
 Emergency Job cleanup remains separate from normal success. Allocation failure
 in the actual selected runner means unsupported: stop, not another launch mode.
 
-Next freeze pure allocation/setup/stdio/lease/sequence/error guards and exact P3
-signal-source amendments: existing synthetic SIGINT normal/drain/flush and stream
+Pure allocation guards were frozen0316674 and control-session guards0007355
+(assigned-count fixture amendment58f23ae). The public contract is in the
+owned-workload-capabilities delta and current developer guide; implementation
+composes the original WorkloadScope/OwnedRoot, not a second process manager.
+Final console close after proven cleanup may release independent resources despite
+a failed send; this never clears its receipt or permits normal lease reuse.
+Next freeze exact P3 signal-source amendments: existing synthetic SIGINT normal/drain/flush and stream
 instances become real CTRL_C; the existing StopFile-then-second-event case uses
 native CTRL_C. Preserve counts, cleanup, stream and timing assertions; remaining
 BREAK cases stay targeted native BREAK. Record runner survival, actor readiness
 and complete-empty release in those existing cases. N1-N6, host launch count,
-600/2700-second bounds and cumulative60-minute budget do not expand. Exact public
-method signatures, test bytes and implementation are still the next milestone;
-this direction approval is not a native PASS or permission to bypass those gates.
+600/2700-second bounds and cumulative60-minute budget do not expand. Actual
+consumer wiring, host CTRL_C restoration and native witnesses remain next;
+the library's pure implementation is not permission to bypass those gates.
 
 Public references inspected, not experiments:
 [AttachConsole](https://learn.microsoft.com/en-us/windows/console/attachconsole),

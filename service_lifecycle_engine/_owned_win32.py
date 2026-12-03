@@ -74,6 +74,7 @@ def _kernel():
         "AllocConsole": (B, []),
         "FreeConsole": (B, []),
         "SetConsoleCtrlHandler": (B, [P, B]),
+        "GenerateConsoleCtrlEvent": (B, [D, D]),
         "DuplicateHandle": (B, [H, H, H, C.POINTER(H), D, B, D]),
         "CreateFileW": (H, [W, D, D, P, D, D, H]),
         "InitializeProcThreadAttributeList": (B, [P, D, D, C.POINTER(S)]),

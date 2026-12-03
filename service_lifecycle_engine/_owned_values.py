@@ -110,6 +110,15 @@ class StopRequest:
 
 
 @dataclass(frozen=True, slots=True)
+class ControlReceipt:
+    state: Literal["requested", "already-exited", "unknown"]
+    event: Literal["break", "interrupt"]
+    sequence: int
+    sent_at: float | None
+    errors: tuple[str, ...]
+
+
+@dataclass(frozen=True, slots=True)
 class ProcessScopeSnapshot:
     state: Literal["complete-empty", "complete-nonempty", "unknown"]
     member_pids: tuple[int, ...]

@@ -1,0 +1,58 @@
+# Private Windows Control Sessions
+
+The public capability belongs to `service_lifecycle_engine`; it composes the
+existing WorkloadScope and OwnedRoot instead of creating another process manager.
+Current evidence is deterministic raw-Win32-IO testing only. Native
+adapter/profile status remains **UNQUALIFIED**.
+
+## Acquisition And Launch
+
+`ControlSession.open(profile="windows-private-console-v1")` permits one
+new-console allocation attempt per runner process. It preserves borrowed stdio
+redirections, ignores CTRL_C in the runner, and refuses ambient-console adoption.
+It never first detaches or attaches to another process's console.
+
+`launch(scope, spec)` borrows a fresh WorkloadScope, creates with its atomic Job
+and NEW_PROCESS_GROUP, and seals the scope. Public competing launches refuse
+while the console session is active. The trusted runner must also prohibit raw
+Popen and out-of-band attachment/detachment. This is not hostile-same-user isolation.
+The existing runner is the sender; no application launcher or per-event sender
+process is added.
+
+## Readiness And Events
+
+Only after verifying the actual host handler/readiness protocol may the caller
+use `mark_ready(root)`. It records the caller's completion, not native proof
+manufactured by the library. Redirector creation identity and Python actor
+readiness are distinct.
+
+`send(root, event="break"|"interrupt", sequence=N, deadline=absolute)` targets BREAK
+to the original creation group or explicitly broadcasts CTRL_C inside the owned
+console. Ordered positive sequences cache identical requests; a different event
+requires the next sequence and another native call. `ControlReceipt` records
+requested/already-exited/unknown, event, sequence, pre-send timestamp and errors.
+Requested is not stopped. Unknown/interruption blocks further sends and reuse;
+the same receipt cannot be renewed with a later deadline.
+
+## Release And Failure
+
+`release(root, deadline=absolute)` requires original-root exit and complete-empty
+Job with no recorded uncertainty. It does not call exit130 normal exit0. Close
+each borrowed scope separately after its lease is released.
+
+`close(deadline=absolute)` may free the independently owned console after proven
+cleanup despite a failed delivery, preserving that failure rather than certifying
+normal qualification. In-flight creation/sends prevent detach.
+`invalidate_attachment()` permanently forbids signals, detach and reacquisition.
+A failed cleanup is not permission to close the Job first and pretend that its
+now-unobservable members are absent. Recovery uses the retained Job capability,
+never a scanned or reopened PID; console cleanup does not close the borrowed scope.
+
+Host CTRL_C restoration, actual launcher/fixture migration, native signals,
+P2/P3 and historical-risk gates remain open. No profile is issued, and existing
+native host evidence is unchanged. These pure witnesses are not bootstrap or
+native qualification, deployment approval or permission to restart services.
+
+See [environment and validation](reporting-delivery.md#environment) and the
+[ownership delta](../../openspec/changes/add-provider-neutral-project-reporting/specs/owned-workload-capabilities/spec.md)
+for the acceptance contract and implementation rationale.

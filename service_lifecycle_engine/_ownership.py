@@ -7,6 +7,7 @@ from time import monotonic as _monotonic
 from uuid import uuid4
 
 from . import _windows_job as _io
+from . import _control_state
 from ._owned_cleanup import raise_failures
 from ._owned_values import (
     AbortResult, AdmissionError, LaunchSpec, ProcessScopeSnapshot,
@@ -50,7 +51,8 @@ class WorkloadScope:
                 self._errors.append(error)
 
     def launch(self, spec: LaunchSpec) -> OwnedRoot:
-        with self._lock:
+        with _control_state.lock, self._lock:
+            _control_state.check_launch(self)
             self._check()
             if self._sealed:
                 raise ScopeStateError("sealed")

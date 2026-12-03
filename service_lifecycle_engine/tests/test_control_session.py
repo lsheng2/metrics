@@ -8,8 +8,6 @@ import pytest
 from service_lifecycle_engine.tests.owned_kernel_fake import Kernel as ProcessKernel
 from service_lifecycle_engine.tests.test_owned_console_allocation import Kernel as ConsoleKernel
 
-pytestmark = pytest.mark.xfail(reason="OWN-CONSOLE-SESSION pending")
-
 
 class Kernel(ProcessKernel, ConsoleKernel):
     GetStdHandle = ConsoleKernel.GetStdHandle
@@ -51,7 +49,7 @@ def wired(monkeypatch):
         monkeypatch.setattr(module, "_monotonic", lambda: kernel.now)
     query = import_module("service_lifecycle_engine._windows_job_snapshot")
     monkeypatch.setattr(query, "_query_page",
-                        lambda handle, size: (0, len(kernel.members), kernel.members))
+                        lambda handle, size: (len(kernel.members), len(kernel.members), kernel.members))
     monkeypatch.setattr(query, "_query_active_count", lambda handle: len(kernel.members))
     spec = api.LaunchSpec(("worker",), Path("C:\\owned"), (), api.StdioSpec())
     session = api.ControlSession.open()
