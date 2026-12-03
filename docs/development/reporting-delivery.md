@@ -25,7 +25,7 @@ Do not run this branch with released dev11 or add a compatibility fallback. Prom
 Owner approval covers dev12 candidate/pin/main admission after qualification, not real-state migration or existing runtime activation; [maintenance drain](../architecture/local-runtime-instance-isolation.md#fenced-maintenance-drain) is explicit and separately qualified.
 The candidate uses one submit-operation/code allowlist for rejection proof, not retry advice; summary and authoring share it on write/read.
 Conflicts, undetermined admission, timeout, absent lookup and unknown codes retain uncertainty; result-call failures are not submit refusal evidence.
-Windows is the current priority; Linux/WSL/container validation is deferred, with interfaces retained for later qualification rather than this packet.
+Windows remains the selected host repair and qualification platform. The proposed [ownership repair](../../openspec/changes/add-provider-neutral-project-reporting/process-ownership-decision.md) retains platform-neutral contracts but implements Windows first; its new boundary is not yet qualified. Linux/systemd, WSL and container work is deferred and is not a prerequisite. Witnesses and budgets do not transfer between platforms.
 
 Historical dev11 changed only model output-schema delivery relative to dev10; new-wheel/live gates are separate.
 The released-dev12 lane keeps `D:/AIGC/d12-1202/venv-r2/Scripts/python.exe`; the separate CPython3.13.10/private-runtime lane is defined in the [validation policy](../../.github/ai-governance/validation-lane-policy.md#cpython-repair-lane).

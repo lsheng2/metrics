@@ -1,13 +1,16 @@
-# Windows Ownership Decision Card
+# Process Ownership Decision Card
 
-Status: proposed; architecture, entry contract, acceptance and native budget
-approval required. This card is not an implementation or a qualification receipt.
+Status: Windows-first revision of `6014f0a`, following the owner's latest
+direction. Public contract and executable acceptance are not frozen.
+Windows is the selected implementation/qualification target, not yet qualified.
+Linux is DEFERRED and is not an execution prerequisite. This is not a runtime receipt.
 Execution state remains exclusively in `tasks.md`.
 
 ## Evidence and disposition
 
 Reviewed Dashboard `dc3cd377723e92ebfd0df2f139c69f8545d27fc9` and AIB
 `095658a4a201ba3c0df3f669b96d2b45b4b10c88`.
+Cross-platform follow-up inspected Dashboard `6014f0a` and AIB `9238bdc`.
 The external review is
 `C:\Users\lsheng2\.copilot\session-state\a6fe1830-25e2-40a6-a413-f8ed7bd6cfbc\files\windows-ownership-review-and-bounded-prompt.md`.
 
@@ -23,6 +26,16 @@ Accept the following findings:
    prevents final success, but does not prevent unsafe intermediate cleanup.
 4. `explicit_exit` has no post-callback/finalizer resource check.
 5. This is a Dashboard host/qualification boundary, not a reason to redesign AIB.
+6. Public Windows class names, `creationflags`, `startupinfo` and a requested
+   native abort exit code leak adapter semantics. They do not form a neutral
+   ownership contract.
+
+The owner explicitly selected Windows priority after the cross-platform review.
+Keep the neutral public contract; implement and qualify the Windows adapter first.
+No Linux runner, systemd backend, portability work or Linux budget is required
+for this packet. No remote connection, WSL/container launch or Linux service
+operation has been attempted. The earlier Linux-runner question is superseded,
+not an outstanding owner action.
 
 Qualify two parts of the recommendation:
 
@@ -38,7 +51,7 @@ Qualify two parts of the recommendation:
 
 ### Shared primitive and public edge
 
-Implement the Windows capability inside framework-free
+Implement the neutral ownership contract inside framework-free
 `service_lifecycle_engine`, exported only from its package root.
 Add exactly `ai_host -> service_lifecycle_engine` to the boundary map.
 Do not permit imports from private implementation modules or add exceptions.
@@ -49,24 +62,34 @@ Proposed public API (names to freeze with the executable acceptance contract):
 
 | API | Authority and lifetime |
 | --- | --- |
-| `WindowsWorkloadScope()` | Creates one unnamed external Job; controller stays outside. |
-| `scope.launch(command, *, cwd, env, stdin, stdout, stderr, creationflags, startupinfo)` | Creates one root atomically in the Job, returns `CreatedProcess`; never adopts a PID. |
-| `CreatedProcess.poll()` / `wait(timeout)` | Observe the process using the creation-returned handle; expose PID only for audit and existing console protocol. |
+| `WorkloadScope` | External owner bound to one declared platform profile and a private kernel/manager boundary. No plugin registry or PID-adoption constructor. |
+| `scope.launch(LaunchSpec)` | Launch one root inside that boundary before target execution; return `OwnedRoot`. Spec contains argv, cwd, bounded environment and stdio policy, not native flags. |
+| `OwnedRoot.poll()` / `wait(deadline)` | Observe the original creation capability or manager invocation; return a tagged native exit result, not an assumed Windows status integer. |
+| `OwnedRoot.request_stop(reason, *, deadline)` | Use the owned application stop protocol or a valid native/manager capability; never check a PID and then call `os.kill`. |
 | `scope.seal()` | Irreversibly rejects additional launches by this scope. |
 | `scope.snapshot()` | Returns a typed `ProcessScopeSnapshot`; incomplete queries are `unknown`, never empty. |
-| `scope.abort(exit_code, *, deadline)` | Emergency cleanup through this Job only; cannot convert an earlier failure into success. |
-| `scope.close()` | Releases owned handles; external kill-on-close is explicitly part of this role. |
-| `WindowsHostObservationScope.enter(entry_proof)` | Self-admits current process at an approved early entry; no foreign PID input. |
+| `scope.abort(reason, *, deadline)` | Request emergency cleanup of this owned boundary and return its actual outcome; do not promise a requested process exit code. |
+| `scope.close()` | Release local capabilities, not certify cleanup. Adapter-specific last-close or manager-death recovery must be separately recorded. |
+| `HostObservationScope.enter(entry_proof)` | Obtain read-only observation of a proven host entry scope; no arbitrary PID/cgroup-path input, launch or termination authority. |
 | `host_scope.snapshot()` / `close()` | Observe members excluding the known live self; close never kills self or members. No abort/terminate method. |
 
 `ProcessScopeSnapshot` is a frozen slotted dataclass with `state`
 (`complete-empty`, `complete-nonempty`, `unknown`), audit member PIDs,
-query errors and completeness. Scope identity and role accompany receipts.
-Do not expose raw Job handles as general-purpose application control authority.
+query errors and completeness. Scope identity, role, coverage interval and
+query phase accompany receipts. `complete-empty` means no members for external
+workload observation, but no descendants beyond the verified live self for a
+host observation. These are not interchangeable claims.
+Native exits retain code/signal/manager-result distinctions; abort records
+reason, request, observed effect and cleanup completion independently.
+Do not expose raw native handles as general-purpose application control authority.
 Keep external and host role types separate; do not implement a `kill=False`
 switch that can accidentally become `kill=True` in the production consumer.
 
-### Creation and observation
+Only adapter composition receives Windows console/group flags or systemd unit
+properties. Removing those parameters from the public API does not authorize
+changing existing Windows signal/stdio behavior. No bare-process-group fallback.
+
+### Windows adapter: selected creation and observation
 
 Select native `CreateProcessW` with `STARTUPINFOEXW` and
 `PROC_THREAD_ATTRIBUTE_JOB_LIST`. Explicitly manage attribute storage and handle
@@ -91,10 +114,21 @@ External normal success requires the original root handle to report exit 0,
 sealed launch admission, complete zero membership, successful frozen tests,
 no observation errors and no emergency cleanup.
 
-### Production entry and producer seal
+### Deferred Linux constraints, not an implementation package
 
-Retain `manage.py serve` and the existing single-process composition. Prefer
-early self-admission, but ONLY for a qualified fresh-interpreter entry:
+The review's systemd/cgroup v2 direction is retained only as a future design
+constraint. A pidfd alone cannot prove descendants; process groups cannot replace
+containment. Closing a cgroup fd is not cleanup, live self prevents whole-subtree
+emptiness, and manager cleanup cannot erase a leak. A future profile needs its
+own runner, entry/visibility proof, independent recovery owner, exact native
+tests and budget. No systemd adapter, units, clone3 code or Docker/provider
+portability changes are part of the present Windows packet.
+
+### Production entry and producer seal (Windows packet)
+
+Retain `manage.py serve` and the existing single-process composition.
+Windows early self-admission remains conditional on a qualified
+fresh-interpreter entry:
 
 - Capture callback registration first, then establish the host Job before
   Django, app/provider/runtime imports or application child creation.
@@ -124,7 +158,7 @@ Unknown rollback is not sealed. No deadline is extended to acquire that proof.
 Before cleanup, require complete resource observation for callbacks that depend
 on resources being clear. Explicitly owned independent cleanups (for example
 connections) still run and retain their errors.
-After callbacks, finalizers and producer shutdown, query the Job and remaining
+After callbacks, finalizers and producer shutdown, query the platform scope and remaining
 thread state again before writing the final cleanup verdict and `os._exit`.
 A late child, incomplete query or unsealed producer means failure.
 The observer itself never kills a production member.
@@ -133,13 +167,13 @@ The observer itself never kills a production member.
 
 | Owner | Files / action |
 | --- | --- |
-| Shared primitive | New focused Windows API/capability/model files in `service_lifecycle_engine`, package-root exports, pure tests. No generic platform engine rewrite. |
+| Shared primitive | Neutral model/verdict/capability code and a narrow Windows-Job adapter in `service_lifecycle_engine`, package-root exports, pure tests. No Linux backend, generic plugin or platform engine rewrite. |
 | Host | `exit_inventory.py`, `serve_exit.py`, `lifecycle.py`, `management/commands/serve.py`, `manage.py`; retire `exit_processes.py` discovery after all relevant callers migrate. |
 | Native fixtures | `native_stream_support.py`, `test_serve_native_signal.py`, `test_failed_shutdown_recovery.py`; retain creation capabilities instead of re-discovering descendants. |
 | Entry fixtures | `serve_test_entry.py`, `conformance_cli_entry.py`, failure/recovery/stream entry preludes, `windows_perf_entry.py`, `scripts/validation/project_full_stack_app_entry.py`; audit early-entry coverage before changing them. |
 | Qualification | New controller using the public primitive; migrate `windows_host_process_identity.py` and `windows_host_process_cleanup.py` plus their actual launch-owner call sites. Serialized state/markers are audit evidence, not capabilities. Missing retained authority is unknown, not PID recovery. |
 | Direct guards | `test_exit_process_scope.py`, `test_serve_exit_inventory.py`, `test_windows_performance_processes.py`, `test_windows_process_window_contract.py`, new ownership contract tests. |
-| Documentation | Existing host architecture/operations references, `docs/development/reporting-delivery.md`, validation BKM, precise boundary-map edge, current spec delta. |
+| Documentation | Existing host architecture/operations references, `docs/development/reporting-delivery.md`, validation BKM, precise boundary-map edge and current spec delta. |
 
 Discovery found additional entry and process-window consumers beyond the initial
 review list; they are included above. Their exact launch-owner modifications must
@@ -148,6 +182,24 @@ Read-only ambient performance classification must remain separate from control
 authority; unrelated measurement functionality is not removed to make gates pass.
 The existing JQL Node Job is a composition witness, not an implementation template
 or permission to rewrite provider synchronization.
+
+## Deferred Linux readiness findings
+
+Read-only source assessment, not Linux execution or Windows blockers:
+
+| Finding | Evidence and minimum disposition |
+| --- | --- |
+| No selected runner | This session is Windows; no authorized Linux target, manager scope or interpreter was supplied. No `.service` unit or active workflow runner was found in this checkout. Do not infer that no Linux host exists elsewhere. |
+| Windows-only inventory | `ai_host/exit_processes.py` explicitly raises on non-Windows. New Linux ownership observation is required, not an empty-list shim. |
+| Real startup import blocker | `serve._run_bound_server` calls `project_management.runtime.build_project_runtime`, which imports `run_factories -> access_factory -> jira_capture -> jql -> jql_process`. That module eagerly imports Win32 packages before the run factory can test RUN_UNAVAILABLE. `requirements.txt` excludes pywin32 on Linux. |
+| Provider functionality | Merely moving Win32 imports behind a platform branch can unblock imports but cannot qualify real JQL execution. Preserve parser behavior, bounded IO/time/resource control and descendant ownership; no fake parser, disabled capture or successful unsupported result. |
+| Stale container entry | `ops/docker/Dockerfile` uses multi-worker Gunicorn and `metrics.wsgi`, contrary to the single-process serve contract. It is not the first Linux profile. Do not rewrite or qualify Docker in this packet. |
+| Platform-bound tests | `conformance_environment_cases.py` asserts Windows and Proactor; native fixtures use CTRL_BREAK and Windows console semantics. These frozen assertions stay unchanged. |
+
+These findings are deferred together. Do not fix them during the Windows
+ownership packet or require a Linux host to proceed. Any future Linux work
+must independently qualify real startup/provider paths and dependencies;
+merely making imports succeed or copying Windows receipts is insufficient.
 
 ## Acceptance contract to freeze before implementation
 
@@ -158,22 +210,27 @@ This design approval does not silently authorize rewriting an existing oracle.
 Old implementation-specific scan tests may be replaced only with an explicit
 old requirement -> new test mapping, preserving resource safety requirements.
 
-| ID | Required observable negative / witness |
-| --- | --- |
-| OWN-01 | Foreign, protected and stale candidates cause no lookup or termination; global discovery is not called. |
-| OWN-02 | Owned handle/Job query failure yields unknown and prevents normal success. |
-| OWN-03 | Parent/child PID reuse and substitution before control cannot grant a different object authority. |
-| OWN-04 | Root creates a grandchild and exits immediately; the Job still reports the descendant. |
-| OWN-05 | Root exit 0 with a surviving member is failure, including after successful emergency cleanup. |
-| OWN-06 | Admission failure leaves target canary unexecuted, with no uncontrolled fallback. |
-| OWN-07 | Valid nested Jobs work; invalid nesting and breakaway cannot produce successful escape. |
-| OWN-08 | Job control handle is not inherited; controller death causes the documented external cleanup. |
-| OWN-09 | Closing production observation cannot kill self or children; roles cannot be interchanged. |
-| OWN-10 | Unknown/incomplete observation or unsealed producers cannot enable resources-clear cleanup. |
-| OWN-11 | A cleanup/finalizer-created child is detected by the final boundary check. |
-| OWN-12 | Partial/changing member lists and absent notifications cannot mean empty; bounded exhaustion is unknown. |
-| OWN-13 | Late entry/pre-entry resources cannot receive a full-coverage claim; unqualified entry is refused. |
-| OWN-14 | A synthetic foreign sentinel, held by its creator and outside the target Job, survives target cleanup. |
+| ID | Common invariant | Windows binding (selected) | Linux mapping (deferred, not frozen) |
+| --- | --- | --- | --- |
+| OWN-01 | Discovery grants no lookup/control authority. | Foreign/protected/stale PID graph never reaches OpenProcess/terminate. | No procfs tree or cgroup-path discovery authorizes signal/migration. |
+| OWN-02 | Failed owned observation is unknown, not empty. | Retained handle/Job query denial. | Owned cgroup/manager permission or visibility loss. |
+| OWN-03 | Identifier reuse cannot transfer authority. | PID reuse and handle-to-control substitution. | PID reuse or replacement manager invocation/cgroup. |
+| OWN-04 | Root exit does not lose descendant coverage. | Immediate root exit with live grandchild. | fork/setsid descendant survives root inside the same subtree. |
+| OWN-05 | Cleanup does not erase a prior leak failure. | Job cleanup after root exit 0 with member. | Manager kill/automatic cleanup after root exit 0 with populated subtree. |
+| OWN-06 | Admission failure prevents target execution. | Job-list failure leaves canary absent. | Manager pre-exec boundary failure leaves canary absent. |
+| OWN-07 | Valid hierarchy is contained; escape cannot pass. | Nested Jobs and rejected breakaway. | Populated child cgroup and refused unauthorized migration/broker launch. |
+| OWN-08 | Controller death has an independent recovery owner. | No inherited control handle; last-close cleanup. | Bound controller/workload units; manager performs bounded recovery, not fd close. |
+| OWN-09 | Observer close cannot control production members. | No self termination or role interchange. | Closing observation fd neither kills self nor claims cleanup. |
+| OWN-10 | Unknown or unsealed cannot enable dependent cleanup. | Common host logic plus native query witness. | Same logic; live self is not mistaken for an empty subtree. |
+| OWN-11 | Final check follows cleanup/finalizers. | Late child appears in final Job check. | Late child or populated nested cgroup appears in final hierarchy check. |
+| OWN-12 | Partial/changing evidence never means complete-empty. | Changing Job buffers; missing IOCP notifications. | Partial hierarchy/permission loss/event loss; bounded retry exhaustion. |
+| OWN-13 | Entry coverage is proved, not asserted retrospectively. | Late self-admission is ineligible. | Post-exec cgroup migration or missing manager-entry proof is ineligible. |
+| OWN-14 | Creator-held foreign sentinel survives cleanup. | Sentinel outside target Job. | Sentinel in a separate task-owned manager/cgroup scope. |
+
+Freeze shared deterministic tests and the selected Windows native witnesses.
+The Linux column is a future semantic mapping, not an executable-oracle freeze
+or a dependency of Windows acceptance. Track platform status separately.
+Keep existing Proactor/CTRL_BREAK/Windows assertions unchanged.
 
 Two distinct invalid implementations must fail: graph-based authorization with
 same-handle checking (OWN-01/03), and root-exit-only success (OWN-04/05).
@@ -181,15 +238,23 @@ Unknown-to-empty cleanup must independently fail OWN-02/10/11.
 
 ## Milestones, gates and proposed new budget
 
-P0: approve this decision/entry/public-edge/budget card; then freeze executable
-OWN-01..14 with the acceptance owner. No application/native workload in P0.
+P0: approve the neutral contract, Windows entry/public-edge decisions and the
+bounded Windows packet below; freeze executable shared/Windows OWN-01..14
+with the acceptance owner before implementation. No Linux prerequisite.
 
-M1: capability, atomic creation, role separation, pure negatives and new external
-controller. M2: production entry/seal/final-check plus all dependent consumers
-and current docs. Each milestone has focused tests and a scoped green commit;
-neither is permission for publication or a native qualification retry.
+M1: common capability/verdict, Windows Job adapter, pure negatives and new
+controller. M2: production entry/seal/final-check, dependent Windows consumers
+and current docs. Then Windows P2 short probes and P3 one qualification pass.
+Each milestone has focused tests and a scoped green commit; none grants
+publication, historical incident waiver or an unbudgeted retry.
 
-P2: at most six top-level synthetic probes, each 20 seconds plus 5 seconds
+The selected interpreter remains the isolated CPython3.13.10/private-runtime
+environment recorded in the validation policy. No interpreter/package change.
+Linux budget is NOT ALLOCATED and no native work is scheduled on Linux.
+
+### Selected Windows budget (unchanged proposal, approval pending)
+
+Windows P2: at most six top-level synthetic probes, each 20 seconds plus 5 seconds
 owned cleanup, total at most 3 minutes. Freeze these launch shapes before run:
 
 | Probe | At most, excluding the existing supervisor | Main witness |
@@ -206,14 +271,14 @@ stops the entire packet. API-error injection does not touch real protected
 processes. If these launch shapes cannot cover the frozen contract, revise and
 obtain approval before execution, not by adding probes.
 
-P3: one host-only job (existing 59-case scope, maximum 600 seconds) and one
+Windows P3: one host-only job (existing 59-case scope, maximum 600 seconds) and one
 non-host job (deduplicated union of previous reporting49 and embedding15,
 maximum 2700 seconds). Freeze exact collected node IDs; selector counts are not
 case counts. Do not claim the union is 64 until collection proves it.
 Reuse diagnostics46 and AIB121/44 only with an explicit unchanged-dependency
 argument. Shared ownership changes invalidate previous resource guarantees.
 
-New native P2+P3 window: at most 60 minutes of accumulated native execution and
+Proposed Windows P2+P3 window: at most 60 minutes of accumulated native execution and
 owned cleanup, with one monotonic receipt accounting for both phases. No reset
 between jobs, no extra reruns, no full1100/1282 sweep.
 The proposed new 2700-second combined job ceiling requires explicit approval;
@@ -240,6 +305,21 @@ unknown facts and residual risk. The earlier four-Git-event decision does not
 cover these incidents. This proposal does not request or assume that waiver.
 Human acceptance, push/publication, real-data migration and archive remain
 separate. New technical PASS would not itself close those gates.
+
+## Design sources (not native qualification)
+
+- [Kernel cgroup v2 contract](https://docs.kernel.org/admin-guide/cgroup-v2.html):
+  fork inheritance, non-recursive/unstable PID lists, hierarchical populated and
+  explicit cgroup.kill behavior.
+- [systemd.service](https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html):
+  Type=exec and ExitType=cgroup; the latter was added in version 250.
+- [systemd.kill](https://www.freedesktop.org/software/systemd/man/latest/systemd.kill.html):
+  control-group stop, TimeoutStopSec and escalation are manager interventions.
+- [systemd.unit](https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html):
+  BindsTo plus After couples workload lifetime to a live controller service.
+
+Linux success cannot qualify Windows, resolve old process incidents or close
+the whole topic. Unsupported profiles remain explicitly NOT QUALIFIED.
 
 Docs impact: architecture, operations and public API/reference after
 implementation. P0 changes proposed design and status only; do not rewrite
