@@ -140,4 +140,6 @@ def prepare():
 
 
 if __name__ == "__main__":
-    raise SystemExit(main(configure=configure, prepare=prepare, diagnose_errors=False))
+    raise SystemExit(main(
+        entry_file=Path(__file__).resolve(), configure=configure, prepare=prepare, diagnose_errors=False,
+    ))

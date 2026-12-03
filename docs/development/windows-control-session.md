@@ -29,6 +29,16 @@ The direct `manage.py serve` entry calls it after admission and before Django
 import/dispatch. Failure refuses startup with exit3 and the original cause;
 non-serve commands and refused admission do not change console handling.
 
+Production and qualification entries share `ai_host.entry_admission.prepare_console_entry`
+after installing exit capture. The nine existing qualification scripts admit their
+own direct-file path before loading the isolated test environment. The shared
+fixture requires that path explicitly; it does not infer identity from arguments
+or substitute its own file. The conformance CLI dispatches Django directly after
+admission rather than nesting `manage.py`. Qualification profiles must bind the
+exact scripts and audited startup closure; production profiles exclude test entries.
+Passing the pure ordering/dispatch guards does not issue either profile or qualify
+the existing native launchers.
+
 Only after verifying the actual host handler/readiness protocol may the caller
 use `mark_ready(root)`. It records the caller's completion, not native proof
 manufactured by the library. Redirector creation identity and Python actor

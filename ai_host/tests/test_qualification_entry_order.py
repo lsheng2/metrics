@@ -6,8 +6,6 @@ from types import SimpleNamespace
 
 import pytest
 
-pytestmark = pytest.mark.xfail(reason="OWN-QUAL-ENTRY pending")
-
 ROOT = Path(__file__).resolve().parents[2]
 ENTRIES = [
     "serve_test_entry", "serve_signal_entry", "serve_stream_entry", "serve_failure_entry",

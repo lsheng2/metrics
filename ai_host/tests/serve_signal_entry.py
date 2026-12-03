@@ -59,4 +59,4 @@ def prepare():
 
 
 if __name__ == '__main__':
-    raise SystemExit(main(prepare=prepare))
+    raise SystemExit(main(entry_file=Path(__file__).resolve(), prepare=prepare))

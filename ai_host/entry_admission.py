@@ -1,6 +1,7 @@
 """Application access to the original library-admitted host observer."""
 from dataclasses import dataclass
 from pathlib import Path
+import sys
 from threading import RLock
 
 from service_lifecycle_engine import EntryProofError, HostObservationScope
@@ -20,6 +21,22 @@ class _AdmittedEntry:
 
 _admitted_entry: _AdmittedEntry | None = None
 _admission_lock = RLock()
+
+
+def prepare_console_entry(entry_file: Path) -> HostObservationScope:
+    """CLI setup after the direct entry has installed exit capture."""
+    try:
+        observer = admit_current_entry(entry_file)
+    except EntryAdmissionError as exc:
+        print(f"Host entry refused: {exc.code}", file=sys.stderr)
+        raise SystemExit(3) from exc
+    from service_lifecycle_engine import ScopeStateError, enable_console_interrupts
+    try:
+        enable_console_interrupts()
+    except (OSError, ScopeStateError) as exc:
+        print("Host entry refused: console_interrupt_restore_failed", file=sys.stderr)
+        raise SystemExit(3) from exc
+    return observer
 
 
 def get_admitted_observer() -> HostObservationScope | None:

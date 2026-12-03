@@ -12,18 +12,8 @@ def main():
     if len(sys.argv) > 1 and sys.argv[1] == 'serve':
         from ai_host.exit_inventory import install_exit_capture
         install_exit_capture()
-        from ai_host.entry_admission import EntryAdmissionError, admit_current_entry
-        try:
-            admit_current_entry(entry_file)
-        except EntryAdmissionError as exc:
-            print(f"Host entry refused: {exc.code}", file=sys.stderr)
-            raise SystemExit(3) from exc
-        from service_lifecycle_engine import ScopeStateError, enable_console_interrupts
-        try:
-            enable_console_interrupts()
-        except (OSError, ScopeStateError) as exc:
-            print("Host entry refused: console_interrupt_restore_failed", file=sys.stderr)
-            raise SystemExit(3) from exc
+        from ai_host.entry_admission import prepare_console_entry
+        prepare_console_entry(entry_file)
     os.environ.setdefault("DJANGO_SETTINGS_MODULE", "metrics.settings.production")
     try:
         from django.core.management import execute_from_command_line
