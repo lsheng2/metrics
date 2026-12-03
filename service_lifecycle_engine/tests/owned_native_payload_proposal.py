@@ -89,6 +89,7 @@ def nested(directory, deadline):
     import win32api
     import win32job
     from service_lifecycle_engine import WorkloadScope
+    from scripts.validation.owned_workload_wait import wait_owned_empty
     self_job = win32job.CreateJobObject(None, None)
     win32job.AssignProcessToJobObject(self_job, win32api.GetCurrentProcess())
     worker_scope = WorkloadScope.open(profile="windows-job-v1")
@@ -115,6 +116,7 @@ def nested(directory, deadline):
         worker.request_stop("normal", deadline=deadline)
         assert worker.wait(deadline).exit.code == 0
         worker_scope.seal()
+        wait_owned_empty(worker_scope, deadline=deadline)
         assert worker_scope.normal_result(worker, deadline=deadline).normal
     finally:
         worker_scope.close()
