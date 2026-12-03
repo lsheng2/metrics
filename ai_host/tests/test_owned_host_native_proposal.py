@@ -2,12 +2,6 @@
 import json
 import time
 
-import pytest
-
-
-pytestmark = pytest.mark.xfail(run=False, reason="OWN-N5/N6 unapproved; no native execution")
-
-
 def launch_spec(mode, directory, deadline):
     import hashlib
     import os

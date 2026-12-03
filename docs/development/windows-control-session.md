@@ -206,9 +206,11 @@ qualify these cases. N6's late child shares the normal capture/import prelude
 before application imports, but still makes its first admission attempt only
 after entering the application phase.
 
-The complete frozen input manifest and profile issuance remain unfinished.
-Native signals, P2/P3 and historical-risk gates remain open. No profile is issued, and existing
-native host evidence is unchanged. These pure witnesses are not bootstrap or
+Profile issuance is authorized only for the reviewed private qualification copy;
+the final complete manifest must be verified before dispatch. Pending markers
+are removed solely to freeze that executable packet, not to authorize broad test
+discovery. Native signals, P2/P3 and historical-risk gates remain open, and existing
+native host evidence is unchanged. Static readiness and pure witnesses are not bootstrap or
 native qualification, deployment approval or permission to restart services.
 
 See [environment and validation](reporting-delivery.md#environment) and the

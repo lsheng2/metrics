@@ -10,9 +10,6 @@ import uuid
 import pytest
 
 
-pytestmark = pytest.mark.xfail(run=False, reason="OWN-NATIVE unapproved; no native execution")
-
-
 def read(path, deadline):
     while not path.exists():
         assert time.monotonic() < deadline, f"missing native handshake: {path.name}"

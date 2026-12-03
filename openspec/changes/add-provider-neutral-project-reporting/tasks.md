@@ -1,15 +1,17 @@
 # Provider-Neutral Project Reporting Execution Plan
 > Do not execute parent summaries as one giant task.
 ## Now / Next / Blockers
-Now: 0113913 fixes code identity (47 pure PASS); offline unissued candidate binds352 artifacts/5 entries, all42 native signatures Valid. Actor stdout framing1 RED ->5 PASS; strict packet parsing preserved. No profile issuance or native workload.
-Next: Commit actor-line framing, obtain scoped candidate readiness, freeze final packet and run P2/P3. Carry600s conservative debit; original limits remain.
-Blockers: Actual entry/native qualification UNQUALIFIED; final immutable profiles/manifest remain pending. Scoped review is not final topic signoff. Historical orphan/ownership disposition remains separate; no global PID cleanup, retroactive qualification, release or restart.
+Now: 6d333da fixes actor framing (5 PASS). Independent code/PATH13+9 PASS and exact352-artifact profile static readiness approved; source refresh verified2403 tracked files and unchanged profile artifacts. Removing only six pending marks to freeze the executable packet; no native PASS.
+Next: Install approved qualification-only profile pair, finalize/verify immutable manifest with600s prior debit, then execute N1..N6/host67/nonhost64 once, fail-fast, under original limits.
+Blockers: Actual entry/native qualification UNQUALIFIED until exact packet completes. Scoped readiness is not final topic signoff. Historical orphan/ownership disposition remains separate; no global PID cleanup, retroactive qualification, release or restart.
 Assumptions: existing Windows artifacts and main/dev12 remain immutable; Linux/WSL/Docker work is deferred and not blocking. No business deadline/archive-byte rewrite, real-data/provider/model action or publication. One ledger; platform qualification and historical incident disposition remain separate.
 Evidence: own-code-identity-green.xml47 PASS; own-actor-framing-red.xml1 FAIL ->own-actor-framing-green.xml5 PASS. Stage profile-candidate-0113913 is unissued; five raw observations/failed assemblies retained. Full interpreter/venv/Git inventory43549 hashes cost69.168s, not native usage or qualification.
 Docs impact: windows-control-session.md defines stable code identity, exact source/cache hashes and standalone actor JSON framing. No rollout or historical reclassification.
 - [x] SUMMARY.RECOVERY - Deadline-bound observation, bounded durable journaling and same-stage recovery are implemented; frozen SUMMARY-1..3 and supplemental cancellation/contract/deadline guards pass in the installed full run. Topic-level attribution and human gates remain separate.
 - [x] SUMMARY.TRUST - System-validated candidates, explicit adoption and deterministic facts remain separate; frozen SUMMARY-4..7 and supplemental replay/interleaving guards pass in the installed full run. This does not certify narrative truth or count as human acceptance. Completed SUMMARY receipts remain in [design](design.md#completed-summary-milestone-record-historical); current ownership work does not reopen them.
 ## Decisions
+- OWN.E.ISSUE (delegated, 2026-12-04): accept independent static readiness of profile-candidate-0113913 (primary83be02f33b1fa575ec75311600fce5fb83db5f7a8f8bca8698893f013747a68a; sidecarb1efafdff7369bb8eed75f36ee4d7794b0a810e685b18f8d4c842f95745acd3b). Replace only pending approval_reference; install pair solely in owned staging source/ops/entry. 6d333da actor framing is independently outside all352 startup bindings; own RED/GREEN and archive comparison cover it. No production profile, live service or additional observation.
+- OWN.E.DISPATCH (delegated, 2026-12-04): freeze committed marker removals and final full-input manifest before any launch. After profile pair/hash verification, authorize the existing single N1..N6/host67/nonhost64 packet via original-Job controller only: prior600s, cumulative3600s,20/600/2700 ceilings,5s cleanup reserve. Do not retry a failed/inflight packet or change output root. No historical-risk waiver or authority over old objects; retain their separate disposition gate.
 - OWN.CODE.IDENTITY (delegated, 2026-12-04): unchanged source/code produced different default marshal hashes when constants gained references; diagnostic and two pure RED guards confirm false admission refusal. Use pinned CPython marshal format2 for all code identities, retaining exact source/cache/artifact hashes and entry offsets. Rebind only supplemental private fixtures; no frozen oracle or issued-profile compatibility. Five read-only observations exhausted; any further observation needs a new bounded decision, not an implicit retry.
 - OWN.E.AUDIT (delegated, 2026-12-04): at most5 read-only prelude self-observations, no admission/Job/console/children/app/provider/timer or auto-issuance;3 used. Native images now require duplicate-free exact membership (application retains baseline), not enumeration order; all path/hash/kind and ordered loader checks remain. Independent49+3 precedes this correction. Explicitly trust the installed CrowdStrike8.10.21408.0 image hash03f5aadfa162fd5d9ac9f0395a576d1f5a81e78d733637836d0342465f870534 with Valid hardware-publisher signature, not arbitrary System32 files or reviewed closed-source behavior; no sensor change. Existing tool call5PWCTmJMzOrtudd9Mpq6y1NG spans14:57:14.036Z..14:59:00.873Z=106.837s on2026-12-03; scoped reviewer accepts600s conservative carry-in for this execution/cleanup-attempt interval, leaving<=3000s. Earlier five exit-status invocations selected only two pure nodes; the single broad invocation is the quarantined97.158s native subset. No descendant-absence claim, double counting, old event closure, new probe or total-budget extension.
 - OWN.N6.PRELUDE/P3 (delegated, 2026-12-04): explicitly amend the N5/N6 payload, not its assertions: late-child installs the same capture/import prelude before app imports, without admitting an observer. Its first library/facade admission still occurs only after real application imports. The old early branch omitted a required baseline module, conflating bootstrap drift with late-entry refusal. Pure dispatch3 exposes1 RED; preserve all N6 assertions and budget. Freeze evidence/owned-windows-selection.json SHA2565b45bb2ee3e2dec519b0350670b1d3a5748f4e3c7f8a3aa3774b1b49d954e4e7: host67=old59+8 with ordinary57 before console10, nonhost64=reporting/embedding union. Collection only;600/2700/3600 unchanged, no extra probes.
@@ -1155,21 +1157,7 @@ next-stage handoff, not a claim that the peer agent has started or that live per
 Completed 2026-11-01 C0 planning record is retained in [execution history](execution-history.md#c0-execution-handoff-readiness-historical).
 
 ## Coding-Readiness Preparation
-2026-11-01用户要求执行准备直到可以开始编码，并提供对方同类提示词。
-Scope of the readiness conclusion is the next C0.N1 packet, not all future W2-W7 or BASE-B.
-Reused the already passed C0.PLAN.R instead of another plan-review cycle.
-Created the owned ignored .tmp/task-run-c0/ directory; verified/copied 19 pack artifacts plus manifest/wheel.
-Installed SDK0.1.0a1, httpx0.28.1 and jsonschema4.26.0 with dependencies in its Python3.13.7 venv;
-pip check passed. All 13 pip install entries have SHA-256 evidence in the local UTF-8 report.
-The main .venv, global settings, base source, real credentials and business data were not changed.
-Installed SDK source bytes match the copied wheel. A bounded MockTransport probe passed three successful
-submit/by-key/result calls and one typed timeout with the original key; socket guards observed zero network attempts.
-An initial metadata-reading attempt failed under Windows cp1252; explicit UTF-8 report parsing fixed the probe.
-No backend service, real authentication, DB transaction, provider or full 12-case C0 suite was run.
-Preparation receipt: .tmp/task-run-c0/preparation.json; environment/plan now READY_TO_CODE_C0_N1.
-C0.N1/C0.R remain open until the planned validation asset is coded and reviewed.
-Base prompt and shared CODE_READY criteria are in execution-handoff.md sections8/9;
-base readiness cannot be claimed until its owner returns a scoped evidence-backed reply.
+The completed 2026-11-01 preparation record is retained verbatim in [execution history](execution-history.md#coding-readiness-preparation-historical).
 
 ## C0.N1 Implementation And Wait Points
 

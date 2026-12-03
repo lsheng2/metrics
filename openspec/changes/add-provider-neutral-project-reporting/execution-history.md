@@ -37,6 +37,26 @@ Checks: OpenSpec strict/whitespace PASS; 16 docs/44 relative file targets PASS;
 input/output fixture hashes match. These are plan/data checks, not executed SDK or product tests.
 C0.N1/C0.R remain open; BASE-B implementation-plan readiness is still owned by the base agent.
 
+## Coding-Readiness Preparation (historical)
+
+Moved verbatim from tasks.md on 2026-12-04; the following records the 2026-11-01 state.
+
+2026-11-01用户要求执行准备直到可以开始编码，并提供对方同类提示词。
+Scope of the readiness conclusion is the next C0.N1 packet, not all future W2-W7 or BASE-B.
+Reused the already passed C0.PLAN.R instead of another plan-review cycle.
+Created the owned ignored .tmp/task-run-c0/ directory; verified/copied 19 pack artifacts plus manifest/wheel.
+Installed SDK0.1.0a1, httpx0.28.1 and jsonschema4.26.0 with dependencies in its Python3.13.7 venv;
+pip check passed. All 13 pip install entries have SHA-256 evidence in the local UTF-8 report.
+The main .venv, global settings, base source, real credentials and business data were not changed.
+Installed SDK source bytes match the copied wheel. A bounded MockTransport probe passed three successful
+submit/by-key/result calls and one typed timeout with the original key; socket guards observed zero network attempts.
+An initial metadata-reading attempt failed under Windows cp1252; explicit UTF-8 report parsing fixed the probe.
+No backend service, real authentication, DB transaction, provider or full 12-case C0 suite was run.
+Preparation receipt: .tmp/task-run-c0/preparation.json; environment/plan now READY_TO_CODE_C0_N1.
+C0.N1/C0.R remain open until the planned validation asset is coded and reviewed.
+Base prompt and shared CODE_READY criteria are in execution-handoff.md sections8/9;
+base readiness cannot be claimed until its owner returns a scoped evidence-backed reply.
+
 ## SDK020 Completion Checkpoint
 
 2026-11-05用户明确释放`IP-SDK020-READY`并授权开始集成；必要的Base小问题可直接修复。
