@@ -1,12 +1,12 @@
 """Validate a deployment-issued startup closure against current raw observations."""
 import hashlib
 import json
-import marshal
 from pathlib import Path
 import re
 
 from ._entry_runtime import runtime_inputs as _runtime_inputs
 from ._entry_runtime import isolation_flags as _isolation_flags
+from ._entry_runtime import _code_digest
 from ._owned_values import EntryProofError
 
 
@@ -95,7 +95,7 @@ def _phase(entry, runtime, closure):
     _require(bool(frames), "entry_not_direct")
     path, code, offset = frames[0]
     _require(path == str(entry) and code.co_filename == str(entry), "entry_not_direct")
-    digest = _digest(marshal.dumps(code))
+    digest = _code_digest(code)
     matches = [site["phase"] for site in phases[str(entry)]
                if site["code_sha256"] == digest
                and site["offsets"][0] <= offset <= site["offsets"][1]]

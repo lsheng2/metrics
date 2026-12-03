@@ -29,7 +29,7 @@ def test_source_and_validated_cache_are_both_bound(tmp_path):
     assert binding["loader"] == "source"
     assert binding["origin"] == str(path)
     assert binding["code_sha256"] == hashlib.sha256(
-        marshal.dumps(compile(path.read_bytes(), str(path), "exec"))).hexdigest()
+        marshal.dumps(compile(path.read_bytes(), str(path), "exec"), 2)).hexdigest()
     assert binding["cached"] is None
     cache = tmp_path / "bootstrap.pyc"
     code = compile(path.read_bytes(), str(path), "exec")

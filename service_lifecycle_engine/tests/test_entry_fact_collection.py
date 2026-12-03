@@ -62,7 +62,7 @@ def fixture(monkeypatch, tmp_path):
                 "customization_files", "native_images", "dll_directories")
         }},
         "entry_phases": {str(entry): [{
-            "code_sha256": hashlib.sha256(marshal.dumps(code)).hexdigest(),
+            "code_sha256": hashlib.sha256(marshal.dumps(code, 2)).hexdigest(),
             "offsets": [0, 4], "phase": "entry-prelude",
         }]},
     }

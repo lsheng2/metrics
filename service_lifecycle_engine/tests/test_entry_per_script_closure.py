@@ -17,7 +17,7 @@ def two_entries(monkeypatch, tmp_path):
     closure["artifacts"][str(second)] = {
         "sha256": hashlib.sha256(second.read_bytes()).hexdigest(), "kind": "entry"}
     closure["entry_phases"][str(second)] = [{
-        "code_sha256": hashlib.sha256(marshal.dumps(code)).hexdigest(),
+        "code_sha256": hashlib.sha256(marshal.dumps(code, 2)).hexdigest(),
         "offsets": [0, 4], "phase": "entry-prelude"}]
     closure["resolutions"][str(second)] = deepcopy(closure["resolutions"][str(first)])
     closure["resolutions"][str(second)]["modules"]["sys"] = {

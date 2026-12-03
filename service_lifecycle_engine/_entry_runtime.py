@@ -18,7 +18,8 @@ def _path(value):
 
 
 def _code_digest(code):
-    return hashlib.sha256(marshal.dumps(code)).hexdigest()
+    # Reference-aware marshal formats encode incidental owners of constants.
+    return hashlib.sha256(marshal.dumps(code, 2)).hexdigest()
 
 
 def _pyc_code(path, source=None):

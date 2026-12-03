@@ -36,7 +36,7 @@ def exercise(monkeypatch, tmp_path, *, foreign_original, script_argument):
     source_hash = hashlib.sha256(target.read_bytes()).hexdigest()
     closure["artifacts"][str(target)]["sha256"] = source_hash
     closure["entry_phases"][str(target)] = [{
-        "code_sha256": hashlib.sha256(marshal.dumps(main_code)).hexdigest(),
+        "code_sha256": hashlib.sha256(marshal.dumps(main_code, 2)).hexdigest(),
         "offsets": [0, len(main_code.co_code) - 1], "phase": "entry-prelude",
     }]
     original = original_dir / "entry.py" if foreign_original else target
