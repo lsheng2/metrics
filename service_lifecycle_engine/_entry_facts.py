@@ -45,7 +45,7 @@ def _read_closure(directory):
                          object_pairs_hook=_unique_object)
     _require(isinstance(closure, dict) and set(closure) == {
         "schema_version", "profile_sha256", "purpose", "issuer",
-        "approval_reference", "artifacts", "resolution", "entry_phases"})
+        "approval_reference", "artifacts", "resolutions", "entry_phases"})
     _require(type(closure["schema_version"]) is int and closure["schema_version"] == 1)
     _require(closure["purpose"] in ("production", "qualification"))
     _require(all(isinstance(closure[key], str) and closure[key].strip()
@@ -53,6 +53,11 @@ def _read_closure(directory):
     _require(_hash(closure["profile_sha256"]))
     _same(_digest((directory / "windows-isolated-serve-v1.json").read_bytes()),
           closure["profile_sha256"])
+    resolutions, phases = closure["resolutions"], closure["entry_phases"]
+    _require(isinstance(resolutions, dict) and bool(resolutions) and isinstance(phases, dict)
+             and set(resolutions) == set(phases))
+    _require(all(_canonical(path) and isinstance(value, dict)
+                 for path, value in resolutions.items()))
     artifacts = closure["artifacts"]
     _require(isinstance(artifacts, dict) and bool(artifacts))
     for path, record in artifacts.items():
@@ -157,7 +162,8 @@ def _module_closure(runtime, resolution, artifacts, phase):
 def _collect(entry, directory):
     closure = _read_closure(directory)
     _require(all(value is True for value in _isolation_flags().values()), "entry_not_isolated")
-    resolution, artifacts = closure["resolution"], closure["artifacts"]
+    _require(str(entry) in closure["resolutions"])
+    resolution, artifacts = closure["resolutions"][str(entry)], closure["artifacts"]
     fixed = ("sys_path", "meta_path", "path_hooks", "pth_files",
              "customization_files", "native_images", "dll_directories")
     _require(isinstance(resolution, dict) and set(resolution) == {

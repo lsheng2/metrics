@@ -993,7 +993,8 @@ The same protected directory has a deployment-owned
 `schema_version=1`, `profile_sha256` (primary artifact bytes), `purpose`
 (`production`/`qualification`), nonempty `issuer` and `approval_reference`,
 `artifacts` (canonical artifact path -> SHA256/kind/source-or-pyc/loader binding),
-`resolution` (ordered import paths, .pth/customization and native-loader inputs),
+`resolutions` (canonical entry path -> exact ordered import paths, module,
+.pth/customization and native-loader inputs; keys equal the phase-map keys),
 and `entry_phases` (canonical entry path -> reviewed code-unit hashes and
 instruction-offset ranges labelled `entry-prelude` or `application`).
 These are sidecar inputs to the real fact collector, NOT new fields in the

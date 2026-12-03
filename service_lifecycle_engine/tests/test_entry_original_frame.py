@@ -55,7 +55,7 @@ def exercise(monkeypatch, tmp_path, *, foreign_original, script_argument):
         inputs["process_image"], inputs["python_dll"], inputs["native_images"]))
     monkeypatch.setattr(raw.native, "command_line", lambda: argv[:])
     monkeypatch.setattr(facts, "_runtime_inputs", raw.runtime_inputs)
-    closure["resolution"].update(meta_path=[], path_hooks=[])
+    closure["resolutions"][str(target)].update(meta_path=[], path_hooks=[])
     profile = {
         "schema_version": 1, "profile_id": "windows-isolated-serve-v1",
         "platform": "win32", "python_version": [3, 13, 10],

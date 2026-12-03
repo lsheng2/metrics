@@ -56,17 +56,17 @@ def fixture(monkeypatch, tmp_path):
                                (process_image, "process-image"),
                                (dll, "python-dll"), (config, "venv"))
         },
-        "resolution": {
+        "resolutions": {str(entry): {
             key: deepcopy(runtime[key]) for key in (
                 "sys_path", "meta_path", "path_hooks", "modules", "pth_files",
                 "customization_files", "native_images", "dll_directories")
-        },
+        }},
         "entry_phases": {str(entry): [{
             "code_sha256": hashlib.sha256(marshal.dumps(code)).hexdigest(),
             "offsets": [0, 4], "phase": "entry-prelude",
         }]},
     }
-    closure["resolution"].update(
+    closure["resolutions"][str(entry)].update(
         application_modules=["framework", "host.state"],
         bootstrap_files={"pyvenv.cfg": str(config)})
     sidecar = tmp_path / "windows-startup-closure-v1.json"
@@ -147,7 +147,7 @@ def test_namespace_binding_uses_ordered_locations_without_fake_file(monkeypatch,
                  "locations": [str(tmp_path / "native")], "cached": None,
                  "code_sha256": None}
     runtime["modules"]["native_namespace"] = deepcopy(namespace)
-    closure["resolution"]["modules"]["native_namespace"] = deepcopy(namespace)
+    closure["resolutions"][str(entry)]["modules"]["native_namespace"] = deepcopy(namespace)
     save()
     assert subject.read_current(entry, tmp_path)["bootstrap_complete"] is True
     runtime["modules"]["native_namespace"]["locations"].append(str(tmp_path / "injected"))
