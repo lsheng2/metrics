@@ -209,9 +209,6 @@ def main():
         raise SystemExit("not a qualification invocation")
     sys.path.insert(0, str(ROOT))
     mode, directory, deadline = sys.argv[1], Path(sys.argv[2]), float(sys.argv[3])
-    if mode == "late-child":
-        late_child(directory, deadline)
-        return
     if mode == "child":
         import os
         publish(directory, "child-ready", {"pid": os.getpid()})
@@ -220,6 +217,9 @@ def main():
     from ai_host.exit_inventory import install_exit_capture
     install_exit_capture()
     from ai_host.entry_admission import admit_current_entry
+    if mode == "late-child":
+        late_child(directory, deadline)
+        return
     observer = admit_current_entry(ENTRY)
     if mode == "n5":
         observer_close(observer, directory, deadline)

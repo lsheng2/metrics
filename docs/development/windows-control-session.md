@@ -171,7 +171,17 @@ host qualification additionally requires one actual console-actor marker.
 Historical `run_safe_v3.py` and its receipts remain immutable and are not authorized
 for another run. Neither a Job receipt nor pure controller tests qualify a packet.
 
-Exact P2/P3 ordering, frozen input manifest and profile issuance remain unfinished.
+The collected Windows selection is frozen in
+`openspec/changes/add-provider-neutral-project-reporting/evidence/owned-windows-selection.json`:
+six P2 probes, then host67 and nonhost64. Host ordering keeps57 ordinary cases
+before10 console cases; its first signal case is real SIGINT. Original59 host
+cases remain, with eight targeted signal/stream cases added. Nonhost is the
+deduplicated reporting/embedding set. Collection does not execute fixtures or
+qualify these cases. N6's late child shares the normal capture/import prelude
+before application imports, but still makes its first admission attempt only
+after entering the application phase.
+
+The complete frozen input manifest and profile issuance remain unfinished.
 Native signals, P2/P3 and historical-risk gates remain open. No profile is issued, and existing
 native host evidence is unchanged. These pure witnesses are not bootstrap or
 native qualification, deployment approval or permission to restart services.
