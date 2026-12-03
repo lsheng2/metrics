@@ -5,6 +5,14 @@ This file preserves historical evidence and decisions, not current task status.
 Use [tasks.md](tasks.md) for the current frontier, checkbox ledger and approved execution order.
 Old pauses, paths, versions and pending statements below must be interpreted at their recorded time.
 
+## Completed Ownership Entry And Unit Decisions (2026-12-04)
+
+Moved verbatim after these implementation packets closed; current status remains in tasks.md.
+
+- OWN.D.UNIT (delegated, 2026-12-04): existing configured_command bypasses handle deliberately to test lifecycle with runtime/server IO doubles. Register a real per-test producer command; double artifact admission at that existing unit boundary, not product startup. Preserve all30 assertions, release manifest and dedicated admission/native tests; do not report these units as private-wheel admission or bootstrap qualification.
+- OWN.ENTRY.ORIGINAL (delegated, 2026-12-04): retain the unfiltered active main-frame chain; bind the absolute original outer code origin and reject foreign main origins before relative argv can influence admission. Preserve nearest same-script phase checks and derive original_entry_file from the validated frame, not the request. No relative-argv ban or public/schema change; historical cwd is not recovered, and inconsistent relative resolution remains fail-closed.
+- OWN.FACADE.SEAM (delegated approval, 2026-12-03): move the sole native-failure monkeypatch in test_windows_entry_admission_contract.py from harness.subject to harness.verifier, the real native boundary. Keep its original cause/code/event assertions. Do not introduce an unused application wrapper to satisfy an obsolete private seam. Implement application PROFILE/ORIGIN and management WIRING as separate increments.
+
 ## SDK020 Completion Checkpoint
 
 2026-11-05用户明确释放`IP-SDK020-READY`并授权开始集成；必要的Base小问题可直接修复。

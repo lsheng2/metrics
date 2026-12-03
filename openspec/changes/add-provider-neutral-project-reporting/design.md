@@ -859,8 +859,8 @@ normal/emergency distinction and 20s+5s budget remain unchanged. N6 additionally
 checks the finalizer nonce's actor identity. All six native bodies remain NOTRUN;
 the exact amendment is frozen separately before any qualified execution.
 
-**STOP-CONSOLE: AllocConsole direction accepted under delegated authority;
-exact oracle bytes and implementation remain pending (2026-12-04).**
+**STOP-CONSOLE: library control/session and admitted host restoration implemented;
+actual P3 consumer amendments and native qualification remain pending (2026-12-04).**
 
 | Current source/caller | Exact behavior and affected witnesses |
 | --- | --- |
@@ -882,6 +882,14 @@ Stream `test_real_chat_streams_preserve_identity_and_terminate_before_normal_exi
 `test_non_reader_cannot_block_bounded_normal_exit` each have one CTRL_BREAK node
 (3 senders); their12 cases plus the single disconnect case use13 conflicting
 root launches. These counts are not an amended host59 selector or a new budget.
+
+The immutable `closure-31310-1223/selection-v3.json` host list was freshly
+collected againstd80227e:59 nodes, no execution. It contains the two StopFile
+stream witnesses but no native-signal-file node or CTRL_C/BREAK stream node.
+Therefore that list alone cannot qualify the new control delivery. The next
+exact P3 amendment must reconcile this missing witness coverage with the existing
+600s host/cumulative budget; do not silently add workloads, drop original
+acceptance nodes, or call the unchanged59 a signal qualification.
 
 Why current semantics cannot be certified unchanged: Windows ignores
 NEW_PROCESS_GROUP when NEW_CONSOLE is specified. Retaining the root process
