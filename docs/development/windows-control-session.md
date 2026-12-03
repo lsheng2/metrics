@@ -136,6 +136,22 @@ A failed cleanup is not permission to close the Job first and pretend that its
 now-unobservable members are absent. Recovery uses the retained Job capability,
 never a scanned or reopened PID; console cleanup does not close the borrowed scope.
 
+## External Qualification Controller
+
+`scripts.validation.owned_qualification_job.run_owned_job` is the execution
+boundary for replacing the historical v3 PID-graph supervisor. It consumes an
+explicit LaunchSpec and an already-bound absolute deadline. The original private
+Job and creation handle remain its only control authority. Exit0, complete-empty
+membership, a clean normal verdict and handle release are all required.
+Its five-second emergency cleanup cannot erase a primary failure. `job.json`
+retains operation/cleanup timing and native observations without copying command
+arguments, environment values or log contents into the receipt.
+
+This boundary alone is not a qualified packet runner. The caller must bind the
+immutable inputs, exact selection, cumulative budget, explicit NUL/log stdio and
+fresh JUnit acceptance. Historical `run_safe_v3.py` and its receipts are not
+rewritten or authorized for another run.
+
 The external supervisor and exact P2/P3 ordering/profile inputs remain unfinished.
 Native signals, P2/P3 and historical-risk gates remain open. No profile is issued, and existing
 native host evidence is unchanged. These pure witnesses are not bootstrap or
