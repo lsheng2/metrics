@@ -19,7 +19,6 @@ def wired(monkeypatch):
     return api, adapter, kernel, spec
 
 
-@pytest.mark.xfail(reason="OWN-NONINTERACTIVE pending")
 def test_atomic_job_attributes_complete_environment_and_exact_stdio(monkeypatch):
     _, adapter, kernel, spec = wired(monkeypatch)
     job = adapter.open_workload("windows-job-v1")

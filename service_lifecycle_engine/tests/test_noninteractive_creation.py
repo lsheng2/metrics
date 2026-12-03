@@ -2,12 +2,8 @@
 from dataclasses import replace
 from pathlib import Path
 
-import pytest
-
 from service_lifecycle_engine.tests.test_control_session import exited, wired as console_wired
 from service_lifecycle_engine.tests.test_owned_windows_adapter import wired
-
-pytestmark = pytest.mark.xfail(reason="OWN-NONINTERACTIVE pending", run=False)
 
 
 def test_plain_public_launch_is_headless_with_explicit_log_and_original_job(monkeypatch):

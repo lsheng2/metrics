@@ -7,6 +7,12 @@ adapter/profile status remains **UNQUALIFIED**.
 
 ## Acquisition And Launch
 
+Ordinary `windows-job-v1` launches use CREATE_NO_WINDOW for the directly created
+console executable (flags `0x08080400`). This is the default, not a fallback or a
+new public mode. It does not prove that a redirector's descendants remain without
+a console. Supervisor-to-runner stdio must explicitly use NUL/log files; console
+attachment and standard-handle inheritance are different concerns.
+
 `ControlSession.open(profile="windows-private-console-v1")` permits one
 new-console allocation attempt per runner process. It preserves borrowed stdio
 redirections, ignores CTRL_C in the runner, and refuses ambient-console adoption.
@@ -18,6 +24,13 @@ while the console session is active. The trusted runner must also prohibit raw
 Popen and out-of-band attachment/detachment. This is not hostile-same-user isolation.
 The existing runner is the sender; no application launcher or per-event sender
 process is added.
+
+The actual selected Python actor must acquire this session itself; creation flags
+on its venv redirector do not prove actor eligibility. Record its successful first
+allocation and working redirected output in the existing signal qualification,
+then reuse the session. Do not spend its one allocation attempt on a trial open.
+Failure stops qualification without detach, alternate flags or interpreter fallback.
+Run ordinary launch consumers before acquiring the persistent console session.
 
 ## Readiness And Events
 

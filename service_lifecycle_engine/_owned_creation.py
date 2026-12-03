@@ -109,7 +109,7 @@ def create_process(spec, *, job_handle):
             block = C.create_unicode_buffer(environment)
             command = C.create_unicode_buffer(list2cmdline(spec.argv))
             phase = "create"
-            flags = 0x00080400 | (0x200 if _control_state.launching.get() is not None else 0)
+            flags = 0x00080400 | (0x200 if _control_state.launching.get() is not None else 0x08000000)
             win.checked(kernel.CreateProcessW(
                 None, command, None, None, True, flags, block, str(spec.cwd),
                 C.byref(startup), C.byref(process.information)))
