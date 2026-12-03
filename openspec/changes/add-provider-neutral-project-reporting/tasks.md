@@ -1,11 +1,11 @@
 # Provider-Neutral Project Reporting Execution Plan
 > Do not execute parent summaries as one giant task.
 ## Now / Next / Blockers
-Now: OWN.C.FACADE verified: original observer cache, package-root factory and error/cause mapping;30 pure PASS/3 pending, entry2/3. Library186 evidence remains separate; actual profile/native status remains UNQUALIFIED.
-Next: Wire manage.py project-root insertion and capture/admission before Django dispatch; then producer/final-check consumers. Parent owns wrapper-aware native diagnostic amendments before any native work.
-Blockers: Application wiring, full closure issuance, signal binding and native proof remain incomplete/UNQUALIFIED. Native fixtures need creator-bound redirector-aware exact membership witnesses. Historical/new incident limits remain; no global PID cleanup, retroactive qualification, release or service restart.
+Now: OWN.C.WIRING verified: manage.py anchors its project path and performs capture/admission before Django;33 pure PASS, entry3/3 and isolated Django check PASS. No profile issued/native run. Independent library95 PASS also found the separate relative-original-entry P1 below.
+Next: Reproduce/fix original-entry rebinding before producer/final-check integration. Preserve native fixture migration and wrapper-aware diagnostic amendments as later gates.
+Blockers: Library review P1 (current cwd plus filtered frames can conceal a different original script); producer wiring, full closure issuance, signal binding and native proof remain incomplete/UNQUALIFIED. Native fixtures need creator-bound redirector witnesses and direct-entry migration, including test_serve_manage_entry_captures_callbacks_before_importing_django. No global PID cleanup, retroactive qualification, release or restart.
 Assumptions: existing Windows artifacts and main/dev12 remain immutable; Linux/WSL/Docker work is deferred and not blocking. No business deadline/archive-byte rewrite, real-data/provider/model action or publication. One ledger; platform qualification and historical incident disposition remain separate.
-Evidence: own-facade-red.xml32 missing-module failures; own-facade-first.xml30 PASS/3 wiring failures; own-facade-cache-red.xml proves allocation-before-admission guard; own-facade-green.xml30 PASS/3 XFAIL, entry2/3. No native execution. SLE186/common3/3, B3/C.SEAL and quarantined mixed149 retain original identities. Files: facade, pure app tests, exact public dependency/dated exception, guide and this ledger.
+Evidence: own-manage-green.xml33 PASS, entry3/3; preceding own-facade-first.xml retained all3 management REDs. Isolated check uses existing no-dotenv test_settings and temporary directories. Independent own-entry-library-independent.xml95 PASS is not P1 closure. Prior facade/SLE/common/B3 evidence and quarantined mixed149 retain original identities. Files: manage.py, frozen markers only, guide and ledger.
 - [x] SUMMARY.RECOVERY - Deadline-bound observation, bounded durable journaling and same-stage recovery are implemented; frozen SUMMARY-1..3 and supplemental cancellation/contract/deadline guards pass in the installed full run. Topic-level attribution and human gates remain separate.
 - [x] SUMMARY.TRUST - System-validated candidates, explicit adoption and deterministic facts remain separate; frozen SUMMARY-4..7 and supplemental replay/interleaving guards pass in the installed full run. This does not certify narrative truth or count as human acceptance.
 Completed SUMMARY receipts remain in [design](design.md#completed-summary-milestone-record-historical); current ownership work does not reopen them.
@@ -43,7 +43,6 @@ Completed SUMMARY receipts remain in [design](design.md#completed-summary-milest
 The unchanged historical amendment matrix and mutation receipts moved to [design](design.md#summary-d1-assertion-amendments) to keep this execution ledger bounded.
 
 ## Windows Ownership Closure Milestones
-
 The design's section7 defines scope, dependencies, examples and stopping rules. One writer; no parallel split is approved.
 - [ ] OWN.A - Establish bootstrap evidence feasibility and exact interfaces; draft remaining common/Windows oracles, run strict pending checks and obtain approval of their committed bytes. Existing32 entry cases remain frozen.
   - [x] OWN.A.author - Draft parent32 query/decode, neutral capability8, producer policy9, cleanup-seam16 and actual serve-wiring8; two deltas and three exact-node supplemental manifests. Pending is not acceptance.
@@ -59,6 +58,7 @@ The design's section7 defines scope, dependencies, examples and stopping rules. 
   - [x] OWN.C.SEAL - Strict producer completion/rollback and sticky context failure policy;9 frozen+4 supplemental PASS after RED; not yet serve wiring.
   - [x] OWN.C.ENTRY.LIB - OWN-ENTRY-ATOMIC: library factory, real collector and self-only query role;186 pure PASS after RED (frozen9/common40 included); strict OpenSpec/size/whitespace and unchanged62 boundary PASS. No app wiring, issued profile or native execution/qualification.
   - [x] OWN.C.FACADE - PROFILE/ORIGIN share the single public factory/cache increment approved by OWN.FACADE.SEAM;30 pure PASS/3 management pending, entry2/3. Reserve cache before irreversible admission; preserve original native cause and reject changed identity. No duplicate verifier or compatibility wrapper.
+  - [x] OWN.C.WIRING - Explicit script-root path, capture/admission before Django, refusal exit3 without fallback, unchanged argv/nonserve behavior;33 pure PASS, entry3/3 and isolated check. Native old-fixture migration remains OWN.D; independent original-entry P1 blocks qualification.
 - [ ] OWN.D - Migrate actual launch/stop/cleanup consumers and map old guards to new witnesses; verify focused consumers, no discovery-authority fallback, boundary gate and isolated Django check.
 - [ ] OWN.E - Freeze exact P2/P3 inputs and collection; run the six probes and one host/non-host qualification packet under the existing cumulative60-minute budget; stop on first unexpected native failure.
 - [ ] OWN.F - Obtain incremental independent signoff, specific historical-incident disposition and human acceptance; compute all applicable manifests from fresh evidence. No implicit publication, migration or whole-parent archive.

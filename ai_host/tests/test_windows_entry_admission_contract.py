@@ -8,9 +8,6 @@ import pytest
 from ai_host.tests.entry_admission_support import ENTRY, wire_admission
 
 
-pending = pytest.mark.xfail(reason='OWN-13 entry admission is not implemented')
-
-
 @pytest.mark.parametrize('flag', [
     'isolated', 'ignore_environment', 'no_user_site', 'safe_path',
 ])
@@ -166,7 +163,6 @@ def manage_module():
     return runpy.run_path(str(ENTRY), run_name='ownership_contract_import')
 
 
-@pending
 def test_manage_refusal_precedes_django_import_and_has_no_dispatch(monkeypatch):
     from ai_host import exit_inventory
     from django.core import management
@@ -202,7 +198,6 @@ def test_manage_refusal_precedes_django_import_and_has_no_dispatch(monkeypatch):
     assert events == ['capture', 'admission']
 
 
-@pending
 def test_manage_preserves_explicit_business_deadline_arguments(monkeypatch):
     from ai_host import exit_inventory
     from django.core import management
@@ -229,7 +224,6 @@ def test_manage_preserves_explicit_business_deadline_arguments(monkeypatch):
     assert calls == [arguments]
 
 
-@pending
 def test_manage_uses_its_own_project_path_not_working_directory(monkeypatch, tmp_path):
     from ai_host import exit_inventory
     from django.core import management
