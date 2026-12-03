@@ -1,0 +1,22 @@
+{
+  "change": "add-provider-neutral-project-reporting",
+  "features": [
+    {
+      "id": "OWN-ENTRY-ATOMIC",
+      "behavior": "The library verifies its current entry request against its fixed deployment policy immediately before a single self-Job admission; caller assertions, late entry, drift and reentry never confer coverage.",
+      "spec": "openspec/specs/host-entry-verifier/spec.md",
+      "scenario": "Verify and admit the current entry in one public operation",
+      "acceptance_tests": [
+        "service_lifecycle_engine/tests/test_host_entry_factory_proposal.py::test_policy_location_is_bound_to_library_deployment_not_request_or_cwd",
+        "service_lifecycle_engine/tests/test_host_entry_factory_proposal.py::test_enter_verifies_actual_entry_before_single_native_admission",
+        "service_lifecycle_engine/tests/test_host_entry_factory_proposal.py::test_caller_evidence_never_selects_or_authorizes_entry[object]",
+        "service_lifecycle_engine/tests/test_host_entry_factory_proposal.py::test_caller_evidence_never_selects_or_authorizes_entry[dict]",
+        "service_lifecycle_engine/tests/test_host_entry_factory_proposal.py::test_caller_evidence_never_selects_or_authorizes_entry[eligibility]",
+        "service_lifecycle_engine/tests/test_host_entry_factory_proposal.py::test_direct_late_entry_is_refused_even_for_a_listed_path",
+        "service_lifecycle_engine/tests/test_host_entry_factory_proposal.py::test_factory_does_not_trust_an_earlier_application_eligibility_check",
+        "service_lifecycle_engine/tests/test_host_entry_factory_proposal.py::test_direct_reentry_cannot_start_a_new_coverage_interval",
+        "service_lifecycle_engine/tests/test_host_entry_factory_proposal.py::test_native_failure_preserves_cause_without_retry_or_fallback"
+      ]
+    }
+  ]
+}

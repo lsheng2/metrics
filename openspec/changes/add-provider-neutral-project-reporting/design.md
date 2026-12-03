@@ -617,6 +617,81 @@ Unknown preserves partial audit/error evidence; it never supplies empty success.
 This result is bounded observation, not a transactional identity snapshot, proof
 of stable equal-count membership, or proof that no future process can appear.
 
+#### Proposed one-shot entry correction: OWN-ENTRY-ATOMIC
+
+Status: proposed, NOT approved or implemented. The frozen proof-taking factory
+above has no defined legitimate issuer. Current positive host admission remains
+fail-closed; passing policy doubles cannot establish this missing bridge.
+
+Replace only that public factory with
+`HostObservationScope.enter(entry_file: Path) -> HostObservationScope`.
+The path is a request, not proof. SLE owns policy reading, current-fact collection,
+eligibility validation and immediate native admission. It reads the two existing
+`ops/entry` artifacts from its own fixed co-deployed library root, not the caller,
+cwd, environment or entry parent. On approval this replaces the older
+`ai_host.entry_admission` trust-anchor paragraph below. Artifact schemas and
+issuance obligations remain unchanged. No proof class, mint/consume protocol,
+registry, public IO callback or second inspection API is introduced.
+
+`ai_host.admit_current_entry` remains the application facade: original-scope
+cache, different-entry refusal and stable error mapping. It delegates to the
+library factory rather than duplicating verification. `EntryProofError.code`
+retains the existing diagnostic codes; native failure retains its original cause.
+A successful admission cannot be repeated, even after observer close. Refusal
+before native IO leaves the same diagnostic available through the other facade;
+a failed native attempt is not retry authority. This is one public operation,
+not a claim that filesystem verification and OS admission form an OS transaction.
+
+The proposed private verifier module is `_host_entry`, with raw evidence seams
+`_read_entry_profile(entry_file)`, `_read_current_entry_facts(entry_file)` and
+`_enter_host_observer(entry_file)`. `_admission_state` begins `"new"`; only the
+library controls its transition. These are test seams, never caller-supplied
+authority. Verification must precede native admission even for direct SLE calls.
+
+The supplemental [manifest](ownership-entry-bridge-proposal-feature-list.json)
+defines nine deterministic nodes: fixed policy location, real verify-to-admit
+composition, three forged inputs, late entry, changed bootstrap, reentry and
+native-failure cause. It is not part of the previously approved core manifest.
+The [exact proposed amendment](evidence/one-shot-entry-oracle-amendment.md)
+moves the original32 test IO seams without weakening their assertions, and adds
+direct-library late refusal to N6's existing single late child. The N6 spy moves
+to the actual native boundary. No additional process, seventh probe, deadline,
+launcher, fallback, Linux support or execution permission is proposed.
+
+One amendment approval is required before applying that patch or implementing
+this public correction. Then implement one deterministic entry-gate milestone,
+wire the approved host consumers, and retain the separate issuance/native gates.
+Docs impact: API/operations/architecture; current runtime docs remain unchanged
+because no positive entry implementation or profile has been delivered.
+
+#### B3 review execution-boundary incident: separate from historical ownership events
+
+The correction787716d addresses the review's three retention/interruption/retry
+findings. During recheck the reviewer widened two intended deterministic
+exit-status selectors to the whole file, running the native `[0-False]` and
+`[3-True]` cases without authorization. The mixed XML149 PASS/4 NOTRUN is NOT
+compliant independent signoff or qualification. Its SHA256 is
+`e25f833d3b955a9ac18a520498cc818c0d5b931a5a8b0fffa646c40cd26d3d2a`.
+The two recorded case durations total97.158s; suite duration is99.437s.
+These are JUnit timings, not complete command/setup/cleanup accounting. Carry
+this unplanned consumption forward; do not report zero native expenditure,
+count it as an approved probe, or silently reset the cumulative budget.
+
+Existing receipts record worker PIDs66216/84380, exits0/3, `stopped=true`,
+`forced=false`, `force_requested=false`; these are recorded observations, not
+current control authority. The test's finally has a PID-based kill fallback.
+No trace proves whether that fallback ran. Numeric creation handles, helper
+identities and complete-family cleanup were not captured; no global scan or
+PID-based remedial termination is authorized to fill the gap. Twelve artifact
+files were preserved separately with matching hashes. Full command/provenance
+is in session evidence `own-b3-execution-boundary-incident-provenance.md`.
+
+Further native work is stopped. The coordinator collected exactly24 safe nodes
+and reran only15 fake-kernel correction guards plus9 pending entry drafts:
+15 PASS/9 XFAIL. This separates fresh deterministic proof from the incident;
+it does not retroactively authorize the extra tests or certify no other impact.
+Owner disposition is pending and independent of the historical eight objects.
+
 #### Private deterministic IO contracts
 
 `_ownership._io` is one module-local composition seam, not a public injectable
