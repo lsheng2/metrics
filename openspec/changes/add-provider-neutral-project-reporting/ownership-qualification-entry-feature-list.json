@@ -1,0 +1,22 @@
+{
+  "change": "add-provider-neutral-project-reporting",
+  "features": [{
+    "id": "OWN-QUAL-ENTRY",
+    "behavior": "Existing qualification scripts admit their actual direct entry and restore interrupts before test-environment loading, with no nested production entry or fallback.",
+    "spec": "openspec/changes/add-provider-neutral-project-reporting/specs/owned-workload-capabilities/spec.md",
+    "scenario": "Existing qualification entry preserves bootstrap order",
+    "acceptance_tests": [
+      "ai_host/tests/test_qualification_entry_order.py::test_existing_direct_entry_is_admitted_before_loading_test_environment[serve_test_entry]",
+      "ai_host/tests/test_qualification_entry_order.py::test_existing_direct_entry_is_admitted_before_loading_test_environment[serve_signal_entry]",
+      "ai_host/tests/test_qualification_entry_order.py::test_existing_direct_entry_is_admitted_before_loading_test_environment[serve_stream_entry]",
+      "ai_host/tests/test_qualification_entry_order.py::test_existing_direct_entry_is_admitted_before_loading_test_environment[serve_failure_entry]",
+      "ai_host/tests/test_qualification_entry_order.py::test_existing_direct_entry_is_admitted_before_loading_test_environment[runtime_recovery_entry]",
+      "ai_host/tests/test_qualification_entry_order.py::test_existing_direct_entry_is_admitted_before_loading_test_environment[failed_shutdown_recovery_entry]",
+      "ai_host/tests/test_qualification_entry_order.py::test_existing_direct_entry_is_admitted_before_loading_test_environment[publication_serve_entry]",
+      "ai_host/tests/test_qualification_entry_order.py::test_existing_direct_entry_is_admitted_before_loading_test_environment[workbench_serve_entry]",
+      "ai_host/tests/test_qualification_entry_order.py::test_existing_direct_entry_is_admitted_before_loading_test_environment[conformance_cli_entry]",
+      "ai_host/tests/test_qualification_entry_order.py::test_qualification_entry_refusal_never_loads_environment_or_falls_back[admission]",
+      "ai_host/tests/test_qualification_entry_order.py::test_qualification_entry_refusal_never_loads_environment_or_falls_back[console]"
+    ]
+  }]
+}

@@ -157,3 +157,18 @@ Failure SHALL refuse startup, preserving native cause; no fallback is permitted.
   and the original cause, before application startup
 - **AND** non-serve commands and refused entry never restore console handling;
   actual handler-readiness confirmation remains required before external delivery
+
+### Requirement: Qualification entries preserve the production admission boundary
+Existing qualification scripts SHALL use their actual direct-file identity and
+the same admission/interrupt-restoration sequence before loading test environments.
+They SHALL NOT enter production through nested runpy, skip admission, create a
+new launcher layer or become production-profile entries.
+
+#### Scenario: Existing qualification entry preserves bootstrap order
+- **GIVEN** an existing direct isolated qualification script and its frozen bytes
+- **WHEN** its prelude reaches test-environment setup
+- **THEN** exit capture, exact-entry admission and checked self interrupt restoration
+  have already happened, with the same refusal code/cause and no fallback
+- **AND** the shared fixture receives the explicit direct entry path, not a
+  guessed sys.argv/helper identity; qualified profiles may list these scripts,
+  production profiles must exclude them, and pure ordering is not native admission
