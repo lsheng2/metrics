@@ -278,3 +278,41 @@ Command()._exit(3, message='serve startup failed (start_timeout).')
 """)
     assert result.returncode == 3
     assert result.stdout.index('serve startup failed (start_timeout).') < result.stdout.index('serve cleanup failed.')
+
+
+def test_stream_stop_observer_does_not_arm_a_python_frame_scan(tmp_path):
+    result = probe("""
+import faulthandler, runpy
+from dataclasses import dataclass
+from pathlib import Path
+from types import SimpleNamespace
+from django.conf import settings
+scope = runpy.run_path(str(Path(sys.argv[1]) / 'scripts/validation/run_report_authoring_tests.py'))
+settings.configure(**scope['test_settings'](Path(sys.argv[2])))
+import django
+django.setup()
+from ai_host import lifecycle
+from ai_host.tests import serve_stream_entry
+@dataclass(slots=True)
+class Outcome:
+    stopped: bool
+outcome = Outcome(True)
+budget = SimpleNamespace(started_at=1.0)
+calls = []
+def stop(**kwargs):
+    calls.append(kwargs['budget'])
+    return outcome
+def reject_frame_scan(*args, **kwargs):
+    raise AssertionError('qualification armed an asynchronous Python frame scan')
+lifecycle.stop_owned_resources = stop
+faulthandler.enable()
+faulthandler.dump_traceback_later = reject_frame_scan
+serve_stream_entry.prepare()
+assert lifecycle.stop_owned_resources(budget=budget) is outcome
+assert calls == [budget]
+assert faulthandler.is_enabled()
+print('stop-observed-without-frame-scan')
+""", tmp_path)
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert 'stream_stop_finished' in result.stdout
+    assert 'stop-observed-without-frame-scan' in result.stdout

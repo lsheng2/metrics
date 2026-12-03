@@ -10,7 +10,6 @@ from ai_host.exit_inventory import install_exit_capture
 install_exit_capture()
 
 from dataclasses import asdict
-import faulthandler
 import json
 import signal
 import threading
@@ -88,8 +87,6 @@ def prepare():
         emit("stream_stop_started", started_at=kwargs["budget"].started_at)
         outcome = original_stop(**kwargs)
         emit("stream_stop_finished", outcome=asdict(outcome), counts=dict(probe._counts))
-        # Capture a stalled final stage before the unchanged 1.2s watchdog exits.
-        faulthandler.dump_traceback_later(0.9, file=sys.stderr)
         return outcome
 
     def observed_exit(command, code, *, message=None):

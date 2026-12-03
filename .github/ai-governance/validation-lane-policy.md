@@ -61,6 +61,30 @@ release lane; separately record any candidate-bound supplemental lifecycle proof
   edit invalidates the run's source binding even if most cases passed; restarting
   only the visibly failed case cannot restore whole-run qualification.
 
+## Native Diagnostic Interventions
+
+Ordinary qualification must not inject `faulthandler.dump_traceback_later`
+or a pytest `faulthandler_timeout`, including one-shot timers. On CPython 3.13.7
+the asynchronous frame reader can itself fault while frames change; the
+2026-12-03 original dump binds an added 20-second repeating timer to `dump_frame`
+reading address `0x75`. Do not infer a business-contract failure or its absence
+from this diagnostic AV alone.
+Keep normal fatal handlers, external watchdogs and unchanged assertions.
+The stream-stop fixture no longer arms its unrelated 0.9-second diagnostic
+timer; `test_stream_stop_observer_does_not_arm_a_python_frame_scan` guards that
+actual hook, its unchanged stop result and enabled fatal handler.
+
+When a timer is the variable under investigation, use a separately labelled,
+bounded synthetic experiment with explicit opt-in, frozen scripts/fixtures,
+exact interpreter identity, matching symbols and local-only dumps. Record
+timer activation and actual output, not just requested settings. Keep observer
+and debugger policy identical across each pair. A debugger exit code of zero
+after forced termination is not test success; record watchdog, AV and process
+cleanup separately. Do not retry equivalent suites until a rare crash disappears.
+Upstream guards or a newer interpreter are candidates until independently
+qualified; neither a non-reproduction nor prevention of the diagnostic trigger
+proves the original frame-lifetime mechanism or closes unrelated Git failures.
+
 This rule was promoted from the existing delivery guide after the 2026-12-02
 mixed reporting/host run consumed nearly two hours and produced misleading
 database and cleanup failures. Durable prevention is the executable boundary,
