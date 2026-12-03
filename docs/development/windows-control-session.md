@@ -147,12 +147,31 @@ Its five-second emergency cleanup cannot erase a primary failure. `job.json`
 retains operation/cleanup timing and native observations without copying command
 arguments, environment values or log contents into the receipt.
 
-This boundary alone is not a qualified packet runner. The caller must bind the
-immutable inputs, exact selection, cumulative budget, explicit NUL/log stdio and
-fresh JUnit acceptance. Historical `run_safe_v3.py` and its receipts are not
-rewritten or authorized for another run.
+`owned_qualification_packet.py --manifest <frozen.json> --output <owned-directory>`
+advances exactly one job: N1 through N6, host, then nonhost. Its manifest binds the
+source root, interpreter, selected files, profiles, reviewed system environment,
+exact collected node IDs and a single output directory. The issuer must include
+the full execution-input closure; the controller checks mandatory inputs and
+verifies every declared hash before and after execution, not completeness of an
+arbitrary issuer's dependency analysis. It rejects changing the manifest or
+rebinding the same packet to another output directory.
 
-The external supervisor and exact P2/P3 ordering/profile inputs remain unfinished.
+The persistent state carries previous native usage into the 3600-second budget.
+Individual ceilings remain20/600/2700 seconds with a separate five-second cleanup
+reserve. Exclusive dispatch and a durable inflight marker prevent concurrent runs
+or automatic retries after a crash. Any execution, input, JUnit or receipt failure
+blocks successors; receipt persistence precedes advancing the success watermark.
+Uncertain or failed packets require explicit evidence-preserving disposition,
+not deleting state or choosing a fresh directory.
+
+Each job uses NUL stdin, dedicated logs, isolated temporary/home directories and
+the reviewed Windows environment only. Pytest keeps stdout, stops on first failure
+and disables timer-based traceback capture. Exact JUnit keys/counts must all pass;
+host qualification additionally requires one actual console-actor marker.
+Historical `run_safe_v3.py` and its receipts remain immutable and are not authorized
+for another run. Neither a Job receipt nor pure controller tests qualify a packet.
+
+Exact P2/P3 ordering, frozen input manifest and profile issuance remain unfinished.
 Native signals, P2/P3 and historical-risk gates remain open. No profile is issued, and existing
 native host evidence is unchanged. These pure witnesses are not bootstrap or
 native qualification, deployment approval or permission to restart services.
