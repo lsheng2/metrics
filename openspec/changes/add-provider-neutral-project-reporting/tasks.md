@@ -1,11 +1,11 @@
 # Provider-Neutral Project Reporting Execution Plan
 > Do not execute parent summaries as one giant task.
 ## Now / Next / Blockers
-Now: OWN.C.ENTRY.LIB verified: one-shot verification, real fail-closed startup collection and read-only self-Job adapter;186 pure PASS, entry-bridge1/1 and common3/3. No application/native oracle was edited or executed; actual profile/native status remains UNQUALIFIED.
-Next: Implement application facade32 as a separate milestone using the original observer cache and public factory/error mapping; parent owns delegated wrapper-aware native diagnostic amendments before any native work.
+Now: OWN.C.FACADE verified: original observer cache, package-root factory and error/cause mapping;30 pure PASS/3 pending, entry2/3. Library186 evidence remains separate; actual profile/native status remains UNQUALIFIED.
+Next: Wire manage.py project-root insertion and capture/admission before Django dispatch; then producer/final-check consumers. Parent owns wrapper-aware native diagnostic amendments before any native work.
 Blockers: Application wiring, full closure issuance, signal binding and native proof remain incomplete/UNQUALIFIED. Native fixtures need creator-bound redirector-aware exact membership witnesses. Historical/new incident limits remain; no global PID cleanup, retroactive qualification, release or service restart.
 Assumptions: existing Windows artifacts and main/dev12 remain immutable; Linux/WSL/Docker work is deferred and not blocking. No business deadline/archive-byte rewrite, real-data/provider/model action or publication. One ledger; platform qualification and historical incident disposition remain separate.
-Evidence: own-entry-library-reviewed-pure.xml186 PASS after exact collection (114 existing+9 frozen+63 supplemental), entry1/1/common3/3; frozen9 RED, supplemental45+5 RED, hardening4 and diagnostic-order3 RED/GREEN retained under own-entry-library-*.xml. Strict OpenSpec/size/whitespace PASS; fetched boundary1408 files/62 unchanged. Prior B3/C.SEAL evidence unchanged; mixed149 XML remains quarantined, not cleanup proof. Interpreter/runtime unchanged. Files: SLE source/tests, current reporting guide, this milestone.
+Evidence: own-facade-red.xml32 missing-module failures; own-facade-first.xml30 PASS/3 wiring failures; own-facade-cache-red.xml proves allocation-before-admission guard; own-facade-green.xml30 PASS/3 XFAIL, entry2/3. No native execution. SLE186/common3/3, B3/C.SEAL and quarantined mixed149 retain original identities. Files: facade, pure app tests, exact public dependency/dated exception, guide and this ledger.
 - [x] SUMMARY.RECOVERY - Deadline-bound observation, bounded durable journaling and same-stage recovery are implemented; frozen SUMMARY-1..3 and supplemental cancellation/contract/deadline guards pass in the installed full run. Topic-level attribution and human gates remain separate.
 - [x] SUMMARY.TRUST - System-validated candidates, explicit adoption and deterministic facts remain separate; frozen SUMMARY-4..7 and supplemental replay/interleaving guards pass in the installed full run. This does not certify narrative truth or count as human acceptance.
 Completed SUMMARY receipts remain in [design](design.md#completed-summary-milestone-record-historical); current ownership work does not reopen them.
@@ -58,12 +58,12 @@ The design's section7 defines scope, dependencies, examples and stopping rules. 
 - [ ] OWN.C - Implement entry policy, provenance and host seal/final-check in separate IDs; run isolated host checks and compute_done.py against ownership-entry-feature-list.json with fresh strict JUnit.
   - [x] OWN.C.SEAL - Strict producer completion/rollback and sticky context failure policy;9 frozen+4 supplemental PASS after RED; not yet serve wiring.
   - [x] OWN.C.ENTRY.LIB - OWN-ENTRY-ATOMIC: library factory, real collector and self-only query role;186 pure PASS after RED (frozen9/common40 included); strict OpenSpec/size/whitespace and unchanged62 boundary PASS. No app wiring, issued profile or native execution/qualification.
+  - [x] OWN.C.FACADE - PROFILE/ORIGIN share the single public factory/cache increment approved by OWN.FACADE.SEAM;30 pure PASS/3 management pending, entry2/3. Reserve cache before irreversible admission; preserve original native cause and reject changed identity. No duplicate verifier or compatibility wrapper.
 - [ ] OWN.D - Migrate actual launch/stop/cleanup consumers and map old guards to new witnesses; verify focused consumers, no discovery-authority fallback, boundary gate and isolated Django check.
 - [ ] OWN.E - Freeze exact P2/P3 inputs and collection; run the six probes and one host/non-host qualification packet under the existing cumulative60-minute budget; stop on first unexpected native failure.
 - [ ] OWN.F - Obtain incremental independent signoff, specific historical-incident disposition and human acceptance; compute all applicable manifests from fresh evidence. No implicit publication, migration or whole-parent archive.
 
 ## Current Execution
-
 2026-11-11 MDB-2取代AI接入前提：AI Base作为`ai-base-runtime`在Metrics进程内运行；未完成节点经
 project_management同步task-run端口与`ai_profiles`精确`id@version`调用，不再以HTTP SDK、App注册、
 connector、contract pack或doctor为前提；下列SDK/C0/BASE/SDK020回执及各附录与交付packet中的

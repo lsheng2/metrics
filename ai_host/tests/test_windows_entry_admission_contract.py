@@ -11,7 +11,6 @@ from ai_host.tests.entry_admission_support import ENTRY, wire_admission
 pending = pytest.mark.xfail(reason='OWN-13 entry admission is not implemented')
 
 
-@pending
 @pytest.mark.parametrize('flag', [
     'isolated', 'ignore_environment', 'no_user_site', 'safe_path',
 ])
@@ -24,7 +23,6 @@ def test_nonisolated_start_is_refused_before_observer_creation(monkeypatch, flag
     assert harness.events == []
 
 
-@pending
 @pytest.mark.parametrize('drift', [
     'platform', 'python-version', 'executable', 'extra-pth', 'changed-pth',
     'missing-bootstrap', 'entry-bytes', 'unlisted-entry',
@@ -54,7 +52,6 @@ def test_bound_profile_drift_is_not_self_admitted(monkeypatch, drift):
     assert harness.events == []
 
 
-@pending
 @pytest.mark.parametrize('unknown', ['incomplete', 'truthy-string', 'sitecustomize', 'usercustomize'])
 def test_isolation_does_not_excuse_unverified_bootstrap(monkeypatch, unknown):
     harness = wire_admission(monkeypatch)
@@ -70,7 +67,6 @@ def test_isolation_does_not_excuse_unverified_bootstrap(monkeypatch, unknown):
     assert harness.events == []
 
 
-@pending
 @pytest.mark.parametrize('mode,code', [
     ('late', 'entry_not_fresh'),
     ('embedded', 'entry_not_direct'),
@@ -90,7 +86,6 @@ def test_late_or_embedded_calls_cannot_mint_entry_coverage(monkeypatch, mode, co
     assert harness.events == []
 
 
-@pending
 @pytest.mark.parametrize('failure', ['absent', 'unreadable', 'empty', 'unsupported'])
 def test_missing_profile_cannot_be_generated_from_current_facts(monkeypatch, failure):
     harness = wire_admission(monkeypatch)
@@ -111,7 +106,6 @@ def test_missing_profile_cannot_be_generated_from_current_facts(monkeypatch, fai
     assert harness.events == []
 
 
-@pending
 def test_caller_assertion_is_not_an_entry_proof(monkeypatch):
     harness = wire_admission(monkeypatch)
     with pytest.raises(TypeError):
@@ -119,7 +113,6 @@ def test_caller_assertion_is_not_an_entry_proof(monkeypatch):
     assert harness.events == []
 
 
-@pending
 def test_unreadable_startup_facts_are_not_empty_success(monkeypatch):
     harness = wire_admission(monkeypatch)
 
@@ -133,7 +126,6 @@ def test_unreadable_startup_facts_are_not_empty_success(monkeypatch):
     assert harness.events == []
 
 
-@pending
 def test_eligible_entry_admits_once_and_reuses_original_scope(monkeypatch):
     harness = wire_admission(monkeypatch)
     first = harness.subject.admit_current_entry(ENTRY)
@@ -144,7 +136,6 @@ def test_eligible_entry_admits_once_and_reuses_original_scope(monkeypatch):
     assert harness.events == ['observer-created']
 
 
-@pending
 def test_existing_scope_does_not_admit_a_different_entry(monkeypatch):
     harness = wire_admission(monkeypatch)
     original = harness.subject.admit_current_entry(ENTRY)
@@ -155,7 +146,6 @@ def test_existing_scope_does_not_admit_a_different_entry(monkeypatch):
     assert harness.events == ['observer-created']
 
 
-@pending
 def test_failed_native_admission_has_no_fallback(monkeypatch):
     harness = wire_admission(monkeypatch)
     fault = PermissionError('synthetic native admission denied')
@@ -258,7 +248,6 @@ def test_manage_uses_its_own_project_path_not_working_directory(monkeypatch, tmp
     assert seen == [str(ENTRY.parent)]
 
 
-@pending
 def test_nonserve_management_does_not_allocate_host_observation(monkeypatch):
     from ai_host import exit_inventory
     from django.core import management

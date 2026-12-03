@@ -18,7 +18,7 @@
   "groups": {
     "ai_host": {
       "files": ["ai_host/**"], "tests": ["ai_host/tests/**"],
-      "allow": ["project_management", "bug_metrics", "metrics"],
+      "allow": ["project_management", "bug_metrics", "metrics", "service_lifecycle_engine"],
       "public": ["ai_host/pane.py"]
     },
     "bug_metrics": {
