@@ -45,6 +45,20 @@ artifact directory; neither arguments nor environment values are added to the re
 A returned nonzero native exit is for explicit negative-case assertions, not
 normal-exit proof. These short probes run before console-session acquisition.
 
+Inventory probes use the direct qualification-only `exit_inventory_entry.py`,
+with their original test body stored in a single-use payload file. Admission
+precedes reading/executing that payload. The entry binds the empty application
+producer set without confirming any unexpected producer. Inventory-only probes
+own their stop budget; command-exit probes must use the real command's deadline
+and refuse a missing deadline. Actual resource observation and cleanup remain
+unchanged. This entry belongs only to the qualification profile, never production.
+
+The fresh-process `manage.py` callback-order witness deliberately doubles entry
+admission and stops before Django import. Like the existing prelude witnesses,
+it checks capture ordering, not bootstrap admission. Its creator still retains
+the real WorkloadScope and original root; neither that witness nor its pure
+composition checks can qualify the production entry.
+
 ## Readiness And Events
 
 `enable_console_interrupts()` restores only the current process's inherited
