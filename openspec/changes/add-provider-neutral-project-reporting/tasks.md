@@ -1,12 +1,12 @@
 # Provider-Neutral Project Reporting Execution Plan
 > Do not execute parent summaries as one giant task.
 ## Now / Next / Blockers
-Now: 6d333da fixes actor framing (5 PASS). Independent code/PATH13+9 PASS and exact352-artifact profile static readiness approved; source refresh verified2403 tracked files and unchanged profile artifacts. Removing only six pending marks to freeze the executable packet; no native PASS.
-Next: Install approved qualification-only profile pair, finalize/verify immutable manifest with600s prior debit, then execute N1..N6/host67/nonhost64 once, fail-fast, under original limits.
-Blockers: Actual entry/native qualification UNQUALIFIED until exact packet completes. Scoped readiness is not final topic signoff. Historical orphan/ownership disposition remains separate; no global PID cleanup, retroactive qualification, release or restart.
+Now: 8d5ac98 private profile/packet issued and46026 inputs verified before N1. N1 FAILED: canary root exit0, but normal_result observed owned_members_remaining. Original outer Job cleanup proved complete-empty; packet is sticky failed, cumulative603.6484635s. N2..P3 not run.
+Next: Review one bounded original-Job root-exit/membership diagnostic; preserve failed packet and determine whether the transient is a consumer/oracle assumption or actual remaining resource. No qualification retry or speculative fix.
+Blockers: N1 membership evidence lacks member IDs/timeline; root cause remains unproved. Native qualification, historical-risk disposition and human acceptance remain open. No control over old objects, release or restart.
 Assumptions: existing Windows artifacts and main/dev12 remain immutable; Linux/WSL/Docker work is deferred and not blocking. No business deadline/archive-byte rewrite, real-data/provider/model action or publication. One ledger; platform qualification and historical incident disposition remain separate.
-Evidence: own-code-identity-green.xml47 PASS; own-actor-framing-red.xml1 FAIL ->own-actor-framing-green.xml5 PASS. Stage profile-candidate-0113913 is unissued; five raw observations/failed assemblies retained. Full interpreter/venv/Git inventory43549 hashes cost69.168s, not native usage or qualification.
-Docs impact: windows-control-session.md defines stable code identity, exact source/cache hashes and standalone actor JSON framing. No rollout or historical reclassification.
+Evidence: D:\AIGC\m13-1204\own-4bea74b\qualification-8d5ac98\N1 preserves stdout/JUnit/job/qualification receipts. packet SHA235a60b8ec0ad30f4db4f09d548d2b58498ff277635730c4a25485817ac5dadd; state.failed=true,next_index0,inflightnull. Setup hashing is separate from3.6484635s native/cleanup.
+Docs impact: windows-control-session.md records the scoped issued-profile/failed-native boundary. Static readiness and pure passes never replace P2/P3.
 - [x] SUMMARY.RECOVERY - Deadline-bound observation, bounded durable journaling and same-stage recovery are implemented; frozen SUMMARY-1..3 and supplemental cancellation/contract/deadline guards pass in the installed full run. Topic-level attribution and human gates remain separate.
 - [x] SUMMARY.TRUST - System-validated candidates, explicit adoption and deterministic facts remain separate; frozen SUMMARY-4..7 and supplemental replay/interleaving guards pass in the installed full run. This does not certify narrative truth or count as human acceptance. Completed SUMMARY receipts remain in [design](design.md#completed-summary-milestone-record-historical); current ownership work does not reopen them.
 ## Decisions
