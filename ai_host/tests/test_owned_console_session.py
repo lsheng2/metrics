@@ -40,6 +40,17 @@ def test_session_is_acquired_once_for_its_consumer_and_emits_actor_receipt(monke
     assert json.loads((tmp_path / "closed.json").read_text())["completed"]
 
 
+def test_actor_receipt_remains_parseable_after_partial_pytest_progress(monkeypatch, tmp_path, capsys):
+    from scripts.validation.owned_qualification_packet import check_console_output
+    subject, _, _, _ = wired(monkeypatch)
+    print("previous-test.py ...", end="")
+    with subject.owned_console_session(tmp_path):
+        pass
+    output = tmp_path / "stdout.log"
+    output.write_text(capsys.readouterr().out, encoding="utf-8")
+    check_console_output(output)
+
+
 def test_failed_acquisition_never_retries_or_claims_console_closed(monkeypatch, tmp_path):
     subject, _, events, state = wired(monkeypatch)
     fault = OSError("ambient-console")

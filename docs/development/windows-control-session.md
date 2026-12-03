@@ -102,7 +102,8 @@ the existing native launchers.
 
 The signal, stream and disconnect fixtures now share one session-scoped
 `owned_control_session` in the actual pytest actor. Its acquisition receipt records
-that actor PID and emits `owned_control_session_ready` to redirected stdout.
+that actor PID and emits `owned_control_session_ready` on a separately framed
+JSON line in redirected stdout, even after partial pytest progress output.
 Qualification must preserve that output (use `-s`) and run all ordinary process
 consumers first. Collection does not acquire a console. Acquisition refusal stops
 the packet without retry; the external original-Job supervisor remains the recovery

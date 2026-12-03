@@ -18,7 +18,7 @@ def owned_console_session(artifacts):
         acquired = {"event": "owned_control_session_ready", "actor_pid": actor_pid}
         with (artifacts / "acquired.json").open("x", encoding="utf-8") as output:
             json.dump(acquired, output)
-        print(json.dumps(acquired), flush=True)
+        print("\n" + json.dumps(acquired), flush=True)
         yield session
     except BaseException as error:
         failures.append(error)

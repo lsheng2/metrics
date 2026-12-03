@@ -1,12 +1,12 @@
 # Provider-Neutral Project Reporting Execution Plan
 > Do not execute parent summaries as one giant task.
 ## Now / Next / Blockers
-Now: 5ee6f7d fixes child PATH (9 PASS). Five allowed prelude observations completed. Offline candidate assembly exposed reference-dependent default marshal hashes; canonical non-reference identity2 RED ->47 pure PASS. No profile or native workload.
-Next: Commit stable code identity, rebind candidate bytes without new native observations, then exact profile readiness and P2/P3. Carry600s conservative debit; original limits remain.
+Now: 0113913 fixes code identity (47 pure PASS); offline unissued candidate binds352 artifacts/5 entries, all42 native signatures Valid. Actor stdout framing1 RED ->5 PASS; strict packet parsing preserved. No profile issuance or native workload.
+Next: Commit actor-line framing, obtain scoped candidate readiness, freeze final packet and run P2/P3. Carry600s conservative debit; original limits remain.
 Blockers: Actual entry/native qualification UNQUALIFIED; final immutable profiles/manifest remain pending. Scoped review is not final topic signoff. Historical orphan/ownership disposition remains separate; no global PID cleanup, retroactive qualification, release or restart.
 Assumptions: existing Windows artifacts and main/dev12 remain immutable; Linux/WSL/Docker work is deferred and not blocking. No business deadline/archive-byte rewrite, real-data/provider/model action or publication. One ledger; platform qualification and historical incident disposition remain separate.
-Evidence: own-code-identity-red.xml2 FAIL ->own-code-identity-green.xml47 PASS; stage marshal-reference-diagnostic.json confirms unchanged code/default hash drift but stable format2. Five raw observations and old failed assembly remain historical, not native qualification.
-Docs impact: windows-control-session.md defines non-reference marshal code identities and separately exact source/cache hashes. No rollout or historical reclassification.
+Evidence: own-code-identity-green.xml47 PASS; own-actor-framing-red.xml1 FAIL ->own-actor-framing-green.xml5 PASS. Stage profile-candidate-0113913 is unissued; five raw observations/failed assemblies retained. Full interpreter/venv/Git inventory43549 hashes cost69.168s, not native usage or qualification.
+Docs impact: windows-control-session.md defines stable code identity, exact source/cache hashes and standalone actor JSON framing. No rollout or historical reclassification.
 - [x] SUMMARY.RECOVERY - Deadline-bound observation, bounded durable journaling and same-stage recovery are implemented; frozen SUMMARY-1..3 and supplemental cancellation/contract/deadline guards pass in the installed full run. Topic-level attribution and human gates remain separate.
 - [x] SUMMARY.TRUST - System-validated candidates, explicit adoption and deterministic facts remain separate; frozen SUMMARY-4..7 and supplemental replay/interleaving guards pass in the installed full run. This does not certify narrative truth or count as human acceptance. Completed SUMMARY receipts remain in [design](design.md#completed-summary-milestone-record-historical); current ownership work does not reopen them.
 ## Decisions
