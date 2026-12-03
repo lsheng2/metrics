@@ -3,7 +3,6 @@ from importlib import import_module
 import pytest
 
 
-pending = pytest.mark.xfail(reason='OWN-02/12 complete Job observation is not implemented')
 
 
 def wire_query(monkeypatch, pages, active_counts, *, page_elapsed=0, accounting_elapsed=0):
@@ -47,7 +46,6 @@ def wire_query(monkeypatch, pages, active_counts, *, page_elapsed=0, accounting_
     return observe, calls
 
 
-@pending
 @pytest.mark.parametrize('page,active', [
     ((0, 0, ()), 0),
     ((2, 2, (101, 102)), 2),
@@ -61,7 +59,6 @@ def test_complete_workload_observation_preserves_members(monkeypatch, page, acti
     assert result.errors == ()
 
 
-@pending
 def test_query_denial_is_unknown_not_empty(monkeypatch):
     observe, _ = wire_query(monkeypatch, [PermissionError('synthetic-owned-query')], [0])
     result = observe()
@@ -70,7 +67,6 @@ def test_query_denial_is_unknown_not_empty(monkeypatch):
     assert result.errors
 
 
-@pending
 @pytest.mark.parametrize('page,active', [
     ((1, 0, ()), 1),
     ((0, 0, ()), 1),
@@ -87,7 +83,6 @@ def test_partial_inconsistent_or_duplicate_members_never_mean_empty(monkeypatch,
     assert 1 <= sum(kind == 'members' for kind, _ in calls) <= 3
 
 
-@pending
 def test_growing_buffer_can_complete_within_three_attempts(monkeypatch):
     observe, calls = wire_query(
         monkeypatch, [BufferError('more-data'), BufferError('more-data'), (3, 3, (101, 102, 103))],
@@ -103,7 +98,6 @@ def test_growing_buffer_can_complete_within_three_attempts(monkeypatch):
     assert capacities[0] < capacities[1] < capacities[2]
 
 
-@pending
 def test_perpetually_growing_query_stops_without_false_completeness(monkeypatch):
     observe, calls = wire_query(
         monkeypatch, [BufferError('more-data')], [0],
@@ -115,7 +109,6 @@ def test_perpetually_growing_query_stops_without_false_completeness(monkeypatch)
     assert sum(kind == 'members' for kind, _ in calls) == 3
 
 
-@pending
 def test_expired_observation_does_not_start_a_native_query(monkeypatch):
     observe, calls = wire_query(monkeypatch, [(0, 0, ())], [0])
     result = observe(deadline=9.0)
@@ -125,7 +118,6 @@ def test_expired_observation_does_not_start_a_native_query(monkeypatch):
     assert calls == []
 
 
-@pending
 def test_accounting_denial_is_unknown_even_after_a_complete_empty_page(monkeypatch):
     observe, _ = wire_query(monkeypatch, [(0, 0, ())], [PermissionError('accounting-denied')])
     result = observe()
@@ -134,7 +126,6 @@ def test_accounting_denial_is_unknown_even_after_a_complete_empty_page(monkeypat
     assert result.errors
 
 
-@pending
 def test_count_mismatch_retries_the_entire_observation(monkeypatch):
     observe, calls = wire_query(
         monkeypatch, [(0, 0, ()), (1, 1, (102,))], [1, 1],
@@ -147,7 +138,6 @@ def test_count_mismatch_retries_the_entire_observation(monkeypatch):
     assert [kind for kind, _ in calls] == ['members', 'accounting', 'members', 'accounting']
 
 
-@pending
 @pytest.mark.parametrize('page_elapsed,accounting_elapsed,expected_calls', [
     (10, 0, ['members']),
     (0, 10, ['members', 'accounting']),
@@ -166,7 +156,6 @@ def test_deadline_expiry_during_query_cannot_produce_complete_empty(
     assert [kind for kind, _ in calls] == expected_calls
 
 
-@pending
 def test_host_self_is_preserved_in_audit_but_not_reported_as_a_child(monkeypatch):
     observe, _ = wire_query(monkeypatch, [(1, 1, (101,))], [1])
     result = observe(role='host', self_pid=101)
@@ -176,7 +165,6 @@ def test_host_self_is_preserved_in_audit_but_not_reported_as_a_child(monkeypatch
     assert result.errors == ()
 
 
-@pending
 @pytest.mark.parametrize('page,active', [((0, 0, ()), 0), ((1, 1, (102,)), 1)])
 def test_missing_live_self_invalidates_host_membership(monkeypatch, page, active):
     observe, _ = wire_query(monkeypatch, [page], [active])
@@ -186,7 +174,6 @@ def test_missing_live_self_invalidates_host_membership(monkeypatch, page, active
     assert result.errors
 
 
-@pending
 def test_host_descendant_prevents_empty_verdict(monkeypatch):
     observe, _ = wire_query(monkeypatch, [(2, 2, (101, 102))], [2])
     result = observe(role='host', self_pid=101)

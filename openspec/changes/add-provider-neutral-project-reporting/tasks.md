@@ -1,11 +1,11 @@
 # Provider-Neutral Project Reporting Execution Plan
 > Do not execute parent summaries as one giant task.
 ## Now / Next / Blockers
-Now: OWN.B1 implemented: OWN-DECODE13 PASS after13 missing-module RED; same-module run15 PASS/31 XFAIL, common manifest1/3. Only decoder marker removals; no native execution or new runtime wiring.
-Next: Implement OWN.B2 bounded Job observation and real read-only adapter seams, then OWN-CAP; preserve frozen assertions and original deadlines.
+Now: OWN.B1/B2 implemented: OWN-DECODE13 and OWN-QUERY19 PASS;9 additional read-adapter guards and2 probe-tool checks PASS. Latest module run43 PASS/12 XFAIL, common2/3. No native calls/workloads or consumer wiring.
+Next: Implement OWN.B3 creator-bound capabilities and their Windows adapter; preserve authority through original handles, reject raw identity adoption and verify deterministic failure/cleanup paths before native qualification.
 Blockers: Signal-specific contract/oracle approval before OWN.D signal consumers/P3. BEFORE P2: implementation, audited issued profile/closure pair, frozen inputs and cleanup/gates. Native budget untouched. Historical ownership-risk owner inquiry was unavailable, not consent; its separate gate stays open.
 Assumptions: existing Windows artifacts and main/dev12 remain immutable; Linux/WSL/Docker work is deferred and not blocking. No business deadline/archive-byte rewrite, real-data/provider/model action or publication. One ledger; platform qualification and historical incident disposition remain separate.
-Evidence: session own-b1-decode-{red,green}.xml; isolated runner selects service_lifecycle_engine/tests, strict xfail; compute_done common returns1, OWN-DECODE done and QUERY/CAP open. Earlier host evidence remains unchanged. Docs impact:none for an internal, unconnected decoder; entry remains NOT IMPLEMENTED / NOT QUALIFIED.
+Evidence: session own-b2-query-red.xml (24 RED), own-b2-ambient-red.xml (4 RED), own-b2-query-final.xml (43 PASS/12 XFAIL); isolated runner selects service_lifecycle_engine/tests, strict xfail; compute_done common returns1,2/3 done. QueryInformationJobObject return-length/accounting contract checked against Microsoft docs. Docs impact:none for unconnected internals; entry remains NOT IMPLEMENTED / NOT QUALIFIED.
 - [x] SUMMARY.RECOVERY - Deadline-bound observation, bounded durable journaling and same-stage recovery are implemented; frozen SUMMARY-1..3 and supplemental cancellation/contract/deadline guards pass in the installed full run. Topic-level attribution and human gates remain separate.
 - [x] SUMMARY.TRUST - System-validated candidates, explicit adoption and deterministic facts remain separate; frozen SUMMARY-4..7 and supplemental replay/interleaving guards pass in the installed full run. This does not certify narrative truth or count as human acceptance.
 
@@ -49,7 +49,7 @@ The design's section7 defines scope, dependencies, examples and stopping rules. 
   - [x] OWN.A.approve - Core oracle f8979e6 approved by21:56 implementation direction; separate signal oracle remains outside this approval.
 - [ ] OWN.B - After A core approval, implement one shared capability acceptance ID per commit; verify deterministic authority/unknown/leak negatives before native work.
   - [x] OWN.B1 - OWN-DECODE: initialized-buffer status, header/count/pointer bounds and unique nonzero IDs;13 PASS after RED, common1/3.
-  - [ ] OWN.B2 - OWN-QUERY: bounded complete/unknown observations; focused19 cases and decoder regressions.
+  - [x] OWN.B2 - OWN-QUERY: bounded member/accounting reads with deadline/unknown checks;19 frozen and9 adapter cases PASS after RED; null authority never queries ambient Job.
   - [ ] OWN.B3 - OWN-CAP: creator-bound facade and adapter, strict authority/lifetime checks; no native qualification claim from deterministic tests.
 - [ ] OWN.C - Implement entry policy, provenance and host seal/final-check in separate IDs; run isolated host checks and compute_done.py against ownership-entry-feature-list.json with fresh strict JUnit.
 - [ ] OWN.D - Migrate actual launch/stop/cleanup consumers and map old guards to new witnesses; verify focused consumers, no discovery-authority fallback, boundary gate and isolated Django check.
