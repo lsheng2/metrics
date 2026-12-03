@@ -7,12 +7,6 @@ import json
 import time
 import uuid
 
-import pytest
-
-
-pytestmark = pytest.mark.xfail(run=False, reason="OWN-SETTLEMENT oracle pending implementation/qualification")
-
-
 def read(path, deadline):
     while not path.exists():
         assert time.monotonic() < deadline, f"missing native handshake: {path.name}"
