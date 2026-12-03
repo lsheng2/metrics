@@ -86,6 +86,16 @@ def test_exited_or_reused_parent_cannot_adopt_descendants(monkeypatch, child_sta
     assert queried == [200, 201]
 
 
+def test_reused_intermediate_parent_cannot_adopt_older_grandchildren(monkeypatch):
+    _, queried = install_inventory(monkeypatch, {
+        100: 10, 200: 30, 201: 20, 202: 40, 300: 5,
+    })
+    assert exit_processes.living_children() == [
+        {'pid': 200, 'parent_pid': 100, 'created': 30},
+    ]
+    assert 202 not in queried
+
+
 def test_disappeared_root_is_not_a_clean_empty_inventory(monkeypatch):
     install_inventory(monkeypatch, {200: None})
     with pytest.raises(ProcessLookupError, match='200'):

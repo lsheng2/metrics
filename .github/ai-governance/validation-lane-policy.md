@@ -60,6 +60,29 @@ release lane; separately record any candidate-bound supplemental lifecycle proof
   processes. New work must wait or use a separate committed source copy. A mid-run
   edit invalidates the run's source binding even if most cases passed; restarting
   only the visibly failed case cannot restore whole-run qualification.
+- Process discovery is not ownership proof. On Windows, recursive psutil discovery
+  may compare descendants only with root birth; a reused intermediate PID can
+  attach unrelated orphans. Per-edge birth validation (as in
+  `ai_host.exit_processes.living_children`) is necessary but not complete
+  ownership proof: querying a protected candidate can fail before its birth
+  can reject a stale edge. Treat the global graph as candidate discovery,
+  not authority to terminate. Prefer creator-held identities or a qualified
+  kernel ownership boundary; never skip AccessDenied or exclude names to pass.
+  Bind the root to the launched process, and key
+  registration by PID plus birth (not PID-only `setdefault`). Retain ancestry,
+  image and discovery time; verify birth and terminate using the same retained
+  native handle, not a check followed by a fresh PID lookup. Query errors
+  are not an empty inventory. Unknown ownership never authorizes termination.
+  Preserve the originally observed explicit creation time; do not treat a newly
+  constructed `Process` as the old identity. An unreadable fast identity or
+  `AccessDenied` is not proof of exit; require a readable birth mismatch,
+  definite absence or a retained-handle exit observation.
+  Prove stale-parent rejection and legitimate nested descendants before a long
+  run. The nested stale-parent guard is
+  `ai_host/tests/test_exit_process_scope.py::test_reused_intermediate_parent_cannot_adopt_older_grandchildren`.
+  Preserve pre-cleanup failures; emergency cleanup is not normal-exit proof.
+  If this shared helper fails, inspect production `collect_exit_inventory`
+  as well as test supervisors; do not dismiss its impact as harness-only.
 
 ## Native Diagnostic Interventions
 

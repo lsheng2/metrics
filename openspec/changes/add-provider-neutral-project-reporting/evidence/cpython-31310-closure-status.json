@@ -1,0 +1,79 @@
+{
+  "status": "BLOCKED_STOP",
+  "frozen_dashboard_commit": "75e363d644509c0d6114ccaf755582a89b39cd44",
+  "python": "3.13.10",
+  "private_runtime": "0.1.1.dev13+qualification.cc42b7a",
+  "wheel_sha256": "ea372942b14475c8fe874cc2520c7719b027724136df646856a4ec0eb63f0fbf",
+  "evidence_root": "D:\\AIGC\\m13-1202\\closure-31310-1223",
+  "owner_decision": {
+    "historical_git_risk": "accepted conditionally",
+    "qualification_prerequisites_complete": false,
+    "new_process_incidents_waived": false,
+    "human_acceptance": false,
+    "publication_or_real_migration": false
+  },
+  "completed_lanes": [
+    {
+      "label": "safe-diagnostics",
+      "passed_cases": 46,
+      "supervisor_version": "v2",
+      "elapsed_seconds": 27.424,
+      "inner_sha256": "f23f6c4e9a3e52fbe5208745052419ef3b7134266220f515713b4df9a6d88265",
+      "outer_sha256": "162742f3ecce8421af37bd8f4ec0c8ef63e186b673e089b2d8b5dfe729a9aced"
+    },
+    {
+      "label": "safe-aib",
+      "passed_cases": 121,
+      "supervisor_version": "v2",
+      "elapsed_seconds": 137.801,
+      "inner_sha256": "0f3d7688ee2dd2ecedb6a5cdaa73f1aefb652c70550cb6029463c18b7089cb3a",
+      "outer_sha256": "d6ed8bad3ff01ec1ad9928212543b17668c9c850ba4ea6d1f9abdee811500d54"
+    },
+    {
+      "label": "v3-host-joined",
+      "passed_cases": 59,
+      "supervisor_version": "v3",
+      "elapsed_seconds": 110.017,
+      "inner_sha256": "c12b90c23652a57d6c23d01a18c9b6711b1eca610dfdbacd852635707ef58dba",
+      "outer_sha256": "e87f410035077f715d44a6a7ae9a9c37163e52ec1999c1a33ebbf9e56a0aaac1"
+    }
+  ],
+  "acceptance": {
+    "aib": "44/44 on safe-aib.xml",
+    "summary": "D3 functional49 passed; D3 outer gate failed; D4 resource rerun interrupted",
+    "embedding": "17 host nodes passed in host59; 15 reporting nodes not run"
+  },
+  "guards": {
+    "external_pure": 14,
+    "repository_process_scope": 12
+  },
+  "incidents": [
+    {
+      "label": "reporting",
+      "status": "49 functional PASS; outer failure; 8 historical identities unresolved",
+      "receipt_sha256": "c3340a9a6a4a6855c7b0b65065f4e6d33efe7e91952de24ff47491a76c8ba379"
+    },
+    {
+      "label": "safe-host",
+      "status": "42 functional PASS; conhost identity-query PermissionError; not uniquely attributed",
+      "receipt_sha256": "9939b8cd71ebcf6172504e7640798794fbf9440f8a75220b4a3699e6dea1cb82"
+    },
+    {
+      "label": "v3-reporting",
+      "status": "interrupted by unadmitted SrTasks candidate query WinError5; not watchdog or application assertion failure",
+      "receipt_sha256": "8cdf04752d6f65d4eb3530d1854a21930b7271df4402251f57b9cb1f32cd4e26",
+      "post_query_evidence_sha256": "4c7996f1fbc22d1656496d53cf92de30b40ebea068466c1ff20b906bd531ff28"
+    }
+  ],
+  "post_interruption_input_check": {
+    "checked_inputs": 2304,
+    "changed_inputs": [],
+    "wrapper_status_preserved": "RUNNING",
+    "claim": "Post-interruption byte check only; not a completed test run."
+  },
+  "shared_production_caller": "ai_host.exit_inventory.collect_exit_inventory",
+  "production_reproduction": false,
+  "next": "Read-only independent Windows ownership-boundary review; no more native retries or deadline extensions.",
+  "handoff_prompt": "D:\\AIGC\\m13-1202\\closure-31310-1223\\external-windows-ownership-review-prompt.md",
+  "docs_impact": "Developer validation and status only; one guard added; no application/API/configuration/data behavior changed."
+}
