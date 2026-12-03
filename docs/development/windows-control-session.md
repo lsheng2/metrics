@@ -25,8 +25,9 @@ process is added.
 CTRL_C ignore state, without a PID/handle input. Native failure and interruption
 propagate; it never allocates, attaches, detaches or sends a signal. An active
 controller cannot use this host-side function to cancel its required ignore state.
-The admitted host entry must call it before application startup; that wiring is
-the next separate increment.
+The direct `manage.py serve` entry calls it after admission and before Django
+import/dispatch. Failure refuses startup with exit3 and the original cause;
+non-serve commands and refused admission do not change console handling.
 
 Only after verifying the actual host handler/readiness protocol may the caller
 use `mark_ready(root)`. It records the caller's completion, not native proof
@@ -55,7 +56,7 @@ A failed cleanup is not permission to close the Job first and pretend that its
 now-unobservable members are absent. Recovery uses the retained Job capability,
 never a scanned or reopened PID; console cleanup does not close the borrowed scope.
 
-Host entry wiring, actual launcher/fixture migration, native signals,
+Actual launcher/fixture migration, native signals,
 P2/P3 and historical-risk gates remain open. No profile is issued, and existing
 native host evidence is unchanged. These pure witnesses are not bootstrap or
 native qualification, deployment approval or permission to restart services.

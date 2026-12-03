@@ -50,6 +50,10 @@ def wire_admission(monkeypatch):
             monkeypatch.setattr(os, name, forbidden_process_action)
     subject = import_module('ai_host.entry_admission')
     verifier = import_module('service_lifecycle_engine._host_entry')
+    native = import_module('service_lifecycle_engine._owned_win32')
+    monkeypatch.setattr(native, '_kernel', lambda: SimpleNamespace(
+        SetConsoleCtrlHandler=lambda callback, ignore: True,
+    ))
     profile, facts = deepcopy(PROFILE), deepcopy(FACTS)
     events = []
     observer = object()

@@ -7,8 +7,6 @@ from types import SimpleNamespace
 
 import pytest
 
-pytestmark = pytest.mark.xfail(reason="OWN-HOST-CONSOLE pending")
-
 
 def wired(monkeypatch):
     import service_lifecycle_engine as api
