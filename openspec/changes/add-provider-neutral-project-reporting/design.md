@@ -859,7 +859,8 @@ normal/emergency distinction and 20s+5s budget remain unchanged. N6 additionally
 checks the finalizer nonce's actor identity. All six native bodies remain NOTRUN;
 the exact amendment is frozen separately before any qualified execution.
 
-**STOP-CONSOLE: minimal owner decision, NOT approved or implemented.**
+**STOP-CONSOLE: AllocConsole direction accepted under delegated authority;
+exact oracle bytes and implementation remain pending (2026-12-04).**
 
 | Current source/caller | Exact behavior and affected witnesses |
 | --- | --- |
@@ -889,64 +890,67 @@ the console after its owner changes. There is no demonstrated creator-bound
 console lease in these callers. Do not silently remove NEW_CONSOLE, reinterpret
 the ignored group flag, or declare the current PID-based sender safe.
 
-Revised recommendation (coordinator challenge and architect read-only follow-up):
-use the **existing qualification supervisor**, created by its existing owner
-with its own private console, as the persistent console owner. Lease that console
-exclusively to ONE owned root lineage, retaining Job and original creation handles.
-The target inherits this console with NEW_PROCESS_GROUP only, explicit stdio,
-and no NEW_CONSOLE. Send CTRL_BREAK to the group identifier returned by that
-creation, from the already-attached supervisor. Never rediscover a PID/group or
-reattach a console at stop time; no new application launcher or helper process.
+The historical external supervisor only launches pytest with CREATE_NO_WINDOW;
+it does not prove that supervisor or redirected interpreter owns a private
+console. The coordinator and independent architect therefore reject both that
+assumption and the subsequently proposed inherited bootstrap IPC/token channel.
 
-An integer used solely to select this already-owned target is not discovery
-authority. The authority is the retained creation capability, containing Job and
-exclusive console lease. Do not assume retaining a handle prevents PID reuse.
-Exit/reuse races may prevent or change delivery inside the owned lineage, but
-must not expose another owner's scope. Refuse a known-exited root; a successful
-send means requested, NOT stopped. Do not reuse the console lease until the
-lineage is positively empty and all in-flight sends have ended; unknown blocks
-reuse. Descendants creating their own groups/consoles may not receive the event;
-their containment and final cleanup remain mandatory.
+Use the **existing pytest runner** as host creator and signal sender. A
+factory-only ControlSession acquires its own private console through checked
+AllocConsole. Success is the creation fact; an already attached console or any
+allocation failure refuses. Never first FreeConsole, AttachConsole, adopt a PID,
+or use a caller-supplied boolean as authority. Preserve the opening record before
+native acquisition; a post-allocation setup failure retains rollback ownership.
+No new application launcher or sender is added; Windows may create its own
+console infrastructure, so this is not a promise of zero new system processes.
 
-The former group0 recommendation is withdrawn, not an approved alternative:
-it unnecessarily broadens BREAK delivery to other descendant groups and can
-bypass the application's shutdown ordering. The revised design still relies on
-trusted serial composition excluding out-of-band console attachment, not a
-general multi-tenant or hostile-same-user console guarantee. Job membership
-alone does not prove console exclusivity.
+Preserve the original redirected Win32 stdio bindings without closing borrowed
+Python/CRT handles. Check runner CTRL_C-ignore setup before publishing a session.
+Each host inherits that console with NEW_PROCESS_GROUP only, explicit StdioSpec
+and atomic private Job admission; no NEW_CONSOLE/NO_WINDOW/DETACHED_PROCESS.
+An original creation group is audit selection inside an owned console, not PID
+authority or a claim that process handles prevent PID reuse.
 
-Remaining owner choice: NEW_PROCESS_GROUP defaults CTRL_C to ignored, unlike the
-old combination where that flag was ignored. Recommend preserving actual CTRL_C
-after controlled admission with audited early SetConsoleCtrlHandler(NULL, FALSE),
-before application startup/descendant creation. The earlier startup window is
-not equivalent and needs explicit disposition. Existing SIGINT witnesses use
-signal.raise_signal(SIGINT); they do not prove native console CTRL_C delivery.
-Freeze the exact console capability/stop binding and restoration witnesses before
-signal-consumer migration. Do not silently substitute group0, stop files, or
-synthetic SIGINT, alter business assertions/deadlines, or add a seventh probe.
-The new signal oracle must fit an explicitly reviewed packet or obtain a revised
-budget before execution; the current six native bodies do not certify this path.
+BREAK targets the original creation group, never group0. Native CTRL_C requires
+explicit group0 broadcast to this exclusively owned console; the runner ignores
+it and the external supervisor is not attached. Restore the host actor's CTRL_C
+handling after entry admission and before producers; only actual handler/readiness
+completion permits delivery. The pre-readiness startup interval is deliberately
+not claimed equivalent to the old conflicting flags. Redirector group/handle and
+actor readiness remain distinct. Synthetic SIGINT is not native CTRL_C evidence.
 
-If the existing supervisor's launch owner cannot establish that private console
-at creation, the feature remains unsupported: do not detach/reattach an ambient
-interactive console by PID or add a helper to evade this decision.
-The current N1-N6 shapes and budget are unchanged. Retiring the17 per-event
-senders remains the intended consumer change, not a measured saving or approved
-signal implementation. No flags, callers or frozen assertions changed this round.
-StopFile consumers retain their existing instance path protocol, written
-in-process by the retained owner, independently of this decision.
+One active host lineage, serialized sends and no out-of-band console attachment
+or detach are binding trusted-composition requirements, not hostile-same-user
+isolation. Known attachment uncertainty permanently invalidates the session:
+no send, reattachment, reuse or blind FreeConsole. Successful sends mean requested
+only. Distinct second-event sequencing must perform a second native call, not
+reuse StopFile's cached request. Start its timing before the native call; retain
+exit130 within1second and every original absolute deadline.
 
-Approval can be split without another ledger: the committed13 common/host/native
-features may be approved for OWN.B/C while the distinct signal binding remains
-draft. Signal-consumer migration and P3 remain blocked on its exact oracle and
-owner approval. This changes dependency scheduling, not acceptance requirements;
-no core implementation starts before approval of its committed test bytes.
+Complete-empty owned Job evidence and no in-flight sends or unresolved unknown
+are required before lease reuse/release. FreeConsole is not cleanup proof and
+must release only this still-owned allocation; GC must not detach implicitly.
+Emergency Job cleanup remains separate from normal success. Allocation failure
+in the actual selected runner means unsupported: stop, not another launch mode.
+
+Next freeze pure allocation/setup/stdio/lease/sequence/error guards and exact P3
+signal-source amendments: existing synthetic SIGINT normal/drain/flush and stream
+instances become real CTRL_C; the existing StopFile-then-second-event case uses
+native CTRL_C. Preserve counts, cleanup, stream and timing assertions; remaining
+BREAK cases stay targeted native BREAK. Record runner survival, actor readiness
+and complete-empty release in those existing cases. N1-N6, host launch count,
+600/2700-second bounds and cumulative60-minute budget do not expand. Exact public
+method signatures, test bytes and implementation are still the next milestone;
+this direction approval is not a native PASS or permission to bypass those gates.
 
 Public references inspected, not experiments:
 [AttachConsole](https://learn.microsoft.com/en-us/windows/console/attachconsole),
 [GenerateConsoleCtrlEvent](https://learn.microsoft.com/en-us/windows/console/generateconsolectrlevent),
 [creation flags](https://learn.microsoft.com/en-us/windows/win32/procthread/process-creation-flags),
-[SetConsoleCtrlHandler](https://learn.microsoft.com/en-us/windows/console/setconsolectrlhandler).
+[SetConsoleCtrlHandler](https://learn.microsoft.com/en-us/windows/console/setconsolectrlhandler),
+[AllocConsole](https://learn.microsoft.com/en-us/windows/console/allocconsole),
+[GetStdHandle](https://learn.microsoft.com/en-us/windows/console/getstdhandle),
+[FreeConsole](https://learn.microsoft.com/en-us/windows/console/freeconsole).
 
 **ENTRY-P2 precondition, not an authoring blocker:** exact consumption path is
 `<selected application root>/ops/entry/windows-isolated-serve-v1.json`.
