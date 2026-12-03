@@ -247,6 +247,9 @@ self-Job assignment: its wrapper rejected a `None` name. The fixture uses the
 existing typed `CreateJobObjectW(NULL, NULL)` binding for an unnamed object and
 registers checked release before further setup. This is a fixture correction,
 not evidence that Windows nested Jobs failed or that corrected N3 has qualified.
+An endpoint-component update also invalidated an old exact image binding.
+Qualification requires a separately reviewed current-input profile; signature
+validity alone neither audits component behavior nor permits automatic replacement.
 
 See [environment and validation](reporting-delivery.md#environment) and the
 [ownership delta](../../openspec/changes/add-provider-neutral-project-reporting/specs/owned-workload-capabilities/spec.md)
