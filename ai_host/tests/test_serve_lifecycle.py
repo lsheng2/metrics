@@ -30,9 +30,14 @@ class ControlledRuntime(FakeRuntime):
 
 
 def configured_command(monkeypatch, runtime, *, startup_failure=None):
+    from ai_host import _producer_fence, admission
     from project_management import runtime as project_runtime_module
     import waitress
 
+    monkeypatch.setattr(_producer_fence, "_active_fence", None)
+    monkeypatch.setattr(_producer_fence, "_deadline_reader", None)
+    _producer_fence.begin_command()
+    monkeypatch.setattr(admission, "admit_runtime_candidate", lambda: {"version": "unit-test"})
     handle = FakeHandle()
     stopped = handle.stop_result
     handle.stop_result = None

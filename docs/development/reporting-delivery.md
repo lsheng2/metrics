@@ -520,7 +520,7 @@ repository roots are not certified by this validation layout.
 Keep module lanes in separate processes. `ai_host` needs file-backed SQLite for
 worker-thread callbacks; mixing fixture owners can select the wrong database.
 The no-dotenv runner rejects selected host/non-host mixtures before fixtures (exit4).
-Use `--collect-only` for preflight; see the [validation lane policy](../../.github/ai-governance/validation-lane-policy.md).
+Use `--collect-only` for preflight; see the [validation lane policy](../../.github/ai-governance/validation-lane-policy.md). Direct-command lifecycle/maintenance unit fixtures register the real producer command but double runtime/server and artifact-admission IO; they are not installed-wheel or entry qualification. Dedicated admission and native tests retain real admission. Explicit selectors must exclude the two native fatal-exit cases sharing `test_serve_lifecycle.py` when running this unit packet.
 Startup readiness polls treat malformed/truncated HTTP like other transient
 transport failures, while retaining the original absolute deadline and owned
 process check. SLE reports such probes as unreachable; normal API reads remain
