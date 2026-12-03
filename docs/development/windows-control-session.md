@@ -32,6 +32,19 @@ then reuse the session. Do not spend its one allocation attempt on a trial open.
 Failure stops qualification without detach, alternate flags or interpreter fallback.
 Run ordinary launch consumers before acquiring the persistent console session.
 
+## Short Capture Fixtures
+
+Short native prelude checks use `ai_host.tests.owned_capture.run_owned_capture`.
+It creates directly through WorkloadScope, seals creation, waits on the retained
+root and checks the complete workload verdict. Its original operation deadline
+includes creation and wait; cleanup has a separate three-second ceiling.
+Timeout, uncertainty or remaining members trigger only the original Job's abort.
+Cleanup and handle-release failures are preserved alongside the original failure.
+Per-call stdout/stderr files and a metadata-only receipt remain in the owned test
+artifact directory; neither arguments nor environment values are added to the receipt.
+A returned nonzero native exit is for explicit negative-case assertions, not
+normal-exit proof. These short probes run before console-session acquisition.
+
 ## Readiness And Events
 
 `enable_console_interrupts()` restores only the current process's inherited

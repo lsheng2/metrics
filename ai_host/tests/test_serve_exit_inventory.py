@@ -1,9 +1,11 @@
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
 
 import pytest
+from ai_host.tests.owned_capture import run_owned_capture
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -14,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
     'serve_stream_entry', 'serve_failure_entry', 'runtime_recovery_entry',
     'failed_shutdown_recovery_entry',
 ])
-def test_serve_fixture_preludes_do_not_register_cleanup_before_capture(entry):
+def test_serve_fixture_preludes_do_not_register_cleanup_before_capture(entry, tmp_path):
     script = """
 import json, runpy, sys
 from pathlib import Path
@@ -31,9 +33,11 @@ def at_bootstrap(**kwargs):
 serve_test_entry.main = at_bootstrap
 runpy.run_path(str(Path(sys.argv[1]) / 'ai_host/tests' / (sys.argv[2] + '.py')), run_name='__main__')
 """
-    result = subprocess.run(
-        [sys.executable, '-I', '-c', script, str(ROOT), entry],
-        capture_output=True, text=True, timeout=12,
+    result = run_owned_capture(
+        (sys.executable, '-I', '-c', script, str(ROOT), entry),
+        cwd=ROOT, artifacts=tmp_path / 'process', timeout=12,
+        environment=tuple((key, value) for key, value in os.environ.items()
+                          if key.upper() in {'SYSTEMROOT', 'WINDIR', 'TEMP', 'TMP'}),
     )
     assert result.returncode == 0, result.stderr
     assert json.loads(result.stdout) == {
