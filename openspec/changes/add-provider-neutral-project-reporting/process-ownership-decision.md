@@ -142,6 +142,26 @@ portability changes are part of the present Windows packet.
 
 ### Production entry and producer seal (Windows packet)
 
+Entry-profile decision remains open after the R0 commit `3d378ba`.
+The selected `pyvenv.cfg` excludes system site packages; the inspected
+`pywin32.pth` imports `win32/lib/pywin32_bootstrap.py`, whose visible body locates
+the `pywin32_system32` namespace and adds a DLL directory. This source inspection
+does not prove absence of arbitrary pre-entry execution or qualify native DLLs.
+Ordinary Python startup permits environment/user-site customization before
+`manage.py`; current callback capture cannot retroactively establish that interval.
+No actual pre-entry leak is claimed from that fact.
+
+Proposed first supported profile: the selected interpreter with
+`python -I manage.py serve`, a bound/audited site bootstrap and entry prelude,
+and explicit project-path insertion in `manage.py`. `-I` alone is insufficient:
+it does not disable site `.pth` execution. Unknown bootstrap or late invocation
+must fail before listener/runtime activation. Existing qualified fixture commands
+already use `-I`, but that does not authorize changing the production launcher.
+The owner question offered this restricted entry versus retaining the existing
+launch contract and designing a creation-bound launcher. It returned owner
+unavailable, not approval. Neither entry change nor an additional launcher was
+implemented; do not launch native qualification or freeze an undecided entry oracle.
+
 Retain `manage.py serve` and the existing single-process composition.
 Windows early self-admission remains conditional on a qualified
 fresh-interpreter entry:
