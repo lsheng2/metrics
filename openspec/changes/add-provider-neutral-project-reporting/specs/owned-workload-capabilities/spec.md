@@ -136,3 +136,24 @@ qualification or erase prior failed delivery.
   uncertainty never becomes normal reuse, and cleanup preserves original failures
 - **AND** these raw-IO-doubled witnesses do not qualify native delivery, restore
   host CTRL_C handling, issue a bootstrap policy or expand the native budget
+
+### Requirement: Host interrupt restoration stays self-only and follows admission
+The public `enable_console_interrupts()` function SHALL enable the current
+process's console interrupts only, without PID/handle inputs or external control.
+The admitted serve entry SHALL call it before Django import and producer startup.
+Failure SHALL refuse startup, preserving native cause; no fallback is permitted.
+
+#### Scenario: Current-process interrupt restoration
+- **GIVEN** a caller restoring its own inherited CTRL_C ignore state
+- **WHEN** `enable_console_interrupts()` invokes the platform operation
+- **THEN** only the self ignore state changes, native failure and interruption
+  propagate, and no allocation, attachment, detach or signal send occurs
+
+#### Scenario: Admitted host restores interrupts before application startup
+- **GIVEN** direct isolated serve entry and its original business arguments
+- **WHEN** entry admission succeeds
+- **THEN** self interrupt restoration precedes Django import/dispatch without
+  rewriting arguments; failure exits3 with `console_interrupt_restore_failed`
+  and the original cause, before application startup
+- **AND** non-serve commands and refused entry never restore console handling;
+  actual handler-readiness confirmation remains required before external delivery

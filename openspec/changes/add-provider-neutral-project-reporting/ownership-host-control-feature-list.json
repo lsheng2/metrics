@@ -1,0 +1,28 @@
+{
+  "change": "add-provider-neutral-project-reporting",
+  "features": [
+    {
+      "id": "OWN-CONSOLE-RESTORE",
+      "behavior": "Enable current-process console interrupts without acquiring external authority or hiding native failure.",
+      "spec": "openspec/changes/add-provider-neutral-project-reporting/specs/owned-workload-capabilities/spec.md",
+      "scenario": "Current-process interrupt restoration",
+      "acceptance_tests": [
+        "service_lifecycle_engine/tests/test_console_interrupt_restore.py::test_restore_changes_only_current_process_ignore_state",
+        "service_lifecycle_engine/tests/test_console_interrupt_restore.py::test_restore_failure_is_not_silenced_or_replaced_by_other_native_actions[ignore]",
+        "service_lifecycle_engine/tests/test_console_interrupt_restore.py::test_restore_failure_is_not_silenced_or_replaced_by_other_native_actions[interrupt]"
+      ]
+    },
+    {
+      "id": "OWN-HOST-CONSOLE",
+      "behavior": "Restore host console interrupts after entry admission and before Django, without changing arguments or permitting fallback.",
+      "spec": "openspec/changes/add-provider-neutral-project-reporting/specs/owned-workload-capabilities/spec.md",
+      "scenario": "Admitted host restores interrupts before application startup",
+      "acceptance_tests": [
+        "ai_host/tests/test_serve_console_restoration.py::test_admitted_serve_restores_before_django_without_rewriting_arguments",
+        "ai_host/tests/test_serve_console_restoration.py::test_restore_failure_keeps_native_cause_and_refuses_django",
+        "ai_host/tests/test_serve_console_restoration.py::test_nonserve_or_refused_entry_never_changes_console[nonserve]",
+        "ai_host/tests/test_serve_console_restoration.py::test_nonserve_or_refused_entry_never_changes_console[refused]"
+      ]
+    }
+  ]
+}
