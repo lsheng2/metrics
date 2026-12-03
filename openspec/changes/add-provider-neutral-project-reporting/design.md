@@ -841,6 +841,24 @@ Cleanup uses the same original 20s+5s budget; no restart/retry or extra root hel
 Payload timeout is at the cleanup boundary (25s), while all native witness
 assertions stop at20s: natural timeout cannot masquerade as last-close recovery.
 
+**Native identity amendment (2026-12-04; no execution).**
+The selected CPython venv executable creates a redirector plus interpreter actor.
+Keep exact equality, not subset/discovery filtering: N3 includes outer creator,
+outer actor, worker creator and worker actor; N4 includes all three creator/actor
+pairs. N5's self observation includes host actor and child creator/actor; the
+external observation also includes host creator. N6's original final scope includes
+host actor and child creator/actor, and its post-host external scope includes both
+remaining child identities. Identity collisions collapse naturally in sets; no
+PID grants control. `OwnedRoot.creation_pid` is original creation output; direct
+Popen payloads retain their original object and publish `.pid` separately from
+the child's own handshake. N4 retains the created root capability. Root readiness
+is published once, including both child identities, not overwritten by `hold`.
+Two pure regressions caught both conflation and overwrite before that fixture fix.
+N1/N2 and every existing nonce, breakaway, admission-refusal, finalizer, exit,
+normal/emergency distinction and 20s+5s budget remain unchanged. N6 additionally
+checks the finalizer nonce's actor identity. All six native bodies remain NOTRUN;
+the exact amendment is frozen separately before any qualified execution.
+
 **STOP-CONSOLE: minimal owner decision, NOT approved or implemented.**
 
 | Current source/caller | Exact behavior and affected witnesses |

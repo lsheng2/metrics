@@ -53,7 +53,9 @@ def test_n5_observer_close_preserves_host_and_child_until_external_cleanup(tmp_p
         assert host.poll().state == "running"
         observed = external.snapshot(deadline=deadline, phase="pre-cleanup")
         assert observed.complete
-        assert set(observed.member_pids) == {before["pid"], before["child_pid"]}
+        assert set(observed.member_pids) == {
+            host.creation_pid, before["pid"], before["child_creation_pid"], before["child_pid"],
+        }
     finally:
         cleanup(external, deadline + 5)
 
@@ -90,10 +92,14 @@ def test_n6_late_child_refusal_cannot_backdate_parent_final_observation(tmp_path
         assert resource["scope"]["state"] == "complete-nonempty"
         assert resource["scope"]["scope_id"] == before["scope_id"]
         assert resource["scope"]["coverage_start"] == before["coverage_start"]
-        assert set(resource["scope"]["member_pids"]) == {before["self_pid"], refusal["pid"]}
+        assert set(resource["scope"]["member_pids"]) == {
+            before["self_pid"], returned["child_creation_pid"], refusal["pid"],
+        }
         assert any(row["callback"] == "__main__.late_finalizer" and row["cleanup"] == "completed"
                    for row in final["finalizers"])
         remaining = external.snapshot(deadline=deadline, phase="pre-cleanup")
-        assert remaining.complete and remaining.member_pids == (refusal["pid"],)
+        assert remaining.complete and set(remaining.member_pids) == {
+            returned["child_creation_pid"], refusal["pid"],
+        }
     finally:
         cleanup(external, deadline + 5)

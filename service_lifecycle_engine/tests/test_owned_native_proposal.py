@@ -119,13 +119,16 @@ def test_n3_outer_self_and_nested_worker_jobs_refuse_breakaway(tmp_path):
     outer = WorkloadScope.open(profile="windows-job-v1")
     try:
         root = outer.launch(spec("nested", tmp_path, deadline + 5))
-        root_pid = read(tmp_path / "nested-ready", deadline)["pid"]
+        ready = read(tmp_path / "nested-ready", deadline)
+        root_pid = ready["pid"]
         worker_pid = challenge(tmp_path, "worker", deadline)
         refusal = read(tmp_path / "breakaway", deadline)
         assert refusal == {"winerror": 5, "executed": False}
         assert not (tmp_path / "escape-canary").exists()
         observed = outer.snapshot(deadline=deadline, phase="observe")
-        assert observed.complete and set(observed.member_pids) == {root_pid, worker_pid}
+        assert observed.complete and set(observed.member_pids) == {
+            root.creation_pid, root_pid, ready["worker_creation_pid"], worker_pid,
+        }
         (tmp_path / "nested-release").touch()
         assert root.wait(deadline).exit.code == 0
         outer.seal()
@@ -143,12 +146,18 @@ def test_n4_controller_death_closes_last_inner_handle_without_verifier_help(tmp_
         # Payload lifetimes extend to the cleanup boundary, not the witness
         # boundary; natural timeout must not masquerade as last-close cleanup.
         controller = recovery.launch(spec("controller", tmp_path, deadline + 5))
-        controller_pid = read(tmp_path / "controller-ready", deadline)["pid"]
+        ready = read(tmp_path / "controller-ready", deadline)
+        controller_pid = ready["pid"]
         root_pid = challenge(tmp_path, "root", deadline)
         child_pid = challenge(tmp_path, "child", deadline)
+        root_ready = read(tmp_path / "root-ready", deadline)
+        assert root_ready["pid"] == root_pid and root_ready["child_pid"] == child_pid
         before = recovery.snapshot(deadline=deadline, phase="observe")
         assert before.complete
-        assert set(before.member_pids) == {controller_pid, root_pid, child_pid}
+        assert set(before.member_pids) == {
+            controller.creation_pid, controller_pid, ready["root_creation_pid"],
+            root_pid, root_ready["child_creation_pid"], child_pid,
+        }
         (tmp_path / "controller-die").touch()
         assert controller.wait(deadline).exit.code == 0
         while True:

@@ -1,14 +1,13 @@
 # Provider-Neutral Project Reporting Execution Plan
 > Do not execute parent summaries as one giant task.
 ## Now / Next / Blockers
-Now: HTTP propagation P1 reproduced in normal/body/context-exit paths and fixed before producer confirmation;103 pure PASS, host4/4, pending narrow independent recheck. OWN.D.IDENTITY0783f1d retains40 pure PASS/creation-audit1/1. No native oracle/workload changed.
-Next: Narrow recheck of HTTP corrective, then amend/freeze native launcher/actor exact-set witnesses without weakening liveness, containment, refusal or budget.
-Blockers: Independent HTTP corrective signoff pending; actual entry/native qualification UNQUALIFIED. Full closure issuance, signals and creator-bound redirector/direct-entry fixture migration remain pending, including legacy lifecycle/maintenance direct-command fixtures and test_serve_manage_entry_captures_callbacks_before_importing_django. No global PID cleanup, retroactive qualification, release or restart.
+Now: HTTP P1 closed by independent11 PASS on da4149b. N3-N6 draft now distinguishes creator/actor exact membership; payload conflation/overwrite fixed after2 RED,2 GREEN. Six native bodies remain NOTRUN, no budget consumed by this draft.
+Next: Freeze exact native identity amendment under delegated approval, then finish actual fixture/stop migration and audited immutable qualification inputs.
+Blockers: Actual entry/native qualification UNQUALIFIED. Full closure issuance, signals and creator-bound redirector/direct-entry fixture migration remain pending, including legacy lifecycle/maintenance direct-command fixtures and test_serve_manage_entry_captures_callbacks_before_importing_django. No global PID cleanup, retroactive qualification, release or restart.
 Assumptions: existing Windows artifacts and main/dev12 remain immutable; Linux/WSL/Docker work is deferred and not blocking. No business deadline/archive-byte rewrite, real-data/provider/model action or publication. One ledger; platform qualification and historical incident disposition remain separate.
-Evidence: own-http-fence-red.xml3 FAIL: normal path falsely sealed, body path exited1, context-exit path lost dispatcher error. own-http-fence-green.xml103 PASS after exact11-file collection, host4/4; real run_http_server target executes synchronously with only IO doubled. Dependent callbacks block and independent finalizers complete in all3 paths. Prior creation40/entry3/3 evidence unchanged; mixed149 remains quarantined. Files: serve error ordering, supplemental3 and guide.
+Evidence: own-http-fence-independent.xml11 PASS; own-payload-handshake-red.xml2 FAIL; own-native-identity-nonhost-draft.xml2 PASS/4 NOTRUN and host-draft.xml2 NOTRUN, separate lanes. Initial collection lacked asyncio scope and aborted before test execution; corrected command produced genuine RED. Prior host103/creation40 evidence remains unchanged; mixed149 stays quarantined. Files: native oracle/payload pairs, pure handshake guard and design.
 - [x] SUMMARY.RECOVERY - Deadline-bound observation, bounded durable journaling and same-stage recovery are implemented; frozen SUMMARY-1..3 and supplemental cancellation/contract/deadline guards pass in the installed full run. Topic-level attribution and human gates remain separate.
-- [x] SUMMARY.TRUST - System-validated candidates, explicit adoption and deterministic facts remain separate; frozen SUMMARY-4..7 and supplemental replay/interleaving guards pass in the installed full run. This does not certify narrative truth or count as human acceptance.
-Completed SUMMARY receipts remain in [design](design.md#completed-summary-milestone-record-historical); current ownership work does not reopen them.
+- [x] SUMMARY.TRUST - System-validated candidates, explicit adoption and deterministic facts remain separate; frozen SUMMARY-4..7 and supplemental replay/interleaving guards pass in the installed full run. This does not certify narrative truth or count as human acceptance. Completed SUMMARY receipts remain in [design](design.md#completed-summary-milestone-record-historical); current ownership work does not reopen them.
 ## Decisions
 - Checkpoint 1: approved 2026-12-04 (b878696), OWN.D.IDENTITY under the owner's explicit23:17 technical-approval delegation. Selected CPython venv redirector identity differs from interpreter actor. Exact read-only OwnedRoot.creation_pid and3 frozen guards: retained creation output, no lookup/reopen/adoption; closed access refuses. N3-N6 membership amendments remain a subsequent explicit freeze; no native execution or budget reset.
 - OWN.C.CLEANUP (delegated, 2026-12-04; date corrected from prior entry): migrate the single pre/final resource reader cohesively (GATE/FINAL), no transitional scanner fallback; actual serve producer registration stays a separate increment. Rebind only the original14 R0 IO seams under OWN.ENTRY approval, retaining every assertion. Missing command/observer and replaced budgets refuse, never become empty or a fresh deadline.
@@ -55,7 +54,7 @@ The design's section7 defines scope, dependencies, examples and stopping rules. 
   - [x] OWN.B2 - OWN-QUERY: bounded member/accounting reads with deadline/unknown checks;19 frozen and9 adapter cases PASS after RED; null authority never queries ambient Job.
   - [x] OWN.B3 - OWN-CAP: creator-bound facade/atomic Job-list adapter; raw IO tests preserve native admission errors, exact stdio allowlist and retained handles after creation cleanup failure. Allocate root/thread storage before CreateProcess; coverage never predates acquisition. Sticky unknown/leak/abort; no signal or positive host admission.48 supplemental PASS; no native qualification claim.
   - [x] OWN.B3.FIX - Review P1s:15 raw-kernel guards; reserve stdio holders and scope-owned PROCESS_INFORMATION before native IO, preserve frozen create seam via call-local context, re-raise original interrupts after independent release attempts. Fixed sticky admission flag and separate invalidated/released states; close retries retained failures. No public API/oracle changes; staged-view evidence/gate receipt in commit.
-- [x] OWN.C - Entry/host implementation plus HTTP propagation corrective pass103; host4/4 and entry witnesses green. Narrow corrective signoff remains a separate review gate; no issued bootstrap/native qualification.
+- [x] OWN.C - Entry/host implementation plus HTTP propagation corrective pass103; host4/4 and entry witnesses green, narrow corrective independently signed off11. No issued bootstrap/native qualification.
   - [x] OWN.C.SEAL - Strict producer completion/rollback and sticky context failure policy;9 frozen+4 supplemental PASS after RED; not yet serve wiring.
   - [x] OWN.C.ENTRY.LIB - OWN-ENTRY-ATOMIC: library factory, real collector and self-only query role;186 pure PASS after RED (frozen9/common40 included); strict OpenSpec/size/whitespace and unchanged62 boundary PASS. No app wiring, issued profile or native execution/qualification.
   - [x] OWN.C.FACADE - PROFILE/ORIGIN share the single public factory/cache increment approved by OWN.FACADE.SEAM;30 pure PASS/3 management pending, entry2/3. Reserve cache before irreversible admission; preserve original native cause and reject changed identity. No duplicate verifier or compatibility wrapper.
@@ -63,9 +62,10 @@ The design's section7 defines scope, dependencies, examples and stopping rules. 
   - [x] OWN.C.ENTRY.ORIGINAL - Correct original-entry P1: retain real outer/main code origins, refuse foreign original before native admission, preserve legal nested same-script frames and relative/absolute direct argv.2 RED/5 control PASS -> focused7/full102 PASS; no frozen edits or native execution/qualification.
   - [x] OWN.C.CLEANUP - Original observer/cache and producer seal gate callbacks; final checks follow callbacks, DB/log cleanup and finalizers.89 pure PASS/8 serve pending; original14 R0 assertions retained, registry/deadline and absent-observer negatives included. Legacy scanner consumers remain OWN.D, not a production inventory fallback.
   - [x] OWN.C.SERVE - Actual Command registration, factory/start ordering, provisional stop versus true context return, original deadline reader and missing rollback negatives;100 pure PASS including frozen8 plus3 factory/body guards. No native execution; legacy actual qualification fixtures remain separate.
-  - [x] OWN.C.HTTP-FIX - Merge joined HTTP error channel into StopOutcome before fence.resources_stopped, also on body/context exception paths.3 RED ->103 pure PASS; no frozen assertion/fixture changes. Independent corrective recheck pending.
+  - [x] OWN.C.HTTP-FIX - da4149b merges joined HTTP errors before producer confirmation, including body/context exceptions.3 RED ->103 pure PASS; independent exact11 PASS closes only this P1. Frozen assertions/fixtures unchanged.
 - [ ] OWN.D - Migrate actual launch/stop/cleanup consumers and map old guards to new witnesses; verify focused consumers, no discovery-authority fallback, boundary gate and isolated Django check.
   - [x] OWN.D.IDENTITY - Read-only creation output with no lookup/reopen/adoption; closed access refuses.40 pure PASS including frozen3 after RED, creation-audit1/1. Original handle remains control authority; native wrapper-aware witnesses remain a separate amendment.
+  - [x] OWN.D.NATIVE-DRAFT - Creator/actor exact-set amendment for N3-N6 and single atomic root-ready payload;2 pure RED ->GREEN, all6 native cases remain NOTRUN. Exact byte approval precedes execution.
 - [ ] OWN.E - Freeze exact P2/P3 inputs and collection; run the six probes and one host/non-host qualification packet under the existing cumulative60-minute budget; stop on first unexpected native failure.
 - [ ] OWN.F - Obtain incremental independent signoff, specific historical-incident disposition and human acceptance; compute all applicable manifests from fresh evidence. No implicit publication, migration or whole-parent archive.
 ## Current Execution
@@ -73,16 +73,13 @@ The design's section7 defines scope, dependencies, examples and stopping rules. 
 project_management同步task-run端口与`ai_profiles`精确`id@version`调用，不再以HTTP SDK、App注册、
 connector、contract pack或doctor为前提；下列SDK/C0/BASE/SDK020回执及各附录与交付packet中的
 SDK/Base HTTP表述仅为已完成节点的历史证据或迁移前实现描述，与MDB-2冲突时以MDB-2为准。
-
 已完成的 `W6.USER.*` 和 `W6.OBS.*` 的历史细节、计数和不变项分别保留在
 [用户流程回执](standup-user-workflow.md)和[源观察回执](source-observation.md)；
 这些限定资格不关闭当前 SUMMARY、整周/provider 或生产部署门槛。
-
 2026-11-07发布边界：用户确认以本方`origin/main`（`lsheng2/metrics`）为主线，
 授权限定提交上游评估、维护指南、实景手册索引及相应任务/当前说明。
 不向`upstream`（`clutcher/metrics`）推送；真实截图/报告和无关代码改动不纳入。
 本次仅发布已完成工作的非敏感文档，不rebase、不切换产品服务、不扩大业务资格。
-
 2026-11-07上游评估裁定no-op，不重放/强推主线；完整依据见
 [上游评估](upstream-sync-review.md)和[维护指南](../../../docs/development/upstream-sync.md)。
 

@@ -121,12 +121,11 @@ def observer_close(observer, directory, deadline):
     import os
     child = spawn_child(directory, deadline, "child")
     child_pid = read(directory, "child-ready", deadline)["pid"]
-    assert child_pid == child.pid
     before = observer.snapshot(deadline=deadline - 5, phase="observe")
     assert before.role == "host" and before.self_pid == os.getpid()
-    assert before.complete and set(before.member_pids) == {os.getpid(), child_pid}
+    assert before.complete and set(before.member_pids) == {os.getpid(), child.pid, child_pid}
     publish(directory, "before-close", {
-        "pid": os.getpid(), "child_pid": child_pid,
+        "pid": os.getpid(), "child_pid": child_pid, "child_creation_pid": child.pid,
         "scope_id": before.scope_id, "coverage_start": before.coverage_start,
     })
     read(directory, "close-observer", deadline - 5)
@@ -144,16 +143,19 @@ def late_finalizer():
     import time
     child = spawn_child(_late_directory, _late_deadline, "late-child")
     refusal = read(_late_directory, "late-refusal", _late_deadline - 5)
-    assert refusal["pid"] == child.pid and refusal["code"] == "entry_not_fresh"
+    assert refusal["code"] == "entry_not_fresh"
     nonce = uuid.uuid4().hex
     (_late_directory / "child-challenge").write_text(nonce, encoding="utf-8")
     while True:
         ack = read(_late_directory, "child-ack", _late_deadline - 5)
         if ack["nonce"] == nonce:
+            assert ack["pid"] == refusal["pid"]
             break
         assert time.monotonic() < _late_deadline - 5
         time.sleep(0.01)
-    publish(_late_directory, "finalizer-return", {"child_pid": child.pid, "nonce": nonce})
+    publish(_late_directory, "finalizer-return", {
+        "child_pid": refusal["pid"], "child_creation_pid": child.pid, "nonce": nonce,
+    })
 
 
 def finalizer_late_child(observer, directory, deadline):

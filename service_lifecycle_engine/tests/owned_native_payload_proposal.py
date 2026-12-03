@@ -29,8 +29,8 @@ def command(mode, directory, deadline):
             "--proposal-native-authorized", mode, str(directory), str(deadline)]
 
 
-def hold(directory, deadline, name="child"):
-    publish(directory, name + "-ready", {"pid": os.getpid()})
+def hold(directory, deadline, name="child", *, ready=None):
+    publish(directory, name + "-ready", {"pid": os.getpid()} if ready is None else ready)
     last = None
     while time.monotonic() < deadline:
         challenge = directory / (name + "-challenge")
@@ -48,9 +48,14 @@ def hold(directory, deadline, name="child"):
 def root_with_child(directory, deadline, *, stay):
     child = subprocess.Popen(command("child", directory, deadline), close_fds=True)
     await_file(directory / "child-ready", deadline)
-    publish(directory, "root-ready", {"pid": os.getpid(), "child_pid": child.pid})
+    child_ready = json.loads((directory / "child-ready").read_text(encoding="utf-8"))
+    ready = {
+        "pid": os.getpid(), "child_creation_pid": child.pid, "child_pid": child_ready["pid"],
+    }
     if stay:
-        hold(directory, deadline, "root")
+        hold(directory, deadline, "root", ready=ready)
+    else:
+        publish(directory, "root-ready", ready)
     # N2 deliberately leaves its live descendant in the creator's Job.
 
 
@@ -69,9 +74,11 @@ def spec(mode, directory, deadline):
 def controller(directory, deadline):
     from service_lifecycle_engine import WorkloadScope
     inner = WorkloadScope.open(profile="windows-job-v1")
-    inner.launch(spec("root-stay", directory, deadline))
+    root = inner.launch(spec("root-stay", directory, deadline))
     await_file(directory / "root-ready", deadline)
-    publish(directory, "controller-ready", {"pid": os.getpid()})
+    publish(directory, "controller-ready", {
+        "pid": os.getpid(), "root_creation_pid": root.creation_pid,
+    })
     await_file(directory / "controller-die", deadline)
     # No finally/close/abort: Windows must close the last inner Job handle.
     # The verifier owns an OUTER recovery Job, never an inner duplicate.
@@ -101,7 +108,9 @@ def nested(directory, deadline):
             escaped.terminate()
             escaped.wait(timeout=max(0.01, deadline - time.monotonic()))
             raise AssertionError("breakaway unexpectedly created a process")
-        publish(directory, "nested-ready", {"pid": os.getpid()})
+        publish(directory, "nested-ready", {
+            "pid": os.getpid(), "worker_creation_pid": worker.creation_pid,
+        })
         await_file(directory / "nested-release", deadline)
         worker.request_stop("normal", deadline=deadline)
         assert worker.wait(deadline).exit.code == 0
