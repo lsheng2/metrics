@@ -1027,6 +1027,19 @@ Issued profile/closure, actual collector and native evidence are
 BEFORE-P2 requirements, not missing interfaces BEFORE authoring. No request to
 consume qualification budget, sign historical risk, or amend original acceptance.
 
+### Completed SUMMARY milestone record (historical)
+
+Owner checkpoint1 approved. Execute in order, one acceptance ID and green commit per milestone. The design's sequence table defines each focused selector and the common isolated command; its seven-milestone budget covers three business waves.
+- [x] SUMMARY-1 - Deadline-bound waiting; verify the design's SUMMARY-1 selectors.
+- [x] SUMMARY-2 - Durable historical settlement and acceptance fences; verify SUMMARY-2 selectors.
+- [x] SUMMARY-3 - Missing lookup remains unknown; verify SUMMARY-3 selector.
+- [x] SUMMARY-4 - Exclude unadopted narrative; reviewed exact-contract selection and ownership gates pass.
+- [x] REVIEW-R3 - Blocking I/O budgets and durable dispatch-state correction;42 strict checks and independent8-case re-review preserve pre-claim zero writes and post-claim uncertainty.
+- [x] SUMMARY-5 - Append-only adoption and independent candidate progression;16 strict checks including supplemental guards pass.
+- [x] SUMMARY-6 - Owner, capture, content and caller-CAS adoption fences;5 frozen negative cases pass.
+- [x] SUMMARY-7 - Immutable historical replay without retrospective trust;2 strict cases pass, XPASS marker removed.
+- [x] VALIDATION.LANES - Durable BKM and executable host/non-host isolation guard; RED2 failed/3 passed, final44 tooling/18 host checks passed (`validation-lane-guard-final.xml`, `validation-lane-host-consumers.xml`). No frozen oracle changes.
+
 ### SUMMARY-D1 Assertion Amendments
 
 Historical matrix moved verbatim from `tasks.md`; this is evidence, not a current

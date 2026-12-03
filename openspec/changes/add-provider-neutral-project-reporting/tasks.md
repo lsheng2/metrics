@@ -1,26 +1,17 @@
 # Provider-Neutral Project Reporting Execution Plan
 > Do not execute parent summaries as one giant task.
 ## Now / Next / Blockers
-Now: OWN.A core draft committed f8979e69b62faeeeec082e059790e8f949b405fb:79 mapped nodes (73 deterministic XFAIL +6 native NOTRUN), not acceptance green. Probe cleanup guards2 PASS after RED; original14 cleanup PASS,32 entry XFAIL and10 frozen hashes unchanged. Core/signal approval request returned owner unavailable; no approval inferred, product implementation or native execution.
-Next: Owner approves f8979e6's exact13-feature core subset before OWN.B/C. Separately approve STOP-CONSOLE direction: recommend private-console lease plus creation-bound targeted BREAK, with explicit real CTRL_C restoration/early-window disposition; then draft its exact binding/oracle before signal migration. Group0 is withdrawn, not implicitly authorized.
-Blockers: Core exact-byte approval; signal-specific contract/oracle approval before OWN.D signal consumers/P3. BEFORE P2: implementation, audited issued profile/closure pair, frozen inputs and cleanup/gates. Native budget untouched. Historical ownership-risk owner inquiry was unavailable, not consent; its separate gate stays open.
+Now: Owner21:56 explicitly directed implementation after presentation of f8979e6. Record approval narrowly for that core subset and start OWN.B1;79 mapped nodes remain pending until implementation. No native execution or qualification implied.
+Next: Implement OWN-DECODE, then OWN-QUERY and OWN-CAP in separate verified commits; preserve frozen assertions. Continue signal design separately without silently expanding control authority.
+Blockers: Signal-specific contract/oracle approval before OWN.D signal consumers/P3. BEFORE P2: implementation, audited issued profile/closure pair, frozen inputs and cleanup/gates. Native budget untouched. Historical ownership-risk owner inquiry was unavailable, not consent; its separate gate stays open.
 Assumptions: existing Windows artifacts and main/dev12 remain immutable; Linux/WSL/Docker work is deferred and not blocking. No business deadline/archive-byte rewrite, real-data/provider/model action or publication. One ledger; platform qualification and historical incident disposition remain separate.
 Evidence: session own-a-coordinator-{nonhost,host}.xml:2 PASS/44 XFAIL and14 PASS/67 XFAIL; six native NOTRUN. Exact proposal mapping79/79; compute_done returns1 (0/3 common,0/4 host,0/6 native). Strict OpenSpec, size18, whitespace and post-fetch boundary gate pass (1382 files,62 baseline violations). Full selectors and limits: design.md section7.
 - [x] SUMMARY.RECOVERY - Deadline-bound observation, bounded durable journaling and same-stage recovery are implemented; frozen SUMMARY-1..3 and supplemental cancellation/contract/deadline guards pass in the installed full run. Topic-level attribution and human gates remain separate.
 - [x] SUMMARY.TRUST - System-validated candidates, explicit adoption and deterministic facts remain separate; frozen SUMMARY-4..7 and supplemental replay/interleaving guards pass in the installed full run. This does not certify narrative truth or count as human acceptance.
 
-## SUMMARY Implementation Milestones
-Owner checkpoint1 approved. Execute in order, one acceptance ID and green commit per milestone. The design's sequence table defines each focused selector and the common isolated command; its seven-milestone budget covers three business waves.
-- [x] SUMMARY-1 - Deadline-bound waiting; verify the design's SUMMARY-1 selectors.
-- [x] SUMMARY-2 - Durable historical settlement and acceptance fences; verify SUMMARY-2 selectors.
-- [x] SUMMARY-3 - Missing lookup remains unknown; verify SUMMARY-3 selector.
-- [x] SUMMARY-4 - Exclude unadopted narrative; reviewed exact-contract selection and ownership gates pass.
-- [x] REVIEW-R3 - Blocking I/O budgets and durable dispatch-state correction;42 strict checks and independent8-case re-review preserve pre-claim zero writes and post-claim uncertainty.
-- [x] SUMMARY-5 - Append-only adoption and independent candidate progression;16 strict checks including supplemental guards pass.
-- [x] SUMMARY-6 - Owner, capture, content and caller-CAS adoption fences;5 frozen negative cases pass.
-- [x] SUMMARY-7 - Immutable historical replay without retrospective trust;2 strict cases pass, XPASS marker removed.
-- [x] VALIDATION.LANES - Durable BKM and executable host/non-host isolation guard; RED2 failed/3 passed, final44 tooling/18 host checks passed (`validation-lane-guard-final.xml`, `validation-lane-host-consumers.xml`). No frozen oracle changes.
+Completed SUMMARY milestone receipts are preserved in [design](design.md#completed-summary-milestone-record-historical); current ownership work does not reopen them.
 ## Decisions
+- Checkpoint 1: approved 2026-12-03 21:56 (f8979e69b62faeeeec082e059790e8f949b405fb), core subset only. Interpret the owner's subsequent explicit "stop planning and start implementing" as approval to execute the concrete core proposal just presented. This does not approve unwritten signal oracles, native PASS, historical-risk acceptance, release, migration or restart.
 - OWN.CORE-SPLIT (coordinator proposal, 2026-12-03; f8979e6): core oracle may be approved separately for B/C; unresolved console delivery blocks signal consumers/P3, not unrelated capability work after its approval. Prefer targeted BREAK over group0; real CTRL_C restoration and exact signal oracle remain unapproved. Approval request for f8979e6 returned owner unavailable, not Checkpoint1. No changed budget, extra launcher, native run or historical-risk waiver.
 - OWN.CONVERGE (owner directed, 2026-12-03 after20:26): proceed along the bounded A-F route in design.md section7, using this file as the sole plan/state. Direction approval is not approval of unwritten OWN oracle bytes, a risk waiver, release or restart. Preserve19:37 entry choice and18:23 native budget; no new launcher, fallback, Linux or deadline changes.
 - OWN.ENTRY (owner directed, 2026-12-03 19:37): select Windows `python -I manage.py serve` plus bound bootstrap and explicit project path; freeze entry-policy/wiring, not the old scanner-dependent R0 tests. Preserve their assertions when rebinding the M2 observation seam. No new launcher, ordinary fallback, changed deadlines, native PASS, publication or service restart. The scoped oracle freeze is not approval of all OWN/native witnesses or a replacement for the SUMMARY checkpoint; missing implementation remains expected-failed.
@@ -55,8 +46,11 @@ The design's section7 defines scope, dependencies, examples and stopping rules. 
   - [x] OWN.A.author - Draft parent32 query/decode, neutral capability8, producer policy9, cleanup-seam16 and actual serve-wiring8; two deltas and three exact-node supplemental manifests. Pending is not acceptance.
   - [x] OWN.A.native - Author real bounded N1-N6 bodies without executing them; N5 uses post-close nonces, N6 uses the sole late child's first admission after app imports at the same listed entry. Actual issuance/closure remains a P2 gate.
   - [ ] OWN.A.console - Owner selects targeted BREAK/CTRL_C policy; freeze its exact binding/oracle before signal consumers/P3. No flags, sender paths or frozen assertions changed; does not block separately approved core B/C.
-  - [ ] OWN.A.approve - Coordinator verifies and commits reviewed bytes; human approves exact remaining oracles. Direction approval is not this gate.
+  - [x] OWN.A.approve - Core oracle f8979e6 approved by21:56 implementation direction; separate signal oracle remains outside this approval.
 - [ ] OWN.B - After A core approval, implement one shared capability acceptance ID per commit; verify deterministic authority/unknown/leak negatives before native work.
+  - [ ] OWN.B1 - OWN-DECODE: validate initialized Win32 member bytes; focused13 cases and common manifest.
+  - [ ] OWN.B2 - OWN-QUERY: bounded complete/unknown observations; focused19 cases and decoder regressions.
+  - [ ] OWN.B3 - OWN-CAP: creator-bound facade and adapter, strict authority/lifetime checks; no native qualification claim from deterministic tests.
 - [ ] OWN.C - Implement entry policy, provenance and host seal/final-check in separate IDs; run isolated host checks and compute_done.py against ownership-entry-feature-list.json with fresh strict JUnit.
 - [ ] OWN.D - Migrate actual launch/stop/cleanup consumers and map old guards to new witnesses; verify focused consumers, no discovery-authority fallback, boundary gate and isolated Django check.
 - [ ] OWN.E - Freeze exact P2/P3 inputs and collection; run the six probes and one host/non-host qualification packet under the existing cumulative60-minute budget; stop on first unexpected native failure.
