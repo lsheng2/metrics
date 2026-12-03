@@ -104,13 +104,17 @@ def controller(directory, deadline):
 
 
 def nested(directory, deadline):
+    from contextlib import ExitStack
     import win32api
     import win32job
-    from service_lifecycle_engine import WorkloadScope
-    self_job = win32job.CreateJobObject(None, None)
-    win32job.AssignProcessToJobObject(self_job, win32api.GetCurrentProcess())
-    worker_scope = WorkloadScope.open(profile="windows-job-v1")
-    try:
+    from service_lifecycle_engine import WorkloadScope, _owned_win32 as native
+    with ExitStack() as cleanup:
+        self_job = native._kernel().CreateJobObjectW(None, None)
+        native.checked(self_job)
+        cleanup.callback(native.close_handle, self_job)
+        win32job.AssignProcessToJobObject(self_job, win32api.GetCurrentProcess())
+        worker_scope = WorkloadScope.open(profile="windows-job-v1")
+        cleanup.callback(worker_scope.close)
         worker = worker_scope.launch(spec("worker", directory, deadline))
         await_file(directory / "worker-ready", deadline)
         try:
@@ -135,9 +139,6 @@ def nested(directory, deadline):
         worker_scope.seal()
         wait_empty(worker_scope, deadline=deadline)
         assert worker_scope.normal_result(worker, deadline=deadline).normal
-    finally:
-        worker_scope.close()
-        self_job.Close()
 
 
 def main():

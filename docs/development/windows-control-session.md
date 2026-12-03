@@ -242,6 +242,11 @@ empty, not normal success; N4 through P3 remain unexecuted. NUL child output and
 a handshake-only wait cannot distinguish an early child exception from a hang.
 A separately authorized diagnostic may retain child logs without changing the
 oracle or deadline; it does not resume the failed packet or count as qualification.
+That diagnostic captured a pywin32 argument-conversion TypeError before native
+self-Job assignment: its wrapper rejected a `None` name. The fixture uses the
+existing typed `CreateJobObjectW(NULL, NULL)` binding for an unnamed object and
+registers checked release before further setup. This is a fixture correction,
+not evidence that Windows nested Jobs failed or that corrected N3 has qualified.
 
 See [environment and validation](reporting-delivery.md#environment) and the
 [ownership delta](../../openspec/changes/add-provider-neutral-project-reporting/specs/owned-workload-capabilities/spec.md)
