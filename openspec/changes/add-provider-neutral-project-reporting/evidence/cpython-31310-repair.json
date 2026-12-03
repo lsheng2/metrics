@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "kind": "bounded-cpython-repair-qualification",
+  "date": "2026-12-03",
+  "status": "qualified_for_selected_private_runtime_scope",
+  "owner_approval": "2026-12-03: approved isolated validation packet and CPython upgrade/downgrade",
+  "baseline_dashboard": "8720e0a27b4ddc620b8814b0070676108184fd90",
+  "baseline_aib": "bbf8bb934af1c3abeef592887e1ce55fd02521bb",
+  "interpreter": {
+    "version": "3.13.10",
+    "url": "https://www.python.org/ftp/python/3.13.10/python-3.13.10-amd64.zip",
+    "archive_sha256": "54bcc5741f0b8db3ebd40acc8e16dfb59eebb2fedbafe65d78be57f992f0f4b3",
+    "python_exe_sha256": "31ee77e5be63e2416ea25841ddef77f490fd3d6d875ca9796f81c3817c508340",
+    "python313_dll_sha256": "73c8eeff8f03a9edcd3fe3ba004826ef55a11aeb5a65ce23144e56a4deb948d2",
+    "authenticode": "Both python.exe and python313.dll: Valid, Python Software Foundation",
+    "installation": "Official archive extracted only into an owned directory; new venv, no system installer",
+    "upstream_guard": "python/cpython#140985",
+    "upstream_commit": "43882c7c4e1ec9ccd4ce32eb6a4c5a3f47c270b7",
+    "shared_interpreters_changed": false
+  },
+  "environment": {
+    "local_root": "D:\\AIGC\\m13-1202\\cpython-31310-qualification",
+    "python": "venv\\Scripts\\python.exe",
+    "full_receipt": "qualified-receipt.json",
+    "full_receipt_sha256": "ebe14bca87dad990f7f28dc5b9b3b1e7a76c6201cd63eea8ac41c5c795a1c4b5",
+    "requirements_lock": "requirements.lock",
+    "requirements_lock_sha256": "dc09a05e57fa1060d62a4cb0fddd94a368dc32f267f4146af2c1b10e72ad0fa0",
+    "distributions": 144,
+    "versions_identical_to_original_private_environment": true,
+    "pip_check": "No broken requirements found.",
+    "runtime": "0.1.1.dev13+qualification.cc42b7a",
+    "runtime_wheel_sha256": "ea372942b14475c8fe874cc2520c7719b027724136df646856a4ec0eb63f0fbf",
+    "runtime_files_matched": 178,
+    "runtime_import": "Non-editable installed site-packages under the new venv"
+  },
+  "fault_model": {
+    "script": "invalid_frame_guard.py",
+    "sha256": "b2634f16bddb8ce556b18390d4ffaacee2fbf2044a3427d3fb1da4d37d003dc2",
+    "same_script_in_both_environments": true,
+    "explicit_opt_in": "--allow-invalid-frame-guard",
+    "method": "Validate normal x64 CPython3.13 frame layout, park an owned synthetic worker, temporarily set its executable slot to0x5, synchronously invoke faulthandler, restore before release if the guard returns.",
+    "historical_race_reproduced": false,
+    "old": {
+      "version": "3.13.7",
+      "receipt": "old-3137-guard\\receipt.json",
+      "receipt_sha256": "3b5ed058aba14939d7dce0bd7f009e8b196ed6fe41c6d2c45d05356366295000",
+      "exit_code": 3221225477,
+      "outcome": "0xC0000005 access violation after the validated fixture armed",
+      "elapsed_seconds": 0.36889340000925586,
+      "watchdog": false
+    },
+    "candidate": {
+      "version": "3.13.10",
+      "receipt": "new-31310-guard\\receipt.json",
+      "receipt_sha256": "08c2f3d7f0c31fe56b874a29a51ab4e71b6a87ce600fcbb56d0c0816cddd1222",
+      "exit_code": 0,
+      "outcome": "Trace contains <invalid frame>; original pointer restored and worker joined",
+      "elapsed_seconds": 0.47432540002046153,
+      "watchdog": false
+    }
+  },
+  "real_host_witnesses": {
+    "script": "host_witness.py",
+    "sha256": "f2310fa3c88af9149303dcce892b84106fa0353b3bc2f1cd2ed2be2a701d5ed6",
+    "assertions": "Unchanged shipped testkit assertions and fixture-lifecycle probe; per-mode entry follows approved D13",
+    "source_or_package_assertions_edited": false,
+    "network": "Synthetic loopback only",
+    "asgi": {
+      "junit": "new-31310-asgi\\lifecycle-junit.xml",
+      "junit_sha256": "eb283267421569e52cd1cbcbeafedabb9da69fee58b4a487f23acb959e911f80",
+      "passed": 22,
+      "conformance_assertions": 21,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "pytest_seconds": 20.00,
+      "controller_seconds": 23.180381899990607
+    },
+    "blocking_wsgi": {
+      "junit": "new-31310-wsgi\\lifecycle-junit.xml",
+      "junit_sha256": "2d5f52e0af2bf0603c228ee6670d906cc1a28d9cb740e6ae1b617b6a7c9b668a",
+      "passed": 23,
+      "conformance_assertions": 22,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "pytest_seconds": 36.24,
+      "controller_seconds": 39.0840756999678
+    },
+    "each_mode_has_one_collection_anchor": true,
+    "all_fixture_lifecycle_predicates_pass": true,
+    "runtime_package_bytes_unchanged": true
+  },
+  "budget": {
+    "workloads": 4,
+    "per_workload_watchdog_seconds": 60,
+    "cleanup_seconds": 5,
+    "watchdogs_triggered": 0,
+    "recorded_survivors": 0,
+    "full_1100_or_1282_suite_rerun": false
+  },
+  "limits": [
+    "The guard for the observed0x5 invalid-code condition is executed and validated, not merely inferred from source or a non-reproduction.",
+    "The original natural race or corruption writer is not reproduced or uniquely attributed by deliberate injection.",
+    "Upstream describes these checks as heuristics; this is not proof against arbitrary invalid pointers or all native memory faults.",
+    "The private runtime is not released dev12. Release-pinned consumer or deployment qualification is not inferred.",
+    "Historic Git failures retain their original classifications and require separate owner disposition.",
+    "No push, publication, real-data migration or human acceptance is established."
+  ],
+  "docs_impact": "Developer environment and validation-lane selection only; application APIs, original deadlines and retained data are unchanged"
+}

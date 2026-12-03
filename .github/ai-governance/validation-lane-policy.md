@@ -85,6 +85,26 @@ Upstream guards or a newer interpreter are candidates until independently
 qualified; neither a non-reproduction nor prevention of the diagnostic trigger
 proves the original frame-lifetime mechanism or closes unrelated Git failures.
 
+### CPython Repair Lane
+
+The owner-approved 2026-12-03 D2 packet has now qualified an isolated official
+CPython 3.13.10 environment for the bounded private-runtime lane. A deterministic,
+explicitly opted-in `code=0x5` model crashes 3.13.7 but is rejected safely by 3.13.10;
+unchanged ASGI and blocking-WSGI witnesses also finish within their original limits.
+See the [repair receipt](../../openspec/changes/add-provider-neutral-project-reporting/evidence/cpython-31310-repair.json)
+and [release-lane distinction](../../docs/development/reporting-delivery.md#environment).
+This does not permit asynchronous frame timers in ordinary qualification or
+substitute the private runtime for release-pinned dev12 checks.
+
+The selected executable is
+`D:\AIGC\m13-1202\cpython-31310-qualification\venv\Scripts\python.exe`.
+Its 144 distribution versions match the prior private environment, including
+`ai-base-runtime==0.1.1.dev13+qualification.cc42b7a`; all 178 runtime files retain
+their wheel hashes. Shared interpreters and the released-dev12 lane are unchanged.
+Use this environment for the selected private scope, not for tests pinned to the
+released dev12 manifest. Consumer promotion and deployment qualification remain
+separate from this guard and host-witness qualification.
+
 This rule was promoted from the existing delivery guide after the 2026-12-02
 mixed reporting/host run consumed nearly two hours and produced misleading
 database and cleanup failures. Durable prevention is the executable boundary,

@@ -28,7 +28,7 @@ Conflicts, undetermined admission, timeout, absent lookup and unknown codes reta
 Windows is the current priority; Linux/WSL/container validation is deferred, with interfaces retained for later qualification rather than this packet.
 
 Historical dev11 changed only model output-schema delivery relative to dev10; new-wheel/live gates are separate.
-The current isolated dev12 consumer interpreter is `D:/AIGC/d12-1202/venv-r2/Scripts/python.exe`.
+The released-dev12 lane keeps `D:/AIGC/d12-1202/venv-r2/Scripts/python.exe`; the separate CPython3.13.10/private-runtime lane is defined in the [validation policy](../../.github/ai-governance/validation-lane-policy.md#cpython-repair-lane).
 Installed checks passed: offline installation, installer37, Dashboard36 and
 runtime/backend78 (separate optional-Copilot test environment). Bounded real-source
 business execution passed separately; see the live acceptance receipt below.
