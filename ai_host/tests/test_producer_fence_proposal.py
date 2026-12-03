@@ -5,7 +5,6 @@ from types import SimpleNamespace
 import pytest
 
 
-pending = pytest.mark.xfail(reason="OWN-SEAL proposal; host producer fence absent")
 
 
 def fence():
@@ -16,7 +15,6 @@ def complete():
     return SimpleNamespace(completed=True)
 
 
-@pending
 @pytest.mark.parametrize("drain", [False, True], ids=["normal", "drain"])
 def test_runtime_stop_inside_context_cannot_seal_until_context_exit(drain):
     subject = fence()
@@ -36,7 +34,6 @@ def test_runtime_stop_inside_context_cannot_seal_until_context_exit(drain):
         subject.begin("http")
 
 
-@pending
 def test_no_producer_startup_failure_can_seal_but_not_report_startup_success():
     subject = fence()
     subject.startup_failed("configuration_invalid", rollback_result=None)
@@ -45,7 +42,6 @@ def test_no_producer_startup_failure_can_seal_but_not_report_startup_success():
     assert result.startup_error == "configuration_invalid"
 
 
-@pending
 def test_attempt_before_enter_needs_successful_rollback_not_a_missing_handle():
     subject = fence()
     subject.begin("runtime")
@@ -54,7 +50,6 @@ def test_attempt_before_enter_needs_successful_rollback_not_a_missing_handle():
     assert subject.snapshot().startup_error == "runtime_start_failed"
 
 
-@pending
 @pytest.mark.parametrize("rollback", [None, SimpleNamespace(completed=False)],
                          ids=["missing", "incomplete"])
 def test_unknown_partial_rollback_never_seals(rollback):
@@ -65,7 +60,6 @@ def test_unknown_partial_rollback_never_seals(rollback):
     assert subject.snapshot().errors
 
 
-@pending
 def test_runtime_rollback_does_not_cover_a_started_project_producer():
     subject = fence()
     subject.begin("runtime")
@@ -75,7 +69,6 @@ def test_runtime_rollback_does_not_cover_a_started_project_producer():
     assert "project" in subject.snapshot().pending
 
 
-@pending
 def test_context_exit_failure_is_sticky_despite_completed_runtime_result():
     subject = fence()
     subject.begin("runtime")
@@ -86,7 +79,6 @@ def test_context_exit_failure_is_sticky_despite_completed_runtime_result():
     assert subject.snapshot().errors
 
 
-@pending
 def test_unresolved_project_or_drain_failure_cannot_be_hidden_by_runtime_stop():
     subject = fence()
     for name in ("runtime", "project", "http"):
