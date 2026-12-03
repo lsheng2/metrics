@@ -1,14 +1,16 @@
 # Provider-Neutral Project Reporting Execution Plan
 > Do not execute parent summaries as one giant task.
 ## Now / Next / Blockers
-Now: Native identity amendment3d53062 frozen by d9c4255; six bodies still NOTRUN. Legacy direct-command lifecycle/maintenance unit fixtures now register the real command; exact30 PASS, no product/admission-policy change.
-Next: Finish actual native fixture/stop migration and audited immutable qualification inputs; no rerun of completed pure packets without changed dependencies.
+Now: 2ce39b2 completes direct-command unit migration30 PASS. Six native bodies remain NOTRUN. Read-only bootstrap preparation records215 modules/42 images/no unknown loader or customization; this excludes lazy _host_entry imports and is explicitly NOT a complete closure or policy.
+Next: Resolve the narrow private-console contract (reviewer follow-up: checked AllocConsole with ambient-console refusal versus inherited bootstrap channel), freeze exact signal witnesses, then migrate actual fixtures and issue immutable-copy inputs. No repeat of completed pure packets without changed dependencies.
 Blockers: Actual entry/native qualification UNQUALIFIED. Full closure issuance, signals and creator-bound native fixtures remain pending, including test_serve_manage_entry_captures_callbacks_before_importing_django. No global PID cleanup, retroactive qualification, release or restart.
 Assumptions: existing Windows artifacts and main/dev12 remain immutable; Linux/WSL/Docker work is deferred and not blocking. No business deadline/archive-byte rewrite, real-data/provider/model action or publication. One ledger; platform qualification and historical incident disposition remain separate.
-Evidence: own-direct-consumer-red.xml8 FAIL/22 PASS (missing registration); misleadingly named own-direct-consumer-green.xml is7 FAIL/23 PASS (private dev13 versus release dev12 pin), not green. own-direct-consumer-unit-green.xml30 PASS after unit-boundary isolation; no installed admission claim. Prior host103/independent11/creation40 and native-draft2 PASS/6 NOTRUN remain unchanged; mixed149 stays quarantined. Files: existing configured_command unit helper, guide and ledger.
+Evidence: own-direct-consumer-red.xml8 FAIL/22 PASS; misleadingly named own-direct-consumer-green.xml is7 FAIL/23 PASS (release pin), not green; own-direct-consumer-unit-green.xml30 PASS, not installed admission. own-bootstrap-raw.json binds its observer SHA and diagnostic-only facts. Prior host103/independent11/creation40 and native-draft2 PASS/6 NOTRUN unchanged; mixed149 quarantined. Files: ledger and relocated historical paragraph; no new product change.
+Docs impact: none for read-only bootstrap preparation/history relocation; current guide already states no issued profile/native qualification. A prospective console contract will require separate API/operations truth sync, not inferred implementation.
 - [x] SUMMARY.RECOVERY - Deadline-bound observation, bounded durable journaling and same-stage recovery are implemented; frozen SUMMARY-1..3 and supplemental cancellation/contract/deadline guards pass in the installed full run. Topic-level attribution and human gates remain separate.
 - [x] SUMMARY.TRUST - System-validated candidates, explicit adoption and deterministic facts remain separate; frozen SUMMARY-4..7 and supplemental replay/interleaving guards pass in the installed full run. This does not certify narrative truth or count as human acceptance. Completed SUMMARY receipts remain in [design](design.md#completed-summary-milestone-record-historical); current ownership work does not reopen them.
 ## Decisions
+- OWN.BOOTSTRAP.READ (delegated, 2026-12-04): permit one selected-interpreter read-only self-observation of the existing capture/admission import prelude for audit preparation, with no admission, Job, worker, provider, periodic timer or child launch. Raw module/image/path facts are diagnostic candidates, never an issued policy or proof of historical resource absence. Static review and exact immutable-copy binding still precede P2. This is not a seventh qualification probe or native PASS.
 - OWN.D.UNIT (delegated, 2026-12-04): existing configured_command bypasses handle deliberately to test lifecycle with runtime/server IO doubles. Register a real per-test producer command; double artifact admission at that existing unit boundary, not product startup. Preserve all30 assertions, release manifest and dedicated admission/native tests; do not report these units as private-wheel admission or bootstrap qualification.
 - Checkpoint 1: approved 2026-12-04 (3d53062), native creator/actor amendment under explicit23:17 technical delegation. Freeze N3-N6 and both payloads exactly as committed, preserving exact membership, freshness/refusal, nonce, last-close and cleanup verdicts; N1/N2 unchanged. Six run=False marks remain until input/ownership preflight and scoped review permit the existing P2 packet, not extra native budget.
 - Checkpoint 1: approved 2026-12-04 (b878696), OWN.D.IDENTITY under the owner's explicit23:17 technical-approval delegation. Selected CPython venv redirector identity differs from interpreter actor. Exact read-only OwnedRoot.creation_pid and3 frozen guards: retained creation output, no lookup/reopen/adoption; closed access refuses. N3-N6 membership amendments remain a subsequent explicit freeze; no native execution or budget reset.
@@ -103,19 +105,8 @@ Git读取性能诊断、READ amendment和中间失败见[架构](report-read-per
 最终47项限定回归、真实Git新旧两日/原字节验证及实际浏览器样本通过。
 后续请求延迟分析与优化结果见本节最新前沿；整个产品的其他未完成资格继续保留。
 
-2026-11-05用户批准Dashboard交付复评，并要求同步文档、调整执行顺序、开始执行。
-本轮沿Dashboard main，基线`eb8de2e`；SDK020已通过，不重跑其全部资格。
-唯一执行状态仍在本文件，新统一开发契约为`AI_CONTRACT.md`。
-
-`DELIVERY.PLAN.R`、`DELIVERY.GOV`、`W6.AUTHOR.DAILY`和`DAILY.REPLAN`已通过限定范围门禁。
-治理文档已以`9852e37`推送并核对origin/main。实际两天链1 passed / 466.75s，
-三项模板反例修复后3 passed / 3.04s，隔离Django check通过；未重跑全历史suite。
-已验证实际生成周二、人工note/颜色/链接继承、Save/reopen/Finalize、周一六文件不变，
-以及同日冲突返回原publication且不新增第三稿。修复仅在两个模板，服务端冲突保护不变。
-源码限定复审已关闭，最终运行由协调者绑定；四次未通过/中断证据仍保留，原生异常根因未定。
-完整回执见[daily-delivery.md](daily-delivery.md)及[daily-delivery.json](daily-delivery.json)。
-本阶段只发布文档/回执；产品与测试改动依赖既有未提交作者层，留待完整源码闭包提交。
-这不是clean-install、正式部署、完整工作周或整个topic完成。
+2026-11-05限定日交付与治理回执已移至
+[历史记录](execution-history.md#november-5-daily-delivery-receipt)；未改原结论或未完成门槛。
 
 用户再次要求持续执行；2026-11-06 `W4.DELTA.CORE/R/REPLAN`完成限定资格。
 精确接口/证据/准入与分层验证见[delta-core.md](delta-core.md)，证据根
