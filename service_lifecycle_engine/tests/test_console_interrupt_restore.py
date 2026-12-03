@@ -5,8 +5,6 @@ import pytest
 
 from service_lifecycle_engine.tests.test_owned_console_allocation import wired
 
-pytestmark = pytest.mark.xfail(reason="OWN-CONSOLE-RESTORE pending")
-
 
 def test_restore_changes_only_current_process_ignore_state(monkeypatch):
     _, kernel = wired(monkeypatch)

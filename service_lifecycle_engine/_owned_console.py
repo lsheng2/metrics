@@ -2,12 +2,21 @@
 from dataclasses import dataclass, field
 
 from . import _owned_win32 as win
+from . import _control_state
 from ._owned_cleanup import raise_failures
 from ._owned_values import ScopeOpenError, ScopeStateError
 
 
 _STD_KEYS = (-10, -11, -12)
 _INVALID = win.H(-1).value
+
+
+def enable_console_interrupts() -> None:
+    """Restore only this process; a live controller must keep ignoring CTRL_C."""
+    with _control_state.lock:
+        if _control_state.active is not None:
+            raise ScopeStateError("controller console interrupts must remain ignored")
+        win.checked(win._kernel().SetConsoleCtrlHandler(None, False))
 
 
 @dataclass(slots=True)

@@ -1,8 +1,8 @@
 # Provider-Neutral Project Reporting Execution Plan
 > Do not execute parent summaries as one giant task.
 ## Now / Next / Blockers
-Now: ControlSession library milestone complete:63 pure PASS/control1/1 plus45 affected pure consumers. Independent poll-stage P1 reproduced3 RED, corrected and independently rechecked3 PASS. No host wiring/native execution.
-Next: Implement approved6c3a8c0 library3 then host4 in separate milestones, with existing entry-unit raw IO doubled, then migrate actual P3 consumers. Preserve deadlines/direct entry; no new launcher/fallback.
+Now: Self-only enable_console_interrupts implemented after6c3a8c0 approval: library3+controller-protection1 RED->GREEN, combined67 pure PASS. Prior ControlSession P1 independently closed. Host4 remains unimplemented; no native execution.
+Next: Implement approved host4 at manage.py after admission/before Django, doubling new raw IO in existing entry units without assertion edits; then migrate P3 consumers.
 Blockers: Actual entry/native qualification UNQUALIFIED. Full closure issuance, signals and creator-bound native fixtures remain pending, including test_serve_manage_entry_captures_callbacks_before_importing_django. No global PID cleanup, retroactive qualification, release or restart.
 Assumptions: existing Windows artifacts and main/dev12 remain immutable; Linux/WSL/Docker work is deferred and not blocking. No business deadline/archive-byte rewrite, real-data/provider/model action or publication. One ledger; platform qualification and historical incident disposition remain separate.
 Evidence: own-control-session-red.xml16 FAIL; own-control-session-green.xml54 PASS/1 fixture FAIL, amended58f23ae. edges-red.xml5 FAIL -> final.xml60 PASS; independent21 found P1. own-control-poll-reentry-red.xml3 FAIL -> own-control-session-corrected.xml63 PASS/control1/1; consumers.xml45 PASS. Reviewer c2cd8a3d turn3 independently closed only P1 with3 PASS (own-control-p1-independent-recheck-20261204-0156.xml). Exact collection/IO doubles only; prior host103/units30 unchanged, mixed149 quarantined.
@@ -78,6 +78,8 @@ The design's section7 defines scope, dependencies, examples and stopping rules. 
   - [x] OWN.D.UNIT - Shared configured_command and all discovered consumers migrated;30 pure PASS, unchanged assertions. Two fatal-exit native cases explicitly excluded; artifact admission remains independently qualified.
   - [x] OWN.D.CONSOLE-ALLOC - Private new-allocation/stdio/rollback adapter and typed ABI; frozen7 plus3 supplemental and29 existing creation guards pass39. Ambiguous allocation stays unknown and attempted handle closes never retry; no public session/native claim.
   - [x] OWN.D.CONSOLE-SESSION - Frozen16 plus8 supplemental, existing39 and45 consumers pass; independent poll-stage P1 corrected/rechecked3 PASS. One-shot lease, original group/sequence, readiness and failure-preserving cleanup; no launcher/native qualification.
+  - [x] OWN.D.CTRL-LIB - Frozen self-restore3 plus controller-role guard pass in67 pure selection; original failures/interruption propagate, no external authority. Host wiring is separate.
+  - [ ] OWN.D.CTRL-HOST - Wire approved entry-order4 after admission/before Django, preserve business args and failure cause, verify old entry units and isolated check.
 - [ ] OWN.E - Freeze exact P2/P3 inputs and collection; run the six probes and one host/non-host qualification packet under the existing cumulative60-minute budget; stop on first unexpected native failure.
 - [ ] OWN.F - Obtain incremental independent signoff, specific historical-incident disposition and human acceptance; compute all applicable manifests from fresh evidence. No implicit publication, migration or whole-parent archive.
 ## Current Execution

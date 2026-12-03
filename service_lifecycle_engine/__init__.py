@@ -108,9 +108,11 @@ from ._owned_values import (
 from ._host_observer import HostObservationScope
 from ._ownership import OwnedRoot, WorkloadScope
 from ._control_session import ControlSession
+from ._owned_console import enable_console_interrupts
 
 __all__ = [
     "ControlReceipt", "ControlSession",
+    "enable_console_interrupts",
     "AbortResult", "AdmissionError", "EntryProofError", "HostObservationScope",
     "LaunchSpec", "NativeExit", "OwnedRoot", "ProcessScopeSnapshot",
     "RootObservation", "ScopeOpenError", "ScopeStateError", "StdioSpec",

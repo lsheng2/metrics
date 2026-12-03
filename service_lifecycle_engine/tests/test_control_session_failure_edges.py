@@ -99,3 +99,11 @@ def test_root_observation_is_inside_the_control_transaction(monkeypatch, action)
     assert result.state == ("requested" if action == "send" else "already-exited")
     assert len(kernel.sends) == (1 if action == "send" else 0)
     assert "free" not in kernel.events
+
+
+def test_host_interrupt_restoration_cannot_disable_controller_ignore_state(monkeypatch):
+    api, kernel, _, _, _ = wired(monkeypatch)
+    calls = tuple(kernel.events)
+    with pytest.raises(api.ScopeStateError):
+        api.enable_console_interrupts()
+    assert tuple(kernel.events) == calls

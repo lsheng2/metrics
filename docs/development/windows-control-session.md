@@ -21,6 +21,13 @@ process is added.
 
 ## Readiness And Events
 
+`enable_console_interrupts()` restores only the current process's inherited
+CTRL_C ignore state, without a PID/handle input. Native failure and interruption
+propagate; it never allocates, attaches, detaches or sends a signal. An active
+controller cannot use this host-side function to cancel its required ignore state.
+The admitted host entry must call it before application startup; that wiring is
+the next separate increment.
+
 Only after verifying the actual host handler/readiness protocol may the caller
 use `mark_ready(root)`. It records the caller's completion, not native proof
 manufactured by the library. Redirector creation identity and Python actor
@@ -48,7 +55,7 @@ A failed cleanup is not permission to close the Job first and pretend that its
 now-unobservable members are absent. Recovery uses the retained Job capability,
 never a scanned or reopened PID; console cleanup does not close the borrowed scope.
 
-Host CTRL_C restoration, actual launcher/fixture migration, native signals,
+Host entry wiring, actual launcher/fixture migration, native signals,
 P2/P3 and historical-risk gates remain open. No profile is issued, and existing
 native host evidence is unchanged. These pure witnesses are not bootstrap or
 native qualification, deployment approval or permission to restart services.
