@@ -164,7 +164,7 @@ def test_failed_native_admission_has_no_fallback(monkeypatch):
         harness.events.append('admission-attempt')
         raise fault
 
-    monkeypatch.setattr(harness.subject, '_enter_host_observer', refuse)
+    monkeypatch.setattr(harness.verifier, '_enter_host_observer', refuse)
     with pytest.raises(harness.subject.EntryAdmissionError) as refused:
         harness.subject.admit_current_entry(ENTRY)
     assert refused.value.code == 'entry_observation_failed'
