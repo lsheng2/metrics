@@ -7,6 +7,9 @@ import json
 import time
 import uuid
 
+import pytest
+
+
 def read(path, deadline):
     while not path.exists():
         assert time.monotonic() < deadline, f"missing native handshake: {path.name}"
