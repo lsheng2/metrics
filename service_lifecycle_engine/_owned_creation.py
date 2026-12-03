@@ -1,20 +1,38 @@
 """Atomic Job-list launch, with an exact transient stdio inheritance list."""
 import ctypes as C
+from contextvars import ContextVar
 from dataclasses import dataclass, field
 from subprocess import list2cmdline
 from threading import RLock
 
 from . import _owned_win32 as win
+from ._owned_cleanup import raise_failures
 
 _creation_lock = RLock()
+# Carries a pre-owned output record across the frozen _create_process seam.
+# Scoped to this call, never a registry indexed by discovered PID or handle.
+_active_creation = ContextVar("owned_creation", default=None)
 
 
 @dataclass(slots=True)
 class Process:
-    handle: int
+    information: win.PROCESS_INFORMATION = field(default_factory=win.PROCESS_INFORMATION)
     resources: win.Resources = field(default_factory=win.Resources)
     stop_request: object = None
     closed: bool = False
+
+    def __post_init__(self):
+        self.resources.information = self.information
+
+    @property
+    def handle(self):
+        return self.information.hProcess
+
+
+@dataclass(slots=True)
+class _Attribute:
+    buffer: object
+    initialized: bool = False
 
 
 class CreationFailure(OSError):
@@ -33,21 +51,21 @@ def _stdio(spec, resources):
         if value == "stdout":
             handles.append(handles[1])
             continue
+        slot = resources.add(None)
         if value == "inherit":
             source = kernel.GetStdHandle((-10, -11, -12)[index])
-            duplicate = win.H()
             current = kernel.GetCurrentProcess()
             win.checked(kernel.DuplicateHandle(
-                current, source, current, C.byref(duplicate), 0, True, 2))
-            handle = duplicate.value
+                current, source, current, C.byref(slot), 0, True, 2))
         else:
-            handle = kernel.CreateFileW(
+            slot.value = kernel.CreateFileW(
                 "NUL" if value == "null" else str(value),
                 0x80000000 if index == 0 else 0x40000000,
                 3, C.byref(security), 3 if value == "null" else 2, 0x80, None)
-            if handle == C.c_void_p(-1).value:
+            if slot.value == C.c_void_p(-1).value:
+                slot.value = None
                 raise win.error()
-        handles.append(resources.add(handle))
+        handles.append(slot.value)
     return handles
 
 
@@ -55,7 +73,10 @@ def create_process(spec, *, job_handle):
     # Serialize this adapter's transient inheritable copies. No control handle
     # is ever inheritable; HANDLE_LIST restricts this child's entire allowlist.
     with _creation_lock:
-        resources, process, phase = win.Resources(), None, "stdio"
+        process = _active_creation.get()
+        if process is None:
+            process = Process()
+        resources, phase = process.resources, "stdio"
         try:
             handles = _stdio(spec.stdio, resources)
             kernel = win._kernel()
@@ -65,9 +86,11 @@ def create_process(spec, *, job_handle):
             if ok or C.get_last_error() != 122 or not size.value:
                 raise win.error()
             attributes = C.create_string_buffer(size.value)
+            attribute = _Attribute(attributes)
+            resources.attributes.append(attribute)
             win.checked(kernel.InitializeProcThreadAttributeList(
                 attributes, 2, 0, C.byref(size)))
-            resources.attributes.append(attributes)
+            attribute.initialized = True
             stdio_array = (win.H * len(set(handles)))(*dict.fromkeys(handles))
             job_array = (win.H * 1)(job_handle)
             for key, value in ((0x20002, stdio_array), (0x2000D, job_array)):
@@ -84,21 +107,20 @@ def create_process(spec, *, job_handle):
                 sorted(spec.environment, key=lambda pair: pair[0].upper())) + "\0\0"
             block = C.create_unicode_buffer(environment)
             command = C.create_unicode_buffer(list2cmdline(spec.argv))
-            info = win.PROCESS_INFORMATION()
             phase = "create"
-            prepared = Process(0, resources)
-            resources.add(None)  # Reserve thread-handle storage before execution.
             win.checked(kernel.CreateProcessW(
                 None, command, None, None, True, 0x00080400, block, str(spec.cwd),
-                C.byref(startup), C.byref(info)))
-            # Register original creation handles before any fallible cleanup.
-            process = prepared
-            process.handle = info.hProcess
-            resources.handles[-1] = info.hThread
-        except Exception as cause:
+                C.byref(startup), C.byref(process.information)))
+        except BaseException as cause:
             errors = resources.close()
-            raise CreationFailure(cause, phase, resources, process, errors) from cause
+            if not isinstance(cause, Exception) or any(
+                    not isinstance(error, Exception) for error in errors):
+                raise_failures("Creation interrupted during cleanup", [cause, *errors])
+            raise CreationFailure(
+                cause, phase, resources, process if process.handle else None, errors) from cause
         errors = resources.close()
         if errors:
+            if any(not isinstance(error, Exception) for error in errors):
+                raise_failures("Creation cleanup interrupted", errors)
             raise CreationFailure(errors[0], "cleanup", resources, process, errors)
         return process

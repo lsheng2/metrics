@@ -7,6 +7,7 @@ from time import monotonic as _monotonic
 from uuid import uuid4
 
 from . import _windows_job as _io
+from ._owned_cleanup import raise_failures
 from ._owned_values import (
     AbortResult, AdmissionError, EntryProofError, LaunchSpec, ProcessScopeSnapshot,
     RootObservation, ScopeStateError, StopRequest, UnsupportedProfileError, WorkloadResult,
@@ -18,8 +19,8 @@ def _expired(deadline):
 
 
 class WorkloadScope:
-    __slots__ = ("_native", "_io", "_roots", "_closed", "_sealed", "_errors",
-                 "_scope_id", "_coverage_start", "_lock")
+    __slots__ = ("_native", "_io", "_roots", "_closed", "_released", "_sealed", "_errors",
+                 "_scope_id", "_coverage_start", "_lock", "_admission_failed")
 
     def __new__(cls, *args, **kwargs):
         raise TypeError("Use WorkloadScope.open")
@@ -32,7 +33,8 @@ class WorkloadScope:
         scope._io = _io
         scope._scope_id = uuid4().hex
         scope._roots, scope._errors = [], []
-        scope._closed = scope._sealed = False
+        scope._closed = scope._released = scope._sealed = False
+        scope._admission_failed = False
         scope._lock = RLock()
         scope._native = scope._io.open_workload(profile)
         scope._coverage_start = _monotonic()
@@ -56,6 +58,8 @@ class WorkloadScope:
                 raise TypeError("launch requires LaunchSpec")
             root = object.__new__(OwnedRoot)
             root._scope, root._stop, root._request = self, spec.stop, None
+            root._native = None
+            self._roots.append(root)
             try:
                 root._native = self._io.launch(self._native, spec)
             except AdmissionError as error:
@@ -63,7 +67,11 @@ class WorkloadScope:
                     self._sealed = True
                     self._remember((error.code,))
                 raise
-            self._roots.append(root)
+            except BaseException:
+                # A fixed flag remains writable even when allocation failed.
+                # Retained adapter records, not a returned wrapper, own cleanup.
+                self._sealed = self._admission_failed = True
+                raise
             return root
 
     def seal(self) -> None:
@@ -105,6 +113,8 @@ class WorkloadScope:
             observed = root.poll()
             snapshot = self.snapshot(deadline=deadline, phase="final")
             errors = list(self._errors)
+            if self._admission_failed:
+                errors.append("admission_interrupted")
             if not self._sealed:
                 errors.append("unsealed")
             if observed.state != "exited" or observed.exit is None:
@@ -132,21 +142,23 @@ class WorkloadScope:
 
     def close(self) -> None:
         with self._lock:
-            if self._closed:
+            if self._released:
                 return
             self._closed = True
             errors = []
             for root in self._roots:
+                if root._native is None:
+                    continue
                 try:
                     self._io.close_root(root._native)
-                except Exception as error:
+                except BaseException as error:
                     errors.append(error)
             try:
                 self._io.close_scope(self._native)
-            except Exception as error:
+            except BaseException as error:
                 errors.append(error)
-            if errors:
-                raise ExceptionGroup("Owned resource close failed", errors)
+            raise_failures("Owned resource close failed", errors)
+            self._released = True
 
 
 class OwnedRoot:

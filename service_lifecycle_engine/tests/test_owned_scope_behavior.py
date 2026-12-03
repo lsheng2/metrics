@@ -205,6 +205,7 @@ def test_close_continues_all_owned_resources_and_invalidates(monkeypatch):
         scope.close()
     assert len(caught.value.exceptions) == 3
     assert [row[0] for row in io.events] == ["close-root", "close-root", "close-scope"]
+    io.close_errors = False
     scope.close()
     for operation in (
         roots[0].poll, lambda: roots[0].wait(11),

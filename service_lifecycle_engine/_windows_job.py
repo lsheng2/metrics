@@ -5,8 +5,12 @@ import math
 from time import monotonic as _monotonic, sleep as _sleep
 
 from . import _owned_win32 as win
+from . import _owned_creation as creation
 from . import _windows_job_snapshot as query
-from ._owned_creation import CreationFailure, create_process as _create_process
+from ._owned_cleanup import raise_failures
+from ._owned_creation import (
+    CreationFailure, _active_creation, create_process as _create_process,
+)
 from ._owned_values import (
     AbortResult, AdmissionError, NativeExit, RootObservation, ScopeOpenError,
     StopRequest, UnsupportedProfileError,
@@ -17,7 +21,6 @@ from ._owned_values import (
 class _Job:
     handle: int
     roots: list = field(default_factory=list)
-    pending: list = field(default_factory=list)
     closed: bool = False
 
 
@@ -26,18 +29,22 @@ def open_workload(profile):
         raise UnsupportedProfileError(profile)
     resources = win.Resources()
     try:
+        slot = resources.add(None)
         kernel = win._kernel()
-        handle = kernel.CreateJobObjectW(None, None)
+        slot.value = kernel.CreateJobObjectW(None, None)
+        handle = slot.value
         if not handle:
             raise win.error()
-        resources.add(handle)
         win.checked(kernel.SetHandleInformation(handle, 1, 0))
         limits = win.JOB_LIMITS()
         limits.BasicLimitInformation.LimitFlags = 0x2000
         win.checked(kernel.SetInformationJobObject(handle, 9, C.byref(limits), C.sizeof(limits)))
         return _Job(handle)
-    except Exception as cause:
+    except BaseException as cause:
         errors = resources.close()
+        if not isinstance(cause, Exception) or any(
+                not isinstance(error, Exception) for error in errors):
+            raise_failures("Job opening interrupted", [cause, *errors])
         failure = ScopeOpenError("Unable to create private kill-on-close Job")
         failure._resources = resources
         if errors:
@@ -48,13 +55,16 @@ def open_workload(profile):
 def launch(scope, spec):
     if spec.stop is not None and spec.stop.path.exists():
         raise AdmissionError("stop_file_exists", "validation", None)
+    # Registration and the native output buffer are retained BEFORE execution.
+    try:
+        record = creation.Process()
+        scope.roots.append(record)
+    except Exception as error:
+        raise AdmissionError("admission_failed", "validation", None) from error
+    token = _active_creation.set(record)
     try:
         root = _create_process(spec, job_handle=scope.handle)
     except CreationFailure as error:
-        if error.process is not None:
-            scope.roots.append(error.process)
-        elif error.resources.handles or error.resources.attributes:
-            scope.pending.append(error.resources)
         executed = error.process is not None
         phase = "cleanup" if executed or error.cleanup_errors else error.phase
         code = "post_creation_cleanup_failed" if executed else "admission_failed"
@@ -63,7 +73,8 @@ def launch(scope, spec):
         # The frozen N1 seam may rethrow the actual native failure unchanged.
         raise AdmissionError("admission_failed", getattr(error, "phase", "create"),
                              error.winerror) from error
-    scope.roots.append(root)
+    finally:
+        _active_creation.reset(token)
     return root
 
 
@@ -154,15 +165,14 @@ def abort(scope, reason, deadline):
 
 def close_root(root):
     errors = root.resources.close()
-    if not root.closed:
+    if not root.closed and root.handle:
         try:
             win.close_handle(root.handle)
-        except Exception as error:
+        except BaseException as error:
             errors.append(error)
         else:
             root.closed = True
-    if errors:
-        raise ExceptionGroup("Creation handle release failed", errors)
+    raise_failures("Creation handle release failed", errors)
 
 
 def close_scope(scope):
@@ -170,16 +180,13 @@ def close_scope(scope):
     for root in scope.roots:
         try:
             close_root(root)
-        except Exception as error:
+        except BaseException as error:
             errors.append(error)
-    for resources in scope.pending:
-        errors.extend(resources.close())
     if not scope.closed:
         try:
             win.close_handle(scope.handle)
-        except Exception as error:
+        except BaseException as error:
             errors.append(error)
         else:
             scope.closed = True
-    if errors:
-        raise ExceptionGroup("Job handle release failed", errors)
+    raise_failures("Job handle release failed", errors)

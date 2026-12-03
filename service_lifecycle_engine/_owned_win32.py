@@ -102,28 +102,40 @@ class Resources:
     def __init__(self):
         self.handles = []
         self.attributes = []
+        self.information = None
 
-    def add(self, handle):
-        self.handles.append(handle)
-        return handle
+    def add(self, handle=None):
+        slot = H(handle)
+        self.handles.append(slot)
+        return slot
 
     def close(self):
         errors = []
-        for buffer in self.attributes[:]:
-            try:
-                _kernel().DeleteProcThreadAttributeList(buffer)
-            except Exception as failure:
-                errors.append(failure)
-            else:
-                self.attributes.remove(buffer)
-        for handle in self.handles[:]:
-            if handle is None:
-                self.handles.remove(handle)
+        for attribute in self.attributes:
+            if not attribute.initialized:
                 continue
             try:
-                close_handle(handle)
-            except Exception as failure:
+                _kernel().DeleteProcThreadAttributeList(attribute.buffer)
+            except BaseException as failure:
                 errors.append(failure)
             else:
-                self.handles.remove(handle)
+                attribute.initialized = False
+        for slot in self.handles:
+            if slot.value is None:
+                continue
+            try:
+                close_handle(slot.value)
+            except BaseException as failure:
+                errors.append(failure)
+            else:
+                slot.value = None
+        if self.information is not None and self.information.hThread:
+            try:
+                close_handle(self.information.hThread)
+            except BaseException as failure:
+                errors.append(failure)
+            else:
+                self.information.hThread = None
+        # Callers must surface these, including the original interruption,
+        # after every independent release has been attempted.
         return errors
