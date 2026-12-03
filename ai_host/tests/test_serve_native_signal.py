@@ -55,7 +55,7 @@ def native_stop_case(tmp_path, *, control, trigger, phase):
     spec = LaunchSpec(
         command, ROOT,
         tuple((key, value) for key, value in os.environ.items()
-              if key.upper() in {"SYSTEMROOT", "WINDIR", "TEMP", "TMP"}),
+              if key.upper() in {"SYSTEMROOT", "WINDIR", "TEMP", "TMP", "PATH"}),
         StdioSpec(stdout=log_file, stderr="stdout"), StopFile(stop_file),
     )
     with owned_console_host(control, spec, artifacts=tmp_path) as host:

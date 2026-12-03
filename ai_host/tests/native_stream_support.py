@@ -95,7 +95,7 @@ def native_stream_host(root, *, control, endpoint="-", trigger="stop-file"):
     spec = LaunchSpec(
         command, ROOT,
         tuple((key, value) for key, value in os.environ.items()
-              if key.upper() in {"SYSTEMROOT", "WINDIR", "TEMP", "TMP"}),
+              if key.upper() in {"SYSTEMROOT", "WINDIR", "TEMP", "TMP", "PATH"}),
         StdioSpec(stdout=log_path, stderr="stdout"), StopFile(stop),
     )
     with owned_console_host(control, spec, artifacts=root) as owned:

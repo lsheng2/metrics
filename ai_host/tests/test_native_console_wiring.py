@@ -1,6 +1,8 @@
 """Exercise real fixture orchestration with process and network IO replaced."""
 from contextlib import contextmanager
 import json
+from pathlib import Path
+import shutil
 import subprocess
 from types import SimpleNamespace
 
@@ -33,6 +35,12 @@ def wired(monkeypatch, tmp_path, module, phase="normal"):
     clock = [10.]
     session = object()
     (tmp_path / "tmp_ui_validation").mkdir()
+    tools = tmp_path / "reviewed-tools"
+    tools.mkdir()
+    git = tools / "git.exe"
+    git.write_bytes(b"synthetic-not-executed")
+    monkeypatch.setenv("PATH", str(tools))
+    monkeypatch.setenv("UNREVIEWED_QUALIFICATION_INPUT", "do-not-forward")
 
     def send(event, *, deadline):
         assert events[-1] == "ready" or events[-1] == "interrupt"
@@ -73,7 +81,11 @@ def wired(monkeypatch, tmp_path, module, phase="normal"):
         assert given is session and artifacts == tmp_path
         assert spec.stdio.stdin == "null" and spec.stdio.stderr == "stdout"
         assert spec.stdio.stdout == tmp_path / "serve.log"
-        assert {key.upper() for key, _ in spec.environment} <= {"SYSTEMROOT", "WINDIR", "TEMP", "TMP"}
+        environment = dict(spec.environment)
+        discovered = shutil.which("git", path=environment.get("PATH", ""))
+        assert discovered is not None and Path(discovered).samefile(git)
+        assert "UNREVIEWED_QUALIFICATION_INPUT" not in environment
+        assert {key.upper() for key, _ in spec.environment} <= {"SYSTEMROOT", "WINDIR", "TEMP", "TMP", "PATH"}
         assert "-I" in spec.argv and "-c" not in spec.argv
         (tmp_path / "serve.log").write_text('{"event":"stream_host_ready"}\n')
         events.append("launch")

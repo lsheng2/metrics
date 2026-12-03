@@ -186,7 +186,10 @@ Uncertain or failed packets require explicit evidence-preserving disposition,
 not deleting state or choosing a fresh directory.
 
 Each job uses NUL stdin, dedicated logs, isolated temporary/home directories and
-the reviewed Windows environment only. Pytest keeps stdout, stops on first failure
+the reviewed Windows environment only. Console-host fixtures also preserve that
+reviewed `PATH`, so Git remains discoverable; other ambient variables are not
+forwarded. The packet issuer binds the required tool binaries and search path.
+Pytest keeps stdout, stops on first failure
 and disables timer-based traceback capture. Exact JUnit keys/counts must all pass;
 host qualification additionally requires one actual console-actor marker.
 Historical `run_safe_v3.py` and its receipts remain immutable and are not authorized
