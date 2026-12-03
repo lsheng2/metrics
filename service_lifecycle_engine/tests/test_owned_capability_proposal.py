@@ -4,7 +4,6 @@ from pathlib import Path
 import pytest
 
 
-pending = pytest.mark.xfail(reason="OWN-CAP proposal; capability implementation absent")
 
 
 def wired(monkeypatch):
@@ -60,7 +59,6 @@ def wired(monkeypatch):
     return api, scope, spec, events
 
 
-@pending
 def test_root_operations_retain_original_creation_capability(monkeypatch):
     _, scope, spec, events = wired(monkeypatch)
     root = scope.launch(spec)
@@ -72,7 +70,6 @@ def test_root_operations_retain_original_creation_capability(monkeypatch):
     assert [row[0] for row in events][-2:] == ["close-root", "close-scope"]
 
 
-@pending
 @pytest.mark.parametrize("method", ["adopt_pid", "from_pid", "from_snapshot"])
 def test_discovery_cannot_construct_control_authority(monkeypatch, method):
     api, scope, _, events = wired(monkeypatch)
@@ -84,7 +81,6 @@ def test_discovery_cannot_construct_control_authority(monkeypatch, method):
     scope.close()
 
 
-@pending
 def test_seal_is_irreversible_and_close_does_not_certify_cleanup(monkeypatch):
     api, scope, spec, events = wired(monkeypatch)
     root = scope.launch(spec)
@@ -100,7 +96,6 @@ def test_seal_is_irreversible_and_close_does_not_certify_cleanup(monkeypatch):
         root.poll()
 
 
-@pending
 def test_expired_stop_does_not_send_or_extend_deadline(monkeypatch):
     _, scope, spec, events = wired(monkeypatch)
     root = scope.launch(spec)
@@ -110,7 +105,6 @@ def test_expired_stop_does_not_send_or_extend_deadline(monkeypatch):
     scope.close()
 
 
-@pending
 def test_host_role_has_no_control_or_conversion_api():
     api = import_module("service_lifecycle_engine")
     for name in ("launch", "abort", "terminate", "request_stop", "as_workload", "seal"):
@@ -121,7 +115,6 @@ def test_host_role_has_no_control_or_conversion_api():
         api.HostObservationScope.enter(object())
 
 
-@pending
 def test_public_launch_spec_does_not_accept_native_authority():
     api = import_module("service_lifecycle_engine")
     for keyword in ("pid", "creationflags", "startupinfo", "job_handle", "kill"):

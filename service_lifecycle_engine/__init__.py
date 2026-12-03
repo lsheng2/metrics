@@ -100,8 +100,18 @@ from .runtime_instance_conformance import (
 )
 from .state_recording import build_external_service_state
 from .state_store import FilesystemLifecycleStateStore, LifecycleStateStore
+from ._owned_values import (
+    AbortResult, AdmissionError, EntryProofError, LaunchSpec, NativeExit,
+    ProcessScopeSnapshot, RootObservation, ScopeOpenError, ScopeStateError,
+    StdioSpec, StopFile, StopRequest, UnsupportedProfileError, WorkloadResult,
+)
+from ._ownership import HostObservationScope, OwnedRoot, WorkloadScope
 
 __all__ = [
+    "AbortResult", "AdmissionError", "EntryProofError", "HostObservationScope",
+    "LaunchSpec", "NativeExit", "OwnedRoot", "ProcessScopeSnapshot",
+    "RootObservation", "ScopeOpenError", "ScopeStateError", "StdioSpec",
+    "StopFile", "StopRequest", "UnsupportedProfileError", "WorkloadResult", "WorkloadScope",
     "AUTH_REQUIRED_HTTP_STATUSES",
     "Clock",
     "DefaultPidFileReader",

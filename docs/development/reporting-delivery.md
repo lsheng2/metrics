@@ -26,6 +26,9 @@ Owner approval covers dev12 candidate/pin/main admission after qualification, no
 The candidate uses one submit-operation/code allowlist for rejection proof, not retry advice; summary and authoring share it on write/read.
 Conflicts, undetermined admission, timeout, absent lookup and unknown codes retain uncertainty; result-call failures are not submit refusal evidence.
 Windows remains the selected repair platform. The approved [entry contract](../../openspec/changes/add-provider-neutral-project-reporting/process-ownership-decision.md#production-entry-and-producer-seal-windows-packet) selects `python -I manage.py serve` with bound/audited bootstrap, no extra launcher or ordinary-start fallback, and unchanged business deadlines. Entry enforcement is not implemented or native-qualified yet; this is not a restart or rollout instruction. `-I` still permits site `.pth` execution. Public ownership contracts remain neutral; Linux/WSL/container work is deferred, not a prerequisite.
+`service_lifecycle_engine` exports immutable `LaunchSpec`/`StdioSpec`/`StopFile` values and factory-only `WorkloadScope`/`OwnedRoot`. The private Windows adapter uses an unnamed non-inheritable kill-on-close Job, atomic Job-list creation and retained root handles; caller-supplied identities cannot grant authority. Supply the complete child environment and an absent absolute StopFile in an exclusively owned instance directory, also passed in argv.
+StopFile writes the existing UTF-8 monotonic timestamp once; requested is not stopped. Normal success requires own exit0, sealed admission and complete-empty membership without prior unknown/leak/abort. Abort requests and cleanup proof are separate; close releases handles and never certifies cleanup. Creation cleanup failures retain original handles and block further admission.
+These capabilities have deterministic raw-Win32-IO tests only, not native qualification or migrated consumers. `HostObservationScope.enter` always raises explicit `EntryProofError`: positive admission needs a separately approved verifier/proof bridge and oracles in C. No caller-mint API or ai_host trust shortcut exists. CTRL_BREAK approval, host wiring, native P2/P3 and historical-risk gates remain open; existing host evidence is unchanged.
 
 Historical dev11 changed only model output-schema delivery relative to dev10; new-wheel/live gates are separate.
 The released-dev12 lane keeps `D:/AIGC/d12-1202/venv-r2/Scripts/python.exe`; the separate CPython3.13.10/private-runtime lane is defined in the [validation policy](../../.github/ai-governance/validation-lane-policy.md#cpython-repair-lane).
@@ -819,11 +822,8 @@ rejected, not silently converted. Business publications remain untouched.
 The runtime observation contract has no completion timestamp; report readers
 leave the optional summary time unset rather than reuse the retired wire field.
 
-The registered host command is `serve`. Project
-shutdown uses `request_stop()` followed by `wait_stopped(timeout)`, with no
-`stop` alias. Failed startup drains owned resources without replacing an
-already installed owner. Host-loopback smoke and fault-path tests do not
-replace the full stream, signal, performance, browser and publication gates.
+The registered host command is `serve`. Project shutdown uses `request_stop()` followed by `wait_stopped(timeout)`, with no `stop` alias.
+Failed startup drains owned resources without replacing an already installed owner. Host-loopback smoke and fault-path tests do not replace the full stream, signal, performance, browser and publication gates.
 
 `serve` detects an ended runtime and shuts down instead of leaving a dead AI
 pane behind. An already ended loop is not given another HTTP-close coroutine;
