@@ -4,6 +4,7 @@ Only a future explicitly authorized P2 run may invoke this file. There is no
 receipt simulator: files below are process handshakes and native call results.
 """
 import json
+import math
 import os
 from pathlib import Path
 import subprocess
@@ -71,6 +72,23 @@ def spec(mode, directory, deadline):
     )
 
 
+def wait_empty(scope, *, deadline):
+    if type(deadline) not in (int, float) or not math.isfinite(deadline):
+        raise ValueError("Reference observation requires a finite deadline")
+    last = None
+    while time.monotonic() < deadline:
+        last = scope.snapshot(deadline=deadline, phase="final")
+        assert last.complete and not last.errors and last.role == "workload", last
+        if time.monotonic() >= deadline:
+            break
+        if last.state == "complete-empty":
+            assert not last.member_pids, last
+            return last
+        assert last.state == "complete-nonempty" and last.member_pids, last
+        time.sleep(min(.01, max(0., deadline - time.monotonic())))
+    raise TimeoutError("Reference workload did not settle before its original deadline", last)
+
+
 def controller(directory, deadline):
     from service_lifecycle_engine import WorkloadScope
     inner = WorkloadScope.open(profile="windows-job-v1")
@@ -89,7 +107,6 @@ def nested(directory, deadline):
     import win32api
     import win32job
     from service_lifecycle_engine import WorkloadScope
-    from scripts.validation.owned_workload_wait import wait_owned_empty
     self_job = win32job.CreateJobObject(None, None)
     win32job.AssignProcessToJobObject(self_job, win32api.GetCurrentProcess())
     worker_scope = WorkloadScope.open(profile="windows-job-v1")
@@ -116,7 +133,7 @@ def nested(directory, deadline):
         worker.request_stop("normal", deadline=deadline)
         assert worker.wait(deadline).exit.code == 0
         worker_scope.seal()
-        wait_owned_empty(worker_scope, deadline=deadline)
+        wait_empty(worker_scope, deadline=deadline)
         assert worker_scope.normal_result(worker, deadline=deadline).normal
     finally:
         worker_scope.close()

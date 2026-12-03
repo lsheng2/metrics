@@ -43,8 +43,7 @@ def cleanup(scope, deadline):
 def test_n1_atomic_failure_normal_root_and_foreign_sentinel(tmp_path, monkeypatch):
     from importlib import import_module
     from service_lifecycle_engine import WorkloadScope, AdmissionError
-    from service_lifecycle_engine.tests.owned_native_payload_proposal import spec
-    from scripts.validation.owned_workload_wait import wait_owned_empty
+    from service_lifecycle_engine.tests.owned_native_payload_proposal import spec, wait_empty
     deadline = time.monotonic() + 20
     foreign = WorkloadScope.open(profile="windows-job-v1")
     target = WorkloadScope.open(profile="windows-job-v1")
@@ -77,7 +76,7 @@ def test_n1_atomic_failure_normal_root_and_foreign_sentinel(tmp_path, monkeypatc
         assert root.wait(deadline).exit.code == 0
         assert read(tmp_path / "canary", deadline)["pid"] > 0
         target.seal()
-        wait_owned_empty(target, deadline=deadline)
+        wait_empty(target, deadline=deadline)
         assert target.normal_result(root, deadline=deadline).normal
         assert target.abort("target-cleanup", deadline=deadline).cleanup_complete
         assert sentinel.poll().state == "running"
@@ -116,8 +115,7 @@ def test_n2_root_exit_does_not_erase_live_grandchild_or_leak_verdict(tmp_path):
 
 def test_n3_outer_self_and_nested_worker_jobs_refuse_breakaway(tmp_path):
     from service_lifecycle_engine import WorkloadScope
-    from service_lifecycle_engine.tests.owned_native_payload_proposal import spec
-    from scripts.validation.owned_workload_wait import wait_owned_empty
+    from service_lifecycle_engine.tests.owned_native_payload_proposal import spec, wait_empty
     deadline = time.monotonic() + 20
     outer = WorkloadScope.open(profile="windows-job-v1")
     try:
@@ -135,7 +133,7 @@ def test_n3_outer_self_and_nested_worker_jobs_refuse_breakaway(tmp_path):
         (tmp_path / "nested-release").touch()
         assert root.wait(deadline).exit.code == 0
         outer.seal()
-        wait_owned_empty(outer, deadline=deadline)
+        wait_empty(outer, deadline=deadline)
         assert outer.normal_result(root, deadline=deadline).normal
     finally:
         cleanup(outer, deadline + 5)

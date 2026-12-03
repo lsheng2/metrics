@@ -11,6 +11,7 @@ from service_lifecycle_engine import (
 
 def wired(monkeypatch, tmp_path):
     from scripts.validation import owned_qualification_job as subject
+    from scripts.validation import owned_workload_wait as waiting
 
     events = []
     state = {"now": 100., "exit_code": 0, "root_state": "exited", "members": (), "complete": True}
@@ -30,6 +31,8 @@ def wired(monkeypatch, tmp_path):
 
     def snapshot(**kwargs):
         events.append(("snapshot", kwargs["deadline"]))
+        if state.get("member_sequence"):
+            state["members"] = state["member_sequence"].pop(0)
         return ProcessScopeSnapshot(
             "complete-empty" if not state["members"] else "complete-nonempty",
             state["members"], (), state["complete"], "workload", "synthetic", None,
@@ -48,14 +51,19 @@ def wired(monkeypatch, tmp_path):
             raise state["close_error"]
         state["now"] = state.get("close_end", state["now"])
 
+    def verdict(*args, **kwargs):
+        state["verdict_calls"] = state.get("verdict_calls", 0) + 1
+        return WorkloadResult(not state.get("prior_errors"), state.get("prior_errors", ()))
+
     scope = SimpleNamespace(
         launch=launch, seal=lambda: events.append("seal"), snapshot=snapshot,
-        normal_result=lambda *args, **kwargs: WorkloadResult(
-            not state.get("prior_errors"), state.get("prior_errors", ())),
+        normal_result=verdict,
         abort=abort, close=close,
     )
     monkeypatch.setattr(subject.WorkloadScope, "open", lambda: scope)
     monkeypatch.setattr(subject, "monotonic", lambda: state["now"])
+    monkeypatch.setattr(waiting, "monotonic", lambda: state["now"])
+    monkeypatch.setattr(waiting, "sleep", lambda seconds: state.update(now=state["now"] + seconds))
     spec = LaunchSpec(("synthetic.exe",), tmp_path, (), StdioSpec(
         stdout=tmp_path / "stdout.log", stderr=tmp_path / "stderr.log",
     ))
@@ -69,6 +77,17 @@ def test_normal_job_requires_original_root_exit_complete_job_and_handle_release(
     assert events == ["launch", "seal", ("wait", 110.), ("snapshot", 110.), "close"]
     assert json.loads((tmp_path / "job.json").read_text()) == json.loads(json.dumps(result))
     assert "argv" not in result and "environment" not in result
+
+
+def test_normal_job_waits_for_natural_empty_within_original_deadline(monkeypatch, tmp_path):
+    subject, spec, events, state = wired(monkeypatch, tmp_path)
+    state["member_sequence"] = [(456,), ()]
+    result = subject.run_owned_job(spec, artifacts=tmp_path, deadline=110.)
+    assert result["passed"] and result["emergency_cleanup"] is None
+    assert state["verdict_calls"] == 1
+    assert events == [
+        "launch", "seal", ("wait", 110.), ("snapshot", 110.), ("snapshot", 110.), "close",
+    ]
 
 
 @pytest.mark.parametrize("failure", ["nonzero", "timeout", "unknown", "members", "late", "prior"])
@@ -85,6 +104,10 @@ def test_root_or_family_failure_cannot_be_erased_by_successful_abort(monkeypatch
     receipt = json.loads((tmp_path / "job.json").read_text())
     assert not receipt["passed"] and receipt["emergency_cleanup"]["cleanup_complete"]
     assert events[-2:] == [("abort", state["now"] + 5), "close"]
+    if failure == "prior":
+        assert state["verdict_calls"] == 1
+    if failure in {"unknown", "members"}:
+        assert receipt["scope"] is not None and not state.get("verdict_calls")
 
 
 def test_partial_creation_retains_primary_and_all_cleanup_errors(monkeypatch, tmp_path):

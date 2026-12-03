@@ -5,7 +5,8 @@ import math
 from pathlib import Path
 from time import monotonic
 
-from service_lifecycle_engine import LaunchSpec, WorkloadScope
+from service_lifecycle_engine import LaunchSpec, ProcessScopeSnapshot, WorkloadScope
+from scripts.validation.owned_workload_wait import wait_owned_empty
 
 
 def run_owned_job(spec: LaunchSpec, *, artifacts: Path, deadline: float) -> dict:
@@ -30,7 +31,7 @@ def run_owned_job(spec: LaunchSpec, *, artifacts: Path, deadline: float) -> dict
             raise TimeoutError("Qualification command exceeded its original deadline")
         assert observed.state == "exited" and observed.exit is not None, observed
         assert observed.exit.code == 0, observed
-        snapshot = scope.snapshot(deadline=deadline, phase="final")
+        snapshot = wait_owned_empty(scope, deadline=deadline)
         assert (
             snapshot.complete and snapshot.state == "complete-empty"
             and not snapshot.member_pids and not snapshot.errors
@@ -41,6 +42,8 @@ def run_owned_job(spec: LaunchSpec, *, artifacts: Path, deadline: float) -> dict
             raise TimeoutError("Qualification final observation exceeded its original deadline")
         settled = True
     except BaseException as error:
+        if error.args and isinstance(error.args[-1], ProcessScopeSnapshot):
+            snapshot = error.args[-1]
         failures.append(error)
     finally:
         cleanup_started = monotonic()

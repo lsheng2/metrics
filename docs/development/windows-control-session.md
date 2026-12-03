@@ -66,6 +66,17 @@ artifact directory; neither arguments nor environment values are added to the re
 A returned nonzero native exit is for explicit negative-case assertions, not
 normal-exit proof. These short probes run before console-session acquisition.
 
+Root exit is not a promise that the Job is already empty. Normal-path callers
+use `scripts.validation.owned_workload_wait.wait_owned_empty` before a single
+final verdict. Only complete, error-free nonempty observations may be repeated,
+within the original absolute operation deadline. Unknown fails immediately;
+expiry retains the last snapshot, even if that late snapshot is empty. The helper
+never judges, aborts or closes a scope. Capture's final verdict uses that same
+operation deadline; its independent three-second cleanup window is not renewed
+as a normal-settlement allowance. Emergency cleanup cannot erase a failed verdict.
+Native oracles use an independently checked reference wait in their own payload
+module, not a reverse dependency on tooling or a new production-library API.
+
 Inventory probes use the direct qualification-only `exit_inventory_entry.py`,
 with their original test body stored in a single-use payload file. Admission
 precedes reading/executing that payload. The entry binds the empty application
@@ -215,6 +226,15 @@ failed pending explicit disposition; N2 through P3 have not run. Pending markers
 were removed solely to freeze that packet, not to authorize broad test discovery.
 Native signals, P2/P3 and historical-risk gates remain open. Static readiness and pure witnesses are not bootstrap or
 native qualification, deployment approval or permission to restart services.
+
+One separately authorized canary diagnosis subsequently observed complete
+nonempty membership become complete empty without intervention after root exit.
+The remaining process identity was not established. This supports correcting
+the normal caller's final-verdict timing, not changing Job membership semantics
+or reclassifying the failed N1. N1/N3/nested oracles retain their deadlines and
+final assertions; N2 still immediately records its proven live descendant as a
+sticky leak. Corrected qualification needs a new explicitly bound candidate and
+the cumulative prior debit, never a reset or continuation of the failed packet.
 
 See [environment and validation](reporting-delivery.md#environment) and the
 [ownership delta](../../openspec/changes/add-provider-neutral-project-reporting/specs/owned-workload-capabilities/spec.md)

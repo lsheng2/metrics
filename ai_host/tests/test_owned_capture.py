@@ -3,11 +3,14 @@ import json
 
 import pytest
 
-from service_lifecycle_engine import AbortResult, NativeExit, RootObservation, WorkloadResult
+from service_lifecycle_engine import (
+    AbortResult, NativeExit, ProcessScopeSnapshot, RootObservation, WorkloadResult,
+)
 
 
 def wired(monkeypatch, tmp_path):
     from ai_host.tests import owned_capture
+    from scripts.validation import owned_workload_wait as waiting
 
     events, clock = [], [10.]
 
@@ -45,6 +48,13 @@ def wired(monkeypatch, tmp_path):
             events.append(("verdict", deadline))
             return self.verdict
 
+        def snapshot(self, *, deadline, phase):
+            events.append(("snapshot", deadline))
+            return ProcessScopeSnapshot(
+                "complete-empty", (), (), True, "workload", "synthetic", None,
+                10., clock[0], clock[0], phase,
+            )
+
         def abort(self, reason, *, deadline):
             events.append(("abort", deadline))
             if self.abort_error:
@@ -64,6 +74,8 @@ def wired(monkeypatch, tmp_path):
 
     monkeypatch.setattr(owned_capture.WorkloadScope, "open", opening)
     monkeypatch.setattr(owned_capture, "monotonic", lambda: clock[0])
+    monkeypatch.setattr(waiting, "monotonic", lambda: clock[0])
+    monkeypatch.setattr(waiting, "sleep", lambda seconds: clock.__setitem__(0, clock[0] + seconds))
 
     def run(timeout=12):
         return owned_capture.run_owned_capture(
@@ -83,11 +95,42 @@ def test_capture_returns_native_status_only_after_owned_empty_verdict_and_close(
     assert (result.returncode, result.stdout, result.stderr) == (
         code, "synthetic output", "synthetic diagnostic",
     )
-    assert events == ["open", "launch", "seal", ("wait", 22.), ("verdict", 13.), "close"]
+    assert events == [
+        "open", "launch", "seal", ("wait", 22.), ("snapshot", 22.), ("verdict", 22.), "close",
+    ]
     receipt = json.loads((tmp_path / "capture" / "receipt.json").read_text())
     assert receipt["completed"] and receipt["creation_pid"] == 731
     assert receipt["workload_normal"] is (code == 0) and receipt["abort"] is None
     assert "SYNTHETIC" not in json.dumps(receipt)
+
+
+def test_capture_waits_for_natural_empty_before_its_single_final_verdict(monkeypatch, tmp_path):
+    _, scope, _, clock, run = wired(monkeypatch, tmp_path)
+    observed, verdicts = [], []
+    members = iter([(456,), ()])
+
+    def snapshot(*, deadline, phase):
+        assert deadline == 22.
+        current = next(members)
+        result = ProcessScopeSnapshot(
+            "complete-nonempty" if current else "complete-empty", current, (), True,
+            "workload", "synthetic", None, 10., clock[0], clock[0], phase,
+        )
+        observed.append(result)
+        return result
+
+    def verdict(root, *, deadline):
+        assert observed and observed[-1].state == "complete-empty"
+        assert root is scope.root and deadline == 22.
+        verdicts.append(True)
+        return WorkloadResult(True, ())
+
+    monkeypatch.setattr(scope, "snapshot", snapshot, raising=False)
+    monkeypatch.setattr(scope, "normal_result", verdict)
+    assert run().returncode == 0
+    assert len(observed) == 2 and verdicts == [True]
+    receipt = json.loads((tmp_path / "capture" / "receipt.json").read_text())
+    assert receipt["abort"] is None
 
 
 @pytest.mark.parametrize("state", ["timeout", "unknown"])

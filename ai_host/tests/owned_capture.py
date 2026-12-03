@@ -6,7 +6,8 @@ from pathlib import Path
 from subprocess import CompletedProcess
 from time import monotonic
 
-from service_lifecycle_engine import LaunchSpec, StdioSpec, WorkloadScope
+from service_lifecycle_engine import LaunchSpec, ProcessScopeSnapshot, StdioSpec, WorkloadScope
+from scripts.validation.owned_workload_wait import wait_owned_empty
 
 
 def run_owned_capture(
@@ -19,7 +20,7 @@ def run_owned_capture(
     artifacts.mkdir()
     stdout, stderr = artifacts / "stdout.log", artifacts / "stderr.log"
     spec = LaunchSpec(argv, cwd, environment, StdioSpec(stdout=stdout, stderr=stderr))
-    scope = observed = verdict = aborted = result = creation_pid = None
+    scope = observed = snapshot = verdict = aborted = result = creation_pid = None
     cleanup_deadline = None
     settled = False
     failures: list[BaseException] = []
@@ -35,12 +36,14 @@ def run_owned_capture(
             raise TimeoutError("Capture budget expired while waiting for exit")
         if observed.state != "exited" or observed.exit is None or type(observed.exit.code) is not int:
             raise AssertionError(f"Owned workload did not exit: {observed.state}")
-        cleanup_deadline = monotonic() + 3
-        verdict = scope.normal_result(root, deadline=cleanup_deadline)
+        snapshot = wait_owned_empty(scope, deadline=deadline)
+        verdict = scope.normal_result(root, deadline=deadline)
         if not verdict.normal and not (
             observed.exit.code != 0 and verdict.errors == ("root_nonzero_exit",)
         ):
             raise AssertionError(f"Owned workload unsettled: {verdict.errors}")
+        if monotonic() >= deadline:
+            raise TimeoutError("Capture final observation exceeded its original deadline")
         settled = True
         result = CompletedProcess(
             argv, observed.exit.code,
@@ -48,6 +51,8 @@ def run_owned_capture(
             stderr.read_text(encoding="utf-8", errors="replace"),
         )
     except BaseException as error:
+        if error.args and isinstance(error.args[-1], ProcessScopeSnapshot):
+            snapshot = error.args[-1]
         failures.append(error)
     finally:
         if cleanup_deadline is None:
@@ -70,6 +75,7 @@ def run_owned_capture(
         "completed": not failures, "creation_pid": creation_pid,
         "operation_deadline": deadline, "cleanup_deadline": cleanup_deadline,
         "observation": None if observed is None else asdict(observed),
+        "snapshot": None if snapshot is None else asdict(snapshot),
         "workload_normal": None if verdict is None else verdict.normal,
         "workload_errors": None if verdict is None else verdict.errors,
         "abort": None if aborted is None else asdict(aborted),
