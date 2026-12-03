@@ -13,6 +13,30 @@ Moved verbatim after these implementation packets closed; current status remains
 - OWN.ENTRY.ORIGINAL (delegated, 2026-12-04): retain the unfiltered active main-frame chain; bind the absolute original outer code origin and reject foreign main origins before relative argv can influence admission. Preserve nearest same-script phase checks and derive original_entry_file from the validated frame, not the request. No relative-argv ban or public/schema change; historical cwd is not recovered, and inconsistent relative resolution remains fail-closed.
 - OWN.FACADE.SEAM (delegated approval, 2026-12-03): move the sole native-failure monkeypatch in test_windows_entry_admission_contract.py from harness.subject to harness.verifier, the real native boundary. Keep its original cause/code/event assertions. Do not introduce an unused application wrapper to satisfy an obsolete private seam. Implement application PROFILE/ORIGIN and management WIRING as separate increments.
 
+## C0 Execution Handoff Readiness (historical)
+
+Moved verbatim from tasks.md on 2026-12-04; the following records the 2026-11-01 state.
+
+2026-11-01用户要求双方分工、依赖及可执行规格/validation明确。
+execution-handoff.md is the single current cross-repo handoff; each repo maintains its own OpenSpec implementation.
+Observed base ledger still explicitly excludes BASE-B nodes. Handoff B-P1..B-P5 are counterpart requirements,
+not a fabricated completed base plan. Dashboard W2-W7 retain required REPLAN detail gates.
+This round creates the concrete C0 dev-qualification packet with public signatures, owner paths,
+commands, 12 named test cases and exit criteria. C0 implementation is not started.
+profile_source=repo-local; agent_routing_mode=multiagent-configured.
+One independent Architect Planner Reviewer owns C0.PLAN.R and its validation-plan review;
+implementation/debugger agents skipped because this round edits plans only.
+Preflight checks: C0 lane and W4.REPLAN dependency, both task authorities, consumer/negative matrix,
+no production W5 behavior in C0, and no unsupported BASE-B/whole-project completion claims.
+Independent GPT-5.5/xhigh reviewer Lovelace found two P1 and two P2 planning gaps:
+async test runner, valid SDK success path, dependency hash receipt and redirect fixture precision.
+All four were addressed; limited re-check found no remaining P0/P1/P2 and approved C0.PLAN.R.
+Current C0 packet has 12 named cases, concrete payload/response builders and strict command boundaries.
+Checks: OpenSpec strict/whitespace PASS; 16 docs/44 relative file targets PASS;
+4 Python plan blocks parse; RunSubmit/RunSnapshot/RunResult example dictionaries satisfy the delivered schemas;
+input/output fixture hashes match. These are plan/data checks, not executed SDK or product tests.
+C0.N1/C0.R remain open; BASE-B implementation-plan readiness is still owned by the base agent.
+
 ## SDK020 Completion Checkpoint
 
 2026-11-05用户明确释放`IP-SDK020-READY`并授权开始集成；必要的Base小问题可直接修复。

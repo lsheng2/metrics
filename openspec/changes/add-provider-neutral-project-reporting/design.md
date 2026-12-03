@@ -903,6 +903,21 @@ it does not prove that supervisor or redirected interpreter owns a private
 console. The coordinator and independent architect therefore reject both that
 assumption and the subsequently proposed inherited bootstrap IPC/token channel.
 
+The narrowed 2026-12-04 proposal (independent console review turn4) makes ordinary
+`windows-job-v1` creation noninteractive: flags0x08080400, including CREATE_NO_WINDOW.
+Only the existing session permit selects flags0x00080600. No new public mode,
+raw flags, ambient-console adoption, launcher, fallback or Linux scope is needed.
+This applies to the direct supported console executable at creation, not arbitrary
+GUI programs or later descendant/self-allocation behavior. Supervisor-to-runner
+stdio must explicitly use NUL/log files rather than inherited console handles.
+The selected venv redirector and Python actor remain distinct: the actual P3
+runner actor must successfully allocate its own ControlSession once, log its
+identity and preserved redirection, and reuse that session through the final
+signal witnesses and cleanup. Failure stops qualification, not a retry with
+different flags or interpreter. No extra preflight allocation/process/probe;
+ordinary launches precede first session acquisition. Freeze the two public-path
+guards and sole old adapter flag assertion before changing implementation.
+
 Use the **existing pytest runner** as host creator and signal sender. A
 factory-only ControlSession acquires its own private console through checked
 AllocConsole. Success is the creation fact; an already attached console or any

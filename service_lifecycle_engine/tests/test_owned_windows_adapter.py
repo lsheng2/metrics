@@ -19,6 +19,7 @@ def wired(monkeypatch):
     return api, adapter, kernel, spec
 
 
+@pytest.mark.xfail(reason="OWN-NONINTERACTIVE pending")
 def test_atomic_job_attributes_complete_environment_and_exact_stdio(monkeypatch):
     _, adapter, kernel, spec = wired(monkeypatch)
     job = adapter.open_workload("windows-job-v1")
@@ -28,7 +29,7 @@ def test_atomic_job_attributes_complete_environment_and_exact_stdio(monkeypatch)
     assert len(stdio) == 3 and len(set(stdio)) == 3
     assert not {100, 200, 201} & set(stdio)
     assert kernel.environment == "A=first\0Z=last\0\0"
-    assert kernel.flags == 0x00080400  # Extended startup + Unicode environment only.
+    assert kernel.flags == 0x08080400  # Headless + extended startup + Unicode environment.
     assert kernel.startup.StartupInfo.dwFlags == 0x100
     assert set(kernel.closed) == set(stdio) | {201}
     assert ("noninherit", 100) in kernel.events

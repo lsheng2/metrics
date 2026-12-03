@@ -2,7 +2,7 @@
 > Do not execute parent summaries as one giant task.
 ## Now / Next / Blockers
 Now: Approvedc709d1a direct qualification-entry migration implemented: shared production/fixture admission and restore, nine explicit existing entries, no nested manage.py. Frozen11 plus dispatch1 and prior38 pass50; qualification-entry manifest1/1. No native execution or profile issuance.
-Next: Migrate creator/signal/cleanup consumers and freeze P3 selection; resolve the existing runner's headless startup and one-console-lineage composition before native execution. Current59 lacks control witnesses; preserve original acceptance and600s/cumulative budget.
+Next: Freeze/implement the independently reviewed ordinary-headless creation amendment (two public guards plus one explicit adapter flag change), then migrate creator/signal/cleanup and freeze P3. Current59 lacks control witnesses; preserve original acceptance and600s/cumulative budget.
 Blockers: Actual entry/native qualification UNQUALIFIED. Full closure issuance, signals and creator-bound native fixtures remain pending, including test_serve_manage_entry_captures_callbacks_before_importing_django. No global PID cleanup, retroactive qualification, release or restart.
 Assumptions: existing Windows artifacts and main/dev12 remain immutable; Linux/WSL/Docker work is deferred and not blocking. No business deadline/archive-byte rewrite, real-data/provider/model action or publication. One ledger; platform qualification and historical incident disposition remain separate.
 Evidence: own-qualification-entry-red.xml11 FAIL; own-qualification-cli-red.xml1 FAIL on nested production entry; own-qualification-entry-final.xml50 PASS including unchanged entry32/cache1/restore4/check1, manifest1/1. Frozen test diff removes only pending marker; all selectors collected first. Prior library67/control63/consumers45 and independent P1 recheck3 retained; mixed149 quarantined.
@@ -1134,25 +1134,7 @@ FZ-01 freeze.json is design-frozen with executionScope BASE-A synthetic only; BA
 next-stage handoff, not a claim that the peer agent has started or that live permissions expanded.
 
 ## Execution Handoff Readiness
-2026-11-01用户要求双方分工、依赖及可执行规格/validation明确。
-execution-handoff.md is the single current cross-repo handoff; each repo maintains its own OpenSpec implementation.
-Observed base ledger still explicitly excludes BASE-B nodes. Handoff B-P1..B-P5 are counterpart requirements,
-not a fabricated completed base plan. Dashboard W2-W7 retain required REPLAN detail gates.
-This round creates the concrete C0 dev-qualification packet with public signatures, owner paths,
-commands, 12 named test cases and exit criteria. C0 implementation is not started.
-profile_source=repo-local; agent_routing_mode=multiagent-configured.
-One independent Architect Planner Reviewer owns C0.PLAN.R and its validation-plan review;
-implementation/debugger agents skipped because this round edits plans only.
-Preflight checks: C0 lane and W4.REPLAN dependency, both task authorities, consumer/negative matrix,
-no production W5 behavior in C0, and no unsupported BASE-B/whole-project completion claims.
-Independent GPT-5.5/xhigh reviewer Lovelace found two P1 and two P2 planning gaps:
-async test runner, valid SDK success path, dependency hash receipt and redirect fixture precision.
-All four were addressed; limited re-check found no remaining P0/P1/P2 and approved C0.PLAN.R.
-Current C0 packet has 12 named cases, concrete payload/response builders and strict command boundaries.
-Checks: OpenSpec strict/whitespace PASS; 16 docs/44 relative file targets PASS;
-4 Python plan blocks parse; RunSubmit/RunSnapshot/RunResult example dictionaries satisfy the delivered schemas;
-input/output fixture hashes match. These are plan/data checks, not executed SDK or product tests.
-C0.N1/C0.R remain open; BASE-B implementation-plan readiness is still owned by the base agent.
+Completed 2026-11-01 C0 planning record is retained in [execution history](execution-history.md#c0-execution-handoff-readiness-historical).
 
 ## Coding-Readiness Preparation
 2026-11-01用户要求执行准备直到可以开始编码，并提供对方同类提示词。

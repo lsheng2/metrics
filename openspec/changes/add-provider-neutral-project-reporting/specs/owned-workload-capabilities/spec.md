@@ -172,3 +172,18 @@ new launcher layer or become production-profile entries.
 - **AND** the shared fixture receives the explicit direct entry path, not a
   guessed sys.argv/helper identity; qualified profiles may list these scripts,
   production profiles must exclude them, and pure ordering is not native admission
+
+### Requirement: Ordinary Windows workload creation is noninteractive
+The windows-job-v1 adapter SHALL create supported console executables without
+creating or inheriting a console attachment. Only the existing one-shot
+ControlSession creation permit SHALL select participation in its owned console.
+No caller flags, fallback mode, launcher layer or descendant-console guarantee
+SHALL be introduced. Job admission, retained handles and exact stdio remain unchanged.
+
+#### Scenario: Default workload creation cannot inherit an ambient console
+- **GIVEN** ordinary public scope creation with explicit NUL/log-file stdio
+- **WHEN** the Windows adapter creates the direct console executable
+- **THEN** flags are 0x08080400, while ControlSession creation stays 0x00080600
+- **AND** both paths retain the same atomic Job and exact stdio handle-list boundaries
+- **AND** actual redirector-to-actor console behavior remains a native qualification
+  condition, not a conclusion from creation flags
