@@ -13,6 +13,14 @@ Close SHALL release capabilities, not certify normal cleanup.
 - **THEN** only original creation capabilities reach native IO, closed capabilities
   reject reuse, no role conversion/adoption exists, and the sentinel remains alive
 
+#### Scenario: Launcher identity differs from interpreter actor
+- **GIVEN** a creator-returned process identity and a separate interpreter handshake
+- **WHEN** `OwnedRoot.creation_pid` is read
+- **THEN** it returns the original creation output without lookup or control IO,
+  is read-only, never authorizes control by number, and refuses after scope close
+- **AND** native witnesses account for launcher and actor in exact membership sets,
+  never by discovering or adopting an unknown PID
+
 ### Requirement: Observation is complete bounded evidence or unknown
 Owned Job observation SHALL cross-check bounded member lists and active accounting.
 It SHALL retry at most three LIST attempts within the original absolute deadline;

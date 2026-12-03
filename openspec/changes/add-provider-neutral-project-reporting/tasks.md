@@ -1,8 +1,8 @@
 # Provider-Neutral Project Reporting Execution Plan
 > Do not execute parent summaries as one giant task.
 ## Now / Next / Blockers
-Now: OWN.C implementation verified:100 pure PASS, host4/4 and entry3/3, isolated Django check PASS. Real Command records attempts before factories/start, observes actual context return and binds the unchanged StopBudget. Original-entry P1 remains independently closed at4cc6f8a.
-Next: Independent consumer review, then OWN.D migration of actual launch/stop/test consumers with creator-bound wrapper-aware native witnesses. Freeze remaining signal policy before affected consumers.
+Now: OWN.C committed e8278d4 with100 pure PASS, host4/4 and entry3/3; independent consumer review running. OWN.D.IDENTITY authors3 pure frozen witnesses for read-only creation metadata, not a new launch/control path. No native oracle/assertion or workload changed.
+Next: Freeze/approve the exact creation-identity candidate under delegated authority, implement it, then bind native launcher/actor witnesses without subset checks; act on independent consumer findings first if blocking.
 Blockers: Actual entry/native qualification remains UNQUALIFIED; pure evidence is not native qualification. Full closure issuance, signals and creator-bound redirector/direct-entry fixture migration remain pending, including legacy lifecycle/maintenance direct-command fixtures and test_serve_manage_entry_captures_callbacks_before_importing_django. No global PID cleanup, retroactive qualification, release or restart.
 Assumptions: existing Windows artifacts and main/dev12 remain immutable; Linux/WSL/Docker work is deferred and not blocking. No business deadline/archive-byte rewrite, real-data/provider/model action or publication. One ledger; platform qualification and historical incident disposition remain separate.
 Evidence: own-serve-wiring-red.xml8 FAIL; own-serve-producer-edges-behavior-red.xml3 FAIL (earlier missing fixture errors retained separately). own-serve-wiring-green.xml100 PASS after exact collection, host4/4 and entry3/3, isolated check PASS. Actual body versus context-exit failures and unreturned runtime/HTTP factories are covered. Prior source-bound evidence/quarantined mixed149 unchanged. Files: producer context evidence, serve wiring, marker removal, supplemental tests and guide.
@@ -10,6 +10,7 @@ Evidence: own-serve-wiring-red.xml8 FAIL; own-serve-producer-edges-behavior-red.
 - [x] SUMMARY.TRUST - System-validated candidates, explicit adoption and deterministic facts remain separate; frozen SUMMARY-4..7 and supplemental replay/interleaving guards pass in the installed full run. This does not certify narrative truth or count as human acceptance.
 Completed SUMMARY receipts remain in [design](design.md#completed-summary-milestone-record-historical); current ownership work does not reopen them.
 ## Decisions
+- OWN.D.IDENTITY (delegated scope, 2026-12-04): selected CPython venv executable is a redirector, so creation PID and interpreter actor PID differ. Add read-only OwnedRoot.creation_pid from retained creation output, no lookup/reopen/adoption; closed access refuses. Freeze3 pure authority/identity guards before implementation. N3-N6 exact membership amendments are a subsequent explicit freeze; no native execution or budget reset follows from this draft.
 - OWN.C.CLEANUP (delegated, 2026-12-04; date corrected from prior entry): migrate the single pre/final resource reader cohesively (GATE/FINAL), no transitional scanner fallback; actual serve producer registration stays a separate increment. Rebind only the original14 R0 IO seams under OWN.ENTRY approval, retaining every assertion. Missing command/observer and replaced budgets refuse, never become empty or a fresh deadline.
 - OWN.ENTRY.ORIGINAL (delegated, 2026-12-04): retain the unfiltered active main-frame chain; bind the absolute original outer code origin and reject foreign main origins before relative argv can influence admission. Preserve nearest same-script phase checks and derive original_entry_file from the validated frame, not the request. No relative-argv ban or public/schema change; historical cwd is not recovered, and inconsistent relative resolution remains fail-closed.
 - OWN.FACADE.SEAM (delegated approval, 2026-12-03): move the sole native-failure monkeypatch in test_windows_entry_admission_contract.py from harness.subject to harness.verifier, the real native boundary. Keep its original cause/code/event assertions. Do not introduce an unused application wrapper to satisfy an obsolete private seam. Implement application PROFILE/ORIGIN and management WIRING as separate increments.
@@ -63,6 +64,7 @@ The design's section7 defines scope, dependencies, examples and stopping rules. 
   - [x] OWN.C.CLEANUP - Original observer/cache and producer seal gate callbacks; final checks follow callbacks, DB/log cleanup and finalizers.89 pure PASS/8 serve pending; original14 R0 assertions retained, registry/deadline and absent-observer negatives included. Legacy scanner consumers remain OWN.D, not a production inventory fallback.
   - [x] OWN.C.SERVE - Actual Command registration, factory/start ordering, provisional stop versus true context return, original deadline reader and missing rollback negatives;100 pure PASS including frozen8 plus3 factory/body guards. No native execution; legacy actual qualification fixtures remain separate.
 - [ ] OWN.D - Migrate actual launch/stop/cleanup consumers and map old guards to new witnesses; verify focused consumers, no discovery-authority fallback, boundary gate and isolated Django check.
+  - [ ] OWN.D.IDENTITY - Draft read-only creation identity with3 pure guards and its supplemental manifest; implement only after delegated byte freeze. Distinguish creator-returned launcher metadata from live actor challenge evidence.
 - [ ] OWN.E - Freeze exact P2/P3 inputs and collection; run the six probes and one host/non-host qualification packet under the existing cumulative60-minute budget; stop on first unexpected native failure.
 - [ ] OWN.F - Obtain incremental independent signoff, specific historical-incident disposition and human acceptance; compute all applicable manifests from fresh evidence. No implicit publication, migration or whole-parent archive.
 ## Current Execution
@@ -1115,7 +1117,6 @@ ff7899333c8ed8f0717b47fc7c1d6a6e5928db575a15553d2501045f123719da。
 未实施产品代码、启动服务/真实调用、配置凭据或修改用户数据；W1.R和原T12状态不变。
 
 ## BASE-A Intake And Parallel Readiness
-
 2026-11-01用户要求评估并行执行及下一步。本轮完成产物完整性核验和分工评估，不自动勾选业务节点。
 Source of external status: base define-app-scoped-task-run-contract/tasks.md owns BASE-A evidence (46/515).
 Local evidence: manifest SHA 08f081745ce956df13474de15063ec66849aef7a0454b3f0bd8fb4c56ee9bbca,
@@ -1133,7 +1134,6 @@ FZ-01 freeze.json is design-frozen with executionScope BASE-A synthetic only; BA
 next-stage handoff, not a claim that the peer agent has started or that live permissions expanded.
 
 ## Execution Handoff Readiness
-
 2026-11-01用户要求双方分工、依赖及可执行规格/validation明确。
 execution-handoff.md is the single current cross-repo handoff; each repo maintains its own OpenSpec implementation.
 Observed base ledger still explicitly excludes BASE-B nodes. Handoff B-P1..B-P5 are counterpart requirements,

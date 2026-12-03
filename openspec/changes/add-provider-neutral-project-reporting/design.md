@@ -594,6 +594,7 @@ not a backend registration framework.
 | `StopFile(path: Path)` | Existing application protocol endpoint, absolute in the exclusively owned instance directory, absent at launch. Caller supplies the same path in argv. Adapter retains this binding; no PID/state lookup or helper interpreter to write it. No protocol inference from command text. |
 | `LaunchSpec(argv: tuple[str,...], cwd: Path, environment: tuple[tuple[str,str],...], stdio: StdioSpec, stop: StopFile \| None = None)` | Explicit nonempty argv, absolute cwd, caller-bounded complete environment; no ambient merging, shell, flags, startupinfo or adoption. Reject duplicate case-insensitive environment keys and invalid paths before creation. |
 | `scope.launch(spec) -> OwnedRoot` | Atomic Job-list admission before target execution; retain original process handle, not a PID identity lookup. Failure raises `AdmissionError(code, phase, native_error)`; transient handles close. The scope may try another root after a fully failed pre-execution admission. |
+| `root.creation_pid: int` (read-only) | Original creation output, not discovered actor identity or authority. No query/reopen; closed scope rejects access. Needed to distinguish the selected venv redirector from the interpreter actor in exact native membership witnesses. |
 | `root.poll() -> RootObservation` | Read original root handle. |
 | `root.wait(deadline: float) -> RootObservation` | Absolute monotonic deadline; no refreshed timeout. |
 | `RootObservation(state, exit, errors)` | state is `running`, `exited`, `timeout` or `unknown`; exit is `NativeExit(kind, code, signal, manager_result)` only when exited. Windows uses `kind="windows-status"` and the actual unsigned code; no signal reinterpretation. |
@@ -603,7 +604,7 @@ not a backend registration framework.
 | `scope.normal_result(root, *, deadline: float) -> WorkloadResult` | `normal: bool`, `errors: tuple[str,...]`. Require own root exit0, sealed scope, complete zero members, no unknown observation or prior terminal leak verdict, and no abort request. Reject another scope's root. Nonempty exploratory observations while running are not themselves terminal leaks. |
 | `scope.abort(reason, *, deadline) -> AbortResult` | Record `reason`, `requested: bool`, `observed_effect: str`, `cleanup_complete: bool`, `errors`. Terminate only this Job; observe bounded zero membership separately. Never promise a requested exit code. Emergency cleanup permanently prevents normal success; prior leak errors persist. |
 | `scope.close() -> None` | Idempotently invalidate roots, close retained root handles then Job. Not an abort receipt, zero-membership observation or success certificate. After close, methods other than close raise `ScopeStateError("closed")`; launch after seal raises `"sealed"`. |
-| `HostObservationScope.enter(entry_proof) -> HostObservationScope` | Requires opaque, internally minted verified-entry capability bound to this live interpreter; object/dict/PID assertions raise `EntryProofError` before native IO. No launch/abort/seal/conversion methods. |
+| `HostObservationScope.enter(entry_file: Path) -> HostObservationScope` | Path requests library-owned one-shot verification against fixed deployment artifacts; it is not proof or authority. No caller facts/PID/adoption or launch/abort/seal/conversion methods. Supersedes the proof-taking draft below. |
 | `host.snapshot(*, deadline, phase)` / `host.close()` | Same typed observation; close releases local read authority only, never kills self/members. Retain the original admitted interval; closed scopes cannot be re-entered/backdated. |
 
 `ProcessScopeSnapshot(state, member_pids, errors, complete, role, scope_id,
@@ -619,9 +620,10 @@ of stable equal-count membership, or proof that no future process can appear.
 
 #### Proposed one-shot entry correction: OWN-ENTRY-ATOMIC
 
-Status: approved at2026-12-03 23:17 (bd000fd), NOT yet implemented. The frozen proof-taking factory
-above has no defined legitimate issuer. Current positive host admission remains
-fail-closed; passing policy doubles cannot establish this missing bridge.
+Status: approved at2026-12-03 23:17 (bd000fd), implemented byad438c5 with original-frame
+correction4cc6f8a and application wiringb0e8a3e. The earlier proof-taking factory had
+no defined legitimate issuer; the one-shot path factory supersedes it. No actual
+profile is issued and native qualification remains UNQUALIFIED.
 
 Replace only that public factory with
 `HostObservationScope.enter(entry_file: Path) -> HostObservationScope`.

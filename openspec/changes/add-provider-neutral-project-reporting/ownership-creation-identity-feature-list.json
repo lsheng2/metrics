@@ -1,0 +1,14 @@
+{
+  "change": "add-provider-neutral-project-reporting",
+  "features": [{
+    "id": "OWN-CREATION-AUDIT",
+    "behavior": "Creation-returned diagnostic identity never grants control or reopens a closed capability.",
+    "spec": "openspec/specs/owned-workload-capabilities/spec.md",
+    "scenario": "Launcher identity differs from interpreter actor",
+    "acceptance_tests": [
+      "service_lifecycle_engine/tests/test_owned_creation_identity_proposal.py::test_creation_identity_is_diagnostic_not_control_authority[987]",
+      "service_lifecycle_engine/tests/test_owned_creation_identity_proposal.py::test_creation_identity_is_diagnostic_not_control_authority[654]",
+      "service_lifecycle_engine/tests/test_owned_creation_identity_proposal.py::test_closed_root_cannot_reexpose_creation_identity"
+    ]
+  }]
+}
