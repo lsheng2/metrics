@@ -1,11 +1,11 @@
 # Provider-Neutral Project Reporting Execution Plan
 > Do not execute parent summaries as one giant task.
 ## Now / Next / Blockers
-Now: Owner21:56 explicitly directed implementation after presentation of f8979e6. Record approval narrowly for that core subset and start OWN.B1;79 mapped nodes remain pending until implementation. No native execution or qualification implied.
-Next: Implement OWN-DECODE, then OWN-QUERY and OWN-CAP in separate verified commits; preserve frozen assertions. Continue signal design separately without silently expanding control authority.
+Now: OWN.B1 implemented: OWN-DECODE13 PASS after13 missing-module RED; same-module run15 PASS/31 XFAIL, common manifest1/3. Only decoder marker removals; no native execution or new runtime wiring.
+Next: Implement OWN.B2 bounded Job observation and real read-only adapter seams, then OWN-CAP; preserve frozen assertions and original deadlines.
 Blockers: Signal-specific contract/oracle approval before OWN.D signal consumers/P3. BEFORE P2: implementation, audited issued profile/closure pair, frozen inputs and cleanup/gates. Native budget untouched. Historical ownership-risk owner inquiry was unavailable, not consent; its separate gate stays open.
 Assumptions: existing Windows artifacts and main/dev12 remain immutable; Linux/WSL/Docker work is deferred and not blocking. No business deadline/archive-byte rewrite, real-data/provider/model action or publication. One ledger; platform qualification and historical incident disposition remain separate.
-Evidence: session own-a-coordinator-{nonhost,host}.xml:2 PASS/44 XFAIL and14 PASS/67 XFAIL; six native NOTRUN. Exact proposal mapping79/79; compute_done returns1 (0/3 common,0/4 host,0/6 native). Strict OpenSpec, size18, whitespace and post-fetch boundary gate pass (1382 files,62 baseline violations). Full selectors and limits: design.md section7.
+Evidence: session own-b1-decode-{red,green}.xml; isolated runner selects service_lifecycle_engine/tests, strict xfail; compute_done common returns1, OWN-DECODE done and QUERY/CAP open. Earlier host evidence remains unchanged. Docs impact:none for an internal, unconnected decoder; entry remains NOT IMPLEMENTED / NOT QUALIFIED.
 - [x] SUMMARY.RECOVERY - Deadline-bound observation, bounded durable journaling and same-stage recovery are implemented; frozen SUMMARY-1..3 and supplemental cancellation/contract/deadline guards pass in the installed full run. Topic-level attribution and human gates remain separate.
 - [x] SUMMARY.TRUST - System-validated candidates, explicit adoption and deterministic facts remain separate; frozen SUMMARY-4..7 and supplemental replay/interleaving guards pass in the installed full run. This does not certify narrative truth or count as human acceptance.
 
@@ -48,7 +48,7 @@ The design's section7 defines scope, dependencies, examples and stopping rules. 
   - [ ] OWN.A.console - Owner selects targeted BREAK/CTRL_C policy; freeze its exact binding/oracle before signal consumers/P3. No flags, sender paths or frozen assertions changed; does not block separately approved core B/C.
   - [x] OWN.A.approve - Core oracle f8979e6 approved by21:56 implementation direction; separate signal oracle remains outside this approval.
 - [ ] OWN.B - After A core approval, implement one shared capability acceptance ID per commit; verify deterministic authority/unknown/leak negatives before native work.
-  - [ ] OWN.B1 - OWN-DECODE: validate initialized Win32 member bytes; focused13 cases and common manifest.
+  - [x] OWN.B1 - OWN-DECODE: initialized-buffer status, header/count/pointer bounds and unique nonzero IDs;13 PASS after RED, common1/3.
   - [ ] OWN.B2 - OWN-QUERY: bounded complete/unknown observations; focused19 cases and decoder regressions.
   - [ ] OWN.B3 - OWN-CAP: creator-bound facade and adapter, strict authority/lifetime checks; no native qualification claim from deterministic tests.
 - [ ] OWN.C - Implement entry policy, provenance and host seal/final-check in separate IDs; run isolated host checks and compute_done.py against ownership-entry-feature-list.json with fresh strict JUnit.
