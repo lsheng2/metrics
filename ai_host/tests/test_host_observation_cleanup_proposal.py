@@ -13,9 +13,6 @@ from types import SimpleNamespace
 import pytest
 
 
-pytestmark = pytest.mark.xfail(reason="OWN-HOST proposal; read-only scope seam absent")
-
-
 def snapshot(state="complete-empty"):
     members = (100, 101) if state == "complete-nonempty" else (100,)
     return SimpleNamespace(

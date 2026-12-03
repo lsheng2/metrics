@@ -11,7 +11,16 @@ from types import SimpleNamespace
 
 import pytest
 
-from ai_host import exit_inventory, exit_processes, serve_exit, settings
+from ai_host import exit_inventory, serve_exit, settings
+
+
+def observed(children, phase):
+    return SimpleNamespace(
+        state='complete-nonempty' if children else 'complete-empty',
+        complete=True, member_pids=(100, *(child['pid'] for child in children)), errors=(),
+        role='host', scope_id='synthetic-r0-entry', self_pid=100,
+        coverage_start=1.0, observed_from=2.0, observed_through=3.0, phase=phase,
+    )
 
 
 @pytest.fixture
@@ -41,18 +50,23 @@ def resource_boundary(monkeypatch, tmp_path):
     monkeypatch.setattr(threading, 'enumerate', lambda: [threading.main_thread()])
     monkeypatch.setattr(logging, '_handlerList', [])
     monkeypatch.setattr(weakref.finalize, '_registry', {})
-    monkeypatch.setattr(exit_processes, 'living_children', lambda: [])
-    return SimpleNamespace(capture=capture, released=released, module=module)
+    observer = SimpleNamespace(snapshot=lambda **kwargs: observed([], kwargs['phase']))
+    monkeypatch.setattr(exit_inventory, '_host_observer', lambda: observer)
+    monkeypatch.setattr(exit_inventory, '_producer_status', lambda: SimpleNamespace(
+        state='sealed', pending=(), errors=(), startup_error=None,
+    ))
+    monkeypatch.setattr(exit_inventory, '_exit_deadline', lambda: 20.0)
+    return SimpleNamespace(capture=capture, released=released, module=module, observer=observer)
 
 
 @pytest.mark.parametrize('failure', [PermissionError, NotImplementedError])
 def test_unknown_child_inventory_blocks_dependent_callback_but_not_owned_finalizer(
     monkeypatch, tmp_path, resource_boundary, failure,
 ):
-    def denied():
+    def denied(**kwargs):
         raise failure('synthetic observation failure')
 
-    monkeypatch.setattr(exit_processes, 'living_children', denied)
+    monkeypatch.setattr(resource_boundary.observer, 'snapshot', denied)
     temporary = tempfile.TemporaryDirectory(dir=tmp_path)
     owned_path = Path(temporary.name)
     try:
@@ -71,7 +85,8 @@ def test_unknown_child_inventory_blocks_dependent_callback_but_not_owned_finaliz
 def test_complete_observation_gates_callback_on_actual_resources(
     monkeypatch, resource_boundary, children, allowed,
 ):
-    monkeypatch.setattr(exit_processes, 'living_children', lambda: children)
+    monkeypatch.setattr(resource_boundary.observer, 'snapshot',
+                        lambda **kwargs: observed(children, kwargs['phase']))
     inventory = exit_inventory.collect_exit_inventory()
     inventory.cleanup_callbacks()
     assert resource_boundary.released.exists() is allowed
@@ -116,12 +131,13 @@ def test_exit_observes_resources_after_cleanup(
             thread = SimpleNamespace(name='late-worker', ident=101, daemon=False, is_alive=lambda: True)
             monkeypatch.setattr(threading, 'enumerate', lambda: [threading.main_thread(), thread])
         else:
-            def denied():
+            def denied(**kwargs):
                 error_type = PermissionError if late_state == 'unknown' else ValueError
                 raise error_type('synthetic final observation failure')
-            monkeypatch.setattr(exit_processes, 'living_children', denied)
+            monkeypatch.setattr(resource_boundary.observer, 'snapshot', denied)
 
-    monkeypatch.setattr(exit_processes, 'living_children', lambda: children)
+    monkeypatch.setattr(resource_boundary.observer, 'snapshot',
+                        lambda **kwargs: observed(children, kwargs['phase']))
     if phase == 'callback':
         resource_boundary.module.release = create_late_resource
         resource_boundary.capture.callbacks[:] = [
@@ -161,13 +177,13 @@ def test_later_empty_observation_cannot_erase_initial_failure(
 ):
     observations = iter([PermissionError('synthetic initial failure'), []])
 
-    def observe():
+    def observe(**kwargs):
         result = next(observations)
         if isinstance(result, Exception):
             raise result
-        return result
+        return observed(result, kwargs['phase'])
 
-    monkeypatch.setattr(exit_processes, 'living_children', observe)
+    monkeypatch.setattr(resource_boundary.observer, 'snapshot', observe)
     stdout, stderr = exit_streams
     with pytest.raises(ExplicitExit) as stopped:
         serve_exit.explicit_exit(0, stdout, stderr)

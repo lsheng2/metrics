@@ -153,8 +153,46 @@ class ExitInventory:
                     self.errors.append(error_code)
 
 
-def collect_exit_resources():
-    from ai_host.exit_processes import living_children
+def _host_observer():
+    from ai_host.entry_admission import get_admitted_observer
+    return get_admitted_observer()
+
+
+def _producer_status():
+    from ai_host._producer_fence import current_fence
+    return current_fence().snapshot()
+
+
+def _exit_deadline():
+    from ai_host._producer_fence import current_exit_deadline
+    return current_exit_deadline()
+
+
+def _scope_observation(phase):
+    from service_lifecycle_engine import ScopeStateError
+    from ai_host._producer_fence import ProducerStateError
+
+    unknown = {
+        'state': 'unknown', 'complete': False, 'member_pids': (),
+        'role': 'host', 'self_pid': None, 'phase': phase,
+        'errors': ('entry_observer_missing',),
+    }
+    observer = _host_observer()
+    if observer is None:
+        return unknown
+    try:
+        observed = observer.snapshot(deadline=_exit_deadline(), phase=phase)
+    except (OSError, NotImplementedError, ScopeStateError, ProducerStateError) as error:
+        unknown['errors'] = (f'observation_unavailable:{type(error).__name__}',)
+        return unknown
+    return {field: getattr(observed, field) for field in (
+        'state', 'complete', 'member_pids', 'errors', 'role', 'scope_id', 'self_pid',
+        'coverage_start', 'observed_from', 'observed_through', 'phase',
+    )}
+
+
+def collect_exit_resources(*, phase='pre-cleanup'):
+    from ai_host._producer_fence import ProducerStateError
 
     errors = []
     threads = [
@@ -164,14 +202,26 @@ def collect_exit_resources():
     ]
     if threads:
         errors.append('unresolved_thread')
-    children = []
-    try:
-        children = living_children()
-    except (OSError, NotImplementedError):
+    scope = _scope_observation(phase)
+    if (scope['state'] not in {'complete-empty', 'complete-nonempty'}
+            or scope['complete'] is not True or scope['role'] != 'host'
+            or scope['self_pid'] not in scope['member_pids']):
         errors.append('child_inventory_failed')
+    children = [{'pid': pid} for pid in scope['member_pids'] if pid != scope['self_pid']]
     if children:
         errors.append('unresolved_child')
-    return {'threads': threads, 'children': children, 'errors': errors}
+    try:
+        status = _producer_status()
+        producers = {field: getattr(status, field) for field in (
+            'state', 'pending', 'errors', 'startup_error',
+        )}
+    except ProducerStateError:
+        producers = {'state': 'unknown', 'pending': (), 'errors': ('producer_not_registered',),
+                     'startup_error': None}
+    if producers['state'] != 'sealed':
+        errors.append('producer_unsealed')
+    return {'threads': threads, 'children': children, 'scope': scope,
+            'producers': producers, 'errors': errors}
 
 
 def collect_exit_inventory():
@@ -204,6 +254,7 @@ def collect_exit_inventory():
     report = {
         'schema_version': 1, 'event': 'serve_exit_inventory',
         'threads': resources['threads'], 'children': resources['children'], 'handlers': handlers,
+        'scope': resources['scope'], 'producers': resources['producers'],
         'atexit': _callback_rows(
             () if capture is None else tuple(capture.callbacks), HOST_EXIT_CALLBACKS,
             errors, 'atexit', resources_clear=resources_clear, cleanups=callback_cleanups,

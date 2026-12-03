@@ -22,6 +22,11 @@ _admitted_entry: _AdmittedEntry | None = None
 _admission_lock = RLock()
 
 
+def get_admitted_observer() -> HostObservationScope | None:
+    with _admission_lock:
+        return None if _admitted_entry is None else _admitted_entry.observer
+
+
 def admit_current_entry(entry_file: Path) -> HostObservationScope:
     global _admitted_entry
     path = Path(entry_file).resolve()

@@ -44,7 +44,7 @@ def explicit_exit(code, stdout, stderr, *, message=None):
     if inventory is not None:
         inventory.cleanup_finalizers()
     try:
-        final_resources = collect_exit_resources()
+        final_resources = collect_exit_resources(phase='final')
         errors.extend(error for error in final_resources['errors'] if error not in errors)
     except Exception:
         final_resources = {'errors': ['final_resource_inventory_failed']}

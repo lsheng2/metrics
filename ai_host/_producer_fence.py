@@ -1,8 +1,9 @@
 """Evidence of producer shutdown, not a mechanism for stopping producers."""
 
 from dataclasses import dataclass
+import math
 from threading import RLock
-from typing import Literal
+from typing import Callable, Literal
 
 
 @dataclass(frozen=True, slots=True)
@@ -94,3 +95,50 @@ class ProducerFence:
             return ProducerSnapshot(
                 state, pending, tuple(dict.fromkeys(self._errors)), self._startup_error,
             )
+
+
+class ProducerStateError(RuntimeError):
+    pass
+
+
+_active_fence: ProducerFence | None = None
+_deadline_reader: Callable[[], float] | None = None
+_registry_lock = RLock()
+
+
+def begin_command() -> ProducerFence:
+    global _active_fence
+    with _registry_lock:
+        if _active_fence is not None:
+            raise ProducerStateError("Host command already registered")
+        _active_fence = ProducerFence()
+        return _active_fence
+
+
+def current_fence() -> ProducerFence:
+    with _registry_lock:
+        if _active_fence is None:
+            raise ProducerStateError("Host command is not registered")
+        return _active_fence
+
+
+def bind_exit_deadline(reader: Callable[[], float]) -> None:
+    global _deadline_reader
+    with _registry_lock:
+        current_fence()
+        if _deadline_reader is not None:
+            raise ProducerStateError("Host exit budget is already bound")
+        if not callable(reader):
+            raise TypeError("Host exit budget requires a reader")
+        _deadline_reader = reader
+
+
+def current_exit_deadline() -> float:
+    with _registry_lock:
+        if _deadline_reader is None:
+            raise ProducerStateError("Host exit budget is not bound")
+        reader = _deadline_reader
+    value = reader()
+    if type(value) not in (int, float) or not math.isfinite(value):
+        raise ValueError("Host exit budget must be a finite absolute deadline")
+    return float(value)
