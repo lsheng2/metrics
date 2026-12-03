@@ -102,7 +102,7 @@ def test_missing_profile_cannot_be_generated_from_current_facts(monkeypatch, fai
         def unavailable(entry_file):
             error = FileNotFoundError if failure == 'absent' else PermissionError
             raise error('synthetic profile unavailable')
-        monkeypatch.setattr(harness.subject, '_read_entry_profile', unavailable)
+        monkeypatch.setattr(harness.verifier, '_read_entry_profile', unavailable)
     with pytest.raises(harness.subject.EntryAdmissionError) as refused:
         harness.subject.admit_current_entry(ENTRY)
     assert refused.value.code == (
@@ -126,7 +126,7 @@ def test_unreadable_startup_facts_are_not_empty_success(monkeypatch):
     def unreadable(entry_file):
         raise PermissionError('synthetic bootstrap observation denied')
 
-    monkeypatch.setattr(harness.subject, '_read_current_entry_facts', unreadable)
+    monkeypatch.setattr(harness.verifier, '_read_current_entry_facts', unreadable)
     with pytest.raises(harness.subject.EntryAdmissionError) as refused:
         harness.subject.admit_current_entry(ENTRY)
     assert refused.value.code == 'entry_bootstrap_unknown'

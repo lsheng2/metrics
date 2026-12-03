@@ -619,7 +619,7 @@ of stable equal-count membership, or proof that no future process can appear.
 
 #### Proposed one-shot entry correction: OWN-ENTRY-ATOMIC
 
-Status: proposed, NOT approved or implemented. The frozen proof-taking factory
+Status: approved at2026-12-03 23:17 (bd000fd), NOT yet implemented. The frozen proof-taking factory
 above has no defined legitimate issuer. Current positive host admission remains
 fail-closed; passing policy doubles cannot establish this missing bridge.
 
@@ -658,8 +658,8 @@ direct-library late refusal to N6's existing single late child. The N6 spy moves
 to the actual native boundary. No additional process, seventh probe, deadline,
 launcher, fallback, Linux support or execution permission is proposed.
 
-One amendment approval is required before applying that patch or implementing
-this public correction. Then implement one deterministic entry-gate milestone,
+The owner approved the exact amendment and this public correction. Implement
+one deterministic entry-gate milestone,
 wire the approved host consumers, and retain the separate issuance/native gates.
 Docs impact: API/operations/architecture; current runtime docs remain unchanged
 because no positive entry implementation or profile has been delivered.
@@ -690,7 +690,11 @@ Further native work is stopped. The coordinator collected exactly24 safe nodes
 and reran only15 fake-kernel correction guards plus9 pending entry drafts:
 15 PASS/9 XFAIL. This separates fresh deterministic proof from the incident;
 it does not retroactively authorize the extra tests or certify no other impact.
-Owner disposition is pending and independent of the historical eight objects.
+At23:17 the owner delegated further technical decisions. The coordinator accepts
+the recorded uncertainty for continued isolated work, without asserting absence
+of impact, reclassifying old events or authorizing discovery-based cleanup.
+Exact selector collection and unchanged ownership/input gates are prerequisites
+to further execution; the historical eight objects remain separately recorded.
 
 #### Private deterministic IO contracts
 

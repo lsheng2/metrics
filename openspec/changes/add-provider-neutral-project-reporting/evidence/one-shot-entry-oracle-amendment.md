@@ -1,11 +1,11 @@
 # Proposed one-shot entry oracle amendment
 
-Not approved or applied. The first two file changes move the original32 IO seams
+Approved by the owner at2026-12-03 23:17 (bd000fd); applied exactly. The first two file changes move the original32 IO seams
 to their final verifier owner without changing business assertions or node ids.
 The N6 changes retain every existing assertion and add direct-library refusal in
 the SAME late child: no extra process, probe, deadline or native execution marker.
 The native-attempt spy moves to the actual native boundary, not the facade call.
-This patch requires explicit approval; the original files remain unchanged.
+No native body has been executed by applying this patch.
 
 ```diff
 *** Begin Patch

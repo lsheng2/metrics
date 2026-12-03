@@ -59,10 +59,12 @@ def late_child(directory, deadline):
     import django.core.handlers.wsgi
     import ai_host.state
     from ai_host import entry_admission
+    from service_lifecycle_engine import EntryProofError, HostObservationScope
+    from service_lifecycle_engine import _host_entry as verifier
     import os
 
-    profile = entry_admission._read_entry_profile(ENTRY)
-    facts = entry_admission._read_current_entry_facts(ENTRY)
+    profile = verifier._read_entry_profile(ENTRY)
+    facts = verifier._read_current_entry_facts(ENTRY)
     assert facts["phase"] == "application"
     assert facts["entry_file"] == facts["original_entry_file"] == str(ENTRY)
     assert facts["entry_sha256"] == profile["entry_files"][str(ENTRY)]
@@ -78,7 +80,7 @@ def late_child(directory, deadline):
     assert facts["python_version"] == profile["python_version"]
     assert entry_admission._admitted_entry is None
     attempts = []
-    original_enter = entry_admission._enter_host_observer
+    original_enter = verifier._enter_host_observer
 
     def witnessed_enter(verified):
         # Transparent attempted-native-call spy, not an admission replacement.
@@ -87,8 +89,15 @@ def late_child(directory, deadline):
         attempts.append(True)
         return original_enter(verified)
 
-    entry_admission._enter_host_observer = witnessed_enter
+    verifier._enter_host_observer = witnessed_enter
     try:
+        try:
+            HostObservationScope.enter(ENTRY)
+        except EntryProofError as error:
+            library_code = error.code
+        else:
+            raise AssertionError("late direct-library entry was admitted")
+        assert library_code == "entry_not_fresh"
         try:
             entry_admission.admit_current_entry(ENTRY)
         except entry_admission.EntryAdmissionError as error:
@@ -96,11 +105,12 @@ def late_child(directory, deadline):
         else:
             raise AssertionError("late child was admitted")
     finally:
-        entry_admission._enter_host_observer = original_enter
+        verifier._enter_host_observer = original_enter
     assert code == "entry_not_fresh"
     assert attempts == [] and entry_admission._admitted_entry is None
     publish(directory, "late-refusal", {
         "pid": os.getpid(), "code": code, "phase": facts["phase"],
+        "direct_library_code": library_code,
         "entry_listed_and_matching": True, "native_admission_attempts": len(attempts),
         "admitted_entry_absent": entry_admission._admitted_entry is None,
     })

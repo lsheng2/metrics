@@ -70,6 +70,7 @@ def test_n6_late_child_refusal_cannot_backdate_parent_final_observation(tmp_path
         refusal = read(tmp_path / "late-refusal", deadline)
         returned = read(tmp_path / "finalizer-return", deadline)
         assert refusal["code"] == "entry_not_fresh" and refusal["phase"] == "application"
+        assert refusal["direct_library_code"] == "entry_not_fresh"
         assert refusal["entry_listed_and_matching"] is True
         assert refusal["native_admission_attempts"] == 0 and refusal["admitted_entry_absent"]
         assert returned["child_pid"] == refusal["pid"]

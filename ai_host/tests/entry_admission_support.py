@@ -49,6 +49,7 @@ def wire_admission(monkeypatch):
         if hasattr(os, name):
             monkeypatch.setattr(os, name, forbidden_process_action)
     subject = import_module('ai_host.entry_admission')
+    verifier = import_module('service_lifecycle_engine._host_entry')
     profile, facts = deepcopy(PROFILE), deepcopy(FACTS)
     events = []
     observer = object()
@@ -66,9 +67,10 @@ def wire_admission(monkeypatch):
         return observer
 
     monkeypatch.setattr(subject, '_admitted_entry', None)
-    monkeypatch.setattr(subject, '_read_entry_profile', read_profile)
-    monkeypatch.setattr(subject, '_read_current_entry_facts', read_facts)
-    monkeypatch.setattr(subject, '_enter_host_observer', enter_observer)
+    monkeypatch.setattr(verifier, '_admission_state', 'new')
+    monkeypatch.setattr(verifier, '_read_entry_profile', read_profile)
+    monkeypatch.setattr(verifier, '_read_current_entry_facts', read_facts)
+    monkeypatch.setattr(verifier, '_enter_host_observer', enter_observer)
     return SimpleNamespace(
-        subject=subject, profile=profile, facts=facts, events=events, observer=observer,
+        subject=subject, verifier=verifier, profile=profile, facts=facts, events=events, observer=observer,
     )
