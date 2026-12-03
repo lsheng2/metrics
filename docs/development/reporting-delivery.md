@@ -835,11 +835,11 @@ The signed absolute deadlines and watchdog remain in the Windows validation
 matrix and passed the accepted native functional qualification at ff09d6f.
 
 Normal and failed exits emit `serve_exit_inventory` before explicit database
-and logging cleanup, then `serve_exit_cleanup` and the final status line.
-Unknown callbacks/resources or failed cleanup produce exit 3, overriding a
+and logging cleanup; `serve_exit_cleanup` includes resource observation after callbacks and finalizers, followed by the final status line.
+Failed resource queries block dependent callbacks, not independently owned finalizers. Late resources, failed final observation or other cleanup errors produce exit 3, overriding a
 startup/runtime exit 1; clean exit is 0 and a second stop signal is 130.
 The original startup failure code is retained and printed even when cleanup
-also fails, so a startup timeout is not hidden behind the exit3 diagnostic.
+also fails, so a startup timeout is not hidden behind the exit3 diagnostic. Later empty observations never erase earlier errors; this is not proof of kernel ownership.
 Do not bypass an inventory failure with a compatibility launcher.
 Static auto-refresh is disabled; restart `serve` after changing static files.
 Non-loopback binding is refused when anonymous approvals are enabled;

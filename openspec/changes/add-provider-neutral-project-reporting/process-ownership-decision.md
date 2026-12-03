@@ -1,7 +1,7 @@
 # Process Ownership Decision Card
 
-Status: Windows-first revision of `6014f0a`, following the owner's latest
-direction. Public contract and executable acceptance are not frozen.
+Status: Owner authorized execution of the Windows-first `f07024e` design and
+bounded packet on 2026-12-03 at 18:23. New executable acceptance is not frozen.
 Windows is the selected implementation/qualification target, not yet qualified.
 Linux is DEFERRED and is not an execution prerequisite. This is not a runtime receipt.
 Execution state remains exclusively in `tasks.md`.
@@ -21,10 +21,10 @@ Accept the following findings:
    proves the initial creation relationship.
 2. The v3 supervisor admits that inferred relationship as control authority.
    It must not be repaired with another PID check or an AccessDenied exception.
-3. `collect_exit_inventory` leaves `children=[]` after an observation error;
+3. Before the R0 repair, `collect_exit_inventory` left `children=[]` after an observation error;
    `resources_clear` can then enable required callbacks. The retained error
    prevents final success, but does not prevent unsafe intermediate cleanup.
-4. `explicit_exit` has no post-callback/finalizer resource check.
+4. Before the R0 repair, `explicit_exit` had no post-callback/finalizer resource check.
 5. This is a Dashboard host/qualification boundary, not a reason to redesign AIB.
 6. Public Windows class names, `creationflags`, `startupinfo` and a requested
    native abort exit code leak adapter semantics. They do not form a neutral
@@ -46,6 +46,22 @@ Qualify two parts of the recommendation:
   `seal` means existing application producers have stopped and the launch owner
   rejects further launches; it is not a new operating-system guarantee.
   The final query must occur after cleanup, not merely after calling `seal`.
+
+### Independent R0 cleanup repair
+
+Restore the existing cleanup contract before the new ownership API work:
+failed child observation blocks resource-dependent callbacks, but independently
+owned finalizers still run. A shared resource reader runs again after callbacks,
+database/logging cleanup and finalizers; late resources or failed final observation
+force exit 3. An empty later observation cannot erase the original failure.
+The observer remains read-only and still uses the existing unqualified discovery
+backend. This repair is not kernel ownership, producer seal or Windows qualification.
+New supplemental tests are in `ai_host/tests/test_exit_cleanup_resource_gates.py`;
+no frozen SUMMARY/embedding/AIB assertion changes. The first red run had eight
+expected failures and three passes; focused final checks have 26 passes, including
+14 cleanup guards and 12 existing discovery guards. Evidence is local under
+`C:\Users\lsheng2\.copilot\session-state\b61db720-d372-472f-aafe-8560db8fe177\files\windows-p0-1823`.
+No native child workload or qualification budget was consumed by these pure checks.
 
 ## Selected design
 
@@ -236,10 +252,10 @@ Two distinct invalid implementations must fail: graph-based authorization with
 same-handle checking (OWN-01/03), and root-exit-only success (OWN-04/05).
 Unknown-to-empty cleanup must independently fail OWN-02/10/11.
 
-## Milestones, gates and proposed new budget
+## Milestones, gates and approved execution budget
 
-P0: approve the neutral contract, Windows entry/public-edge decisions and the
-bounded Windows packet below; freeze executable shared/Windows OWN-01..14
+P0: the owner approved the neutral design, Windows entry/public-edge decisions and
+bounded Windows packet below; still freeze executable shared/Windows OWN-01..14
 with the acceptance owner before implementation. No Linux prerequisite.
 
 M1: common capability/verdict, Windows Job adapter, pure negatives and new
@@ -252,7 +268,7 @@ The selected interpreter remains the isolated CPython3.13.10/private-runtime
 environment recorded in the validation policy. No interpreter/package change.
 Linux budget is NOT ALLOCATED and no native work is scheduled on Linux.
 
-### Selected Windows budget (unchanged proposal, approval pending)
+### Selected Windows budget (owner approved 2026-12-03 18:23)
 
 Windows P2: at most six top-level synthetic probes, each 20 seconds plus 5 seconds
 owned cleanup, total at most 3 minutes. Freeze these launch shapes before run:
@@ -278,10 +294,10 @@ case counts. Do not claim the union is 64 until collection proves it.
 Reuse diagnostics46 and AIB121/44 only with an explicit unchanged-dependency
 argument. Shared ownership changes invalidate previous resource guarantees.
 
-Proposed Windows P2+P3 window: at most 60 minutes of accumulated native execution and
+Approved Windows P2+P3 window: at most 60 minutes of accumulated native execution and
 owned cleanup, with one monotonic receipt accounting for both phases. No reset
 between jobs, no extra reruns, no full1100/1282 sweep.
-The proposed new 2700-second combined job ceiling requires explicit approval;
+The new 2700-second combined job ceiling is covered by this execution approval;
 the original failed packet is not reopened. Business deadlines, 10-second reads,
 host watchdogs and all frozen performance assertions remain unchanged.
 

@@ -5,7 +5,7 @@ import os
 
 def explicit_exit(code, stdout, stderr, *, message=None):
     from django.db import connections
-    from ai_host.exit_inventory import collect_exit_inventory
+    from ai_host.exit_inventory import collect_exit_inventory, collect_exit_resources
 
     primary_message = message
     inventory = None
@@ -43,10 +43,17 @@ def explicit_exit(code, stdout, stderr, *, message=None):
         errors.append('logging_shutdown_failed')
     if inventory is not None:
         inventory.cleanup_finalizers()
+    try:
+        final_resources = collect_exit_resources()
+        errors.extend(error for error in final_resources['errors'] if error not in errors)
+    except Exception:
+        final_resources = {'errors': ['final_resource_inventory_failed']}
+        errors.append('final_resource_inventory_failed')
     stdout.write(json.dumps({
         'schema_version': 1, 'event': 'serve_exit_cleanup',
         'errors': errors,
         'finalizers': report.get('finalizers', []),
+        'final_resources': final_resources,
     }, separators=(',', ':')))
     if errors:
         code = 3

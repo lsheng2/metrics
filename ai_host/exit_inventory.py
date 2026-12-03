@@ -153,21 +153,10 @@ class ExitInventory:
                     self.errors.append(error_code)
 
 
-def collect_exit_inventory():
-    from ai_host.settings import HOST_EXIT_CALLBACKS, HOST_EXIT_FINALIZERS, HOST_EXIT_LOG_HANDLERS
-    import logging
+def collect_exit_resources():
     from ai_host.exit_processes import living_children
 
     errors = []
-    capture = get_exit_capture()
-    if capture is None:
-        errors.append('exit_capture_missing')
-    elif (capture.preexisting_callbacks or capture.preexisting_thread_callbacks
-          or atexit.register is not capture.register or atexit.unregister is not capture.unregister
-          or threading._register_atexit is not capture.register_thread
-          or atexit._ncallbacks() != capture.registration_count
-          or len(threading._threading_atexits) != len(capture.thread_callbacks)):
-        errors.append('exit_capture_incomplete')
     threads = [
         {'name': thread.name, 'ident': thread.ident}
         for thread in threading.enumerate()
@@ -182,6 +171,25 @@ def collect_exit_inventory():
         errors.append('child_inventory_failed')
     if children:
         errors.append('unresolved_child')
+    return {'threads': threads, 'children': children, 'errors': errors}
+
+
+def collect_exit_inventory():
+    from ai_host.settings import HOST_EXIT_CALLBACKS, HOST_EXIT_FINALIZERS, HOST_EXIT_LOG_HANDLERS
+    import logging
+
+    errors = []
+    capture = get_exit_capture()
+    if capture is None:
+        errors.append('exit_capture_missing')
+    elif (capture.preexisting_callbacks or capture.preexisting_thread_callbacks
+          or atexit.register is not capture.register or atexit.unregister is not capture.unregister
+          or threading._register_atexit is not capture.register_thread
+          or atexit._ncallbacks() != capture.registration_count
+          or len(threading._threading_atexits) != len(capture.thread_callbacks)):
+        errors.append('exit_capture_incomplete')
+    resources = collect_exit_resources()
+    errors.extend(resources['errors'])
     handlers = []
     for reference in tuple(logging._handlerList):
         handler = reference()
@@ -191,11 +199,11 @@ def collect_exit_inventory():
         handlers.append({'class': _identity(type(handler)), 'cleanup': 'logging.shutdown' if allowed else 'unknown'})
         if not allowed:
             errors.append('unknown_log_handler')
-    resources_clear = not threads and not children
+    resources_clear = not resources['errors']
     callback_cleanups, finalizer_cleanups = [], []
     report = {
         'schema_version': 1, 'event': 'serve_exit_inventory',
-        'threads': threads, 'children': children, 'handlers': handlers,
+        'threads': resources['threads'], 'children': resources['children'], 'handlers': handlers,
         'atexit': _callback_rows(
             () if capture is None else tuple(capture.callbacks), HOST_EXIT_CALLBACKS,
             errors, 'atexit', resources_clear=resources_clear, cleanups=callback_cleanups,
