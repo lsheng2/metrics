@@ -17,6 +17,14 @@ def prepare():
 
     marker = Path(sys.argv[4])
     phase, trigger = sys.argv[5:7]
+    original_wait = Command._wait_for_stop
+
+    def ready_wait(command, *args, **kwargs):
+        import json
+        print(json.dumps({"event": "signal_host_ready"}), flush=True)
+        return original_wait(command, *args, **kwargs)
+
+    Command._wait_for_stop = ready_wait
 
     def hold(*args, **kwargs):
         marker.write_text(phase, encoding='utf-8')
@@ -47,14 +55,14 @@ def prepare():
             return original_run(command, listener, {**options, 'lifetime_seconds': 4.0})
 
         Command._run_bound_server = lifetime_run
-    elif trigger in {'SIGINT', 'SIGTERM'}:
+    elif trigger == 'SIGTERM':
         def signal_when_requested():
             while not marker.with_suffix('.signal').exists():
                 time.sleep(0.02)
             signal.raise_signal(getattr(signal, trigger))
 
         threading.Thread(target=signal_when_requested, name='test-first-signal', daemon=True).start()
-    elif trigger not in {'stop-file', 'CTRL_BREAK_EVENT'}:
+    elif trigger not in {'stop-file', 'SIGINT', 'CTRL_BREAK_EVENT'}:
         raise ValueError('Unknown native signal test trigger')
 
 

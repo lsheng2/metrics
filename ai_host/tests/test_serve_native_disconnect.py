@@ -49,7 +49,7 @@ def wait_for_settled_disconnect(host, baseline, closed_at, cycle):
     raise AssertionError(f"disconnect {cycle['index']} did not settle within heartbeat + 1s")
 
 
-def test_real_serve_repeated_stream_disconnects_release_runtime_slots_and_exit_cleanly(tmp_path):
+def test_real_serve_repeated_stream_disconnects_release_runtime_slots_and_exit_cleanly(tmp_path, owned_control_session):
     proof = tmp_path / "disconnects.json"
     receipt = {
         "schema_version": 1,
@@ -60,7 +60,7 @@ def test_real_serve_repeated_stream_disconnects_release_runtime_slots_and_exit_c
         "cycles": [],
     }
     try:
-        with native_stream_host(tmp_path, trigger="stop-file") as host:
+        with native_stream_host(tmp_path, control=owned_control_session, trigger="stop-file") as host:
             baseline = host.snapshot()
             ready = next(row for row in host.records() if row.get("event") == "stream_host_ready")
             write_receipt(
@@ -140,10 +140,10 @@ def test_real_serve_repeated_stream_disconnects_release_runtime_slots_and_exit_c
                 raise
     except BaseException as error:
         receipt.setdefault("error", repr(error))
-        if (tmp_path / "process.json").exists():
-            receipt["process"] = json.loads((tmp_path / "process.json").read_text(encoding="utf-8"))
+        if (tmp_path / "owned-process.json").exists():
+            receipt["process"] = json.loads((tmp_path / "owned-process.json").read_text(encoding="utf-8"))
         if proof.exists():
             write_receipt(proof, receipt)
         raise
-    receipt["process"] = json.loads((tmp_path / "process.json").read_text(encoding="utf-8"))
+    receipt["process"] = json.loads((tmp_path / "owned-process.json").read_text(encoding="utf-8"))
     write_receipt(proof, receipt)

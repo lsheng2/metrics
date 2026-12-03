@@ -79,6 +79,36 @@ exact scripts and audited startup closure; production profiles exclude test entr
 Passing the pure ordering/dispatch guards does not issue either profile or qualify
 the existing native launchers.
 
+The signal, stream and disconnect fixtures now share one session-scoped
+`owned_control_session` in the actual pytest actor. Its acquisition receipt records
+that actor PID and emits `owned_control_session_ready` to redirected stdout.
+Qualification must preserve that output (use `-s`) and run all ordinary process
+consumers first. Collection does not acquire a console. Acquisition refusal stops
+the packet without retry; the external original-Job supervisor remains the recovery
+owner if acquisition fails without returning a usable capability.
+
+`owned_console_host` launches through that session and retains the original
+WorkloadScope/OwnedRoot. It requires an explicit expected exit and complete-empty
+Job; normal exit0 additionally requires `normal_result`. Expected forced exit130
+is separate evidence, not normal success. Root exit time and lineage-empty time
+are recorded separately: signal cases retain root10s/1s assertions and their
+original trigger+10s descendant deadline; streams retain root10s and check the
+whole Job within two seconds after root observation. Only complete-known nonempty
+snapshots are polled; unknown fails immediately and never renews the bound.
+Each lineage is released before closing
+its scope. Failure aborts only that Job, ends the session and retains all primary,
+cleanup and receipt errors. Failure cleanup has one three-second ceiling; it does
+not retry graceful stop or extend any business deadline.
+
+SIGINT fixtures now send real CTRL_C through this capability, not an actor-side
+`raise_signal` thread. BREAK targets the creation group; the final forced-exit
+witness sends CTRL_C. SIGTERM retains its explicitly local test-marker semantics,
+not a claim of a native Windows SIGTERM event. Host handler-readiness JSON plus HTTP
+readiness precede `mark_ready`; HTTP success alone cannot authorize delivery.
+`owned-process.json` records original-root exit, complete Job observation and
+control receipts instead of PID-discovered descendant lists. These are audit
+records, never inputs for reacquiring control.
+
 Only after verifying the actual host handler/readiness protocol may the caller
 use `mark_ready(root)`. It records the caller's completion, not native proof
 manufactured by the library. Redirector creation identity and Python actor
@@ -106,8 +136,8 @@ A failed cleanup is not permission to close the Job first and pretend that its
 now-unobservable members are absent. Recovery uses the retained Job capability,
 never a scanned or reopened PID; console cleanup does not close the borrowed scope.
 
-Actual launcher/fixture migration, native signals,
-P2/P3 and historical-risk gates remain open. No profile is issued, and existing
+The external supervisor and exact P2/P3 ordering/profile inputs remain unfinished.
+Native signals, P2/P3 and historical-risk gates remain open. No profile is issued, and existing
 native host evidence is unchanged. These pure witnesses are not bootstrap or
 native qualification, deployment approval or permission to restart services.
 

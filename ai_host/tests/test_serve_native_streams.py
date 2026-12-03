@@ -46,11 +46,11 @@ def write_proof(root, proof_id, host, exited_at, observations, **extra):
 
 
 @pytest.mark.parametrize("trigger", TRIGGERS)
-def test_real_chat_streams_preserve_identity_and_terminate_before_normal_exit(tmp_path, trigger):
+def test_real_chat_streams_preserve_identity_and_terminate_before_normal_exit(tmp_path, trigger, owned_control_session):
     replies = [HeldReply(), HeldReply()]
     with scripted_model_endpoint(replies) as model:
         try:
-            with native_stream_host(tmp_path, endpoint=model.model.base_url, trigger=trigger) as host:
+            with native_stream_host(tmp_path, control=owned_control_session, endpoint=model.model.base_url, trigger=trigger) as host:
                 before = host.snapshot()
                 assert before["limits"] == {"heartbeat": 2, "streams": 4, "requests": 4, "terminal_grace": 2}
                 readers, streams, identities = [], [], []
@@ -95,8 +95,8 @@ def test_real_chat_streams_preserve_identity_and_terminate_before_normal_exit(tm
 
 
 @pytest.mark.parametrize("trigger", TRIGGERS)
-def test_controlled_active_idle_and_slow_stream_flush_before_normal_exit(tmp_path, trigger):
-    with native_stream_host(tmp_path, trigger=trigger) as host:
+def test_controlled_active_idle_and_slow_stream_flush_before_normal_exit(tmp_path, trigger, owned_control_session):
+    with native_stream_host(tmp_path, control=owned_control_session, trigger=trigger) as host:
         streams, readers = [], []
         try:
             for kind in ("active", "idle", "backlog"):
@@ -131,8 +131,8 @@ def test_controlled_active_idle_and_slow_stream_flush_before_normal_exit(tmp_pat
 
 
 @pytest.mark.parametrize("trigger", ["stop-file", "CTRL_BREAK_EVENT"])
-def test_non_reader_cannot_block_bounded_normal_exit(tmp_path, trigger):
-    with native_stream_host(tmp_path, trigger=trigger) as host:
+def test_non_reader_cannot_block_bounded_normal_exit(tmp_path, trigger, owned_control_session):
+    with native_stream_host(tmp_path, control=owned_control_session, trigger=trigger) as host:
         stream = host.stream(STREAM_ROOT + "backlog")
         try:
             until(lambda: host.snapshot()["counts"].get("backlog_blocks") == 512, timeout=5)

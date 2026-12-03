@@ -63,7 +63,7 @@ def prepare():
             "stream_host_ready", deadline=deadline,
             threads=probe.server.adj.threads,
         )
-        if trigger in {"SIGINT", "SIGTERM"}:
+        if trigger == "SIGTERM":
             def on_trigger():
                 marker = Path(sys.argv[1]) / "signal"
                 while not marker.exists() and not stop_event.is_set():

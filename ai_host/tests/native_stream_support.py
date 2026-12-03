@@ -1,39 +1,30 @@
-from contextlib import contextmanager, ExitStack
+from contextlib import contextmanager
 from http.client import HTTPConnection, HTTPException
 import json
+import os
 from pathlib import Path
 import socket
-import subprocess
 import sys
 import threading
 import time
 
-from ai_host.exit_processes import living_children
 from ai_host.tests.conformance_server import MetricsConformanceStream
 from ai_host.tests.conformance_runtime_probe import Events
-from ai_host.tests.test_serve_native_signal import send_native_break
-from service_lifecycle_engine.process_exit import observe_process_exit
+from ai_host.tests.owned_console_host import owned_console_host, read_events
+from service_lifecycle_engine import LaunchSpec, StdioSpec, StopFile
 
 
 ROOT = Path(__file__).resolve().parents[2]
 
 
 class NativeHost:
-    def __init__(self, root, process, port, log_path, stop, trigger):
-        self.root, self.process, self.port = root, process, port
+    def __init__(self, root, owned, port, log_path, stop, trigger):
+        self.root, self.owned, self.port = root, owned, port
         self.log_path, self.stop_file, self.trigger = log_path, stop, trigger
         self.triggered_at = None
 
     def records(self):
-        result = []
-        for line in self.log_path.read_text(encoding="utf-8", errors="replace").splitlines():
-            try:
-                value = json.loads(line)
-            except ValueError:
-                continue
-            if isinstance(value, dict):
-                result.append(value)
-        return result
+        return read_events(self.log_path)
 
     def request(self, method, path, payload=None):
         connection = HTTPConnection("127.0.0.1", self.port, timeout=3)
@@ -67,9 +58,11 @@ class NativeHost:
         self.triggered_at = time.monotonic()
         if self.trigger == "stop-file":
             self.stop_file.touch()
-        elif self.trigger == "CTRL_BREAK_EVENT":
-            self.triggered_at = send_native_break(self.process)["sent_at"]
-        elif self.trigger in {"SIGINT", "SIGTERM"}:
+        elif self.trigger in {"SIGINT", "CTRL_BREAK_EVENT"}:
+            self.triggered_at = self.owned.send(
+                "interrupt" if self.trigger == "SIGINT" else "break", deadline=time.monotonic() + 4,
+            ).sent_at
+        elif self.trigger == "SIGTERM":
             (self.root / "signal").touch()
         elif self.trigger == "lifetime":
             ready = next(row for row in self.records() if row.get("event") == "stream_host_ready")
@@ -81,68 +74,45 @@ class NativeHost:
 
     def wait_stopped(self):
         assert self.triggered_at is not None
-        remaining = self.triggered_at + 10 - time.monotonic()
-        code = self.process.wait(timeout=max(0.1, remaining))
-        exited_at = time.monotonic()
+        code = self.owned.wait_exit(expected_code=0, deadline=self.triggered_at + 10)
+        exited_at = self.owned.exited_at
         assert code == 0, self.log_path.read_text(encoding="utf-8", errors="replace")
         assert exited_at - self.triggered_at <= 10
+        self.owned.wait_empty(deadline=exited_at + 2)
         return exited_at
 
 
 @contextmanager
-def native_stream_host(root, *, endpoint="-", trigger="stop-file"):
+def native_stream_host(root, *, control, endpoint="-", trigger="stop-file"):
     with socket.socket() as listener:
         listener.bind(("127.0.0.1", 0))
         port = listener.getsockname()[1]
     stop, log_path = root / "stop", root / "serve.log"
-    startup = subprocess.STARTUPINFO()
-    startup.dwFlags |= subprocess.STARTF_USESHOWWINDOW
-    startup.wShowWindow = subprocess.SW_HIDE
-    command = [
+    command = (
         sys.executable, "-I", str(ROOT / "ai_host/tests/serve_stream_entry.py"),
         str(root), str(port), str(stop), endpoint, trigger,
-    ]
-    with log_path.open("wb") as log, ExitStack() as observations:
-        process = subprocess.Popen(
-            command, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, startupinfo=startup,
-            creationflags=subprocess.CREATE_NEW_CONSOLE | subprocess.CREATE_NEW_PROCESS_GROUP,
-        )
-        host = NativeHost(root, process, port, log_path, stop, trigger)
-        forced = False
-        try:
-            deadline = time.monotonic() + 40
-            while True:
-                assert process.poll() is None, log_path.read_text(encoding="utf-8", errors="replace")
-                try:
-                    host.request("GET", "/ai/api/apps")
+    )
+    spec = LaunchSpec(
+        command, ROOT,
+        tuple((key, value) for key, value in os.environ.items()
+              if key.upper() in {"SYSTEMROOT", "WINDIR", "TEMP", "TMP"}),
+        StdioSpec(stdout=log_path, stderr="stdout"), StopFile(stop),
+    )
+    with owned_console_host(control, spec, artifacts=root) as owned:
+        host = NativeHost(root, owned, port, log_path, stop, trigger)
+        deadline = time.monotonic() + 40
+        while True:
+            assert owned.root.poll().state == "running", log_path.read_text(encoding="utf-8", errors="replace")
+            try:
+                host.request("GET", "/ai/api/apps")
+                if any(row.get("event") == "stream_host_ready" for row in host.records()):
                     break
-                except (OSError, HTTPException):
-                    assert time.monotonic() < deadline
-                    time.sleep(0.05)
-            inventory, family = living_children(root_pid=process.pid), {process.pid}
-            for _ in inventory:
-                family.update(row["pid"] for row in inventory if row["parent_pid"] in family)
-            descendants = [row for row in inventory if row["pid"] in family - {process.pid}]
-            exits = {row["pid"]: observations.enter_context(observe_process_exit(row["pid"])) for row in descendants}
-            assert all(item.wait is not None for item in exits.values())
-            yield host
-        finally:
-            if process.poll() is None:
-                stop.touch()
-                try:
-                    process.wait(timeout=12)
-                except subprocess.TimeoutExpired:
-                    forced = True
-                    process.kill()
-                    process.wait(timeout=3)
-            for observer in locals().get("exits", {}).values():
-                assert observer.wait(2), "Owned descendant survived host"
-            (root / "process.json").write_text(json.dumps({
-                "argv": command, "pid": process.pid, "port": port, "returncode": process.returncode,
-                "forced_cleanup": forced, "descendants": locals().get("descendants", []),
-                "descendant_exit_codes": {pid: item() for pid, item in locals().get("exits", {}).items()},
-            }, indent=2), encoding="utf-8")
-        assert not forced and process.returncode == 0, log_path.read_text(encoding="utf-8", errors="replace")
+            except (OSError, HTTPException):
+                pass
+            assert time.monotonic() < deadline
+            time.sleep(0.05)
+        owned.mark_ready()
+        yield host
     with socket.socket() as probe:
         probe.settimeout(1)
         assert probe.connect_ex(("127.0.0.1", port)) != 0
