@@ -210,6 +210,11 @@ class Command(BaseCommand):
                         requests=None if app is None else app.requests,
                         drain_timeout_seconds=options.get('drain_timeout_seconds', 0),
                     )
+                    if server_errors:
+                        from dataclasses import replace
+                        outcome = replace(
+                            outcome, exit_code=3, cleanup_errors=outcome.cleanup_errors + tuple(server_errors),
+                        )
                     fence.resources_stopped(outcome)
                     self._write_stop_event(outcome.project_result)
                     if outcome.drain_completed is not None:
@@ -222,11 +227,6 @@ class Command(BaseCommand):
                         installed_project_runtime = False
                     detach(handle)
             outcome = self._with_runtime_stop_result(outcome, handle.stop_result)
-            if server_errors:
-                from dataclasses import replace
-                outcome = replace(
-                    outcome, exit_code=3, cleanup_errors=outcome.cleanup_errors + tuple(server_errors),
-                )
             record_stop(outcome)
             return outcome.exit_code or (1 if runtime_failure is not None else 0)
         except BaseException as error:
