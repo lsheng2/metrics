@@ -29,6 +29,8 @@ class Command(BaseCommand):
                             help='Wait up to 600 seconds for fenced maintenance drain on stop; 0 uses normal stop.')
 
     def handle(self, *args, **options):
+        from ai_host._producer_fence import begin_command
+        fence = begin_command()
         self._stop_event = threading.Event()
         self._startup_failure_code = None
         self._install_signal_handlers(self._stop_event)
@@ -38,24 +40,30 @@ class Command(BaseCommand):
             options['lifetime_seconds'] = self._lifetime(options.get('lifetime_seconds'))
             options['drain_timeout_seconds'] = self._drain_timeout(options.get('drain_timeout_seconds', 0))
         except ValueError:
+            fence.startup_failed('configuration_invalid', rollback_result=None)
             self._exit(1, message='serve startup failed (configuration_invalid).')
             return
         try:
             listener = self._bind_listener(options['host'], options['port'])
         except OSError:
+            fence.startup_failed('bind_failed', rollback_result=None)
             self._exit(1, message='serve bind failed.')
             return
         except CommandError:
+            fence.startup_failed('configuration_invalid', rollback_result=None)
             self._exit(1, message='serve startup failed (configuration_invalid).')
             return
         try:
             code = self._run_bound_server(listener, options)
         except SystemCheckError:
             listener.close()
+            fence.startup_failed('system_check_failed', rollback_result=None)
             self._exit(1, message='serve startup failed (system_check_failed).')
             return
         except Exception as error:
             listener.close()
+            if fence.snapshot().startup_error is None:
+                fence.startup_failed(self._error_code(error), rollback_result=None)
             self._exit(
                 3 if isinstance(error, LocalRuntimeCleanupError) else 1,
                 message=f'serve startup failed ({self._startup_failure_code or self._error_code(error)}).',
@@ -89,6 +97,8 @@ class Command(BaseCommand):
             raise
 
     def _run_bound_server(self, listener, options):
+        from ai_host._producer_fence import RuntimeProducerContext, current_fence
+        fence = current_fence()
         from ai_host.state import begin_start
         begin_start()
         self.check()
@@ -124,6 +134,7 @@ class Command(BaseCommand):
         host = MetricsHost()
         host.config.state_dir.mkdir(parents=True, exist_ok=True)
         max_request_body_size = body_limit_for_waitress(runtime_settings, (METRICS_APP,))
+        fence.begin('runtime')
         context = start_blocking(
             runtime_settings,
             host,
@@ -142,7 +153,7 @@ class Command(BaseCommand):
         try:
             self._install_signal_handlers(stop_event)
             start_stop_monitor(stop_event, stop_file, deadline)
-            with context as handle:
+            with RuntimeProducerContext(context, fence) as handle:
                 attach(handle)
                 try:
                     try:
@@ -159,6 +170,7 @@ class Command(BaseCommand):
                         if error.code != 'RUN_UNAVAILABLE':
                             raise
                     else:
+                        fence.begin('project')
                         project_runtime = install_project_runtime(candidate_runtime)
                         installed_project_runtime = True
                         project_runtime.start()
@@ -168,13 +180,18 @@ class Command(BaseCommand):
                         handle.wsgi_app(),
                         is_accepting_requests=lambda: not stop_event.is_set(),
                     )
-                    server = create_server(
-                        app,
-                        sockets=[listener],
-                        threads=SERVER_THREADS,
-                        channel_request_lookahead=1,
-                        max_request_body_size=max_request_body_size,
-                    )
+                    fence.begin('http')
+                    try:
+                        server = create_server(
+                            app,
+                            sockets=[listener],
+                            threads=SERVER_THREADS,
+                            channel_request_lookahead=1,
+                            max_request_body_size=max_request_body_size,
+                        )
+                    except BaseException:
+                        fence.start_failed('http')
+                        raise
                     server_thread = threading.Thread(
                         target=run_http_server, args=(server, server_errors), name='serve-http', daemon=False,
                     )
@@ -193,6 +210,7 @@ class Command(BaseCommand):
                         requests=None if app is None else app.requests,
                         drain_timeout_seconds=options.get('drain_timeout_seconds', 0),
                     )
+                    fence.resources_stopped(outcome)
                     self._write_stop_event(outcome.project_result)
                     if outcome.drain_completed is not None:
                         self.stdout.write(json.dumps({
@@ -214,6 +232,10 @@ class Command(BaseCommand):
         except BaseException as error:
             self._startup_failure_code = self._error_code(error)
             failure = context.startup_failure
+            fence.startup_failed(
+                self._error_code(error),
+                rollback_result=failure.rollback_result if failure is not None else getattr(handle, 'stop_result', None),
+            )
             if outcome is not None and handle is not None:
                 outcome = self._with_runtime_stop_result(outcome, handle.stop_result)
                 record_stop(outcome)
@@ -302,9 +324,11 @@ class Command(BaseCommand):
 
     def _begin_stop_budget(self):
         from ai_host.serve_control import StopBudget, start_watchdog
+        from ai_host._producer_fence import bind_exit_deadline
 
         if getattr(self, '_stop_budget', None) is None:
             self._stop_budget = StopBudget()
+            bind_exit_deadline(lambda: self._stop_budget.watchdog_deadline)
             start_watchdog(
                 self._stop_budget,
                 write_output=lambda: self._write_exit_line('serve cleanup failed.'),

@@ -42,6 +42,12 @@ class ProducerFence:
         else:
             self._errors.append(f"{name}_stop_unconfirmed")
 
+    def start_failed(self, name: str) -> None:
+        with self._lock:
+            if name not in self._started:
+                raise ValueError("Producer failure has no registered start attempt")
+            self._errors.append(f"{name}_start_unconfirmed")
+
     def resources_stopped(self, outcome) -> None:
         with self._lock:
             self._finishing = True
@@ -99,6 +105,26 @@ class ProducerFence:
 
 class ProducerStateError(RuntimeError):
     pass
+
+
+class RuntimeProducerContext:
+    """Record the context's actual return, even when its body raised."""
+
+    def __init__(self, context, fence: ProducerFence):
+        self.context, self.fence, self.handle = context, fence, None
+
+    def __enter__(self):
+        self.handle = type(self.context).__enter__(self.context)
+        return self.handle
+
+    def __exit__(self, *exception):
+        try:
+            result = type(self.context).__exit__(self.context, *exception)
+        except BaseException as error:
+            self.fence.runtime_exited(getattr(self.handle, "stop_result", None), error=error)
+            raise
+        self.fence.runtime_exited(getattr(self.handle, "stop_result", None), error=None)
+        return result
 
 
 _active_fence: ProducerFence | None = None

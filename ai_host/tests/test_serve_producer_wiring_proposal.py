@@ -13,9 +13,6 @@ from ai_host.tests.test_host_observation_cleanup_proposal import (
 )
 
 
-pytestmark = pytest.mark.xfail(reason="OWN-SERVE-WIRING producer registration not implemented")
-
-
 @pytest.fixture
 def serving(monkeypatch, tmp_path, boundary, streams):
     fence_module = importlib.import_module("ai_host._producer_fence")
