@@ -1,0 +1,70 @@
+{
+  "change": "add-provider-neutral-project-reporting",
+  "features": [
+    {
+      "id": "OWN-SEAL",
+      "behavior": "Producer policy derives seal only from actual complete stop/rollback after runtime context exit; separate wiring feature exercises real serve orchestration.",
+      "spec": "openspec/specs/host-owned-exit/spec.md",
+      "scenario": "Normal or drain completion after context exit (A6)",
+      "acceptance_tests": [
+        "ai_host/tests/test_producer_fence_proposal.py::test_runtime_stop_inside_context_cannot_seal_until_context_exit[normal]",
+        "ai_host/tests/test_producer_fence_proposal.py::test_runtime_stop_inside_context_cannot_seal_until_context_exit[drain]",
+        "ai_host/tests/test_producer_fence_proposal.py::test_no_producer_startup_failure_can_seal_but_not_report_startup_success",
+        "ai_host/tests/test_producer_fence_proposal.py::test_attempt_before_enter_needs_successful_rollback_not_a_missing_handle",
+        "ai_host/tests/test_producer_fence_proposal.py::test_unknown_partial_rollback_never_seals[missing]",
+        "ai_host/tests/test_producer_fence_proposal.py::test_unknown_partial_rollback_never_seals[incomplete]",
+        "ai_host/tests/test_producer_fence_proposal.py::test_runtime_rollback_does_not_cover_a_started_project_producer",
+        "ai_host/tests/test_producer_fence_proposal.py::test_context_exit_failure_is_sticky_despite_completed_runtime_result",
+        "ai_host/tests/test_producer_fence_proposal.py::test_unresolved_project_or_drain_failure_cannot_be_hidden_by_runtime_stop"
+      ]
+    },
+    {
+      "id": "OWN-HOST-GATE",
+      "behavior": "Original read-only host observation and producer seal gate callbacks without blocking independent owned cleanup; no scanner fallback.",
+      "spec": "openspec/specs/host-owned-exit/spec.md",
+      "scenario": "Unknown or unsealed observation refuses dependent cleanup (A2)",
+      "acceptance_tests": [
+        "ai_host/tests/test_host_observation_cleanup_proposal.py::test_unknown_blocks_callback_not_independent_finalizer[denied]",
+        "ai_host/tests/test_host_observation_cleanup_proposal.py::test_unknown_blocks_callback_not_independent_finalizer[unsupported]",
+        "ai_host/tests/test_host_observation_cleanup_proposal.py::test_complete_snapshot_controls_dependent_callback[empty]",
+        "ai_host/tests/test_host_observation_cleanup_proposal.py::test_complete_snapshot_controls_dependent_callback[child]",
+        "ai_host/tests/test_host_observation_cleanup_proposal.py::test_empty_job_without_producer_seal_blocks_dependent_callback[unsealed]",
+        "ai_host/tests/test_host_observation_cleanup_proposal.py::test_empty_job_without_producer_seal_blocks_dependent_callback[unknown]"
+      ]
+    },
+    {
+      "id": "OWN-HOST-FINAL",
+      "behavior": "Final resources are observed after callbacks and finalizers; late or unknown resources fail without erasing prior failure.",
+      "spec": "openspec/specs/host-owned-exit/spec.md",
+      "scenario": "Late resource after finalizers (A6)",
+      "acceptance_tests": [
+        "ai_host/tests/test_host_observation_cleanup_proposal.py::test_final_observation_follows_cleanup[child-callback]",
+        "ai_host/tests/test_host_observation_cleanup_proposal.py::test_final_observation_follows_cleanup[child-finalizer]",
+        "ai_host/tests/test_host_observation_cleanup_proposal.py::test_final_observation_follows_cleanup[thread-callback]",
+        "ai_host/tests/test_host_observation_cleanup_proposal.py::test_final_observation_follows_cleanup[thread-finalizer]",
+        "ai_host/tests/test_host_observation_cleanup_proposal.py::test_final_observation_follows_cleanup[unknown-callback]",
+        "ai_host/tests/test_host_observation_cleanup_proposal.py::test_final_observation_follows_cleanup[unknown-finalizer]",
+        "ai_host/tests/test_host_observation_cleanup_proposal.py::test_final_observation_follows_cleanup[broken-callback]",
+        "ai_host/tests/test_host_observation_cleanup_proposal.py::test_final_observation_follows_cleanup[broken-finalizer]",
+        "ai_host/tests/test_host_observation_cleanup_proposal.py::test_clean_final_check_preserves_normal_exit",
+        "ai_host/tests/test_host_observation_cleanup_proposal.py::test_later_empty_cannot_erase_initial_unknown"
+      ]
+    },
+    {
+      "id": "OWN-SERVE-WIRING",
+      "behavior": "Actual serve/stop/explicit-exit orchestration binds producer attempts, context-exit and rollback evidence and the final observation without replacing serving logic.",
+      "spec": "openspec/specs/host-owned-exit/spec.md",
+      "scenario": "Real serve ordering preserves producer and finalizer evidence",
+      "acceptance_tests": [
+        "ai_host/tests/test_serve_producer_wiring_proposal.py::test_real_serve_seals_only_after_runtime_context_returns[normal]",
+        "ai_host/tests/test_serve_producer_wiring_proposal.py::test_real_serve_seals_only_after_runtime_context_returns[drain]",
+        "ai_host/tests/test_serve_producer_wiring_proposal.py::test_configuration_failure_records_zero_producers_without_claiming_startup_success",
+        "ai_host/tests/test_serve_producer_wiring_proposal.py::test_actual_context_enter_failure_requires_proven_rollback[complete]",
+        "ai_host/tests/test_serve_producer_wiring_proposal.py::test_actual_context_enter_failure_requires_proven_rollback[incomplete]",
+        "ai_host/tests/test_serve_producer_wiring_proposal.py::test_actual_context_enter_failure_requires_proven_rollback[unknown]",
+        "ai_host/tests/test_serve_producer_wiring_proposal.py::test_context_exit_exception_keeps_real_serve_unsealed_despite_completed_handle",
+        "ai_host/tests/test_serve_producer_wiring_proposal.py::test_real_serve_final_observation_follows_owned_finalizer"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+## ADDED Requirements
+
+### Requirement: Creation capabilities are the only control authority
+The package root SHALL expose separate factory-only WorkloadScope, OwnedRoot and
+HostObservationScope types with the exact §7 neutral interface. Discovery IDs,
+snapshot audit PIDs, serialized markers and another scope SHALL NOT grant control.
+Stop requests SHALL use an explicitly retained protocol, not PID rediscovery.
+Close SHALL release capabilities, not certify normal cleanup.
+
+#### Scenario: Creator-bound control and foreign sentinel (A1)
+- **GIVEN** foreign or stale discovery identities and a separately owned sentinel
+- **WHEN** a root is launched, observed, stopped, sealed and its owned scope cleaned
+- **THEN** only original creation capabilities reach native IO, closed capabilities
+  reject reuse, no role conversion/adoption exists, and the sentinel remains alive
+
+### Requirement: Observation is complete bounded evidence or unknown
+Owned Job observation SHALL cross-check bounded member lists and active accounting.
+It SHALL retry at most three LIST attempts within the original absolute deadline;
+accounting calls are separate and denial/expiry SHALL remain unknown. Equal counts
+SHALL NOT be described as transactional identity or future-absence proof.
+Host self SHALL remain in audit and must be present, but is excluded from child verdict.
+
+#### Scenario: Denied partial or changing observation (A2)
+- **GIVEN** denied queries, count mismatch, missing self, duplicates or changing buffers
+- **WHEN** the owned scope is observed
+- **THEN** incomplete evidence never means complete-empty, mismatch retries the full
+  query and expiry before or after either native IO refuses completeness
+
+#### Scenario: Status and initialized native member bounds
+- **GIVEN** native status, initialized bytes, capacity and pointer width
+- **WHEN** a Job member page is decoded
+- **THEN** ERROR_MORE_DATA requests resize before decoding, other errors remain
+  errors, and only a valid bounded successful header/list may report empty
+
+### Requirement: Root exit and emergency cleanup are independent facts
+Normal completion SHALL require sealed launch admission, actual original-root exit0,
+complete zero membership, and no prior unknown observation, terminal leak failure
+or emergency cleanup. Later cleanup SHALL NOT erase failure evidence.
+
+#### Scenario: Root exits with surviving grandchild (A3)
+- **GIVEN** a root exiting0 while its grandchild answers a fresh challenge
+- **WHEN** normal completion is evaluated and owned emergency cleanup later succeeds
+- **THEN** the initial and subsequent normal verdicts fail, preserving the leak error
+
+### Requirement: Admission is atomic and nested Jobs do not permit escape
+Windows creation SHALL use the native Job-list attribute before target execution,
+without ordinary Popen/assign, suspended fallback, breakaway or per-PID control.
+Failure SHALL preserve its native cause and leave the target canary absent.
+
+#### Scenario: Atomic refusal then valid admission (A4)
+- **GIVEN** an actual invalid Job-list native admission and a creator-owned foreign sentinel
+- **WHEN** the failed attempt is followed by the one valid root attempt
+- **THEN** the failed canary is absent with actual native failure evidence, the valid
+  root exits normally and target cleanup leaves the sentinel alive
+
+#### Scenario: Outer self and worker nesting (A4)
+- **GIVEN** an outer Job, root self Job and nested worker Job
+- **WHEN** the worker runs and an actual breakaway attempt is made
+- **THEN** outer membership contains root and worker, breakaway fails before its
+  canary, and there is no extra successful process
+
+### Requirement: Controller death has an independent recovery owner
+External Job control handles SHALL be non-inheritable and last-close cleanup SHALL
+be witnessed without an observer retaining another handle to the same inner Job.
+
+#### Scenario: Controller death versus independent recovery (A5)
+- **GIVEN** a controller owning an inner Job with root and grandchild, all inside
+  the verifier's independent outer recovery Job
+- **WHEN** the controller dies without explicit inner cleanup
+- **THEN** both members disappear before verifier recovery, not because the verifier
+  closed, aborted or retained the inner Job
+
+The pending N1-N4 file is nonexecuting in proposal checks. N5/N6 map to
+host-owned-exit and run only as NOTRUN nodes in the separate host pytest process;
+the native manifest consumes both processes' JUnit. Collection grants no budget.
+P2 remains at most6 probes, each20s+5s cleanup, total3min; P3 remains host59<=600s
+and deduplicated reporting49/embedding15<=2700s, cumulative native+cleanup<=60min,
+no retries-to-green. Frozen entry/SUMMARY manifests remain unchanged.

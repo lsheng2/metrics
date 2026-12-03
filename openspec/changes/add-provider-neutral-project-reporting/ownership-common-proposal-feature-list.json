@@ -1,0 +1,69 @@
+{
+  "change": "add-provider-neutral-project-reporting",
+  "features": [
+    {
+      "id": "OWN-CAP",
+      "behavior": "Neutral creator-bound capabilities reject discovery authority, role conversion and invalid lifetime operations; deterministic routing only.",
+      "spec": "openspec/specs/owned-workload-capabilities/spec.md",
+      "scenario": "Creator-bound control and foreign sentinel (A1)",
+      "acceptance_tests": [
+        "service_lifecycle_engine/tests/test_owned_capability_proposal.py::test_root_operations_retain_original_creation_capability",
+        "service_lifecycle_engine/tests/test_owned_capability_proposal.py::test_discovery_cannot_construct_control_authority[adopt_pid]",
+        "service_lifecycle_engine/tests/test_owned_capability_proposal.py::test_discovery_cannot_construct_control_authority[from_pid]",
+        "service_lifecycle_engine/tests/test_owned_capability_proposal.py::test_discovery_cannot_construct_control_authority[from_snapshot]",
+        "service_lifecycle_engine/tests/test_owned_capability_proposal.py::test_seal_is_irreversible_and_close_does_not_certify_cleanup",
+        "service_lifecycle_engine/tests/test_owned_capability_proposal.py::test_expired_stop_does_not_send_or_extend_deadline",
+        "service_lifecycle_engine/tests/test_owned_capability_proposal.py::test_host_role_has_no_control_or_conversion_api",
+        "service_lifecycle_engine/tests/test_owned_capability_proposal.py::test_public_launch_spec_does_not_accept_native_authority"
+      ]
+    },
+    {
+      "id": "OWN-QUERY",
+      "behavior": "Owned Job observation refuses incomplete membership within three list attempts and original deadline; no native qualification.",
+      "spec": "openspec/specs/owned-workload-capabilities/spec.md",
+      "scenario": "Denied partial or changing observation (A2)",
+      "acceptance_tests": [
+        "service_lifecycle_engine/tests/test_owned_job_observation_proposal.py::test_complete_workload_observation_preserves_members[page0-0]",
+        "service_lifecycle_engine/tests/test_owned_job_observation_proposal.py::test_complete_workload_observation_preserves_members[page1-2]",
+        "service_lifecycle_engine/tests/test_owned_job_observation_proposal.py::test_query_denial_is_unknown_not_empty",
+        "service_lifecycle_engine/tests/test_owned_job_observation_proposal.py::test_partial_inconsistent_or_duplicate_members_never_mean_empty[page0-1]",
+        "service_lifecycle_engine/tests/test_owned_job_observation_proposal.py::test_partial_inconsistent_or_duplicate_members_never_mean_empty[page1-1]",
+        "service_lifecycle_engine/tests/test_owned_job_observation_proposal.py::test_partial_inconsistent_or_duplicate_members_never_mean_empty[page2-0]",
+        "service_lifecycle_engine/tests/test_owned_job_observation_proposal.py::test_partial_inconsistent_or_duplicate_members_never_mean_empty[page3-2]",
+        "service_lifecycle_engine/tests/test_owned_job_observation_proposal.py::test_partial_inconsistent_or_duplicate_members_never_mean_empty[page4-2]",
+        "service_lifecycle_engine/tests/test_owned_job_observation_proposal.py::test_growing_buffer_can_complete_within_three_attempts",
+        "service_lifecycle_engine/tests/test_owned_job_observation_proposal.py::test_perpetually_growing_query_stops_without_false_completeness",
+        "service_lifecycle_engine/tests/test_owned_job_observation_proposal.py::test_expired_observation_does_not_start_a_native_query",
+        "service_lifecycle_engine/tests/test_owned_job_observation_proposal.py::test_accounting_denial_is_unknown_even_after_a_complete_empty_page",
+        "service_lifecycle_engine/tests/test_owned_job_observation_proposal.py::test_count_mismatch_retries_the_entire_observation",
+        "service_lifecycle_engine/tests/test_owned_job_observation_proposal.py::test_deadline_expiry_during_query_cannot_produce_complete_empty[10-0-expected_calls0]",
+        "service_lifecycle_engine/tests/test_owned_job_observation_proposal.py::test_deadline_expiry_during_query_cannot_produce_complete_empty[0-10-expected_calls1]",
+        "service_lifecycle_engine/tests/test_owned_job_observation_proposal.py::test_host_self_is_preserved_in_audit_but_not_reported_as_a_child",
+        "service_lifecycle_engine/tests/test_owned_job_observation_proposal.py::test_missing_live_self_invalidates_host_membership[page0-0]",
+        "service_lifecycle_engine/tests/test_owned_job_observation_proposal.py::test_missing_live_self_invalidates_host_membership[page1-1]",
+        "service_lifecycle_engine/tests/test_owned_job_observation_proposal.py::test_host_descendant_prevents_empty_verdict"
+      ]
+    },
+    {
+      "id": "OWN-DECODE",
+      "behavior": "Native member normalization validates status, initialized header, pointer width and member bounds before producing query tuples.",
+      "spec": "openspec/specs/owned-workload-capabilities/spec.md",
+      "scenario": "Status and initialized native member bounds",
+      "acceptance_tests": [
+        "service_lifecycle_engine/tests/test_job_member_decode_proposal.py::test_pointer_sized_members_are_decoded_without_truncation[4-I]",
+        "service_lifecycle_engine/tests/test_job_member_decode_proposal.py::test_pointer_sized_members_are_decoded_without_truncation[8-Q]",
+        "service_lifecycle_engine/tests/test_job_member_decode_proposal.py::test_successful_short_list_remains_partial",
+        "service_lifecycle_engine/tests/test_job_member_decode_proposal.py::test_more_data_never_decodes_zero_filled_buffer_as_empty",
+        "service_lifecycle_engine/tests/test_job_member_decode_proposal.py::test_other_native_failure_is_not_a_resize_or_empty_result",
+        "service_lifecycle_engine/tests/test_job_member_decode_proposal.py::test_invalid_headers_and_member_bounds_are_refused[missing-header]",
+        "service_lifecycle_engine/tests/test_job_member_decode_proposal.py::test_invalid_headers_and_member_bounds_are_refused[missing-member]",
+        "service_lifecycle_engine/tests/test_job_member_decode_proposal.py::test_invalid_headers_and_member_bounds_are_refused[truncated-members]",
+        "service_lifecycle_engine/tests/test_job_member_decode_proposal.py::test_invalid_headers_and_member_bounds_are_refused[capacity-overrun]",
+        "service_lifecycle_engine/tests/test_job_member_decode_proposal.py::test_invalid_headers_and_member_bounds_are_refused[listed-exceeds-assigned]",
+        "service_lifecycle_engine/tests/test_job_member_decode_proposal.py::test_invalid_headers_and_member_bounds_are_refused[zero-pid]",
+        "service_lifecycle_engine/tests/test_job_member_decode_proposal.py::test_invalid_headers_and_member_bounds_are_refused[duplicate-pid]",
+        "service_lifecycle_engine/tests/test_job_member_decode_proposal.py::test_empty_success_requires_a_valid_header_not_just_a_zero_return_code"
+      ]
+    }
+  ]
+}

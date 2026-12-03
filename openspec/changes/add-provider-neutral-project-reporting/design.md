@@ -414,3 +414,638 @@ Since 2026-11-11 the runtime contract is MDB-2's in-process task-run port with M
 before W5. Existing workbench migrations belong to MDB-2 and W5.MIGRATE, not optional W5.CHAT. Runtime upgrades
 require version admission and migration tests; old protocol assertions may be replaced only with an explicit
 change-to-test mapping that preserves business guarantees.
+
+## 7. Windows Ownership Closure Packet
+
+The owner requested this bounded convergence direction on 2026-12-03 after the
+20:10 review, then explicitly selected the R2 loop and continued execution.
+This section is the design and verification route, not another execution ledger.
+`tasks.md` alone records progress. The approved decision card and the entry
+oracle at `8fc2b3c` remain unchanged; no later document silently amends them.
+
+### Outcome, scope and budget
+
+Close the M13/F13/F7/drain Windows integration packet on the selected private
+CPython 3.13.10/runtime candidate, with trustworthy process ownership and exit
+evidence. Technical qualification, historical-risk disposition, human acceptance
+and publication remain separate results.
+
+Do not add Linux, Docker, remote/multi-tenant AIB, other-App upgrades, F17 later
+product milestones, general performance certification or a lifecycle-engine
+rewrite. Do not add a launcher, ordinary-start fallback, provider/model calls,
+real-data migration, service restart or publication.
+
+Engineering planning range: 14-26 active hours, not a measured completion time
+or permission to spend additional native budget. Reassess each package and after
+60 minutes on the same unresolved question. Two equivalent failures require a
+changed hypothesis; two overrun milestones require a re-plan.
+Native limits remain six P2 probes, 600 seconds for the host P3 job, 2700 seconds
+for the deduplicated non-host P3 job, and 60 cumulative native/cleanup minutes.
+No full 1100/1282 sweep, repeated run-to-green or changed business deadlines.
+
+### Dependency route and deliverables
+
+| Package | Entry condition | Deliverable and exit condition |
+| --- | --- | --- |
+| A: eligibility and oracles | Existing entry choice and budget | Resolve the bootstrap evidence method and scope/stop interfaces; enumerate consumers; commit executable common/Windows oracles and their OLD requirement -> NEW witness mapping for acceptance-owner approval. No product implementation. |
+| B: ownership primitive | Exact remaining oracle approval | Framework-free capabilities, three-state observation, creator-bound roots, Windows atomic Job-list admission, explicit close/abort semantics and deterministic negative tests; no public PID adoption. |
+| C: production lifecycle | B and the approved entry oracle | Real profile/facts binding, early admission, original-scope reuse, producer seal, startup rollback and final observation after cleanup; existing 32 entry cases become green without assertion edits. |
+| D: consumer closure | B/C interfaces | Migrate actual launch/stop/exit consumers and remove their discovery-authority path; preserve signal/stdio behavior and ambient performance observations; no scanner compatibility shim. |
+| E: immutable qualification | All deterministic gates, exact collection and safe cleanup proof | One P2/P3 packet with frozen source/runner/environment, normal-exit and emergency-cleanup outcomes kept separate, original failures preserved. |
+| F: signoff and disposition | E evidence, or an explicit blocked result | Incremental independent review, per-incident owner disposition and human acceptance; publication and deployment remain separately authorized. |
+
+B/C/D are planning packages, not giant implementation commits. Split each into
+one module and one acceptance-ID increment after its exact oracle is approved.
+The 32 entry cases cover three subfeatures; they do not close all OWN-13.
+The unchanged 14 R0 guards are regression evidence and must move to the new
+observation seam while retaining their behavior assertions.
+
+### Bootstrap feasibility: evidence versus assumptions
+
+Read-only inspection of the selected environment found one venv site `.pth`,
+`pywin32.pth`. Its executable line imports `win32/lib/pywin32_bootstrap.py`;
+the visible bootstrap imports the `pywin32_system32` namespace and adds a DLL
+directory. `pyvenv.cfg` excludes system site packages. These facts do not prove
+the full executed startup closure or absence of earlier resources.
+
+The production collector must distinguish all of the following:
+
+| Input | Required binding | What is insufficient |
+| --- | --- | --- |
+| Interpreter | Selected executable, relevant Python DLL/bootstrap artifacts and isolation flags | Version text or the 144 installed distribution versions |
+| Import resolution | Actual path order, loader origins and relevant `.pth`/customization inputs | A three-file synthetic fixture map or module names alone |
+| Python bootstrap | Source and applicable bytecode/loader bindings for the audited startup closure | Hashing a `.py` while an unbound `.pyc` can execute |
+| Native bootstrap | Relevant non-OS native artifacts under the selected installation's trust boundary | Assuming a source inspection qualifies loaded native code |
+| Entry | Canonical original direct-file invocation and an audited prelude before app activation | `sys.argv` rewritten by a caller or a later `no_children` assertion |
+| Interval | Actual first admission, reused thereafter, with rejected late/embedded entry | Backdating a newly created observation scope |
+
+The prelude includes its imports: importing the public
+`service_lifecycle_engine` root currently loads config, conformance, platform and
+engine modules. Its import closure must be accounted for or narrowly refactored;
+binding only `manage.py` is insufficient. No application import may precede the
+approved boundary merely to reuse an existing helper.
+
+An approved profile is administrative deployment policy, not a machine-generated
+assertion of its own trustworthiness. Before admitting a real profile, specify
+who issues it, the selected artifact inputs, the immutable-input assumption and
+how an incomplete/different installation is refused. Post-start hashes alone do
+not establish earlier execution history or defend against a concurrent privileged
+writer. Do not silently claim that stronger threat model.
+
+If a complete supported-entry precondition cannot be established within the
+approved profile, stop A with the precise missing evidence and proposed contract
+decision. Do not implement a success-shaped collector, silently add a launcher,
+or allow a caller-provided `bootstrap_complete=True` to serve as the proof.
+The existing entry-policy tests remain necessary but cannot qualify this collector.
+
+### Consumer and stop-authority closure
+
+| Producer | Consumers that must retain the capability | Obligation |
+| --- | --- | --- |
+| External scope launch | New qualifier, native fixtures, `windows_host_processes` including seed/failure paths | Keep creator-returned roots and Job authority through observation and cleanup; never reconstruct control from saved state |
+| Entry admission | `manage.py`, native entry preludes, `serve.handle` | Refuse before listener/runtime activation and guard direct embedded command dispatch as well as the normal entry |
+| Host scope | `exit_inventory`, `serve_exit`, resource-dependent callbacks | Unknown/unsealed blocks dependent cleanup; independent owned finalizers remain runnable; final observation follows them |
+| Runtime/project/HTTP stop | `serve._run_bound_server`, `lifecycle.stop_owned_resources` | Seal only after actual context exit and verified stop/rollback outcomes; a stop request is not proof |
+| Owned stop request | `controlled_stop`, fixture stop-file paths and signal witnesses where reached by this packet | No PID-check-then-signal authority; retain original console/group semantics where required |
+| Observation receipts | Process-window classification and cleanup verdicts | Discovery/markers stay audit data, never control capabilities; emergency cleanup never erases an earlier leak |
+
+Prefer the existing instance-scoped stop-file application protocol where already
+supported. CTRL_BREAK witnesses need their own creation-bound console/group
+evidence, not substitution with a different stop event. Enumerate real callers
+before editing `controlled_stop`; this packet does not authorize changing unrelated
+lifecycle users. Serialization of a PID/marker is not serialization of a handle.
+
+### Acceptance examples and platform witnesses
+
+These examples refine the existing OWN matrix, not new product requirements.
+Executable remaining test bytes still need acceptance-owner approval.
+
+| Example | Given / When / Then | OWN coverage |
+| --- | --- | --- |
+| A1 | Given foreign/stale discovery identities, when control is requested, then no lookup/termination authority is acquired and the separately owned sentinel survives | 01, 03, 14 |
+| A2 | Given denied, partial or changing owned observation, when completion is evaluated, then it is unknown and dependent cleanup cannot run; retries remain bounded | 02, 10, 12 |
+| A3 | Given a root exits with a surviving grandchild, when normal completion is evaluated and later emergency cleanup succeeds, then the original leak verdict remains failure | 04, 05 |
+| A4 | Given failed atomic admission or an escape attempt, when launch is attempted, then the target canary never runs or escape is refused; valid nested containment remains observable | 06, 07 |
+| A5 | Given controller death or observer close, when capability lifetime ends, then external last-close cleanup occurs without inherited control handles, while observer close cannot kill members | 08, 09 |
+| A6 | Given unknown producer rollback or a late resource after finalizers, when the final exit verdict is written, then it fails rather than treating an earlier empty snapshot as final | 10, 11 |
+| A7 | Given non-isolated, changed-bootstrap, late or embedded entry, when admission is requested, then it refuses before activation; valid repeated entry reuses its original interval | 13 |
+
+Bind these to the existing six N1-N6 shapes; do not launch additional probes to
+compensate for incomplete test design. Pure SPI doubles prove policy only;
+native witnesses must exercise actual creation, nested membership, handle lifetime
+and stop behavior. A frozen oracle must not accept a canned receipt in place of
+those witnesses.
+
+### Verification and stopping
+
+Use the selected private interpreter and the no-dotenv reporting runner from
+the current guide. Host and non-host tests run in separate processes.
+New pure ownership tests must not invoke native creation/termination.
+Use strict xfail JUnit and `compute_done.py` against each applicable manifest;
+the original SUMMARY manifest cannot substitute for ownership acceptance.
+Check exact IDs and fail on missing/duplicate selections, not just a total count.
+
+Before E, run focused owner/consumer checks, nonzero size/whitespace/boundary
+gates and isolated Django check, freeze all source/runner/fixture inputs and
+collect the two exact P3 lists. Reuse diagnostics46 and AIB121/44 only after a
+written unchanged-dependency assessment. Resource/ownership guarantees are
+invalidated by the new observer even where business assertions are unchanged.
+
+P2/P3 use one cumulative monotonic accounting record. Unexpected native failure,
+unknown authority, unsupported admission or cleanup failure stops the packet.
+Preserve failure and cleanup separately. No asynchronous Python frame timers.
+An exhausted budget requires a new proposal, not another supervisor clock.
+
+Request a focused ownership/bootstrap review before native execution and an
+incremental final evidence review afterward; do not reopen the whole architecture.
+The original eight-object incident, 29684 observation and failure-time parent
+chain need their own factual owner disposition; the prior Git-risk decision does
+not cover them. Do not call pending human acceptance a product defect or claim
+tests signed it. Archive only an actually completed change scope, not all three
+parent changes merely because this bounded packet finishes.
+
+Docs impact: architecture/operations/API after implementation. This planning
+addition does not change current runtime behavior; the existing delivery guide's
+NOT IMPLEMENTED / NOT QUALIFIED entry status remains accurate.
+
+### OWN.A exact interface draft (2026-12-03; NOT an oracle freeze)
+
+This is an executable proposal, not permission to implement. The supplemental
+manifests cover only their listed nodes, now including N5/N6 and real serve wiring.
+Unissued deployment artifacts block P2, not test-first authoring. CTRL_BREAK has
+a genuinely unapproved semantic choice below; no manifest closes that subfeature.
+The main writer alone authors this packet. No delegated Implementation Engineer,
+Validation Engineer or Dashboard Debugger: no implementation, independent review,
+or incident execution is authorized in this draft-only pass.
+
+#### Neutral capability boundary
+
+All following public names are exported ONLY at `service_lifecycle_engine` root.
+Values are frozen slotted dataclasses; capabilities have factory-only construction.
+No platform flags, native handle, process graph, PID-adoption or role-conversion
+argument is public. The initial single profile is `windows-job-v1`; unknown profiles
+raise `UnsupportedProfileError` before any creation. This is a closed profile,
+not a backend registration framework.
+
+| Exact signature / value | Semantics |
+| --- | --- |
+| `WorkloadScope.open(*, profile: str) -> WorkloadScope` | Allocate a non-inheritable, unnamed kill-on-last-close Job. No child is created here. Failure raises `ScopeOpenError`; no Popen fallback. |
+| `StdioSpec(stdin="null", stdout="inherit", stderr="inherit")` | stdin: `null` or `inherit`; stdout/stderr: `null`, `inherit` or an absolute `Path`; stderr also permits `stdout`. Private adapter opens and allowlists only required inheritable stdio handles, closes transient copies on every path. |
+| `StopFile(path: Path)` | Existing application protocol endpoint, absolute in the exclusively owned instance directory, absent at launch. Caller supplies the same path in argv. Adapter retains this binding; no PID/state lookup or helper interpreter to write it. No protocol inference from command text. |
+| `LaunchSpec(argv: tuple[str,...], cwd: Path, environment: tuple[tuple[str,str],...], stdio: StdioSpec, stop: StopFile \| None = None)` | Explicit nonempty argv, absolute cwd, caller-bounded complete environment; no ambient merging, shell, flags, startupinfo or adoption. Reject duplicate case-insensitive environment keys and invalid paths before creation. |
+| `scope.launch(spec) -> OwnedRoot` | Atomic Job-list admission before target execution; retain original process handle, not a PID identity lookup. Failure raises `AdmissionError(code, phase, native_error)`; transient handles close. The scope may try another root after a fully failed pre-execution admission. |
+| `root.poll() -> RootObservation` | Read original root handle. |
+| `root.wait(deadline: float) -> RootObservation` | Absolute monotonic deadline; no refreshed timeout. |
+| `RootObservation(state, exit, errors)` | state is `running`, `exited`, `timeout` or `unknown`; exit is `NativeExit(kind, code, signal, manager_result)` only when exited. Windows uses `kind="windows-status"` and the actual unsigned code; no signal reinterpretation. |
+| `root.request_stop(reason: str, *, deadline: float) -> StopRequest` | `state`: `requested`, `already-exited`, `unsupported`, `unknown`; `errors: tuple[str,...]`. Requested is NOT stopped. StopFile writes the existing monotonic timestamp payload once within deadline. No endpoint means unsupported, not implicit kill. CTRL_BREAK binding remains unapproved below. |
+| `scope.seal() -> None` | Irreversible, idempotent launch-admission fence; does not stop members or assert absence of arbitrary producers. |
+| `scope.snapshot(*, deadline: float, phase: str) -> ProcessScopeSnapshot` | phase: `observe`, `pre-cleanup`, `final`; only retained Job query authority. |
+| `scope.normal_result(root, *, deadline: float) -> WorkloadResult` | `normal: bool`, `errors: tuple[str,...]`. Require own root exit0, sealed scope, complete zero members, no unknown observation or prior terminal leak verdict, and no abort request. Reject another scope's root. Nonempty exploratory observations while running are not themselves terminal leaks. |
+| `scope.abort(reason, *, deadline) -> AbortResult` | Record `reason`, `requested: bool`, `observed_effect: str`, `cleanup_complete: bool`, `errors`. Terminate only this Job; observe bounded zero membership separately. Never promise a requested exit code. Emergency cleanup permanently prevents normal success; prior leak errors persist. |
+| `scope.close() -> None` | Idempotently invalidate roots, close retained root handles then Job. Not an abort receipt, zero-membership observation or success certificate. After close, methods other than close raise `ScopeStateError("closed")`; launch after seal raises `"sealed"`. |
+| `HostObservationScope.enter(entry_proof) -> HostObservationScope` | Requires opaque, internally minted verified-entry capability bound to this live interpreter; object/dict/PID assertions raise `EntryProofError` before native IO. No launch/abort/seal/conversion methods. |
+| `host.snapshot(*, deadline, phase)` / `host.close()` | Same typed observation; close releases local read authority only, never kills self/members. Retain the original admitted interval; closed scopes cannot be re-entered/backdated. |
+
+`ProcessScopeSnapshot(state, member_pids, errors, complete, role, scope_id,
+self_pid, coverage_start, observed_from, observed_through, phase)`:
+role is `workload` or `host`; scope_id is opaque audit correlation, not transferable
+authority. `self_pid=None` for workload. Host self must be positively present in
+the full member list and remains in audit; only its exclusion decides child
+emptiness. Missing live self is unknown. Coverage begins at external atomic
+creation or verified host admission, not at module import or retrospective scan.
+Unknown preserves partial audit/error evidence; it never supplies empty success.
+This result is bounded observation, not a transactional identity snapshot, proof
+of stable equal-count membership, or proof that no future process can appear.
+
+#### Private deterministic IO contracts
+
+`_ownership._io` is one module-local composition seam, not a public injectable
+factory. It supplies `open_workload(profile)`, `launch(scope, spec)`, `poll(root)`,
+`wait(root, deadline)`, `request_stop(root, protocol, reason, deadline)`,
+`close_root(root)` and `close_scope(scope)`; values are original native capabilities.
+The remaining scope IO is `snapshot(scope, *, role, self_pid, deadline)` returning
+the query core, and `abort(scope, reason, deadline)` returning AbortResult.
+The facade supplies immutable metadata and owns sticky verdict errors.
+`_ownership._monotonic` controls deadline decisions in deterministic tests.
+No public API accepts this IO object. The common proposal tests intentionally
+verify routing/lifetime only; native scenarios must use real adapter composition.
+
+`_windows_job._create_process(spec, *, job_handle)` is the private atomic
+STARTUPINFOEX/Job-list call seam. Native N1 wraps it with an invalid Job handle
+and requires the actual OSError/winerror before mapping to AdmissionError;
+throwing a synthetic AdmissionError does not satisfy N1.
+
+`_windows_job_snapshot.read_job_snapshot(handle, *, role, self_pid, deadline)`
+returns the observation core (`state`, `complete`, `member_pids`, `errors`).
+The retained scope decorates scope/role/coverage/phase metadata, never the caller.
+`_query_page(handle, capacity)` returns `(assigned_count, listed_count, pids)`
+ONLY after native success and validated initialized bytes; ERROR_MORE_DATA raises
+BufferError before decoding. `_query_active_count(handle)` raises on denial.
+`decode_member_page(data, *, capacity, pointer_size, succeeded, winerror)`
+accepts only the initialized byte region, validates status first, then 8-byte
+header, pointer width (4/8), nonzero/unique PIDs, lengths and capacity bounds.
+No interpretation of zero-filled allocation slack as returned data.
+Both IO seams and `_monotonic` are controlled in deterministic tests.
+At most THREE LIST attempts, with separate accounting calls after usable lists.
+Count mismatch retries the full list+accounting sequence; accounting denial or
+expiry before/after either call is unknown. Native calls are synchronous; this is
+deadline checking, not a promise to interrupt an in-progress kernel call.
+Equal counts do not prove unchanged identities; no IOCP/event stream or
+per-member OpenProcess is a completeness shortcut.
+
+#### Producer fence and final cleanup composition
+
+The internal `ai_host._producer_fence.ProducerFence` is a per-command evidence
+accumulator for exactly runtime/project/http, not another process manager.
+`begin(name)` runs BEFORE each potentially partially successful start (including
+before runtime `__enter__`). `resources_stopped(outcome: StopOutcome)` records
+actual project/HTTP/request/server completion and drain errors INSIDE the context.
+Its runtime_result is provisional and cannot seal runtime.
+`runtime_exited(handle.stop_result, *, error)` runs AFTER context exit; any exit
+exception is sticky unknown even if a later `.completed` value is true.
+`startup_failed(code, *, rollback_result)` may cover attempted runtime with its
+real completed rollback result, but cannot cover started project/HTTP implicitly.
+Zero attempted producers may seal on a configuration failure; startup_error remains
+failure even when resources are sealed. Attempted/partial start with missing or
+failed rollback is unknown. Successful partial rollback seals only all accounted
+started producers. No new deadline is acquired for proof.
+
+`snapshot() -> ProducerSeal(state, pending, errors, startup_error)` derives
+`sealed`, `unsealed`, `unknown` from recorded completion, never from public
+`sealed=True`. A sealed fence rejects further begin calls; unknown errors cannot
+be cleared by replaying a later success. Runtime completion after failed HTTP,
+project or drain results does not erase those failures.
+
+Integration obligations (judged by `test_serve_producer_wiring_proposal.py`):
+construct/register the fence
+before activation in `serve`; mark attempts before starts; record stop outcome in
+the inner finally; record runtime exit only after `with context` returns or raises;
+retain it through outer detach/clear_project_runtime finalizers. Do not seal at
+`stop_owned_resources` return or while incorporating a provisional handle result.
+`exit_inventory._host_observer()` returns the original admitted read-only scope;
+`_producer_status()` reads the registered fence. `_exit_deadline()` reads the
+registered command StopBudget.watchdog_deadline without extending it (missing
+budget is unknown, not a new clock). These are private observation IO
+seams, not public assertions. `collect_exit_resources` uses scope.snapshot with
+the existing stop deadline and phase, thread inventory and producer status.
+Keep `child_inventory_failed`, `unresolved_child`, `unresolved_thread`; add
+`producer_unsealed`. Unknown or unsealed blocks resource-dependent callbacks.
+Explicit owned independent finalizers still run. The final read is AFTER callbacks,
+database/log close and finalizers; unknown/late resources force exit3 and cannot
+erase any earlier error. No scanner shim is allowed.
+
+Exact private registration seams, still not implemented:
+`_producer_fence.begin_command() -> ProducerFence` installs one fresh fence in
+`_active_fence` at the start of `Command.handle`, before option validation;
+`current_fence()` reads it, never creates a late replacement.
+`bind_exit_deadline(reader: Callable[[], float]) -> None` registers the existing
+StopBudget.watchdog_deadline reader in `_deadline_reader` when `_begin_stop_budget`
+first allocates that budget; `current_exit_deadline() -> float` reads it or fails
+unknown. Repeated calls do not allocate/reset a budget. Missing fence/deadline
+refuses cleanup, rather than treating absent producers as proven absent.
+The standalone native fixture binds its existing P2 witness deadline through
+this private seam; no production watchdog or business deadline is changed.
+
+`collect_exit_resources(*, phase="final")` keeps `threads`, `children`, `errors`
+and adds JSON-safe `scope` (all snapshot fields) and `producers` (ProducerSeal
+fields). `collect_exit_inventory` requests `phase="pre-cleanup"` and includes
+the same scope/producer audit fields in its initial report; explicit_exit's
+last read uses `final`. Children exclude the known live self but scope.member_pids
+does not. Audit serialization cannot grant control or change the scope interval.
+
+The wiring oracle invokes the actual `Command.handle`, `_run_bound_server`,
+`stop_owned_resources`, maintenance-drain policy and `explicit_exit`; it does NOT
+replace those functions, the ProducerFence, resource inventory, callback runner,
+finalizer runner or final verdict. Module IO doubles supply runtime context,
+project/HTTP operations, network/thread scheduling and OS exit. Real context IO
+asserts unsealed inside `__exit__`, after the real inner finally ran despite a
+provisional completed stop_result, then sets a distinct final handle.stop_result.
+The actual recorded runtime result must be that final object. Separate witnesses exercise normal/drain, zero-start
+configuration failure, complete/incomplete/missing startup rollback, context-exit
+failure despite completed handle result, and an actual registered weakref
+finalizer changing resource observation after database/logging cleanup. Queries
+assert the original command budget identity/deadline, not a refreshed timeout.
+
+Old-to-new R0 mapping (old file remains untouched in this draft):
+`ai_host/tests/test_exit_cleanup_resource_gates.py` ->
+`ai_host/tests/test_host_observation_cleanup_proposal.py`.
+
+| Old test stem / cases | New test stem / retained assertions |
+| --- | --- |
+| `unknown_child_inventory_blocks_dependent_callback_but_not_owned_finalizer` (2) | `unknown_blocks_callback_not_independent_finalizer` (denied/unsupported): callback blocked, owned finalizer runs, both errors retained |
+| `complete_observation_gates_callback_on_actual_resources` (2) | `complete_snapshot_controls_dependent_callback` (empty/child): exact callback permission |
+| `exit_observes_resources_after_cleanup` (8) | `final_observation_follows_cleanup` (callback/finalizer x child/thread/unknown/broken): exit3, retained error, finalizer actually exhausted |
+| `clean_final_observation_preserves_normal_exit` (1) | `clean_final_check_preserves_normal_exit`: exit0 and required callback |
+| `later_empty_observation_cannot_erase_initial_failure` (1) | `later_empty_cannot_erase_initial_unknown`: exit3, no callback, final empty does not erase initial error |
+
+The two additional empty-but-unsealed/unknown cases are new OWN-10 policy proof,
+not relabelled R0. The old14 remain separate passing regression; their eventual
+seam migration needs coordinator review, not changes to frozen entry/scanner tests.
+Direct producer policy tests alone do not prove wiring; the separate
+OWN-SERVE-WIRING feature now supplies the actual orchestration witnesses.
+
+#### Native authoring boundary and remaining hard blockers
+
+N1-N4 have real pending test bodies in `test_owned_native_proposal.py` and the
+guarded payload `owned_native_payload_proposal.py`. All four are module-marked
+`xfail(run=False)`; product imports are inside bodies. N1 uses real failing native
+Job admission then a valid root and a separately owned sentinel. N2 challenges
+the child after root exit0, records leak failure before abort and verifies it
+persists. N3 uses outer/self/worker nested Jobs, actual rejected breakaway and
+no successful extra process. N4 owns an independent outer recovery Job, challenges
+root/child before controller death, then observes zero BEFORE any recovery action.
+The verifier never retains an inner Job handle. Payloads are test-only, no provider,
+service or model. They remain unqualified, unapproved and not safe-to-run authority.
+Cleanup uses the same original 20s+5s budget; no restart/retry or extra root helper.
+Payload timeout is at the cleanup boundary (25s), while all native witness
+assertions stop at20s: natural timeout cannot masquerade as last-close recovery.
+
+**STOP-CONSOLE: minimal owner decision, NOT approved or implemented.**
+
+| Current source/caller | Exact behavior and affected witnesses |
+| --- | --- |
+| `ai_host/tests/test_serve_native_signal.py:native_stop_case` (line78) | Popen requests `CREATE_NEW_CONSOLE \| CREATE_NEW_PROCESS_GROUP`, hidden window, log stdout and stderr=STDOUT. All16 cases in this file use that creation. |
+| Same file `send_native_break` (lines42-57) | Starts a separate `CREATE_NO_WINDOW` sender per call; sender imports `send_windows_control_event(pid,1)` and passes only the target PID. Normal CTRL_BREAK case calls it at96; all drain/flush cases and final case call it again at104. |
+| `ai_host/tests/native_stream_support.py:native_stream_host` (line108) | Same conflicting creation flags and hidden/log stdio. `NativeHost.trigger_stop` at71 calls the same sender for CTRL_BREAK. |
+| `service_lifecycle_engine/controlled_stop.py:controlled_stop/send_windows_control_event` | PID/marker/command lookup followed by FreeConsole/AttachConsole(pid)/GenerateConsoleCtrlEvent(1,pid). The sender bypasses even the lookup guard and calls the latter directly. Neither retains creator-bound console authority. |
+| `scripts/e2e_bug_trend.services.json` -> `scripts/stop_owned_process.py` -> controlled_stop | Separate existing lifecycle user. `platform_ops.creation_flags()` is NEW_PROCESS_GROUP\|CREATE_NO_WINDOW, NOT the NEW_CONSOLE conflict. No claim of console eligibility, and no implicit migration of this unrelated launcher. |
+
+Static source enumeration (NOT fresh P3 collection):
+`test_native_normal_stop_triggers_complete_cleanup_and_exit_zero[CTRL_BREAK_EVENT]`
+is1 signal case; `test_native_second_signal_during_cleanup_exits_130_in_one_second`
+has10 cases (drain/flush x5 triggers), all use a native second event; and
+`test_native_second_control_event_after_stop_file_exits_130_in_one_second` adds1.
+These12 nodes currently launch14 sender processes in total (two second-event
+cases also use CTRL_BREAK as first event). All16 roots have the flag conflict.
+Stream `test_real_chat_streams_preserve_identity_and_terminate_before_normal_exit`,
+`test_controlled_active_idle_and_slow_stream_flush_before_normal_exit`, and
+`test_non_reader_cannot_block_bounded_normal_exit` each have one CTRL_BREAK node
+(3 senders); their12 cases plus the single disconnect case use13 conflicting
+root launches. These counts are not an amended host59 selector or a new budget.
+
+Why current semantics cannot be certified unchanged: Windows ignores
+NEW_PROCESS_GROUP when NEW_CONSOLE is specified. Retaining the root process
+handle does not turn AttachConsole's PID parameter into that handle or retain
+the console after its owner changes. There is no demonstrated creator-bound
+console lease in these callers. Do not silently remove NEW_CONSOLE, reinterpret
+the ignored group flag, or declare the current PID-based sender safe.
+
+Revised recommendation (coordinator challenge and architect read-only follow-up):
+use the **existing qualification supervisor**, created by its existing owner
+with its own private console, as the persistent console owner. Lease that console
+exclusively to ONE owned root lineage, retaining Job and original creation handles.
+The target inherits this console with NEW_PROCESS_GROUP only, explicit stdio,
+and no NEW_CONSOLE. Send CTRL_BREAK to the group identifier returned by that
+creation, from the already-attached supervisor. Never rediscover a PID/group or
+reattach a console at stop time; no new application launcher or helper process.
+
+An integer used solely to select this already-owned target is not discovery
+authority. The authority is the retained creation capability, containing Job and
+exclusive console lease. Do not assume retaining a handle prevents PID reuse.
+Exit/reuse races may prevent or change delivery inside the owned lineage, but
+must not expose another owner's scope. Refuse a known-exited root; a successful
+send means requested, NOT stopped. Do not reuse the console lease until the
+lineage is positively empty and all in-flight sends have ended; unknown blocks
+reuse. Descendants creating their own groups/consoles may not receive the event;
+their containment and final cleanup remain mandatory.
+
+The former group0 recommendation is withdrawn, not an approved alternative:
+it unnecessarily broadens BREAK delivery to other descendant groups and can
+bypass the application's shutdown ordering. The revised design still relies on
+trusted serial composition excluding out-of-band console attachment, not a
+general multi-tenant or hostile-same-user console guarantee. Job membership
+alone does not prove console exclusivity.
+
+Remaining owner choice: NEW_PROCESS_GROUP defaults CTRL_C to ignored, unlike the
+old combination where that flag was ignored. Recommend preserving actual CTRL_C
+after controlled admission with audited early SetConsoleCtrlHandler(NULL, FALSE),
+before application startup/descendant creation. The earlier startup window is
+not equivalent and needs explicit disposition. Existing SIGINT witnesses use
+signal.raise_signal(SIGINT); they do not prove native console CTRL_C delivery.
+Freeze the exact console capability/stop binding and restoration witnesses before
+signal-consumer migration. Do not silently substitute group0, stop files, or
+synthetic SIGINT, alter business assertions/deadlines, or add a seventh probe.
+The new signal oracle must fit an explicitly reviewed packet or obtain a revised
+budget before execution; the current six native bodies do not certify this path.
+
+If the existing supervisor's launch owner cannot establish that private console
+at creation, the feature remains unsupported: do not detach/reattach an ambient
+interactive console by PID or add a helper to evade this decision.
+The current N1-N6 shapes and budget are unchanged. Retiring the17 per-event
+senders remains the intended consumer change, not a measured saving or approved
+signal implementation. No flags, callers or frozen assertions changed this round.
+StopFile consumers retain their existing instance path protocol, written
+in-process by the retained owner, independently of this decision.
+
+Approval can be split without another ledger: the committed13 common/host/native
+features may be approved for OWN.B/C while the distinct signal binding remains
+draft. Signal-consumer migration and P3 remain blocked on its exact oracle and
+owner approval. This changes dependency scheduling, not acceptance requirements;
+no core implementation starts before approval of its committed test bytes.
+
+Public references inspected, not experiments:
+[AttachConsole](https://learn.microsoft.com/en-us/windows/console/attachconsole),
+[GenerateConsoleCtrlEvent](https://learn.microsoft.com/en-us/windows/console/generateconsolectrlevent),
+[creation flags](https://learn.microsoft.com/en-us/windows/win32/procthread/process-creation-flags),
+[SetConsoleCtrlHandler](https://learn.microsoft.com/en-us/windows/console/setconsolectrlhandler).
+
+**ENTRY-P2 precondition, not an authoring blocker:** exact consumption path is
+`<selected application root>/ops/entry/windows-isolated-serve-v1.json`.
+Application root derives from the loaded `ai_host.entry_admission` module's
+deployment location, NEVER cwd, entry_file.parent, environment or a caller option.
+The envelope and supported profile_id remain exactly the frozen version1
+`windows-isolated-serve-v1`; admit_current_entry(entry_file) is unchanged.
+No actual profile is supplied by this packet.
+
+The same protected directory has a deployment-owned
+`windows-startup-closure-v1.json` sidecar. Its exact administrative schema is:
+`schema_version=1`, `profile_sha256` (primary artifact bytes), `purpose`
+(`production`/`qualification`), nonempty `issuer` and `approval_reference`,
+`artifacts` (canonical artifact path -> SHA256/kind/source-or-pyc/loader binding),
+`resolution` (ordered import paths, .pth/customization and native-loader inputs),
+and `entry_phases` (canonical entry path -> reviewed code-unit hashes and
+instruction-offset ranges labelled `entry-prelude` or `application`).
+These are sidecar inputs to the real fact collector, NOT new fields in the
+frozen policy envelope or a new caller-supplied proof. A recognized code site
+can be classified application without excluding its entry from policy.
+
+Issuance responsibility: the deployment/qualification-input owner, with acceptance
+owner review, prepares the two artifacts AFTER implementation, helper bytes,
+interpreter/runtime selection and their bootstrap closure are frozen, BEFORE P2.
+Protect the application copy and both artifacts from modification from before
+interpreter creation through admission and all native runs. Retain issuer,
+approval reference and both artifact fingerprints with qualification inputs.
+The runtime never issues/rewrites them and has no auto-learn/override/ENV path.
+Production issuance lists manage.py and only its production entry closure,
+excluding `owned_host_entry_proposal.py`. A separate qualification application
+copy may contain a different administratively reviewed artifact pair at the SAME
+fixed paths, with the SAME supported profile_id, listing that exact helper.
+This is not an environment-selected alternate profile or an unapproved profile_id.
+The sidecar's purpose records the deployment's role, not a public admission bypass.
+
+`_read_entry_profile` reads only the fixed primary file; missing/unreadable and
+malformed/unsupported remain the frozen refusal codes. `_read_current_entry_facts`
+reads/validates the linked protected sidecar and actual inputs and returns the
+existing facts shape. Missing/partial/unbound closure is entry_bootstrap_unknown.
+Bind executable/relevant Python DLLs, pyvenv.cfg, loader/path ordering, .pth inputs,
+actual source/pyc loader choices and matching artifacts, relevant native modules,
+entry script, executing entry code and the full eager library prelude.
+Direct/original invocation is checked against the interpreter's startup arguments
+and selected native command-line observation, not rewritten sys.argv alone.
+Freshness requires the actual executing frame/code/offset to be in an audited
+prelude and the startup closure to match. Actual application imports or an audited
+application code site refute freshness; module absence alone never proves it.
+Any unknown loader/code provenance refuses rather than guessing fresh.
+Ordinary later application imports are phase evidence, not invented extra `.pth`
+bootstrap entries: a known listed late callsite must reach entry_not_fresh when
+all non-temporal facts match, rather than being masked by profile mismatch.
+
+This relies on trusted OS/runtime loaders, immutable deployment from BEFORE
+startup and reviewed bootstrap semantics. It is not remote attestation,
+hostile-administrator proof or a retroactive executed-byte log. Current hashes,
+distributions and sys.modules cannot themselves issue trust. The STDIN diagnostic's
+39 modules/6 source origins is not direct manage entry or historical execution
+proof. No concrete collector/profile/native proof is claimed; that missing
+evidence is a gate before P2, not a reason to omit test-first bodies.
+If implementing this fixed consumption path requires changing the frozen32
+shape/signature or adding a launcher, stop for that concrete amendment; none is
+required by the interfaces proposed here.
+
+N5/N6 now have real bodies in `ai_host/tests/test_owned_host_native_proposal.py`
+and direct entry `owned_host_entry_proposal.py`, with module `xfail(run=False)`.
+N5 admits host early, starts the one inherited child, closes the original observer,
+then external verifier generates NEW nonces for host and child after the close
+acknowledgement. Both must answer before the retained external scope cleans up.
+
+N6 uses the SAME listed helper bytes for both processes. The parent admits in
+its audited prelude, observes self-only, and records an actual intentional startup
+failure before any runtime/project/HTTP producer. The real zero-producer fence
+therefore seals resources without claiming startup success. Its expected startup
+exit1 passes through the actual explicit_exit/inventory/finalizer pipeline.
+An actual registered weakref finalizer creates the sole child. The new child
+imports Django/application modules BEFORE its first entry-admission call and is
+at a sidecar-recognized `application` code site, not an unlisted entry.
+It checks real collector facts against the installed policy (including all
+non-temporal prerequisites), then requires exactly `entry_not_fresh`.
+A transparent native-admission-call spy delegates if called; it must see ZERO
+calls, and `_admitted_entry` stays None. No synthetic facts, replacement observer,
+profile generation or environment bypass is used.
+
+The child answers a fresh finalizer nonce and stays alive; finalizer returns.
+Parent's actual final resource query must include parent+child in its ORIGINAL
+scope/coverage, and change startup exit1 into cleanup failure3 specifically with
+unresolved_child. Initial inventory errors must be empty; finalizer must report
+completed, so unknown profile/registration failure cannot masquerade as this
+witness. External verifier challenges the child again after parent exit, checks
+remaining owned membership and only then cleans its retained outer scope.
+One parent plus one child; no positive-control extra launch. Parent's successful
+early admission at identical listed entry bytes is the control against mere
+unlisted-entry rejection. Same-process repeated admission still reuses its
+original scope as the frozen32 require; the old N6 re-admission sequence was
+incorrect and is superseded ONLY in this unfrozen draft.
+
+Docs impact remains architecture/operations/API at implementation. Current docs
+are intentionally unchanged: no product behavior, admitted profile or native
+qualification changed. The immutable decision card, entry and SUMMARY manifests
+and frozen entry oracle files are not superseded or edited.
+
+#### Draft verification receipt and coordinator handoff
+
+Selected interpreter: `D:\AIGC\m13-1202\cpython-31310-qualification\venv\Scripts\python.exe`.
+Working directory: `C:\Users\lsheng2\orca\workspaces\scrum_dashboard\f17-b2-integration`.
+Evidence directory:
+`C:\Users\lsheng2\.copilot\session-state\b61db720-d372-472f-aafe-8560db8fe177\files`.
+No writes to protected main/AIB, commits, native workload, service or provider runs.
+Current root AI_CONTRACT was read; its only difference from the worktree contract
+is omission of the lane-separation paragraph, which this request explicitly requires.
+
+Both final pytest invocations used:
+`<python> -I scripts/validation/run_report_authoring_tests.py <explicit files>
+-q --tb=short -p no:cacheprovider -o asyncio_default_fixture_loop_scope=function
+-o xfail_strict=true --junitxml=<evidence>/<report>`.
+
+| Selection (separate processes) | Final report | Observed result |
+| --- | --- | --- |
+| `service_lifecycle_engine/tests/test_owned_job_observation_proposal.py`, `test_job_member_decode_proposal.py`, `test_owned_capability_proposal.py`, `test_owned_native_proposal.py`, `test_owned_probe_cleanup_guards.py` (same directory) | `own-a-coordinator-nonhost.xml` | 2 PASS,44 XFAIL, including exactly4 `[NOTRUN]` native cases; exit0 |
+| `ai_host/tests/test_producer_fence_proposal.py`, `test_host_observation_cleanup_proposal.py`, `test_serve_producer_wiring_proposal.py`, `test_owned_host_native_proposal.py`, `test_exit_cleanup_resource_gates.py`, `test_windows_entry_admission_contract.py` (same directory) | `own-a-coordinator-host.xml` | 14 PASS,67 XFAIL (35 proposal plus32 original entry), including exactly2 `[NOTRUN]` native cases; exit0 |
+
+The parent query/decode32 assertions retain intent; only decoder parameter IDs
+were named to avoid binary-escaped manifest IDs. This does not edit frozen oracles.
+All79 proposal JUnit nodes match the three new manifests exactly once. Test-only
+cleanup guards are not ownership acceptance: the exception case first failed
+(`own-probe-cleanup-red.xml`,1 failed/1 passed) because abort was outside try/finally.
+Moving it inside ensures close is attempted on both exception and incomplete
+cleanup; the original abort exception survives a successful close. Both now pass.
+N5's close request reuses existing atomic JSON publication to avoid partial reads;
+this source correction is not a claim that the unexecuted N5 probe passes.
+`compute_done.py <ownership-{common,host,native}-proposal-feature-list.json>
+<nonhost report> <host report>` returns1: 0/3, 0/4, 0/6 features done. This is expected OPEN,
+not acceptance green. Native marks were never removed or bypassed.
+First strict OpenSpec check found pre-section metadata warnings in the two new
+deltas; metadata remains here and the corrected strict check passes.
+`openspec validate add-provider-neutral-project-reporting --strict`,
+`<python> scripts/check_file_size_limits.py --include-untracked` (18 files),
+and `scripts/check_diff_whitespace.py --include-untracked` pass on the draft.
+All10 SHA256 inputs listed in the unchanged entry freeze still match raw bytes.
+Post-fetch `scripts/check_module_boundaries.py --root . --gate --output
+<evidence>/own-a-coordinator-boundaries.json` passes:1382 checked files,62 existing
+baseline violations, not zero violations. No broad suite, Django integration
+change/check, native P2/P3 or independent final approval occurred.
+Current human-doc impact is none for this draft: production behavior is unchanged
+and reporting-delivery.md's NOT IMPLEMENTED / NOT QUALIFIED status remains valid.
+Implementation must update its architecture/API/operations guidance before closure.
+
+Owned paths (all relative to this worktree; stage only this allowlist):
+- This `design.md` and the existing sole `tasks.md`.
+- `specs/{owned-workload-capabilities,host-owned-exit}/spec.md`.
+- `ownership-{common,host,native}-proposal-feature-list.json`.
+- `service_lifecycle_engine/tests/test_owned_job_observation_proposal.py`
+  (parent draft integrated without body changes), `test_job_member_decode_proposal.py`
+  (parent draft with named IDs), `test_owned_capability_proposal.py`,
+  `test_owned_native_proposal.py`, `owned_native_payload_proposal.py`,
+  `test_owned_probe_cleanup_guards.py`.
+- `ai_host/tests/test_producer_fence_proposal.py`,
+  `ai_host/tests/test_host_observation_cleanup_proposal.py`,
+  `ai_host/tests/test_serve_producer_wiring_proposal.py`,
+  `ai_host/tests/test_owned_host_native_proposal.py`,
+  `ai_host/tests/owned_host_entry_proposal.py`.
+
+Context budget for continuation: load current root contract/R2, this section,
+immutable card, the three proposal manifests and only the owner tests for the
+selected acceptance ID. Load frozen entry support only for collector/wiring work;
+load native payloads only for native-oracle review, never routine pure execution.
+Review checklist: exact scenario/ID ownership; no public native/PID authority;
+root handle retention; separate host role; source-bound entry assumptions;
+post-context runtime result; post-finalizer observation; no signal substitution;
+shape/budget/cleanup proof and NOTRUN marks; unchanged card/frozen bytes.
+The approved A-F route is unchanged. N1-N6 and serve-wiring authoring is no longer
+blocked by unissued inputs. The exact API/oracle draft can be reviewed for its
+listed13 features independently of STOP-CONSOLE's remaining design/oracle gate.
+No product implementation starts before that core subset's exact-byte approval;
+signal migration/P3 additionally require their own approved precise binding.
+Issued profile/closure, actual collector and native evidence are
+BEFORE-P2 requirements, not missing interfaces BEFORE authoring. No request to
+consume qualification budget, sign historical risk, or amend original acceptance.
+
+### SUMMARY-D1 Assertion Amendments
+
+Historical matrix moved verbatim from `tasks.md`; this is evidence, not a current
+execution frontier or a reclassification. Approved basis: "replace only old
+assertions that equate automatic candidate acceptance with a trusted baseline"
+(design,SUMMARY-D1; checkpoint in tasks). Frozen SUMMARY tests are not amended.
+
+| Class / existing test | Old assertion | New assertion |
+| --- | --- | --- |
+| B / `TestSummaryDeltaJournal.test_shouldAdvanceAcceptedRevisionAndReadItInReport` | Automatic candidate1 becomes candidate2's baseline. | Candidate2 retains revision1 CAS but has no trusted baseline before adoption; all report/replay/revision assertions stay. |
+| B / `TestSummaryDeltaJournal.test_shouldPreserveChangesAcrossFailedAnalysis` | Automatic candidate1 supplies baseline identity. | Unadopted baseline identity is None; all intermediate evidence/delta and acceptance assertions stay. |
+| A / `TestSummaryDelta.test_shouldRejectBrokenBaselineIncompleteSegmentAndOversizedHistory` | Boolean baseline revision raises `ANALYSIS_SOURCE_CHANGED`. | Unchanged; fixed the new CAS validation's error precedence, not the test. |
+| A / module-boundary gate | No new forbidden imports. | Unchanged; two new trust-reader imports are rejected (`summary-4-boundaries.json`); resolve the public profile-contract boundary before commit. |
+| A / pre-claim observation timeout | Timeout returns unknown without dispatch. | Unchanged; production now tracks durable claim before writing observations. Native Git RED: `review-r3-dispatch-boundary-red.xml` (2 failed,1 passed). |
+| A / `test_lost_dispatch_claim_observes_instead_of_admitting` | Lost claim performs lookup, never start. | Unchanged; the strengthened double exposed a fixture returning False without another writer's dispatch. Model that durable claim, as production requires; no assertion removed. Initial focused run: `review-r3-dispatch-boundary-green.xml` (1 failed,41 passed). |
+| D / combined `project_management` + `ai_host` command | Host concurrency requires a file-backed SQLite test database. | Unchanged; mixed discovery selected the wrong session DB. Correct separate lanes pass16 host+2 reporting cases in `regression-db-attribution-{host,reporting}-e34cff3.xml`; all19 original failure/error events remain recorded. |
+| A / validation guard's child entrypoints | Native exit/browser helpers keep their existing interface. | Unchanged; initial plugin keyword broke helper injection (2 RED exit cases plus browser failure). Register through pytest's `-p` argument instead;18 host checks pass. The mid-edit host run remains diagnostic, not source-frozen qualification. |
+| C / five native-chat stop triggers | Chat admission must return HTTP200. | Unchanged; identical command fails HTTP422 on clean419d377 archive copy and d49398a. Evidence: `summary-chat-baseline-419d377.xml` / `summary-chat-current-d49398a.xml` (5 failed each); no baseline/main edits or stash. |
+| D / private `test_shouldAdmitPinnedInstalledRuntimeWithoutImportingRuntimePackage` and `test_real_serve_observes_internal_loop_fault_without_public_stop_and_releases_resources` | Both explicitly require published `0.1.1.dev12`. | Unchanged; `private-dashboard-host-final.xml` records the private dev13/version mismatch. Required dev12 environment passes2/2 in `dashboard-dev12-pin-checks-ready.xml`; initial missing asyncio scope entry failed configuration and is not PASS. Private candidate admission has its separate hash-bound receipt; no pin assertion is weakened. |
+| Pending attribution / four native Git failures | Existing storage assertions. | Unchanged; original failed reports remain. `summary-storage-serial-e34cff3.xml` has4 PASS; its JSON records a10.434s call (spawn0.020s/wait10.413s). This is not proof of the original failure cause or a C/D waiver. |
+
+Both B assertions fail under external `summary_d1_mutation.py` (automatic unadopted promotion), exactly at the amended assertions: `summary-4-d1-mutation.xml`. Normal execution passes both plus the other journal cases in `summary-4-baseline-probe.xml` (8 PASS including frozen narrative cases). A's failure/correction is retained in `summary-4-green-probe.xml` / `summary-4-consumers-probe.xml`.

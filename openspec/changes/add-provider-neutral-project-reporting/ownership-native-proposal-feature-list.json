@@ -1,0 +1,59 @@
+{
+  "change": "add-provider-neutral-project-reporting",
+  "features": [
+    {
+      "id": "OWN-N1",
+      "behavior": "Real failed atomic admission prevents canary; next valid root is normal and independently owned sentinel survives target cleanup.",
+      "spec": "openspec/specs/owned-workload-capabilities/spec.md",
+      "scenario": "Atomic refusal then valid admission (A4)",
+      "acceptance_tests": [
+        "service_lifecycle_engine/tests/test_owned_native_proposal.py::test_n1_atomic_failure_normal_root_and_foreign_sentinel"
+      ]
+    },
+    {
+      "id": "OWN-N2",
+      "behavior": "Live grandchild after root exit0 fails normal completion even after owned emergency cleanup.",
+      "spec": "openspec/specs/owned-workload-capabilities/spec.md",
+      "scenario": "Root exits with surviving grandchild (A3)",
+      "acceptance_tests": [
+        "service_lifecycle_engine/tests/test_owned_native_proposal.py::test_n2_root_exit_does_not_erase_live_grandchild_or_leak_verdict"
+      ]
+    },
+    {
+      "id": "OWN-N3",
+      "behavior": "Outer/self/worker native Job hierarchy retains both members and rejects the actual breakaway attempt.",
+      "spec": "openspec/specs/owned-workload-capabilities/spec.md",
+      "scenario": "Outer self and worker nesting (A4)",
+      "acceptance_tests": [
+        "service_lifecycle_engine/tests/test_owned_native_proposal.py::test_n3_outer_self_and_nested_worker_jobs_refuse_breakaway"
+      ]
+    },
+    {
+      "id": "OWN-N4",
+      "behavior": "Controller death cleans inner Job before independent outer verifier recovery; verifier does not retain the inner Job.",
+      "spec": "openspec/specs/owned-workload-capabilities/spec.md",
+      "scenario": "Controller death versus independent recovery (A5)",
+      "acceptance_tests": [
+        "service_lifecycle_engine/tests/test_owned_native_proposal.py::test_n4_controller_death_closes_last_inner_handle_without_verifier_help"
+      ]
+    },
+    {
+      "id": "OWN-N5",
+      "behavior": "Original read-only observer close leaves host and child answering new post-close nonces before external retained scope cleanup.",
+      "spec": "openspec/specs/host-owned-exit/spec.md",
+      "scenario": "Observer close is not workload control (A5)",
+      "acceptance_tests": [
+        "ai_host/tests/test_owned_host_native_proposal.py::test_n5_observer_close_preserves_host_and_child_until_external_cleanup"
+      ]
+    },
+    {
+      "id": "OWN-N6",
+      "behavior": "Finalizer-created child at the same admitted entry path is refused for actual late phase, cannot acquire an observer, and remains visible to the parent's final failing resource check.",
+      "spec": "openspec/specs/host-owned-exit/spec.md",
+      "scenario": "Original interval and late entry refusal (A7)",
+      "acceptance_tests": [
+        "ai_host/tests/test_owned_host_native_proposal.py::test_n6_late_child_refusal_cannot_backdate_parent_final_observation"
+      ]
+    }
+  ]
+}
