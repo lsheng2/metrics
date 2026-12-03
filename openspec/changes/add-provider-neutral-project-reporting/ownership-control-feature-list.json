@@ -1,0 +1,27 @@
+{
+  "change": "add-provider-neutral-project-reporting",
+  "features": [{
+    "id": "OWN-CONSOLE-SESSION",
+    "behavior": "Lease one creator-owned lineage in one newly allocated console; serialize bounded control events and preserve uncertainty without PID adoption.",
+    "spec": "openspec/changes/add-provider-neutral-project-reporting/specs/owned-workload-capabilities/spec.md",
+    "scenario": "Creator-bound console control session",
+    "acceptance_tests": [
+      "service_lifecycle_engine/tests/test_control_session.py::test_only_leased_creation_can_share_console_and_scope_is_sealed",
+      "service_lifecycle_engine/tests/test_control_session.py::test_control_sequences_send_real_events_and_cache_only_identical_requests",
+      "service_lifecycle_engine/tests/test_control_session.py::test_no_control_delivery_before_consumer_confirms_handler_readiness",
+      "service_lifecycle_engine/tests/test_control_session.py::test_expired_or_invalid_deadline_never_dispatches_or_renews[10.0]",
+      "service_lifecycle_engine/tests/test_control_session.py::test_expired_or_invalid_deadline_never_dispatches_or_renews[inf]",
+      "service_lifecycle_engine/tests/test_control_session.py::test_expired_or_invalid_deadline_never_dispatches_or_renews[nan]",
+      "service_lifecycle_engine/tests/test_control_session.py::test_exited_original_handle_prevents_control_delivery",
+      "service_lifecycle_engine/tests/test_control_session.py::test_unknown_root_blocks_reuse_but_not_independent_proven_cleanup",
+      "service_lifecycle_engine/tests/test_control_session.py::test_uncertain_send_is_retained_and_cannot_be_retried[native]",
+      "service_lifecycle_engine/tests/test_control_session.py::test_uncertain_send_is_retained_and_cannot_be_retried[interrupt]",
+      "service_lifecycle_engine/tests/test_control_session.py::test_native_call_cannot_hide_elapsed_deadline_or_move_send_timestamp",
+      "service_lifecycle_engine/tests/test_control_session.py::test_reuse_requires_exited_root_and_complete_empty_not_exit_zero",
+      "service_lifecycle_engine/tests/test_control_session.py::test_attachment_uncertainty_never_sends_detaches_or_reacquires",
+      "service_lifecycle_engine/tests/test_control_session.py::test_allocation_is_one_attempt_per_process_even_after_clean_close",
+      "service_lifecycle_engine/tests/test_control_session.py::test_inflight_send_excludes_even_reentrant_release_and_detach",
+      "service_lifecycle_engine/tests/test_control_session.py::test_failed_creation_keeps_scope_authority_but_forbids_session_reuse"
+    ]
+  }]
+}

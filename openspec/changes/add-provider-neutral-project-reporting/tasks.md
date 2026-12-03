@@ -1,8 +1,8 @@
 # Provider-Neutral Project Reporting Execution Plan
 > Do not execute parent summaries as one giant task.
 ## Now / Next / Blockers
-Now: Private console allocation implemented after0316674/b9d1e01 freeze;39 pure PASS and allocation1/1, including interruption counterexamples. No public ControlSession, signal send or native workload yet; six native bodies remain NOTRUN.
-Next: Freeze/implement the minimal ControlSession lease and event-sequence policy using this adapter and retained WorkloadScope/OwnedRoot, then migrate actual P3 signal IO without adding a process layer.
+Now: Private console allocation committed8fc1fdd;39 pure PASS/allocation1/1. Minimal ControlSession oracle drafted as a separate16-node pure packet; no public implementation or native execution yet.
+Next: Collect/freeze the ControlSession contract, record delegated exact approval, then implement through existing WorkloadScope/OwnedRoot and the private console adapter.
 Blockers: Actual entry/native qualification UNQUALIFIED. Full closure issuance, signals and creator-bound native fixtures remain pending, including test_serve_manage_entry_captures_callbacks_before_importing_django. No global PID cleanup, retroactive qualification, release or restart.
 Assumptions: existing Windows artifacts and main/dev12 remain immutable; Linux/WSL/Docker work is deferred and not blocking. No business deadline/archive-byte rewrite, real-data/provider/model action or publication. One ledger; platform qualification and historical incident disposition remain separate.
 Evidence: own-console-allocation-red.xml7 missing-module FAIL; first36 PASS then own-console-interruption-red.xml2 FAIL/1 PASS exposed ambiguous allocation and repeated CloseHandle. own-console-allocation-final.xml39 PASS after exact4-file collection, allocation1/1. Raw Win32 IO only is doubled; no native invocation. Prior host103/independent11/creation40/units30 remain unchanged; mixed149 quarantined. Files: private console adapter/ABI, frozen marker removal, interruption supplement, guide and ledger.

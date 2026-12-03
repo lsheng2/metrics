@@ -102,3 +102,37 @@ retry uncertain attachment into normal success.
   unknown attachment forbids further detach
 - **AND** these pure adapter witnesses do not qualify native signals or publish
   a ControlSession; its lease/sequence contract remains a separate increment
+
+### Requirement: Console control is a single creator-bound lease
+The public factory-only ControlSession SHALL lease one creator-owned lineage
+in one newly allocated console, serialize bounded sequenced control events, and
+preserve uncertainty without PID adoption. The trusted runner composition SHALL
+prohibit out-of-band process creation/attachment. Cleanup SHALL NOT certify normal
+qualification or erase prior failed delivery.
+
+#### Scenario: Creator-bound console control session
+- **GIVEN** a newly allocated private console and a fresh creator-owned scope
+- **WHEN** the caller launches, confirms real handler readiness, sends sequenced
+  events and observes the original root and complete Job membership
+- **THEN** `ControlSession.open(profile="windows-private-console-v1")` permits one
+  allocation attempt per runner process; `launch(scope, spec)` retains the fresh
+  scope before creation, uses its atomic Job and NEW_PROCESS_GROUP, and seals it
+- **AND** other public WorkloadScope creation refuses while the session is active;
+  `mark_ready(root)` records the caller's completed handler-readiness protocol,
+  never manufactures native proof
+- **AND** `send(root, event, sequence, deadline)` accepts only that ready root,
+  targets BREAK to the original creation group, and delivers interrupt by explicit
+  broadcast to the exclusively owned console; ordered positive sequences cache
+  only identical requests, a second sequence makes a second native send, timestamps
+  precede IO, and deadlines never reset
+- **AND** unknown/interrupted delivery blocks new events and reuse; `release(root,
+  deadline)` requires root exit and complete-empty Job, without turning exit130
+  into normal exit0; `close(deadline)` may release the independently owned console
+  after proven cleanup despite failed delivery, preserving that failure
+- **AND** `invalidate_attachment()` permanently forbids sends, detach and
+  reacquisition; sends, release and close serialize, including reentrant cleanup
+- **AND** no competing/foreign creation or numeric identity grants control,
+  repeated requests never duplicate IO, distinct events do reach native IO,
+  uncertainty never becomes normal reuse, and cleanup preserves original failures
+- **AND** these raw-IO-doubled witnesses do not qualify native delivery, restore
+  host CTRL_C handling, issue a bootstrap policy or expand the native budget
