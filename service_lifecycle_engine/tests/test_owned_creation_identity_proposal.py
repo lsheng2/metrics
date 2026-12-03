@@ -7,9 +7,6 @@ import pytest
 from service_lifecycle_engine.tests.test_owned_windows_adapter import wired
 
 
-pytestmark = pytest.mark.xfail(reason="OWN-CREATION-AUDIT implementation pending")
-
-
 @pytest.mark.parametrize("creation_pid", [987, 654])
 def test_creation_identity_is_diagnostic_not_control_authority(monkeypatch, creation_pid):
     api, _, kernel, specification = wired(monkeypatch)

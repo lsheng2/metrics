@@ -78,6 +78,10 @@ def launch(scope, spec):
     return root
 
 
+def creation_pid(root) -> int:
+    return root.information.dwProcessId
+
+
 def _observe(root, milliseconds, timeout_state):
     kernel = win._kernel()
     try:

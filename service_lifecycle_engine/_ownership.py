@@ -167,6 +167,12 @@ class OwnedRoot:
     def __new__(cls, *args, **kwargs):
         raise TypeError("OwnedRoot is created only by WorkloadScope.launch")
 
+    @property
+    def creation_pid(self) -> int:
+        with self._scope._lock:
+            self._scope._check()
+            return self._scope._io.creation_pid(self._native)
+
     def _observe(self, result):
         if result.state == "unknown":
             self._scope._remember(result.errors or ("unknown_root",))
