@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "kind": "scoped-entry-contract-and-oracle-freeze",
+  "baseline_dashboard_commit": "4190060d8529b03346855ce1771724d37aeada86",
+  "owner_instruction_at": "2026-12-03T19:37:28.620+08:00",
+  "owner_instruction_scope": [
+    "controlled Windows -I serve profile with bound audited bootstrap",
+    "entry contract amendment and corresponding oracle freeze",
+    "no new launcher or ordinary-start fallback",
+    "no changed business deadline",
+    "no bootstrap/native qualification, publication or existing-service restart authorization"
+  ],
+  "scope": [
+    "OWN-13.PROFILE",
+    "OWN-13.ORIGIN",
+    "OWN-13.WIRING"
+  ],
+  "frozen_oracle_inputs": [
+    "ai_host\\tests\\test_windows_entry_admission_contract.py",
+    "ai_host\\tests\\entry_admission_support.py",
+    "openspec\\changes\\add-provider-neutral-project-reporting\\ownership-entry-feature-list.json",
+    "openspec\\changes\\add-provider-neutral-project-reporting\\specs\\windows-host-entry\\spec.md"
+  ],
+  "regression_not_frozen": [
+    "ai_host\\tests\\test_exit_cleanup_resource_gates.py"
+  ],
+  "regression_migration_rule": "Rebind legacy living_children observation during M2; preserve the 14 cleanup assertions, never keep a scanner fallback merely to satisfy these supplemental tests.",
+  "not_closed": [
+    "OWN-13 parent and actual startup-fact provenance",
+    "actual admitted bootstrap profile",
+    "WorkloadScope, creator-held roots and native Job containment",
+    "HostObservationScope native role and coverage",
+    "producer seal and complete OWN-01..14/native acceptance",
+    "historical ownership incidents and human/release/migration gates"
+  ],
+  "interpreter": "D:\\AIGC\\m13-1202\\cpython-31310-qualification\\venv\\Scripts\\python.exe",
+  "python_version": "3.13.10",
+  "validation": {
+    "runner": "scripts\\validation\\run_report_authoring_tests.py",
+    "selection": [
+      "ai_host\\tests\\test_windows_entry_admission_contract.py",
+      "ai_host\\tests\\test_exit_cleanup_resource_gates.py"
+    ],
+    "arguments": [
+      "-q", "-rx", "--tb=short", "-p", "no:cacheprovider",
+      "-o", "asyncio_default_fixture_loop_scope=function",
+      "-o", "xfail_strict=true"
+    ],
+    "collected": 46,
+    "frozen_entry_cases": 32,
+    "passed_existing_cleanup": 14,
+    "expected_failed_entry": 32,
+    "unexpected_failures": 0,
+    "unexpected_passes": 0,
+    "exact_manifest_match": true,
+    "unmasked_command_difference": "--runxfail; entry test file only",
+    "unmasked_expected_failures": 32,
+    "unmasked_failure_message": "ModuleNotFoundError: No module named 'ai_host.entry_admission'",
+    "compute_done_exit_code": 1,
+    "compute_done_result": "0/3 entry subfeatures done; all entry implementation remains OPEN",
+    "qualification_workload_children_started": 0,
+    "native_status": "NOT_RUN",
+    "bootstrap_status": "NOT_QUALIFIED",
+    "synthetic_policy_facts_are_bootstrap_proof": false
+  },
+  "sha256": {
+    "ai_host\\tests\\test_windows_entry_admission_contract.py": "6eafa373434bfc97209a5113bc8fd45c1c72b10865a9272f5bcf40dbdfb01318",
+    "ai_host\\tests\\entry_admission_support.py": "de2f3aa11954167e8ffb5d25dc14fa21fc15ec54605174f2ab6838e344c56e97",
+    "ai_host\\tests\\test_exit_cleanup_resource_gates.py": "746ea9f4bef48db4db77268be34b5c0e0e0bbc20823bd63a39e746b5737bf84c",
+    "openspec\\changes\\add-provider-neutral-project-reporting\\ownership-entry-feature-list.json": "25b53254833bfe59c092d079831a9d70a7b38f35add7a307a2d66cc2ba5ae701",
+    "openspec\\changes\\add-provider-neutral-project-reporting\\specs\\windows-host-entry\\spec.md": "923a755e6f07f7c479aaa12f78fc6d06e634f116a61afbd179c361707e741dfb",
+    "openspec\\changes\\add-provider-neutral-project-reporting\\process-ownership-decision.md": "3377947b22df3beb18e28eb14cd49287295d2a57d08e3cfb408da361a1798858",
+    "scripts\\validation\\run_report_authoring_tests.py": "9b29b398b451983714a237618dadd94b1fe80e67b7a93faad7a76ae4a76ac0ba",
+    "scripts\\validation\\report_test_lane_guard.py": "ae4a8bda207b034464bf684a1ba3163906daaecdbed1a2ca3f7ec23482612daf",
+    "ai_host\\tests\\conftest.py": "d9b3ed693516468bbe627226b9b1076ab8a7dca708d62b60afe45867d273f542",
+    "pytest.ini": "bf6027e730854988da94fe80921ffa48a6bd681f95f1bee101fd4e6fc7feac7a"
+  },
+  "local_evidence_root": "C:\\Users\\lsheng2\\.copilot\\session-state\\b61db720-d372-472f-aafe-8560db8fe177\\files\\windows-entry-1937",
+  "evidence_sha256": {
+    "entry-freeze.xml": "9f47b5f2221af7458524ebbf82a7c9e1efe5f313ca1f24d850bf3b116d7d08b7",
+    "entry-unmasked-red.xml": "85f947e11f8b81899f01ae8ec44bad7ed10487f127272ca3fd65c8ab0cc3bc4f",
+    "entry-freeze.log": "9037f41f3692084028f135eb1d88c1305370d0f5d904fb6e9f612adb62f0f6a3",
+    "entry-unmasked-red.log": "fa084c738622d7a8f2ffcdf8ebcdbffe9f95f18c7af43ed8044175b6d0cd5ad9"
+  },
+  "allowed_future_oracle_edits": "For frozen_oracle_inputs, only remove expected-failure decorators and their unused marker definition; behavioral changes require a new owner-approved freeze. Other hashes bind evidence inputs, not immutable implementation details.",
+  "unchanged_existing_authorities": [
+    "SUMMARY feature_list.json",
+    "embedding feature_list.json",
+    "AIB feature_list.json",
+    "runtime_artifact.json",
+    "historical native receipts"
+  ]
+}

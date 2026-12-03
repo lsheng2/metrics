@@ -1,7 +1,9 @@
 # Process Ownership Decision Card
 
-Status: Owner authorized execution of the Windows-first `f07024e` design and
-bounded packet on 2026-12-03 at 18:23. New executable acceptance is not frozen.
+Status: Owner authorized the Windows-first `f07024e` design/budget at 18:23 and
+selected the controlled Windows `-I` entry and corresponding acceptance freeze
+at 19:37 on 2026-12-03. Entry-policy/wiring oracles are frozen below; the remaining
+ownership matrix and native witnesses are not collectively frozen or passed.
 Windows is the selected implementation/qualification target, not yet qualified.
 Linux is DEFERRED and is not an execution prerequisite. This is not a runtime receipt.
 Execution state remains exclusively in `tasks.md`.
@@ -41,7 +43,7 @@ Qualify two parts of the recommendation:
 
 - A self-admitted Job observes only the interval after admission. Do not call it
   birth-to-exit coverage or allow arbitrary late embedding to claim full coverage.
-  Production entry eligibility below is an explicit approval item.
+  The approved entry restriction below still requires actual eligibility evidence.
 - A Job cannot stop arbitrary Python code from creating another process.
   `seal` means existing application producers have stopped and the launch owner
   rejects further launches; it is not a new operating-system guarantee.
@@ -74,7 +76,7 @@ Do not permit imports from private implementation modules or add exceptions.
 Scripts already have composition access. AIB remains a consumer of its existing
 host lifecycle, with no new process manager or SDK contract.
 
-Proposed public API (names to freeze with the executable acceptance contract):
+Proposed public API (names to freeze with the remaining executable acceptance contract):
 
 | API | Authority and lifetime |
 | --- | --- |
@@ -142,7 +144,7 @@ portability changes are part of the present Windows packet.
 
 ### Production entry and producer seal (Windows packet)
 
-Entry-profile decision remains open after the R0 commit `3d378ba`.
+Entry-profile choice is approved by the owner's 2026-12-03 19:37 instruction.
 The selected `pyvenv.cfg` excludes system site packages; the inspected
 `pywin32.pth` imports `win32/lib/pywin32_bootstrap.py`, whose visible body locates
 the `pywin32_system32` namespace and adds a DLL directory. This source inspection
@@ -151,16 +153,76 @@ Ordinary Python startup permits environment/user-site customization before
 `manage.py`; current callback capture cannot retroactively establish that interval.
 No actual pre-entry leak is claimed from that fact.
 
-Proposed first supported profile: the selected interpreter with
+Selected first supported profile: the selected interpreter with
 `python -I manage.py serve`, a bound/audited site bootstrap and entry prelude,
 and explicit project-path insertion in `manage.py`. `-I` alone is insufficient:
 it does not disable site `.pth` execution. Unknown bootstrap or late invocation
 must fail before listener/runtime activation. Existing qualified fixture commands
 already use `-I`, but that does not authorize changing the production launcher.
-The owner question offered this restricted entry versus retaining the existing
-launch contract and designing a creation-bound launcher. It returned owner
-unavailable, not approval. Neither entry change nor an additional launcher was
-implemented; do not launch native qualification or freeze an undecided entry oracle.
+The owner selected this restricted entry, not a new launcher. Remove ordinary
+serve-start fallback when implementing it; do not retain a compatibility switch.
+This supersedes the unanswered entry question recorded at `4190060`.
+It does not qualify bootstrap/native behavior or authorize publication,
+existing-service restart, migration or changes to business deadlines.
+No product entry implementation or actual admitted bootstrap manifest is included
+in this contract/oracle packet.
+
+#### Entry policy and wiring freeze
+
+The supplemental `ownership-entry-feature-list.json` binds 32 pending
+entry-policy/wiring cases. The 14 unchanged R0 cleanup cases remain supplemental
+regression evidence, not frozen ownership oracles: they currently patch
+`living_children`. During M2, rebind their observation seam to the host scope,
+preserving unknown-callback refusal, independent finalizer cleanup, late-resource
+failure and retained-error assertions. Do not retain a scanner shim to satisfy them.
+This entry manifest does not alter
+the frozen SUMMARY/embedding/AIB feature lists and is not another execution ledger.
+`tasks.md` remains the sole execution frontier. Fingerprints are retained in
+`evidence/windows-entry-oracle-freeze.json`; subsequent implementation may remove
+expected-failure markers, not relax these assertions.
+
+The admission owner is the internal `ai_host.entry_admission` module.
+`admit_current_entry(entry_file)` returns the original read-only host observer,
+or raises `EntryAdmissionError` carrying a stable `code`.
+It accepts no caller-supplied profile, facts, PID, receipt or `no_children` flag.
+The `manage.py` sequence is project-path insertion, callback capture, entry
+admission, then Django dispatch. Refusal exits 3 before dispatch; other management
+commands do not allocate a host observation scope. Original command arguments,
+including deadlines, pass unchanged. No extra command/launcher is introduced.
+
+Its three internal IO seams are `_read_entry_profile(entry_file)`,
+`_read_current_entry_facts(entry_file)` and `_enter_host_observer(verified_entry)`.
+The first reads a separately admitted immutable profile, never learns one from
+the current machine. The second observes startup inputs and provenance; the third
+is the native observation boundary. `_admitted_entry` retains the one admission.
+These are narrow test seams, not SDK/public library APIs or a provider framework.
+
+The version-1 policy envelope is fixed by `entry_admission_support.py`: profile
+identity, Windows platform, interpreter version/image digest, exact bootstrap
+input map and entry source map. Observations include the isolation properties,
+complete bootstrap evidence, customization modules, actual/original entry and
+invocation/phase facts. The support file's repeated-digit hashes are explicitly
+synthetic; its three bootstrap rows are NOT the installed profile's full inventory.
+The real collector must bind all executed bootstrap inputs, including relevant
+loader/bytecode/native artifacts, or report unknown. Caller assertions or mere
+module presence cannot establish freshness. A matching policy decision alone is
+not a creation capability or native qualification.
+
+| Refusal code | Condition |
+| --- | --- |
+| `entry_not_isolated` | Any required isolation property is absent. |
+| `entry_profile_unavailable` / `entry_profile_invalid` | Profile missing/unreadable or unsupported/malformed; no generated default. |
+| `entry_profile_mismatch` | Interpreter, bootstrap inventory or entry binding differs. |
+| `entry_bootstrap_unknown` | Incomplete/unreadable observation or unapproved customization. |
+| `entry_not_fresh` / `entry_not_direct` | Late phase, embedding or different original invocation. |
+| `entry_identity_changed` | A different entry attempts to reuse the existing admission. |
+| `entry_observation_failed` | Native admission fails; preserve local cause, no fallback. |
+
+The fixtures replace only IO/native boundaries and guard against process launch
+or native exit. Their results prove policy/wiring behavior only. The actual
+bootstrap collector, Job coverage, role separation, producer seal and P2 N5/N6
+native witnesses still require their own implementation and qualification.
+No `OWN-13` parent or whole `OWN-10/11` is closed by this entry-policy freeze.
 
 Retain `manage.py serve` and the existing single-process composition.
 Windows early self-admission remains conditional on a qualified
@@ -240,8 +302,9 @@ merely making imports succeed or copying Windows receipts is insufficient.
 ## Acceptance contract to freeze before implementation
 
 Keep existing SUMMARY/embedding/AIB feature lists and business assertions
-unchanged. Draft new executable ownership cases under the public boundary;
-request acceptance-owner approval of their exact committed bytes before M1.
+unchanged. The owner-directed entry subset above is frozen separately; it does
+not freeze the remaining shared/Windows ownership cases. Draft those executable
+cases and obtain acceptance-owner approval of their committed bytes before M1.
 This design approval does not silently authorize rewriting an existing oracle.
 Old implementation-specific scan tests may be replaced only with an explicit
 old requirement -> new test mapping, preserving resource safety requirements.
@@ -260,7 +323,7 @@ old requirement -> new test mapping, preserving resource safety requirements.
 | OWN-10 | Unknown or unsealed cannot enable dependent cleanup. | Common host logic plus native query witness. | Same logic; live self is not mistaken for an empty subtree. |
 | OWN-11 | Final check follows cleanup/finalizers. | Late child appears in final Job check. | Late child or populated nested cgroup appears in final hierarchy check. |
 | OWN-12 | Partial/changing evidence never means complete-empty. | Changing Job buffers; missing IOCP notifications. | Partial hierarchy/permission loss/event loss; bounded retry exhaustion. |
-| OWN-13 | Entry coverage is proved, not asserted retrospectively. | Late self-admission is ineligible. | Post-exec cgroup migration or missing manager-entry proof is ineligible. |
+| OWN-13 | Entry coverage is proved, not asserted retrospectively. | Controlled -I plus bound bootstrap/direct prelude; late entry is ineligible. Entry-policy/wiring subset frozen; native coverage pending. | Post-exec cgroup migration or missing manager-entry proof is ineligible. |
 | OWN-14 | Creator-held foreign sentinel survives cleanup. | Sentinel outside target Job. | Sentinel in a separate task-owned manager/cgroup scope. |
 
 Freeze shared deterministic tests and the selected Windows native witnesses.

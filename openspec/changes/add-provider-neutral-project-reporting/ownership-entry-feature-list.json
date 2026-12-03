@@ -1,0 +1,61 @@
+{
+  "change": "add-provider-neutral-project-reporting",
+  "features": [
+    {
+      "id": "OWN-13.PROFILE",
+      "behavior": "Isolated flags alone cannot admit missing, changed or incompletely observed startup evidence.",
+      "spec": "openspec/changes/add-provider-neutral-project-reporting/specs/windows-host-entry/spec.md",
+      "scenario": "A valid isolation flag accompanies invalid bootstrap evidence",
+      "acceptance_tests": [
+        "ai_host.tests.test_windows_entry_admission_contract::test_nonisolated_start_is_refused_before_observer_creation[isolated]",
+        "ai_host.tests.test_windows_entry_admission_contract::test_nonisolated_start_is_refused_before_observer_creation[ignore_environment]",
+        "ai_host.tests.test_windows_entry_admission_contract::test_nonisolated_start_is_refused_before_observer_creation[no_user_site]",
+        "ai_host.tests.test_windows_entry_admission_contract::test_nonisolated_start_is_refused_before_observer_creation[safe_path]",
+        "ai_host.tests.test_windows_entry_admission_contract::test_bound_profile_drift_is_not_self_admitted[platform]",
+        "ai_host.tests.test_windows_entry_admission_contract::test_bound_profile_drift_is_not_self_admitted[python-version]",
+        "ai_host.tests.test_windows_entry_admission_contract::test_bound_profile_drift_is_not_self_admitted[executable]",
+        "ai_host.tests.test_windows_entry_admission_contract::test_bound_profile_drift_is_not_self_admitted[extra-pth]",
+        "ai_host.tests.test_windows_entry_admission_contract::test_bound_profile_drift_is_not_self_admitted[changed-pth]",
+        "ai_host.tests.test_windows_entry_admission_contract::test_bound_profile_drift_is_not_self_admitted[missing-bootstrap]",
+        "ai_host.tests.test_windows_entry_admission_contract::test_bound_profile_drift_is_not_self_admitted[entry-bytes]",
+        "ai_host.tests.test_windows_entry_admission_contract::test_bound_profile_drift_is_not_self_admitted[unlisted-entry]",
+        "ai_host.tests.test_windows_entry_admission_contract::test_isolation_does_not_excuse_unverified_bootstrap[incomplete]",
+        "ai_host.tests.test_windows_entry_admission_contract::test_isolation_does_not_excuse_unverified_bootstrap[truthy-string]",
+        "ai_host.tests.test_windows_entry_admission_contract::test_isolation_does_not_excuse_unverified_bootstrap[sitecustomize]",
+        "ai_host.tests.test_windows_entry_admission_contract::test_isolation_does_not_excuse_unverified_bootstrap[usercustomize]",
+        "ai_host.tests.test_windows_entry_admission_contract::test_missing_profile_cannot_be_generated_from_current_facts[absent]",
+        "ai_host.tests.test_windows_entry_admission_contract::test_missing_profile_cannot_be_generated_from_current_facts[unreadable]",
+        "ai_host.tests.test_windows_entry_admission_contract::test_missing_profile_cannot_be_generated_from_current_facts[empty]",
+        "ai_host.tests.test_windows_entry_admission_contract::test_missing_profile_cannot_be_generated_from_current_facts[unsupported]",
+        "ai_host.tests.test_windows_entry_admission_contract::test_unreadable_startup_facts_are_not_empty_success"
+      ]
+    },
+    {
+      "id": "OWN-13.ORIGIN",
+      "behavior": "Late or embedded entry cannot mint coverage, and reuse retains the original entry identity and interval.",
+      "spec": "openspec/changes/add-provider-neutral-project-reporting/specs/windows-host-entry/spec.md",
+      "scenario": "A late invocation requests coverage",
+      "acceptance_tests": [
+        "ai_host.tests.test_windows_entry_admission_contract::test_late_or_embedded_calls_cannot_mint_entry_coverage[late-entry_not_fresh]",
+        "ai_host.tests.test_windows_entry_admission_contract::test_late_or_embedded_calls_cannot_mint_entry_coverage[embedded-entry_not_direct]",
+        "ai_host.tests.test_windows_entry_admission_contract::test_late_or_embedded_calls_cannot_mint_entry_coverage[different-original-entry-entry_not_direct]",
+        "ai_host.tests.test_windows_entry_admission_contract::test_caller_assertion_is_not_an_entry_proof",
+        "ai_host.tests.test_windows_entry_admission_contract::test_eligible_entry_admits_once_and_reuses_original_scope",
+        "ai_host.tests.test_windows_entry_admission_contract::test_existing_scope_does_not_admit_a_different_entry"
+      ]
+    },
+    {
+      "id": "OWN-13.WIRING",
+      "behavior": "Capture and admission precede Django dispatch; refusal has no fallback, and valid dispatch preserves business arguments.",
+      "spec": "openspec/changes/add-provider-neutral-project-reporting/specs/windows-host-entry/spec.md",
+      "scenario": "Admission fails at the native boundary",
+      "acceptance_tests": [
+        "ai_host.tests.test_windows_entry_admission_contract::test_failed_native_admission_has_no_fallback",
+        "ai_host.tests.test_windows_entry_admission_contract::test_manage_refusal_precedes_django_import_and_has_no_dispatch",
+        "ai_host.tests.test_windows_entry_admission_contract::test_manage_preserves_explicit_business_deadline_arguments",
+        "ai_host.tests.test_windows_entry_admission_contract::test_manage_uses_its_own_project_path_not_working_directory",
+        "ai_host.tests.test_windows_entry_admission_contract::test_nonserve_management_does_not_allocate_host_observation"
+      ]
+    }
+  ]
+}
