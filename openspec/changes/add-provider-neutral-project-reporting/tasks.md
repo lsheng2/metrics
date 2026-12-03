@@ -1,8 +1,8 @@
 # Provider-Neutral Project Reporting Execution Plan
 > Do not execute parent summaries as one giant task.
 ## Now / Next / Blockers
-Now: 2ce39b2 completes direct-command unit migration30 PASS. Six native bodies remain NOTRUN. Read-only bootstrap preparation records215 modules/42 images/no unknown loader or customization; this excludes lazy _host_entry imports and is explicitly NOT a complete closure or policy.
-Next: Freeze exact minimal ControlSession/OwnedRoot signal interfaces and pure/P3 witnesses for accepted checked-AllocConsole design, then implement/migrate actual fixtures and issue immutable-copy inputs. No inherited bootstrap channel, extra sender or repeat of unchanged pure packets.
+Now: Private console allocation7 pure witnesses authored before implementation; exact adapter-only freeze precedes its TDD increment. Existing source2ce39b2 host units30 PASS; six native bodies remain NOTRUN. Bootstrap215/42 preparation is not a complete closure.
+Next: Approve and implement this narrow allocation adapter, then freeze the ControlSession lease/sequence and P3 signal-source interfaces. No inherited bootstrap channel, extra sender or repeat of unchanged pure packets.
 Blockers: Actual entry/native qualification UNQUALIFIED. Full closure issuance, signals and creator-bound native fixtures remain pending, including test_serve_manage_entry_captures_callbacks_before_importing_django. No global PID cleanup, retroactive qualification, release or restart.
 Assumptions: existing Windows artifacts and main/dev12 remain immutable; Linux/WSL/Docker work is deferred and not blocking. No business deadline/archive-byte rewrite, real-data/provider/model action or publication. One ledger; platform qualification and historical incident disposition remain separate.
 Evidence: own-direct-consumer-red.xml8 FAIL/22 PASS; misleadingly named own-direct-consumer-green.xml is7 FAIL/23 PASS (release pin), not green; own-direct-consumer-unit-green.xml30 PASS, not installed admission. own-bootstrap-raw.json binds its observer SHA and diagnostic-only facts. Prior host103/independent11/creation40 and native-draft2 PASS/6 NOTRUN unchanged; mixed149 quarantined. Files: ledger and relocated historical paragraph; no new product change.
@@ -72,6 +72,7 @@ The design's section7 defines scope, dependencies, examples and stopping rules. 
   - [x] OWN.D.IDENTITY - Read-only creation output with no lookup/reopen/adoption; closed access refuses.40 pure PASS including frozen3 after RED, creation-audit1/1. Original handle remains control authority; native wrapper-aware witnesses remain a separate amendment.
   - [x] OWN.D.NATIVE-DRAFT - Creator/actor exact-set amendment for N3-N6 and single atomic root-ready payload;2 pure RED ->GREEN, all6 native cases remain NOTRUN. Exact byte approval precedes execution.
   - [x] OWN.D.UNIT - Shared configured_command and all discovered consumers migrated;30 pure PASS, unchanged assertions. Two fatal-exit native cases explicitly excluded; artifact admission remains independently qualified.
+  - [ ] OWN.D.CONSOLE-ALLOC - Pure seven-node allocation/stdio/failure contract, then private adapter implementation; no public session or native signal claim.
 - [ ] OWN.E - Freeze exact P2/P3 inputs and collection; run the six probes and one host/non-host qualification packet under the existing cumulative60-minute budget; stop on first unexpected native failure.
 - [ ] OWN.F - Obtain incremental independent signoff, specific historical-incident disposition and human acceptance; compute all applicable manifests from fresh evidence. No implicit publication, migration or whole-parent archive.
 ## Current Execution

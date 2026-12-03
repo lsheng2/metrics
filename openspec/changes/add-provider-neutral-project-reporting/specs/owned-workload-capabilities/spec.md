@@ -84,3 +84,21 @@ the native manifest consumes both processes' JUnit. Collection grants no budget.
 P2 remains at most6 probes, each20s+5s cleanup, total3min; P3 remains host59<=600s
 and deduplicated reporting49/embedding15<=2700s, cumulative native+cleanup<=60min,
 no retries-to-green. Frozen entry/SUMMARY manifests remain unchanged.
+
+### Requirement: Console allocation does not adopt an ambient attachment
+The private Windows console adapter SHALL publish a console capability only after
+successful new allocation, preservation of borrowed stdio and checked CTRL_C-ignore
+setup. It SHALL preserve an opening record before native acquisition and release
+only newly acquired resources on setup failure. It SHALL NOT detach an existing
+console after allocation refusal, close borrowed stdio, swallow interruption or
+retry uncertain attachment into normal success.
+
+#### Scenario: Private console allocation and failure
+- **GIVEN** redirected stdio and either an existing console, a new allocation,
+  setup failure, interruption, or uncertain attachment
+- **WHEN** the adapter opens or closes its console resource
+- **THEN** allocation refusal does not detach, success preserves redirection and
+  closes only new handles, setup failure rolls back its own allocation, and
+  unknown attachment forbids further detach
+- **AND** these pure adapter witnesses do not qualify native signals or publish
+  a ControlSession; its lease/sequence contract remains a separate increment

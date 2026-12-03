@@ -1,0 +1,20 @@
+{
+  "change": "add-provider-neutral-project-reporting",
+  "features": [
+    {
+      "id": "OWN-CONSOLE-ALLOC",
+      "behavior": "Create only a new private console, preserve borrowed stdio, and never detach ambient or uncertain attachment.",
+      "spec": "openspec/changes/add-provider-neutral-project-reporting/specs/owned-workload-capabilities/spec.md",
+      "scenario": "Private console allocation and failure",
+      "acceptance_tests": [
+        "service_lifecycle_engine/tests/test_owned_console_allocation.py::test_existing_console_refusal_never_detaches_or_closes_borrowed_handles",
+        "service_lifecycle_engine/tests/test_owned_console_allocation.py::test_allocation_preserves_redirected_stdio_and_releases_only_new_handles",
+        "service_lifecycle_engine/tests/test_owned_console_allocation.py::test_setup_failure_releases_only_the_new_allocation_and_preserves_cause[stdio]",
+        "service_lifecycle_engine/tests/test_owned_console_allocation.py::test_setup_failure_releases_only_the_new_allocation_and_preserves_cause[ignore]",
+        "service_lifecycle_engine/tests/test_owned_console_allocation.py::test_interruption_after_allocation_rolls_back_without_swallowing_interrupt",
+        "service_lifecycle_engine/tests/test_owned_console_allocation.py::test_unknown_attachment_never_detaches_a_possibly_different_console",
+        "service_lifecycle_engine/tests/test_owned_console_allocation.py::test_failed_detach_cannot_be_retried_into_a_success_receipt"
+      ]
+    }
+  ]
+}
