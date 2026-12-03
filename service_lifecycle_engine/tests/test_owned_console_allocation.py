@@ -4,9 +4,6 @@ from importlib import import_module
 
 import pytest
 
-pytestmark = pytest.mark.xfail(reason="OWN-CONSOLE allocation pending")
-
-
 class Kernel:
     def __init__(self):
         self.stdio = {-10: 11, -11: 12, -12: 13}
