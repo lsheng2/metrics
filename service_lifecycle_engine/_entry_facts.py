@@ -99,6 +99,15 @@ def _phase(entry, runtime, closure):
 
 
 def _direct(entry, runtime):
+    frames = runtime["entry_frames"]
+    _require(bool(frames), "entry_not_direct")
+    original_path, original_code, _ = frames[-1]
+    _require(Path(original_path).is_absolute()
+             and original_code.co_filename == original_path, "entry_not_direct")
+    original_entry = Path(original_path).resolve()
+    _require(original_entry == entry, "entry_not_direct")
+    _require(all(Path(path).is_absolute() and Path(path).resolve() == original_entry
+                 and code.co_filename == path for path, code, _ in frames), "entry_not_direct")
     original, native = runtime["original_argv"], runtime["native_argv"]
     # Minimal supported spelling: an explicit isolated direct script, no -m/-c,
     # alternate interpreter flags or argv-derived replacement of the entry frame.
@@ -106,9 +115,12 @@ def _direct(entry, runtime):
              and len(original) >= 3 and original[1] == "-I"
              and len(native) == len(original), "entry_not_direct")
     _require(native[1:] == original[1:], "entry_not_direct")
+    # Relative argv is only an additional consistency check, never an origin
+    # anchor: cwd changes cannot replace the original entry frame checked above.
     _require(all(Path(argv[0]).resolve() == Path(runtime["executable"])
-                 and Path(argv[2]).resolve() == entry for argv in (original, native)),
+                 and Path(argv[2]).resolve() == original_entry for argv in (original, native)),
              "entry_not_direct")
+    return original_entry
 
 
 def _module_closure(runtime, resolution, artifacts, phase):
@@ -160,7 +172,7 @@ def _collect(entry, directory):
         "isolated", "ignore_environment", "no_user_site", "safe_path")), "entry_not_isolated")
     _require(not runtime["customization_files"]
              and not any(name in runtime["modules"] for name in ("sitecustomize", "usercustomize")))
-    _direct(entry, runtime)
+    original_entry = _direct(entry, runtime)
     phase = _phase(entry, runtime, closure)
     if any(name in runtime["modules"] for name in resolution["application_modules"]):
         phase = "application"
@@ -194,7 +206,7 @@ def _collect(entry, directory):
         "customization_modules": [name for name in ("sitecustomize", "usercustomize")
                                   if name in runtime["modules"]],
         "entry_file": str(entry), "entry_sha256": _bound(artifacts, str(entry), ("entry",)),
-        "original_entry_file": str(entry), "invocation": "direct-file", "phase": phase,
+        "original_entry_file": str(original_entry), "invocation": "direct-file", "phase": phase,
     }
 
 

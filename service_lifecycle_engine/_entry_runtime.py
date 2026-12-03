@@ -125,9 +125,10 @@ def runtime_inputs(entry_file):
     frame = sys._getframe()
     try:
         while frame is not None:
-            if (frame.f_globals.get("__name__") == "__main__"
-                    and Path(frame.f_code.co_filename).resolve() == entry_file):
-                frames.append((str(entry_file), frame.f_code, frame.f_lasti))
+            if frame.f_globals.get("__name__") == "__main__":
+                # Preserve the original outer script, including foreign origins.
+                # Filtering by the request would let nested exec conceal it.
+                frames.append((frame.f_code.co_filename, frame.f_code, frame.f_lasti))
             frame = frame.f_back
     finally:
         del frame
