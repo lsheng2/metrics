@@ -9,7 +9,7 @@ from uuid import uuid4
 from . import _windows_job as _io
 from ._owned_cleanup import raise_failures
 from ._owned_values import (
-    AbortResult, AdmissionError, EntryProofError, LaunchSpec, ProcessScopeSnapshot,
+    AbortResult, AdmissionError, LaunchSpec, ProcessScopeSnapshot,
     RootObservation, ScopeStateError, StopRequest, UnsupportedProfileError, WorkloadResult,
 )
 
@@ -200,16 +200,3 @@ class OwnedRoot:
             if result.state == "unknown":
                 self._scope._remember(result.errors or ("unknown_stop",))
             return result
-
-
-class HostObservationScope:
-    __slots__ = ()
-
-    def __new__(cls, *args, **kwargs):
-        raise TypeError("Host observation requires verified entry")
-
-    @classmethod
-    def enter(cls, entry_proof: object) -> HostObservationScope:
-        # Positive admission requires a separately approved verifier bridge.
-        # No caller-asserted proof, dynamic import, or success-shaped substitute.
-        raise EntryProofError("Verified-entry proof bridge is not implemented")

@@ -67,6 +67,8 @@ def _kernel():
         "SetHandleInformation": (B, [H, D, D]),
         "CloseHandle": (B, [H]),
         "GetCurrentProcess": (H, []),
+        "GetCurrentProcessId": (D, []),
+        "AssignProcessToJobObject": (B, [H, H]),
         "GetStdHandle": (H, [D]),
         "DuplicateHandle": (B, [H, H, H, C.POINTER(H), D, B, D]),
         "CreateFileW": (H, [W, D, D, P, D, D, H]),

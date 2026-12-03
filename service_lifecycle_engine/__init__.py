@@ -105,7 +105,8 @@ from ._owned_values import (
     ProcessScopeSnapshot, RootObservation, ScopeOpenError, ScopeStateError,
     StdioSpec, StopFile, StopRequest, UnsupportedProfileError, WorkloadResult,
 )
-from ._ownership import HostObservationScope, OwnedRoot, WorkloadScope
+from ._host_observer import HostObservationScope
+from ._ownership import OwnedRoot, WorkloadScope
 
 __all__ = [
     "AbortResult", "AdmissionError", "EntryProofError", "HostObservationScope",

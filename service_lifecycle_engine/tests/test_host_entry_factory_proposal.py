@@ -35,9 +35,6 @@ FACTS = {
 }
 
 
-pending = pytest.mark.xfail(reason="OWN-ENTRY-ATOMIC correction awaits approval and implementation")
-
-
 def wire(monkeypatch):
     def forbidden(*args, **kwargs):
         raise AssertionError("Entry gate tests must not invoke the native kernel")
@@ -71,7 +68,6 @@ def wire(monkeypatch):
     return SimpleNamespace(api=api, verifier=verifier, facts=facts, events=events, observer=observer)
 
 
-@pending
 def test_policy_location_is_bound_to_library_deployment_not_request_or_cwd(monkeypatch, tmp_path):
     api = import_module("service_lifecycle_engine")
     verifier = import_module("service_lifecycle_engine._host_entry")
@@ -95,7 +91,6 @@ def test_policy_location_is_bound_to_library_deployment_not_request_or_cwd(monke
     assert reads == [expected]
 
 
-@pending
 def test_enter_verifies_actual_entry_before_single_native_admission(monkeypatch):
     harness = wire(monkeypatch)
     result = harness.api.HostObservationScope.enter(ENTRY)
@@ -103,7 +98,6 @@ def test_enter_verifies_actual_entry_before_single_native_admission(monkeypatch)
     assert harness.events == ["policy", "facts", "native"]
 
 
-@pending
 @pytest.mark.parametrize("forged", [
     object(), {"entry_file": str(ENTRY), "bootstrap_complete": True},
     SimpleNamespace(entry_file=ENTRY, bootstrap_complete=True),
@@ -115,7 +109,6 @@ def test_caller_evidence_never_selects_or_authorizes_entry(monkeypatch, forged):
     assert harness.events == []
 
 
-@pending
 def test_direct_late_entry_is_refused_even_for_a_listed_path(monkeypatch):
     harness = wire(monkeypatch)
     harness.facts["phase"] = "application"
@@ -125,7 +118,6 @@ def test_direct_late_entry_is_refused_even_for_a_listed_path(monkeypatch):
     assert harness.events == ["policy", "facts"]
 
 
-@pending
 def test_factory_does_not_trust_an_earlier_application_eligibility_check(monkeypatch):
     harness = wire(monkeypatch)
     harness.facts["bootstrap_files"]["site-packages/pywin32.pth"] = "9" * 64
@@ -135,7 +127,6 @@ def test_factory_does_not_trust_an_earlier_application_eligibility_check(monkeyp
     assert harness.events == ["policy", "facts"]
 
 
-@pending
 def test_direct_reentry_cannot_start_a_new_coverage_interval(monkeypatch):
     harness = wire(monkeypatch)
     assert harness.api.HostObservationScope.enter(ENTRY) is harness.observer
@@ -144,7 +135,6 @@ def test_direct_reentry_cannot_start_a_new_coverage_interval(monkeypatch):
     assert harness.events == ["policy", "facts", "native"]
 
 
-@pending
 def test_native_failure_preserves_cause_without_retry_or_fallback(monkeypatch):
     harness = wire(monkeypatch)
     fault = PermissionError("synthetic self-Job admission denied")
