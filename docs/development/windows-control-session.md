@@ -5,6 +5,27 @@ existing WorkloadScope and OwnedRoot instead of creating another process manager
 Current evidence is deterministic raw-Win32-IO testing only. Native
 adapter/profile status remains **UNQUALIFIED**.
 
+## Startup Profile Binding
+
+The private `windows-startup-closure-v1.json` sidecar is strict: unknown/duplicate
+fields refuse. It is not another public profile.
+
+- Top-level fields are `schema_version: 1`, `profile_sha256` of primary bytes, `purpose: production|qualification`, nonempty `issuer`/`approval_reference`, `artifacts`, `resolutions`, and `entry_phases`.
+- `artifacts` maps canonical absolute paths to exactly `{sha256, kind}`. Kinds are `executable`, `process-image`, `python-dll`, `venv`, `pth`, `source`, `pyc`, `native`, `entry`; every bound file is hashed, including the redirector, actual image, native image closure and entry.
+- `resolutions` maps each canonical entry path to its exact startup resolution; its entry set must equal `entry_phases`. Each resolution contains ordered `sys_path`, `meta_path`, `path_hooks`, `pth_files`, `customization_files`, `dll_directories`, plus `native_images` membership; `bootstrap_files` maps primary logical names to artifact paths; `application_modules` lists exact late-phase sentinel names; `modules` maps every eager module name to exactly `{loader, origin, locations, cached, code_sha256}`. Finder/hook names are module-qualified. All eager modules, including the library prelude, must be reviewed before issuance. Artifacts may be shared, but another entry's resolution or a permissive module union cannot substitute for this entry's exact prelude. The unissued single-resolution draft is not supported.
+- Loaders are `builtin`, `frozen`, `namespace`, `source`, `pyc`, `extension`; unknown/custom/zip loaders refuse. Source plus any present validated cache are separately bound; cached code must equal compiled source. Frozen/source/pyc code hashes use SHA256 of CPython `marshal.dumps(code)` under the pinned interpreter. Namespace origins/caches/code hashes are null and ordered locations are explicit; no invented `__file__`. The audited `pywin32_system32` first-existing namespace directory supplies the bound native-loader input.
+- `entry_phases` maps canonical entry paths to `{code_sha256, offsets: [inclusive_start, inclusive_end], phase: entry-prelude|application}` records. Exactly one range must match the nearest actual entry frame. A reviewed application site or sentinel import refutes freshness; extra application modules/DLLs do not become fabricated bootstrap drift or confer admission.
+- `native_images` binds a complete, duplicate-free membership set, not Windows module-enumeration order. Every baseline image still requires its artifact path/hash/kind; prelude membership is exact, and application-phase observations must retain every baseline image. DLL search directories and other ordered resolution inputs remain ordered. Reordered enumeration of the same images neither weakens provenance nor proves a changed loader search path.
+
+Administrative issuance must freeze/audit the full startup and eager-library
+closure, including bytecode/loader semantics, **before interpreter creation**,
+and protect it through admission. Current hashes/modules cannot prove historical
+absence of processes/threads or unloaded code. Native directory inputs rely on
+that audited bootstrap; this is not an executed-byte/AddDllDirectory history or
+hostile-administrator attestation. No auto-learning, profile writer, native
+qualification, deployment promotion or startup-resource absence claim is supplied.
+Selected closure completeness and actual N5/N6 remain separate gates.
+
 ## Acquisition And Launch
 
 Ordinary `windows-job-v1` launches use CREATE_NO_WINDOW for the directly created

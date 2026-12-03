@@ -183,9 +183,17 @@ def _collect(entry, directory):
     if any(name in runtime["modules"] for name in resolution["application_modules"]):
         phase = "application"
     for key in fixed:
-        # Late imports may load additional DLLs, but cannot remove bound originals.
-        if key == "native_images" and phase == "application":
-            _same([path for path in runtime[key] if path in resolution[key]], resolution[key])
+        if key == "native_images":
+            # Enumeration order is not DLL search order. Never collapse duplicates.
+            observed, expected = runtime[key], resolution[key]
+            _require(isinstance(observed, list)
+                     and all(_canonical(path) for path in observed))
+            _require(len(observed) == len(set(observed))
+                     and len(expected) == len(set(expected)))
+            if phase == "application":
+                _require(set(expected) <= set(observed), "entry_profile_mismatch")
+            else:
+                _same(set(observed), set(expected))
         else:
             _same(runtime[key], resolution[key])
     _module_closure(runtime, resolution, artifacts, phase)
