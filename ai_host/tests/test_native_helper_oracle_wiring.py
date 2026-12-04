@@ -8,6 +8,7 @@ import pytest
 @pytest.mark.parametrize("scenario", ["n5", "n6", "n6-inner-extra"])
 def test_host_oracle_classifies_only_external_workload_members(monkeypatch, tmp_path, scenario):
     from ai_host.tests import test_owned_host_native_proposal as subject
+    from ai_host.tests import host_member_classification, host_member_test_evidence
     from service_lifecycle_engine import WorkloadScope
     from service_lifecycle_engine.tests import native_member_classification as classifier
     from service_lifecycle_engine.tests import test_owned_native_proposal as transport
@@ -65,7 +66,9 @@ def test_host_oracle_classifies_only_external_workload_members(monkeypatch, tmp_
         "final_resources": {
             "producers": {"state": "sealed"},
             "scope": {"phase": "final", "state": "complete-nonempty", "scope_id": "original",
-                      "coverage_start": 1., "member_pids": [11, 20, 21]},
+                      "coverage_start": 1., "member_pids": [11, 20, 21],
+                      "self_pid": 11, "role": "host", "complete": True, "errors": [],
+                      "observed_from": 2.0, "observed_through": 3.0},
         },
         "finalizers": [{"callback": "__main__.late_finalizer", "cleanup": "completed"}],
     }
@@ -73,12 +76,15 @@ def test_host_oracle_classifies_only_external_workload_members(monkeypatch, tmp_
         final["final_resources"]["scope"]["member_pids"].append(50)
     (tmp_path / "host.log").write_text(
         "\n".join(json.dumps(row) for row in (initial, final)), encoding="utf-8")
+    (tmp_path / "final-members.json").write_text(json.dumps(host_member_test_evidence.record(
+        final["final_resources"]["scope"], creation=20, actor=21, deadline=20.0)), encoding="utf-8")
     monkeypatch.setattr(WorkloadScope, "open", classmethod(open_scope))
     monkeypatch.setattr(subject, "launch_spec", lambda requested, directory, deadline: requested)
     monkeypatch.setattr(transport, "read", lambda path, deadline: messages[path.name])
     monkeypatch.setattr(transport, "challenge",
                         lambda directory, name, deadline: {"host": 11, "child": 21}[name])
     monkeypatch.setattr(classifier, "assert_members", classify)
+    monkeypatch.setattr(host_member_classification, "_read_descriptor", host_member_test_evidence.descriptor)
     witness = (subject.test_n5_observer_close_preserves_host_and_child_until_external_cleanup
                if mode == "n5" else
                subject.test_n6_late_child_refusal_cannot_backdate_parent_final_observation)

@@ -130,7 +130,11 @@ def observer_close(observer, directory, deadline):
         "snapshot": asdict(before),
     })
     assert before.role == "host" and before.self_pid == os.getpid()
-    assert before.complete and set(before.member_pids) == {os.getpid(), child.pid, child_pid}
+    from ai_host.tests.host_member_classification import assert_host_members
+    assert_host_members(
+        observer, before, child_creation_pid=child.pid, child_actor_pid=child_pid,
+        deadline=deadline - 5, output=directory / "before-close-members.json",
+    )
     publish(directory, "before-close", {
         "pid": os.getpid(), "child_pid": child_pid, "child_creation_pid": child.pid,
         "scope_id": before.scope_id, "coverage_start": before.coverage_start,
@@ -207,7 +211,9 @@ def finalizer_late_child(observer, directory, deadline):
     assert finalizer.alive
     # Keep the real capture, callbacks, resource reader, finalizer runner and
     # final verdict. Startup would exit1 without a late cleanup error.
-    serve_exit.explicit_exit(1, OutputWrapper(sys.stdout), OutputWrapper(sys.stderr))
+    from ai_host.tests.host_member_classification import final_membership_witness
+    with final_membership_witness(observer, directory):
+        serve_exit.explicit_exit(1, OutputWrapper(sys.stdout), OutputWrapper(sys.stderr))
     raise AssertionError("explicit_exit returned")
 
 

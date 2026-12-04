@@ -412,6 +412,33 @@ statements only after the retained before-close observation, checks AST
 equivalence after removing those statements, and leaves the original entry
 untouched. Pure guards cover identity/release failures and execute both sides
 of the copied fixture's original membership verdict. This is not native proof.
+The approved one-shot capture then identified a live Windows Console Host member
+inside the original host Job, with exact frozen path/hash, same-handle birth and
+liveness rechecks, stable full snapshots and checked release. The unchanged
+actor-only assertion rejected that population. This establishes the current
+oracle mismatch, not a production query defect or the old unidentified PID's
+identity. The [live identity receipt](../../openspec/changes/add-provider-neutral-project-reporting/evidence/n5-inner-live-identity.json)
+retains the failed oracle and emergency cleanup as failures, not N5 acceptance.
+The [exact inner-oracle freeze](../../openspec/changes/add-provider-neutral-project-reporting/evidence/n5-n6-inner-oracle-freeze.json)
+approves the implemented test-only classified equality: every required actor and
+creator must match its pinned image, every extra member must match the existing
+frozen helper descriptor, and at most one helper is allowed. Missing roles,
+unknown images, incomplete/stale evidence and release failures refuse. This is
+not subset acceptance and never changes production emptiness.
+N6 observes the actual final snapshot through a transparent test-only witness,
+using the real reader's deadline and returning the same snapshot object. Its
+post-exit check reads saved live proof bound to the actual final resource scope;
+it never reopens a departed host PID. Real finalizer completion, late refusal,
+exit3 and fresh child survival after host exit remain separate required witnesses.
+The amendment document is the preserved pre-application proposal; the freeze
+receipt records its approval. Neither approval nor pure tests qualify N5/N6.
+
+The owner-approved cumulative ceiling is now7200 seconds, retaining all earlier
+full-CLI debit without a midnight reset. New packets hash-bind this policy through
+the existing qualifier source. Before dispatch, the entire original20/600/2700
+second job ceiling plus5 seconds of cleanup must fit; insufficient balance
+refuses before creation rather than clipping the job. Exact new-copy readiness,
+N5/N6, separate joined lanes and final acceptance gates remain mandatory.
 
 See [environment and validation](reporting-delivery.md#environment) and the
 [ownership delta](../../openspec/changes/add-provider-neutral-project-reporting/specs/owned-workload-capabilities/spec.md)

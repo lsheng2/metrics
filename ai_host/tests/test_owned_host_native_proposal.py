@@ -57,6 +57,7 @@ def test_n5_observer_close_preserves_host_and_child_until_external_cleanup(tmp_p
 
 def test_n6_late_child_refusal_cannot_backdate_parent_final_observation(tmp_path):
     from service_lifecycle_engine import WorkloadScope
+    from ai_host.tests.host_member_classification import require_final_membership
     from service_lifecycle_engine.tests.native_member_classification import assert_members
     from service_lifecycle_engine.tests.test_owned_native_proposal import read, challenge, cleanup
     deadline = time.monotonic() + 20
@@ -88,9 +89,10 @@ def test_n6_late_child_refusal_cannot_backdate_parent_final_observation(tmp_path
         assert resource["scope"]["state"] == "complete-nonempty"
         assert resource["scope"]["scope_id"] == before["scope_id"]
         assert resource["scope"]["coverage_start"] == before["coverage_start"]
-        assert set(resource["scope"]["member_pids"]) == {
-            before["self_pid"], returned["child_creation_pid"], refusal["pid"],
-        }
+        require_final_membership(
+            tmp_path, resource["scope"], child_creation_pid=returned["child_creation_pid"],
+            child_actor_pid=refusal["pid"], deadline=deadline,
+        )
         assert any(row["callback"] == "__main__.late_finalizer" and row["cleanup"] == "completed"
                    for row in final["finalizers"])
         remaining = external.snapshot(deadline=deadline, phase="pre-cleanup")

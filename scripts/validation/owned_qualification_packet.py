@@ -19,6 +19,7 @@ from service_lifecycle_engine import LaunchSpec, StdioSpec
 
 
 ORDER = ("N1", "N2", "N3", "N4", "N5", "N6", "host", "nonhost")
+CUMULATIVE_SECONDS = 7200
 REQUIRED = (
     "scripts/validation/owned_qualification_packet.py",
     "scripts/validation/owned_qualification_job.py",
@@ -73,7 +74,8 @@ def validate(data, output):
     if source != ROOT.resolve() or output.is_relative_to(source) or source.is_relative_to(output):
         raise ValueError("Qualification source/output ownership mismatch")
     prior = data["prior_seconds"]
-    if type(prior) not in (int, float) or not math.isfinite(prior) or not 0 <= prior < 3600:
+    if (type(prior) not in (int, float) or not math.isfinite(prior)
+            or not 0 <= prior < CUMULATIVE_SECONDS):
         raise ValueError("Invalid previous native budget charge")
     env = data["system_environment"]
     if (not isinstance(env, dict) or "SYSTEMROOT" not in env
@@ -153,10 +155,10 @@ def run_next(manifest: Path, output: Path) -> dict:
             raise RuntimeError("Failed or uncertain packet requires explicit disposition, not retry")
         if state["next_index"] >= len(ORDER):
             raise RuntimeError("All eight jobs already completed")
-        remaining = 3600 - state["consumed_seconds"] - 5
-        if remaining <= 0:
-            raise TimeoutError("Cumulative native/cleanup budget exhausted")
         job = data["jobs"][state["next_index"]]
+        remaining = CUMULATIVE_SECONDS - state["consumed_seconds"] - 5
+        if remaining < job["seconds"]:
+            raise TimeoutError("The complete declared job and cleanup do not fit the cumulative budget")
         artifacts = output / job["id"]
         artifacts.mkdir()
         for directory in ("temp", "home", "appdata"):
@@ -184,7 +186,7 @@ def run_next(manifest: Path, output: Path) -> dict:
         failures = []
         try:
             result = run_owned_job(spec, artifacts=artifacts,
-                                   deadline=started + min(job["seconds"], remaining))
+                                   deadline=started + job["seconds"])
             assert result["passed"], "Owned execution did not pass"
             check_junit(artifacts / "junit.xml", job["nodes"])
             if job["id"] == "host":
@@ -194,10 +196,11 @@ def run_next(manifest: Path, output: Path) -> dict:
             failures.append(error)
         elapsed = monotonic() - started
         state["consumed_seconds"] += elapsed
-        if state["consumed_seconds"] > 3600:
+        if state["consumed_seconds"] > CUMULATIVE_SECONDS:
             failures.append(TimeoutError("Cumulative qualification budget exceeded"))
         receipt = {"id": job["id"], "passed": not failures, "elapsed_seconds": elapsed,
                    "consumed_seconds": state["consumed_seconds"],
+                   "cumulative_seconds": CUMULATIVE_SECONDS,
                    "errors": [type(error).__name__ for error in failures]}
         try:
             save(artifacts / "qualification.json", receipt)

@@ -3,6 +3,7 @@ from pathlib import Path
 from types import SimpleNamespace
 import json
 import os
+from dataclasses import asdict
 
 import pytest
 
@@ -13,6 +14,7 @@ ENTRY = Path(__file__).with_name("owned_host_entry_proposal.py")
 @pytest.mark.parametrize("extra", [False, True])
 def test_copy_observes_identity_before_unchanged_membership_verdict(tmp_path, monkeypatch, extra):
     from ai_host.tests import host_member_identity as identity
+    from ai_host.tests import host_member_classification, host_member_test_evidence
     from ai_host.tests.host_member_identity_patch import instrument_n5_entry
     from service_lifecycle_engine import ProcessScopeSnapshot
 
@@ -28,12 +30,15 @@ def test_copy_observes_identity_before_unchanged_membership_verdict(tmp_path, mo
 
     def capture(observer, observed, *, deadline, output):
         assert observed is before and deadline == 20.0
-        assert output == tmp_path / "inner-member-identity.json"
+        assert output in {tmp_path / "inner-member-identity.json", tmp_path / "before-close-members.json"}
         assert (tmp_path / "before-close-observation").is_file()
         assert not (tmp_path / "before-close").exists()
-        events.append("identity")
+        if output.name == "inner-member-identity.json":
+            events.append("identity")
+        return host_member_test_evidence.record(asdict(observed), creation=701, actor=702, deadline=deadline)
 
     monkeypatch.setattr(identity, "capture_host_members", capture)
+    monkeypatch.setattr(host_member_classification, "_read_descriptor", host_member_test_evidence.descriptor)
     namespace["spawn_child"] = lambda *args: SimpleNamespace(pid=701)
     namespace["respond"] = lambda *args: events.append("respond")
     observer = SimpleNamespace(

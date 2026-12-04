@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-12-05",
+  "status": "conclusive_identity_diagnostic_not_qualification",
+  "source_commit": "a32b37a9e8d1c68d6a989401b57d89a81f21b595",
+  "freeze_record_commit": "1550d61",
+  "root": "D:/AIGC/m13-1204/own-n5-live-identity-v1",
+  "manifest_sha256": "1507ca44246ab849c7eef19f66b5e3c14e34ea7f771d7aba24d27f28f63b60ec",
+  "unactivated_approval_sha256": "0b5d169413c7003c1659f23d3a949c01d558347bfe1f661112b98bcf8e4c6473",
+  "activated_approval_sha256": "9d53309f70276c4668d34fc0fd866377074032d7547790f12759bf2dfc33cf60",
+  "activation_delta": "Only approved=false became true; reverse transformation matched reviewed bytes",
+  "dispatch_inputs_sha256": "34259ca2b7f6a8006f41474e9a4f2d310c00652daec3797ca65e15cda2b1e630",
+  "readiness": {
+    "agent_id": "01a241ae-3f63-7e01-b9f8-15ccdb17d4b3",
+    "model": "gpt-5.5",
+    "reasoning_effort": "xhigh",
+    "gate": ".tmp/n5-live-identity-20261204/readiness-review-state.json",
+    "gate_sha256": "23850ef2ab94f20e5b4a832959ce390903cbf049ef75d49d5cc10752ba00ea35",
+    "status_at_dispatch": "complete; clean1/1; P0-P3=0",
+    "scope": "Exact one-shot diagnostic only, not native acceptance or final signoff"
+  },
+  "artifacts": {
+    "run-once/temp/pytest/test_n5_observer_close_preserv0/before-close-observation": "4b7a015d2934541f59ddaca93353b2535c3074f6e52850ceecf9694726f4c567",
+    "run-once/temp/pytest/test_n5_observer_close_preserv0/inner-member-identity.json": "3f89ee862615ca7bebb14a637064be9857b30867d91cd3713a07a94202da22a4",
+    "run-once/job.json": "7a74c50e8230efcf3a402c14d9f7ac7d3b3567181ae2901b48147c385ee3ecde",
+    "run-once/diagnostic.json": "c561abc8951cfe7854b5afeb8f052468493165493528a2fe8f6d4d4f0431a4b4",
+    "full-cli-debit.json": "c4184a12ffa913faa710842d0f6d39539be7fca9f999fa8eb8c6fb1116524060"
+  },
+  "observation": {
+    "scope_id": "526be96f09e8485f80ca3e2721a591a0",
+    "host_pid": 55192,
+    "child_creation_and_actor_pid": 45628,
+    "extra_pid": 34352,
+    "before_and_after_members": [55192, 45628, 34352],
+    "complete": true,
+    "errors": [],
+    "same_scope_coverage_and_members": true,
+    "same_handle_initial_and_recheck_identity": true,
+    "all_three_query_handles_released": true,
+    "capture_started_at": 13173.8945904,
+    "capture_finished_at": 13173.9071363,
+    "original_observation_deadline": 13191.9686058,
+    "extra_identity": {
+      "creation_filetime": 134408726672907266,
+      "image_path": "C:\\Windows\\System32\\conhost.exe",
+      "image_sha256": "dd5c3514132d92052004d302c66c756ffb6beef572de6538b4fc55f62579eb11",
+      "matches_exact_frozen_helper_descriptor": true
+    }
+  },
+  "failure": {
+    "owner": "ai_host/tests/owned_host_entry_proposal.py:observer_close",
+    "cause": "The unchanged inner actor-only equality rejects the complete set containing the live pinned Windows Console Host member",
+    "production_query_defect_established": false,
+    "qualification_passed": false,
+    "outer_root_pid": 51480,
+    "outer_result": "Original20s timeout after unpublished success handshake",
+    "emergency_cleanup": "Original Job complete-empty with no errors; not normal PASS"
+  },
+  "accounting": {
+    "prior_seconds": 2963.8589218001334,
+    "full_cli_seconds": 105.2547971,
+    "consumed_seconds": 3069.1137189001333,
+    "cumulative_ceiling_seconds": 7200,
+    "rule": "Full CLI once; replaces overlapping internal controller timer",
+    "post_dispatch_errors": [],
+    "manifest_and_outer_inputs_rechecked": true
+  },
+  "boundaries": [
+    "This identifies only the new live member34352 in this run, not historical47832",
+    "Image/birth/membership do not prove helper parentage or a universal creation-flag behavior",
+    "The diagnostic authorization is consumed; preserve this failed run without retry",
+    "An exact independently reviewed/frozen inner-oracle amendment must precede application",
+    "Production still counts every helper as nonempty; no subset assertion, filtering or deadline change",
+    "N5/N6 qualification, host67/nonhost64, all applicable manifests and final signoff remain open",
+    "Historical incident disposition, human acceptance, release/restart and archive remain separate"
+  ]
+}

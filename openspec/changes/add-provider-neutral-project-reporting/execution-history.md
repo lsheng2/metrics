@@ -934,3 +934,17 @@ Completed in a32b37a:27+6 behavioral RED->GREEN and37 combined pure PASS.
 Moved verbatim from the current ledger; implementation is not native readiness.
 
 - OWN.N5.IDENTITY.IMPL (delegated, 2026-12-04): own ai_host/tests/host_member_identity.py, host_member_identity_patch.py and their pure tests; the latter inserts only the diagnostic call into a new copied entry after before-close-observation, checked by AST equivalence and actual pure execution. Borrow original host query authority under its lock, preallocate holders, query/synchronize-only handles, same-handle identity/liveness, stable full snapshots, checked releases and atomic evidence. Preserve all original assertions, creation flags, nonces, deadlines and production code.
+
+## Consumed Live Identity Freeze (2026-12-05)
+
+The one diagnostic retained complete identity evidence and its original failed
+oracle. The following decision moved verbatim; it grants no repeat.
+
+- OWN.N5.IDENTITY.FREEZE (delegated, 2026-12-04): a32b37a archive e27cd6391cca8eb041361601ec5df84853f6df58bcc6ff2cdd9c2a020f969931 plus two AST-checked copied statements; original phase bytecode/offsets and frozen oracles preserved. New D:/AIGC/m13-1204/own-n5-live-identity-v1 packet1507ca44 and false approval0b5d1694; outer wrapper bound by dispatch-inputs34259ca2 before/after execution. Reuse original controller; no source/profile/old-state rewrite, extra native node, runtime activation or qualification claim. Exact independent readiness precedes one boolean activation.
+
+## Previous Native Inner Set Freeze (2026-12-05)
+
+Moved verbatim. The new exact amendment changes only the specified inner
+equalities after live identity proof; the external classifier remains unchanged.
+
+- Checkpoint 1: approved 2026-12-04 (b4c35fb), delegated exact N5/N6 external classifier amendment; independent3 host/17 nonhost PASS and no blockers. Freeze both native assertions and unchanged N6 inner exactness. This is not native qualification.

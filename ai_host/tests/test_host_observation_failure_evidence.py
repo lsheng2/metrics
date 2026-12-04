@@ -1,6 +1,7 @@
 """Preserve real witness failure inputs without invoking native process creation."""
 import json
 import os
+from dataclasses import asdict
 from types import SimpleNamespace
 
 import pytest
@@ -9,6 +10,7 @@ import pytest
 @pytest.mark.parametrize("case", ["unknown", "extra", "missing", "complete"])
 def test_n5_persists_snapshot_before_membership_assertion(monkeypatch, tmp_path, case):
     from ai_host.tests import owned_host_entry_proposal as subject
+    from ai_host.tests import host_member_classification, host_member_identity, host_member_test_evidence
     from service_lifecycle_engine import ProcessScopeSnapshot
 
     host_pid = os.getpid()
@@ -39,6 +41,10 @@ def test_n5_persists_snapshot_before_membership_assertion(monkeypatch, tmp_path,
     observer = SimpleNamespace(snapshot=observe, close=lambda: closed.append(True))
     monkeypatch.setattr(subject, "spawn_child", spawn)
     monkeypatch.setattr(subject, "respond", lambda *args: None)
+    monkeypatch.setattr(host_member_classification, "_read_descriptor", host_member_test_evidence.descriptor)
+    monkeypatch.setattr(host_member_identity, "capture_host_members",
+                        lambda observer, value, **kwargs: host_member_test_evidence.record(
+                            asdict(value), creation=701, actor=702, deadline=kwargs["deadline"]))
     subject.publish(tmp_path, "child-ready", {"pid": 702})
     subject.publish(tmp_path, "close-observer", {})
     if case == "complete":

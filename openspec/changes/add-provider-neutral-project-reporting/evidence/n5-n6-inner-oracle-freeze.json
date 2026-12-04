@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-05",
+  "status": "exact_oracle_amendment_approved_not_native_qualification",
+  "base_commit": "1550d61",
+  "authority": "Scoped technical approval under owner delegation, after independent exact-byte acceptance review",
+  "reviewer": {
+    "agent_id": "01a241ca-d143-77e2-8c79-9ed54844f840",
+    "exact_review_submission": "01a241dd-5a48-7e80-9723-3e6a9b4f1641",
+    "model": "gpt-5.5",
+    "reasoning_effort": "xhigh",
+    "verdict": "APPROVE exact amendment",
+    "scope": "Design and exact native-oracle delta only, not counted implementation/native readiness or final signoff"
+  },
+  "contract": {
+    "file": "openspec/changes/add-provider-neutral-project-reporting/evidence/n5-n6-inner-oracle-amendment.md",
+    "sha256": "529d9e49714d613f124585c3b38a98e3d5a8b9cfbb5a91d9a3146c6149631edc"
+  },
+  "files": {
+    "ai_host/tests/owned_host_entry_proposal.py": {
+      "before_sha256": "010194e15173548a430e384d60f9cfecfe3ce677fdcb07e7341da519419f45fc",
+      "approved_sha256": "90d818d38f9510542bc140203c69cb2d126e9585062545141b8617df9a1b434c",
+      "delta": "N5 exact live-classified membership; N6 transparent final snapshot witness around the original explicit_exit"
+    },
+    "ai_host/tests/test_owned_host_native_proposal.py": {
+      "before_sha256": "e4d7cb9d6d1914c699a6d36faf6bc6211df7399746c3f17a81c3e58fe45c7a29",
+      "approved_sha256": "979f9c6c22064a93c67887ec1ba9b7eab4536772ca567ff03f1540eccad43baa",
+      "delta": "Replace only N6 final inner PID-set equality with exact saved live-proof binding/classification"
+    }
+  },
+  "helper_policy": {
+    "authority": "Existing frozen private windows_runtime_helpers.json and all named image bindings",
+    "maximum_helpers": 1,
+    "path": "C:\\Windows\\System32\\conhost.exe",
+    "sha256": "dd5c3514132d92052004d302c66c756ffb6beef572de6538b4fc55f62579eb11",
+    "production_filtering": false,
+    "subset_acceptance": false
+  },
+  "unchanged": [
+    "Production all-member observation, self-excluding emptiness and query/control separation",
+    "N5 raw observation, role/self, original close/handshake, new post-close host/child nonces and external cleanup",
+    "N6 initial self-only, real late refusal/zero admission, real finalizer/reader/verdict, final nonempty and original scope/coverage",
+    "Expected host exit3, exact unresolved_child and fresh child nonce after host exit",
+    "Original native20s/cleanup5s, creation flags and startup eligibility",
+    "External WorkloadScope classifier and N1-N4 native owners"
+  ],
+  "implementation_gates": [
+    "TDD exact role/pin/count/missing/unknown/stale/deadline/release/persistence checks",
+    "Real collector wiring and transparent witness same-object/deadline/order/filter/no-recursion/restore proof",
+    "Only native IO doubles may be rebased in existing pure evidence/wiring tests",
+    "Independent exact new-candidate readiness before N5/N6 execution; first unexpected failure stops",
+    "Source-bound carried N1-N4 dependency proof, separate joined lanes and all applicable acceptance manifests"
+  ],
+  "not_approved": [
+    "Any broader frozen-oracle change, helper filtering or deadline relaxation",
+    "Historical PID lookup, failed-run retry, historical-risk waiver",
+    "Production activation, push/release/restart, human Checkpoint2 or topic closure"
+  ]
+}
