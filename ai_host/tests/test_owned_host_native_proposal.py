@@ -30,6 +30,7 @@ def launch_spec(mode, directory, deadline):
 
 def test_n5_observer_close_preserves_host_and_child_until_external_cleanup(tmp_path):
     from service_lifecycle_engine import WorkloadScope
+    from service_lifecycle_engine.tests.native_member_classification import assert_members
     from service_lifecycle_engine.tests.test_owned_native_proposal import read, challenge, cleanup
     from service_lifecycle_engine.tests.owned_native_payload_proposal import publish
     deadline = time.monotonic() + 20
@@ -47,15 +48,16 @@ def test_n5_observer_close_preserves_host_and_child_until_external_cleanup(tmp_p
         assert host.poll().state == "running"
         observed = external.snapshot(deadline=deadline, phase="pre-cleanup")
         assert observed.complete
-        assert set(observed.member_pids) == {
-            host.creation_pid, before["pid"], before["child_creation_pid"], before["child_pid"],
-        }
+        assert_members(external, observed,
+                       creators={host.creation_pid, before["child_creation_pid"]},
+                       actors={before["pid"], before["child_pid"]}, deadline=deadline)
     finally:
         cleanup(external, deadline + 5)
 
 
 def test_n6_late_child_refusal_cannot_backdate_parent_final_observation(tmp_path):
     from service_lifecycle_engine import WorkloadScope
+    from service_lifecycle_engine.tests.native_member_classification import assert_members
     from service_lifecycle_engine.tests.test_owned_native_proposal import read, challenge, cleanup
     deadline = time.monotonic() + 20
     specification = launch_spec("n6", tmp_path, deadline)
@@ -92,8 +94,8 @@ def test_n6_late_child_refusal_cannot_backdate_parent_final_observation(tmp_path
         assert any(row["callback"] == "__main__.late_finalizer" and row["cleanup"] == "completed"
                    for row in final["finalizers"])
         remaining = external.snapshot(deadline=deadline, phase="pre-cleanup")
-        assert remaining.complete and set(remaining.member_pids) == {
-            returned["child_creation_pid"], refusal["pid"],
-        }
+        assert remaining.complete
+        assert_members(external, remaining, creators={returned["child_creation_pid"]},
+                       actors={refusal["pid"]}, deadline=deadline)
     finally:
         cleanup(external, deadline + 5)

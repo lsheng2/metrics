@@ -1,4 +1,4 @@
-"""N3/N4-only identity oracle; query handles never grant process control."""
+"""External WorkloadScope identity oracle; query handles never grant process control."""
 from contextlib import ExitStack
 import ctypes as C
 import hashlib

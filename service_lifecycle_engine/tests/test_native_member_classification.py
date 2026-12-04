@@ -8,7 +8,8 @@ import pytest
 
 
 @pytest.mark.parametrize("case", [
-    "no-helpers", "two-helpers", "missing-actor", "excess-helpers", "unknown",
+    "no-helpers", "two-helpers", "one-pair", "one-pair-excess",
+    "missing-actor", "excess-helpers", "unknown",
     "foreign-image", "changed-image", "outside-job", "reused-pid", "exited",
     "changed-members", "deadline", "open-failure", "close-failure", "close-deadline",
 ])
@@ -34,6 +35,10 @@ def test_classified_membership_requires_exact_images_and_live_same_job_handles(
     clock = SimpleNamespace(now=0.)
     monkeypatch.setattr(subject, "monotonic", lambda: clock.now)
     members = (10, 11, 20, 21) if case == "no-helpers" else (10, 11, 20, 21, 30, 31)
+    creators, actors = {10, 20}, {11, 21}
+    if case in {"one-pair", "one-pair-excess"}:
+        creators, actors = {20}, {21}
+        members = (20, 21, 30) if case == "one-pair" else (20, 21, 30, 31)
     if case == "missing-actor":
         members = (10, 20, 21, 30, 31)
     if case == "excess-helpers":
@@ -109,9 +114,9 @@ def test_classified_membership_requires_exact_images_and_live_same_job_handles(
 
     def verify():
         return subject.assert_members(
-            Scope(), snapshot(members), creators={10, 20}, actors={11, 21}, deadline=20.)
+            Scope(), snapshot(members), creators=creators, actors=actors, deadline=20.)
 
-    if case in {"no-helpers", "two-helpers"}:
+    if case in {"no-helpers", "two-helpers", "one-pair"}:
         verify()
         assert len(kernel.opened) == len(members)
     else:

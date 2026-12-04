@@ -5,6 +5,15 @@ This file preserves historical evidence and decisions, not current task status.
 Use [tasks.md](tasks.md) for the current frontier, checkbox ledger and approved execution order.
 Old pauses, paths, versions and pending statements below must be interpreted at their recorded time.
 
+## Completed Handshake And N3/N4 Classification Decisions (2026-12-04)
+
+Moved verbatim after their evidence and scoped independent review; no retry is authorized.
+
+- OWN.N3.MEMBERS.DIAG (delegated, 2026-12-04; independent safety READY): authorize one diagnostic-only N3 through the original20s+5s Job controller, output own-handshake-117d92c/n3-membership-diagnostic-1. Freeze session controller2394a75c4d351bc7837a32d104488fc13d6a12a6c17ccf2940d12e7e4bf348d2, plugin93e2b4372d6228cf4d4b34f007b00965ae09769c5619c8ed3c45a8fe4426780e and two caches in own-membership-diagnostic-bindings.json. Observe only actual original Job members after handshake/breakaway; query-only noninheritable handles, same-handle identity and same-Job live rechecks,2s subdeadline, all releases, no command-line/global scan/control/PID remediation. Original snapshot/assertions unchanged. Charge full CLI invocation after1186.0357889000547 within3600; no second attempt if inconclusive, old state reset, qualification claim or new observation allowance.
+- Checkpoint 1: approved 2026-12-04 (9ff1446), delegated exact oracle transport amendment; independent23 pure PASS. All native final assertions and deadlines remain frozen.
+- OWN.N3.CLASSIFICATION (delegated, 2026-12-04; independent direction accepted): diagnostic proves this run's extras are contained conhost, not a launch escape. Preserve approved production flags; amend only N3/N4 oracle to classify every creator/actor and at most one fixed console helper per pair (N3 max2,N4 max3). Test-only descriptor pins all three image paths/hashes; future issuer must bind descriptor and images. Same retained query handles/live original-Job rechecks/stable complete snapshots; unknown, changed, excess or late results fail. No name-only filtering, generic subset, public API, control-by-PID or N5/N6 relaxation. Actual prior cardinality failure and supplemental close-deadline RED precede38 pure PASS; exact freeze/readiness/native proof remain separate.
+- OWN.N3.HANDSHAKE (delegated, 2026-12-04; independent direction accepted): amend only native-oracle file transport, not membership/breakaway/cleanup assertions. Publish challenge atomically; bounded owned-file reads retry only FileNotFoundError/PermissionError within the original deadline, preserve last cause on expiry, refuse late success/malformed JSON/other IO. Six deterministic RED guards precede correction;23 pure PASS includes adjacent fixture/settlement. Exact lock owner/native error remains unknown; no antivirus attribution or production-inventory retry. New native issuance needs exact review, frozen source and unchanged cumulative budget; no implicit dispatch.
+
 ## Completed Ownership Entry And Unit Decisions (2026-12-04)
 
 Moved verbatim after these implementation packets closed; current status remains in tasks.md.

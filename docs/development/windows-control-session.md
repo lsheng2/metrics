@@ -268,13 +268,16 @@ Any diagnostic must observe still-live query handles against the original Job;
 its original-Job cleanup result remains separate from qualification.
 The single authorized diagnostic identified two live, same-Job Windows Console
 Host processes by retained query handles, creation time, exact path/hash and a
-stable second snapshot. This does not identify the earlier dead PIDs. N3/N4 now
+stable second snapshot. This does not identify the earlier dead PIDs. N3/N4 and
+N5/N6's external WorkloadScope snapshots now
 use a test-only classified-membership oracle: all creator/actor roles must match
 their frozen images, and extras must match the pinned console-helper image, at
 most one per pair. The descriptor and every named image must be bound by the
 qualification issuer. Unknown, changed, exited or excess members fail; production
 creation flags, control authority and final exit/emptiness assertions are unchanged.
-Pure classification checks do not qualify this amended native oracle.
+N6's inner HostObservationScope final_resources still requires the exact self
+and child set; external helper classification does not relax that separate contract.
+Pure classification and caller-wiring checks do not qualify these amended native oracles.
 
 See [environment and validation](reporting-delivery.md#environment) and the
 [ownership delta](../../openspec/changes/add-provider-neutral-project-reporting/specs/owned-workload-capabilities/spec.md)
