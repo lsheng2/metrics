@@ -2,7 +2,8 @@
 
 The public capability belongs to `service_lifecycle_engine`; it composes the
 existing WorkloadScope and OwnedRoot instead of creating another process manager.
-Current evidence is deterministic raw-Win32-IO testing only. Native
+Deterministic raw-Win32-IO checks and partial native N1-N5 evidence are available.
+N6 and the joined host/nonhost gates remain incomplete; the overall native
 adapter/profile status remains **UNQUALIFIED**.
 
 ## Startup Profile Binding
@@ -290,8 +291,27 @@ strict equality and every other entry's baseline. It does not make the DLL
 optional globally or explain its loading cause. That corrected profile subsequently
 passed N1-N5. N6 reached the expected late refusal, finalizer result and host exit3,
 but its new post-exit nonce was unanswered before the outer deadline. Child stderr
-was discarded, so transport failure versus remaining-time exhaustion is unresolved;
-keep the nonce, exact inner membership and deadline assertions unchanged.
+was discarded. One diagnostic-only copy subsequently retained child logs and
+parent timestamps: the child acknowledged the finalizer nonce but did not log a
+new nonce, transport exception or expiry after host exit. About 2.425 seconds
+remained before the outer cutoff. This does not distinguish exit, blocking or
+scheduling; the inconclusive-stops condition prohibits another equivalent retry.
+Keep the nonce, exact inner membership and deadline assertions unchanged.
+
+The selected venv redirector introduces an additional composition constraint:
+[CPython 3.13.10's redirector](https://github.com/python/cpython/blob/v3.13.10/PC/venvlauncher.c)
+creates a kill-on-close, silent-breakaway Job around its interpreter actor.
+The host observer then assigns itself to a nested Job without breakaway.
+[Windows nested-Job semantics](https://learn.microsoft.com/en-us/windows/win32/procthread/nested-jobs)
+prevent descendant breakaway when the immediate Job forbids it, even if an
+ancestor permits it. Thus absence of kill-on-close on the observer's own Job
+alone does not establish lifecycle-neutral composition with that redirector.
+N2 does not enter the host observer; N5 keeps the host alive after observer
+close, so neither proves post-host-exit survival in N6. Actual launcher Job
+assignment and child exit were not recorded in the failed run: this source-level
+conflict is not a retrospective native root-cause certificate. Qualification
+must remain blocked pending a reviewed entry/Job-composition decision, without
+enabling observer breakaway or treating external termination as natural cleanup.
 
 See [environment and validation](reporting-delivery.md#environment) and the
 [ownership delta](../../openspec/changes/add-provider-neutral-project-reporting/specs/owned-workload-capabilities/spec.md)
