@@ -46,7 +46,8 @@ def exercise(monkeypatch, tmp_path, *, foreign_original, script_argument):
             str(original) if script_argument == "absolute" else script_argument, "serve"]
     system = SimpleNamespace(
         modules={}, _getframe=sys._getframe, path=[str(target_dir)],
-        executable=inputs["executable"], prefix=str(target_dir), platform="win32",
+        executable=inputs["executable"], prefix=str(target_dir),
+        base_prefix=inputs["base_prefix"], platform="win32",
         version_info=(3, 13, 10), flags=SimpleNamespace(**inputs["flags"]),
         orig_argv=argv, meta_path=[], path_hooks=[])
     monkeypatch.setattr(raw, "sys", system)

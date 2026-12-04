@@ -67,6 +67,42 @@ No native child workload or qualification budget was consumed by these pure chec
 
 ## Selected design
 
+### Nonredirecting Windows host profile amendment
+
+The N6 follow-up found a source-level composition conflict: the venv redirector
+adds a kill-on-close/silent-breakaway Job, while the host's nested no-breakaway
+Job prevents descendant breakaway. Actual historical child termination remains
+unproven; this finding does not reclassify the failed receipt.
+
+The delegated correction selects a new private standard CPython 3.13.10
+`venv --symlinks --without-pip` environment, used only through an explicit
+command-line `python -I <direct-entry>`. No Explorer launch, activation/PATH
+selection, redirector fallback, privilege change or installed-launcher patch is
+supported. Standard-library copy fallback is rejected before executing the
+candidate. Executable/DLL links must resolve to the already pinned base files;
+all 144 package versions and 178 runtime files must remain identical.
+
+Host admission additionally requires the canonical executable to be the native
+process image, the observed environment root to match the bound `pyvenv.cfg`
+parent, and the observed base root to match the bound interpreter image parent.
+These checks do not prove ancestor neutrality. Qualification still assumes the
+declared trusted creator and reviewed Job chain; an arbitrary ambient supervisor
+cannot inherit qualification merely by invoking the same binary.
+
+The external membership oracle supports two exact role shapes: disjoint
+creator/actor sets, or identical sets with identical bound image descriptors.
+Partial overlap is rejected. In the identical case each PID is its own role
+pair; helper allowance remains one per root, not two per label. Original
+fresh nonces, inner membership, late refusal and operation deadlines remain.
+
+First implement/pure-check the restriction and construct the candidate offline.
+Only a separate reviewed first-process preflight can establish actual image,
+prefix/base-prefix, argv and creation/actor identity. Old N1-N5 receipts are not
+new-profile qualification. The existing native/cleanup/cumulative ceilings,
+independent review, historical dispositions and human checkpoint remain gates.
+The creator-established boundary alternative is deferred because it needs a
+new production authority-transport bootstrap outside the selected direct entry.
+
 ### Shared primitive and public edge
 
 Implement the neutral ownership contract inside framework-free

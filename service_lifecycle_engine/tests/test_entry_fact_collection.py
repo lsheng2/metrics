@@ -22,7 +22,9 @@ def fixture(monkeypatch, tmp_path):
     entry = tmp_path / "entry.py"
     entry.write_text("value = 1\n", encoding="utf-8")
     code = compile(entry.read_bytes(), str(entry), "exec")
-    executable = tmp_path / "python.exe"
+    base = tmp_path / "base"
+    base.mkdir()
+    executable = base / "python.exe"
     executable.write_bytes(b"synthetic executable")
     process_image = tmp_path / "base-python.exe"
     process_image.write_bytes(b"synthetic base interpreter, not the venv redirector")
@@ -35,14 +37,15 @@ def fixture(monkeypatch, tmp_path):
     digest = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
     runtime = {
         "platform": "win32", "python_version": [3, 13, 10],
-        "executable": str(executable), "process_image": str(process_image), "python_dll": str(dll),
+        "prefix": str(tmp_path), "base_prefix": str(base),
+        "executable": str(executable), "process_image": str(executable), "python_dll": str(dll),
         "flags": dict.fromkeys(("isolated", "ignore_environment", "no_user_site", "safe_path"), True),
         "original_argv": [str(executable), "-I", str(entry), "serve"],
         "native_argv": [str(executable), "-I", str(entry), "serve"],
         "sys_path": [str(tmp_path)], "meta_path": ["trusted.finder"],
         "path_hooks": ["trusted.hook"], "modules": {},
         "pth_files": [], "customization_files": [],
-        "native_images": [str(process_image), str(dll)],
+        "native_images": [str(executable), str(dll)],
         "dll_directories": [], "venv_config": str(config),
         "entry_frames": [(str(entry), code, 2)],
     }
@@ -86,7 +89,7 @@ def test_real_collector_accepts_bound_raw_inputs(monkeypatch, tmp_path):
     assert facts["phase"] == "entry-prelude"
     assert facts["invocation"] == "direct-file"
     assert facts["original_entry_file"] == str(entry)
-    assert runtime["process_image"] != runtime["executable"]
+    assert runtime["process_image"] == runtime["executable"]
     assert facts["bootstrap_files"] == {
         "pyvenv.cfg": closure["artifacts"][runtime["venv_config"]]["sha256"]}
 

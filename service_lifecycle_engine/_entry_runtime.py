@@ -157,6 +157,7 @@ def runtime_inputs(entry_file):
                 break
     return {
         "platform": sys.platform, "python_version": list(sys.version_info[:3]),
+        "prefix": _path(sys.prefix), "base_prefix": _path(sys.base_prefix),
         "executable": _path(sys.executable), "process_image": process_image,
         "python_dll": python_dll,
         "flags": isolation_flags(),

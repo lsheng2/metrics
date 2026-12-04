@@ -36,6 +36,23 @@ inputs through a compatibility path.
 - **AND** `-I` is not treated as disabling site `.pth` execution
 - **AND** synthetic policy observations do not constitute native/bootstrap proof
 
+### Requirement: Host admission requires a nonredirecting interpreter
+Before creating its self Job, the host SHALL require canonical executable and
+native process image equality. The observed environment and base roots SHALL
+match the bound configuration and interpreter-image directories. Exact image
+hashes alone SHALL NOT authorize a redirector or attest ambient ancestor Jobs.
+
+#### Scenario: A bound redirector requests a nested host observer
+- **GIVEN** valid isolated entry and complete bound bytes but a different native image
+- **WHEN** the real host admission factory evaluates startup evidence
+- **THEN** it refuses before any native admission attempt without consuming admission
+- **AND** an otherwise matching direct image remains eligible
+
+#### Scenario: A direct image resolves a different environment root
+- **GIVEN** matching executable and image with an unapproved venv or base root
+- **WHEN** startup evidence is compared with bound configuration and image paths
+- **THEN** admission is refused rather than accepting the image hash alone
+
 ### Requirement: Entry coverage cannot be granted retrospectively
 Only the approved direct entry prelude SHALL request initial host observation.
 Application-stage, embedded or differently originating invocations SHALL NOT

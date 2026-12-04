@@ -154,7 +154,8 @@ def test_raw_runtime_collects_actual_frames_paths_and_namespace_input(monkeypatc
     system = SimpleNamespace(
         modules={"__main__": ModuleType("__main__"), module.__name__: module},
         _getframe=lambda: frame, path=[str(site_dir)], executable=executable,
-        prefix=str(tmp_path), platform="win32", version_info=(3, 13, 10),
+        prefix=str(tmp_path), base_prefix=str(tmp_path / "base"),
+        platform="win32", version_info=(3, 13, 10),
         flags=SimpleNamespace(isolated=1, ignore_environment=1, no_user_site=1, safe_path=True),
         orig_argv=[executable, "-I", str(entry)], meta_path=[machinery.PathFinder],
         path_hooks=[])
@@ -164,6 +165,8 @@ def test_raw_runtime_collects_actual_frames_paths_and_namespace_input(monkeypatc
     monkeypatch.setattr(subject.native, "command_line", lambda: system.orig_argv[:])
     facts = subject.runtime_inputs(entry)
     assert facts["entry_frames"] == [(str(entry), code, 2)]
+    assert facts["prefix"] == str(tmp_path)
+    assert facts["base_prefix"] == str(tmp_path / "base")
     assert facts["executable"] == executable and facts["process_image"] == base
     assert facts["pth_files"] == [str(pth)]
     assert facts["dll_directories"] == [str(native_dir)]

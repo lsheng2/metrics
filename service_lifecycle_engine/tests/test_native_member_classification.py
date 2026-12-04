@@ -9,6 +9,8 @@ import pytest
 
 @pytest.mark.parametrize("case", [
     "no-helpers", "two-helpers", "one-pair", "one-pair-excess",
+    "direct-no-helper", "direct-one-helper", "direct-excess",
+    "direct-image-conflict", "partial-overlap",
     "missing-actor", "excess-helpers", "unknown",
     "foreign-image", "changed-image", "outside-job", "reused-pid", "exited",
     "changed-members", "deadline", "open-failure", "close-failure", "close-deadline",
@@ -27,6 +29,8 @@ def test_classified_membership_requires_exact_images_and_live_same_job_handles(
                 "path": str(path),
                 "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
             }
+    if case.startswith("direct-") and case != "direct-image-conflict" or case == "partial-overlap":
+        descriptor["actor"] = dict(descriptor["creator"])
     descriptor_path = tmp_path / "descriptor.json"
     descriptor_path.write_text(json.dumps(descriptor), encoding="utf-8")
     monkeypatch.setattr(subject, "DESCRIPTOR", descriptor_path)
@@ -39,6 +43,13 @@ def test_classified_membership_requires_exact_images_and_live_same_job_handles(
     if case in {"one-pair", "one-pair-excess"}:
         creators, actors = {20}, {21}
         members = (20, 21, 30) if case == "one-pair" else (20, 21, 30, 31)
+    if case.startswith("direct-"):
+        creators, actors = {20}, {20}
+        members = (20,) if case == "direct-no-helper" else (20, 30)
+        if case == "direct-excess":
+            members += (31,)
+    if case == "partial-overlap":
+        creators, actors, members = {10, 20}, {10, 21}, (10, 20, 21, 30)
     if case == "missing-actor":
         members = (10, 20, 21, 30, 31)
     if case == "excess-helpers":
@@ -116,7 +127,7 @@ def test_classified_membership_requires_exact_images_and_live_same_job_handles(
         return subject.assert_members(
             Scope(), snapshot(members), creators=creators, actors=actors, deadline=20.)
 
-    if case in {"no-helpers", "two-helpers", "one-pair"}:
+    if case in {"no-helpers", "two-helpers", "one-pair", "direct-no-helper", "direct-one-helper"}:
         verify()
         assert len(kernel.opened) == len(members)
     else:

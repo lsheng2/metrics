@@ -179,6 +179,7 @@ def _collect(entry, directory):
     _require(not runtime["customization_files"]
              and not any(name in runtime["modules"] for name in ("sitecustomize", "usercustomize")))
     original_entry = _direct(entry, runtime)
+    _require(runtime["executable"] == runtime["process_image"], "entry_profile_mismatch")
     phase = _phase(entry, runtime, closure)
     if any(name in runtime["modules"] for name in resolution["application_modules"]):
         phase = "application"
@@ -209,6 +210,9 @@ def _collect(entry, directory):
     bootstrap = resolution["bootstrap_files"]
     _require(isinstance(bootstrap, dict)
              and bootstrap.get("pyvenv.cfg") == runtime["venv_config"])
+    _require(runtime["prefix"] == str(Path(runtime["venv_config"]).parent)
+             and runtime["base_prefix"] == str(Path(runtime["process_image"]).parent),
+             "entry_profile_mismatch")
     _require(set(runtime["pth_files"]) <= set(bootstrap.values()))
     bootstrap_hashes = {
         key: _bound(artifacts, path, ("venv", "pth", "source", "pyc"))

@@ -1,0 +1,38 @@
+{
+  "change": "add-provider-neutral-project-reporting",
+  "features": [
+    {
+      "id": "OWN-DIRECT.IMAGE",
+      "behavior": "The real host admission factory refuses a fully bound redirector before native self-Job admission.",
+      "spec": "openspec/changes/add-provider-neutral-project-reporting/specs/windows-host-entry/spec.md",
+      "scenario": "A bound redirector requests a nested host observer",
+      "acceptance_tests": [
+        "service_lifecycle_engine.tests.test_entry_direct_image::test_host_factory_requires_direct_interpreter_image[False]",
+        "service_lifecycle_engine.tests.test_entry_direct_image::test_host_factory_requires_direct_interpreter_image[True]"
+      ]
+    },
+    {
+      "id": "OWN-DIRECT.ROOTS",
+      "behavior": "A direct image cannot substitute an unapproved venv or base root.",
+      "spec": "openspec/changes/add-provider-neutral-project-reporting/specs/windows-host-entry/spec.md",
+      "scenario": "A direct image resolves a different environment root",
+      "acceptance_tests": [
+        "service_lifecycle_engine.tests.test_entry_direct_image::test_direct_image_does_not_allow_different_environment_roots[prefix]",
+        "service_lifecycle_engine.tests.test_entry_direct_image::test_direct_image_does_not_allow_different_environment_roots[base_prefix]"
+      ]
+    },
+    {
+      "id": "OWN-DIRECT.IDENTITY",
+      "behavior": "Creator/actor identity equality requires exact role descriptors and preserves the per-root helper limit.",
+      "spec": "openspec/changes/add-provider-neutral-project-reporting/specs/owned-workload-capabilities/spec.md",
+      "scenario": "Creator and actor are the same direct interpreter",
+      "acceptance_tests": [
+        "service_lifecycle_engine.tests.test_native_member_classification::test_classified_membership_requires_exact_images_and_live_same_job_handles[direct-no-helper]",
+        "service_lifecycle_engine.tests.test_native_member_classification::test_classified_membership_requires_exact_images_and_live_same_job_handles[direct-one-helper]",
+        "service_lifecycle_engine.tests.test_native_member_classification::test_classified_membership_requires_exact_images_and_live_same_job_handles[direct-excess]",
+        "service_lifecycle_engine.tests.test_native_member_classification::test_classified_membership_requires_exact_images_and_live_same_job_handles[direct-image-conflict]",
+        "service_lifecycle_engine.tests.test_native_member_classification::test_classified_membership_requires_exact_images_and_live_same_job_handles[partial-overlap]"
+      ]
+    }
+  ]
+}

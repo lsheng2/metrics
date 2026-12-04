@@ -28,6 +28,13 @@ Close SHALL release capabilities, not certify normal cleanup.
   final complete-empty and normal/last-close assertions remain unchanged; N6's inner
   HostObservationScope final_resources retains its exact self/child membership
 
+#### Scenario: Creator and actor are the same direct interpreter
+- **GIVEN** identical creator and actor identity sets with identical bound image descriptors
+- **WHEN** the external native oracle classifies complete membership
+- **THEN** it treats each identity as one role pair with at most one exact-image helper
+- **AND** partial overlap, conflicting role descriptors and excess helpers are rejected
+- **AND** the original live/query/deadline checks and inner host assertions remain unchanged
+
 ### Requirement: Observation is complete bounded evidence or unknown
 Owned Job observation SHALL cross-check bounded member lists and active accounting.
 It SHALL retry at most three LIST attempts within the original absolute deadline;

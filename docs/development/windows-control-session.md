@@ -27,6 +27,14 @@ hostile-administrator attestation. No auto-learning, profile writer, native
 qualification, deployment promotion or startup-resource absence claim is supplied.
 Selected closure completeness and actual N5/N6 remain separate gates.
 
+The current host collector rejects a bound redirector when its canonical
+executable differs from the native process image. It also checks the observed
+venv root against the bound `pyvenv.cfg` directory and the base root against the
+bound interpreter image directory. A planned CLI-only standard symlink venv
+must pass offline link/hash checks and an independently reviewed first-process
+preflight; copy fallback is never an admitted host mode. These restrictions do
+not attest an arbitrary ambient ancestor Job chain or qualify the new layout.
+
 ## Acquisition And Launch
 
 Ordinary `windows-job-v1` launches use CREATE_NO_WINDOW for the directly created
@@ -312,6 +320,9 @@ assignment and child exit were not recorded in the failed run: this source-level
 conflict is not a retrospective native root-cause certificate. Qualification
 must remain blocked pending a reviewed entry/Job-composition decision, without
 enabling observer breakaway or treating external termination as natural cleanup.
+The reviewed correction chooses a nonredirecting CLI-only interpreter layout
+rather than an additional launcher or authority-transport layer. See the
+[profile amendment](../../openspec/changes/add-provider-neutral-project-reporting/process-ownership-decision.md#nonredirecting-windows-host-profile-amendment).
 
 See [environment and validation](reporting-delivery.md#environment) and the
 [ownership delta](../../openspec/changes/add-provider-neutral-project-reporting/specs/owned-workload-capabilities/spec.md)

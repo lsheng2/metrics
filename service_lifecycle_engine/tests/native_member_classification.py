@@ -70,7 +70,7 @@ def assert_members(scope, observed, *, creators, actors, deadline):
     assert type(deadline) in (int, float) and math.isfinite(deadline)
     _before(deadline)
     assert creators and actors and len(creators) == len(actors)
-    assert not creators & actors
+    assert not creators & actors or creators == actors
     expected = creators | actors
     assert observed.complete and not observed.errors and observed.role == "workload"
     assert observed.state == "complete-nonempty"
@@ -81,6 +81,8 @@ def assert_members(scope, observed, *, creators, actors, deadline):
     assert len(members - expected) <= len(creators)
     descriptor = json.loads(DESCRIPTOR.read_text(encoding="utf-8"))
     assert set(descriptor) == {"creator", "actor", "helper"}
+    if creators == actors:
+        assert descriptor["creator"] == descriptor["actor"]
     kernel = _kernel()
     with scope._lock, ExitStack() as cleanup:
         scope._check()
