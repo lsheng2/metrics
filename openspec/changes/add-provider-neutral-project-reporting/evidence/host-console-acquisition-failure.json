@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-05",
+  "status": "host_qualification_failed_successors_stopped",
+  "source_commit": "ac04eb0",
+  "authorization_commit": "edb7df2",
+  "root": "D:/AIGC/m13-1205/own-inner-oracle-v1",
+  "packet_sha256": "c73c5cf1d0b57bd77cc7b93777572994655d994fc00bfa521ca1b79a9c3ae4ce",
+  "inactive_host_approval_sha256": "0d2ab3d1171c72a43acd8a54654c04faa282f24069f3c25b194866398ae8babf",
+  "active_host_approval_sha256": "d74802f2ea71e45a62654d14cfe12e7e74329f6d272f141b44bb065148944a6f",
+  "activation": "Only approved=false became true; exact reverse-byte equality checked",
+  "result": {
+    "selected": 67,
+    "passed_before_failure": 57,
+    "errors": 1,
+    "not_run_after_fail_fast": 9,
+    "first_failing_node": "ai_host/tests/test_serve_native_signal.py::test_native_normal_stop_triggers_complete_cleanup_and_exit_zero[SIGINT]",
+    "failure_phase": "session fixture setup",
+    "call": "service_lifecycle_engine._owned_console.open_console -> AllocConsole",
+    "winerror": 5,
+    "wrapped_error": "ScopeOpenError: Unable to acquire a new private console",
+    "pytest_seconds": 100.56,
+    "actor_pid": 51492,
+    "session_acquired": false,
+    "session_closed": false,
+    "session_completed": false,
+    "console_ready_marker": "not emitted",
+    "normal_host_qualification": false
+  },
+  "cleanup": {
+    "original_outer_root_exit": 1,
+    "normal_scope_and_verdict": null,
+    "emergency_requested": true,
+    "emergency_observed_effect": "complete-empty",
+    "emergency_cleanup_complete": true,
+    "emergency_errors": [],
+    "meaning": "Owned cleanup succeeded; it does not convert the failed qualification into normal PASS"
+  },
+  "accounting": {
+    "prior_seconds": 3285.6518806001336,
+    "full_cli_seconds": 148.4428586,
+    "consumed_seconds": 3434.0947392001335,
+    "remaining_seconds": 3765.9052607998665,
+    "cumulative_seconds": 7200,
+    "state_next_index": 6,
+    "state_failed": true,
+    "state_inflight": null,
+    "nonhost_dispatched": false,
+    "rule": "Full CLI once, replacing internal elapsed; no reset or shortened job"
+  },
+  "post_failure_integrity_audit": {
+    "status": "PASS",
+    "scope": "All34727 packet bindings, six interpreter links, dispatch script hashes and ZIP absence rechecked statically after failure",
+    "audit_seconds": 46.386531499996636,
+    "kind": "Separate read-only evidence audit, not another native invocation and not part of the original fullCLI receipt",
+    "new_native_work": false
+  },
+  "independent_failure_disposition": {
+    "agent_id": "01a241ca-d143-77e2-8c79-9ed54844f840",
+    "submission_id": "01a24224-9c44-76a3-a073-896880169a23",
+    "model": "gpt-5.5",
+    "reasoning_effort": "xhigh",
+    "verdict": "BLOCKED for further qualification dispatch",
+    "scope": "Read-only failure classification and smallest next evidence gate, not final signoff or another counted code review",
+    "conclusion": "Error5 alone does not prove console association, stdio mode, desktop/session restriction or need for flag change. One new owner-specific20s+5s self-console diagnostic is the recommended next gate.",
+    "no_authorization_inferred": true
+  },
+  "artifacts": {
+    "qualification/host/job.json": "e6dadb0db9532ad3a3e70a614888f99559ee6a4381069053edd1a5786a05eaef",
+    "qualification/host/junit.xml": "b71f8058c7de573a59b5cbbd86defd31cd6f099d4dbc16f2c84292a093a7fe7b",
+    "qualification/host/qualification.json": "2966fac9b6ea41bc058aa97d11315e7c2be5c1fa2a9bd9e2e478ae3d7ea9afc7",
+    "qualification/host/stdout.log": "5a35a5cf6badd865a5eed0e72b8fc248a3454ccae4aa5d2214c4dc84369e9175",
+    "full-cli-host.json": "23c777a86bba02436eb7d683a0a814cbf1a3d55157c3b6c2561d0fc24cecaaab",
+    "qualification/host/temp/pytest/owned-console0/closed.json": "66b3bdb5b2064e4fbb0740a0e6480a2bd521fe5cbfa210bb0944492aa51db64c"
+  },
+  "source_confirmed": [
+    "The actual qualification actor is launched by run_owned_job through WorkloadScope and _owned_creation.create_process",
+    "Ordinary creation requests flags0x08080400 including CREATE_NO_WINDOW; owned-session child creation requests0x00080600",
+    "The same pytest actor later calls ControlSession.open, which requires a new successful AllocConsole",
+    "Frozen allocation guards correctly refuse errors without detaching or adopting an ambient/uncertain console"
+  ],
+  "unproved_hypothesis": "Headless ordinary creation may leave console association incompatible with later allocation-only ControlSession ownership. WinError5 alone and a zero/absent window observation cannot establish this actor's actual console state.",
+  "next_evidence_proposal_not_authorized": {
+    "shape": "One separately frozen same-creation original-Job self-console diagnostic",
+    "operation_seconds": 20,
+    "cleanup_seconds": 5,
+    "budget": "Within the existing7200 total with prior3434.0947392001335 retained and fullCLI charged once",
+    "capture": "Entry-time PID/creator binding, console process-list result/error, console window result, stdio handle types/modes and checked single AllocConsole result before application/test fixtures",
+    "boundaries": "No historical PID reopening, global process scan, AttachConsole, unconditional FreeConsole, native qualification retry or automatic successor dispatch",
+    "release": "FreeConsole only if this diagnostic actually created the allocation; otherwise retain refusal/uncertainty and original Job cleanup",
+    "approval_required": true
+  },
+  "remaining": [
+    "Determine the actual self-console precondition before changing a frozen launch/allocation contract",
+    "Any fix needs its exact acceptance amendment, focused proof and a new reviewed candidate, never resuming this failed packet",
+    "host67, nonhost64, final applicable manifests and final signoff remain incomplete",
+    "Historical incidents and human Checkpoint2 remain owner gates"
+  ]
+}

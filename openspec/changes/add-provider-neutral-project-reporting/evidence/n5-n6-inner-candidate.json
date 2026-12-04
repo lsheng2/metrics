@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "date": "2026-12-05",
-  "status": "N5_N6_fresh_PASS_N1_N4_carried_joined_pending",
+  "status": "N5_N6_fresh_PASS_N1_N4_carried_host_failed_nonhost_not_run",
   "source_commit": "ac04eb0",
   "root": "D:/AIGC/m13-1205/own-inner-oracle-v1",
   "packet_sha256": "c73c5cf1d0b57bd77cc7b93777572994655d994fc00bfa521ca1b79a9c3ae4ce",
@@ -60,7 +60,8 @@
     "prior_seconds": 3069.1137189001333,
     "cumulative_seconds": 7200,
     "consumed_after_N6_seconds": 3285.6518806001336,
-    "remaining_seconds": 3914.3481193998664,
+    "consumed_after_host_seconds": 3434.0947392001335,
+    "remaining_seconds": 3765.9052607998665,
     "native_job_seconds": 20,
     "host_job_seconds": 600,
     "nonhost_job_seconds": 2700,
@@ -97,7 +98,8 @@
     "full-cli-N6.json": "72d6cc684ef76e6552c83213890771a7c194724b0a502f7d05b15233021d2182"
   },
   "remaining_gates": [
-    "Separate exact-budget approvals and processes for host67/nonhost64",
+    "Resolve the retained host console acquisition failure under a new explicit diagnostic gate; see host-console-acquisition-failure.json",
+    "New reviewed joined qualification; never resume the failed packet or treat partial57 PASS as host67 acceptance",
     "All applicable manifests and incremental final signoff",
     "Owner historical-incident disposition and human Checkpoint2"
   ],

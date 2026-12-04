@@ -440,6 +440,18 @@ second job ceiling plus5 seconds of cleanup must fit; insufficient balance
 refuses before creation rather than clipping the job. Exact new-copy readiness,
 N5/N6, separate joined lanes and final acceptance gates remain mandatory.
 
+The exact private inner-oracle candidate now has fresh passing N5/N6 witnesses
+and explicitly carried N1-N4 evidence. Its joined host lane stopped after57
+passing cases when the first console fixture's `AllocConsole` returned
+`WinError 5`; the remaining console cases and nonhost lane were not executed.
+The original Job's successful emergency cleanup is not normal qualification.
+See the [source-bound failure receipt](../../openspec/changes/add-provider-neutral-project-reporting/evidence/host-console-acquisition-failure.json).
+Window visibility, console association and authority to create/release a console
+are different questions. Do not infer the failed actor's console state from
+that error alone, reopen its historical PID, retry the failed packet, or detach
+an ambient/uncertain console to make acquisition pass. Any additional live
+diagnostic needs its own explicit gate; the previous N5 capture grant is spent.
+
 See [environment and validation](reporting-delivery.md#environment) and the
 [ownership delta](../../openspec/changes/add-provider-neutral-project-reporting/specs/owned-workload-capabilities/spec.md)
 for the acceptance contract and implementation rationale.
