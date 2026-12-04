@@ -1,11 +1,13 @@
 {
   "schema_version": 1,
   "date": "2026-12-05",
-  "status": "exact_readiness_pass_scoped_activation_approved_no_native_dispatch",
+  "status": "N5_N6_fresh_PASS_N1_N4_carried_joined_pending",
   "source_commit": "ac04eb0",
   "root": "D:/AIGC/m13-1205/own-inner-oracle-v1",
   "packet_sha256": "c73c5cf1d0b57bd77cc7b93777572994655d994fc00bfa521ca1b79a9c3ae4ce",
   "inactive_approval_sha256": "c345b3b3b03fdce38027d5f71d304cd495ae65caaef4dd3ecb90e43a1d650d29",
+  "activated_approval_sha256": "4f68e47dabddbd5e613e6a9b5074969a17aca2e4439c5b1f6fc6f12dbf73912a",
+  "activation_proof": "Reverse only approved=true to false reproduces the exact reviewed inactive bytes",
   "bound_input_count": 34727,
   "equivalence_sha256": "7a40e83744b92152cbf1807267fdde4ce311c6ef2552688e9b7b5cb0c5ae8941",
   "readiness_review": {
@@ -57,16 +59,44 @@
   "budget": {
     "prior_seconds": 3069.1137189001333,
     "cumulative_seconds": 7200,
-    "remaining_seconds": 4130.8862810998667,
+    "consumed_after_N6_seconds": 3285.6518806001336,
+    "remaining_seconds": 3914.3481193998664,
     "native_job_seconds": 20,
     "host_job_seconds": 600,
     "nonhost_job_seconds": 2700,
     "cleanup_seconds": 5,
     "rule": "Full CLI once replaces overlapping internal debit; no midnight reset, partial-job dispatch or automatic retry"
   },
+  "native_results": {
+    "N5": {
+      "passed": true,
+      "junit_cases": 1,
+      "job": "normal root exit0; complete-empty; no emergency cleanup or errors",
+      "full_cli_seconds": 102.3906697,
+      "consumed_seconds": 3171.5043886001336,
+      "inner_members": [13692, 51592, 27708],
+      "witness": "Complete live-classified membership; original observer close; fresh host and child nonces afterward"
+    },
+    "N6": {
+      "passed": true,
+      "junit_cases": 1,
+      "job": "normal outer root exit0; complete-empty; no emergency cleanup or errors",
+      "full_cli_seconds": 114.147492,
+      "consumed_seconds": 3285.6518806001336,
+      "inner_members": [43212, 28920, 43316],
+      "witness": "Actual late entry_not_fresh and zero native admission; completed finalizer; saved live proof equals actual final_resources.scope; unresolved_child; expected inner host exit3 and fresh child nonce after host exit"
+    },
+    "native_manifest": "6/6 compute_done using N1-N4 carried and N5/N6 fresh; not six fresh executions"
+  },
+  "result_artifacts": {
+    "qualification/N5/job.json": "a7df8c6943b8757471c5c39bfbbd48b3c105b6bc9dfe11f042e8130dc187f226",
+    "qualification/N5/junit.xml": "33dd7d89b7b3830667a27feaa7bc2a5b79f67e493932badb60d4bef881e8429b",
+    "full-cli-N5.json": "d785ca658b8565285fd32afcda8682f763770d84241dded2b04993d72255d664",
+    "qualification/N6/job.json": "e39a209ac0933c7fb611c60a07654774599dbd2e24ca6aea556bbfa3319fcbb5",
+    "qualification/N6/junit.xml": "a45aabec5ce6d2a7bd0f0c6a9d0764e146f3c5782738fa6479fe4f8bcfb59bc3",
+    "full-cli-N6.json": "72d6cc684ef76e6552c83213890771a7c194724b0a502f7d05b15233021d2182"
+  },
   "remaining_gates": [
-    "Boolean-only activation and initialized state recheck",
-    "Actual N5 then N6 with first unexpected failure stopping successors",
     "Separate exact-budget approvals and processes for host67/nonhost64",
     "All applicable manifests and incremental final signoff",
     "Owner historical-incident disposition and human Checkpoint2"
