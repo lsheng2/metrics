@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-04",
+  "status": "direction_review_completed_native_gates_open",
+  "source_commit": "6f339b907223f5c87e52069aecfa762dc438f6a2",
+  "worktree": "C:/Users/lsheng2/orca/workspaces/scrum_dashboard/f17-b2-integration",
+  "ledger": "openspec/changes/add-provider-neutral-project-reporting/tasks.md",
+  "scope": "N5 inner member identity and the next conditional evidence gate",
+  "source_sha256": {
+    "ai_host/tests/owned_host_entry_proposal.py": "010194e15173548a430e384d60f9cfecfe3ce677fdcb07e7341da519419f45fc",
+    "ai_host/tests/test_owned_host_native_proposal.py": "e4d7cb9d6d1914c699a6d36faf6bc6211df7399746c3f17a81c3e58fe45c7a29",
+    "service_lifecycle_engine/_host_observer.py": "86e5b576bede213d0ec944089facbf4315bccc8c9478966c1fdbf8c88b4bd124",
+    "service_lifecycle_engine/_host_job.py": "0e223e66136e9dfea97cc40358d59683d4dcbbefe53f6ba431cf4c814449a9e8",
+    "service_lifecycle_engine/_windows_job_snapshot.py": "0dced47db0d393aa9bd0b12a880db0784b5b728eb0410bf5577b2da748336efb",
+    "service_lifecycle_engine/tests/native_member_classification.py": "c983ed76aabb14d8a8dd4406804e403e6de96d0dff3c00d204632a888beec401",
+    "ai_host/tests/test_host_observation_failure_evidence.py": "4dfa6d2c5700b2358d95151548be03e45e9c66b5a19833a4f29134c201ce2b10",
+    "openspec/changes/add-provider-neutral-project-reporting/evidence/owned-windows-selection.json": "5b45bb2ee3e2dec519b0350670b1d3a5748f4e3c7f8a3aa3774b1b49d954e4e7"
+  },
+  "direction_review": {
+    "agent_id": "01a24137-dfa9-79c3-9750-c507a9a0839f",
+    "role": "Architect Planner Reviewer",
+    "model": "gpt-5.5",
+    "reasoning_effort": "xhigh",
+    "kind": "read-only direction and planning review, not final signoff",
+    "transcript": ".tmp/n5-inner-review-20261204-codex/direction-review.md",
+    "transcript_sha256": "b5c27d05f914f2161764c7c7d20b9249c5440abfb5e8cea58d774963d0e71a88",
+    "capability": "Current Codex built-in agent performed actual source/artifact reads",
+    "not_claimed": "Azure provider identity, repair of the old Copilot endpoint, or native qualification"
+  },
+  "retained_diagnostic": {
+    "root": "D:/AIGC/m13-1204/own-n5-snapshot-diagnostic-v1",
+    "hashes_rechecked": {
+      "packet.json": "463c867e0be35c87c9631ed15c8a0cd66c18814e565046317a8b9f72c8aee395",
+      "approval.json": "b7fe3be362b9d76d58d97b33500873e62e2e1c00dbb70077cdede78ad7855abb",
+      "run-once/temp/pytest/test_n5_observer_close_preserv0/before-close-observation": "37c7be6c0271f57f14c162be9cc1bf62b4286ba7e406f85244b1c95535c182eb",
+      "full-cli-debit.json": "cd8193264bf5533e71698671e749366b7c2b6343207b87a66642ad5064857897"
+    },
+    "complete": true,
+    "errors": [],
+    "host_pid": 87632,
+    "child_creation_and_actor_pid": 63484,
+    "extra_pid": 47832,
+    "extra_identity": "unknown; no live process query performed in this continuation",
+    "deadline_remaining_at_observation_seconds": 17.345605800044723,
+    "outer_job_result": "20-second timeout followed by emergency complete-empty; not PASS",
+    "authorization": "consumed; no repeat"
+  },
+  "assessment": {
+    "confirmed": "Complete inner Job membership exceeded the frozen actor-only test set",
+    "production_defect": "None established in the inspected observer/query owners",
+    "hypothesis": "A legitimate contained OS helper could invalidate the actor-only fixture assumption",
+    "missing": "Live same-Job retained-handle identity evidence for every member",
+    "oracle_amendment_authorized": false,
+    "production_membership_filtering_allowed": false
+  },
+  "fresh_pure_smoke": {
+    "python": "D:/AIGC/m13-1202/cpython-31310-qualification/venv/Scripts/python.exe",
+    "command": "-I scripts/validation/run_report_authoring_tests.py ai_host/tests/test_host_observation_failure_evidence.py -q --tb=short -p no:cacheprovider -o asyncio_default_fixture_loop_scope=function -o faulthandler_timeout=0 --junitxml=.tmp/n5-inner-review-20261204-codex/n5-evidence-smoke.xml",
+    "collected": 4,
+    "passed": 4,
+    "summary": "4 passed in 19.51s",
+    "junit_sha256": "126a5a545b1750f5e1728a4201956cb8831f28253f6d57813bf1025676a3c5ea",
+    "native_workloads": 0
+  },
+  "proposed_capture": {
+    "status": "design_only_not_implemented_or_input_frozen",
+    "execution_approved": false,
+    "attempts": 1,
+    "native_seconds": 20,
+    "cleanup_seconds": 5,
+    "authority": "Original live HostObservationScope query handle under its existing lifetime lock",
+    "process_access": "PROCESS_QUERY_LIMITED_INFORMATION plus read-only SYNCHRONIZE; no terminate, suspend, VM-write or control-by-discovery rights",
+    "evidence": [
+      "Complete before snapshot with role, scope_id, self_pid, coverage and original deadlines",
+      "One retained process handle per member, same-handle PID and creation time",
+      "Original host Job membership before image reads and again after the stable snapshot",
+      "Same-handle image path with exact file hash under the frozen input trust boundary",
+      "Nonblocking retained-handle liveness before and after collection, not exit code 259 alone",
+      "Complete duplicate-free same-member-set after snapshot and unchanged scope/coverage",
+      "Checked release of every acquired handle with primary and cleanup errors retained",
+      "Durable partial/failure evidence before unchanged assertions"
+    ],
+    "preconditions": [
+      "Explicit approval of this one new diagnostic",
+      "Pure negative guards, exact source/profile/cache/environment/descriptor/link bindings and collection",
+      "Independent review of exact implementation and frozen inputs, then recorded one-shot activation",
+      "Fresh output, preserved old failures, sufficient cumulative balance and pre/post ZIP absence"
+    ],
+    "failure_policy": "Any unknown, identity/membership change, expiry, release failure or inconclusive result stops successors; no retry",
+    "qualification_passed": false
+  },
+  "budget": {
+    "current_ceiling_seconds": 3600,
+    "consumed_full_cli_seconds": "2963.8589218001334",
+    "remaining_seconds": "636.1410781998666",
+    "new_native_debit_seconds": 0,
+    "accounting": "Full CLI charged once, replacing overlapping internal timers",
+    "proposed_supplement_seconds": 3600,
+    "proposed_cumulative_ceiling_seconds": 7200,
+    "supplement_approved": false,
+    "unchanged_job_ceilings": {"native": 20, "host": 600, "nonhost": 2700, "cleanup": 5},
+    "conditional_work": ["one identity diagnostic", "N5", "N6", "host67", "nonhost64"],
+    "operation_and_cleanup_ceiling_sum_seconds": 3385,
+    "proposed_full_cli_overhead_reserve_seconds": "851.1410781998666",
+    "reserve_is": "planning allocation, not measured overhead or a completion prediction",
+    "cost_reference": "Prior same-runtime nonhost49 used1487.1338955s full CLI; last diagnostic used106.2714887s",
+    "gate": "No long lane until an explicit supplemental budget and exact input readiness are approved; no clock reset or clipped selection"
+  },
+  "remaining_gates": [
+    "Live identity decision; any oracle amendment requires independent review and exact approval before application",
+    "Actual N5 and N6, including final_resources, expected host exit3 and fresh child nonce after host exit",
+    "N1-N4 carry only with unchanged-dependency proof; a shared-helper change stops carry instead of silently adding probes",
+    "Separate installed host67/nonhost64 processes and all applicable exact-candidate manifests",
+    "Incremental final independent evidence signoff",
+    "Specific original eight-object, PID29684 and failure-time parent-chain owner dispositions",
+    "Human Checkpoint2; publication and archive remain separately unauthorized"
+  ],
+  "non_goals": [
+    "Overall architecture redesign or a second execution ledger",
+    "New launcher, ordinary-start fallback, helper filtering, subset oracle or business deadline change",
+    "Main, AIB, shared environment, published dev12, old immutable copies or real data/service changes",
+    "Linux, WSL, Docker, other-App migration, performance certification or whole-topic closure"
+  ]
+}

@@ -372,6 +372,35 @@ helper classification must never turn a populated host scope into child-empty.
 The diagnostic's successful emergency cleanup is not normal shutdown or native
 qualification. Its authorization is consumed.
 
+## Inner Member Identity Gate
+
+The independent review of `6f339b9` found no confirmed defect in the inspected
+host observer/query implementation. Complete membership and self-excluding
+emptiness are production contracts; N5's actor-only equality is a frozen test
+assumption. The unidentified member does not yet justify changing that assumption.
+The external WorkloadScope classifier cannot be applied to an inner host snapshot
+by implication, and production must count any helper as nonempty.
+
+One proposed identity-only capture needs explicit approval and a separate review
+of its exact frozen implementation, profile, inputs and output path before launch.
+Use the original host Job's retained query handle and retain read-only member
+handles through the full observation interval. Bind PID, creation time, image
+path/hash, original-Job membership and live rechecks to those same handles.
+Read-only synchronization may prove liveness without interpreting an exit code
+of 259 as sufficient proof. Reject changed membership, unknown/error/expired
+observations and release failures; persist partial failures before the unchanged
+assertions. No scan, old-PID lookup, control-by-discovery or repeated probe.
+
+Keep the native20s/cleanup5s limits and charge full CLI once to the existing
+cumulative account. No long lane starts without a specific additional budget
+decision. Diagnostic evidence is never qualification. If an exactly pinned helper
+is established, independently review and freeze the narrow oracle amendment;
+do not substitute a subset check. N6's final resources, expected exit3 and fresh
+post-host-exit child nonce remain distinct obligations, not consequences of N5.
+The [source-bound direction receipt](../../openspec/changes/add-provider-neutral-project-reporting/evidence/n5-inner-membership-review-6f339b9.json)
+records the proposed stages and unresolved approvals. It does not close ownership,
+historical-risk, human acceptance or publication gates.
+
 See [environment and validation](reporting-delivery.md#environment) and the
 [ownership delta](../../openspec/changes/add-provider-neutral-project-reporting/specs/owned-workload-capabilities/spec.md)
 for the acceptance contract and implementation rationale.
