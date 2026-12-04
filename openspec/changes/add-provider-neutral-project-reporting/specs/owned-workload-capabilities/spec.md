@@ -18,8 +18,13 @@ Close SHALL release capabilities, not certify normal cleanup.
 - **WHEN** `OwnedRoot.creation_pid` is read
 - **THEN** it returns the original creation output without lookup or control IO,
   is read-only, never authorizes control by number, and refuses after scope close
-- **AND** native witnesses account for launcher and actor in exact membership sets,
-  never by discovering or adopting an unknown PID
+- **AND** native witnesses account for every launcher and actor; N3/N4 additionally
+  admit only packet-bound, exact-image console helpers, at most one per creator/actor
+  pair, never by adopting a discovered PID for control
+- **AND** their test-only classification retains query-only handles, checks live
+  membership in the original Job before and after a stable complete snapshot, and
+  rejects unknown identity, changed images/membership, excess helpers or late results;
+  final complete-empty and normal/last-close assertions remain unchanged
 
 ### Requirement: Observation is complete bounded evidence or unknown
 Owned Job observation SHALL cross-check bounded member lists and active accounting.

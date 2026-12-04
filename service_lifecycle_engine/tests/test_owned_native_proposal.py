@@ -112,6 +112,7 @@ def test_n2_root_exit_does_not_erase_live_grandchild_or_leak_verdict(tmp_path):
 
 def test_n3_outer_self_and_nested_worker_jobs_refuse_breakaway(tmp_path):
     from service_lifecycle_engine import WorkloadScope
+    from service_lifecycle_engine.tests.native_member_classification import assert_members
     from service_lifecycle_engine.tests.owned_native_payload_proposal import spec, wait_empty
     deadline = time.monotonic() + 20
     outer = WorkloadScope.open(profile="windows-job-v1")
@@ -124,9 +125,9 @@ def test_n3_outer_self_and_nested_worker_jobs_refuse_breakaway(tmp_path):
         assert refusal == {"winerror": 5, "executed": False}
         assert not (tmp_path / "escape-canary").exists()
         observed = outer.snapshot(deadline=deadline, phase="observe")
-        assert observed.complete and set(observed.member_pids) == {
-            root.creation_pid, root_pid, ready["worker_creation_pid"], worker_pid,
-        }
+        assert observed.complete
+        assert_members(outer, observed, creators={root.creation_pid, ready["worker_creation_pid"]},
+                       actors={root_pid, worker_pid}, deadline=deadline)
         (tmp_path / "nested-release").touch()
         assert root.wait(deadline).exit.code == 0
         outer.seal()
@@ -138,6 +139,7 @@ def test_n3_outer_self_and_nested_worker_jobs_refuse_breakaway(tmp_path):
 
 def test_n4_controller_death_closes_last_inner_handle_without_verifier_help(tmp_path):
     from service_lifecycle_engine import WorkloadScope
+    from service_lifecycle_engine.tests.native_member_classification import assert_members
     from service_lifecycle_engine.tests.owned_native_payload_proposal import spec
     deadline = time.monotonic() + 20
     recovery = WorkloadScope.open(profile="windows-job-v1")
@@ -153,10 +155,11 @@ def test_n4_controller_death_closes_last_inner_handle_without_verifier_help(tmp_
         assert root_ready["pid"] == root_pid and root_ready["child_pid"] == child_pid
         before = recovery.snapshot(deadline=deadline, phase="observe")
         assert before.complete
-        assert set(before.member_pids) == {
-            controller.creation_pid, controller_pid, ready["root_creation_pid"],
-            root_pid, root_ready["child_creation_pid"], child_pid,
-        }
+        assert_members(
+            recovery, before,
+            creators={controller.creation_pid, ready["root_creation_pid"], root_ready["child_creation_pid"]},
+            actors={controller_pid, root_pid, child_pid}, deadline=deadline,
+        )
         (tmp_path / "controller-die").touch()
         assert controller.wait(deadline).exit.code == 0
         while True:

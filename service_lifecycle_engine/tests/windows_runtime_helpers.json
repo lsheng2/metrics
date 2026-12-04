@@ -1,0 +1,14 @@
+{
+  "creator": {
+    "path": "D:\\AIGC\\m13-1202\\cpython-31310-qualification\\venv\\Scripts\\python.exe",
+    "sha256": "9fd0f2110c58518c86a1e8aaf42a75203d1268eedfe829acb76a7e46ecefc39d"
+  },
+  "actor": {
+    "path": "D:\\AIGC\\m13-1202\\cpython-31310-qualification\\python\\python.exe",
+    "sha256": "31ee77e5be63e2416ea25841ddef77f490fd3d6d875ca9796f81c3817c508340"
+  },
+  "helper": {
+    "path": "C:\\Windows\\System32\\conhost.exe",
+    "sha256": "dd5c3514132d92052004d302c66c756ffb6beef572de6538b4fc55f62579eb11"
+  }
+}

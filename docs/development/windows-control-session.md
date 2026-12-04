@@ -266,6 +266,15 @@ containment with an explained process population, relax equality to subset witho
 an approved oracle amendment, or reopen historical PIDs to guess their identity.
 Any diagnostic must observe still-live query handles against the original Job;
 its original-Job cleanup result remains separate from qualification.
+The single authorized diagnostic identified two live, same-Job Windows Console
+Host processes by retained query handles, creation time, exact path/hash and a
+stable second snapshot. This does not identify the earlier dead PIDs. N3/N4 now
+use a test-only classified-membership oracle: all creator/actor roles must match
+their frozen images, and extras must match the pinned console-helper image, at
+most one per pair. The descriptor and every named image must be bound by the
+qualification issuer. Unknown, changed, exited or excess members fail; production
+creation flags, control authority and final exit/emptiness assertions are unchanged.
+Pure classification checks do not qualify this amended native oracle.
 
 See [environment and validation](reporting-delivery.md#environment) and the
 [ownership delta](../../openspec/changes/add-provider-neutral-project-reporting/specs/owned-workload-capabilities/spec.md)
