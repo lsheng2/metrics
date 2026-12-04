@@ -278,6 +278,11 @@ creation flags, control authority and final exit/emptiness assertions are unchan
 N6's inner HostObservationScope final_resources still requires the exact self
 and child set; external helper classification does not relax that separate contract.
 Pure classification and caller-wiring checks do not qualify these amended native oracles.
+The classified-membership packet subsequently passed N1-N4, including actual nested
+membership and last-close behavior. N5 stopped before host admission: the current
+native-image set differed from its exact issued baseline. The differing members
+were not recorded; do not infer a sensor update or relax the policy. Its outer
+timeout and successful emergency cleanup remain failures, with N6 and P3 unexecuted.
 
 See [environment and validation](reporting-delivery.md#environment) and the
 [ownership delta](../../openspec/changes/add-provider-neutral-project-reporting/specs/owned-workload-capabilities/spec.md)
