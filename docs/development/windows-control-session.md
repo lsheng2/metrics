@@ -359,6 +359,18 @@ failed membership still refuses that handshake. Pure failure/success witnesses
 verify evidence retention, not native membership or its root cause. A new frozen
 candidate is required; do not infer a Windows query defect or relax membership
 from the old missing evidence.
+One separately frozen diagnostic subsequently recorded a complete, error-free
+three-member snapshot: host, child (creation PID equals actor PID), and one extra
+member. Observation completed about 17.35 seconds before its deadline, ruling out
+query uncertainty and deadline expiry for that diagnostic's assertion failure.
+The extra member's image was not recorded; it cannot be called a console helper
+or attributed retrospectively to the earlier failure. No PID from an ended run
+may be reopened as identity evidence. Review the inner oracle's actor-only
+assumption and obtain live original-Job-bound identity evidence before changing
+membership expectations. Production snapshots continue to count every descendant;
+helper classification must never turn a populated host scope into child-empty.
+The diagnostic's successful emergency cleanup is not normal shutdown or native
+qualification. Its authorization is consumed.
 
 See [environment and validation](reporting-delivery.md#environment) and the
 [ownership delta](../../openspec/changes/add-provider-neutral-project-reporting/specs/owned-workload-capabilities/spec.md)
