@@ -336,6 +336,12 @@ artifact's hash. It is not evidence that all five entries have run successfully.
 The N5/N6 test payload explicitly creates its child with `CREATE_NO_WINDOW`;
 creation flags are not an inherited child-creation policy. Inner membership,
 fresh nonce checks and original deadlines remain unchanged.
+The first direct-profile packet passed N1-N4, then N5 refused before native
+host admission on a non-image fixed-input mismatch. Its parent test reached the
+20-second watchdog; the external Job was emptied by emergency cleanup. Keep
+that failed packet closed: N6 and joined host/nonhost checks did not run.
+The mismatching key is not present in the traceback. Mechanical path relocation
+is therefore not yet sufficient evidence for this layout's startup resolution.
 
 See [environment and validation](reporting-delivery.md#environment) and the
 [ownership delta](../../openspec/changes/add-provider-neutral-project-reporting/specs/owned-workload-capabilities/spec.md)
