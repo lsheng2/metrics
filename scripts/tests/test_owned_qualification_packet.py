@@ -18,6 +18,7 @@ def wired(monkeypatch, tmp_path):
     paths = [
         "scripts/validation/owned_qualification_packet.py",
         "scripts/validation/owned_qualification_job.py",
+        "scripts/validation/owned_interpreter_links.py",
         "scripts/validation/run_report_authoring_tests.py", "scripts/compute_done.py",
         "service_lifecycle_engine/__init__.py", "ai_host/runtime_artifact.json",
         "ops/entry/windows-isolated-serve-v1.json", "ops/entry/windows-startup-closure-v1.json",
@@ -36,7 +37,8 @@ def wired(monkeypatch, tmp_path):
                      "seconds": 600 if label == "host" else 2700 if label == "nonhost" else 20})
     manifest = tmp_path / "inputs.json"
     data = {
-        "schema_version": 1, "source_root": str(source), "python": str(python),
+        "schema_version": 2, "source_root": str(source), "python": str(python),
+        "interpreter_links": {},
         "output_root": str(tmp_path / "packet"),
         "bindings": bindings, "jobs": jobs, "prior_seconds": 97.158,
         "system_environment": {"SYSTEMROOT": r"C:\Windows", "PATH": "synthetic-reviewed-path"},

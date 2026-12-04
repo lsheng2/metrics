@@ -50,6 +50,7 @@ def spawn_child(directory, deadline, mode):
         [sys.executable, "-I", str(ENTRY), mode, str(directory), str(deadline)],
         cwd=ROOT, close_fds=True, stdin=subprocess.DEVNULL,
         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        creationflags=subprocess.CREATE_NO_WINDOW,
     )
 
 

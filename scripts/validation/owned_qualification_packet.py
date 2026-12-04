@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT))
 
 from scripts.compute_done import junit_key, load_results
 from scripts.validation.owned_qualification_job import run_owned_job
+from scripts.validation.owned_interpreter_links import verify_interpreter
 from scripts.validation.windows_qualification_inputs import canonical
 from service_lifecycle_engine import LaunchSpec, StdioSpec
 
@@ -21,6 +22,7 @@ ORDER = ("N1", "N2", "N3", "N4", "N5", "N6", "host", "nonhost")
 REQUIRED = (
     "scripts/validation/owned_qualification_packet.py",
     "scripts/validation/owned_qualification_job.py",
+    "scripts/validation/owned_interpreter_links.py",
     "scripts/validation/run_report_authoring_tests.py", "scripts/compute_done.py",
     "service_lifecycle_engine/__init__.py", "ai_host/runtime_artifact.json",
     "ops/entry/windows-isolated-serve-v1.json", "ops/entry/windows-startup-closure-v1.json",
@@ -52,8 +54,9 @@ def save(path, data):
 
 
 def verify_bindings(data):
+    verify_interpreter(data)
     for name, expected in data["bindings"].items():
-        path = canonical(name)
+        path = Path(name) if name in data["interpreter_links"] else canonical(name)
         if not isinstance(expected, str) or digest(path) != expected:
             raise ValueError("Frozen qualification input changed")
 
@@ -61,10 +64,10 @@ def verify_bindings(data):
 def validate(data, output):
     if not isinstance(data, dict) or set(data) != {
         "schema_version", "source_root", "output_root", "python", "bindings", "jobs",
-        "prior_seconds", "system_environment",
-    } or type(data["schema_version"]) is not int or data["schema_version"] != 1:
+        "prior_seconds", "system_environment", "interpreter_links",
+    } or type(data["schema_version"]) is not int or data["schema_version"] != 2:
         raise ValueError("Invalid qualification manifest")
-    source, python = canonical(data["source_root"]), canonical(data["python"])
+    source, python = canonical(data["source_root"]), verify_interpreter(data)
     if canonical(data["output_root"], must_exist=False) != output:
         raise ValueError("Frozen packet output root cannot change")
     if source != ROOT.resolve() or output.is_relative_to(source) or source.is_relative_to(output):

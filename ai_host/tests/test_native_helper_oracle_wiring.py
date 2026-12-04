@@ -90,3 +90,21 @@ def test_host_oracle_classifies_only_external_workload_members(monkeypatch, tmp_
         witness(tmp_path)
         assert classified == [mode]
     assert events == ["abort", "close"]
+
+
+@pytest.mark.parametrize("mode", ["child", "late-child"])
+def test_host_witness_child_keeps_headless_creation_policy(monkeypatch, tmp_path, mode):
+    import subprocess
+    from ai_host.tests import owned_host_entry_proposal as subject
+
+    def create(argv, **kwargs):
+        assert argv == [
+            subject.sys.executable, "-I", str(subject.ENTRY), mode, str(tmp_path), "25.0"]
+        assert kwargs.get("creationflags") == subprocess.CREATE_NO_WINDOW
+        assert kwargs["close_fds"] is True
+        assert (kwargs["stdin"], kwargs["stdout"], kwargs["stderr"]) == (
+            subprocess.DEVNULL, subprocess.DEVNULL, subprocess.DEVNULL)
+        return "owned-child"
+
+    monkeypatch.setattr(subprocess, "Popen", create)
+    assert subject.spawn_child(tmp_path, 25.0, mode) == "owned-child"

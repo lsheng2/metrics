@@ -30,10 +30,17 @@ Selected closure completeness and actual N5/N6 remain separate gates.
 The current host collector rejects a bound redirector when its canonical
 executable differs from the native process image. It also checks the observed
 venv root against the bound `pyvenv.cfg` directory and the base root against the
-bound interpreter image directory. A planned CLI-only standard symlink venv
-must pass offline link/hash checks and an independently reviewed first-process
-preflight; copy fallback is never an admitted host mode. These restrictions do
-not attest an arbitrary ambient ancestor Job chain or qualify the new layout.
+bound interpreter image directory. The private CLI-only standard symlink venv
+passed offline link/hash checks and its one reviewed metadata preflight: the
+creator PID was the actual interpreter PID, with normal exit and an empty Job.
+Copy fallback is never an admitted host mode. This does not attest an arbitrary
+ambient ancestor Job chain or qualify host/bootstrap/native behavior.
+Private qualification packet schema 2 binds all six standard interpreter/DLL
+symlinks, their canonical target bytes and the lexical venv configuration.
+Only those explicit links may bypass the otherwise unchanged no-reparse path
+check, before and after each job. The launch keeps the lexical venv executable;
+resolving argv to the base executable would select the wrong environment.
+Copy substitution or retargeting is a failure, even when image bytes match.
 
 ## Acquisition And Launch
 
@@ -323,6 +330,12 @@ enabling observer breakaway or treating external termination as natural cleanup.
 The reviewed correction chooses a nonredirecting CLI-only interpreter layout
 rather than an additional launcher or authority-transport layer. See the
 [profile amendment](../../openspec/changes/add-provider-neutral-project-reporting/process-ownership-decision.md#nonredirecting-windows-host-profile-amendment).
+The new candidate keeps exact native-image equality; its declared 41-image set
+removes only `apphelp.dll` from the four affected entry baselines and retains that
+artifact's hash. It is not evidence that all five entries have run successfully.
+The N5/N6 test payload explicitly creates its child with `CREATE_NO_WINDOW`;
+creation flags are not an inherited child-creation policy. Inner membership,
+fresh nonce checks and original deadlines remain unchanged.
 
 See [environment and validation](reporting-delivery.md#environment) and the
 [ownership delta](../../openspec/changes/add-provider-neutral-project-reporting/specs/owned-workload-capabilities/spec.md)
