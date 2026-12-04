@@ -948,3 +948,10 @@ Moved verbatim. The new exact amendment changes only the specified inner
 equalities after live identity proof; the external classifier remains unchanged.
 
 - Checkpoint 1: approved 2026-12-04 (b4c35fb), delegated exact N5/N6 external classifier amendment; independent3 host/17 nonhost PASS and no blockers. Freeze both native assertions and unchanged N6 inner exactness. This is not native qualification.
+
+## Original Direct Native Packet Freeze (2026-12-05)
+
+Moved verbatim. Its N1-N4 results are carried with explicit source equivalence;
+the old failed packet and historical budget policy are not resumed or rewritten.
+
+- Checkpoint 1: approved 2026-12-04 (6d110e4), delegated exact fixture/headless and packet-v2 link correction; independent16+5 PASS and exact issuer/controller READY. Approve only the new8-step packetfa39fc8836a01797a9a99cef239e257e445bb266dcf4ca86efed502cd3375b30, prior2259.5557377001332, original20/600/2700 ceilings clipped by cumulative3600 less5 cleanup reserve. Activation SHA c01936e4220365bad06a5bd1521b4b0862b6b26107c92f9ea69561dd8b80e528 reconstructs reviewed8df0dadc by only true->false; static-readiness-6d110e4.json verifies all bindings/links, exact selection, sidecar approval_reference-only delta and absent output. First unexpected failure stops; full CLI replaces internal overlapping timer. No release/restart/history waiver/human acceptance.

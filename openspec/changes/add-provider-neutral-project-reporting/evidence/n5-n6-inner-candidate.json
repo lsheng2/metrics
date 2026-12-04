@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-05",
+  "status": "exact_readiness_pass_scoped_activation_approved_no_native_dispatch",
+  "source_commit": "ac04eb0",
+  "root": "D:/AIGC/m13-1205/own-inner-oracle-v1",
+  "packet_sha256": "c73c5cf1d0b57bd77cc7b93777572994655d994fc00bfa521ca1b79a9c3ae4ce",
+  "inactive_approval_sha256": "c345b3b3b03fdce38027d5f71d304cd495ae65caaef4dd3ecb90e43a1d650d29",
+  "bound_input_count": 34727,
+  "equivalence_sha256": "7a40e83744b92152cbf1807267fdde4ce311c6ef2552688e9b7b5cb0c5ae8941",
+  "readiness_review": {
+    "gate": ".tmp/n5-inner-oracle-20261205/readiness-state.json",
+    "run_id": "bc12e30f2caa94a6c53c6c18",
+    "submission_id": "01a24209-0b34-75c0-8e17-cc2ea4bddc21",
+    "transcript_sha256": "52c21ee6d8cf4470c71342dd8b217da54fc3ecf39a720c0bf26753c21f8b455e",
+    "status": "complete; clean1/1; P0-P3=0",
+    "approved_action": "Rehash, only approved=false->true, initialize once, then N5->N6 once with original limits; stop first unexpected failure",
+    "long_lanes_excluded": true
+  },
+  "implementation_review": {
+    "gate": ".tmp/n5-inner-oracle-20261205/review-state.json",
+    "run_id": "a2971bef07adff526d9eddc0",
+    "status": "complete",
+    "clean_passes": 1,
+    "required_passes": 1,
+    "p0_p1_p2_p3": [0, 0, 0, 0],
+    "model": "gpt-5.5",
+    "reasoning_effort": "xhigh",
+    "provider_identity_not_claimed": true
+  },
+  "verification": {
+    "fresh_host_pure": ".tmp/n5-inner-oracle-20261205/verified-host.xml",
+    "fresh_budget_pure": ".tmp/n5-inner-oracle-20261205/verified-budget.xml",
+    "passed_cases": [67, 35],
+    "fresh_ownership_pure_cases": [80, 90],
+    "fresh_ownership_manifest_count": 11,
+    "ownership_pure_host_xml_sha256": "143eb26400b2067ce1db710aca4d9b47838761c2f3b20063dbcf1205dcb7998a",
+    "ownership_pure_nonhost_xml_sha256": "68cdf5873119aa26ceac05a1e095c1538a8bb5e40ce50d6698e9e25b594e1081",
+    "collection_only": {"N5": 1, "N6": 1, "host": 67, "nonhost": 64},
+    "size_checked": 17,
+    "boundary_checked": 1466,
+    "boundary_retained_baseline": 62,
+    "new_boundary_problems": 0,
+    "strict_openspec_and_whitespace": "PASS",
+    "inactive_initialize_and_dispatch": "Both refused before qualification output or dispatch marker",
+    "original_diagnostic_and_exact_oracle_hashes": "PASS"
+  },
+  "carry": {
+    "receipt": "equivalence.json",
+    "kind": "source-bound-carried-not-fresh",
+    "native_cases": ["N1", "N2", "N3", "N4"],
+    "unchanged_python_files": 1452,
+    "startup_phase_bytecode_equal_count": 6,
+    "original_results": "D:/AIGC/m13-1204/own-direct-31310-v1/qualification-6d110e4",
+    "reason": "All Python outside explicit host-test/packet allowlist is byte-identical; original native owners, actual Job runner, shared pytest fixtures, reporting runner, interpreter and runtime remain bound. Controller changes cumulative admission and prevents clipping, not native execution behavior. Changed host fixtures are not N1-N4 dependencies."
+  },
+  "budget": {
+    "prior_seconds": 3069.1137189001333,
+    "cumulative_seconds": 7200,
+    "remaining_seconds": 4130.8862810998667,
+    "native_job_seconds": 20,
+    "host_job_seconds": 600,
+    "nonhost_job_seconds": 2700,
+    "cleanup_seconds": 5,
+    "rule": "Full CLI once replaces overlapping internal debit; no midnight reset, partial-job dispatch or automatic retry"
+  },
+  "remaining_gates": [
+    "Boolean-only activation and initialized state recheck",
+    "Actual N5 then N6 with first unexpected failure stopping successors",
+    "Separate exact-budget approvals and processes for host67/nonhost64",
+    "All applicable manifests and incremental final signoff",
+    "Owner historical-incident disposition and human Checkpoint2"
+  ],
+  "not_authorized": ["push", "release", "existing-service restart", "real-data operation", "historical PID lookup", "topic closure"]
+}
