@@ -251,6 +251,15 @@ An endpoint-component update also invalidated an old exact image binding.
 Qualification requires a separately reviewed current-input profile; signature
 validity alone neither audits component behavior nor permits automatic replacement.
 
+Native-oracle handshake files use atomic challenge publication and deadline-bound
+reads. File visibility alone is not readability: only missing-file/access-denied
+reads of these owned transport files may wait within the original absolute
+deadline. Expiry preserves the last IO cause; late reads, malformed JSON and other
+IO errors fail. This does not change production unknown-inventory handling.
+The current-input packet passed N1/N2 but stopped at an N3 `worker-ack` read with
+`PermissionError(13)`. Its lock owner is unknown. Original-Job cleanup proved empty;
+the failed packet stays immutable and cannot qualify the corrected transport.
+
 See [environment and validation](reporting-delivery.md#environment) and the
 [ownership delta](../../openspec/changes/add-provider-neutral-project-reporting/specs/owned-workload-capabilities/spec.md)
 for the acceptance contract and implementation rationale.

@@ -11,15 +11,15 @@ import pytest
 
 
 def read(path, deadline):
-    while not path.exists():
-        assert time.monotonic() < deadline, f"missing native handshake: {path.name}"
-        time.sleep(0.01)
-    return json.loads(path.read_text(encoding="utf-8"))
+    from service_lifecycle_engine.tests.owned_native_payload_proposal import read_text
+    return json.loads(read_text(path, deadline))
 
 
 def challenge(directory, name, deadline):
     nonce = uuid.uuid4().hex
-    (directory / (name + "-challenge")).write_text(nonce, encoding="utf-8")
+    temporary = directory / (name + "-challenge.tmp")
+    temporary.write_text(nonce, encoding="utf-8")
+    temporary.replace(directory / (name + "-challenge"))
     while True:
         result = read(directory / (name + "-ack"), deadline)
         if result["nonce"] == nonce:

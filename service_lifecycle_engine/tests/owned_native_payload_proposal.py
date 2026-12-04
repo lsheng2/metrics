@@ -18,6 +18,23 @@ def publish(directory, name, value):
     temporary.replace(directory / name)
 
 
+def read_text(path, deadline):
+    if type(deadline) not in (int, float) or not math.isfinite(deadline):
+        raise ValueError("Handshake requires a finite absolute deadline")
+    last_error = None
+    while time.monotonic() < deadline:
+        try:
+            value = path.read_text(encoding="utf-8")
+        except (FileNotFoundError, PermissionError) as error:
+            last_error = error
+        else:
+            if time.monotonic() < deadline:
+                return value
+            break
+        time.sleep(min(.01, max(0., deadline - time.monotonic())))
+    raise TimeoutError(f"Native handshake unreadable before deadline: {path.name}") from last_error
+
+
 def await_file(path, deadline):
     while not path.exists():
         if time.monotonic() >= deadline:
@@ -36,7 +53,7 @@ def hold(directory, deadline, name="child", *, ready=None):
     while time.monotonic() < deadline:
         challenge = directory / (name + "-challenge")
         if challenge.exists():
-            value = challenge.read_text(encoding="utf-8")
+            value = read_text(challenge, deadline)
             if value != last:
                 publish(directory, name + "-ack", {"nonce": value, "pid": os.getpid()})
                 last = value
@@ -49,7 +66,7 @@ def hold(directory, deadline, name="child", *, ready=None):
 def root_with_child(directory, deadline, *, stay):
     child = subprocess.Popen(command("child", directory, deadline), close_fds=True)
     await_file(directory / "child-ready", deadline)
-    child_ready = json.loads((directory / "child-ready").read_text(encoding="utf-8"))
+    child_ready = json.loads(read_text(directory / "child-ready", deadline))
     ready = {
         "pid": os.getpid(), "child_creation_pid": child.pid, "child_pid": child_ready["pid"],
     }
