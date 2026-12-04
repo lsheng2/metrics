@@ -259,6 +259,13 @@ IO errors fail. This does not change production unknown-inventory handling.
 The current-input packet passed N1/N2 but stopped at an N3 `worker-ack` read with
 `PermissionError(13)`. Its lock owner is unknown. Original-Job cleanup proved empty;
 the failed packet stays immutable and cannot qualify the corrected transport.
+The next corrected packet passed that handshake and breakaway refusal, but N3
+observed six complete-known Job members instead of its four expected actor roles.
+The two extra members' images were not captured. Do not equate complete owned
+containment with an explained process population, relax equality to subset without
+an approved oracle amendment, or reopen historical PIDs to guess their identity.
+Any diagnostic must observe still-live query handles against the original Job;
+its original-Job cleanup result remains separate from qualification.
 
 See [environment and validation](reporting-delivery.md#environment) and the
 [ownership delta](../../openspec/changes/add-provider-neutral-project-reporting/specs/owned-workload-capabilities/spec.md)
