@@ -287,7 +287,11 @@ A single refusal-only diagnostic in the actual N5 launch context found only
 `apphelp.dll` absent; all 41 observed image hashes matched. The next private
 profile corrects only that exact entry's required loaded-image set, retaining
 strict equality and every other entry's baseline. It does not make the DLL
-optional globally, explain its loading cause, or qualify N5/N6.
+optional globally or explain its loading cause. That corrected profile subsequently
+passed N1-N5. N6 reached the expected late refusal, finalizer result and host exit3,
+but its new post-exit nonce was unanswered before the outer deadline. Child stderr
+was discarded, so transport failure versus remaining-time exhaustion is unresolved;
+keep the nonce, exact inner membership and deadline assertions unchanged.
 
 See [environment and validation](reporting-delivery.md#environment) and the
 [ownership delta](../../openspec/changes/add-provider-neutral-project-reporting/specs/owned-workload-capabilities/spec.md)
