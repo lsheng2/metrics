@@ -400,6 +400,18 @@ post-host-exit child nonce remain distinct obligations, not consequences of N5.
 The [source-bound direction receipt](../../openspec/changes/add-provider-neutral-project-reporting/evidence/n5-inner-membership-review-6f339b9.json)
 records the proposed stages and unresolved approvals. It does not close ownership,
 historical-risk, human acceptance or publication gates.
+The owner subsequently approved that staged proposal after `90023b8` on
+December 4, 2026: one identity diagnostic and an additional 3600 seconds, for
+a cumulative ceiling of 7200 with the existing debit retained. Exact collector
+implementation/input review and one-shot activation still precede execution.
+This does not change the original job/cleanup limits, frozen oracle assertions
+or the historical proposal receipt. The sole task ledger records activation.
+The test-only collector is `ai_host/tests/host_member_identity.py`; it exports
+no production capability. Its copy-instrumentation companion inserts two
+statements only after the retained before-close observation, checks AST
+equivalence after removing those statements, and leaves the original entry
+untouched. Pure guards cover identity/release failures and execute both sides
+of the copied fixture's original membership verdict. This is not native proof.
 
 See [environment and validation](reporting-delivery.md#environment) and the
 [ownership delta](../../openspec/changes/add-provider-neutral-project-reporting/specs/owned-workload-capabilities/spec.md)
