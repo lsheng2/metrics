@@ -927,3 +927,10 @@ The proposal receipt remains immutable evidence of its then-unapproved state.
 
 - OWN.N5.INNER.REVIEW (2026-12-04): independent built-in reviewer01a24137-dfa9-79c3-9750-c507a9a0839f performed actual read-only source/evidence work under explicit gpt-5.5/xhigh. Complete membership is product truth; actor-only equality is a frozen fixture assumption, not yet disproved by identified helper evidence. No production defect or native PASS established. Current Codex tool capability does not repair or explain the historical Copilot endpoint failure.
 - OWN.N5.IDENTITY.PLAN (delegated planning only, 2026-12-04): prefer one complete live identity capture over unproved oracle relaxation. Require original host Job, query/synchronize-only retained process handles, same-handle PID/birth/image/hash/live checks, stable full snapshots, checked releases and original20s+5s. Explicit capture approval and exact independent input readiness precede dispatch; prospective cumulative7200 proposal is not approval. No frozen assertion, production/API/profile/deadline or historical-risk change.
+
+## N5 Collector Implementation (2026-12-04)
+
+Completed in a32b37a:27+6 behavioral RED->GREEN and37 combined pure PASS.
+Moved verbatim from the current ledger; implementation is not native readiness.
+
+- OWN.N5.IDENTITY.IMPL (delegated, 2026-12-04): own ai_host/tests/host_member_identity.py, host_member_identity_patch.py and their pure tests; the latter inserts only the diagnostic call into a new copied entry after before-close-observation, checked by AST equivalence and actual pure execution. Borrow original host query authority under its lock, preallocate holders, query/synchronize-only handles, same-handle identity/liveness, stable full snapshots, checked releases and atomic evidence. Preserve all original assertions, creation flags, nonces, deadlines and production code.
