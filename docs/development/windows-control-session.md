@@ -345,7 +345,20 @@ observation isolated the ordered `sys_path` ZIP entry: direct symlink startup
 uses `venv\Scripts\python313.zip`, not the redirector profile's base-directory
 ZIP path. All other ordered path entries and five other fixed keys matched.
 That identifies a profile-construction defect, not permission to accept either
-path or skip exact comparison. Corrected host qualification remains pending.
+path or skip exact comparison. The ZIP-only continuation subsequently passed
+real host admission, then N5 failed its combined complete/exact-members assertion.
+Only child readiness was saved: the snapshot and host/creation identifiers were
+not retained, so unknown, missing and extra members cannot be distinguished.
+The parent waited for an unpublished handshake until its watchdog; original-Job
+emergency cleanup proved empty, not qualification success. This continuation is
+also permanently failed. N6 and joined host/nonhost checks remain unexecuted.
+The fixture now writes `before-close-observation` before either assertion, with
+the complete snapshot, host/child-creation/readiness identifiers and original
+deadlines. This diagnostic record is not the `before-close` success handshake;
+failed membership still refuses that handshake. Pure failure/success witnesses
+verify evidence retention, not native membership or its root cause. A new frozen
+candidate is required; do not infer a Windows query defect or relax membership
+from the old missing evidence.
 
 See [environment and validation](reporting-delivery.md#environment) and the
 [ownership delta](../../openspec/changes/add-provider-neutral-project-reporting/specs/owned-workload-capabilities/spec.md)

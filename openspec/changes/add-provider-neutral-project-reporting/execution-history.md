@@ -5,6 +5,13 @@ This file preserves historical evidence and decisions, not current task status.
 Use [tasks.md](tasks.md) for the current frontier, checkbox ledger and approved execution order.
 Old pauses, paths, versions and pending statements below must be interpreted at their recorded time.
 
+## Consumed Direct ZIP Diagnostic And Continuation Decisions (2026-12-04)
+
+Moved verbatim after the continuation stopped at N5; neither decision authorizes reuse.
+
+- OWN.DIRECT.ZIP.CONTINUE (delegated, 2026-12-04; independent exact READY): activate only false->true frome5a4382d557da852ec8612b48f3882a060e201f0888beb1fcfb8da318d611194 to35c83052df172cbd95810b9b4d9d4bdecf5930653da13c276dab75ae8a83c39e; issue/init manifest a70d09f95213b313334a60dc4c6c3acc7212652d8986cbdf79a475d7cb641799. Exact initializer validates old/new source bytes, runtime/links, original N1-N4 JUnit+normal-empty Jobs, immutable failed/index4 hash and new bindings; new state index4 explicitly carries those receipts. Only ZIP lookup path plus mechanical source/cache relocation and approval_reference changes. Authorize N5/N6 once under original20s+5s and cumulative3600, prior2784.551206400133; os.path.lexists freezes ZIP absence, appearance fails sticky. Host/nonhost each need a separate exact-current-budget gate. No old-state rewrite, fresh-N1-N4 claim, release/restart/history waiver or human acceptance.
+- OWN.DIRECT.FIXED.DIAG (delegated, 2026-12-04; independent exact READY): one metadata-only direct-interpreter observation at own-direct-fixed-inputs-diagnostic-v1, original run_owned_job20s+5s, full CLI charged after2684.2298420001334 under3600. Freeze approvalb86ddf233113f340d3aa96b00e6cdcbfb016ad7f2df835d70cdd11376490fd7d (only approved false->true from3aced7dc); bound old packet must remain failed=true/index4/inflight=null. Same immutable source/capture/admission-import prelude; admission import is never called. Collect six non-image fixed inputs only, no host admission/app/provider/descendants/profile writes. Original-root PID/normal-empty and unchanged bindings required for completed observation, never qualification PASS. Inconclusive stops; no retry/budget reset/release/restart/history waiver.
+
 ## Completed Handshake And N3/N4 Classification Decisions (2026-12-04)
 
 Moved verbatim after their evidence and scoped independent review; no retry is authorized.

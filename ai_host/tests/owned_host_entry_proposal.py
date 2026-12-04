@@ -119,10 +119,16 @@ def late_child(directory, deadline):
 
 
 def observer_close(observer, directory, deadline):
+    from dataclasses import asdict
     import os
     child = spawn_child(directory, deadline, "child")
     child_pid = read(directory, "child-ready", deadline)["pid"]
     before = observer.snapshot(deadline=deadline - 5, phase="observe")
+    publish(directory, "before-close-observation", {
+        "pid": os.getpid(), "child_pid": child_pid, "child_creation_pid": child.pid,
+        "deadline": deadline, "observation_deadline": deadline - 5,
+        "snapshot": asdict(before),
+    })
     assert before.role == "host" and before.self_pid == os.getpid()
     assert before.complete and set(before.member_pids) == {os.getpid(), child.pid, child_pid}
     publish(directory, "before-close", {
