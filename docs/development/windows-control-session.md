@@ -451,6 +451,15 @@ are different questions. Do not infer the failed actor's console state from
 that error alone, reopen its historical PID, retry the failed packet, or detach
 an ambient/uncertain console to make acquisition pass. Any additional live
 diagnostic needs its own explicit gate; the previous N5 capture grant is spent.
+The validation-only `scripts/validation/owned_console_probe.py` records current
+actor console process-list/window results and stdio types/modes before one
+`AllocConsole` attempt, then records the resulting state. Zero or oversized
+process-list results remain incomplete, not an empty-console assertion. It never
+attaches a console or detaches a pre-existing/uncertain one; it releases only an
+allocation this attempt actually created. Run it only through separately frozen
+creator-owned Job inputs, never directly in an operator's existing console.
+Its receipt always says `qualification_passed=false`; source-bound facts can
+inform the next narrowly approved contract correction, not silently authorize it.
 
 See [environment and validation](reporting-delivery.md#environment) and the
 [ownership delta](../../openspec/changes/add-provider-neutral-project-reporting/specs/owned-workload-capabilities/spec.md)

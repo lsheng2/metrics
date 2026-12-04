@@ -961,3 +961,9 @@ the old failed packet and historical budget policy are not resumed or rewritten.
 Moved verbatim; current selection is the already frozen67-node host packet.
 
 - OWN.P3.FRONTIER (2026-12-04): unchanged historical selection-v3 host list still collects59 atd80227e (own-p3-host-current-collection.txt); collection only. It includes two StopFile streams, no native-signal-file/CTRL_C/BREAK stream case. Direct script fixtures also still use old process/entry paths. Qualifying only these59 cannot close new signal delivery; freeze the consumer/selection amendment before native execution, preserving original acceptance and600s/cumulative ceilings.
+
+## Consumed N5 Diagnostic Grant (2026-12-05)
+
+Moved verbatim; the new owner advance authorization does not rewrite this grant.
+
+- OWN.N5.IDENTITY.APPROVE (owner, 2026-12-04 after90023b8): approve one original-host-Job live identity capture and supplemental3600s, cumulative7200s, retaining prior2963.8589218001334 with fullCLI charged once. Native20s/host600s/nonhost2700s/cleanup5s stay unchanged. Collector pure checks, exact frozen inputs and independent readiness precede one diagnostic dispatch; N5/N6 precede joined lanes. No blanket oracle amendment, old-PID investigation, helper filtering, blind retry, publication/restart, historical-risk waiver or human acceptance.
