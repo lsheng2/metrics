@@ -340,8 +340,12 @@ The first direct-profile packet passed N1-N4, then N5 refused before native
 host admission on a non-image fixed-input mismatch. Its parent test reached the
 20-second watchdog; the external Job was emptied by emergency cleanup. Keep
 that failed packet closed: N6 and joined host/nonhost checks did not run.
-The mismatching key is not present in the traceback. Mechanical path relocation
-is therefore not yet sufficient evidence for this layout's startup resolution.
+The traceback did not name the key. A separately reviewed, non-admitting
+observation isolated the ordered `sys_path` ZIP entry: direct symlink startup
+uses `venv\Scripts\python313.zip`, not the redirector profile's base-directory
+ZIP path. All other ordered path entries and five other fixed keys matched.
+That identifies a profile-construction defect, not permission to accept either
+path or skip exact comparison. Corrected host qualification remains pending.
 
 See [environment and validation](reporting-delivery.md#environment) and the
 [ownership delta](../../openspec/changes/add-provider-neutral-project-reporting/specs/owned-workload-capabilities/spec.md)
