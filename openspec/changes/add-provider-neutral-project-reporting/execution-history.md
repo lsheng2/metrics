@@ -5,6 +5,12 @@ This file preserves historical evidence and decisions, not current task status.
 Use [tasks.md](tasks.md) for the current frontier, checkbox ledger and approved execution order.
 Old pauses, paths, versions and pending statements below must be interpreted at their recorded time.
 
+## Completed Original-Order Postmortem
+
+Moved verbatim after the original failure reproduced with unmarked text1 in both DOM and PM state; no qualification claim.
+
+- AUTHOR.LINK.POSTMORTEM (technical re-plan under owner23:23): bothsingle-method diagnostics pass; no observer-effect-only causalclaim because prior test/order also differs. One exact6-node-order diagnostic wraps only failure exit; no observations during successful actions.6 capture/cleanup guards PASS; independent exact review before600s+5s from7502.928245300134/9000. Qualificationfalse, old failures immutable, all costs retained; remaining actual balance governs any fix qualification.
+
 ## Completed In-Page Event Diagnostic
 
 Moved verbatim after the one-method event diagnostic passed without reproducing v5; prior order remains a confounder and no causal conclusion is accepted.

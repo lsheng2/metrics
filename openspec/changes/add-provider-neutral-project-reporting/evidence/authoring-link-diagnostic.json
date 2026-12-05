@@ -129,7 +129,7 @@
   },
   "attribution_limit": "Both diagnostics selected one method whereas failed qualification selected six in order. Observer overhead and preceding-test/order effects are confounded; neither successful trace proves why v5 lost its link.",
   "postmortem_candidate": {
-    "status": "DIAGNOSTIC_ONLY_EXACT_READY_INACTIVE",
+    "status": "ORIGINAL_FAILURE_REPRODUCED_WITH_POSTMORTEM",
     "root": "D:\\AIGC\\m13-1205\\authoring-link-diagnostic-v3",
     "packet_sha256": "ef8091de6f390f5870c2d7e5c3f8c1142336f99de32cc1aa763d5bf2dd050bbc",
     "inactive_approval_sha256": "1cc798fff59e3c3eebd70f077b39ac2076b89c97d51ac44ec4bae966bb5f3d55",
@@ -151,7 +151,7 @@
     "ceiling_seconds": 9000,
     "job_seconds": 600,
     "cleanup_seconds": 5,
-    "native_dispatched": false,
+    "native_dispatched": true,
     "qualification_passed": false,
     "exact_review": {
       "agent_id": "497b3fd2-856e-4a04-9c89-7df5ccdfa433",
@@ -160,6 +160,61 @@
       "blocking_findings": 0,
       "actual_check_only": "Exit0;2749 bindings;6 exact v5 nodes; pinned Chrome",
       "verdict": "READY; successful paths unobserved, failure-only capture always followed by original cleanup, test module byte-identical"
+    },
+    "result": {
+      "root_creation_pid": 45388,
+      "root_exit_code": 1,
+      "job_seconds": 110.12178040000435,
+      "normal_verdict": null,
+      "emergency_cleanup": "complete-empty; cleanup_complete=true; errors=[]",
+      "junit_passed": 1,
+      "junit_failed": 1,
+      "remaining_nodes_not_run": 4,
+      "failure_dom": "<p>1</p>",
+      "failure_model": "doc -> paragraph -> unmarked text '1'",
+      "active_editor": true,
+      "native_caret": "collapsed at offset1 in the remaining text node",
+      "full_cli_seconds": 215.1513805,
+      "consumed_seconds": 7718.079625800135,
+      "sha256": {
+        "run-once/job.json": "be3f5c39472fb42bd45d4c36820b4c86a55e29bbc17446dd54495f637763eb06",
+        "run-once/junit.xml": "05d57af3761b674fbc67a006b48168799796410b5b7fc98803f2342fa59cd0ad",
+        "run-once/link-state.jsonl": "cf23db5cfd14f4d35cfc7ae40f1f460e1f3611ec336abcf97a328ed4fbbc2e22",
+        "full-cli-debit.json": "76a19c8fb2df542cbb07c1f5008484c091effbb9d87163ce31cde1973cc13d52"
+      }
+    }
+  },
+  "caret_precondition_repair": {
+    "status": "INDEPENDENTLY_REVIEWED_PENDING_FRESH_QUALIFICATION",
+    "observed_failure_class": "The whole marked text disappears, leaving only the inserted '1' in both DOM and PM document; not merely a renderer dropping the anchor tag.",
+    "confirmed_contract_gap": "Ctrl+A/link formatting retains a whole-document selection. The original test then assumed a center-click/End/Left sequence established a collapsed caret before destructive typing and Delete, without checking the target state.",
+    "causality_limit": "The precise native event ordering that prevented the old sequence from establishing its intended edit range was not captured. No unique Chrome/PM bug or production mark-preservation defect is claimed.",
+    "solution": "Collapse through ArrowRight, move left, require focused owned editor + exact link text + collapsed in-link caret at7 before typing; require updated link/caret at8 before Delete; wait for preserved final anchor text. No runtime/CSS change, forced selection, sleep, timeout extension or weakened business assertion.",
+    "red": {
+      "junit": ".tmp/authoring-link-postmortem-20261205/caret-red.xml",
+      "sha256": "c4e9f89ad960c2f7ad1fea37b0974e4890fd0ce94fc360376f0f5c7607745bd9",
+      "failed": 6
+    },
+    "green": {
+      "junit": ".tmp/authoring-link-postmortem-20261205/caret-green.xml",
+      "sha256": "10d0cb1701fce92ffe9283390adcd093db313e6f14109660d149406e572febac",
+      "passed": 32,
+      "scope": "6 actual caret-predicate guards plus11 selection and15 completion boundary regressions"
+    },
+    "lifecycle": {
+      "junit": ".tmp/authoring-link-postmortem-20261205/caret-lifecycle.xml",
+      "sha256": "3e63f2bdd78bdf1b20e7f8361a79d85f8f57bef3ebf53cfa5ab5f5704e5c9220",
+      "passed": 55,
+      "network_attempts": 0
+    },
+    "qualification_passed": false,
+    "review": {
+      "agent_id": "497b3fd2-856e-4a04-9c89-7df5ccdfa433",
+      "model": "gpt-5.5",
+      "reasoning_effort": "xhigh",
+      "blocking_findings": 0,
+      "verdict": "Narrow test-interaction precondition repair preserves oracle; v6 unissued drafts may proceed to committed-source exact review",
+      "limit": "No unique native scheduling attribution or production ProseMirror bug claim"
     }
   }
 }

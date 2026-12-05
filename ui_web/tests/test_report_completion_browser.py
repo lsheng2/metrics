@@ -16,6 +16,17 @@ from ui_web.tests.report_authoring_browser_support import (
     ReportAuthoringBrowserTestCase,
 )
 
+LINK_CARET_READY = """({region, text, offset}) => {
+    const editor = region.querySelector('.ProseMirror');
+    const link = editor?.querySelector('a');
+    const selection = document.getSelection();
+    return Boolean(link && link.textContent === text && document.activeElement === editor &&
+        selection?.isCollapsed && selection.anchorNode === selection.focusNode &&
+        selection.anchorNode?.nodeType === 3 && link.contains(selection.anchorNode) &&
+        selection.anchorNode.textContent === text &&
+        selection.anchorOffset === offset && selection.focusOffset === offset);
+}"""
+
 
 @override_settings(METRICS_BASIC_AUTH_USERS=ProjectRouteTestSupport.basic_auth_users,
                    METRICS_PROJECT_LOCAL_OPERATOR_USERNAME='',
@@ -73,12 +84,20 @@ class TestReportCompletionBrowser(ReportAuthoringBrowserTestCase):
                     page.once('dialog', lambda dialog: dialog.accept('https://tracker.example.test/item'))
                     toolbar.locator('[data-report-command="link"]').click()
                     note.locator('.ProseMirror a').wait_for(state='attached')
-                    note.locator('.ProseMirror').click()
-                    page.keyboard.press('End')
+                    page.keyboard.press('ArrowRight')
                     page.keyboard.press('ArrowLeft')
+                    page.wait_for_function(LINK_CARET_READY, arg={
+                        'region': note.element_handle(), 'text': '#ALPHA-x', 'offset': 7,
+                    })
                 page.keyboard.type('1')
                 if kind == 'link':
+                    page.wait_for_function(LINK_CARET_READY, arg={
+                        'region': note.element_handle(), 'text': '#ALPHA-1x', 'offset': 8,
+                    })
                     page.keyboard.press('Delete')
+                    page.wait_for_function("""region =>
+                        region.querySelector('.ProseMirror a')?.textContent === '#ALPHA-1'
+                    """, arg=note.element_handle())
                     self.assertEqual('#ALPHA-1', note.locator('.ProseMirror a').text_content())
                 expected = {'heading': 'h2', 'code_block': 'pre code', 'inline_code': 'code', 'link': 'a'}
                 self.assertGreater(note.locator('.ProseMirror ' + expected[kind]).count(), 0)

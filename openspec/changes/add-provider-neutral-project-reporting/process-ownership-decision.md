@@ -545,6 +545,22 @@ Independent final review requires stopping packet iteration and observing
 DOM/selection around link edits in a separately bounded diagnostic before
 attributing a cause. No assertion weakening, v6, human waiver or merge follows.
 
+The owner's22:48 diagnosis request and23:23 unattended technical delegation
+permit a bounded investigation without manufacturing personal acceptance.
+Two isolated-method observations pass, but differ from v5's preceding-test order;
+that confounder prevents an observer-effect-only conclusion. An exact-order,
+failure-only observation reproduces the failure with both DOM and PM document
+containing only unmarked `1`. The missing anchor is a full-content edit outcome,
+not evidence of a renderer merely stripping its tag.
+
+The test's contract gap is an unchecked edit range after Ctrl+A/link formatting.
+Use keyboard collapse and condition-based verification of the focused owning
+editor, unchanged link text and intended in-link caret before typing or Delete.
+Keep the final anchor/no-lookup/positive-control assertions intact. Do not add
+sleeps, forced selection, runtime mark repair or a new production editor API.
+Exact historical event ordering remains unmeasured; a new normal source-bound
+six-node packet, not diagnostic success, decides whether the repair is qualified.
+
 ## Design sources (not native qualification)
 
 - [Kernel cgroup v2 contract](https://docs.kernel.org/admin-guide/cgroup-v2.html):

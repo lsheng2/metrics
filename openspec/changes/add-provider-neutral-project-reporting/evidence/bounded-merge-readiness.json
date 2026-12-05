@@ -66,6 +66,8 @@
     "c1_evidence": "PASS nodes4 at openspec/docs/validation/c1-evidence-link-validation-evidence.md",
     "initial_path_failures": "Both old docs/ evidence paths were absent; existing migrated files found and checked successfully. Gate command documentation corrected.",
     "not_proven": "Full Local Gate, runtime/browser execution or whole Release Gate",
+    "frontend_static_check": "npm --prefix ui_web/frontend run check passed: tokens/vendor/editor bundle current, CSS lint,152 contrast pairs/0 failures/0 warnings; no browser",
+    "django_check": "Existing no-dotenv runner setup with pytest entry replaced only by call_command('check'):0 issues/0 network attempts; selected interpreter; no service started",
     "budget_constraint": "Historical runner-lane timing in gate plan is6869.90s alone; current bounded budget cannot be silently expanded for an unplanned full release run"
   },
   "merge_performed": false,
