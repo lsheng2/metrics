@@ -5,6 +5,12 @@ This file preserves historical evidence and decisions, not current task status.
 Use [tasks.md](tasks.md) for the current frontier, checkbox ledger and approved execution order.
 Old pauses, paths, versions and pending statements below must be interpreted at their recorded time.
 
+## Consumed Mounted UI Grant
+
+Moved verbatim from tasks.md on 2026-12-05 after the failed v2 attempt; failure and actual debit remain preserved.
+
+- AUTHOR.MOUNTED.ONCE (owner, 2026-12-05T19:10:33+08:00 aftere32f05c; exactd67d5b98 READY): confirmed complete UI600s+cleanup5s, one dispatch. Authorize byte-only approval646566f8->ed82f21c for v2 packet23923408/sourcef815ae8/exact6 after rehash. Retain prior6437.963230600134/9000, fullCLI once; old8 source/state immutable. Only isolated test server/headless Chrome/synthetic storage/provider; no real service/data/model, PID scanning, retry or inferred H1/Checkpoint2. v1 inactive retained; completed pure grant in history.
+
 ## Completed Completion Proof Grant
 
 Moved verbatim from tasks.md on 2026-12-05 aftere32f05c; no browser execution was included.

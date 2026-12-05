@@ -1,4 +1,5 @@
 import json
+import os
 import socket
 import _socket
 from contextlib import ExitStack
@@ -186,7 +187,13 @@ class BrowserPage:
         socket.socket.connect = local_only_connect
         try:
             self.playwright = self._stack.enter_context(sync_playwright())
-            self.browser = self.playwright.chromium.launch(headless=True, channel='chrome')
+            launch = {'headless': True, 'channel': 'chrome'}
+            executable = os.environ.get('AUTHORING_UI_CHROME_EXECUTABLE')
+            if executable is not None:
+                if not Path(executable).is_absolute():
+                    raise ValueError('Explicit browser executable must be absolute')
+                launch['executable_path'] = executable
+            self.browser = self.playwright.chromium.launch(**launch)
             self._stack.callback(self.browser.close)
             self.context = self.browser.new_context(
                 http_credentials={'username': 'alice', 'password': 'wonder'},

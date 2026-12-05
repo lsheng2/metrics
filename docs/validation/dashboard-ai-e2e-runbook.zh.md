@@ -25,7 +25,8 @@ Checkpoint2尚未签署，也没有记录用户亲自执行了 E2E。
    host 的 `stdout.log` 应只有一个 `owned_control_session_ready` 事件，
    `actor_pid=37212` 与 host `job.json` 的 `creation_pid=37212` 一致。
 4. 核对最终 `state.json`：`next_index=8`、`failed=false`、`inflight=null`；
-   consumed 为 `6437.963230600134`，累计上限9000。剩余预算不是新运行授权。
+   consumed 为原八步检查点的 `6437.963230600134`，累计上限9000。后续独立UI失败包另计104.9630824秒，
+   最新累计为6542.926313000134；旧八步state保持不变，剩余预算不是新运行授权。
 5. 核对16份 manifest 的 `exit_code=0` 和独立技术签合 `BOUNDED_TECHNICAL_PASS`。
    其中 AIB44/44 是经依赖审计的未变叶子沿用，不是本次重新执行，也不证明整个 AIB 或旧 supervisor 正确。
 6. 阅读历史事件说明并分别作出下方两项签核。文件缺失、hash不符或范围不一致时停止签核；
@@ -121,6 +122,22 @@ dev10限定1188项执行相关输入中598项原字节相等、430项仅规范�
 不能直接重用已消耗的八步packet或把剩余预算当新运行授权。
 收据中的12个现存nodeid只是诊断候选，不覆盖全部RA，不授权启动浏览器或服务。
 Outlook接收端、真实provider及调度器分别属于RA38、RA40、RA70–RA72的独立外部/延期门禁。
+
+### 独立 mounted 小包：失败已停
+
+用户19:10批准的一次600秒工作＋5秒清理小包已执行，结果是
+[FAILED/STOP](../../openspec/changes/add-provider-neutral-project-reporting/evidence/authoring-mounted-qualification.json)，不是UI通过。
+冻结了Program Files中的Chrome，并不代表`channel='chrome'`实际使用它：隔离后的`LOCALAPPDATA`
+改变了Playwright发现路径，manifest中的绝对路径未传入launcher，首个浏览器启动解析即失败。
+此外，`unittest.subTest`吞异常导致同一测试内继续四个失败子场景，甚至打印了成功样式marker。
+JUnit最终只有首个testcase且带4个failure；其余5个节点未运行，不能把终端的“1 passed”当作UI成功。
+原始Job的应急清理证明complete-empty，但没有正常退出verdict。
+
+当前工作树已增加显式冻结执行文件输入与首异常传播，5个RED后24项fake-IO检查通过；
+没有重跑Chrome，也没有改写失败v2。下一份独立发行物必须把其hash-bound
+`chrome_executable`传给测试夹具的`AUTHORING_UI_CHROME_EXECUTABLE`，证明启动参数实际消费该值。
+不要安装另一份Chrome、恢复用户`LOCALAPPDATA`、复制全部ambient环境或删除一次性marker来重试。
+只有新的exact冻结/审批才能再执行；H1、Checkpoint2与整个authoring资格仍然分开。
 
 本 runbook 描述 MDB-2 当前发布链路：Dashboard 进程内 runtime tools、runtime approval、Grafana import、`AiChartPublication` 历史，以及 Workbench 只读历史查看。
 

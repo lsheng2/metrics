@@ -1,9 +1,11 @@
 import socket
 from types import SimpleNamespace
+import unittest
 
 import pytest
 
 from ui_web.tests import report_authoring_browser_support as support
+from ui_web.tests import test_report_completion_browser as completion_tests
 from ui_web.tests import test_report_template_browser as templates
 
 
@@ -16,6 +18,7 @@ class BrowserResources:
         self.stage = stage
         self.active = False
         self.stops = 0
+        self.launch_arguments = []
         self.page = SimpleNamespace(
             route=lambda *args: None,
             goto=lambda *args, **kwargs: self.fail("goto"),
@@ -48,6 +51,7 @@ class BrowserResources:
             self.active = False
 
     def launch(self, **kwargs):
+        self.launch_arguments.append(kwargs)
         self.fail("launch")
         return self.browser
 
@@ -123,3 +127,68 @@ def test_browser_observer_failure_releases_browser_and_driver_before_navigation(
     assert resources.active is False
     assert resources.stops == 1
     assert socket.socket.connect is original_connect
+
+
+def test_browser_consumes_explicit_frozen_executable_without_channel_discovery(monkeypatch, tmp_path):
+    resources = BrowserResources(None)
+    executable = str(tmp_path / "pinned-chrome.exe")
+    monkeypatch.setenv("AUTHORING_UI_CHROME_EXECUTABLE", executable)
+    monkeypatch.setattr(support, "sync_playwright", lambda: resources)
+
+    with support.BrowserPage("http://127.0.0.1:1/"):
+        pass
+
+    assert resources.launch_arguments == [{
+        "headless": True, "channel": "chrome", "executable_path": executable,
+    }]
+
+
+@pytest.mark.parametrize("executable", ["", "relative-chrome.exe"])
+def test_invalid_explicit_browser_path_refuses_without_discovery(monkeypatch, executable):
+    resources = BrowserResources(None)
+    original_connect = socket.socket.connect
+    monkeypatch.setenv("AUTHORING_UI_CHROME_EXECUTABLE", executable)
+    monkeypatch.setattr(support, "sync_playwright", lambda: resources)
+
+    with pytest.raises(ValueError, match="absolute"):
+        with support.BrowserPage("http://127.0.0.1:1/"):
+            pytest.fail("Invalid explicit browser path must not enter the body")
+
+    assert resources.launch_arguments == []
+    assert resources.stops == 1
+    assert socket.socket.connect is original_connect
+
+
+@pytest.mark.parametrize("method_name", [
+    "test_shouldKeepPageGetAndNonTriggerTextLookupFree",
+    "test_shouldKeepMountedHeadingCodeAndLinkLookupFree",
+])
+def test_mounted_boundary_loop_stops_on_first_failure_without_success_marker(monkeypatch, capsys, method_name):
+    attempts = []
+
+    class FailingBrowser:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def __enter__(self):
+            attempts.append("launch")
+            raise InjectedFailure("browser precondition")
+
+        def __exit__(self, *args):
+            return False
+
+    monkeypatch.setattr(completion_tests, "BrowserPage", FailingBrowser)
+    monkeypatch.setattr(completion_tests, "browser_page", FailingBrowser)
+    case = completion_tests.TestReportCompletionBrowser(method_name)
+    case.setUp = lambda: None
+    case.tearDown = lambda: None
+    case.create_draft = lambda *args: SimpleNamespace(draft_id="synthetic-draft")
+    case.editor_url = lambda *args: "http://127.0.0.1:1/"
+    case.completion = SimpleNamespace(reference_reader=SimpleNamespace(calls=[]))
+    result = unittest.TestResult()
+
+    case.run(result)
+
+    assert not result.wasSuccessful()
+    assert attempts == ["launch"]
+    assert "MOUNTED_NO_QUERY_" not in capsys.readouterr().out

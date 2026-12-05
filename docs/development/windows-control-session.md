@@ -500,7 +500,12 @@ matched its creation PID. Host67 and nonhost64 ran in separate processes after
 independent exact-state/full-job budget approvals. The137 fresh cases and all16
 applicable manifest computations pass; the AIB manifest uses unchanged leaf
 evidence, not a new whole-AIB or ownership qualification. Actual accumulated
-full-CLI use is6437.963230600134/9000 seconds; unused budget authorizes no new run.
+full-CLI use at that eight-job checkpoint is6437.963230600134/9000 seconds.
+The separately approved mounted-UI packet later failed before Chrome startup and
+adds104.9630824 seconds, for a current total6542.926313000134/9000.
+Its emergency cleanup proved empty, not normal UI qualification; see the
+[failed UI receipt](../../openspec/changes/add-provider-neutral-project-reporting/evidence/authoring-mounted-qualification.json).
+The original eight-job state is unchanged; unused budget authorizes no new run.
 The [source-bound receipt](../../openspec/changes/add-provider-neutral-project-reporting/evidence/console-ownership-qualification.json)
 includes independent technical signoff and separates it from pending historical
 incident disposition and human Checkpoint2. Reporting/F17/AIB parent scope remains open.

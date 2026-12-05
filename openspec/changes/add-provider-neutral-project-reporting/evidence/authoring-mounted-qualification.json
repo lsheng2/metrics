@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "date": "2026-12-05",
-  "status": "EXACT_READY_BOOLEAN_ACTIVATION_AND_ONE_DISPATCH_ONLY",
+  "status": "FAILED_STOP_NO_RETRY_CHROME_PIN_NOT_CONSUMED",
   "owner_authorization": "Confirmed2026-12-05T19:10:33+08:00: independent complete UI packet600s+5s, exact review before one dispatch, original9000 cumulative retained",
   "scope": "L3 mounted completion/page-lifecycle proof using isolated Django StaticLiveServer and Playwright Chrome; not production serve/bootstrap or whole authoring acceptance",
   "source_commit": "f815ae83baa9613fc6fdaba651e608e1ea46a94f",
@@ -20,7 +20,10 @@
     "supervisor_manifest_sha256": "80be07d334024671393d85e1a3f2cc98c85cc8f42fe6668368003cbc37b3a540",
     "supervisor_bindings": 37251,
     "interpreter_links": 6,
-    "actor_flags": ["-I", "-B"],
+    "actor_flags": [
+      "-I",
+      "-B"
+    ],
     "actor_console_role": "worker",
     "runtime_override": "Exact already-qualified private-runtime manifest, no package mutation",
     "profile_issued": false,
@@ -64,6 +67,98 @@
       "source_scripts_or_approval_rewritten": false
     }
   },
+  "result": {
+    "passed": false,
+    "creation_pid": 41660,
+    "root_exit_code": 1,
+    "job_elapsed_seconds": 10.792077400008566,
+    "normal_verdict": null,
+    "emergency_cleanup": {
+      "requested": true,
+      "observed_effect": "complete-empty",
+      "cleanup_complete": true,
+      "errors": []
+    },
+    "chrome_startup_succeeded": false,
+    "mounted_page_reached": false,
+    "junit_testcase_elements": 1,
+    "junit_failure_elements": 4,
+    "junit_suite_reported_tests": 5,
+    "junit_suite_reported_failures": 4,
+    "accepted_ui_passes": 0,
+    "remaining_selected_nodes_not_run": 5,
+    "stdout_counter_limit": "The apparent1 passed and success-style marker came from unittest subTest aggregation; neither is accepted UI evidence",
+    "full_cli_seconds": 104.9630824,
+    "consumed_seconds": 6542.926313000134,
+    "remaining_seconds": 2457.0736869998664,
+    "accounting": "Previous6437.963230600134 plus fullCLI104.9630824 once; old8 state unchanged",
+    "artifact_sha256": {
+      "run-once/job.json": "48b7d066ca166e073ba18073cc4fb5382897a0bc9787d716262280b5f643b820",
+      "run-once/junit.xml": "52269decbfd9f7ba3fc56f26fb70e667dbcad85db98aaffbd512f95493a0dad2",
+      "run-once/ui-result.json": "d16eef9ba2d6bd52608ce9a927eb9726e0df796bb1a900fe20630a738d5118fe",
+      "run-once/stdout.log": "467462c6b4b695dbee85b71ba2f280cf5b8f459c7765da34b6ea13636db1b13f",
+      "run-once/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "full-cli-debit.json": "0d170ddfaafb20d5577731425abeab57a7a6c4aad76c5c64b5c735a21c77efa7"
+    }
+  },
+  "failure_analysis": {
+    "owner": "Qualification dispatcher and browser test fixture, not an observed report-business assertion failure",
+    "chrome_root_cause": "Manifest pinned Program Files Chrome, but BrowserPage requested channel-only discovery. Isolated environment supplied owned LOCALAPPDATA and no PROGRAMFILES/PROGRAMFILES(X86)/HOMEDRIVE; Playwright resolved the wrong absent path.",
+    "actual_lookup": "D:\\AIGC\\m13-1205\\authoring-mounted-v2\\run-once\\localappdata\\Google\\Chrome\\Application\\chrome.exe",
+    "bound_executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "resolution_owner": "playwright/driver/package/lib/server/registry/index.js:855-885",
+    "failfast_root_cause": "unittest.subTest suppressed each loop exception, so pytest-x stopped only after four launch-resolution failures and a misleading marker",
+    "independent_reviewer": "d67d5b98-2de3-4139-aca4-91fabded4deb",
+    "independent_verdict": "Both qualifier/fixture causes confirmed read-only; old v2 cannot be resumed; critical bindings must be proven consumed",
+    "original_readiness_limit": "Earlier static READY is preserved as history, not retroactively upgraded or a proof that launch pin propagation was covered"
+  },
+  "forward_fixture_correction": {
+    "scope": "Current worktree only; old v2 source/scripts/receipts remain byte-identical",
+    "changes": [
+      "BrowserPage accepts qualification-only AUTHORING_UI_CHROME_EXECUTABLE and passes explicit executable_path",
+      "Empty or relative explicit paths refuse without falling back to channel discovery",
+      "The two new context loops no longer swallow exceptions with subTest; first failure prevents later attempts and success marker"
+    ],
+    "red": [
+      {
+        "junit": ".tmp/authoring-ui-v2-20261205/fixture-correction-red.xml",
+        "sha256": "de3b126eeef67c718515e3b52431b12d14d57f9b22bdc92c21ff97c2d72d03cc",
+        "expected_failures": 3
+      },
+      {
+        "junit": ".tmp/authoring-ui-v2-20261205/explicit-path-red.xml",
+        "sha256": "cd33dd50472b2a88d832562cf8281fcbbe68d20cedc8ef825ca652e863d2e2c4",
+        "expected_failures": 2
+      }
+    ],
+    "green": {
+      "junit": ".tmp/authoring-ui-v2-20261205/fixture-correction-green.xml",
+      "sha256": "96484780cb9fd95e37ab9cb36d349aea5fca5e294d314abb5f672d89d8276655",
+      "passed": 24,
+      "network_attempts": 0,
+      "browser_or_service_launched": false
+    },
+    "review": {
+      "reviewer": "Architect Planner Reviewer",
+      "agent_id": "d67d5b98-2de3-4139-aca4-91fabded4deb",
+      "model": "gpt-5.5",
+      "reasoning_effort": "xhigh",
+      "verdict": "Pure test-fixture forward correction may commit; no native requalification or retry authority",
+      "issue_counts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 0,
+        "P3_blocking": 0
+      },
+      "source_sha256": {
+        "ui_web/tests/report_authoring_browser_support.py": "6d88b92353efd267013fe6923690c914c9eed3ccfd51dc4b4c136b719e87aa46",
+        "ui_web/tests/test_report_completion_browser.py": "a812cbc44f8ddac432e7d559e39d7cbaa05392c29894877794b5b1c31bcea17a",
+        "ui_web/tests/test_report_browser_lifecycle.py": "ca8f1f01afa537e20d12547a2022c1e414dbcc254cccea8f186c9a9a986fc524"
+      },
+      "limit": "New issuer still must propagate and prove consumption of the exact hash-bound browser path before any new dispatch"
+    },
+    "not_closed": "Future dispatcher must propagate its exact pinned executable to this fixture, prove consumption and obtain a new exact one-shot gate. No corrected mounted result exists."
+  },
   "test_design_review": {
     "reviewer_agent_id": "e4bf587f-7072-4b2a-a3e3-53e59d5ffeb0",
     "model": "gpt-5.5",
@@ -86,7 +181,12 @@
     "expected_active_approval_sha256": "ed82f21cbd13e965e47822f3d6dad5ac22af6162e4047ae860ab8edf948db10f",
     "archive_sha256": "5beac46d8f333b8068fd6f15b2c4112d72b67c6ed072f8119f87ee3f38e6b4a3",
     "checks": "2724 UI/source/Chrome inputs plus original37251/6links, exact6 nodes, prior debit, absent output/markers, v1 inactive retirement, original Job and fullCLI paths",
-    "issue_counts": {"P0": 0, "P1": 0, "P2": 0, "P3_blocking": 0},
+    "issue_counts": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 0,
+      "P3_blocking": 0
+    },
     "scope": "L3 synthetic mounted packet only; first failure/uncertainty stops; no H1/Checkpoint2 or whole-parent acceptance"
   },
   "budget": {
@@ -98,7 +198,7 @@
     "reserve_after_declared_job_and_cleanup": 1957.036769399866,
     "accounting": "Actual full Python CLI once; replaces overlapping driver timing; never updates old eight-job state"
   },
-  "native_dispatched": false,
+  "native_dispatched": true,
   "human_checkpoint2": "NOT_GIVEN",
   "H1_disposition": "PENDING_INFORMED_OWNER_DECISION",
   "whole_authoring_or_parent_closed": false

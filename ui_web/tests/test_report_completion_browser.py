@@ -28,7 +28,7 @@ class TestReportCompletionBrowser(ReportAuthoringBrowserTestCase):
             before = len(self.completion.reference_reader.calls)
             browser = BrowserPage(self.editor_url(draft.draft_id),
                                   before_goto=lambda page: self._observe_completion(page, requests))
-            with self.subTest(text=text), browser as page:
+            with browser as page:
                 page.reload(wait_until='domcontentloaded')
                 page.wait_for_selector('[data-report-authoring-initialized="true"]')
                 page.wait_for_timeout(400)
@@ -47,7 +47,7 @@ class TestReportCompletionBrowser(ReportAuthoringBrowserTestCase):
     def test_shouldKeepMountedHeadingCodeAndLinkLookupFree(self):
         draft = self.create_draft(821)
         for kind in ('heading', 'code_block', 'inline_code', 'link'):
-            with self.subTest(kind=kind), browser_page(self.editor_url(draft.draft_id)) as page:
+            with browser_page(self.editor_url(draft.draft_id)) as page:
                 requests = self._observe_completion(page)
                 note = self._blank_note(page, 0)
                 self._focus_region(note, page)
