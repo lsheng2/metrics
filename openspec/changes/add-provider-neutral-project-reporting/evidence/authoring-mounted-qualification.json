@@ -1,6 +1,36 @@
 {
   "schema_version": 1,
   "date": "2026-12-05",
+  "corrected_v6_candidate": {
+    "status": "EXACT_READY_INACTIVE",
+    "root": "D:\\AIGC\\m13-1205\\authoring-mounted-v6",
+    "source_commit": "3de6ea8fd927553dacb5439f51153e0680b24d40",
+    "packet_sha256": "b265a6cb8c1356657b093e7a87358e6744614c838e8c9681ae79b52bf2cf2f9d",
+    "inactive_approval_sha256": "0402c2ba44c1748cab61c70c6f19fc279c2ab2e9848b5a208a47e4da76bf61ee",
+    "expected_boolean_only_active_sha256": "2ba6294190e8d5d73ecfb0821853d418294250be941f6bcaed727447fd235335",
+    "source_files": 2453,
+    "chrome_files": 268,
+    "bindings": 2752,
+    "exact_nodes": 6,
+    "prior_seconds": 7718.079625800135,
+    "ceiling_seconds": 9000,
+    "job_seconds": 600,
+    "cleanup_seconds": 5,
+    "diagnostic_only": false,
+    "observer_absent": true,
+    "review": {
+      "agent_id": "497b3fd2-856e-4a04-9c89-7df5ccdfa433",
+      "model": "gpt-5.5",
+      "reasoning_effort": "xhigh",
+      "blocking_findings": 0,
+      "actual_check_only": "Exit0;2752 bindings;6 exact nodes",
+      "fixture": "Byte-equal uninstrumented v5; no link_state_probe.py",
+      "controller": "Byte-equal original Job656a3ad0ae2e502085ea9659f4bbe0fc6a6629fdc7cb4cf6244586696564b5e1"
+    },
+    "qualification_passed": false,
+    "native_dispatched": false,
+    "human_acceptance": false
+  },
   "latest_frontier": {
     "candidate": "authoring-mounted-v5",
     "status": "FAILED_STOP_LINK_CONTEXT_NEEDS_OBSERVED_STATE",
