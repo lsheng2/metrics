@@ -100,6 +100,9 @@ def create_process(spec, *, job_handle):
             startup = win.STARTUPINFOEX()
             startup.StartupInfo.cb = C.sizeof(startup)
             startup.StartupInfo.dwFlags = 0x100
+            if spec.console_role == "allocator":
+                startup.StartupInfo.dwFlags |= 0x1
+                startup.StartupInfo.wShowWindow = 0
             (startup.StartupInfo.hStdInput, startup.StartupInfo.hStdOutput,
              startup.StartupInfo.hStdError) = handles
             startup.lpAttributeList = C.cast(attributes, win.P)
