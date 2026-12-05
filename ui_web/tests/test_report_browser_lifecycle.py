@@ -91,3 +91,35 @@ def test_report_browser_cleanup_survives_every_owned_failure(monkeypatch, kind, 
     finally:
         resources.stop()
         socket.socket.connect = original_connect
+
+
+def test_browser_observer_is_installed_before_first_navigation(monkeypatch):
+    resources = BrowserResources(None)
+    events = []
+    resources.page.goto = lambda *args, **kwargs: events.append("goto")
+    monkeypatch.setattr(support, "sync_playwright", lambda: resources)
+
+    with support.BrowserPage("http://127.0.0.1:1/", before_goto=lambda page: events.append("observer")):
+        assert events == ["observer", "goto"]
+
+    assert resources.stops == 1
+
+
+def test_browser_observer_failure_releases_browser_and_driver_before_navigation(monkeypatch):
+    resources = BrowserResources(None)
+    navigation = []
+    original_connect = socket.socket.connect
+    resources.page.goto = lambda *args, **kwargs: navigation.append("goto")
+    monkeypatch.setattr(support, "sync_playwright", lambda: resources)
+
+    def fail_observer(page):
+        raise InjectedFailure("observer")
+
+    with pytest.raises(InjectedFailure, match="observer"):
+        with support.BrowserPage("http://127.0.0.1:1/", before_goto=fail_observer):
+            pytest.fail("A failed observer must not enter the body")
+
+    assert navigation == []
+    assert resources.active is False
+    assert resources.stops == 1
+    assert socket.socket.connect is original_connect

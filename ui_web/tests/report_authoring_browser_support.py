@@ -173,10 +173,11 @@ class BrowserReferenceReader:
 
 
 class BrowserPage:
-    def __init__(self, url, language=None, ready_selector='[data-report-wysiwyg-region]'):
+    def __init__(self, url, language=None, ready_selector='[data-report-wysiwyg-region]', before_goto=None):
         self.url = url
         self.language = language
         self.ready_selector = ready_selector
+        self.before_goto = before_goto
 
     def __enter__(self):
         self._stack = ExitStack()
@@ -203,6 +204,8 @@ class BrowserPage:
                                 'http://127.0.0.1:', 'http://localhost:', 'data:', 'blob:',
                             ))
                             else route.abort())
+            if self.before_goto is not None:
+                self.before_goto(self.page)
             self.page.goto(self.url, wait_until='domcontentloaded')
             if self.ready_selector:
                 self.page.wait_for_selector(self.ready_selector)

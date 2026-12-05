@@ -1,9 +1,14 @@
 import json
+import os
+from pathlib import Path
+
 from django.test import override_settings
+from django.urls import reverse
 
 from ui_web.tests import ui_geometry_contract as geometry
 from ui_web.tests.project_fixtures import ProjectRouteTestSupport
 from ui_web.tests.report_authoring_browser_support import (
+    BrowserPage,
     browser_page,
     fetch_local_route_response,
     form_fields_from_request,
@@ -16,6 +21,114 @@ from ui_web.tests.report_authoring_browser_support import (
                    METRICS_PROJECT_LOCAL_OPERATOR_USERNAME='',
                    WHITENOISE_AUTOREFRESH=True)
 class TestReportCompletionBrowser(ReportAuthoringBrowserTestCase):
+    def test_shouldKeepPageGetAndNonTriggerTextLookupFree(self):
+        draft = self.create_draft(820)
+        for text in ('ALPHA-1', '101', 'https://tracker.example.test/#ALPHA-1', '##ALPHA-1'):
+            requests = []
+            before = len(self.completion.reference_reader.calls)
+            browser = BrowserPage(self.editor_url(draft.draft_id),
+                                  before_goto=lambda page: self._observe_completion(page, requests))
+            with self.subTest(text=text), browser as page:
+                page.reload(wait_until='domcontentloaded')
+                page.wait_for_selector('[data-report-authoring-initialized="true"]')
+                page.wait_for_timeout(400)
+                self.assertEqual([], requests)
+                self.assertEqual(before, len(self.completion.reference_reader.calls))
+                note = self._blank_note(page, 0)
+                self._focus_region(note, page)
+                page.keyboard.type(text)
+                page.keyboard.press('Control+Space')
+                page.wait_for_timeout(400)
+                self.assertEqual([], requests)
+                self.assertEqual(0, page.locator('.report-completion-menu').count())
+                self._positive_lookup_control(page, requests)
+        print('MOUNTED_NO_QUERY_GET_TEXT=4; POSITIVE_LOOKUP_CONTROLS=4')
+
+    def test_shouldKeepMountedHeadingCodeAndLinkLookupFree(self):
+        draft = self.create_draft(821)
+        for kind in ('heading', 'code_block', 'inline_code', 'link'):
+            with self.subTest(kind=kind), browser_page(self.editor_url(draft.draft_id)) as page:
+                requests = self._observe_completion(page)
+                note = self._blank_note(page, 0)
+                self._focus_region(note, page)
+                toolbar = page.locator('[data-report-shared-toolbar]')
+                if kind == 'heading':
+                    toolbar.locator('[data-report-command="block"]').select_option('h2')
+                    note.locator('.ProseMirror h2').click()
+                elif kind == 'code_block':
+                    toolbar.locator('[data-report-command="code-block"]').select_option('json')
+                    note.locator('.ProseMirror pre code').click()
+                elif kind == 'inline_code':
+                    toolbar.locator('[data-report-command="code"]').click()
+                page.keyboard.type('#ALPHA-x' if kind == 'link' else '#ALPHA-')
+                if kind == 'link':
+                    page.keyboard.press('Control+A')
+                    page.once('dialog', lambda dialog: dialog.accept('https://tracker.example.test/item'))
+                    toolbar.locator('[data-report-command="link"]').click()
+                    note.locator('.ProseMirror a').wait_for(state='attached')
+                    note.locator('.ProseMirror').click()
+                    page.keyboard.press('End')
+                    page.keyboard.press('ArrowLeft')
+                page.keyboard.type('1')
+                if kind == 'link':
+                    page.keyboard.press('Delete')
+                    self.assertEqual('#ALPHA-1', note.locator('.ProseMirror a').text_content())
+                expected = {'heading': 'h2', 'code_block': 'pre code', 'inline_code': 'code', 'link': 'a'}
+                self.assertGreater(note.locator('.ProseMirror ' + expected[kind]).count(), 0)
+                self.assertIn('#ALPHA-1', note.locator('.ProseMirror').text_content())
+                page.wait_for_timeout(400)
+                self.assertEqual([], requests)
+                self.assertEqual(0, page.locator('.report-completion-menu').count())
+                self._positive_lookup_control(page, requests)
+                evidence = os.environ.get('AUTHORING_UI_EVIDENCE_ROOT')
+                if evidence:
+                    page.screenshot(path=str(Path(evidence) / f'completion-{kind}.png'), full_page=True)
+        print('MOUNTED_NO_QUERY_FORMATS=4; POSITIVE_LOOKUP_CONTROLS=4')
+
+    def test_shouldKeepStageGetAndTemplateSwitchLookupFree(self):
+        from project_management.models import Project
+
+        Project.objects.create(id=self.project.id, owner_subject=self.actor.subject,
+                               key=self.project.key, name=self.project.name)
+        path = reverse('ui_web:project_stage_reports', kwargs={
+            'project_id': self.project.id, 'stage_id': self.stage.id,
+        })
+        requests = []
+        before = len(self.completion.reference_reader.calls)
+        browser = BrowserPage(self.live_server_url + path, ready_selector='select[name="template_choice"]',
+                              before_goto=lambda page: self._observe_completion(page, requests))
+        with browser as page:
+            page.reload(wait_until='domcontentloaded')
+            choice = page.locator('select[name="template_choice"]').first
+            values = choice.locator('option').evaluate_all('items => items.map(item => item.value)')
+            self.assertGreaterEqual(len(values), 2)
+            original = choice.input_value()
+            changed = next(value for value in values if value != original)
+            choice.select_option(changed)
+            self.assertEqual(changed, choice.input_value())
+            choice.select_option(original)
+            page.wait_for_timeout(400)
+            self.assertEqual([], requests)
+            self.assertEqual(before, len(self.completion.reference_reader.calls))
+        print('MOUNTED_NO_QUERY_STAGE_GET_TEMPLATE_SWITCH=PASS')
+
+    def _observe_completion(self, page, requests=None):
+        if requests is None:
+            requests = []
+
+        def record(route):
+            requests.append(route.request.post_data or '')
+            fulfill_route_response(route, fetch_local_route_response(route))
+
+        page.route('**/completions/', record)
+        return requests
+
+    def _positive_lookup_control(self, page, requests):
+        self._focus_region(self._blank_note(page, 1), page)
+        page.keyboard.type('#ALPHA-1')
+        page.locator('.report-completion-option').first.wait_for()
+        self.assertEqual(1, len(requests))
+
     def test_shouldAnchorCompletionMenuToTokenAndNotRequeryAfterEscapeFocus(self):
         draft = self.create_draft(810)
         requests = []

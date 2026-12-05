@@ -5,6 +5,12 @@ This file preserves historical evidence and decisions, not current task status.
 Use [tasks.md](tasks.md) for the current frontier, checkbox ledger and approved execution order.
 Old pauses, paths, versions and pending statements below must be interpreted at their recorded time.
 
+## Completed Completion Proof Grant
+
+Moved verbatim from tasks.md on 2026-12-05 aftere32f05c; no browser execution was included.
+
+- AUTHOR.COMPLETION.PROOF (owner continuation, 2026-12-05T18:42+08:00 afterfd29c43): close identified RA16/RA08/09 proof gaps through existing synthetic transport/local-storage and Node test boundaries, exact selectors/no dotenv/no network/no native child workloads. Initially add tests only; correct code only on demonstrated failure, preserving approved behavior. No browser/live-service/current PID operations, old packet reuse or native9000 budget debit/reset; source-bound historical evidence and H1/Checkpoint2 remain separate.
+
 ## Completed Authoring Applicability Review Grant
 
 Moved verbatim from tasks.md on 2026-12-05 afterfd29c43; static mapping is not runtime acceptance.
