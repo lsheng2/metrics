@@ -54,7 +54,19 @@
       "fact": "Committed receipts reference worktree-local .tmp and external/session artifacts",
       "requirement": "Prove explicit evidence retention before removing the worktree; do not discard hash-bound inputs",
       "targeted_inventory": "Original ownership packet plus UIv2/v3/v4/v5 bind33 current-worktree files, including scripts, JUnit and source ZIPs; none missing and no conflicting expected hashes",
-      "inventory_limit": "This is not a complete ignored-file/old-packet retention audit; no archive or deletion was performed"
+      "inventory_limit": "Initial33-file inventory superseded by the bounded125-file archive below; complete ignored-file/final-packet audit remains open",
+      "retention_snapshot": {
+        "root": "D:\\AIGC\\m13-1205\\f17-worktree-evidence-retention-v1",
+        "scope": "104 JSON inputs from14 explicitly selected qualification packet roots and current change evidence",
+        "files": 125,
+        "missing": 0,
+        "hash_mismatch": 0,
+        "archive_sha256": "2e3f20606ad350a57e37a22a01e7b6d072cc2d61636535b35815f16b7f16be84",
+        "inventory_sha256": "7c2a9ff57f2ab6d8817ee433e229fd1d10f44d29176aa9c59c078730345d176a",
+        "verification": "ZIP CRC and all125 archived member hashes match measured inputs; originals untouched",
+        "removal_permitted": false,
+        "limit": "Snapshot only; later changes/packets and unreferenced ignored files still require final audit"
+      }
     }
   ],
   "parent_change_archive_allowed": false,

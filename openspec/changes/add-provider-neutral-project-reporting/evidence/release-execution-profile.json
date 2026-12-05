@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "P0_PASSED_P1_FAILED_READONLY_TAMPER_COPY",
+  "status": "P0_PASSED_P1_FAILED_RETAINED_P1_V2_INACTIVE",
   "authority": "Owner2026-12-05T23:23 unattended technical continuation; coordinator declares bounded execution supplement, not personal acceptance",
   "catalog": {
     "source": "release-collection-preflight.json",
@@ -126,7 +126,36 @@
       "acceptance_limit": "Partial assertions in a failed Job are not an accepted P1 chunk"
     }
   },
-  "remaining_scope": "P1 plus scripts/SLE/PM/UI/host still need exact execution/results; host runtime entries/Grafana/source-copy prerequisites remain explicit gates",
+  "p1_v2": {
+    "root": "D:\\AIGC\\m13-1205\\f17-release-p1-v2",
+    "source_commit": "c69ca8177c74a3e7d9a3d312cca32c73563c5d12",
+    "packet_sha256": "ed94c204c12c718ca322cdcf6790513595061859a413eb4e987b7cb18862b620",
+    "inactive_approval_sha256": "7585fb2b0898dcf8d73ebbecbb914e5a468707d99e71cc52a4a9eb4d66e02510",
+    "expected_boolean_only_active_sha256": "ef21c9b2b8ea6d45adfce99df6be8c885058f74d609d8baa61cadbb6ae535b40",
+    "bindings": 4935,
+    "nodes": 206,
+    "selection": "Original203 local nodes plus3 exact readonly-copy regression guards; same2 opt-in exclusions remain NOTRUN/NOTPASS",
+    "source_policy": "New git archive with only established private runtime_artifact.json override; source files read-only, old snapshots untouched",
+    "source_delta": "Provider fixture copyfile repair plus its3 guards; independently committed host fixture changes are outside this selected lane. No production code changed since collection source.",
+    "prior_seconds": 8360.256127200135,
+    "ceiling_seconds": 20116.454728200137,
+    "job_seconds": 600,
+    "cleanup_seconds": 5,
+    "environment": "Pinned Node26.13.1/minimal PATH; existing isolated no-dotenv runner; all network including loopback denied; output-owned scratch except declared synthetic provider child scratch",
+    "failed_predecessor": "Exact failed debit060e7af8 and original Job exit1/emergency complete-empty/errors=[] checked; no reset or reclassification",
+    "static_check": "Exit0;206 unique nodes; native_dispatched=false",
+    "exact_review": {
+      "agent_id": "c9298f1f-7970-499c-8192-5ca0f06d92cc",
+      "model": "gpt-5.5",
+      "reasoning_effort": "xhigh",
+      "blocking_findings": 0,
+      "check_only": "Fresh exit0/206 nodes; all bindings verified and output/claim/debit absent",
+      "verdict": "READY for this206-node dispatch only; no whole Release Gate or acceptance"
+    },
+    "native_dispatched": false,
+    "whole_release_gate_passed": false
+  },
+  "remaining_scope": "P1-v2 plus scripts/SLE/PM/UI/host still need exact execution/results; host runtime entries/Grafana/source-copy prerequisites remain explicit gates",
   "whole_release_gate_passed": false,
   "human_acceptance": false,
   "merge_performed": false
