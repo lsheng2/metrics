@@ -1,8 +1,12 @@
+from contextlib import contextmanager, redirect_stdout
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
+from io import StringIO
 import os
+from pathlib import Path
 import subprocess
 import sys
+from types import SimpleNamespace
 from unittest import TestCase
 from unittest.mock import patch
 
@@ -53,14 +57,16 @@ class TestArchiveFailureRecovery(CaptureArchiveScenario, TestCase):
             service.initialize_stage(self.actor, self.project.id, self.stage.id)
             code = (
                 "import sys\nfrom pathlib import Path\n"
+                "sys.path.insert(0, sys.argv[1])\n"
                 "from project_management.storage.locks import exclusive_lock\n"
                 "from project_management.app.domain.captures import ArchiveError\n"
                 "try:\n"
-                " with exclusive_lock(Path(sys.argv[1])): print('ACQUIRED')\n"
+                " with exclusive_lock(Path(sys.argv[2])): print('ACQUIRED')\n"
                 "except ArchiveError as error: print(error.code)\n"
             )
             with exclusive_lock(root / 'budget.lock'):
-                result = subprocess.run([sys.executable, '-c', code, str(root / 'budget.lock')],
+                result = subprocess.run([sys.executable, '-I', '-B', '-c', code,
+                                         str(Path(__file__).resolve().parents[2]), str(root / 'budget.lock')],
                                         capture_output=True, text=True, timeout=10,
                                         creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
                 self.assertEqual(0, result.returncode, result.stderr)
@@ -84,3 +90,31 @@ class TestArchiveFailureRecovery(CaptureArchiveScenario, TestCase):
             self.assertEqual(self.page().payload, reduced.read_page(
                 self.actor, self.project.id, self.stage.id, intent.capture_id, page.page_id,
             ))
+
+
+def test_budget_lock_child_uses_isolated_no_cache_explicit_source(tmp_path, monkeypatch):
+    case = TestArchiveFailureRecovery("test_root_budget_lock_blocks_another_process_without_leaking_lock")
+    case.actor = object()
+    case.project = SimpleNamespace(id="synthetic-project")
+    case.stage = SimpleNamespace(id="synthetic-stage")
+    case.intent = lambda: object()
+    service = SimpleNamespace(initialize_stage=lambda *args: None,
+                              prepare=lambda *args: SimpleNamespace(state="prepared"))
+
+    @contextmanager
+    def archive():
+        yield tmp_path, service
+
+    def child(argv, **kwargs):
+        assert argv[:4] == [sys.executable, "-I", "-B", "-c"]
+        assert argv[-2:] == [str(Path(__file__).resolve().parents[2]), str(tmp_path / "budget.lock")]
+        assert kwargs["timeout"] == 10
+        output = StringIO()
+        with patch.object(sys, "argv", ["-c", *argv[5:]]), \
+                patch.object(sys, "path", list(sys.path)), redirect_stdout(output):
+            exec(argv[4], {"__name__": "__main__"})
+        return subprocess.CompletedProcess(argv, 0, output.getvalue(), "")
+
+    monkeypatch.setattr(case, "archive_service", archive)
+    monkeypatch.setattr(subprocess, "run", child)
+    case.test_root_budget_lock_blocks_another_process_without_leaking_lock()

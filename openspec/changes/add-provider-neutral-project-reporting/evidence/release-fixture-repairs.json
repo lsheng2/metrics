@@ -88,7 +88,7 @@
     "native_dispatched": false
   },
   "pm_bulk_fixture_materialization": {
-    "status": "INDEPENDENTLY_REVIEWED_PURE_REPAIRED_PENDING_NATIVE_SCALE_PROOF",
+    "status": "ORIGINAL_NATIVE_SCALE_CONSUMERS_AND_GUARDS_SIX_PASS",
     "failure_owner": "scripts/validation/report_read_git.py::fast_import_records",
     "observed_failure": "Original PM packet failed in whole-archive read_files during fixture setup; cat-file exhausted the original10s request-view budget",
     "demonstrated_boundary_cause": "Bulk setup re-read the entire archive through a request-scoped10s/4096-object read view although every newly imported writer byte was already available in records",
@@ -101,7 +101,7 @@
     "green_sha256": "1d9ea1c14f4af1e1557e25df5a14ae9bcaa6c737f388e4b6c70d4e04c88929fa",
     "pure_passed": 3,
     "proof_scope": "Real repository materializer with Git IO double; prior bytes and new deltas checked, changed parent and foreign untracked content refuse without writes",
-    "native_requalification": "NOT_RUN; original failed PM packet remains immutable",
+    "native_requalification": "Fresh4172a7c six-node packet: original small/revision5/S1 consumers plus3guards passed under normal complete-empty Job23984/no emergency/network0; raw receipts in release-execution-profile.json. Failed PM remains immutable.",
     "review": {
       "agent_id": "624e6082-cb01-4e42-8490-4004917e4ae9",
       "model": "gpt-5.5",
@@ -110,6 +110,30 @@
       "verdict": "Narrow fixture repair commit/refreeze-ready; original parent/content/untracked guards and all real100-publication readers/assertions preserved; not native proof"
     },
     "diagnostic_replay": "Copied-repo diagnostic was considered but never issued or executed; narrowed to demonstrated fixture-boundary correction first"
+  },
+  "frozen_source_and_child_cache_guards": {
+    "status": "PURE_SOURCE_REVIEW_PASS_DRIVER_WIRING_PENDING",
+    "cause": "Read-only review imported candidate modules using ambient Python without-B; old check-only accepted extra source files and imported source before authentication",
+    "source_guard": "Stdlib-only frozen_source_inputs verifies pinned3.13.10/-I/-B/noopt/executable and closed canonical read-only singlelink source files/directories, exact hashes, no extra/missing/redirection",
+    "selected_child": "Budget-lock test child now uses-I-B-c plus explicit source-root argv; original10s, lock result and prepare oracles unchanged",
+    "source_guard_red_sha256": "8d2cf0c86a963848c10c5607b9cb2cee23846bf6f095b453bd81eaa6ee4b2c99",
+    "child_red_sha256": "00bc7d07e8842079aef6a7437b8f37a495daedaf98a3865f59cf62b1193cdced",
+    "combined_green_sha256": "b548f37b0e9bcd0e565838ce3091f2fae646b8d4f3fa1a2f5cf14f08f21b6338",
+    "pure_passed": 13,
+    "actual_retired_source_check": "New C guard rejected source/service_lifecycle_engine/__pycache__; no candidate code imported or old file changed",
+    "review": {
+      "agent_id": "624e6082-cb01-4e42-8490-4004917e4ae9",
+      "mode": "Strict static reads only; no Python/import/check-only",
+      "blocking_findings": 0,
+      "verdict": "PM child and source-guard commits ready; driver integration and new exact packet still required"
+    },
+    "driver_bootstrap_draft": {
+      "path": ".tmp/release-pm-unrun-v2-20261205/run_packet.py",
+      "red_sha256": "1bfc6f763aeabca61941e0d3fe33de049672672157d999fc2570e04449b57005",
+      "green_sha256": "397ac95d9a1cfcd2e477f5a14cc2bab3b7f8397402625769846624aa299f8f45",
+      "scope": "4 pure bootstrap guards pass; actual main integration not yet complete, no V2 issuance/activation"
+    },
+    "native_dispatched": false
   },
   "serve_stop_file_ownership": {
     "status": "INDEPENDENTLY_REVIEWED_PURE_PASS_PENDING_ENTRY_PROFILE",

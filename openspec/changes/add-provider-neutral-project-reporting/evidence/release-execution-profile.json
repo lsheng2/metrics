@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "P0_P1_V2_SLE_V2_PASSED_PM_STOPPED_GIT_READ_DEADLINE",
+  "status": "SCALE_REPAIR_SIX_PASSED_PM_REMAINDER_OPEN",
   "authority": "Owner2026-12-05T23:23 unattended technical continuation; coordinator declares bounded execution supplement, not personal acceptance",
   "catalog": {
     "source": "release-collection-preflight.json",
@@ -377,6 +377,72 @@
       "blocking_findings": 0,
       "check_only": "Fresh exit0/6;12349 bindings,2457 read-only source files, unchanged original3 oracles, failed predecessor and absent attempt artifacts verified",
       "verdict": "READY only for this six-node packet; not native scale PASS"
+    },
+    "final_signoff": {
+      "agent_id": "624e6082-cb01-4e42-8490-4004917e4ae9",
+      "blocking_findings": 0,
+      "verdict": "Actual six-node repair proof and normal original Job independently verified; no physical Git latency attribution"
+    },
+    "native_dispatched": true,
+    "result": {
+      "testcase_passed": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "actual_collection": "6 exact unique nodes",
+      "root_creation_pid": 23984,
+      "root_exit_code": 0,
+      "normal": true,
+      "scope": "complete-empty",
+      "emergency_cleanup": null,
+      "network_attempts": 0,
+      "s1_testcase_seconds": 151.004,
+      "job_seconds": 234.69256979999773,
+      "full_cli_seconds": 357.9441378,
+      "consumed_seconds": 11534.836246000134,
+      "sha256": {
+        "full-cli-debit.json": "fa613691b9ebc581aa6ff7095d480b81f521e0e73c69b422e1ec3e89d03f6cc9",
+        "run-once/job.json": "c26f413bb6b3cc8dcc59e4ec905b0ce7896ab8b005859cc40ee4a7223747b9f5",
+        "run-once/junit.xml": "76e2c3e659efed0093a16105ea6ba41414948baf8a772e2c64cb59fc4d60c44b",
+        "run-once/collected-nodes.json": "b05572064ed11a993379d719eb6d280d9e4bf270b741e2442c49bdfca2880e01",
+        "run-once/result.json": "0ed5250284e66ec6794cf6c14cf22521599143dea4fdf6c130f10c2e1bbb4c5e"
+      },
+      "limit": "Original100 captures/drafts/publications/revision5 and real readers passed; no claim about physical Git latency or full PM"
+    }
+  },
+  "pm_unrun": {
+    "root": "D:\\AIGC\\m13-1205\\f17-release-pm-unrun-v1",
+    "source_commit": "4172a7cd6afce7f1254ed4424fb25ea873244981",
+    "packet_sha256": "4214e8d5b3b269f7e6f8a982cad7c33606eb469816491f4e0134a43e02f6e34b",
+    "inactive_approval_sha256": "c18e90f6e67d4fa0bd634ce14d8046c0a8b3267d29e06a8ffdd1397fe7bc4561",
+    "nodes": 911,
+    "bindings": 14817,
+    "selection_basis": "Original1084 PM nodes minus173 exact JUnit identities from failed packet;35 original holds unchanged; no partial-pass carry",
+    "remaining_partition": "Three original scale consumers now fresh-qualified;170 previously completed-but-unaccepted cases still require separate normal Job (measured2129.63 testcase seconds)",
+    "source_policy": "NEW copy from4172a7c archive; no prior immutable source modified; private runtime manifest override only",
+    "scratch_policy": "Runner/pytest/temp output-owned; three source/tmp_ui_validation users belong to the separate170 group",
+    "prior_seconds": 11534.836246000134,
+    "ceiling_seconds": 20116.454728200137,
+    "job_seconds": 2700,
+    "cleanup_seconds": 5,
+    "static_check": "Exit0/911; actual normal scale predecessor and original failed selection hashes verified",
+    "exact_review": {
+      "agent_id": "624e6082-cb01-4e42-8490-4004917e4ae9",
+      "verdict": "BLOCKED; keep inactive and preserve this instance",
+      "finding": "43 unbound writable cpython-315.pyc files appeared under source before dispatch",
+      "selection_and_budget": "911 partition and budget were verified; this does not waive source cleanliness"
+    },
+    "source_contamination": {
+      "status": "RETIRED_INACTIVE_NO_DISPATCH_NO_NEW_DEBIT",
+      "extra_files": 43,
+      "cache_tag": "cpython-315",
+      "created_utc": "2026-12-05T21:48:20.7826296Z..2026-12-05T21:48:21.3146128Z",
+      "packet_created_utc": "2026-12-05T21:45:38.4510346Z",
+      "reviewer_command": "Reviewer acknowledged bare python - inline source import of owned_qualification_packet without -B, in parallel with the allowed selected-interpreter check-only",
+      "attribution_limit": "Command and cache version/timing are consistent with the observed write; no pre-operation inventory or exclusive-writer proof is claimed",
+      "control_gap": "Old driver imports candidate code before verification; it neither requires -B/pinned interpreter before import nor rejects extra source files",
+      "preservation": "No cache deletion, in-place source repair, activation or test execution; original approval remains false",
+      "next_gate": "New instance only after authenticated pre-import source inventory/interpreter checks and selected child Python cache-write audit"
     },
     "native_dispatched": false
   },
