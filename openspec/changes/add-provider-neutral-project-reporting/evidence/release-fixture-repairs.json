@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "purpose": "Focused fixture repairs required by safe Release Gate, not a second execution ledger",
+  "p1_readonly_copy": {
+    "status": "INDEPENDENTLY_REVIEWED_PENDING_FRESH_PACKET",
+    "owner": "provider_sync/tests/test_jql_runtime.py",
+    "cause": "copytree's default copy2 propagates immutable-source read-only file attributes into a fixture that must deliberately mutate its private copy",
+    "fix": "copy_function=shutil.copyfile copies bytes without read-only metadata; original source remains unchanged and protected",
+    "preserved": "All original JQL runtime/artifact refusal assertions; production parser and old candidate permissions unchanged",
+    "red": {
+      "junit": ".tmp/release-p1-20261205/readonly-copy-red.xml",
+      "sha256": "d6061e7041e1958be0f5d4cfd1a1220962285a8c89dd9bb227c9f1dc878ae442",
+      "failed": 3
+    },
+    "green": {
+      "junit": ".tmp/release-p1-20261205/readonly-copy-green.xml",
+      "sha256": "d48ef224a43a86a8892b8b56ba27cd554b2b3adda3d954e7b0f9f04086af923f",
+      "passed": 3,
+      "network_attempts": 0,
+      "node_or_job_launched": false
+    },
+    "native_p1_requalification": "NOT_RUN",
+    "review": {
+      "agent_id": "c9298f1f-7970-499c-8192-5ca0f06d92cc",
+      "model": "gpt-5.5",
+      "reasoning_effort": "xhigh",
+      "blocking_findings": 0,
+      "verdict": "Narrow readonly-copy repair commit-ready; original tamper oracles preserved; no native pass"
+    }
+  },
+  "serve_stop_file_ownership": {
+    "status": "IN_WORKTREE_INDEPENDENTLY_REVIEWED_PENDING_OWN_COMMIT_AND_ENTRY_PROFILE",
+    "owner": "ai_host/tests/test_serve_process.py",
+    "fix": "Reuse owned_console_host/ControlSession/original WorkloadScope, retained creation PID, original root wait and complete-empty verdict; remove raw Popen/kill fallback",
+    "fingerprint_fix": "Replace retired ai_host/exit_processes.py with actual SLE ownership owner and include reused fixture",
+    "preserved": "HTTP root/AI/assets assertions, stop-file flow, source fingerprints, stop event, listener release and temp cleanup",
+    "red": {
+      "junit": ".tmp/release-tests-20261205/serve-wiring-red.xml",
+      "sha256": "8afd89a5c39a05e92f6008b66fa8917e9b5d46633ac90fa8d402245edfba17eb",
+      "failed": 1
+    },
+    "green": {
+      "junit": ".tmp/release-tests-20261205/serve-wiring-exact-entry.xml",
+      "sha256": "b90d7f63700510b063bb13aa160d2244a2aea83f3d8847366bfce4c17e124eed",
+      "passed": 21,
+      "scope": "Real fixture orchestration/source fingerprint reads; process/network IO replaced",
+      "network_attempts": 0
+    },
+    "native_host_run": "NOT_ADMITTED; missing direct entry profile remains a separate gate",
+    "review": {
+      "agent_id": "bc07617d-087b-4a99-bd35-7be1d0bddb9c",
+      "model": "gpt-5.5",
+      "reasoning_effort": "xhigh",
+      "blocking_findings": 0,
+      "verdict": "Owned-lifecycle wiring commit-ready; exact direct-entry/cwd/StopFile guard suggestion applied and21 pure cases rerun"
+    }
+  },
+  "whole_release_gate_passed": false,
+  "human_acceptance": false
+}

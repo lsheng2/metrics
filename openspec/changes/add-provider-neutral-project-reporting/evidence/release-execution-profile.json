@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "P0_PASSED_P1_EXACT_READY_INACTIVE",
+  "status": "P0_PASSED_P1_FAILED_READONLY_TAMPER_COPY",
   "authority": "Owner2026-12-05T23:23 unattended technical continuation; coordinator declares bounded execution supplement, not personal acceptance",
   "catalog": {
     "source": "release-collection-preflight.json",
@@ -103,7 +103,28 @@
       "actual_check_only": "Exit0;203 nodes; prior8228.629272200134; unchanged ceiling",
       "verdict": "READY only for local203; two explicit opt-ins remain NOTRUN/NOTPASS"
     },
-    "native_dispatched": false
+    "native_dispatched": true,
+    "result": {
+      "passed": false,
+      "testcase_passed": 111,
+      "testcase_failed": 1,
+      "selected_not_run": 91,
+      "root_creation_pid": 58208,
+      "root_exit_code": 1,
+      "normal_verdict": null,
+      "emergency_cleanup": "complete-empty; cleanup_complete=true; errors=[]",
+      "job_seconds": 35.24110220000148,
+      "failure": "Tamper fixture shutil.copytree preserves source read-only attributes; manifest write fails before the intended rejection assertion",
+      "full_cli_seconds": 131.626855,
+      "consumed_seconds": 8360.256127200135,
+      "sha256": {
+        "full-cli-debit.json": "060e7af8fb72a895e190ab27f7a0fdca6ff8488863a926e22a7f980736631809",
+        "run-once/job.json": "4fd854c8a3b81b32a3c1e406bbe7abd1691700064a720a96a5066988847ecb61",
+        "run-once/junit.xml": "c9bdb291749903cafb904eb866743a882b0f8b398449257a11bc9c55af8c337f",
+        "run-once/result.json": "e16d67c1d045c8fa8a664120f9888601e84016aa23e9116844d966b19905b091"
+      },
+      "acceptance_limit": "Partial assertions in a failed Job are not an accepted P1 chunk"
+    }
   },
   "remaining_scope": "P1 plus scripts/SLE/PM/UI/host still need exact execution/results; host runtime entries/Grafana/source-copy prerequisites remain explicit gates",
   "whole_release_gate_passed": false,
