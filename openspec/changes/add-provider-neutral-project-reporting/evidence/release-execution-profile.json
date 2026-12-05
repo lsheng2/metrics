@@ -446,6 +446,40 @@
     },
     "native_dispatched": false
   },
+  "pm_unrun_v2": {
+    "root": "D:\\AIGC\\m13-1205\\f17-release-pm-unrun-v2",
+    "source_commit": "c0962ea8f34db7e77553b08faf2e7f383aa36bd0",
+    "packet_sha256": "9bb0608ac561caa0abdf1e165bc7756de31e596653358cebb85aaae45e1f6a7d",
+    "inactive_approval_sha256": "ace9c8782097c8bdef5a75ff68db593f0e523cc14eb1c500dff1564392631db2",
+    "expected_boolean_only_active_sha256": "bc7279e125dcfe848f5714ea3f708fa11b45f6d48826b8d7eb19355944413095",
+    "nodes": 924,
+    "selection": "Original911 unrun PM nodes plus13 new guards;170 earlier assertions and all original35 holds remain outside this packet",
+    "source_files": 2459,
+    "bindings": 14821,
+    "bootstrap_policy": "Pinned-I-B runtime; exact approval hash mandatory even check-only; raw approval/packet and copied guard authenticated before candidate import",
+    "actor_policy": "Parent-authenticated packet/guard hashes passed in argv; actor verifies source before runner import and after tests; parent repeats closed-source verification",
+    "prior_seconds": 11534.836246000134,
+    "ceiling_seconds": 20116.454728200137,
+    "job_seconds": 2700,
+    "cleanup_seconds": 5,
+    "coordinator_check_only": "Exact inactive approval: exit0/924, closed_source_verified_before_import=true; candidate pyc count remained0",
+    "integration_guards": {
+      "junit": ".tmp/release-pm-unrun-v2-20261205/entry-final.xml",
+      "sha256": "49d420c078c73a05f33b7d3699d2e12070730c7698fe656245eadcff8621bc23",
+      "passed": 9,
+      "scope": "Parent authentication/guard/source checks, actual main ordering and actor pre-runner ordering; no candidate/native execution",
+      "intermediate_test_failure": "entry-green.xml retained3 testdouble ROOT leakage failures; corrected test-only restoration, not execution policy"
+    },
+    "exact_review": {
+      "agent_id": "624e6082-cb01-4e42-8490-4004917e4ae9",
+      "mode": "Strict static PowerShell/source reads; no Python/import/check-only",
+      "blocking_findings": 0,
+      "source_inventory": "2459 files/bound files,0pyc,0writable files,0reparse findings",
+      "partition": "911 original unrun+13guards=924; CLI/fullstack/scale excluded",
+      "verdict": "READY only for V2; parent/actor authenticated pre-import ordering and child cache policy verified"
+    },
+    "native_dispatched": false
+  },
   "pending_static_eligibility": {
     "scripts": {
       "agent_id": "7d1b9170-e042-4ba1-9b40-6d21361d3f34",

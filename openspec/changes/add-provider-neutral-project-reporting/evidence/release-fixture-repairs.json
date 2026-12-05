@@ -112,7 +112,7 @@
     "diagnostic_replay": "Copied-repo diagnostic was considered but never issued or executed; narrowed to demonstrated fixture-boundary correction first"
   },
   "frozen_source_and_child_cache_guards": {
-    "status": "PURE_SOURCE_REVIEW_PASS_DRIVER_WIRING_PENDING",
+    "status": "SOURCE_GUARDS_COMMITTED_DRIVER_ACTOR_NINE_PURE_PASS_V2_REVIEW_PENDING",
     "cause": "Read-only review imported candidate modules using ambient Python without-B; old check-only accepted extra source files and imported source before authentication",
     "source_guard": "Stdlib-only frozen_source_inputs verifies pinned3.13.10/-I/-B/noopt/executable and closed canonical read-only singlelink source files/directories, exact hashes, no extra/missing/redirection",
     "selected_child": "Budget-lock test child now uses-I-B-c plus explicit source-root argv; original10s, lock result and prepare oracles unchanged",
@@ -131,7 +131,7 @@
       "path": ".tmp/release-pm-unrun-v2-20261205/run_packet.py",
       "red_sha256": "1bfc6f763aeabca61941e0d3fe33de049672672157d999fc2570e04449b57005",
       "green_sha256": "397ac95d9a1cfcd2e477f5a14cc2bab3b7f8397402625769846624aa299f8f45",
-      "scope": "4 pure bootstrap guards pass; actual main integration not yet complete, no V2 issuance/activation"
+      "scope": "Superseded by entry-final.xml9PASS covering actual main and actor ordering; V2 issued inactive, exact review pending"
     },
     "native_dispatched": false
   },
