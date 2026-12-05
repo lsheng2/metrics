@@ -1,9 +1,5 @@
 """All eight real controller steps choose roles at the creation boundary."""
-import pytest
-
 from scripts.tests.test_owned_qualification_packet import wired
-
-pytestmark = pytest.mark.xfail(reason="OWN-QUAL-CONSOLE-ROLE exact contract pending implementation")
 
 
 def test_only_host_actor_requests_allocator_and_all_original_deadlines_are_retained(monkeypatch, tmp_path):

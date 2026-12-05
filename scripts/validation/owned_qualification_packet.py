@@ -19,7 +19,7 @@ from service_lifecycle_engine import LaunchSpec, StdioSpec
 
 
 ORDER = ("N1", "N2", "N3", "N4", "N5", "N6", "host", "nonhost")
-CUMULATIVE_SECONDS = 7200
+CUMULATIVE_SECONDS = 9000
 REQUIRED = (
     "scripts/validation/owned_qualification_packet.py",
     "scripts/validation/owned_qualification_job.py",
@@ -179,6 +179,7 @@ def run_next(manifest: Path, output: Path) -> dict:
              "--junitxml", str(artifacts / "junit.xml")),
             ROOT, tuple(environment.items()),
             StdioSpec(stdout=artifacts / "stdout.log", stderr=artifacts / "stderr.log"),
+            console_role="allocator" if job["id"] == "host" else "worker",
         )
         state["inflight"] = job["id"]
         save(output / "state.json", state)

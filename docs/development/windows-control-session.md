@@ -433,9 +433,10 @@ exit3 and fresh child survival after host exit remain separate required witnesse
 The amendment document is the preserved pre-application proposal; the freeze
 receipt records its approval. Neither approval nor pure tests qualify N5/N6.
 
-The previously approved cumulative ceiling was7200 seconds, retaining all earlier
-full-CLI debit without a midnight reset. New packets hash-bind this policy through
-the existing qualifier source. Before dispatch, the entire original20/600/2700
+The cumulative ceiling is9000 seconds, retaining all earlier full-CLI debit
+without a midnight reset; old copied packets retain their historical7200 policy.
+New packets hash-bind the policy through the existing qualifier source. Before
+dispatch, the entire original20/600/2700
 second job ceiling plus5 seconds of cleanup must fit; insufficient balance
 refuses before creation rather than clipping the job. Exact new-copy readiness,
 N5/N6, separate joined lanes and final acceptance gates remain mandatory.
@@ -471,13 +472,16 @@ The exact acceptance freeze is recorded in the
 the linked design remains its preserved preapproval snapshot.
 `LaunchSpec.console_role` is keyword-only, defaults to `worker`, and admits only
 `worker` or `allocator`. Allocators require non-inherited stdin/stdout/stderr and
-are created unattached through the same Job/stdio boundary. This requests a
+are created unattached through the same Job/stdio boundary, with a private hidden
+display startup hint for the future background console. This requests a
 creation precondition; it does not grant console ownership. `ControlSession`
 refuses allocator intent before lease/native creation and still obtains ownership
 only from successful allocation. Ordinary and session worker behavior is unchanged.
-The qualifier's host-only selection and bounded9000 policy remain the next
-consumer increment. The grant retains3531.8064398001334 prior debit and must be
-bound before corrected-role proof, fresh six probes and joined qualification.
+The qualifier selects allocator only for its existing `host` job; N1-N6 and
+nonhost remain workers. Its one9000 constant is source-bound, with schema2,
+eight-job order, real Job runner and original deadlines unchanged. The grant
+retains3531.8064398001334 prior debit. Corrected-role proof, fresh six probes
+and joined qualification still require a new frozen candidate and exact readiness.
 
 See [environment and validation](reporting-delivery.md#environment) and the
 [ownership delta](../../openspec/changes/add-provider-neutral-project-reporting/specs/owned-workload-capabilities/spec.md)

@@ -127,7 +127,7 @@ def test_inflight_crash_marker_never_becomes_a_retry(monkeypatch, tmp_path):
 
 def test_exhausted_cumulative_budget_refuses_before_creation(monkeypatch, tmp_path):
     subject, manifest, output, calls, _, data = wired(monkeypatch, tmp_path)
-    data["prior_seconds"] = 7196.
+    data["prior_seconds"] = 8996.
     manifest.write_text(json.dumps(data))
     with pytest.raises(TimeoutError):
         subject.run_next(manifest, output)

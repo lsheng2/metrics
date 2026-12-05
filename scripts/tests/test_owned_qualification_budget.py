@@ -6,17 +6,18 @@ import pytest
 from scripts.tests.test_owned_qualification_packet import wired
 
 
-def test_supplement_preserves_prior_spend_and_original_native_ceiling(monkeypatch, tmp_path):
+@pytest.mark.parametrize("prior", [4000.0, 8000.0])
+def test_supplement_preserves_prior_spend_and_original_native_ceiling(monkeypatch, tmp_path, prior):
     subject, manifest, output, calls, _, data = wired(monkeypatch, tmp_path)
-    data["prior_seconds"] = 4000.0
+    data["prior_seconds"] = prior
     manifest.write_text(json.dumps(data))
     result = subject.run_next(manifest, output)
-    assert result["consumed_seconds"] == 4002.0
+    assert result["consumed_seconds"] == prior + 2.0
     assert len(calls) == 1 and calls[0][1] == 120.0
-    assert result["cumulative_seconds"] == 7200
+    assert result["cumulative_seconds"] == 9000
 
 
-@pytest.mark.parametrize("limit", [3600, 7200])
+@pytest.mark.parametrize("limit", [3600, 7200, 9000])
 @pytest.mark.parametrize("index,seconds", [(0, 20), (6, 600), (7, 2700)])
 def test_partial_remaining_budget_never_clips_a_declared_job(
         monkeypatch, tmp_path, limit, index, seconds):
@@ -43,7 +44,7 @@ def test_partial_remaining_budget_never_clips_a_declared_job(
     assert json.loads((output / "state.json").read_text())["next_index"] == index
 
 
-@pytest.mark.parametrize("prior", [-1, True, 7200, 7201, float("inf"), float("nan")])
+@pytest.mark.parametrize("prior", [-1, True, 9000, 9001, float("inf"), float("nan")])
 def test_unapproved_or_invalid_prior_is_refused_before_creation(monkeypatch, tmp_path, prior):
     subject, manifest, output, calls, _, data = wired(monkeypatch, tmp_path)
     data["prior_seconds"] = prior
@@ -59,7 +60,7 @@ def test_exceeding_granted_cumulative_limit_is_sticky_even_with_green_junit(monk
 
     def delayed(*args, **kwargs):
         result = original(*args, **kwargs)
-        state["now"] = 7300.0
+        state["now"] = 9300.0
         return result
 
     monkeypatch.setattr(subject, "run_owned_job", delayed)
