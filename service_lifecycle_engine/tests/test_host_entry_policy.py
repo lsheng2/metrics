@@ -18,7 +18,8 @@ from service_lifecycle_engine.tests.test_host_entry_factory_proposal import ENTR
     ("python_version", [3, 13, 7], "entry_profile_mismatch"),
     ("executable_sha256", "9" * 64, "entry_profile_mismatch"),
     ("entry_sha256", "9" * 64, "entry_profile_mismatch"),
-    ("original_entry_file", str(ENTRY.parent / "other.py"), "entry_not_direct"),
+    pytest.param("original_entry_file", str(ENTRY.parent / "other.py"), "entry_not_direct",
+                 id="foreign-original-entry"),
     ("invocation", "embedded", "entry_not_direct"),
     ("phase", "unknown", "entry_bootstrap_unknown"),
 ])
