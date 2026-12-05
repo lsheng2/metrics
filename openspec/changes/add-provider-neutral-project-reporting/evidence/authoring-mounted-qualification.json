@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-05",
+  "status": "EXACT_READY_BOOLEAN_ACTIVATION_AND_ONE_DISPATCH_ONLY",
+  "owner_authorization": "Confirmed2026-12-05T19:10:33+08:00: independent complete UI packet600s+5s, exact review before one dispatch, original9000 cumulative retained",
+  "scope": "L3 mounted completion/page-lifecycle proof using isolated Django StaticLiveServer and Playwright Chrome; not production serve/bootstrap or whole authoring acceptance",
+  "source_commit": "f815ae83baa9613fc6fdaba651e608e1ea46a94f",
+  "root": "D:\\AIGC\\m13-1205\\authoring-mounted-v2",
+  "packet_sha256": "239234082efd5e9a214e8b9be3409a2766deb332f5ab58d807df545fa7f7af02",
+  "inactive_approval_sha256": "646566f89e6cc102eac53e4559b6c0cda2e8dfa0432630529e95ac2023584331",
+  "preparation_sha256": "79ad8bd90724d96bf8370549bfd86821873d0afb152630f49de43f439fd82b56",
+  "inputs": {
+    "new_bindings": 2724,
+    "source_files": 2447,
+    "chrome_files": 268,
+    "chrome_version": "158.0.8127.108",
+    "chrome_executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "supervisor_source": "D:\\AIGC\\m13-1205\\own-console-role-v2\\source",
+    "supervisor_commit": "b1b60f7",
+    "supervisor_manifest_sha256": "80be07d334024671393d85e1a3f2cc98c85cc8f42fe6668368003cbc37b3a540",
+    "supervisor_bindings": 37251,
+    "interpreter_links": 6,
+    "actor_flags": ["-I", "-B"],
+    "actor_console_role": "worker",
+    "runtime_override": "Exact already-qualified private-runtime manifest, no package mutation",
+    "profile_issued": false,
+    "source_and_chrome_static_check": "PASS; no native dispatch"
+  },
+  "scripts": {
+    ".tmp/authoring-ui-v2-20261205/prepare_ui_candidate.py": "5769b184718eedab732e3332f8eb2b4bcbe808f09a8bb820c5433eeaa6b87474",
+    ".tmp/authoring-ui-v2-20261205/run_ui_packet.py": "0285923438351ccbfe9c363565ff283590e331547d7f5cd1aafbc97007e76c75",
+    ".tmp/authoring-ui-v2-20261205/dispatch_ui_packet.ps1": "557058a5aa4c32b1e4922c190f25b49b5a7ba83f0f7b5e3dd739b2f29bb05ba7"
+  },
+  "nodes": [
+    "ui_web/tests/test_report_completion_browser.py::TestReportCompletionBrowser::test_shouldKeepPageGetAndNonTriggerTextLookupFree",
+    "ui_web/tests/test_report_completion_browser.py::TestReportCompletionBrowser::test_shouldKeepMountedHeadingCodeAndLinkLookupFree",
+    "ui_web/tests/test_report_completion_browser.py::TestReportCompletionBrowser::test_shouldKeepStageGetAndTemplateSwitchLookupFree",
+    "ui_web/tests/test_report_completion_browser.py::TestReportCompletionBrowser::test_shouldAnchorCompletionMenuToTokenAndNotRequeryAfterEscapeFocus",
+    "ui_web/tests/test_report_completion_browser.py::TestReportCompletionBrowser::test_shouldIgnoreLateResponseFromPreviousRegionAndApplyCurrentRegionOnly",
+    "ui_web/tests/test_report_completion_browser.py::TestReportCompletionBrowser::test_shouldDestroyCompletionListenersOnAuthoringTeardown"
+  ],
+  "preflight": {
+    "collection": "Exact6 only; collection is not execution",
+    "observer_lifecycle": {
+      "junit": ".tmp/authoring-ui-20261205/observer-lifecycle.xml",
+      "sha256": "683e75a20edf53e88b038d78b8c1a1f7f2240c4770ebd736e34e66514182c2e6",
+      "passed": 19,
+      "browser_io": "Fake only; no browser/service created"
+    },
+    "stage_get": {
+      "junit": ".tmp/authoring-ui-20261205/stage-get-preflight.xml",
+      "sha256": "b290f3d9f6bfeab289a7862078b2f65b08631b9f3776325ff7c38e0404f25818",
+      "passed": 2,
+      "network_attempts": 0,
+      "scope": "Django Client renders exact create-draft form choices without completion/provider lookup"
+    },
+    "inactive_guards": "Python and PowerShell both refuse before run-once/dispatch-inflight/full-cli artifacts",
+    "v1_preserved": {
+      "root": "D:\\AIGC\\m13-1205\\authoring-mounted-v1",
+      "status": "RETIRED_INACTIVE_PREPARATION",
+      "reason": "Generic first template select replaced by exact create-draft form before dispatch",
+      "packet_sha256": "444d88eb77f775239b2cd3669fac8c62f57c4a9e46fdf6ec9094045f4a5524c7",
+      "native_dispatched": false,
+      "source_scripts_or_approval_rewritten": false
+    }
+  },
+  "test_design_review": {
+    "reviewer_agent_id": "e4bf587f-7072-4b2a-a3e3-53e59d5ffeb0",
+    "model": "gpt-5.5",
+    "reasoning_effort": "xhigh",
+    "verdict": "PASS_WITH_FOLLOWUP for test logic/layering, not dispatch readiness",
+    "P0_P1_P2": 0,
+    "refinements": [
+      "before_goto observer now installed before first navigation; lifecycle order and failure cleanup guarded",
+      "Link witness now checks entire token in the anchor after inserting inside the link",
+      "Template claim stays limited to stage create-form selection, not full template creation/submission workflow"
+    ]
+  },
+  "exact_review": {
+    "reviewer": "Architect Planner Reviewer",
+    "agent_id": "d67d5b98-2de3-4139-aca4-91fabded4deb",
+    "model": "gpt-5.5",
+    "reasoning_effort": "xhigh",
+    "mode": "Read-only; one check-only invocation, no pytest/browser/native/service",
+    "verdict": "READY after byte-only approved=false to true; one dispatch",
+    "expected_active_approval_sha256": "ed82f21cbd13e965e47822f3d6dad5ac22af6162e4047ae860ab8edf948db10f",
+    "archive_sha256": "5beac46d8f333b8068fd6f15b2c4112d72b67c6ed072f8119f87ee3f38e6b4a3",
+    "checks": "2724 UI/source/Chrome inputs plus original37251/6links, exact6 nodes, prior debit, absent output/markers, v1 inactive retirement, original Job and fullCLI paths",
+    "issue_counts": {"P0": 0, "P1": 0, "P2": 0, "P3_blocking": 0},
+    "scope": "L3 synthetic mounted packet only; first failure/uncertainty stops; no H1/Checkpoint2 or whole-parent acceptance"
+  },
+  "budget": {
+    "prior_seconds": 6437.963230600134,
+    "ceiling_seconds": 9000,
+    "job_seconds": 600,
+    "cleanup_seconds": 5,
+    "remaining_before": 2562.036769399866,
+    "reserve_after_declared_job_and_cleanup": 1957.036769399866,
+    "accounting": "Actual full Python CLI once; replaces overlapping driver timing; never updates old eight-job state"
+  },
+  "native_dispatched": false,
+  "human_checkpoint2": "NOT_GIVEN",
+  "H1_disposition": "PENDING_INFORMED_OWNER_DECISION",
+  "whole_authoring_or_parent_closed": false
+}
