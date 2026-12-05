@@ -434,6 +434,35 @@
       "review_fact_correction": "PID45464 belongs to v3, not v4. Successful v4 browser startup is established by actual page assertions and screenshot; no v4 browser PID or unmeasured zero-area geometry is asserted."
     },
     "v5_prior_seconds": 7036.776745100134,
+    "v5_candidate": {
+      "status": "STATIC_EXACT_READY_INACTIVE",
+      "root": "D:\\AIGC\\m13-1205\\authoring-mounted-v5",
+      "source_commit": "1d59112cb48709531c0d916e217683ce7de5e47f",
+      "packet_sha256": "72dbc369d7b4ec4574af89a3bb3bd3936156af0a510a3e99f2b239c2fd4deb65",
+      "inactive_approval_sha256": "9ee70280d5cd7c63cde38dacd96b032cfcb9f6512cc17c634a84debe4f5ea2cf",
+      "expected_boolean_only_active_sha256": "5b17403be705005835f399434b2b179c066a93469223da143cbfa4a75385d8d6",
+      "archive_sha256": "06ab1192c532b30f335d289965ccc2ef05a881cb5d80f6eec036fb77014dbb6d",
+      "preparation_sha256": "8153e27e244c94566f970ae53fab4ff60c9bfe11c237fbde03a89cb6f16181ad",
+      "source_files": 2451,
+      "chrome_files": 268,
+      "new_bindings": 2735,
+      "exact_nodes": 6,
+      "prior_seconds": 7036.776745100134,
+      "ceiling_seconds": 9000,
+      "job_seconds": 600,
+      "cleanup_seconds": 5,
+      "static_check": "PASS; unchanged Chrome pin; full base->v2->v3->v4 debit/Job input chain; no dispatch artifacts",
+      "exact_review": {
+        "agent_id": "d67d5b98-2de3-4139-aca4-91fabded4deb",
+        "model": "gpt-5.5",
+        "reasoning_effort": "xhigh",
+        "blocking_findings": 0,
+        "fresh_check_only_exit_code": 0,
+        "verdict": "STATIC_EXACT_READY_INACTIVE; actual test diff preserves assertions and all three failed UI debit/Job predecessors verified",
+        "declared_budget_reserve": 1358.2232548998663
+      },
+      "native_dispatched": false
+    },
     "native_dispatched": false
   },
   "test_design_review": {
