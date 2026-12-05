@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "P0_AND_P1_V2_PASSED_SLE_STOPPED_COLLECTION_SELECTOR_MISMATCH",
+  "status": "P0_P1_V2_SLE_V2_PASSED_REMAINING_RELEASE_OPEN",
   "authority": "Owner2026-12-05T23:23 unattended technical continuation; coordinator declares bounded execution supplement, not personal acceptance",
   "catalog": {
     "source": "release-collection-preflight.json",
@@ -259,9 +259,65 @@
       "check_only": "Fresh exit0/304;7412 bindings, exact1:1 rename, old failure and absent attempt markers verified",
       "verdict": "READY for this packet only; not304 PASS"
     },
+    "native_dispatched": true,
+    "result": {
+      "testcase_passed": 304,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "actual_collection": "304 unique exact nodes checked before bodies; stable foreign-original-entry case retained",
+      "root_creation_pid": 57544,
+      "root_exit_code": 0,
+      "normal": true,
+      "scope": "complete-empty",
+      "emergency_cleanup": null,
+      "network_attempts": 0,
+      "job_seconds": 5.445786299998872,
+      "full_cli_seconds": 103.0645148,
+      "consumed_seconds": 8710.011940100134,
+      "sha256": {
+        "full-cli-debit.json": "545987fa38d49a9ed6afabaf686cea345de57d58768e093f34425d1e0f3f3a05",
+        "run-once/job.json": "07c9ce544d0b418795b271a867f9ab5aac4e4616fa839eac57a476c975ce6cc3",
+        "run-once/junit.xml": "4f1f1754cec1871b88c9d8725684d745a4eb3b40038dea71536c12a2e49155a2",
+        "run-once/collected-nodes.json": "265a23709220ff2c3f999ff10e3b31a9d7c928e0e9b0abf6ca7c9bd0a7717f68",
+        "run-once/result.json": "0702512609c39b66ce06c279f372d65cb94f5ba153374ba78d41967b304d6b4d"
+      }
+    }
+  },
+  "pm": {
+    "root": "D:\\AIGC\\m13-1205\\f17-release-pm-v1",
+    "source_commit": "c481b000886d677ed3baaa9501bd1bbee18cd777",
+    "packet_sha256": "e90907f388ce17a7b12650082d02507007f30187debd7e13e8363789304d916f",
+    "inactive_approval_sha256": "2e4af8130a79d38efc366528025ca27dba7c8111a2a1a18edc2ed99d408c0989",
+    "nodes": 1084,
+    "bindings": 9881,
+    "held_nodes": 35,
+    "holds": "Full-stack33, inherited-settings child Django CLI1, archive-inside-code source-root fixture1; NOTRUN/NOTPASS, not deleted",
+    "eligibility_review": {
+      "agent_id": "624e6082-cb01-4e42-8490-4004917e4ae9",
+      "model": "gpt-5.5",
+      "reasoning_effort": "xhigh",
+      "verdict": "PASS_WITH_FOLLOWUP for1084 only; exact issuance pending",
+      "correction": "Source/tmp_ui_validation creators are exactly3 nodes, not the earlier coarse25 file-level count",
+      "scratch_creator_nodes": [
+        "project_management/tests/test_report_history_core_review_regressions.py::TestReportHistoryCoreReviewSeed::test_should_prepare_initial_seed_without_baseline_and_refuse_standalone_baseline",
+        "project_management/tests/test_report_history_core_review_regressions.py::TestReportHistoryCoreReviewSeed::test_should_prepare_with_old_policy_hash_after_later_policy_save",
+        "project_management/tests/test_report_history_validator_fix2.py::TestPreparedSeedValidationFix2::test_should_reject_existing_seed_with_context_meeting_mismatch_or_unknown_keys"
+      ]
+    },
+    "source_policy": "NEW source copy from original c481b00 archive; no prior immutable copy changed; private runtime override only",
+    "scratch_policy": "Precreated source/tmp_ui_validation is explicitly synthetic for3 named cases; all code remains read-only/hash-bound; other runner/pytest/temp scratch output-owned",
+    "environment": "Same pinned Python/private runtime/Node/minimal PATH/no dotenv/no network including loopback; Git2.53.0.windows.2 cmd and mingw64/bin binaries additionally bound",
+    "collection_gate": "Byte-equal successful SLE-v2 actor; exact execution-source collection before bodies in the same pytest.main",
+    "prior_seconds": 8710.011940100134,
+    "ceiling_seconds": 20116.454728200137,
+    "job_seconds": 2700,
+    "cleanup_seconds": 5,
+    "static_check": "Exit0/1084; native_dispatched=false",
+    "exact_review": "PENDING",
     "native_dispatched": false
   },
-  "remaining_scope": "Scripts/SLE/PM/UI/host still need exact execution/results; host runtime entries/Grafana/source-copy prerequisites remain explicit gates",
+  "remaining_scope": "Scripts/PM/UI/host and four SLE native probes still need exact execution/results or reviewed applicability; host runtime entries/Grafana/source-copy prerequisites remain explicit gates",
   "whole_release_gate_passed": false,
   "human_acceptance": false,
   "merge_performed": false
