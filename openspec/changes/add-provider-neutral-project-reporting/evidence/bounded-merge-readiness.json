@@ -35,7 +35,7 @@
       "id": "MERGE-MOUNTED",
       "fact": "v3 failed before page access;1 failure/5 not run; no current mounted success at review",
       "authority": "evidence/authoring-mounted-qualification.json supplies subsequent source-bound results",
-      "latest_result": "v5 reaches page and completes first method/three format contexts, then fails link edit;1PASS/1FAIL/4NOTRUN and emergency-empty. Independent final review confirms STOP, no UI packet qualification."
+      "latest_result": "v6/source3de6ea8 now passes all six original nodes with normal complete-empty/no-emergency Job and independent bounded signoff. This resolves the named mounted supplement, not full authoring or Release Gate."
     },
     {
       "id": "MERGE-HUMAN",

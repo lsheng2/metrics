@@ -2,7 +2,7 @@
   "schema_version": 1,
   "date": "2026-12-05",
   "corrected_v6_candidate": {
-    "status": "EXACT_READY_INACTIVE",
+    "status": "BOUNDED_SIX_NODE_TECHNICAL_PASS",
     "root": "D:\\AIGC\\m13-1205\\authoring-mounted-v6",
     "source_commit": "3de6ea8fd927553dacb5439f51153e0680b24d40",
     "packet_sha256": "b265a6cb8c1356657b093e7a87358e6744614c838e8c9681ae79b52bf2cf2f9d",
@@ -27,17 +27,52 @@
       "fixture": "Byte-equal uninstrumented v5; no link_state_probe.py",
       "controller": "Byte-equal original Job656a3ad0ae2e502085ea9659f4bbe0fc6a6629fdc7cb4cf6244586696564b5e1"
     },
-    "qualification_passed": false,
-    "native_dispatched": false,
-    "human_acceptance": false
+    "qualification_passed": true,
+    "native_dispatched": true,
+    "human_acceptance": false,
+    "result": {
+      "root_creation_pid": 7456,
+      "root_exit_code": 0,
+      "job_seconds": 92.6691021000006,
+      "normal": true,
+      "scope": "complete-empty",
+      "scope_complete": true,
+      "members": [],
+      "emergency_cleanup": null,
+      "junit_passed": 6,
+      "junit_failed": 0,
+      "junit_errors": 0,
+      "junit_skipped": 0,
+      "markers_verified": 3,
+      "screenshots_verified": 4,
+      "full_cli_seconds": 188.6511143,
+      "consumed_seconds": 7906.730740100134,
+      "remaining_seconds": 1093.269259899866,
+      "sha256": {
+        "run-once/job.json": "5741cae10e0fbbb5574de03c09527ae188f344d8048dbceac5984be9a133e5c9",
+        "run-once/junit.xml": "9064dd4e0239e85ed7278eecc7916f51ad581fbe3eeaf09ec1cf2ad7a8e0e9c5",
+        "run-once/ui-result.json": "a70a74cf56aafb49991dea1ffb75119fbfb7142caf2a7dc641a94b2d199254bc",
+        "run-once/completion-link.png": "bf23ba7d3988c37d66b872a3680c8b3fafa8966d4b46eff126bb3ad019727fa8",
+        "full-cli-debit.json": "3a44642cd934ccee27b2c3280c8cdd7eb683e75015a3585d032328b2d9b45caf"
+      },
+      "scope_limit": "Only the exact six-node mounted synthetic packet; not whole authoring, real providers, release, personal acceptance or historical incident disposition",
+      "final_review": {
+        "agent_id": "497b3fd2-856e-4a04-9c89-7df5ccdfa433",
+        "model": "gpt-5.5",
+        "reasoning_effort": "xhigh",
+        "blocking_findings": 0,
+        "verdict": "Bounded v6 six-node mounted qualification and caret repair signed off",
+        "checks": "Actual Job/JUnit/result/debit hashes,3markers/4screenshots, uninstrumented fixture/controller, preserved failed/diagnostic chain and unchanged old8state"
+      }
+    }
   },
   "latest_frontier": {
-    "candidate": "authoring-mounted-v5",
-    "status": "FAILED_STOP_LINK_CONTEXT_NEEDS_OBSERVED_STATE",
-    "consumed_seconds": 7217.575709200134,
-    "remaining_seconds": 1782.424290799866,
-    "qualified_ui_packet_passed": false,
-    "further_native_dispatch": "STOP; no v6 issued",
+    "candidate": "authoring-mounted-v6",
+    "status": "BOUNDED_SIX_NODE_TECHNICAL_PASS",
+    "consumed_seconds": 7906.730740100134,
+    "remaining_seconds": 1093.269259899866,
+    "qualified_ui_packet_passed": true,
+    "further_native_dispatch": "No repeated UI packet; full Release Gate requires a separate explicit supplemental profile/budget",
     "merge_or_cleanup_permitted": false
   },
   "status": "FAILED_STOP_NO_RETRY_CHROME_PIN_NOT_CONSUMED",

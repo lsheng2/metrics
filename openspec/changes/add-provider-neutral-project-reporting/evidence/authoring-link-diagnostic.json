@@ -185,7 +185,7 @@
     }
   },
   "caret_precondition_repair": {
-    "status": "INDEPENDENTLY_REVIEWED_PENDING_FRESH_QUALIFICATION",
+    "status": "FRESH_UNINSTRUMENTED_SIX_NODE_PASS_INDEPENDENTLY_SIGNED",
     "observed_failure_class": "The whole marked text disappears, leaving only the inserted '1' in both DOM and PM document; not merely a renderer dropping the anchor tag.",
     "confirmed_contract_gap": "Ctrl+A/link formatting retains a whole-document selection. The original test then assumed a center-click/End/Left sequence established a collapsed caret before destructive typing and Delete, without checking the target state.",
     "causality_limit": "The precise native event ordering that prevented the old sequence from establishing its intended edit range was not captured. No unique Chrome/PM bug or production mark-preservation defect is claimed.",
@@ -207,7 +207,8 @@
       "passed": 55,
       "network_attempts": 0
     },
-    "qualification_passed": false,
+    "qualification_passed": true,
+    "qualification_receipt": "authoring-mounted-qualification.json#corrected_v6_candidate",
     "review": {
       "agent_id": "497b3fd2-856e-4a04-9c89-7df5ccdfa433",
       "model": "gpt-5.5",

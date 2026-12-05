@@ -518,8 +518,12 @@ is complete-empty; full CLI174.0099271 made the subtotal7036.776745100134/9000.
 The separate corrected-interaction v5 completes code/inline-code contexts but
 fails after link editing;1PASS/1FAIL/4NOTRUN and emergency-empty again do not mean
 normal qualification. Its180.7989641 full CLI makes the current total
-7217.575709200134/9000. Browser qualification packets are stopped; a bounded
-link-state diagnostic must be planned before further execution. See the
+7217.575709200134/9000 at that stop boundary. Three later diagnostic-only runs
+preserve their original outcomes and never count as qualification.
+The corrected v6/source3de6ea8 then passes all six original mounted nodes with a
+normal complete-empty original Job, no emergency, and independent bounded signoff.
+Its full CLI188.6511143 makes the current cumulative7906.730740100134/9000.
+This is not a full Release Gate, personal acceptance or historical waiver. See the
 [current UI qualification procedure](../validation/dashboard-ai-e2e-runbook.zh.md#独立-mounted-小包失败已停).
 The [source-bound receipt](../../openspec/changes/add-provider-neutral-project-reporting/evidence/console-ownership-qualification.json)
 includes independent technical signoff and separates it from pending historical
