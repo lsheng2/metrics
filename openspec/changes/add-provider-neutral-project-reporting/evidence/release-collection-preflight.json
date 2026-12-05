@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "NONHOST_COLLECTION_EXACT_READY_INACTIVE",
+  "status": "NONHOST_COLLECTED_HOST_EXACT_READY_INACTIVE",
   "purpose": "Release Gate collection-only preflight; not an execution ledger or acceptance evidence",
   "authority": "Owner2026-12-05T23:23 unattended technical continuation; coordinator declares this bounded supplement",
   "root": "D:\\AIGC\\m13-1205\\f17-release-collection-v1",
@@ -61,5 +61,48 @@
   },
   "acceptance_tests_passed": 0,
   "release_gate_passed": false,
-  "collection_dispatched": false
+  "collection_dispatched": true,
+  "nonhost_result": {
+    "collected_nodes": 4246,
+    "skipped_modules": [],
+    "root_creation_pid": 40372,
+    "root_exit_code": 0,
+    "normal": true,
+    "scope": "complete-empty",
+    "emergency_cleanup": null,
+    "job_seconds": 22.07378420000896,
+    "network_attempts": 0,
+    "full_cli_seconds": 111.1498872,
+    "consumed_seconds": 8017.880627300135,
+    "acceptance_tests_passed": 0,
+    "counts": {
+      "bug_metrics": 252, "forecast": 49, "jira_history": 1, "jira_sync": 35,
+      "metrics": 19, "project_management": 1119, "provider_sync": 186,
+      "pull_requests": 57, "scripts": 1231, "service_lifecycle_engine": 308,
+      "tasks": 129, "ui_web": 823, "velocity": 37
+    },
+    "sha256": {
+      "debit-nonhost.json": "4553222d325ff251f94ffeecbe22f8bd6d9da5335d916e740b0d10daa9b2345d",
+      "collect-nonhost/job.json": "a3c0984d79f8d588506620c8a6d344f07104e255d153041f4edcdb3fd5dbd4f0",
+      "collect-nonhost/nodes.json": "e1166c7148b88a54c0d5eb86ffb9d9ea82b89922ff87093db0c8196a265f175e",
+      "collect-nonhost/result.json": "1bf12a46572cf90da4218b18ec7e508b0fc6d63555100ce9ff38fcd3bb58c8f9"
+    }
+  },
+  "host_candidate": {
+    "inactive_approval_sha256": "b94eb068c200427e1bac32b266e0231bc6029ac6bd5d017b59c0fe48b8a55dfc",
+    "expected_boolean_only_active_sha256": "5e036761c2938e517c47856663c2f768a54d491e784abba612aeb41e7aeb5e1d",
+    "prior_seconds": 8017.880627300135,
+    "files": 73,
+    "coordinator_check_only": "Exit0; exact73files; no native dispatch",
+    "predecessor_bindings": "Actual nonhost debit/result/Job/catalog added to approval inputs",
+    "exact_review": {
+      "agent_id": "c9298f1f-7970-499c-8192-5ca0f06d92cc",
+      "model": "gpt-5.5",
+      "reasoning_effort": "xhigh",
+      "blocking_findings": 0,
+      "actual_check_only": "Exit0;73 host files; actual predecessor8017.880627300135",
+      "scope": "Host collect-only; no test bodies/runtime profiles/acceptance"
+    },
+    "collection_dispatched": false
+  }
 }
