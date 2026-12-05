@@ -25,8 +25,11 @@ Close SHALL release capabilities, not certify normal cleanup.
 - **AND** their test-only classification retains query-only handles, checks live
   membership in the original Job before and after a stable complete snapshot, and
   rejects unknown identity, changed images/membership, excess helpers or late results;
-  final complete-empty and normal/last-close assertions remain unchanged; N6's inner
-  HostObservationScope final_resources retains its exact self/child membership
+  final complete-empty and normal/last-close assertions remain unchanged
+- **AND** N5/N6 inner HostObservationScope retains its raw actual membership and
+  admits only every required role plus at most one exact pinned helper through
+  same-handle live classification; N6 proof binds to the real final_resources
+  snapshot and deadline, never a filtered or reconstructed empty observation
 
 #### Scenario: Creator and actor are the same direct interpreter
 - **GIVEN** identical creator and actor identity sets with identical bound image descriptors
@@ -92,12 +95,12 @@ be witnessed without an observer retaining another handle to the same inner Job.
 - **THEN** both members disappear before verifier recovery, not because the verifier
   closed, aborted or retained the inner Job
 
-The pending N1-N4 file is nonexecuting in proposal checks. N5/N6 map to
-host-owned-exit and run only as NOTRUN nodes in the separate host pytest process;
-the native manifest consumes both processes' JUnit. Collection grants no budget.
-P2 remains at most6 probes, each20s+5s cleanup, total3min; P3 remains host59<=600s
-and deduplicated reporting49/embedding15<=2700s, cumulative native+cleanup<=60min,
-no retries-to-green. Frozen entry/SUMMARY manifests remain unchanged.
+N1-N4 and host N5/N6 execute only through separately approved source-bound native
+packets, in their distinct pytest processes. Proposal-only checks exclude them;
+collection grants no native authority or budget. The native manifest consumes
+exact JUnit with explicit fresh/carried provenance. The sole tasks ledger records
+bounded cumulative grants and corrected candidates. Per-job20/600/2700s and5s
+cleanup remain unchanged; no retries-to-green. Entry/SUMMARY oracles stay frozen.
 
 ### Requirement: Console allocation does not adopt an ambient attachment
 The private Windows console adapter SHALL publish a console capability only after
@@ -188,11 +191,11 @@ new launcher layer or become production-profile entries.
   production profiles must exclude them, and pure ordering is not native admission
 
 ### Requirement: Ordinary Windows workload creation is noninteractive
-The windows-job-v1 adapter SHALL create supported console executables without
-creating or inheriting a console attachment. Only the existing one-shot
-ControlSession creation permit SHALL select participation in its owned console.
-No caller flags, fallback mode, launcher layer or descendant-console guarantee
-SHALL be introduced. Job admission, retained handles and exact stdio remain unchanged.
+The Windows adapter SHALL keep ordinary workers headless and separate from the
+creator's console; headless SHALL NOT imply unattached. Only the owned
+ControlSession permit SHALL make a worker share its console. Atomic Job admission,
+retained handles and explicit stdio SHALL remain mandatory, without caller native
+flags, implicit fallback, new launcher or descendant-console guarantees.
 
 #### Scenario: Default workload creation cannot inherit an ambient console
 - **GIVEN** ordinary public scope creation with explicit NUL/log-file stdio
@@ -201,3 +204,31 @@ SHALL be introduced. Job admission, retained handles and exact stdio remain unch
 - **AND** both paths retain the same atomic Job and exact stdio handle-list boundaries
 - **AND** actual redirector-to-actor console behavior remains a native qualification
   condition, not a conclusion from creation flags
+
+### Requirement: Console allocator intent belongs to the original creator
+LaunchSpec SHALL expose keyword-only console_role with exactly worker or allocator,
+default worker. Allocator intent SHALL require explicit non-inherited stdio and
+create an unattached Windows process through the same atomic Job-list boundary.
+It SHALL NOT grant console ownership, expose native flags, or detach/adopt an
+ambient attachment. The qualification host job SHALL request allocator intent;
+the six native jobs and nonhost SHALL remain workers with their original limits.
+
+#### Scenario: An allocator is created without an initial console association
+- **GIVEN** explicit allocator intent and NUL/log-file stdio
+- **WHEN** the original WorkloadScope launches it
+- **THEN** the Windows adapter requests0x00080408 with unchanged Job and handle-list
+  boundaries, while ordinary worker0x08080400 and session worker0x00080600 stay intact
+- **AND** invalid intent values and inherited allocator stdio refuse before creation
+- **AND** intent does not replace a later successful allocation as ownership proof
+
+#### Scenario: A console session rejects a second allocator intent
+- **GIVEN** an existing owned ControlSession and a fresh scope
+- **WHEN** allocator intent is supplied to its worker launch
+- **THEN** it refuses before lease retention or native creation
+- **AND** the fresh lease/scope can still launch a valid worker afterward
+
+#### Scenario: Qualification selects allocator intent only for the host actor
+- **GIVEN** the exact eight-job qualification packet
+- **WHEN** the controller creates each job's original LaunchSpec
+- **THEN** only host requests allocator, N1-N6/nonhost remain worker, and all exact
+  selectors, original deadlines, source bindings and failure stickiness are retained

@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-05",
+  "status": "exact_acceptance_approved_implementation_pending",
+  "base_commit": "261a5ea",
+  "direction_review_submission": "01a24391-2ddb-7311-87fc-e26eeefa16f2",
+  "exact_review": {
+    "agent_id": "01a24379-4cae-7cc2-bb98-25df01440818",
+    "submission_id": "01a243a2-3987-7551-a901-3eb4c0a78ef8",
+    "model": "gpt-5.5",
+    "reasoning_effort": "xhigh",
+    "verdict": "APPROVE exact amendment",
+    "authority": "Scoped technical Checkpoint1 under owner advance authorization; not human Checkpoint2"
+  },
+  "files": {
+    "service_lifecycle_engine/tests/test_console_creation_intent.py": "55fd4f898a698c51f3a899f52e14dc657e48e6b8c1772a78615dc8c8bd7634fa",
+    "scripts/tests/test_owned_qualification_console_role.py": "f74ca757c72dd1e1f173379b13e4b89d5e4a4205c9237a1e2403ca5c18ca3837",
+    "openspec/changes/add-provider-neutral-project-reporting/ownership-console-intent-feature-list.json": "b4d80765de4788c27fd247e94ceb900cc7e6dbb7e3aeafdbce2062db41005e8b",
+    "openspec/changes/add-provider-neutral-project-reporting/specs/owned-workload-capabilities/spec.md": "9035c67ea3d597a30f079cd5b1b48d3b825c504827a126b83a25aa2adfb67797",
+    "openspec/changes/add-provider-neutral-project-reporting/console-creation-intent.md": "95d8258fbedce46210a04df826ef95a1db587200de9325b3c6dcd4d1abdd7245"
+  },
+  "contract": {
+    "public_field": "keyword-only LaunchSpec.console_role: Literal[worker, allocator] = worker",
+    "allocator_stdio": "No inherited stdin/stdout/stderr",
+    "private_flags": {"worker": "0x08080400", "session_worker": "0x00080600", "allocator": "0x00080408"},
+    "session_conflict": "Reject allocator before lease/native creation and preserve fresh-scope usability",
+    "ownership": "Intent grants no ownership; ControlSession.open still requires successful new allocation without detach/adopt fallback",
+    "qualifier": "Only existing host job selects allocator; real Job runner, schema2, eight-job order and original deadlines stay unchanged"
+  },
+  "acceptance": {
+    "features": ["OWN-CONSOLE-ROLE", "OWN-QUAL-CONSOLE-ROLE"],
+    "cases": 14,
+    "pending_xml": ".tmp/console-intent-20261205/contract-freeze-pending.xml",
+    "observed": "14 xfailed, exact selectors matched; not acceptance",
+    "allowed_after_approval": "Remove only the xfail marker of the feature that becomes green; no assertion changes"
+  },
+  "budget_decision": {
+    "authority": "Owner advance technical authorization after4d744f6, recorded as OWN.CONSOLE.INTENT before execution",
+    "prior_seconds": 3531.8064398001334,
+    "new_cumulative_seconds": 9000,
+    "supplement_seconds": 1800,
+    "declared_nine_job_and_cleanup_seconds": 3485,
+    "original_job_ceilings": [20, 600, 2700],
+    "cleanup_seconds": 5,
+    "binding": "One constant in new qualifier source; required source hashing, no schema or manager, no previous-spend reset"
+  },
+  "qualification": "One separate corrected-role probe with unchanged payload, then fresh N1-N6 and separate host67/nonhost64; old carry cannot qualify changed shared creation code",
+  "existing_oracles": "Worker/session/allocation-only/N5/N6 and business assertions remain unchanged",
+  "snapshot_note": "The design file is the preserved preapproval proposal; this freeze receipt and tasks.md record its approval",
+  "not_approved_by_this_acceptance_freeze": ["native execution", "human acceptance", "historical-risk waiver", "publication"]
+}

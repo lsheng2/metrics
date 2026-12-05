@@ -433,7 +433,7 @@ exit3 and fresh child survival after host exit remain separate required witnesse
 The amendment document is the preserved pre-application proposal; the freeze
 receipt records its approval. Neither approval nor pure tests qualify N5/N6.
 
-The owner-approved cumulative ceiling is now7200 seconds, retaining all earlier
+The previously approved cumulative ceiling was7200 seconds, retaining all earlier
 full-CLI debit without a midnight reset. New packets hash-bind this policy through
 the existing qualifier source. Before dispatch, the entire original20/600/2700
 second job ceiling plus5 seconds of cleanup must fit; insufficient balance
@@ -460,6 +460,15 @@ allocation this attempt actually created. Run it only through separately frozen
 creator-owned Job inputs, never directly in an operator's existing console.
 Its receipt always says `qualification_passed=false`; source-bound facts can
 inform the next narrowly approved contract correction, not silently authorize it.
+The separately reviewed same-creation probe has now observed a complete current
+console process list containing only the actor before application imports,
+despite window0 and redirected stdio; `AllocConsole` then refused with error5.
+Thus the selected ordinary headless launch does not meet the later allocator's
+unattached-process precondition. The [narrow creator-intent contract](../../openspec/changes/add-provider-neutral-project-reporting/console-creation-intent.md)
+adds a declared allocator role at creation, not an ambient-console workaround.
+It is awaiting exact acceptance freeze/implementation. A bounded9000 cumulative
+grant retains3531.8064398001334 prior debit and must be bound into the new qualifier
+before corrected-role proof, fresh six probes and joined qualification.
 
 See [environment and validation](reporting-delivery.md#environment) and the
 [ownership delta](../../openspec/changes/add-provider-neutral-project-reporting/specs/owned-workload-capabilities/spec.md)

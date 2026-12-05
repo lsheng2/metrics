@@ -967,3 +967,9 @@ Moved verbatim; current selection is the already frozen67-node host packet.
 Moved verbatim; the new owner advance authorization does not rewrite this grant.
 
 - OWN.N5.IDENTITY.APPROVE (owner, 2026-12-04 after90023b8): approve one original-host-Job live identity capture and supplemental3600s, cumulative7200s, retaining prior2963.8589218001334 with fullCLI charged once. Native20s/host600s/nonhost2700s/cleanup5s stay unchanged. Collector pure checks, exact frozen inputs and independent readiness precede one diagnostic dispatch; N5/N6 precede joined lanes. No blanket oracle amendment, old-PID investigation, helper filtering, blind retry, publication/restart, historical-risk waiver or human acceptance.
+
+## Previous Cumulative Policy (2026-12-05)
+
+Moved verbatim; the new bounded9000 decision retains all prior debit and limits.
+
+- OWN.PACKET.BUDGET (delegated implementation of owner grant, 2026-12-05): keep the cumulative ceiling in the existing frozen qualifier source, now one7200 constant; no new schema, manager or reset path. Required controller-source hashing binds this policy in each new packet; old copied controllers remain unchanged. Require the entire original job ceiling plus5s cleanup to fit before creation, never clip a job. Preserve all20/600/2700 limits and failure/inflight rules. Rebase only the exhausted-budget pure fixture3596->7196; its refusal/no-dispatch assertions stay unchanged.

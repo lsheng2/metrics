@@ -1,0 +1,35 @@
+{
+  "change": "add-provider-neutral-project-reporting",
+  "features": [
+    {
+      "id": "OWN-CONSOLE-ROLE",
+      "behavior": "Explicit creator console intent preserves ordinary/session workers, creates an unattached allocator with original Job and stdio authority, and never grants allocation ownership or consumes a conflicting lease.",
+      "spec": "openspec/changes/add-provider-neutral-project-reporting/specs/owned-workload-capabilities/spec.md",
+      "scenario": "An allocator is created without an initial console association",
+      "acceptance_tests": [
+        "service_lifecycle_engine/tests/test_console_creation_intent.py::test_allocator_uses_unattached_creation_without_losing_job_or_stdio_authority",
+        "service_lifecycle_engine/tests/test_console_creation_intent.py::test_invalid_console_intent_refuses_without_native_creation[None]",
+        "service_lifecycle_engine/tests/test_console_creation_intent.py::test_invalid_console_intent_refuses_without_native_creation[False]",
+        "service_lifecycle_engine/tests/test_console_creation_intent.py::test_invalid_console_intent_refuses_without_native_creation[True]",
+        "service_lifecycle_engine/tests/test_console_creation_intent.py::test_invalid_console_intent_refuses_without_native_creation[allocator]",
+        "service_lifecycle_engine/tests/test_console_creation_intent.py::test_invalid_console_intent_refuses_without_native_creation[ALLOCATOR]",
+        "service_lifecycle_engine/tests/test_console_creation_intent.py::test_invalid_console_intent_refuses_without_native_creation[detached]",
+        "service_lifecycle_engine/tests/test_console_creation_intent.py::test_allocator_inherited_stdio_refuses_before_creation[stdin]",
+        "service_lifecycle_engine/tests/test_console_creation_intent.py::test_allocator_inherited_stdio_refuses_before_creation[stdout]",
+        "service_lifecycle_engine/tests/test_console_creation_intent.py::test_allocator_inherited_stdio_refuses_before_creation[stderr]",
+        "service_lifecycle_engine/tests/test_console_creation_intent.py::test_allocator_intent_cannot_change_a_later_default_worker",
+        "service_lifecycle_engine/tests/test_console_creation_intent.py::test_session_rejects_allocator_before_consuming_lease_or_native_creation",
+        "service_lifecycle_engine/tests/test_console_creation_intent.py::test_allocator_native_admission_failure_keeps_original_error_and_no_root"
+      ]
+    },
+    {
+      "id": "OWN-QUAL-CONSOLE-ROLE",
+      "behavior": "The existing eight-job controller selects allocator only for host, preserving worker roles, original job deadlines and explicit stdio for every other job.",
+      "spec": "openspec/changes/add-provider-neutral-project-reporting/specs/owned-workload-capabilities/spec.md",
+      "scenario": "Qualification selects allocator intent only for the host actor",
+      "acceptance_tests": [
+        "scripts/tests/test_owned_qualification_console_role.py::test_only_host_actor_requests_allocator_and_all_original_deadlines_are_retained"
+      ]
+    }
+  ]
+}

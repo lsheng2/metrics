@@ -1,10 +1,11 @@
 {
   "schema_version": 1,
   "date": "2026-12-05",
-  "status": "exact_readiness_PASS_scoped_activation_approved_not_executed",
+  "status": "conclusive_same_creation_console_precondition_diagnostic_not_qualification",
   "source_commit": "9b6751fdf5b427f824b6181dd8fe781b7934da5d",
   "root": "D:/AIGC/m13-1205/own-console-entry-v1",
   "inactive_approval_sha256": "bf265f9e6e177fed19ac3b65d98c6eb74f1622caa778e18f4fafde2a8530b69e",
+  "activated_approval_sha256": "099488839cfd0502505e4db4a37962450f0c258be949d2365adcdd91c652db4d",
   "payload_sha256": "7362c7f00e5942d647bdc27a229f36d169ae85a31c4dea3f26e828e416194f97",
   "driver_sha256": "1ba04f9845f2ec6703f1185d2293128c5561aa5c57d7da73cb79ed9037c1b8b9",
   "wrapper_sha256": "459cd8c78b0182dd30015c71ec48fd9e34e0cbd17db3b0251bc0130484e12535",
@@ -43,11 +44,33 @@
     "strict_openspec_and_whitespace": "PASS"
   },
   "qualification_passed": false,
+  "result": {
+    "pid": 48636,
+    "pid_matches_original_creation": true,
+    "before_and_after_console_processes": [48636],
+    "process_list_complete": true,
+    "window": 0,
+    "stdio_file_types": [2, 1, 1],
+    "stdio_console_modes": "all refused with error6",
+    "allocation": {"succeeded": false, "last_error": 5},
+    "released": null,
+    "job": "normal exit0; complete-empty; no emergency cleanup/errors",
+    "full_cli_seconds": 97.7117006,
+    "consumed_seconds": 3531.8064398001334,
+    "conclusion": "The selected ordinary headless launch is already console-associated before apps/pytest. It cannot satisfy the later allocation-only ControlSession precondition. This fresh reproduction does not reconstruct historic actor51492.",
+    "old_failed_state_sha256_unchanged": true
+  },
+  "result_artifacts": {
+    "run-once/console-state.json": "483e78ebbf299752e237a418d1c08cd6cd0ed40ad495dd5e5815974c0950f560",
+    "run-once/job.json": "6d8e4d25431ee96115d3858a396abdaf8a2edce8bbee56c4a67867ec2b317ae3",
+    "run-once/diagnostic.json": "9585c24a786fec597fb5b88fddb8eefe51ab92ff5a67b7dd1c19a605e38723ea",
+    "full-cli-debit.json": "52d74c2c4be1fad793f75432db7ed73641d3ca9fabb75d5b7940f3c8c89a0152"
+  },
   "limitations": [
     "A new observation cannot reconstruct historical actor51492",
     "No production or frozen oracle amendment is applied by the probe",
     "No AttachConsole, ambient detach/adoption, global PID scan or termination-by-PID",
     "FreeConsole occurs only for this probe's successful allocation",
-    "Independent readiness passed; exact rehash and boolean-only activation still precede dispatch"
+    "One diagnostic consumed; do not reuse its directory or reclassify it as qualification"
   ]
 }
