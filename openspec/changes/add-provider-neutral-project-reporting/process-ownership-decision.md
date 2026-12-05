@@ -434,12 +434,36 @@ per-object termination outcomes or shared-host effects. The 29684 incident and
 failure-time parent chain also remain unresolved. No present PID lookup is
 authorized by this card.
 
-Their disposition remains a separate shared-host/release-owner decision:
-authorized historical investigation, or explicit acceptance of the specifically
-unknown facts and residual risk. The earlier four-Git-event decision does not
-cover these incidents. This proposal does not request or assume that waiver.
-Human acceptance, push/publication, real-data migration and archive remain
-separate. New technical PASS would not itself close those gates.
+Their disposition is separate from technical qualification. The owner's
+2026-12-05T17:24:21+08:00 response accepted the seven-item recommendations below.
+This accepts the scoped disposition, not new facts about the old events.
+The first recommendation included a shared-host-owner impact check; its result
+has not been supplied and cannot be inferred from agreement to proceed.
+Human Checkpoint2, push/publication, real-data migration and archive remain
+separate. New technical PASS does not itself close those gates.
+
+### Owner-accepted historical disposition, 2026-12-05
+
+This is a dated decision record, not another execution ledger.
+Current completion remains in `tasks.md`; all original receipts stay unchanged.
+The owner said: "接受你的建议，请继续" after the seven-item account at17:09.
+
+| Item | Established facts and retained uncertainty | Accepted disposition and remaining condition |
+| --- | --- | --- |
+| H1: original eight objects | Old reporting had49 passing assertions/root0, but the scanner entered termination handling for PIDs80192/61196/77352/69912/89152/88308/87164/87256. Images, original chains, discovery times and per-object action outcomes are incomplete; ownership and shared-host impact remain unknown. | First have the shared-host owner check retained interruption/incident/feedback records. If damage is linked, investigate as an incident; otherwise accept irrecoverable uncertainty for bounded technical closure. The check result is still pending, not "no impact". |
+| H2: PID29684 | safe-host42 passed; recorded conhost identity query raised PermissionError. cleanup_actions was empty; later PID absence does not explain the earlier error. | Accept the missing historical exit proof and unknown cause. Preserve failed qualification; no old-PID lookup, retry or claim of harmless race/no residue. |
+| H3: SrTasks/parent chain | v3-reporting stopped near938s on candidate32780/parent86152 query WinError5. PID reuse has recorded evidence, but the failure-time parent incarnation is missing. New SrTasks identity was not registered or terminated; two registered identities were confirmed terminated. | Accept unrecoverable failure-time chain uncertainty. Empty remaining means registered-set only, never global absence. Preserve the interrupted run; do not repair/reuse the old global scanner. |
+| H4: Git A1-A4 | A1 cancel settlement, A2 fourth adoption prepare and A4 unknown-attempt guard lack distinct timeout/stdin/join attribution. A3 is pre-dispatch budget exhaustion with unknown time consumer. | Retain the earlier conditional owner acceptance. Link current selected qualification, negative guards and independent signoff as its technical prerequisites; do not relabel old causes or extend business deadlines. |
+| H5: CPython frame reader | The recorded timer/frame-reader failure path and bounded3.13.10 defense are established; the original natural frame-lifetime mechanism is not uniquely attributed. | Keep natural-race RCA as a separate nonblocking follow-up. No ordinary asynchronous frame scan, dangerous replay or universal native-crash safety claim. |
+| H6: B3 review execution boundary | Review expanded exact selectors and ran two unauthorized native cases. JUnit97.158s is not full CLI cost; fallback execution and complete-family cleanup were not captured. | Accept the recorded uncertainty as a distinct execution-discipline disposition, not a compliant qualification result or proof of no impact. Keep quarantined evidence, existing cumulative debit, exact selectors and read-only reviewers. |
+| H7: subsequent failed qualification packets | N1-N6/profile/handshake/member assumptions and old host AllocConsole failures retain their own diagnostics, corrections and missing historical facts. | Retain all failed packets and approved corrections; no reset, retry-to-green or retroactive PASS. Emergency cleanup never becomes normal exit. |
+
+The new packet's137 fresh cases, eight normal-empty original Jobs and independent
+technical signoff are prospective evidence for sourceb1b60f7 only.
+They do not supply the missing H1-H7 historical facts. Acceptance of H2-H7 is
+not a statement that the old shared machine was unaffected.
+No general permission to access privileged logs, scan current processes,
+contact third parties or perform remediation is granted by this disposition.
 
 ## Design sources (not native qualification)
 

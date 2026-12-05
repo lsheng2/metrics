@@ -432,7 +432,21 @@
     "boundary": "OWN.E accepted; OWN.F technical signoff child PASS but parent stays open for historical disposition and human Checkpoint2"
   },
   "historical_incident_disposition": {
-    "status": "OWNER_DECISION_PENDING",
+    "status": "OWNER_RECOMMENDATIONS_ACCEPTED_H1_IMPACT_CHECK_PENDING",
+    "owner_response_at": "2026-12-05T17:24:21.003+08:00",
+    "owner_response": "接受你的建议，请继续",
+    "decision_record": "../process-ownership-decision.md#owner-accepted-historical-disposition-2026-12-05",
+    "items": {
+      "H1_original_eight_objects": "Conditional disposition accepted; shared-host-owner retained-record impact check result not supplied",
+      "H2_PID29684": "Residual historical exit-proof uncertainty accepted; old failure retained",
+      "H3_SrTasks_parent_chain": "Residual failure-time chain uncertainty accepted; no global-absence claim",
+      "H4_Git_A1_A4": "Prior conditional acceptance retained; selected qualification/negative guards/independent signoff linked",
+      "H5_CPython": "Verified bounded defense retained; natural-race RCA nonblocking and separate",
+      "H6_B3_execution_boundary": "Distinct discipline/evidence-gap disposition accepted; result quarantined and existing debit retained",
+      "H7_failed_packets": "Original failures retained; no retries or retrospective PASS"
+    },
+    "impact_check_performed": false,
+    "absence_of_historical_impact_proved": false,
     "unresolved": [
       "Original eight objects' ownership, termination outcomes and shared-host effects",
       "PID29684 incident",
