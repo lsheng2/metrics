@@ -1,12 +1,101 @@
 # Dashboard AI 发布联调 Runbook
 
+## 2026-12-05 限定所有权验收
+
+本节是当前 Windows ownership/qualification 子 topic 的人工验收入口，不是第二份执行清单。
+唯一状态以 [reporting tasks](../../openspec/changes/add-provider-neutral-project-reporting/tasks.md) 为准。
+已完成的技术签合为 `6814ea7`，被资格覆盖的产品源码为 `b1b60f7`；
+后续文档提交不会把运行中的其他环境变成这个候选。
+用户同意推进建议，但尚未签署下列两项确认，也没有被记录为亲自执行了 E2E。
+
+### A. 推荐本次执行：只读证据验收
+
+这条路径不启动服务、不调用 provider/model、不重新运行已消耗的八步 packet。
+它验收的是已执行技术资格的范围和证据，不冒充用户 UI E2E。
+
+1. 打开 [资格回执](../../openspec/changes/add-provider-neutral-project-reporting/evidence/console-ownership-qualification.json)。
+   确认 `source_commit=b1b60f7`，packet SHA256 为
+   `80be07d334024671393d85e1a3f2cc98c85cc8f42fe6668368003cbc37b3a540`。
+2. 核对八步：N1–N6 各1例、host67、nonhost64，共137例；每步 failures/errors/skipped 均为0，
+   原始 Job 均 `normal=true`、`scope=complete-empty`、`scope_complete=true`、exit code0、无 emergency。
+   主回执列出了原始 `job.json`、`junit.xml`、`qualification.json` 和 full-CLI 回执的 hash。
+3. 在本地原始目录 `D:\AIGC\m13-1205\own-console-role-v2\qualification` 只读查看相应文件；
+   host 的 `stdout.log` 应只有一个 `owned_control_session_ready` 事件，
+   `actor_pid=37212` 与 host `job.json` 的 `creation_pid=37212` 一致。
+4. 核对最终 `state.json`：`next_index=8`、`failed=false`、`inflight=null`；
+   consumed 为 `6437.963230600134`，累计上限9000。剩余预算不是新运行授权。
+5. 核对16份 manifest 的 `exit_code=0` 和独立技术签合 `BOUNDED_TECHNICAL_PASS`。
+   其中 AIB44/44 是经依赖审计的未变叶子沿用，不是本次重新执行，也不证明整个 AIB 或旧 supervisor 正确。
+6. 阅读历史事件说明并分别作出下方两项签核。文件缺失、hash不符或范围不一致时停止签核；
+   不删除 marker、不改 state、不重新启动旧 packet 来掩盖差异。
+
+可以用以下只读命令核对 packet 与最终状态，不会启动应用：
+
+```powershell
+$root = 'D:\AIGC\m13-1205\own-console-role-v2'
+Get-FileHash -Algorithm SHA256 -LiteralPath "$root\packet.json", "$root\qualification\state.json"
+Get-Content -LiteralPath "$root\qualification\state.json"
+```
+
+最终 state SHA256：
+`0d7b98b70c45ebee77f7f191720e1f3682b4b995277f8a579ab5740da14a0ace`。
+
+### B. 可选：亲自操作业务 E2E
+
+**尚未为本轮准备或启动可供人工试用的实例，暂无可交付 URL。**
+以下是操作顺序，不是已执行结果，也不是启动真实环境的命令。
+本轮所有权验收不要求用业务 UI 重新证明 kernel Job/console 归属；若选择此路径，
+它是另一个有界人工验证包，必须先满足实例准入，不能复用下面历史 dev11 的授权。
+
+执行前 coordinator 必须交付：被选定的源码/解释器/runtime/profile 身份，
+新隔离数据库与 archive、本次独占 loopback URL、受控测试账号与 synthetic 数据，
+启动/停止所有者、原始 Job 回执位置、运行预算和清理方式，并验证实例响应正常。
+不得使用现有8017、修改已冻结资格副本、共享解释器或真实数据库。
+若准备过程需要新的入口/profile 资格，应先完成 exact readiness；不能把资格 profile 直接当生产 profile。
+真实 provider/model、Grafana、服务重启及真实数据操作都需另行明确授权。
+未经真实 provider/model 授权时，只能记录为 synthetic UI E2E，不是 live acceptance。
+
+| 步骤 | 用户操作 | 通过条件 |
+| --- | --- | --- |
+| 1 | 打开 coordinator 提供的隔离 URL，选择指定测试项目/阶段 | 页面能正常加载，项目与数据范围符合交付卡，不是生产或旧候选 |
+| 2 | 对固定测试范围执行一次阶段报告，等待结束 | 只有一个业务运行；来源完整，摘要 accepted，页面 draft_ready；失败/unknown 不自动当成功 |
+| 3 | 添加可辨认的人工备注，Save，刷新并重开 | 人工内容与保存修订保留，无意外重复修订；需要首次 Save 才出现 AI targets 时按正常流程处理 |
+| 4 | 选定 Summary 字段生成候选，检查内容，再 Apply 和 Save | 候选生成前后可区分；Apply 只改本地脏内容，Save 才持久化，未选择内容不被悄悄替换 |
+| 5 | 显式选择精确保存修订进行本地 Finalize，下载并重开 | 定稿对应指定修订；下载原文件与该修订 HTML hash 一致，备注和来源仍在；不得向远端发布 |
+| 6 | 由 coordinator 对本次隔离实例执行一次正常停止 | 原始 root exit0、Job complete-empty、normal=true、无 emergency；以持有的能力回执判断，不扫描或重开历史PID |
+| 7 | 仅在另外批准“重启本次隔离实例”后重开并复查 | 保存/定稿内容与 hash 不变，单纯读取没有新增模型运行；未授权时记录 NOT RUN，不伪造通过 |
+
+任一步失败：记录步骤、时间、原始错误和私有证据路径，停止后续步骤，由 coordinator 做本次资源的安全收尾。
+不要反复点击到成功，不延长原业务 deadline，不把强制清理当正常退出。
+用户记录自己的实际操作结果；自动化回执不代签人工步骤。
+Workbench/Grafana、真实多日增量、性能指标和其他 provider 不属于这份最小清单；
+需要时按后文更大业务流程单独确定范围，不能因此扩大本轮关闭条件。
+
+### 两项待用户签署的确认
+
+下面仅为建议文本，**不是已发生的签名**。可以分别接受、拒绝或要求调查。
+
+**历史处置：**
+“我接受原8对象的归属、逐对象终止结果及共享主机影响，PID29684事件，以及失败时 parent-chain
+仍无法还原的残余风险，作为本轮限定技术整改的历史处置。不将其表述为无影响、清理正确或根因已证实；
+保留全部失败证据，本次不追加历史调查。”
+
+**Checkpoint2：**
+“我已完成上述A只读证据核对，接受源码 b1b60f7、packet80be07d3 对应的 Windows
+ownership/qualification 限定技术交付。验收方式为证据审阅，不声称亲自完成业务E2E；
+如另做B，则另附实际步骤及结果。此确认不关闭 reporting/F17/AIB 父级，
+不授权 push、部署、真实服务重启、真实数据操作或整份 OpenSpec 归档。”
+
+用户完成确认后，coordinator 才记录原话、时间和准确范围，并更新唯一台账的对应人工门禁。
+若用户只接受其中一项，另一项保持未完成；不能根据“继续执行”补签。
+
 ## 状态与边界
 
 本 runbook 描述 MDB-2 当前发布链路：Dashboard 进程内 runtime tools、runtime approval、Grafana import、`AiChartPublication` 历史，以及 Workbench 只读历史查看。
 
 旧外部伴随服务、旧 HTTP business API、旧 Grafana CLI precondition、旧 proof id、旧 demo approval prefix、旧 demo publish endpoint 和旧 host-action 消息协议都不是当前操作说明。历史案例若提到这些术语，只能作为旧证据阅读。
 
-Windows 入口已统一到进程内 `serve` 和 SLE 所有权管理。当前候选为 dev11，
+Windows 入口已统一到进程内 `serve` 和 SLE 所有权管理。以下真实链路历史回执的候选为 dev11，
 解释器与安装身份以 [当前验证指南](../development/reporting-delivery.md) 为准。
 [功能回执](../../openspec/changes/embed-ai-base-runtime-in-process/evidence/windows-functional-acceptance-dev10.json)
 记录 3332 项、114/114 证据键通过；
@@ -27,12 +116,12 @@ Workbench 和服务端 workflow form，不再要求已退役的业务 API。
 
 自动回归使用新的 D 盘隔离数据和 synthetic provider/model，不接触现有 8017 或生产数据。
 真实 provider/model 端到端执行已有上述限定回执；合成回归仍不能替代它。
-2026-11-28 已授权按[真实链路验收计划](../../openspec/changes/embed-ai-base-runtime-in-process/windows-live-acceptance.md)
-执行限定只读 Jira、已配置的真实模型和新的本地隔离实例。
+2026-11-28 曾授权按[真实链路验收计划](../../openspec/changes/embed-ai-base-runtime-in-process/windows-live-acceptance.md)
+执行限定只读 Jira、已配置的真实模型和新的本地隔离实例；该历史授权不自动批准本轮再次执行。
 真实凭据只在进程内使用，业务证据不进入 Git；不做 provider 写入、force refresh、调度或
 外部发布。涉及 Grafana 时仅使用明确隔离的本地目标；其他来源或部署不能继承本次 PASS。
 
-## 本轮已验证
+## 2026-11-28 真实链路已验证（历史）
 
 - 真实来源完整采集后，`metrics.project_summary@3` 输出通过 schema、证据和业务校验，页面为 `draft_ready`。
 - 人工备注保存为修订 2；真实 `metrics.report_authoring@1` 候选经 Apply、Save 后成为修订 3，保留 `ai_assisted` 来源。
@@ -46,7 +135,7 @@ Workbench 和服务端 workflow form，不再要求已退役的业务 API。
 Finalize 约 12.7 秒。这些是单次观察，不是 P95、可靠性统计或完整性能认证。
 截图工具未取得 bitmap；DOM、非空画布像素、实际 Grafana 查询和原生下载分别留有证据。
 
-## 人工试用顺序
+## 较大业务范围的人工试用顺序（需独立实例准入与授权）
 
 1. 使用当前候选和明确隔离的数据库、archive、端口。完成模型 CA、来源 profile 与凭据配置后启动；新增 profile 后重启以重新加载 registry。
 2. 执行阶段报告，先确认来源完整、摘要 `accepted`、页面 `draft_ready`。`partial` 或 `ANALYSIS_INPUT_LIMIT` 不能当作通过，也不能截断记录或伪造完整性。
@@ -103,7 +192,9 @@ Workbench 稳定选择器：
 
 ## 隔离测试命令
 
-按 `docs/development/reporting-delivery.md` 的 no-dotenv 入口运行显式测试路径。示例从 Dashboard repo root 运行 real browser join，并使用新的临时 basetemp：
+按 `docs/development/reporting-delivery.md` 的 no-dotenv 入口运行显式测试路径。
+下面命令仅保留为历史 dev11 发布包示例，不是本轮b1b60f7 ownership packet 的可执行入口。
+已消耗的资格包不得重跑；新的测试选择、解释器、profile 与预算应先获得各自准入。
 
 ```powershell
 $reportingPython = 'D:\AIGC\d11-1128\venv\Scripts\python.exe'

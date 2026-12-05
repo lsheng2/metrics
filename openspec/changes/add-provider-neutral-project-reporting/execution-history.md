@@ -5,6 +5,16 @@ This file preserves historical evidence and decisions, not current task status.
 Use [tasks.md](tasks.md) for the current frontier, checkbox ledger and approved execution order.
 Old pauses, paths, versions and pending statements below must be interpreted at their recorded time.
 
+## Completed Fresh Eight-Job Decisions
+
+Moved verbatim from tasks.md on 2026-12-05 after technical signoff6814ea7.
+All execution grants below are consumed; current state and human gates remain in tasks.md.
+
+- OWN.FRESH8.NONHOST (delegated, 2026-12-05; independent exact25b1adca P0-P3 zero): inactive approvalfa2163b3 binds state61febc1e/index7, fullCLI-host4f1bfde3 and packet80be07d3; authorize byte-preserving boolean flip tobf804140 and one nonhost64 process/no ai_host nodes,2700s+5s. Prior4578.065814900134/9000 leaves4421.934185099866; fullCLI once, first unexpected failure stops. Original host normal-empty/67JUnit/actualactor37212 and seven-step debit chain checked; no other native allowance/history waiver/human acceptance/publication.
+- OWN.FRESH8.HOST (delegated, 2026-12-05; independent exactf467272f P0-P3 zero): inactive approvalf94a5dd1 binds statea8706bcd/index6, fullCLI-N6b8d7ab8d and packet80be07d3; authorize byte-preserving boolean flip to0c2cbbda and one host67 run,57 ordinary before10 console,600s+5s. Prior4233.802169400134/9000 leaves4766.197830599866; fullCLI once, first unexpected failure stops, no nonhost permission. Six fresh native Jobs/JUnit and debit chain independently checked; old incidents/human gates unchanged.
+- OWN.FRESH8.DISPATCH (delegated, 2026-12-05; exact independent74de205a P0-P3 zero): approve rehash/boolean-only activation ofd1a32e5f for packet80be07d3 and N1-N6 only, prior3612.8019435001333/9000, fresh index0/no carry. Preserve sourceb1b60f7/37239 original inputs/6links/ZIP absence,20s+5s and fullCLI once. Verify each original Job/JUnit/state and durable outer receipt before successor. Host67/nonhost64 each need actual-balance gate; no old packet resume/history waiver/human acceptance/publication.
+- OWN.FRESH8.GUARDS (delegated, 2026-12-05 after88c1cd3): independent draft review blocks issuance on incomplete raw-proof verification and outer fullCLI receipt gap;8 pure RED reproduce both. Correct only unissued peripheral scripts: raw hash/semantic cross-checks, durable exclusive outer marker, prior fullCLI/hash chain, explicit unoptimized isolation and wrapper binding, exact long-lane state/budget gate. Retain sourceb1b60f7 and original runner unchanged; its direct CLI is outside this packet's authorized invocation, not hostile-same-user protection. No native dispatch before corrected issuance plus independent exact readiness.
+
 ## Completed C0.N1 Verification Receipt
 
 Moved verbatim from tasks.md on 2026-12-05 to retain its 1200-line ceiling.
