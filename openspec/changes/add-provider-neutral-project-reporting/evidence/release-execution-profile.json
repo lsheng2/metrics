@@ -504,6 +504,36 @@
       }
     }
   },
+  "pm_summary_shard": {
+    "root": "D:\\AIGC\\m13-1205\\f17-release-pm-summary-v1",
+    "source_commit": "c0962ea8f34db7e77553b08faf2e7f383aa36bd0",
+    "packet_sha256": "8fe0fd49dece7e50a93cabc8183a5e37f830de01779a3ee0575e3bb0b549f1aa",
+    "inactive_approval_sha256": "77989c8956b726d932140ef44e3a3c794235f4fb9c73bd9b07c6af4fd2bcb705",
+    "expected_boolean_only_active_sha256": "b569bf90f6fc6ddb7884d287a83d48cbf22bd6509b05dbe95818d8f1b6b618b4",
+    "nodes": 114,
+    "bindings": 17295,
+    "partition": "102 summary+12 source guards; remaining424 report and386 otherPM form disjoint complements of the old924",
+    "prior_seconds": 14352.760981900134,
+    "ceiling_seconds": 20116.454728200137,
+    "job_seconds": 2700,
+    "cleanup_seconds": 5,
+    "event_journal": {
+      "path": "run-once/test-events.jsonl",
+      "policy": "Exclusive/output-owned, flush each setup/call/teardown report; outcome and duration only; acceptance_credit=false",
+      "red_sha256": "c9ffa964ac1360f698795747585ed0376aa85507636f55f759e8b6cf6c58a21b",
+      "green_sha256": "e70e3a762c6085b4dbd338b9bc48adad4e2bf89d3e1d727485b3cb297af49ce6",
+      "pure_passed": 2,
+      "limit": "Never reconstruct or replace JUnit or normal Job acceptance from events"
+    },
+    "coordinator_check_only": "Exact inactive hash: exit0/114, closed source before import, postcheck0pyc",
+    "exact_review": {
+      "agent_id": "624e6082-cb01-4e42-8490-4004917e4ae9",
+      "mode": "Strict static PowerShell/source reads only",
+      "blocking_findings": 0,
+      "verdict": "READY only for114; partition, clean closed source, timeout predecessor, unchanged budget and diagnostic-only event hook verified"
+    },
+    "native_dispatched": false
+  },
   "pending_static_eligibility": {
     "scripts": {
       "agent_id": "7d1b9170-e042-4ba1-9b40-6d21361d3f34",
