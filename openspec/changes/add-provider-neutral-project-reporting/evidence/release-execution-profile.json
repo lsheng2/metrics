@@ -259,6 +259,11 @@
       "check_only": "Fresh exit0/304;7412 bindings, exact1:1 rename, old failure and absent attempt markers verified",
       "verdict": "READY for this packet only; not304 PASS"
     },
+    "final_signoff": {
+      "agent_id": "83207a1d-34f2-4b75-a267-3a278aa45664",
+      "blocking_findings": 0,
+      "verdict": "Raw304-node collection/JUnit/normal Job/debit independently verified; bounded PASS only, four native probes still held"
+    },
     "native_dispatched": true,
     "result": {
       "testcase_passed": 304,
@@ -289,6 +294,7 @@
     "source_commit": "c481b000886d677ed3baaa9501bd1bbee18cd777",
     "packet_sha256": "e90907f388ce17a7b12650082d02507007f30187debd7e13e8363789304d916f",
     "inactive_approval_sha256": "2e4af8130a79d38efc366528025ca27dba7c8111a2a1a18edc2ed99d408c0989",
+    "expected_boolean_only_active_sha256": "0c810940c938c43f6166320826c43ed4eb9ef79bb5fd9b8ab2b9a4130034cdfa",
     "nodes": 1084,
     "bindings": 9881,
     "held_nodes": 35,
@@ -314,7 +320,12 @@
     "job_seconds": 2700,
     "cleanup_seconds": 5,
     "static_check": "Exit0/1084; native_dispatched=false",
-    "exact_review": "PENDING",
+    "exact_review": {
+      "agent_id": "624e6082-cb01-4e42-8490-4004917e4ae9",
+      "blocking_findings": 0,
+      "check_only": "Fresh exit0/1084;9881 bindings,2456 read-only source files,35 holds, declared scratch, normal predecessor and absent attempt artifacts verified",
+      "verdict": "READY only for PM1084 via boolean activation; not full PM or release acceptance"
+    },
     "native_dispatched": false
   },
   "remaining_scope": "Scripts/PM/UI/host and four SLE native probes still need exact execution/results or reviewed applicability; host runtime entries/Grafana/source-copy prerequisites remain explicit gates",

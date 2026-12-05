@@ -80,6 +80,19 @@
       "network_attempts": 0
     },
     "native_host_run": "NOT_ADMITTED; missing direct entry profile remains a separate gate",
+    "entry_profile_diagnostic_preparation": {
+      "status": "PURE_INSTRUMENTATION_HELPER_ONLY_NO_PACKET_OR_NATIVE_RUN",
+      "design_review": "bc07617d read-only: copied collector hook must precede _read_closure; unchanged old primary only satisfies syntactic profile check, not new entry admission",
+      "helper": ".tmp/release-host-observe-20261205/instrument_collector.py",
+      "scope": "Future NEW copied collector only; original entry/production source unchanged, absolute literal output/exclusive create, no added imports and unconditional diagnostic refusal",
+      "guards": "3RED->3purePASS: capture before closure; existing output preserved; observation error never reaches closure",
+      "red_sha256": "a1483f9e32e3e9104557c4a5059810b44b16cda7fcf904b6a99a7013ae6cf38f",
+      "green_sha256": "39e5db257884f33234a36878b755bd6767f80a8bff1e9686c779ba9cb660edfb",
+      "remaining_controller_requirements": "Direct unchanged actor -I entry args; original20+5 Job must retain expected exit3 as FAILED/emergency-empty, never normal PASS; require diagnostic_observation_only output/refusal and qualification_passed=false",
+      "taint": "Instrumented collector/code hashes and generated copied-source pyc cannot become production profile truth; later original-byte restoration/static relocation/recompile plus independent issuance required",
+      "native_dispatched": false,
+      "qualification_passed": false
+    },
     "review": {
       "agent_id": "bc07617d-087b-4a99-bd35-7be1d0bddb9c",
       "model": "gpt-5.5",
