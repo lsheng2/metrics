@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-05",
+  "source_commit": "b1b60f7",
+  "root": "D:/AIGC/m13-1205/own-console-role-v2",
+  "candidate_sha256": "5423b786ef124448329ae78cf700089d52b6e84a0744819a0b27951adb91230c",
+  "packet_sha256": "80be07d334024671393d85e1a3f2cc98c85cc8f42fe6668368003cbc37b3a540",
+  "inactive_approval_sha256": "d1a32e5f6d98ae4d6485ee2710467c02e6703c18140867a1dae3cab140b91666",
+  "scripts": {
+    "issue_fresh_packet.py": "a30298d6b0eecb9371d2e885b11a8785a9aa276384e4fbfd0f5b371aea9ece3b",
+    "run_fresh_packet.py": "c31e8fc197ab121b4eacadb1de7fbb70a4ee9a6498c98cb32eac1ad3f7c1d99e",
+    "dispatch_fresh_packet.ps1": "74614a6b4350954586b0bfeae8489bed33623e4f627202b2921320b466e9e5e5"
+  },
+  "draft_review": {
+    "agent_id": "bfc589a6-9754-40b4-97a4-06cac8fba777",
+    "result": "Blocked incomplete raw-proof cross-check and outer full-CLI receipt gap",
+    "correction": "Unissued peripheral scripts only; raw proof checks, durable exclusive outer marker, prior receipt/hash chain, wrapper pins and exact long-lane gate",
+    "source_candidate_changed": false,
+    "verification": "8 behavioral RED; 10 pure guards plus29 original controller regressions PASS; PowerShell AST errors0"
+  },
+  "independent_exact_review": {
+    "agent_id": "74de205a-439e-4620-a36e-5d54b5e2c9c9",
+    "reviewer": "Architect Planner Reviewer",
+    "model": "gpt-5.5",
+    "reasoning_effort": "xhigh",
+    "mode": "read-only; no native/proof/pytest/run_next",
+    "issue_counts": {"P0": 0, "P1": 0, "P2": 0, "P3": 0},
+    "checks": [
+      "q.validate candidate37239 and packet37251 bindings",
+      "6 interpreter symlinks and target hashes; source archive and preparation identity",
+      "Original proof raw hashes, actor53512/allocation/release/normal-empty and actual fullCLI",
+      "ZIP absent; all output/dispatch/fullCLI/long-approval paths absent",
+      "Old failed state4468a8df unchanged",
+      "Outer receipt Flush(true) precedes state debit and exclusive-marker removal",
+      "Sequential fullCLI chain and raw artifact hashes gate successors",
+      "PowerShell AST errors0; recorded JUnit39/0/0"
+    ],
+    "issuance": "READY: exact inactive issuance accepted",
+    "dispatch": "Only approved=false->true followed by N1; N2-N6 require prior raw receipts/state/fullCLI chain",
+    "host_nonhost": "NOT READY; independent exact-current-balance approval required",
+    "scope_ruling": "Fixed unoptimized isolated wrapper is the authorized invocation; direct q CLI and hostile-same-user bypass are not this packet's contract",
+    "not_framework_gate": true
+  },
+  "budget": {
+    "prior_seconds": 3612.8019435001333,
+    "cumulative_seconds": 9000,
+    "job_seconds": [20, 600, 2700],
+    "cleanup_seconds": 5,
+    "accounting": "Full CLI once, replacing overlapping inner timer"
+  },
+  "native_carry": [],
+  "qualification_passed": false,
+  "human_acceptance": false,
+  "historical_incidents_closed": false
+}
