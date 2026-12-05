@@ -2,9 +2,10 @@
 
 The public capability belongs to `service_lifecycle_engine`; it composes the
 existing WorkloadScope and OwnedRoot instead of creating another process manager.
-Deterministic raw-Win32-IO checks and source-bound native N1-N6 evidence are available.
-The changed creator still requires fresh N1-N6 and joined host/nonhost gates; the overall native
-adapter/profile status remains **UNQUALIFIED**.
+Deterministic raw-Win32-IO checks, fresh N1-N6 and host67 have passed on the
+exact private `b1b60f7` candidate. Nonhost qualification and incremental final
+signoff remain open; the bounded packet is not yet complete. No production
+profile, deployment qualification or historical-risk waiver is implied.
 
 ## Startup Profile Binding
 
@@ -205,7 +206,8 @@ verifies every declared hash before and after execution, not completeness of an
 arbitrary issuer's dependency analysis. It rejects changing the manifest or
 rebinding the same packet to another output directory.
 
-The persistent state carries previous native usage into the 3600-second budget.
+The persistent state carries all previous native usage into the source-bound
+9000-second budget; older copied packets keep their historical ceilings.
 Individual ceilings remain20/600/2700 seconds with a separate five-second cleanup
 reserve. Exclusive dispatch and a durable inflight marker prevent concurrent runs
 or automatic retries after a crash. Any execution, input, JUnit or receipt failure
@@ -489,7 +491,19 @@ The proof remains `qualification_passed=false`; it establishes the creation
 precondition, not host/native qualification. Its full CLI80.9955037 seconds brings
 cumulative use to3612.8019435001333/9000. Fresh six probes and separate joined lanes
 require their own frozen packet and independent exact readiness; earlier native
-passes cannot qualify this changed shared creator.
+passes cannot qualify this changed shared creator. The newly issued packet has
+now passed fresh N1-N6 and host67. Each original Job exited normally with complete
+empty membership and no emergency cleanup. The host's actual console-ready actor
+matched its creation PID, and all67 selected tests passed. Nonhost remains a
+separate process with its own exact-state/full-job budget approval.
+
+The controller's inner success watermark alone cannot authorize a successor.
+The reviewed peripheral dispatcher retains an exclusive durable marker until
+the full-CLI receipt is flushed and the cumulative state is updated. Every next
+step checks the complete prior debit chain and hashes of raw Job/JUnit/qualification
+receipts. Missing receipts, input drift, failure or interruption stop the packet;
+do not remove markers or resume a failed packet. This is an approved invocation
+boundary, not protection against a hostile same-user bypass of the controller.
 
 See [environment and validation](reporting-delivery.md#environment) and the
 [ownership delta](../../openspec/changes/add-provider-neutral-project-reporting/specs/owned-workload-capabilities/spec.md)

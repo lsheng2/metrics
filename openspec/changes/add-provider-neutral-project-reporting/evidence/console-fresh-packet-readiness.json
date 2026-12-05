@@ -67,6 +67,22 @@
     "verdict": "Boolean-only activation then host once READY; nonhost NOT AUTHORIZED"
   },
   "qualification_passed": false,
+  "nonhost_readiness": {
+    "reviewer_agent_id": "25b1adca-0b25-426d-a6bb-aa9a6dc59f2d",
+    "model": "gpt-5.5",
+    "reasoning_effort": "xhigh",
+    "inactive_approval_sha256": "fa2163b3f36075de5f68292863e0bcb23ad8580a83cd1d1c543870b03a6b78ef",
+    "expected_active_approval_sha256": "bf80414053322edabd4c71d70912e02c7a4b83ed00285adc35b4baa141d17e13",
+    "state_sha256": "61febc1ef216b3d5c2e8b77eb7ff532db90fd358191d7d5dea4ec0534ad9c19a",
+    "prior_seconds": 4578.065814900134,
+    "remaining_seconds": 4421.934185099866,
+    "job_seconds": 2700,
+    "cleanup_seconds": 5,
+    "selection": "64 nonhost nodes; zero ai_host",
+    "checks": "q.validate once; host raw normal-empty/67JUnit/actualactor37212; seven-step fullCLI chain; unchanged scripts/links/ZIP and nonhost markers absent",
+    "issue_counts": {"P0": 0, "P1": 0, "P2": 0, "P3": 0},
+    "verdict": "Boolean-only activation then nonhost once READY; no other execution authority"
+  },
   "human_acceptance": false,
   "historical_incidents_closed": false
 }
