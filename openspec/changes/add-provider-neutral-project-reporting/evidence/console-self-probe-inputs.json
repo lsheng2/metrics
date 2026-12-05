@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-05",
+  "status": "exact_readiness_PASS_scoped_activation_approved_not_executed",
+  "source_commit": "9b6751fdf5b427f824b6181dd8fe781b7934da5d",
+  "root": "D:/AIGC/m13-1205/own-console-entry-v1",
+  "inactive_approval_sha256": "bf265f9e6e177fed19ac3b65d98c6eb74f1622caa778e18f4fafde2a8530b69e",
+  "payload_sha256": "7362c7f00e5942d647bdc27a229f36d169ae85a31c4dea3f26e828e416194f97",
+  "driver_sha256": "1ba04f9845f2ec6703f1185d2293128c5561aa5c57d7da73cb79ed9037c1b8b9",
+  "wrapper_sha256": "459cd8c78b0182dd30015c71ec48fd9e34e0cbd17db3b0251bc0130484e12535",
+  "preparer_sha256": "5936ca93f71cec83ae2521afdb5061143bc50bbe6e8c223555cf454629006308",
+  "borrowed_source": "D:/AIGC/m13-1205/own-inner-oracle-v1/source",
+  "borrowed_packet_sha256": "c73c5cf1d0b57bd77cc7b93777572994655d994fc00bfa521ca1b79a9c3ae4ce",
+  "old_failed_state_sha256": "4468a8dfdb1cebbaf0e1779f3c949cb23bba32cd99d7b08fde6d0fe80273c064",
+  "old_state_mutation": false,
+  "review": {
+    "gate": ".tmp/console-precondition-20261205/review-state.json",
+    "run_id": "9c056fbdbd1dedfd5759e0ac",
+    "agent_id": "01a24379-4cae-7cc2-bb98-25df01440818",
+    "submission_id": "01a24381-208d-78d0-8047-65dab846e415",
+    "model": "gpt-5.5",
+    "reasoning_effort": "xhigh",
+    "status": "complete; clean1/1; P0-P3=0",
+    "boundary": "Exact rehash and only boolean activation then one diagnostic; no qualification or contract change"
+  },
+  "execution": "Unchanged run_owned_job, same ordinary direct Python-I creation, new standalone payload and new run-once output; no q.run_next",
+  "budget": {
+    "prior_seconds": 3434.0947392001335,
+    "cumulative_seconds": 7200,
+    "operation_seconds": 20,
+    "cleanup_seconds": 5,
+    "accounting": "Full CLI once; no overlapping driver charge"
+  },
+  "validation": {
+    "red_cases": 7,
+    "green_cases": 18,
+    "green_xml": ".tmp/console-precondition-20261205/probe-green.xml",
+    "green_xml_sha256": "0f70fe768eaf9518e7a5afbfc7f08d81e6edd907eafbb97fd8d2c2a08aa48440",
+    "inactive_guard": "Driver and wrapper both refused before output/marker",
+    "boundary_checked": 1468,
+    "boundary_retained_baseline": 62,
+    "size_checked_at_implementation": 5,
+    "strict_openspec_and_whitespace": "PASS"
+  },
+  "qualification_passed": false,
+  "limitations": [
+    "A new observation cannot reconstruct historical actor51492",
+    "No production or frozen oracle amendment is applied by the probe",
+    "No AttachConsole, ambient detach/adoption, global PID scan or termination-by-PID",
+    "FreeConsole occurs only for this probe's successful allocation",
+    "Independent readiness passed; exact rehash and boolean-only activation still precede dispatch"
+  ]
+}
