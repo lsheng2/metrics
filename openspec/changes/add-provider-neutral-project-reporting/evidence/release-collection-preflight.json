@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "NONHOST_COLLECTED_HOST_EXACT_READY_INACTIVE",
+  "status": "BOTH_LANES_COLLECTED_ZERO_ACCEPTANCE_CREDIT",
   "purpose": "Release Gate collection-only preflight; not an execution ledger or acceptance evidence",
   "authority": "Owner2026-12-05T23:23 unattended technical continuation; coordinator declares this bounded supplement",
   "root": "D:\\AIGC\\m13-1205\\f17-release-collection-v1",
@@ -103,6 +103,25 @@
       "actual_check_only": "Exit0;73 host files; actual predecessor8017.880627300135",
       "scope": "Host collect-only; no test bodies/runtime profiles/acceptance"
     },
-    "collection_dispatched": false
+    "collection_dispatched": true,
+    "result": {
+      "collected_nodes": 555,
+      "skipped_modules": [],
+      "root_creation_pid": 3088,
+      "root_exit_code": 0,
+      "normal": true,
+      "scope": "complete-empty",
+      "emergency_cleanup": null,
+      "job_seconds": 6.897996600004262,
+      "full_cli_seconds": 98.5741009,
+      "consumed_seconds": 8116.454728200135,
+      "acceptance_tests_passed": 0,
+      "sha256": {
+        "debit-host.json": "9b55beb2443750b4c33b672cf778187474b99168ec8fd120e0c3a151f8250450",
+        "collect-host/job.json": "a39d1053a262b0ff3edb1bbff9045b889ceb22c05041e68a1c3b777019bd6094",
+        "collect-host/nodes.json": "1e967ee331ab2237505dc4b0c8e96d508abe6f8c0d56134c6d6c9e23f997b8f6",
+        "collect-host/result.json": "6676d789aad1b9dc6df6830cc666e850d8e4add14eedfd2a9acf764bb55f836b"
+      }
+    }
   }
 }

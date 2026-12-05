@@ -5,6 +5,12 @@ This file preserves historical evidence and decisions, not current task status.
 Use [tasks.md](tasks.md) for the current frontier, checkbox ledger and approved execution order.
 Old pauses, paths, versions and pending statements below must be interpreted at their recorded time.
 
+## Completed Release Collection Preflight
+
+Moved verbatim after separate nonhost4246/host555 collection Jobs completed normally with zero test bodies or acceptance credit; cumulative8116.454728200135.
+
+- RELEASE.COLLECT (coordinator-bounded plan under owner23:23 unattended technical authorization): old9000 qualification window closes at7906.730740100134 withv6signoff; no reset/rewrite. Add1800s collection-only supplement, cumulativeceiling=7906.730740100134+1800. Two separate600s+5s Jobs, explicit14-root filecatalog, existing no-dotenv runner forALLroots, external/loopback network denied, collectionnotacceptance.6 pureguards PASS. Freeze/exactreview beforeeachlane; hostapprovalbindsactualnonhostdebit/result/Job/catalog. No entry-profile issuance, realservice/data action or blanketReleasePASS.
+
 ## Completed Caret Preconditions And Mounted Supplement
 
 Moved verbatim after v6/source3de6ea8 passed all six original nodes under a normal complete-empty Job and independent final signoff; parent/human gates are separate.

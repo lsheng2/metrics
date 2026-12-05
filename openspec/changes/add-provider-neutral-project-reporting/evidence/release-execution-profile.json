@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "status": "P0_EXACT_READY_INACTIVE",
+  "authority": "Owner2026-12-05T23:23 unattended technical continuation; coordinator declares bounded execution supplement, not personal acceptance",
+  "catalog": {
+    "source": "release-collection-preflight.json",
+    "nonhost": 4246,
+    "host": 555,
+    "unique_total": 4801,
+    "collection_acceptance_credit": 0
+  },
+  "budget": {
+    "retained_prior_seconds": 8116.454728200135,
+    "execution_supplement_seconds": 12000,
+    "new_cumulative_ceiling": 20116.454728200137,
+    "rule": "Every full CLI added once; previous windows/receipts unchanged; complete-chunk admission and first unexpected failure stop; further budget only through an explicit recorded re-plan"
+  },
+  "p0": {
+    "root": "D:\\AIGC\\m13-1205\\f17-release-p0-v1",
+    "packet_sha256": "ea74fff92d124973868f06d11aacc6dc003d673524d85eee97b2c94c584feae1",
+    "inactive_approval_sha256": "712607e1383bc0ee9213579f5fd88265d8ebaf743ce92912ffaee2b77d7aa867",
+    "expected_boolean_only_active_sha256": "7ac0be5b33510b75dd83596a82d51133a647e304b1fbd371ba87783f91410234",
+    "source_root": "D:\\AIGC\\m13-1205\\f17-release-collection-v1\\source",
+    "source_commit": "c49eb36bcb314b9e55fbb2063ecd2a1ff845decf",
+    "immutable_source_reuse": "Code inputs unchanged; original isolated runner scratch ROOT redirected to this new output; pytest basetemp/cache policy also output-owned",
+    "roots": ["bug_metrics", "forecast", "jira_history", "jira_sync", "pull_requests", "tasks", "velocity"],
+    "nodes": 560,
+    "bindings": 2473,
+    "console_role": "worker",
+    "job_seconds": 600,
+    "cleanup_seconds": 5,
+    "network": "External and loopback denied; only existing internal socketpair exception",
+    "dotenv": "Disabled; synthetic settings only",
+    "other_test_bodies_admitted": false,
+    "host_profiles_issued": false,
+    "native_dispatched": false,
+    "coordinator_static_check": "Exit0;560 exact nodes; prior8116.454728200135",
+    "exact_review": {
+      "agent_id": "c9298f1f-7970-499c-8192-5ca0f06d92cc",
+      "model": "gpt-5.5",
+      "reasoning_effort": "xhigh",
+      "blocking_findings": 0,
+      "actual_check_only": "Exit0;560 unique exact nodes; network denied; output absent",
+      "verdict": "READY only for P0; other roots/full Release Gate/human acceptance not admitted"
+    },
+    "guards": {
+      "junit": ".tmp/release-tests-20261205/execution-guards.xml",
+      "sha256": "b4c2e910aaeaaeaa7f367dd514c83440bb520e2657b4b948032b62e76ee3b0a4",
+      "passed": 6,
+      "network_attempts": 0,
+      "scope": "Exact node payload/scratch redirect; static no-dispatch; original Job deadline and failure/JUnit/input-drift propagation"
+    }
+  },
+  "remaining_scope": "metrics/provider/scripts/SLE/PM/UI/host need separate exact chunk admission; host runtime entries/Grafana/Node/source-copy prerequisites remain explicit gates",
+  "whole_release_gate_passed": false,
+  "human_acceptance": false,
+  "merge_performed": false
+}
