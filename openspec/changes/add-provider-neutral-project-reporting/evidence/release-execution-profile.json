@@ -235,6 +235,32 @@
       }
     }
   },
+  "sle_v2": {
+    "root": "D:\\AIGC\\m13-1205\\f17-release-sle-v2",
+    "source_commit": "c481b000886d677ed3baaa9501bd1bbee18cd777",
+    "packet_sha256": "0d9b2cd9797f5622ca0fbd1d1d33ce211faeaf1666d79cb3bb42da7d5d7dbc68",
+    "inactive_approval_sha256": "cafb57b383abbf255dacc1a08a7a87cd90b26ade9a77b4a69b1b0a9358805c86",
+    "expected_boolean_only_active_sha256": "90d7e14cff26d9c9a190b5c0c7131d1320f108260f5c8819a42e9caf81e2e9f7",
+    "nodes": 304,
+    "bindings": 7412,
+    "selector_mapping": "One source-dependent original_entry_file parameter ID maps to foreign-original-entry; values/assertions unchanged; four native probes remain held",
+    "source_policy": "New immutable git archive; only established private runtime manifest override",
+    "collection_gate": "Same pytest invocation records actual execution-source node set and rejects missing/extra/duplicate identities before bodies",
+    "pure_collection_guards": "4RED->4PASS; release-fixture-repairs.json pins raw receipts",
+    "prior_seconds": 8606.947425300134,
+    "ceiling_seconds": 20116.454728200137,
+    "job_seconds": 600,
+    "cleanup_seconds": 5,
+    "exact_review": {
+      "agent_id": "83207a1d-34f2-4b75-a267-3a278aa45664",
+      "model": "gpt-5.5",
+      "reasoning_effort": "xhigh",
+      "blocking_findings": 0,
+      "check_only": "Fresh exit0/304;7412 bindings, exact1:1 rename, old failure and absent attempt markers verified",
+      "verdict": "READY for this packet only; not304 PASS"
+    },
+    "native_dispatched": false
+  },
   "remaining_scope": "Scripts/SLE/PM/UI/host still need exact execution/results; host runtime entries/Grafana/source-copy prerequisites remain explicit gates",
   "whole_release_gate_passed": false,
   "human_acceptance": false,
