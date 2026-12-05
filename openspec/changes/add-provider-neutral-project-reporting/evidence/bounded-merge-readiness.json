@@ -34,7 +34,8 @@
     {
       "id": "MERGE-MOUNTED",
       "fact": "v3 failed before page access;1 failure/5 not run; no current mounted success at review",
-      "authority": "evidence/authoring-mounted-qualification.json supplies subsequent source-bound results"
+      "authority": "evidence/authoring-mounted-qualification.json supplies subsequent source-bound results",
+      "latest_result": "v5 reaches page and completes first method/three format contexts, then fails link edit;1PASS/1FAIL/4NOTRUN and emergency-empty. Independent final review confirms STOP, no UI packet qualification."
     },
     {
       "id": "MERGE-HUMAN",
@@ -52,7 +53,7 @@
       "id": "MERGE-RETENTION",
       "fact": "Committed receipts reference worktree-local .tmp and external/session artifacts",
       "requirement": "Prove explicit evidence retention before removing the worktree; do not discard hash-bound inputs",
-      "targeted_inventory": "Original ownership packet plus UIv2/v3/v4 bind30 current-worktree files, including scripts, JUnit and source ZIPs; none missing and no conflicting expected hashes",
+      "targeted_inventory": "Original ownership packet plus UIv2/v3/v4/v5 bind33 current-worktree files, including scripts, JUnit and source ZIPs; none missing and no conflicting expected hashes",
       "inventory_limit": "This is not a complete ignored-file/old-packet retention audit; no archive or deletion was performed"
     }
   ],

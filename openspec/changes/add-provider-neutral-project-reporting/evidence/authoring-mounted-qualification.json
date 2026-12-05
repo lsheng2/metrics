@@ -1,6 +1,15 @@
 {
   "schema_version": 1,
   "date": "2026-12-05",
+  "latest_frontier": {
+    "candidate": "authoring-mounted-v5",
+    "status": "FAILED_STOP_LINK_CONTEXT_NEEDS_OBSERVED_STATE",
+    "consumed_seconds": 7217.575709200134,
+    "remaining_seconds": 1782.424290799866,
+    "qualified_ui_packet_passed": false,
+    "further_native_dispatch": "STOP; no v6 issued",
+    "merge_or_cleanup_permitted": false
+  },
   "status": "FAILED_STOP_NO_RETRY_CHROME_PIN_NOT_CONSUMED",
   "owner_authorization": "Confirmed2026-12-05T19:10:33+08:00: independent complete UI packet600s+5s, exact review before one dispatch, original9000 cumulative retained",
   "scope": "L3 mounted completion/page-lifecycle proof using isolated Django StaticLiveServer and Playwright Chrome; not production serve/bootstrap or whole authoring acceptance",
@@ -411,7 +420,7 @@
     "replan": "Independent narrow re-plan accepted replacing only the invalid empty-code click with existing attached-node/editor-focus/collapsed-DOM-selection contract; no force-click, timeout increase or expectation removal."
   },
   "code_focus_correction": {
-    "status": "REPLAN_ACCEPTED_TEST_ONLY_CHANGE_PENDING_NEW_BROWSER_PROOF",
+    "status": "CODE_FOCUS_OBSERVED_V5_FAILED_LINK_CONTEXT",
     "file": "ui_web/tests/test_report_completion_browser.py",
     "scope": "Only code_block interaction in test_shouldKeepMountedHeadingCodeAndLinkLookupFree",
     "red": "Original v4 native JUnit178811ee: locator resolves attached code but click times out for not-visible element",
@@ -435,7 +444,7 @@
     },
     "v5_prior_seconds": 7036.776745100134,
     "v5_candidate": {
-      "status": "STATIC_EXACT_READY_INACTIVE",
+      "status": "FAILED_STOP_LINK_CONTEXT",
       "root": "D:\\AIGC\\m13-1205\\authoring-mounted-v5",
       "source_commit": "1d59112cb48709531c0d916e217683ce7de5e47f",
       "packet_sha256": "72dbc369d7b4ec4574af89a3bb3bd3936156af0a510a3e99f2b239c2fd4deb65",
@@ -461,9 +470,48 @@
         "verdict": "STATIC_EXACT_READY_INACTIVE; actual test diff preserves assertions and all three failed UI debit/Job predecessors verified",
         "declared_budget_reserve": 1358.2232548998663
       },
-      "native_dispatched": false
+      "native_dispatched": true,
+      "result": {
+        "passed": false,
+        "active_approval_sha256": "5b17403be705005835f399434b2b179c066a93469223da143cbfa4a75385d8d6",
+        "activation": "Boolean-only; original inactive bytes preserved",
+        "creation_pid": 44688,
+        "root_exit_code": 1,
+        "job_seconds": 91.16930880000291,
+        "normal_verdict": null,
+        "emergency_cleanup": "complete-empty; cleanup_complete=true; errors=[]",
+        "junit_passed": 1,
+        "junit_failed": 1,
+        "remaining_nodes_not_run": 4,
+        "passed_node": "test_shouldKeepPageGetAndNonTriggerTextLookupFree",
+        "partial_contexts_completed": ["heading", "code_block", "inline_code"],
+        "failure": "Link initially attached, then absent after click/End/ArrowLeft/type/Delete sequence; anchor text_content wait timed out30000ms",
+        "causality": "Unknown whether interaction/selection or product mark preservation; no failed-state DOM/selection capture exists",
+        "qualification_limit": "Partial assertions/screenshots from a failed Job, not complete UI qualification or carry permission",
+        "final_independent_review": {
+          "agent_id": "d67d5b98-2de3-4139-aca4-91fabded4deb",
+          "model": "gpt-5.5",
+          "reasoning_effort": "xhigh",
+          "verdict": "FAILED_STOP confirmed; receipt hashes, prior debit and old eight-job state match",
+          "cause": "Unknown; no failed-state DOM/selection evidence",
+          "recommendation": "Stop this wave, no v6 or weakened assertion; separately plan diagnostic-only capture around link edit steps",
+          "human_or_merge_acceptance": false
+        },
+        "full_cli_seconds": 180.7989641,
+        "consumed_seconds": 7217.575709200134,
+        "remaining_seconds": 1782.424290799866,
+        "sha256": {
+          "run-once/job.json": "bd3274a3eb5800b0d2e17730497dbc9bca77c057bf956793caed979879a2c3b3",
+          "run-once/junit.xml": "358eea85ccaa2e3f03c71acf416e9ef26b96adf4f6804247763979cf6ba20e95",
+          "run-once/ui-result.json": "6682516ab2edb9f56dc466c81c69d0637f3a4061ef589175ccf52f7d3678347b",
+          "run-once/completion-code_block.png": "5c414b67caf1a772a2a531227cc5e9f0c0193bc60b032d76800a1fca9ff418fe",
+          "run-once/completion-heading.png": "3f16d387d822f9df6d498c697a536d3448d9db414c21f758c9acc31ef94537ec",
+          "run-once/completion-inline_code.png": "6483ed25d6800c265b4182630457f7603fa9888bc2ff2833910564c8d083d314",
+          "full-cli-debit.json": "3f9914a933f16d083b3924f8b77ef726e2b95c19515f77c51d12a6e5d330ebf3"
+        }
+      }
     },
-    "native_dispatched": false
+    "native_dispatched": true
   },
   "test_design_review": {
     "reviewer_agent_id": "e4bf587f-7072-4b2a-a3e3-53e59d5ffeb0",

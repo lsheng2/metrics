@@ -5,6 +5,12 @@ This file preserves historical evidence and decisions, not current task status.
 Use [tasks.md](tasks.md) for the current frontier, checkbox ledger and approved execution order.
 Old pauses, paths, versions and pending statements below must be interpreted at their recorded time.
 
+## Consumed v5 Code Focus Re-plan
+
+Moved verbatim from tasks.md after v5 completed the code context but failed the link context; independent final review confirms FAILED/STOP.
+
+- AUTHOR.CODEFOCUS.REPLAN (delegated under owner21:39; independent d67d5b98 re-plan0 blocking): v4 proves realChrome/page/firstmethod, then fails on non-visible empty-code click; no Chrome PID inferred. Replace only this test interaction with existing attached/editor-focus/collapsed-code-caret checks, preserve all positive/negative oracles.55 guards PASS; freeze/review separate v5 before one6-node600s+5s run from7036.776745100134/9000. No forceclick/timeout widening, failed-packet reuse, human waiver or merge; another unexpected failure stops for re-plan.
+
 ## Consumed v4 Profile Repair Grant
 
 Moved verbatim from tasks.md after v4 reached the page but failed its second test interaction; no successful packet or human closure.

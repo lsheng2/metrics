@@ -502,7 +502,7 @@ applicable manifest computations pass; the AIB manifest uses unchanged leaf
 evidence, not a new whole-AIB or ownership qualification. Actual accumulated
 full-CLI use at that eight-job checkpoint is6437.963230600134/9000 seconds.
 The separately approved mounted-UI packet later failed before Chrome startup and
-adds104.9630824 seconds, for a current total6542.926313000134/9000.
+adds104.9630824 seconds, for the v2 subtotal6542.926313000134/9000.
 Its emergency cleanup proved empty, not normal UI qualification; see the
 [failed UI receipt](../../openspec/changes/add-provider-neutral-project-reporting/evidence/authoring-mounted-qualification.json).
 The original eight-job state is unchanged; unused budget authorizes no new run.
@@ -514,9 +514,12 @@ First-failure stop worked; original Job emergency cleanup was complete-empty.
 Its full CLI319.840505 advanced the debit to6862.766818000134/9000.
 The corrected-profile v4 reaches Chrome/page and passes the first selected method,
 but stops on an empty-code click in the next test. Original Job emergency cleanup
-is complete-empty; full CLI174.0099271 makes the current total7036.776745100134/9000.
-The packet is still failed, not a normal qualification; a reviewed test-interaction
-correction does not reactivate it. See the
+is complete-empty; full CLI174.0099271 made the subtotal7036.776745100134/9000.
+The separate corrected-interaction v5 completes code/inline-code contexts but
+fails after link editing;1PASS/1FAIL/4NOTRUN and emergency-empty again do not mean
+normal qualification. Its180.7989641 full CLI makes the current total
+7217.575709200134/9000. Browser qualification packets are stopped; a bounded
+link-state diagnostic must be planned before further execution. See the
 [current UI qualification procedure](../validation/dashboard-ai-e2e-runbook.zh.md#独立-mounted-小包失败已停).
 The [source-bound receipt](../../openspec/changes/add-provider-neutral-project-reporting/evidence/console-ownership-qualification.json)
 includes independent technical signoff and separates it from pending historical

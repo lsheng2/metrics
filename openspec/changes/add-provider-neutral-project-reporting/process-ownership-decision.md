@@ -519,7 +519,7 @@ to make a new-source validation pass. The latest failed UI debit and complete
 emergency cleanup remain explicit, hash-bound predecessors.
 
 Original v2 source, scripts, receipts and consumed grant remain immutable.
-The latest cumulative debit is6542.926313000134/9000. Fixing code or producing a
+The pre-v3 cumulative debit was6542.926313000134/9000. Fixing code or producing a
 new inactive candidate does not reactivate that grant, waive H1 or sign Checkpoint2.
 
 The owner's21:39 continuation consumed one separate v3 grant. Its log proves
@@ -535,6 +535,15 @@ not browser security policy, the original Job or a real user profile.
 Public Chromium source explains why unknown default-directory classification
 can deny debugging. Exact installed-version attribution and actual browser
 recovery still require a new source-bound packet; the failed v3 stays stopped.
+
+v4 subsequently proves Chrome/page startup and the first method, then fails an
+empty-code click. A reviewed test-only caret condition in source1d59112 allows
+v5 to complete heading/code/inline-code contexts, but its link context loses the
+anchor after keyboard edits. v5 remains1PASS/1FAIL/4NOTRUN with emergency-empty,
+not a normal qualification. Current cumulative use is7217.575709200134/9000.
+Independent final review requires stopping packet iteration and observing
+DOM/selection around link edits in a separately bounded diagnostic before
+attributing a cause. No assertion weakening, v6, human waiver or merge follows.
 
 ## Design sources (not native qualification)
 
