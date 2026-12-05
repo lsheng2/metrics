@@ -51,10 +51,22 @@
     {
       "id": "MERGE-RETENTION",
       "fact": "Committed receipts reference worktree-local .tmp and external/session artifacts",
-      "requirement": "Prove explicit evidence retention before removing the worktree; do not discard hash-bound inputs"
+      "requirement": "Prove explicit evidence retention before removing the worktree; do not discard hash-bound inputs",
+      "targeted_inventory": "Original ownership packet plus UIv2/v3/v4 bind30 current-worktree files, including scripts, JUnit and source ZIPs; none missing and no conflicting expected hashes",
+      "inventory_limit": "This is not a complete ignored-file/old-packet retention audit; no archive or deletion was performed"
     }
   ],
   "parent_change_archive_allowed": false,
+  "safe_static_addons": {
+    "source_head": "9c62172",
+    "interpreter": "Selected isolated qualification Python; not the retained legacy .venv",
+    "grafana_artifacts": "PASS checked4",
+    "c0_evidence": "PASS nodes4 at openspec/docs/validation/c0-validation-closure-evidence.md",
+    "c1_evidence": "PASS nodes4 at openspec/docs/validation/c1-evidence-link-validation-evidence.md",
+    "initial_path_failures": "Both old docs/ evidence paths were absent; existing migrated files found and checked successfully. Gate command documentation corrected.",
+    "not_proven": "Full Local Gate, runtime/browser execution or whole Release Gate",
+    "budget_constraint": "Historical runner-lane timing in gate plan is6869.90s alone; current bounded budget cannot be silently expanded for an unplanned full release run"
+  },
   "merge_performed": false,
   "push_performed": false,
   "branch_or_worktree_deleted": false,

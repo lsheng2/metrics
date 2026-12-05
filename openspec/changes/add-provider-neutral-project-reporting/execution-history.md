@@ -5,6 +5,12 @@ This file preserves historical evidence and decisions, not current task status.
 Use [tasks.md](tasks.md) for the current frontier, checkbox ledger and approved execution order.
 Old pauses, paths, versions and pending statements below must be interpreted at their recorded time.
 
+## Consumed v4 Profile Repair Grant
+
+Moved verbatim from tasks.md after v4 reached the page but failed its second test interaction; no successful packet or human closure.
+
+- AUTHOR.PROFILE.REPAIR (delegated under owner21:39 continuation;2026-12-05): v3 failedSTOP and consumed319.840505. Coherent owned Windows profile repairs2 real known-folder REDs;55 GREEN/independent0 blocking. Freeze separate v4 and require exact source/entry/debit readiness before one new6-node600s+5s run after6862.766818000134/9000. No Chrome protection/policy bypass, user-profile adoption, old candidate edits or retries; another failure stops browser work for re-plan. H1/Checkpoint2/final Release Gate/evidence retention still block merge/cleanup.
+
 ## Consumed v3 Mounted UI Grant
 
 Moved verbatim from tasks.md after v3 failed before page access; failure and319.840505 full-CLI debit remain immutable.

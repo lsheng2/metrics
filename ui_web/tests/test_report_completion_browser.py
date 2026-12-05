@@ -57,7 +57,14 @@ class TestReportCompletionBrowser(ReportAuthoringBrowserTestCase):
                     note.locator('.ProseMirror h2').click()
                 elif kind == 'code_block':
                     toolbar.locator('[data-report-command="code-block"]').select_option('json')
-                    note.locator('.ProseMirror pre code').click()
+                    note.locator('.ProseMirror pre code').wait_for(state='attached')
+                    page.wait_for_function("""region => {
+                        const editor = region.querySelector('.ProseMirror');
+                        const code = editor?.querySelector('pre[data-language="json"] code');
+                        const selection = window.getSelection();
+                        return document.activeElement === editor && code && selection?.isCollapsed &&
+                            code.contains(selection.anchorNode) && code.contains(selection.focusNode);
+                    }""", arg=note.element_handle())
                 elif kind == 'inline_code':
                     toolbar.locator('[data-report-command="code"]').click()
                 page.keyboard.type('#ALPHA-x' if kind == 'link' else '#ALPHA-')

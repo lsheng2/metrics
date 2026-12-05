@@ -147,7 +147,12 @@ JUnit最终只有首个testcase且带4个failure；其余5个节点未运行，�
 新的边界检查复现了Windows目录语义问题：扁平APPDATA/LOCALAPPDATA与
 `USERPROFILE\AppData\Roaming`和`USERPROFILE\AppData\Local`不一致，两个真实目录查询均失败。
 当前修复使用并预建上述owned子目录；55项检查通过，其中2项为真实只读Windows目录API。
-它尚不能替代下一份独立候选的浏览器实证；不禁用Chrome保护、不修改策略或借用用户profile。
+v4已实证该布局能启动Chrome并进入页面：首个GET/文本测试完整通过，第二个测试在
+点击已附着但不可见的空`pre code`时失败。结果1通过、1失败、4未运行；原Job应急清理
+complete-empty，整个包仍为FAILED。新增174.0099271秒，累计7036.776745100134/9000。
+独立重审允许仅修正测试交互：沿用既有测试的editor焦点与code内折叠选区等待，再输入；
+不强制点击、不延长超时、不改变业务断言。新的完整浏览器资格仍需独立冻结与门禁。
+整个过程不禁用Chrome保护、不修改策略或借用用户profile。
 不要安装另一份Chrome、恢复用户`LOCALAPPDATA`、复制全部ambient环境或删除一次性marker来重试。
 只有新的exact冻结/审批才能再执行；H1、Checkpoint2与整个authoring资格仍然分开。
 

@@ -29,10 +29,12 @@ Current observed result on 2026-08-21: first pytest command `113 passed`; second
 
 ## Browser And Runtime Gate
 
+Use the selected `$reportingPython` defined in [Full Local Gate](#full-local-gate).
+
 ```powershell
-& .venv\Scripts\python.exe -m pytest ui_web\tests\test_browser_bug_trend_dashboard.py -q
-& .venv\Scripts\python.exe scripts\check_c0_validation_evidence.py --evidence docs\c0-validation-closure-evidence.md
-& .venv\Scripts\python.exe scripts\check_c1_evidence_link_evidence.py --evidence docs\c1-evidence-link-validation-evidence.md
+& $reportingPython -I scripts\validation\run_report_authoring_tests.py ui_web\tests\test_browser_bug_trend_dashboard.py -q -p no:cacheprovider
+& $reportingPython -I scripts\check_c0_validation_evidence.py --evidence openspec\docs\validation\c0-validation-closure-evidence.md
+& $reportingPython -I scripts\check_c1_evidence_link_evidence.py --evidence openspec\docs\validation\c1-evidence-link-validation-evidence.md
 ```
 
 Current observed result on 2026-08-21: `4 passed`, C0 checker PASS, C1 checker PASS.
@@ -72,11 +74,17 @@ Current observed result on 2026-11-13: plain lane `932 passed, 2 skipped` in 242
 Use this before merge to the default branch, release branches, or broad release-readiness claims. Run the complete [Full Local Gate](#full-local-gate) first, then run:
 
 ```powershell
-& .venv\Scripts\python.exe scripts\validate_grafana_artifacts.py --artifact-root ops\grafana --allowlist openspec/docs/current-baseline/grafana-approved-data-surfaces.json
-& .venv\Scripts\python.exe -m pytest ui_web\tests\test_browser_bug_trend_dashboard.py -q
-& .venv\Scripts\python.exe scripts\check_c0_validation_evidence.py --evidence docs\c0-validation-closure-evidence.md
-& .venv\Scripts\python.exe scripts\check_c1_evidence_link_evidence.py --evidence docs\c1-evidence-link-validation-evidence.md
+& $reportingPython -I scripts\validate_grafana_artifacts.py --artifact-root ops\grafana --allowlist openspec\docs\current-baseline\grafana-approved-data-surfaces.json
+& $reportingPython -I scripts\validation\run_report_authoring_tests.py ui_web\tests\test_browser_bug_trend_dashboard.py -q -p no:cacheprovider
+& $reportingPython -I scripts\check_c0_validation_evidence.py --evidence openspec\docs\validation\c0-validation-closure-evidence.md
+& $reportingPython -I scripts\check_c1_evidence_link_evidence.py --evidence openspec\docs\validation\c1-evidence-link-validation-evidence.md
 ```
+
+Windows qualification still requires the selected interpreter, explicit owned
+execution scope, separate host lane and budget admission described in
+[validation lane policy](../../../.github/ai-governance/validation-lane-policy.md).
+This command catalog grants no unbounded/native run or use of the retained legacy
+environment. Static artifact/evidence checkers alone do not complete Release Gate.
 
 ## Proposed CI Jobs
 

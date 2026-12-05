@@ -314,7 +314,7 @@
     "whole_authoring_or_parent_closed": false
   },
   "profile_layout_correction": {
-    "status": "IMPLEMENTATION_REVIEWED_PENDING_NEW_EXACT_CANDIDATE",
+    "status": "BROWSER_STARTUP_OBSERVED_V4_FAILED_TEST_INTERACTION",
     "reproduced_defect": "The launcher created flat APPDATA/LOCALAPPDATA siblings, while Windows User Shell Folders resolve %USERPROFILE%\\AppData\\Roaming and Local. Both real SHGetFolderPathW calls fail on a fresh old-layout profile.",
     "change": "Map APPDATA/LOCALAPPDATA to their owned USERPROFILE subdirectories and create parent directories before the original Job starts",
     "browser_causality_limit": "Public Chromium source treats unknown default-directory classification as denied. This explains a candidate failure mechanism; the installed158 binary source tag was unavailable, so a corrected real browser result is still required.",
@@ -351,7 +351,7 @@
       "failure_preservation": "v3 Job/JUnit/result/debit, v2 debit and original eight-job state hashes verified unchanged"
     },
     "v4_candidate": {
-      "status": "STATIC_EXACT_READY_INACTIVE",
+      "status": "FAILED_STOP_AFTER_ONE_PASS",
       "root": "D:\\AIGC\\m13-1205\\authoring-mounted-v4",
       "source_commit": "a0b0dd628758a1783135fcdf71ed0721d939dafe",
       "packet_sha256": "8521bdcc8b534b29f0ec05e5e59f36eff276c906db6311ac7b1213d4ed0b3e48",
@@ -378,8 +378,62 @@
       "ceiling_seconds": 9000,
       "job_seconds": 600,
       "cleanup_seconds": 5,
-      "native_dispatched": false
+      "native_dispatched": true,
+      "result": {
+        "passed": false,
+        "creation_pid": 58304,
+        "root_exit_code": 1,
+        "job_seconds": 80.11579589999747,
+        "normal_verdict": null,
+        "emergency_cleanup": "complete-empty; cleanup_complete=true; errors=[]",
+        "browser_started": true,
+        "mounted_page_reached": true,
+        "junit_passed": 1,
+        "junit_failed": 1,
+        "remaining_nodes_not_run": 4,
+        "passed_node": "test_shouldKeepPageGetAndNonTriggerTextLookupFree",
+        "partial_evidence": "First method completes all4 negative text/GET and4 positive controls; heading context in second method also reaches its screenshot",
+        "failure": "Second method clicks attached but non-visible empty .ProseMirror pre code and times out30000ms; no completed format-context qualification",
+        "qualification_limit": "Individual assertion evidence from a failed Job; no successful packet or final UI qualification",
+        "full_cli_seconds": 174.0099271,
+        "consumed_seconds": 7036.776745100134,
+        "remaining_seconds": 1963.223254899866,
+        "sha256": {
+          "run-once/job.json": "982875eddf0866cfc868cafa026ce9483493f4f25b2b6092ac33c720c6d2ee4d",
+          "run-once/junit.xml": "178811ee9c7f742a857a51d0c84e5ecf8a94da72ab4a373acdc7a94ea35b440c",
+          "run-once/ui-result.json": "cb8b0ae7bb6a04e3ebd30c258cc28c0974458fbeba5a9d93ce78a2cf26198a1f",
+          "run-once/completion-heading.png": "f1b9994f808479b543d61d0c7a3cb4713eafe99b91d135b2ff70767282ad2426",
+          "full-cli-debit.json": "4eb054c16bfa8f5b369edd1fd0bffd0f86540787ad117f2d774cc5d81a22df42"
+        }
+      }
     },
+    "native_dispatched": true,
+    "replan": "Independent narrow re-plan accepted replacing only the invalid empty-code click with existing attached-node/editor-focus/collapsed-DOM-selection contract; no force-click, timeout increase or expectation removal."
+  },
+  "code_focus_correction": {
+    "status": "REPLAN_ACCEPTED_TEST_ONLY_CHANGE_PENDING_NEW_BROWSER_PROOF",
+    "file": "ui_web/tests/test_report_completion_browser.py",
+    "scope": "Only code_block interaction in test_shouldKeepMountedHeadingCodeAndLinkLookupFree",
+    "red": "Original v4 native JUnit178811ee: locator resolves attached code but click times out for not-visible element",
+    "change": "Wait attached, then observe current editor active and collapsed selection anchor/focus both inside current region's JSON code element before typing",
+    "existing_contract": "ui_web/tests/test_report_authoring_edit_runtime_browser.py:303-314; editor_commands.js already restores view focus after command",
+    "preserved": "All original no-lookup/menu negatives, ordinary-note positive controls, context cases, screenshots, markers and first-exception stop",
+    "guard_evidence": {
+      "junit": ".tmp/authoring-launch-contract-20261205/code-focus-lifecycle.xml",
+      "sha256": "05df6729a9ed57b0b8350a5c29806e43f329e12be9520720bd78a127aa72942d",
+      "passed": 55,
+      "network_attempts": 0,
+      "scope": "Lifecycle/producer/known-folder regression guards only; not the corrected mounted case"
+    },
+    "replan_review": {
+      "agent_id": "d67d5b98-2de3-4139-aca4-91fabded4deb",
+      "model": "gpt-5.5",
+      "reasoning_effort": "xhigh",
+      "blocking_findings": 0,
+      "verdict": "Narrow fixture correction preserves oracle; one new v5 justified only after committed source and separate exact gate",
+      "review_fact_correction": "PID45464 belongs to v3, not v4. Successful v4 browser startup is established by actual page assertions and screenshot; no v4 browser PID or unmeasured zero-area geometry is asserted."
+    },
+    "v5_prior_seconds": 7036.776745100134,
     "native_dispatched": false
   },
   "test_design_review": {
