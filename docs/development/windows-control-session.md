@@ -2,8 +2,8 @@
 
 The public capability belongs to `service_lifecycle_engine`; it composes the
 existing WorkloadScope and OwnedRoot instead of creating another process manager.
-Deterministic raw-Win32-IO checks and partial native N1-N5 evidence are available.
-N6 and the joined host/nonhost gates remain incomplete; the overall native
+Deterministic raw-Win32-IO checks and source-bound native N1-N6 evidence are available.
+The changed creator still requires fresh N1-N6 and joined host/nonhost gates; the overall native
 adapter/profile status remains **UNQUALIFIED**.
 
 ## Startup Profile Binding
@@ -480,8 +480,16 @@ only from successful allocation. Ordinary and session worker behavior is unchang
 The qualifier selects allocator only for its existing `host` job; N1-N6 and
 nonhost remain workers. Its one9000 constant is source-bound, with schema2,
 eight-job order, real Job runner and original deadlines unchanged. The grant
-retains3531.8064398001334 prior debit. Corrected-role proof, fresh six probes
-and joined qualification still require a new frozen candidate and exact readiness.
+retains every prior debit. The separately reviewed corrected-role proof succeeded:
+creation and actor PID matched, the pre-allocation query returned count0/error6,
+allocation succeeded, the resulting complete console list was self-only, and
+checked release and original-Job normal-empty cleanup succeeded without emergency.
+A residual last-error value after successful allocation is not a failed BOOL result.
+The proof remains `qualification_passed=false`; it establishes the creation
+precondition, not host/native qualification. Its full CLI80.9955037 seconds brings
+cumulative use to3612.8019435001333/9000. Fresh six probes and separate joined lanes
+require their own frozen packet and independent exact readiness; earlier native
+passes cannot qualify this changed shared creator.
 
 See [environment and validation](reporting-delivery.md#environment) and the
 [ownership delta](../../openspec/changes/add-provider-neutral-project-reporting/specs/owned-workload-capabilities/spec.md)

@@ -5,6 +5,22 @@ This file preserves historical evidence and decisions, not current task status.
 Use [tasks.md](tasks.md) for the current frontier, checkbox ledger and approved execution order.
 Old pauses, paths, versions and pending statements below must be interpreted at their recorded time.
 
+## Completed C0.N1 Verification Receipt
+
+Moved verbatim from tasks.md on 2026-12-05 to retain its 1200-line ceiling.
+
+Final command:
+`.tmp/task-run-c0/venv/Scripts/python.exe -I scripts/validation/test_task_run_sdk_intake.py --pack-root .tmp/task-run-c0/artifacts/contract-pack`
+Result: 12 passed, 0 failures/errors/skips, 11 expected mock requests, 0 real network attempts.
+unittest reported 0.330s; an asyncio debug slow-task message was observed, not an unawaited warning or product KPI failure.
+Final receipt: .tmp/task-run-c0/sdk-intake-result-20261101T145858363315Z.json.
+Negative CLI checks: wrong interpreter and pack outside the local work area returned code2 with requestsSent=0.
+Scoped source-size and whitespace checks passed; no base backend/service/provider suite was rerun.
+C0.N1 is done, C0.R is not yet signed off. This does not close W1.R, W5, BASE-B or old T12.
+Final documentation checks: strict OpenSpec PASS; 4 updated documents/23 relative file targets and
+balanced fences PASS. The recorded receipt's scriptSha256 still matches the current script;
+documentation-only edits did not rerun the SDK suite or invalidate that source-bound evidence.
+
 ## Consumed Direct ZIP Diagnostic And Continuation Decisions (2026-12-04)
 
 Moved verbatim after the continuation stopped at N5; neither decision authorizes reuse.

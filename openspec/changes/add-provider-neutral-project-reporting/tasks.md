@@ -1,11 +1,11 @@
 # Provider-Neutral Project Reporting Execution Plan
 > Do not execute parent summaries as one giant task.
 ## Now / Next / Blockers
-Now: Implementation b1b60f7 (corec793d22/visibility2fd8a4f) is green:61/40 focused, deterministic104 nonhost/80 host and12 manifests PASS. New v2 candidate5423b786 binds37239 inputs and6 unchanged entry phases; inactive proof approvalc715cf54 uses exact baseline payload7362c7f0. v1 offline preparation refused CRLF/LF mismatch and is preserved; no native dispatch. Prior3531.8064398001334/9000 retained.
-Next: Combined implementation/exact proof reviewab173d50 is complete1/1, P0-P3 zero. Rehash and boolean-activate only corrected-role proof c715cf54, then verify successful allocation/release and original Job normal-empty. Its actual fullCLI debit must seed a separately reviewed fresh eight-job packet; no native carry or old failed packet resume.
+Now: Corrected-role proof already executed successfully; original receipts rechecked without rerun. Actor==creation53512, before count0/error6, allocation succeeds, after complete self-only, checked release and original Job normal-empty/no emergency. FullCLI80.9955037 gives3612.8019435001333/9000, remaining5387.198056499867. Candidate5423b786/sourceb1b60f7 remains unchanged; qualification_passed=false.
+Next: Review issue_fresh_packet.py/run_fresh_packet.py/dispatch_fresh_packet.ps1 drafts before use; issue separate packet and inactive approval from actual debit, fresh N1/index0/no carry. Obtain independent exact issuance/dispatch readiness before activation; verify every N1-N6 receipt, then separately admit host67/nonhost64 against actual balance.
 Blockers: New exact candidate/readiness and actual native/joined qualification remain pending; changed shared creator prevents old carry for the new candidate. Final manifests/signoff/history/human gates remain incomplete; no ambient detach/adoption, raw flags API, new manager/launcher, deadline relaxation or publication/restart.
 Assumptions: existing Windows artifacts and main/dev12 remain immutable; Linux/WSL/Docker work is deferred and not blocking. No business deadline/archive-byte rewrite, real-data/provider/model action or publication. One ledger; platform qualification and historical incident disposition remain separate.
-Evidence: evidence/console-self-probe-inputs.json pins the new live reproduction, original Job and fullCLI charge. console-creation-intent.md defines the narrow correction and new acceptance freeze. Previous N5/N6 and failed host receipts remain source-bound history; old47832/51492 were not reopened and no failed packet was rewritten.
+Evidence: evidence/console-allocator-candidate.json pins completed proof receipts and fullCLI charge; reviewab173d50 covers implementation/proof only, not fresh8. Previous N5/N6 and failed host receipts remain source-bound history; old47832/51492 were not reopened and no failed packet was rewritten. Original8 objects/PID29684/failed-time parent-chain uncertainty remain unresolved.
 Docs impact: operations/validation; windows-control-session.md describes complete classified membership, transparent final witness and full-job budget admission. Only the exact approved inner oracle changes; production, old copies/profiles, six interpreter links and144/178 package/runtime inventory remain unchanged. Fresh80 host/90 nonhost pure plus11 manifests are deterministic proof, not P2/P3.
 - [x] SUMMARY.RECOVERY - Deadline-bound observation, bounded durable journaling and same-stage recovery are implemented; frozen SUMMARY-1..3 and supplemental cancellation/contract/deadline guards pass in the installed full run. Topic-level attribution and human gates remain separate.
 - [x] SUMMARY.TRUST - System-validated candidates, explicit adoption and deterministic facts remain separate; frozen SUMMARY-4..7 and supplemental replay/interleaving guards pass in the installed full run. This does not certify narrative truth or count as human acceptance. Completed SUMMARY receipts remain in [design](design.md#completed-summary-milestone-record-historical); current ownership work does not reopen them.
@@ -116,6 +116,7 @@ The design's section7 defines scope, dependencies, examples and stopping rules. 
 - [x] OWN.D.CONSOLE-ROLE - Core keyword-only intent, explicit allocator stdio, unattached mapping and pre-lease rejection;13 RED->GREEN, deterministic103/80 PASS. Allocator-only hidden-display hint adds1 RED->GREEN/focused61 PASS; original oracles unchanged, no native proof.
 - [x] OWN.D.QUAL-CONSOLE-ROLE - Host-only allocator/9000 policy has4 RED/25 controls ->40 GREEN and deterministic104/80 PASS. Original runner/schema/order/deadlines/prior debit preserved; exact candidate/native qualification remains OWN.E.
 - [ ] OWN.E - Freeze exact P2/P3 inputs and collection; complete native and separate joined qualification under bounded cumulative9000s, preserving all prior debit and original20/600/2700+5 limits; stop on first unexpected native failure.
+  - [x] OWN.E.ALLOCATOR-PROOF - Reconciled already-completed sourceb1b60f7 proof: actor53512 allocation/release and original Job normal-empty, no emergency. FullCLI80.9955037 retained once; qualification_passed=false, no fresh N1-N6/joined carry.
 - [ ] OWN.F - Obtain incremental independent signoff, specific historical-incident disposition and human acceptance; compute all applicable manifests from fresh evidence. No implicit publication, migration or whole-parent archive.
 ## Current Execution
 2026-11-11 MDB-2取代AI接入前提：AI Base作为`ai-base-runtime`在Metrics进程内运行；未完成节点经
@@ -1182,17 +1183,7 @@ uses IsolatedAsyncioTestCase, local-only schema registry and explicit MockTransp
 blocks socket connection/DNS attempts and checks per-test call counts to reject empty/unawaited false passes.
 Each run writes a unique exclusive-create receipt; the previous receipt was verified unchanged.
 
-Final command:
-`.tmp/task-run-c0/venv/Scripts/python.exe -I scripts/validation/test_task_run_sdk_intake.py --pack-root .tmp/task-run-c0/artifacts/contract-pack`
-Result: 12 passed, 0 failures/errors/skips, 11 expected mock requests, 0 real network attempts.
-unittest reported 0.330s; an asyncio debug slow-task message was observed, not an unawaited warning or product KPI failure.
-Final receipt: .tmp/task-run-c0/sdk-intake-result-20261101T145858363315Z.json.
-Negative CLI checks: wrong interpreter and pack outside the local work area returned code2 with requestsSent=0.
-Scoped source-size and whitespace checks passed; no base backend/service/provider suite was rerun.
-C0.N1 is done, C0.R is not yet signed off. This does not close W1.R, W5, BASE-B or old T12.
-Final documentation checks: strict OpenSpec PASS; 4 updated documents/23 relative file targets and
-balanced fences PASS. The recorded receipt's scriptSha256 still matches the current script;
-documentation-only edits did not rerun the SDK suite or invalidate that source-bound evidence.
+Completed C0.N1 command and verification receipt moved verbatim to [execution history](execution-history.md#completed-c0n1-verification-receipt).
 
 Wait policy: current local reviews and W2-W4 work do not wait for BASE-B. First joined synthetic
 business flow needs our input/attempt/acceptance services and a matching BASE-A candidate; cancel/unknown/native
