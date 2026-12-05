@@ -112,9 +112,13 @@ dev10限定1188项执行相关输入中598项原字节相等、430项仅规范�
 
 本轮137例ownership/SUMMARY/embedding资格没有任何`ui_web`节点，不能替代mounted编辑器证据。
 现有Django live-server/Playwright测试可证明实际编辑器交互，但不能自动证明private `serve` 的原始Job归属。
-RA16的403/404到`COMPLETION_ITEM_UNAVAILABLE`映射已存在，直接消费者断言仍需补证；
-RA08/RA09的完整无查询上下文矩阵也尚未由本次静态审查证明。
-下一步先限定无网络错误映射验证，不先改产品、不盲跑全套。
+后续 [completion补证](../../openspec/changes/add-provider-neutral-project-reporting/evidence/authoring-completion-proof.json)
+已通过9项Python与36项Node检查：实际synthetic HTTP403/404到公开`COMPLETION_ITEM_UNAVAILABLE`的L1链路、
+先成功再拒绝时不保留title/owner选项、原草稿不变，以及13种token拒绝上下文、有效token与防抖控制。
+测试缺失的依赖按原lockfile离线恢复；未改产品或旧bundle。故意移除关键守卫的进程内突变均触发预期断言失败。
+独立审查接受RA16的L1闭合及RA08/09的词法/controller证明，不把DOM/fetch doubles或最小ProseMirror schema当真实页面。
+实际Milkdown mount、页面GET、模板切换及浏览器选择/focus仍需另行冻结当前候选与执行边界；
+不能直接重用已消耗的八步packet或把剩余预算当新运行授权。
 收据中的12个现存nodeid只是诊断候选，不覆盖全部RA，不授权启动浏览器或服务。
 Outlook接收端、真实provider及调度器分别属于RA38、RA40、RA70–RA72的独立外部/延期门禁。
 

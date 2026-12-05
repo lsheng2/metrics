@@ -5,6 +5,12 @@ This file preserves historical evidence and decisions, not current task status.
 Use [tasks.md](tasks.md) for the current frontier, checkbox ledger and approved execution order.
 Old pauses, paths, versions and pending statements below must be interpreted at their recorded time.
 
+## Completed Authoring Applicability Review Grant
+
+Moved verbatim from tasks.md on 2026-12-05 afterfd29c43; static mapping is not runtime acceptance.
+
+- AUTHOR.EVIDENCE.REVIEW (owner continuation, 2026-12-05T18:18+08:00 after0d5c015): execute W6.AUTHOR.R evidence-applicability audit only. Validation Engineer may independently map RA/current selectors read-only; coordinator verifies historical receipt/source identities and integrates findings. No product/test/oracle edits, pytest/browser/native execution, old-runtime activation or parent closure; H1/Checkpoint2 unchanged. Consumed H1 read-only grant is preserved in execution-history.md.
+
 ## Completed H1 Read-Only Investigation Grant
 
 Moved verbatim from tasks.md on 2026-12-05 after0d5c015; investigation completion is not risk acceptance.

@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-05",
+  "status": "FOCUSED_PROOF_GREEN_REVIEWED_NOT_MOUNTED_QUALIFICATION",
+  "baseline": "fd29c43",
+  "scope": "RA16 public synthetic-HTTP consumer and RA08/RA09 tokenizer/controller unit behavior only",
+  "production_code_changed": false,
+  "frozen_acceptance_assertions_changed": false,
+  "source_sha256": {
+    "project_management/tests/test_report_completion.py": "0b30c3304ba893f151846509659f4f2384b6d52c71cd10580cd7496ba6672658",
+    "project_management/services/report_completion.py": "cd03cd53be74be63544afa6ce9e4d5beaaf9c5151ac70b675dcfecefde9c1102",
+    "ui_web/tests/report_completion_boundaries_test.mjs": "62287debfc7b50720c8876cb763803837729a106b882ddc03b5a33709045142d",
+    "ui_web/editor_build/report_milkdown.js": "03fa228c18640a556c6d196df3f24a472601d1608504b99799d2601239b5b743",
+    "ui_web/static/js/report_editor/completion.js": "3b75e02c39f05bf8dc32aadc993ffabc98195ac8efded0d10acd99e242cd3561",
+    "ui_web/static/js/report_editor/vendor/milkdown.bundle.js": "817cbcaeccf4f43d5677e8d792b4290e34369cff2416a2589f5daafd54cf1eac",
+    "ui_web/editor_build/package-lock.json": "986199a5a7640180860122d8376c1822af68471323d6d3834a8a1e9fe17bf4ff"
+  },
+  "RA16": {
+    "new_node": "project_management/tests/test_report_completion.py::test_shouldHideUnavailableReferenceAfterEarlierSuccessfulLookup",
+    "parameters": [403, 404],
+    "boundary": "Real ProviderReadSession/JiraProviderReferenceReader/ReportCompletionService; only HTTP transport and archive SPI are synthetic",
+    "assertions": [
+      "A prior successful lookup returns all three enabled options",
+      "Subsequent403/404 both expose COMPLETION_ITEM_UNAVAILABLE, never provider body/title/owner",
+      "No options, observed timestamp or retry hint survive the refusal",
+      "Request identity and snapshot remain bound",
+      "Each attempt makes exactly principal GET then one item GET; no retry/fallback",
+      "Persisted draft is unchanged"
+    ],
+    "first_result": "GREEN on already-correct production behavior; no manufactured product fix",
+    "final": {
+      "junit": ".tmp/authoring-completion-20261205/ra16-final.xml",
+      "sha256": "353e7bf2f7d25cf41e1c01d9532b069c2e89fd7204e19eadf229ae8be39fb9ff",
+      "cases": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "network_attempts": 0,
+      "runner": "Existing isolated no-dotenv run_tests with allow_loopback=False; exact nonnative selectors only",
+      "python": "D:\\AIGC\\m13-1202\\cpython-31310-qualification\\venv\\Scripts\\python.exe"
+    },
+    "falsification": {
+      "junit": ".tmp/authoring-completion-20261205/ra16-mutation.xml",
+      "sha256": "a32fd38eda5cb2d787f43343bbaca956cc140d89bb0b20223989556d1ea76633",
+      "mutation": "In-memory mapping change to COMPLETION_NETWORK_ERROR",
+      "expected_assertion_failures": 2,
+      "errors": 0,
+      "production_files_modified": false
+    },
+    "not_claimed": "Live provider permissions, HSD qualification or mounted UI"
+  },
+  "RA08_RA09": {
+    "new_test_file": "ui_web/tests/report_completion_boundaries_test.mjs",
+    "new_cases": 15,
+    "boundary": "Verbatim lexical tokenizer helpers from unchanged report_milkdown.js, real ProseMirror Schema/EditorState, and real completion controller; DOM/timer/fetch doubled",
+    "negative_contexts": [
+      "bare Jira ID", "bare numeric ID", "URL fragment", "email-like token",
+      "heading marker", "double hash", "heading node", "code block", "inline code",
+      "existing link", "selected text", "caret outside token", "hard break"
+    ],
+    "positive_and_control": [
+      "Jira and Unicode-whitespace numeric tokens schedule exactly one POST after250ms",
+      "Initialization, keyboard alone and selection revisit do not request completion"
+    ],
+    "final": {
+      "junit": ".tmp/authoring-completion-20261205/completion-node-final.xml",
+      "sha256": "88d5f5dab901dd74c38a105028ac11b7212e34a5e1a6cb632a1cf913b66039be",
+      "cases": 36,
+      "new_cases": 15,
+      "existing_regressions": 21,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "node": "26.13.1"
+    },
+    "falsification": [
+      {
+        "mutation": "Remove heading refusal in memory",
+        "junit": ".tmp/authoring-completion-20261205/node-mutation-heading.xml",
+        "sha256": "0e0962e358ff2d41e1fe02931953d916eec2f107a3521e659e370a8cca83cda1",
+        "expected_assertion_failures": 1
+      },
+      {
+        "mutation": "Remove blocked-mark refusal in memory",
+        "junit": ".tmp/authoring-completion-20261205/node-mutation-marks.xml",
+        "sha256": "8af2fdad08fb05cfc1b7ed6d39e8ac9832a8184fe8af11d0ada0c9fd3baa3ed1",
+        "expected_assertion_failures": 2
+      },
+      {
+        "mutation": "Remove whitespace-prefix guard in memory",
+        "junit": ".tmp/authoring-completion-20261205/node-mutation-prefix.xml",
+        "sha256": "94e0de27ed4880c9e53c67a230f32dcaaa8cf9ec8b0f39f2a668fef47f711ae4",
+        "expected_assertion_failures": 2
+      }
+    ],
+    "limitations": [
+      "Test extraction is a lexical unit seam, not the shipped bundle or mounted editor",
+      "Doubled DOM/fetch establishes controller request decisions, not actual page GET/template-switch wiring",
+      "Actual browser no-query behavior and private serve/Job ownership still need separate source-bound runtime evidence"
+    ]
+  },
+  "environment_failure_preserved": {
+    "initial_node_run": "10 PASS; two ERR_MODULE_NOT_FOUND file-load failures for absent prosemirror-model",
+    "classification": "Missing local test dependencies, not product failure or qualification PASS",
+    "remedy": "npm --prefix ui_web\\editor_build ci --offline --ignore-scripts --no-audit --no-fund",
+    "packages_restored": 158,
+    "dependency_manifest_changed": false,
+    "shared_interpreter_modified": false
+  },
+  "independent_review": {
+    "reviewer": "Validation Engineer",
+    "agent_id": "e4bf587f-7072-4b2a-a3e3-53e59d5ffeb0",
+    "model": "gpt-5.5",
+    "reasoning_effort": "xhigh",
+    "verdict": "PASS_WITH_FOLLOWUP for test/evidence applicability only",
+    "P0": 0,
+    "P1": 0,
+    "P2": 0,
+    "P3_initial": 1,
+    "P3_resolution": "New Node file was untracked at review; coordinator explicitly staged ui_web/tests/report_completion_boundaries_test.mjs and verified the index allowlist",
+    "RA16": "L1 synthetic provider/reference completion unavailable mapping may close",
+    "RA08_RA09": "Lexical/controller proof accepted, not mounted browser/page GET/template-switch qualification",
+    "network_note": "Zero attempts is coordinator wrapper/console evidence; reviewer read XML and did not independently rerun the wrapper",
+    "other_limit": "Minimal ProseMirror test schema is not the complete production editor schema"
+  },
+  "remaining": [
+    "Mounted page GET/template-switch and actual editor/bundle coverage",
+    "Current-candidate joined authoring runtime readiness and exact budget",
+    "RA38 Outlook, RA40 live provider and RA70-72 scheduler separate gates",
+    "H1 informed historical disposition and human Checkpoint2"
+  ],
+  "unchanged_native_budget": {
+    "consumed_seconds": 6437.963230600134,
+    "ceiling_seconds": 9000,
+    "additional_native_execution": false
+  },
+  "whole_authoring_or_parent_closed": false
+}

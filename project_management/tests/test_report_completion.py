@@ -79,7 +79,7 @@ def test_shouldReturnThreeSignedOptionsAndDisableOwnerWhenUnassigned(tmp_path):
     assert len(reader.calls) == 1
 
 
-def test_shouldUseQualifiedJiraReaderThroughCompletionServiceWithSyntheticTransport(tmp_path):
+def build_qualified_jira_completion(environment):
     class JiraSourceReader(SyntheticSourceReader):
         def membership(self, actor, project_id, stage_id, snapshot):
             from project_management.services.report_membership import ScopeMember, ScopeMembershipSnapshot
@@ -93,7 +93,6 @@ def test_shouldUseQualifiedJiraReaderThroughCompletionServiceWithSyntheticTransp
                 (ScopeMember(identity, source_key),), 'b' * 64,
             )
 
-    environment = DraftArchive(tmp_path / 'archive-root-qualified')
     source = JiraSourceReader(source_commit=environment.repository.head(), rule_hash=environment.stage.definition_hash)
     verifier = ReferenceReceiptVerifier('unit-secret')
     draft_service = report_api.ReportDraftService(
@@ -127,6 +126,12 @@ def test_shouldUseQualifiedJiraReaderThroughCompletionServiceWithSyntheticTransp
         CompletionAdmissionStore(environment.config.root),
         clock=lambda: datetime(2026, 11, 3, 1, 0, tzinfo=UTC),
     )
+    return draft_service, completion, fixture
+
+
+def test_shouldUseQualifiedJiraReaderThroughCompletionServiceWithSyntheticTransport(tmp_path):
+    environment = DraftArchive(tmp_path / 'archive-root-qualified')
+    draft_service, completion, fixture = build_qualified_jira_completion(environment)
     draft = create_draft(draft_service, environment)
 
     result = completion.suggest(
@@ -143,6 +148,52 @@ def test_shouldUseQualifiedJiraReaderThroughCompletionServiceWithSyntheticTransp
         '/jira/rest/api/2/myself',
         '/jira/rest/api/2/issue/101',
     ]
+
+
+@pytest.mark.parametrize('provider_status', [403, 404])
+def test_shouldHideUnavailableReferenceAfterEarlierSuccessfulLookup(tmp_path, provider_status):
+    environment = DraftArchive(tmp_path / 'archive-root-unavailable')
+    draft_service, completion, fixture = build_qualified_jira_completion(environment)
+    fixture.rows[0]['fields']['assignee'] = {
+        'name': 'synthetic-owner', 'displayName': 'Synthetic Former Owner',
+    }
+    draft = create_draft(draft_service, environment)
+    request = completion_request(draft, '#ALPHA-101')
+    before = draft_service.get(environment.actor, environment.project.id, environment.stage.id, draft.draft_id)
+
+    available = completion.suggest(
+        environment.actor, environment.project.id, environment.stage.id, draft.draft_id, request,
+    )
+    assert available.status == 'ready'
+    assert all(option.enabled for option in available.options)
+
+    def unavailable_item(path, params):
+        if path == '/jira/rest/api/2/issue/101':
+            return provider_status, {'errorMessages': [
+                'Synthetic restricted title', 'Synthetic Former Owner',
+            ]}
+        return fixture.respond(path, params)
+
+    fixture.transport.responder = unavailable_item
+    denied_request = replace(request, request_id='aaaaaaaa-aaaa-4aaa-8aaa-000000000002')
+    unavailable = completion.suggest(
+        environment.actor, environment.project.id, environment.stage.id, draft.draft_id, denied_request,
+    )
+
+    assert unavailable.status == 'error'
+    assert unavailable.error.code == 'COMPLETION_ITEM_UNAVAILABLE'
+    assert unavailable.error.message == 'COMPLETION_ITEM_UNAVAILABLE'
+    assert unavailable.error.retry_after_seconds is None
+    assert unavailable.options == ()
+    assert unavailable.observed_at is None
+    assert unavailable.snapshot_hash == draft.snapshot_hash
+    assert unavailable.request_id == denied_request.request_id
+    assert [path for _, path, _ in fixture.transport.requests] == [
+        '/jira/rest/api/2/myself', '/jira/rest/api/2/issue/101',
+        '/jira/rest/api/2/myself', '/jira/rest/api/2/issue/101',
+    ]
+    after = draft_service.get(environment.actor, environment.project.id, environment.stage.id, draft.draft_id)
+    assert after == before
 
 
 def test_shouldFailScopeAndQualificationBeforeProviderOrBudget(tmp_path):

@@ -112,13 +112,14 @@
     ]
   },
   "next_bounded_packet": {
-    "priority": "RA16 public completion error-mapping proof",
+    "priority": "RA16 public completion error-mapping proof completed; current mounted/page lifecycle evidence remains",
+    "followup_receipt": "authoring-completion-proof.json",
     "owner": "project_management/tests/test_report_completion.py with existing provider status-carriage boundary",
     "hypothesis": "Provider403 and404 both expose COMPLETION_ITEM_UNAVAILABLE without retained title/owner disclosure; no behavior change is presumed",
-    "first_action": "Freeze a focused no-network regression selection for the actual public completion consumer, preserving existing assertions and error categories",
+    "first_action": "Completed: synthetic HTTP403/404 through the actual public completion consumer;9 focused Python and36 Node checks pass without product edits. See followup receipt for exact scope and independent review.",
     "production_change_policy": "Do not alter already-correct mapping unless a discriminating check demonstrates a defect",
     "later_actions": [
-      "Resolve RA08/RA09 full no-query matrix at its actual owner before new mounted execution",
+      "RA08/RA09 lexical/controller cases are now proven at unit boundaries; actual mounted/page GET/template-switch wiring remains",
       "Bind current candidate, fixture, source, ownership, cleanup and budget for smallest required mounted/joined supplement",
       "Keep RA38/RA40/RA70-72 in their separate external/deferred packets"
     ],
