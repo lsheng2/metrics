@@ -49,6 +49,23 @@
     "accounting": "Full CLI once, replacing overlapping inner timer"
   },
   "native_carry": [],
+  "host_readiness": {
+    "reviewer_agent_id": "f467272f-cd23-41cb-8567-9084d4da7cf0",
+    "model": "gpt-5.5",
+    "reasoning_effort": "xhigh",
+    "inactive_approval_sha256": "f94a5dd1e30fcecf69e71a52c87d07e556d959fb6b454b0bc2d9e5ea92efb21c",
+    "expected_active_approval_sha256": "0c2cbbdabbcca6b590a5caacb137b5f5de8217a256c0a4a9a9babcc73b7c37bf",
+    "state_sha256": "a8706bcd408f34ba37a00d86412b0bb5a613c5e7ca309211d13fd299e41a2a2c",
+    "prior_seconds": 4233.802169400134,
+    "remaining_seconds": 4766.197830599866,
+    "job_seconds": 600,
+    "cleanup_seconds": 5,
+    "selection": "67 = 57 ordinary before10 console",
+    "checks": "q.validate once; six raw Job/JUnit/qualification/fullCLI chain; source/runtime/link/ZIP and fresh host marker absence",
+    "review_method_correction": "Initial literal-name console heuristic misclassified suffix; actual packet paths confirm57+10; no artifact failure",
+    "issue_counts": {"P0": 0, "P1": 0, "P2": 0, "P3": 0},
+    "verdict": "Boolean-only activation then host once READY; nonhost NOT AUTHORIZED"
+  },
   "qualification_passed": false,
   "human_acceptance": false,
   "historical_incidents_closed": false
