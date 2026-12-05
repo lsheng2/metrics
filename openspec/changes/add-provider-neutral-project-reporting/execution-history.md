@@ -5,6 +5,12 @@ This file preserves historical evidence and decisions, not current task status.
 Use [tasks.md](tasks.md) for the current frontier, checkbox ledger and approved execution order.
 Old pauses, paths, versions and pending statements below must be interpreted at their recorded time.
 
+## Completed Passive Snapshot Diagnostic
+
+Moved verbatim after original actions passed only with observation round trips; no qualification or root-cause inference.
+
+- AUTHOR.LINK.DIAG (owner22:48 root-cause/fix request,2026-12-05): one new diagnostic-only source1d59112 copy; original format-context test actions/assertions retained,7 passive note-DOM/focus/caret snapshots. AST-restoration/capture3 PASS. Freeze helpers/inputs and independent exact review before600s+5s original Job; charge fullCLI after7217.575709200134/9000, qualification_passed=false regardless outcome. Reserve future complete600s+5s plus overhead within actual balance; no policy bypass, old-failure reset, H1/Checkpoint2 or merge.
+
 ## Prior UI Stop Boundary
 
 Moved verbatim after the owner's22:48 request for a bounded root-cause diagnostic; the v5 failure is not reopened or reclassified.

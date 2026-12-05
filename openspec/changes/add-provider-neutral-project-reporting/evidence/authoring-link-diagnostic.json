@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "DIAGNOSTIC_ONLY_EXACT_READY_INACTIVE",
+  "status": "SNAPSHOT_DIAGNOSTIC_COMPLETED_OBSERVATION_CHANGED_OUTCOME",
   "owner_request": "2026-12-05T22:48:48+08:00: debug/root cause and best fix; no human acceptance or merge implied",
   "scope": "One diagnostic-only original v5 format-context method, with seven passive DOM/focus/selection captures; all actions/assertions unchanged",
   "root": "D:\\AIGC\\m13-1205\\authoring-link-diagnostic-v1",
@@ -48,6 +48,63 @@
   },
   "original_test_outcome_preserved": true,
   "qualification_passed": false,
-  "native_dispatched": false,
-  "human_acceptance": false
+  "native_dispatched": true,
+  "human_acceptance": false,
+  "result": {
+    "root_creation_pid": 33724,
+    "root_exit_code": 0,
+    "job_seconds": 36.038260800007265,
+    "normal": true,
+    "scope": "complete-empty",
+    "emergency_cleanup": null,
+    "original_test_passed": true,
+    "trace_rows": 7,
+    "observations": "After click/end caret is collapsed at8 in link; afterleft at7; aftertype link is#ALPHA-1x at8; afterDelete link is#ALPHA-1 at8",
+    "root_cause_limit": "Snapshots add protocol/file-IO round trips and the failure disappears. This does not prove a timing mechanism or repair; no qualification carry.",
+    "full_cli_seconds": 137.9046275,
+    "consumed_seconds": 7355.480336700134,
+    "sha256": {
+      "run-once/job.json": "bbc19dd46d364622ab7f70bb0f9ab3842c386e83c032002b506a0f0c4a1a3db2",
+      "run-once/junit.xml": "1788b2803bd86355c96b8597238ea885636e1ceea28bdbf07f97efb0e4dea43b",
+      "run-once/link-state.jsonl": "5bcc4ee92a926464aff8cdf487ec82e0b6d6c000001adeb0dfb8b3c7cbd7f3f5",
+      "run-once/diagnostic-result.json": "a8314981af44a50b33f225e3dfba125b29e1bd256480e7d912809acb0e4787ef",
+      "full-cli-debit.json": "3cf9729d1566a6ac6dab1115bc85e1849c1dffd1be6494d5a1495b30bc0727c6"
+    }
+  },
+  "event_observer_candidate": {
+    "status": "EXACT_READY_AFTER_REVIEW_RECEIPT_CORRECTION",
+    "root": "D:\\AIGC\\m13-1205\\authoring-link-diagnostic-v2",
+    "packet_sha256": "c41eb3d65085dcccfb93a3a274ca6c96a2657d6e8341dc992dfeb160ec109646",
+    "inactive_approval_sha256": "9863530c7544aad1f5871ad68d4ca5922c10a518cc57686d672a179bf150219a",
+    "expected_boolean_only_active_sha256": "7d83cd2c6d321623cc0e4248e0b909afe203547fc21a6d81f28b3a50de2f7913",
+    "preparation_sha256": "23fa05ef1cc191399e06e79a3cce0c6e3011546b6e903124be6d307f7dc36163",
+    "instrumented_test_sha256": "d7734284685e17be649de5f88fa68ee85cfbd9163ec00dea42caca8e0cbbc9e5",
+    "capture_helper_sha256": "102601f2b1bcf5a077900017e032f2cd95c4977cb2c4a37db844c97d19e954f6",
+    "difference": "Install in-page event/mutation observation before input sequence; collect once afterDelete. No interposed external calls between original actions. Read-only PM doc snapshot supplements DOM/selection; at most200 events, truncation means inconclusive.",
+    "pure_guards": {
+      "junit": ".tmp/authoring-link-events-20261205/capture-contract.xml",
+      "sha256": "4c34c10c81feb02956cb2de797b8a3ea3b2e9ad21dabe20b8d1e4592a6872226",
+      "passed": 3,
+      "scope": "Stripping two observer calls restores original AST; unexpected sequence refused; truncation retained and no overwrite"
+    },
+    "bindings": 2744,
+    "exact_nodes": 1,
+    "prior_seconds": 7355.480336700134,
+    "ceiling_seconds": 9000,
+    "job_seconds": 600,
+    "cleanup_seconds": 5,
+    "native_dispatched": false,
+    "qualification_passed": false,
+    "exact_review": {
+      "agent_id": "d67d5b98-2de3-4139-aca4-91fabded4deb",
+      "model": "gpt-5.5",
+      "reasoning_effort": "xhigh",
+      "blocking_findings": 0,
+      "initial_report_rejected": "Reviewer mixed v1 check-only/preparation/count metadata into v2 report; not used as readiness evidence",
+      "correction": "Actual v2 packet/approval/preparation/helper/instrumented-test hashes independently rechecked; corrected READY is hash/source review only",
+      "independent_v2_check_only_rerun": false,
+      "coordinator_actual_v2_check_only": "Exit0,2744 bindings,1 node; exact .tmp/authoring-link-events-20261205/run_ui_packet.py",
+      "limit": "Diagnostic-only; no root-cause conclusion, qualification or human acceptance"
+    }
+  }
 }
