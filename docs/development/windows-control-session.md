@@ -2,9 +2,11 @@
 
 The public capability belongs to `service_lifecycle_engine`; it composes the
 existing WorkloadScope and OwnedRoot instead of creating another process manager.
-Deterministic raw-Win32-IO checks, fresh N1-N6 and host67 have passed on the
-exact private `b1b60f7` candidate. Nonhost qualification and incremental final
-signoff remain open; the bounded packet is not yet complete. No production
+Deterministic raw-Win32-IO checks and fresh N1-N6, host67 and nonhost64 have passed
+on the exact private `b1b60f7` candidate. All eight original Jobs completed normally
+with complete-empty membership and no emergency cleanup. Incremental independent
+technical signoff has passed. Historical incident disposition and human Checkpoint2
+remain open. No production
 profile, deployment qualification or historical-risk waiver is implied.
 
 ## Startup Profile Binding
@@ -492,10 +494,16 @@ precondition, not host/native qualification. Its full CLI80.9955037 seconds brin
 cumulative use to3612.8019435001333/9000. Fresh six probes and separate joined lanes
 require their own frozen packet and independent exact readiness; earlier native
 passes cannot qualify this changed shared creator. The newly issued packet has
-now passed fresh N1-N6 and host67. Each original Job exited normally with complete
+now passed fresh N1-N6, host67 and nonhost64. Each original Job exited normally with complete
 empty membership and no emergency cleanup. The host's actual console-ready actor
-matched its creation PID, and all67 selected tests passed. Nonhost remains a
-separate process with its own exact-state/full-job budget approval.
+matched its creation PID. Host67 and nonhost64 ran in separate processes after
+independent exact-state/full-job budget approvals. The137 fresh cases and all16
+applicable manifest computations pass; the AIB manifest uses unchanged leaf
+evidence, not a new whole-AIB or ownership qualification. Actual accumulated
+full-CLI use is6437.963230600134/9000 seconds; unused budget authorizes no new run.
+The [source-bound receipt](../../openspec/changes/add-provider-neutral-project-reporting/evidence/console-ownership-qualification.json)
+includes independent technical signoff and separates it from pending historical
+incident disposition and human Checkpoint2. Reporting/F17/AIB parent scope remains open.
 
 The controller's inner success watermark alone cannot authorize a successor.
 The reviewed peripheral dispatcher retains an exclusive durable marker until

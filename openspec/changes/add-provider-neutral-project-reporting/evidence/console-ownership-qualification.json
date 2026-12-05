@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-05",
+  "source_commit": "b1b60f7",
+  "root": "D:\\AIGC\\m13-1205\\own-console-role-v2",
+  "candidate_sha256": "5423b786ef124448329ae78cf700089d52b6e84a0744819a0b27951adb91230c",
+  "packet_sha256": "80be07d334024671393d85e1a3f2cc98c85cc8f42fe6668368003cbc37b3a540",
+  "state_sha256": "0d7b98b70c45ebee77f7f191720e1f3682b4b995277f8a579ab5740da14a0ace",
+  "state": {
+    "manifest_sha256": "80be07d334024671393d85e1a3f2cc98c85cc8f42fe6668368003cbc37b3a540",
+    "consumed_seconds": 6437.963230600134,
+    "next_index": 8,
+    "failed": false,
+    "inflight": null
+  },
+  "steps": [
+    {
+      "step": "N1",
+      "status": "PASS",
+      "junit": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "creation_pid": 13104,
+      "root_exit": {
+        "kind": "windows-status",
+        "code": 0,
+        "signal": null,
+        "manager_result": null
+      },
+      "normal": true,
+      "scope": "complete-empty",
+      "scope_complete": true,
+      "emergency_cleanup": null,
+      "job_elapsed_seconds": 3.948319100003573,
+      "full_cli_seconds": 102.0046866,
+      "consumed_seconds": 3714.806630100133,
+      "artifact_sha256": {
+        "job.json": "1b9cb531b0bb67bc21a723d837ae639df5d9c6aa4f34aac730d1ee9ab4f5b080",
+        "junit.xml": "d63020aa45a499c0013211799a0f7b0ad65a048a4c1d9cb07931efd0178abfe3",
+        "qualification.json": "cd74c676f20376558c67e0e43f4cc9b913e33523c946c336bed4f20a145f8c9f"
+      },
+      "full_cli_sha256": "3646a35d1e3d520683077d9e872f40052610218650db77452aad5db7288510f4"
+    },
+    {
+      "step": "N2",
+      "status": "PASS",
+      "junit": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "creation_pid": 30436,
+      "root_exit": {
+        "kind": "windows-status",
+        "code": 0,
+        "signal": null,
+        "manager_result": null
+      },
+      "normal": true,
+      "scope": "complete-empty",
+      "scope_complete": true,
+      "emergency_cleanup": null,
+      "job_elapsed_seconds": 2.906624000002921,
+      "full_cli_seconds": 98.5657726,
+      "consumed_seconds": 3813.372402700133,
+      "artifact_sha256": {
+        "job.json": "869f6d146fbbb71ce2300b8b805beb4b1c461ba7d3a04796ea2a182fd94d7f61",
+        "junit.xml": "ccbb4c64cbf60936bb1deca3d95c7a69cafaa6d6041c8447cc81be9a926352a3",
+        "qualification.json": "b54d2eed258f58cbbd39a712dd652d87271a65c1479b8c77fe911e346813781f"
+      },
+      "full_cli_sha256": "d3f4f581e4c7df99c21be54e39888487291620cc27e9a18d611d3c0f9e976e74"
+    },
+    {
+      "step": "N3",
+      "status": "PASS",
+      "junit": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "creation_pid": 52992,
+      "root_exit": {
+        "kind": "windows-status",
+        "code": 0,
+        "signal": null,
+        "manager_result": null
+      },
+      "normal": true,
+      "scope": "complete-empty",
+      "scope_complete": true,
+      "emergency_cleanup": null,
+      "job_elapsed_seconds": 3.3742622999998275,
+      "full_cli_seconds": 98.6304095,
+      "consumed_seconds": 3912.002812200133,
+      "artifact_sha256": {
+        "job.json": "cfcebe97bfa74a79c11b909a2797e2a93794901905e38bd075e16f584fc11d52",
+        "junit.xml": "171523bc2396a9d091be19f3636dd9f2306e6047c9bf1c54b35ee293ad449cc2",
+        "qualification.json": "b0bf44adcceae236bbfde8fb27f82924146c6eb592369e7855c3b7ff7721ad9f"
+      },
+      "full_cli_sha256": "6aaeeaa2814964e64d6d5a939a29d63e39e703d84b744ebd411eae7b1fed3d6c"
+    },
+    {
+      "step": "N4",
+      "status": "PASS",
+      "junit": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "creation_pid": 37688,
+      "root_exit": {
+        "kind": "windows-status",
+        "code": 0,
+        "signal": null,
+        "manager_result": null
+      },
+      "normal": true,
+      "scope": "complete-empty",
+      "scope_complete": true,
+      "emergency_cleanup": null,
+      "job_elapsed_seconds": 3.645634799999243,
+      "full_cli_seconds": 101.2730049,
+      "consumed_seconds": 4013.2758171001333,
+      "artifact_sha256": {
+        "job.json": "6934fe2736e5cd469ffb22a22a4edf3c55c0a99cc987469d957463091f5bbffb",
+        "junit.xml": "66a7cef970cb62b00c42069427c8cb66529cfe157df3b5b94402c9db62012157",
+        "qualification.json": "65a09c2419769787b00df11150caef8fa16eb8dc5b437f20c66477445850dcac"
+      },
+      "full_cli_sha256": "2067f8bc0a8046c2a83e5bebda3da1ef4b3e2bf1de1c2393c261c94e8e38a1ff"
+    },
+    {
+      "step": "N5",
+      "status": "PASS",
+      "junit": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "creation_pid": 56808,
+      "root_exit": {
+        "kind": "windows-status",
+        "code": 0,
+        "signal": null,
+        "manager_result": null
+      },
+      "normal": true,
+      "scope": "complete-empty",
+      "scope_complete": true,
+      "emergency_cleanup": null,
+      "job_elapsed_seconds": 5.49488960000599,
+      "full_cli_seconds": 104.8532605,
+      "consumed_seconds": 4118.129077600133,
+      "artifact_sha256": {
+        "job.json": "112ad6f3ac74b47c7fad0a9a5baac2b2f37c1cd890e2eb6879b07a50592c14d5",
+        "junit.xml": "2258ca1829f192c216ff021679cf0d50474b8df56f7b157579b0e43499854abb",
+        "qualification.json": "1475f68cad272a2202c97f9adcb6ce35e86faa9584b22c603d35114b3dcc95e5"
+      },
+      "full_cli_sha256": "9982786606cf9163dd06163018fb4edf60997afa201f5bcf49a95ae3ca47422e"
+    },
+    {
+      "step": "N6",
+      "status": "PASS",
+      "junit": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "creation_pid": 42860,
+      "root_exit": {
+        "kind": "windows-status",
+        "code": 0,
+        "signal": null,
+        "manager_result": null
+      },
+      "normal": true,
+      "scope": "complete-empty",
+      "scope_complete": true,
+      "emergency_cleanup": null,
+      "job_elapsed_seconds": 17.02723039999546,
+      "full_cli_seconds": 115.6730918,
+      "consumed_seconds": 4233.802169400134,
+      "artifact_sha256": {
+        "job.json": "8eca4889caa75c4bff3e93facc05b47b75f7464cb7e27c763c5205af11b6bfe7",
+        "junit.xml": "b1e90cd8b7c103266ac76059c6ead3d244cd2ee21d090503868d6fa3ac1d5b5d",
+        "qualification.json": "e3e028a2f8121f546e72c034d7efa267248a183b0f01451f9cd8a060df632632"
+      },
+      "full_cli_sha256": "b8d7ab8dc5d72f75447a2996b34bd707188dfa4a00b8dd3a2aa0613459e7ca85"
+    },
+    {
+      "step": "host",
+      "status": "PASS",
+      "junit": {
+        "tests": 67,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "creation_pid": 37212,
+      "root_exit": {
+        "kind": "windows-status",
+        "code": 0,
+        "signal": null,
+        "manager_result": null
+      },
+      "normal": true,
+      "scope": "complete-empty",
+      "scope_complete": true,
+      "emergency_cleanup": null,
+      "job_elapsed_seconds": 247.61504280000372,
+      "full_cli_seconds": 344.2636455,
+      "consumed_seconds": 4578.065814900134,
+      "artifact_sha256": {
+        "job.json": "62791cee9f24c727607842ff541b061859bd3184c24b985912bba1360fada625",
+        "junit.xml": "dd2cdaf300ab9292387a0484bd551e6df26abc800b7b8ea2c88c3b0290018ea9",
+        "qualification.json": "5bc4065165176c7ddb22b762e6f805ca5cf1b67bbf4d55d3b1850ef70159982b"
+      },
+      "full_cli_sha256": "4f1bfde356aa31fa59488319661edd9c8c402cdac44250ce420916b457ad0c0f"
+    },
+    {
+      "step": "nonhost",
+      "status": "PASS",
+      "junit": {
+        "tests": 64,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "creation_pid": 42308,
+      "root_exit": {
+        "kind": "windows-status",
+        "code": 0,
+        "signal": null,
+        "manager_result": null
+      },
+      "normal": true,
+      "scope": "complete-empty",
+      "scope_complete": true,
+      "emergency_cleanup": null,
+      "job_elapsed_seconds": 1765.609842400001,
+      "full_cli_seconds": 1859.8974157,
+      "consumed_seconds": 6437.963230600134,
+      "artifact_sha256": {
+        "job.json": "78a99b26a0a0f6019316e58cb76427ff6e65bfc8f028cfab946e5d350c725685",
+        "junit.xml": "27a1def76e2784cd73ab6bc7868124a4d1db28bd83086c58522e56b73340d683",
+        "qualification.json": "c335875513c2f44369064b84f01feca8073281effa13f756cd8fca9fddb84c27"
+      },
+      "full_cli_sha256": "422556f92ce5aa3a7870d6c84b0e9404c48888a9432dafb2fc87934fed60d786"
+    }
+  ],
+  "fresh_native_carry": [],
+  "bounded_eight_job_passed": true,
+  "budget": {
+    "before_fresh_packet_seconds": 3612.8019435001333,
+    "consumed_seconds": 6437.963230600134,
+    "remaining_seconds": 2562.036769399866,
+    "cumulative_seconds": 9000,
+    "accounting": "Each full CLI once; no overlapping internal timer added"
+  },
+  "manifest_computation": {
+    "receipt": "C:\\Users\\lsheng2\\orca\\workspaces\\scrum_dashboard\\f17-b2-integration\\.tmp\\console-intent-20261205\\fresh-manifest-results.json",
+    "sha256": "238943663bf8d0631b81547bd7132a27299876d5366f68e6aed37bf12543303c",
+    "all_done": true,
+    "results": [
+      {
+        "manifest": "C:\\Users\\lsheng2\\orca\\workspaces\\scrum_dashboard\\f17-b2-integration\\openspec\\changes\\add-provider-neutral-project-reporting\\ownership-common-proposal-feature-list.json",
+        "sha256": "4e553559eb9dfaea5f3162088476e1d3ddbdb86a319fb36c912ea5048897cc00",
+        "exit_code": 0,
+        "summary": "3/3 features done",
+        "evidence_scope": "Current-source deterministic plus fresh native/joined"
+      },
+      {
+        "manifest": "C:\\Users\\lsheng2\\orca\\workspaces\\scrum_dashboard\\f17-b2-integration\\openspec\\changes\\add-provider-neutral-project-reporting\\ownership-console-feature-list.json",
+        "sha256": "b5dd4fb6e5efd0c410e297203af2c01991237d83d4d5dd0edd96b02ad975b5f7",
+        "exit_code": 0,
+        "summary": "1/1 features done",
+        "evidence_scope": "Current-source deterministic plus fresh native/joined"
+      },
+      {
+        "manifest": "C:\\Users\\lsheng2\\orca\\workspaces\\scrum_dashboard\\f17-b2-integration\\openspec\\changes\\add-provider-neutral-project-reporting\\ownership-console-intent-feature-list.json",
+        "sha256": "b4d80765de4788c27fd247e94ceb900cc7e6dbb7e3aeafdbce2062db41005e8b",
+        "exit_code": 0,
+        "summary": "2/2 features done",
+        "evidence_scope": "Current-source deterministic plus fresh native/joined"
+      },
+      {
+        "manifest": "C:\\Users\\lsheng2\\orca\\workspaces\\scrum_dashboard\\f17-b2-integration\\openspec\\changes\\add-provider-neutral-project-reporting\\ownership-control-feature-list.json",
+        "sha256": "a0dd5e8fb8108dc01b872c17e8b3ca81bf4ffee42c46821cdabe23fb1ccf865d",
+        "exit_code": 0,
+        "summary": "1/1 features done",
+        "evidence_scope": "Current-source deterministic plus fresh native/joined"
+      },
+      {
+        "manifest": "C:\\Users\\lsheng2\\orca\\workspaces\\scrum_dashboard\\f17-b2-integration\\openspec\\changes\\add-provider-neutral-project-reporting\\ownership-creation-identity-feature-list.json",
+        "sha256": "3b9ab030fb1ceb8cefd672d24a2a87628f1b56e4da98126d4302669beeaf4990",
+        "exit_code": 0,
+        "summary": "1/1 features done",
+        "evidence_scope": "Current-source deterministic plus fresh native/joined"
+      },
+      {
+        "manifest": "C:\\Users\\lsheng2\\orca\\workspaces\\scrum_dashboard\\f17-b2-integration\\openspec\\changes\\add-provider-neutral-project-reporting\\ownership-direct-profile-feature-list.json",
+        "sha256": "9bec4ae6ceb4885fea5c0f1e560600648cb26e4eb67462ded1faf0134447d524",
+        "exit_code": 0,
+        "summary": "3/3 features done",
+        "evidence_scope": "Current-source deterministic plus fresh native/joined"
+      },
+      {
+        "manifest": "C:\\Users\\lsheng2\\orca\\workspaces\\scrum_dashboard\\f17-b2-integration\\openspec\\changes\\add-provider-neutral-project-reporting\\ownership-entry-bridge-proposal-feature-list.json",
+        "sha256": "8de718af272592dce8d1a3d3cf8b13acb3f4476ae6de42dd521cf37a6bdb6f4c",
+        "exit_code": 0,
+        "summary": "1/1 features done",
+        "evidence_scope": "Current-source deterministic plus fresh native/joined"
+      },
+      {
+        "manifest": "C:\\Users\\lsheng2\\orca\\workspaces\\scrum_dashboard\\f17-b2-integration\\openspec\\changes\\add-provider-neutral-project-reporting\\ownership-entry-feature-list.json",
+        "sha256": "25b53254833bfe59c092d079831a9d70a7b38f35add7a307a2d66cc2ba5ae701",
+        "exit_code": 0,
+        "summary": "3/3 features done",
+        "evidence_scope": "Current-source deterministic plus fresh native/joined"
+      },
+      {
+        "manifest": "C:\\Users\\lsheng2\\orca\\workspaces\\scrum_dashboard\\f17-b2-integration\\openspec\\changes\\add-provider-neutral-project-reporting\\ownership-host-control-feature-list.json",
+        "sha256": "aa4726dfeac1932cd8918863d9830a6c91716fb631e688ee74e6943a69df9232",
+        "exit_code": 0,
+        "summary": "2/2 features done",
+        "evidence_scope": "Current-source deterministic plus fresh native/joined"
+      },
+      {
+        "manifest": "C:\\Users\\lsheng2\\orca\\workspaces\\scrum_dashboard\\f17-b2-integration\\openspec\\changes\\add-provider-neutral-project-reporting\\ownership-host-proposal-feature-list.json",
+        "sha256": "0e8d61ffffe2c8c3d52188a3d206f9f8403f3457b20bd1358ae2a63b91d68603",
+        "exit_code": 0,
+        "summary": "4/4 features done",
+        "evidence_scope": "Current-source deterministic plus fresh native/joined"
+      },
+      {
+        "manifest": "C:\\Users\\lsheng2\\orca\\workspaces\\scrum_dashboard\\f17-b2-integration\\openspec\\changes\\add-provider-neutral-project-reporting\\ownership-native-proposal-feature-list.json",
+        "sha256": "457aa191e777ba48270b67dcd6f58f8f52cf742a5bead2039fcb39630f09a4ab",
+        "exit_code": 0,
+        "summary": "6/6 features done",
+        "evidence_scope": "Current-source deterministic plus fresh native/joined"
+      },
+      {
+        "manifest": "C:\\Users\\lsheng2\\orca\\workspaces\\scrum_dashboard\\f17-b2-integration\\openspec\\changes\\add-provider-neutral-project-reporting\\ownership-noninteractive-feature-list.json",
+        "sha256": "b71bd303080d6ecdea4b2210dafae1ddcb6dd6d5455b44e30fee437e3036b7a5",
+        "exit_code": 0,
+        "summary": "1/1 features done",
+        "evidence_scope": "Current-source deterministic plus fresh native/joined"
+      },
+      {
+        "manifest": "C:\\Users\\lsheng2\\orca\\workspaces\\scrum_dashboard\\f17-b2-integration\\openspec\\changes\\add-provider-neutral-project-reporting\\ownership-qualification-entry-feature-list.json",
+        "sha256": "712f633c38dcdb4d7b88104c526d2c71e0ce0ca85278deb3e6ede4a262aa554a",
+        "exit_code": 0,
+        "summary": "1/1 features done",
+        "evidence_scope": "Current-source deterministic plus fresh native/joined"
+      },
+      {
+        "manifest": "C:\\Users\\lsheng2\\orca\\workspaces\\scrum_dashboard\\f17-b2-integration\\openspec\\changes\\add-provider-neutral-project-reporting\\feature_list.json",
+        "sha256": "ebb192f3143c6cd92bb46416af87115bb300eff3c7e5712885bfda79986bcc70",
+        "exit_code": 0,
+        "summary": "7/7 features done",
+        "evidence_scope": "Current-source deterministic plus fresh native/joined"
+      },
+      {
+        "manifest": "C:\\Users\\lsheng2\\orca\\workspaces\\scrum_dashboard\\f17-b2-integration\\openspec\\changes\\embed-ai-base-runtime-in-process\\feature_list.json",
+        "sha256": "7b25e8071ed8e06cd4950e96cd736b4b406b5b7e31a909a53c837a07a18d4cd2",
+        "exit_code": 0,
+        "summary": "3/3 features done",
+        "evidence_scope": "Current-source deterministic plus fresh native/joined"
+      },
+      {
+        "manifest": "D:\\AIGC\\m13-1202\\private-cc42b7a-v1\\source\\openspec\\changes\\extract-embeddable-agent-runtime\\feature_list.json",
+        "sha256": "7c0e650e7ced5afeb1c62924b4081945da6f967ecc8695f8e70dc136ec8429af",
+        "exit_code": 0,
+        "summary": "44/44 features done",
+        "evidence_scope": "Unchanged runtime leaf only; not new ownership"
+      }
+    ],
+    "report_sha256": {
+      "C:\\Users\\lsheng2\\orca\\workspaces\\scrum_dashboard\\f17-b2-integration\\.tmp\\console-intent-20261205\\manifests-complete-host.xml": "6ed0969c297a547381bb9a49854bd8e4127313505f4c034f2d616bb862a2a86e",
+      "C:\\Users\\lsheng2\\orca\\workspaces\\scrum_dashboard\\f17-b2-integration\\.tmp\\console-intent-20261205\\manifests-complete-nonhost.xml": "9528d186163c656713cd589ddb395ba337e1e86faabe5b9a7227a545e4ea1650",
+      "D:\\AIGC\\m13-1205\\own-console-role-v2\\qualification\\N1\\junit.xml": "d63020aa45a499c0013211799a0f7b0ad65a048a4c1d9cb07931efd0178abfe3",
+      "D:\\AIGC\\m13-1205\\own-console-role-v2\\qualification\\N2\\junit.xml": "ccbb4c64cbf60936bb1deca3d95c7a69cafaa6d6041c8447cc81be9a926352a3",
+      "D:\\AIGC\\m13-1205\\own-console-role-v2\\qualification\\N3\\junit.xml": "171523bc2396a9d091be19f3636dd9f2306e6047c9bf1c54b35ee293ad449cc2",
+      "D:\\AIGC\\m13-1205\\own-console-role-v2\\qualification\\N4\\junit.xml": "66a7cef970cb62b00c42069427c8cb66529cfe157df3b5b94402c9db62012157",
+      "D:\\AIGC\\m13-1205\\own-console-role-v2\\qualification\\N5\\junit.xml": "2258ca1829f192c216ff021679cf0d50474b8df56f7b157579b0e43499854abb",
+      "D:\\AIGC\\m13-1205\\own-console-role-v2\\qualification\\N6\\junit.xml": "b1e90cd8b7c103266ac76059c6ead3d244cd2ee21d090503868d6fa3ac1d5b5d",
+      "D:\\AIGC\\m13-1205\\own-console-role-v2\\qualification\\host\\junit.xml": "dd2cdaf300ab9292387a0484bd551e6df26abc800b7b8ea2c88c3b0290018ea9",
+      "D:\\AIGC\\m13-1205\\own-console-role-v2\\qualification\\nonhost\\junit.xml": "27a1def76e2784cd73ab6bc7868124a4d1db28bd83086c58522e56b73340d683",
+      "D:\\AIGC\\m13-1202\\closure-31310-1223\\safe-aib.xml": "6c58e94a8b9b5128c0884f51b0a4ef01afa0562ae9e08d301c87b66f7b8b2bb5"
+    }
+  },
+  "leaf_carry": {
+    "audit": "C:\\Users\\lsheng2\\orca\\workspaces\\scrum_dashboard\\f17-b2-integration\\.tmp\\console-intent-20261205\\leaf-carry-audit.json",
+    "sha256": "0285d7b47ea4f799a6e396fc1bf3ef696ba48ee315fb564dfdb0f99a47e2d166",
+    "aib": "121 cases/44 features;68 source inputs unchanged",
+    "diagnostics": "46 cases;389 source/runner/fixture inputs unchanged",
+    "runtime": "178 installed files and144 distribution versions unchanged",
+    "scope": "Leaf business/API/classification only; not new resource ownership"
+  },
+  "independent_final_signoff": {
+    "verdict": "BOUNDED_TECHNICAL_PASS",
+    "reviewer": "Architect Planner Reviewer",
+    "agent_id": "dc1896d4-5ec6-441a-9eab-bd5e0a00e192",
+    "model": "gpt-5.5",
+    "reasoning_effort": "xhigh",
+    "reviewed_head": "b00a80ec3af183e08e7e3dc9a1821019bac1aa76",
+    "scope": "Exact fresh eight-job results,16 manifests, evidence integration and current docs only",
+    "mode": "Read-only; no native/proof/pytest/suite/edits/delegation",
+    "verification": {
+      "candidate_bindings": 37239,
+      "packet_bindings": 37251,
+      "interpreter_links": 6,
+      "raw_job_junit_qualification_full_cli_files": 32,
+      "fresh_passed_cases": 137,
+      "deterministic_reused_cases": 184,
+      "dashboard_reports": 10,
+      "dashboard_unique_passed_cases": 321,
+      "duplicate_keys": 0,
+      "failed_errored_skipped_cases": 0,
+      "manifests_independently_recomputed_exit0": 16,
+      "host_actor_matches_creation": true,
+      "product_test_manifest_config_diff_from_b1b60f7": "empty"
+    },
+    "issue_counts": {"P0": 0, "P1": 0, "P2": 0, "P3": 0},
+    "boundary": "OWN.E accepted; OWN.F technical signoff child PASS but parent stays open for historical disposition and human Checkpoint2"
+  },
+  "historical_incident_disposition": {
+    "status": "OWNER_DECISION_PENDING",
+    "unresolved": [
+      "Original eight objects' ownership, termination outcomes and shared-host effects",
+      "PID29684 incident",
+      "Failure-time parent-chain uncertainty"
+    ],
+    "old_failures_rewritten": false
+  },
+  "human_checkpoint2": "NOT_GIVEN",
+  "parent_reporting_f17_aib": "NOT_CLOSED",
+  "publication_restart_real_data_operations": "NOT_AUTHORIZED_NOT_PERFORMED"
+}
