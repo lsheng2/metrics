@@ -333,9 +333,11 @@
     "scripts": {
       "agent_id": "7d1b9170-e042-4ba1-9b40-6d21361d3f34",
       "catalog_nodes": 1231,
-      "worker_candidates": 1117,
-      "held": 114,
-      "holds": "Release-pinned installer37; PowerShell/archive/launcher/native/loopback families; three source-Git-dependent gates; real shared-host snapshot and process-window qualification",
+      "worker_candidates": 1154,
+      "held": 77,
+      "holds": "74 PowerShell/archive/launcher/native/loopback/shared-host cases plus3 current-checkout Git gates",
+      "review_correction": "All37 windows_install_smoke nodes use synthetic manifests/wheels/fake environments or pre-spawn refusal; no installed-dev12/shared-interpreter consumption. They may join a synthetic worker without changing their dev12 oracle.",
+      "git_gate_plan": "Three exact source-Git nodes need a separate frozen C/read-only checkout lane, not a fabricated .git directory in an archive",
       "execution_admitted": false
     },
     "ui": {
