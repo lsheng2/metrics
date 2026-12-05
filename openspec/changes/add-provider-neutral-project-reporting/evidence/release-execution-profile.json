@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "P0_AND_P1_V2_PASSED_SLE_INACTIVE",
+  "status": "P0_AND_P1_V2_PASSED_SLE_STOPPED_COLLECTION_SELECTOR_MISMATCH",
   "authority": "Owner2026-12-05T23:23 unattended technical continuation; coordinator declares bounded execution supplement, not personal acceptance",
   "catalog": {
     "source": "release-collection-preflight.json",
@@ -152,6 +152,11 @@
       "check_only": "Fresh exit0/206 nodes; all bindings verified and output/claim/debit absent",
       "verdict": "READY for this206-node dispatch only; no whole Release Gate or acceptance"
     },
+    "final_signoff": {
+      "agent_id": "c9298f1f-7970-499c-8192-5ca0f06d92cc",
+      "blocking_findings": 0,
+      "verdict": "Actual206-node bounded PASS; raw Job/JUnit/debit, old failure and original state independently rehashed; no rerun or broader acceptance"
+    },
     "native_dispatched": true,
     "whole_release_gate_passed": false,
     "result": {
@@ -206,7 +211,29 @@
       "verdict": "READY only for304 worker nodes; four native probes remain held"
     },
     "static_check": "Exit0/304; native_dispatched=false",
-    "native_dispatched": false
+    "native_dispatched": true,
+    "result": {
+      "passed": false,
+      "testcase_passed": 0,
+      "testcase_elements": 0,
+      "selected_not_run": 304,
+      "collection_observed": 303,
+      "failure": "pytest exit4: test_host_entry_policy.py::test_strict_evidence_before_native not found; all bodies unrun. Selector/catalog mismatch under investigation, not silently dropped.",
+      "root_creation_pid": 53168,
+      "root_exit_code": 4,
+      "normal_verdict": null,
+      "emergency_cleanup": "complete-empty; cleanup_complete=true; errors=[]",
+      "job_seconds": 3.103887000004761,
+      "network_attempts": 0,
+      "full_cli_seconds": 99.7698544,
+      "consumed_seconds": 8606.947425300134,
+      "sha256": {
+        "full-cli-debit.json": "80236b24ad5f3a9dbc946e7d58f8c21ac0f44f21ed677825ffe1ec223b106fd2",
+        "run-once/job.json": "45d4c8c80d593dc0a3f6fa8e22de26cd2d446c7da69d206c3ce2f06c3d830e1f",
+        "run-once/junit.xml": "b9a32e0b5d7c9189bae9f21119f6d923cf12f9e5ae306a72cac4736c119e29d1",
+        "run-once/result.json": "d2f1337bfbe3980559962075beab8e1afd2cf6d3841f22f2f5b8b00ebea4c61e"
+      }
+    }
   },
   "remaining_scope": "Scripts/SLE/PM/UI/host still need exact execution/results; host runtime entries/Grafana/source-copy prerequisites remain explicit gates",
   "whole_release_gate_passed": false,
