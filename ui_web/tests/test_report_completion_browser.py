@@ -93,13 +93,17 @@ class TestReportCompletionBrowser(ReportAuthoringBrowserTestCase):
         path = reverse('ui_web:project_stage_reports', kwargs={
             'project_id': self.project.id, 'stage_id': self.stage.id,
         })
+        create_path = reverse('ui_web:report_draft_create', kwargs={
+            'project_id': self.project.id, 'stage_id': self.stage.id,
+        })
+        selector = f'form[action="{create_path}"] select[name="template_choice"]'
         requests = []
         before = len(self.completion.reference_reader.calls)
-        browser = BrowserPage(self.live_server_url + path, ready_selector='select[name="template_choice"]',
+        browser = BrowserPage(self.live_server_url + path, ready_selector=selector,
                               before_goto=lambda page: self._observe_completion(page, requests))
         with browser as page:
             page.reload(wait_until='domcontentloaded')
-            choice = page.locator('select[name="template_choice"]').first
+            choice = page.locator(selector)
             values = choice.locator('option').evaluate_all('items => items.map(item => item.value)')
             self.assertGreaterEqual(len(values), 2)
             original = choice.input_value()

@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 from django.test import Client, TestCase, override_settings
 from django.test.html import parse_html
@@ -152,6 +153,32 @@ class TestReportAuthoringViews(CaptureArchiveScenario, ProjectRouteTestSupport, 
         textareas = [node for node in html_elements(parse_html(content)) if node.name == 'textarea']
         self.assertTrue(all('data-report-assist-instruction' in dict(node.attributes) for node in textareas))
         self.assertIn('Saved report preview', content)
+
+    def test_shouldRenderDraftTemplateChoicesWithoutReferenceLookup(self):
+        from project_management.models import Project
+
+        Project.objects.create(id=self.project.id, owner_subject=self.actor.subject,
+                               key=self.project.key, name=self.project.name)
+        url = reverse('ui_web:project_stage_reports', kwargs={
+            'project_id': self.project.id, 'stage_id': self.stage.id,
+        })
+        with patch('project_management.services.report_completion.ReportCompletionService.suggest',
+                   side_effect=AssertionError('GET must not request completion')) as completion, \
+                patch('provider_sync.app.api.references.JiraProviderReferenceReader.read',
+                      side_effect=AssertionError('GET must not read provider references')) as provider:
+            response = self.client.get(url, **self.auth('alice'))
+
+        self.assertEqual(200, response.status_code)
+        forms = [node for node in html_elements(parse_html(response.content.decode('utf-8')))
+                 if node.name == 'form' and dict(node.attributes).get('action') == self.create_url()]
+        self.assertEqual(1, len(forms))
+        choices = [node for node in html_elements(forms[0])
+                   if node.name == 'select' and dict(node.attributes).get('name') == 'template_choice']
+        self.assertEqual(1, len(choices))
+        options = [node for node in html_elements(choices[0]) if node.name == 'option']
+        self.assertGreaterEqual(len(options), 2)
+        completion.assert_not_called()
+        provider.assert_not_called()
 
     def test_shouldSaveRichAuthoredPayloadWithHashCasAndRenderPersistedPaint(self):
         draft_id, _ = self.create_authored_draft(601)
