@@ -5,6 +5,12 @@ This file preserves historical evidence and decisions, not current task status.
 Use [tasks.md](tasks.md) for the current frontier, checkbox ledger and approved execution order.
 Old pauses, paths, versions and pending statements below must be interpreted at their recorded time.
 
+## Prior UI Stop Boundary
+
+Moved verbatim after the owner's22:48 request for a bounded root-cause diagnostic; the v5 failure is not reopened or reclassified.
+
+- AUTHOR.UI.STOP (2026-12-05 afterv5; independent d67d5b98 final receipt review): v5 FAILED/STOP,1PASS/1FAIL/4NOTRUN; root44688 exit1/emergency complete-empty, no normal qualification.180.7989641 fullCLI retained =>7217.575709200134/9000. Codefocus works through3 format contexts; link cause unknown without failed-state DOM/caret. No v6/blind iterations/weakened assertion. Next must be separately bounded diagnostic-only; H1/Checkpoint2/fullRelease/evidence retention block topic closure/merge/cleanup. Main remains419d377, no push.
+
 ## Consumed v5 Code Focus Re-plan
 
 Moved verbatim from tasks.md after v5 completed the code context but failed the link context; independent final review confirms FAILED/STOP.

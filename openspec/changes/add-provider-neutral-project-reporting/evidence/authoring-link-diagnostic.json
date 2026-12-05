@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "status": "DIAGNOSTIC_ONLY_EXACT_READY_INACTIVE",
+  "owner_request": "2026-12-05T22:48:48+08:00: debug/root cause and best fix; no human acceptance or merge implied",
+  "scope": "One diagnostic-only original v5 format-context method, with seven passive DOM/focus/selection captures; all actions/assertions unchanged",
+  "root": "D:\\AIGC\\m13-1205\\authoring-link-diagnostic-v1",
+  "base_source_commit": "1d59112cb48709531c0d916e217683ce7de5e47f",
+  "packet_sha256": "687cd3edb5f0451348c692320f491933a775c84cef7ba5797a724357edb8edf0",
+  "inactive_approval_sha256": "1fedce7db0dbc165c5e81adbf0e0d9c6036aea3f47fe4356a7aa2d41b95565bf",
+  "expected_boolean_only_active_sha256": "15c02dde945c80b165b9f3c62080d1b5814c33733223b38de92534d660cccf15",
+  "preparation_sha256": "3cba02900488244298eae8838ad3311378de3bde05e68a3f3419c3f7c6b2294f",
+  "original_test_sha256": "12642d5767309355c9983a13ad64c55c3c5993f953732a7ff4465f2ea192513f",
+  "instrumented_test_sha256": "1bc3677b334db2b1fde77f23509115182f2ffbd042ee99badd37aab713e8cb83",
+  "capture_helper_sha256": "9bf066c55de63b11872bfd9bd71e2a9cd9cf304682c92cbc9ecb70cae95e3a1c",
+  "source_files": 2452,
+  "chrome_files": 268,
+  "bindings": 2740,
+  "nodes": [
+    "ui_web/tests/test_report_completion_browser.py::TestReportCompletionBrowser::test_shouldKeepMountedHeadingCodeAndLinkLookupFree"
+  ],
+  "observations": [
+    "selected-text", "link-attached", "editor-clicked", "end", "left", "typed-one", "delete"
+  ],
+  "capture_limit": "Only the owned synthetic first note's bounded DOM/text/links and active element/selection; no cookies, storage, real provider or user profile",
+  "pure_guards": {
+    "junit": ".tmp/authoring-link-diag-20261205/capture-contract.xml",
+    "sha256": "564c8ffa6f1d2a867f58a0c75ab82584a10b50ccc52fca70d7ac5c4721fb22f8",
+    "passed": 3,
+    "scope": "Removing capture AST nodes restores entire original test module; changed actions refuse; state records retain missing anchor without relabeling",
+    "network_attempts": 0
+  },
+  "static_check": "PASS; no native dispatch, one exact node, original Chrome pin consumed",
+  "exact_review": {
+    "agent_id": "d67d5b98-2de3-4139-aca4-91fabded4deb",
+    "model": "gpt-5.5",
+    "reasoning_effort": "xhigh",
+    "blocking_findings": 0,
+    "fresh_check_only_exit_code": 0,
+    "verdict": "Diagnostic-only inactive READY; captures passive, original actions/assertions preserved, all predecessor debits/Jobs rehashed",
+    "limit": "No qualification, human acceptance or merge authority"
+  },
+  "budget": {
+    "prior_seconds": 7217.575709200134,
+    "ceiling_seconds": 9000,
+    "job_seconds": 600,
+    "cleanup_seconds": 5,
+    "accounting": "Full CLI once; original failures/state unchanged. A later corrected qualification requires actual-balance admission."
+  },
+  "original_test_outcome_preserved": true,
+  "qualification_passed": false,
+  "native_dispatched": false,
+  "human_acceptance": false
+}
