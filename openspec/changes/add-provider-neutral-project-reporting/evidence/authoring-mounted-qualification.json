@@ -159,6 +159,83 @@
     },
     "not_closed": "Future dispatcher must propagate its exact pinned executable to this fixture, prove consumption and obtain a new exact one-shot gate. No corrected mounted result exists."
   },
+  "launch_contract_repair": {
+    "status": "IMPLEMENTATION_REVIEWED_PENDING_NEW_INACTIVE_CANDIDATE",
+    "root_cause": "Integrity binding and launch-time selection were independent authorities; a pinned executable was never consumed. subTest additionally defeated first-error stop.",
+    "producer": "scripts/validation/owned_ui_launch.py",
+    "consumer": "ui_web/tests/report_authoring_browser_support.py",
+    "new_dispatch_entry": ".tmp/authoring-ui-v3-20261205/run_ui_packet.py",
+    "architecture": [
+      "Private UI schema2 only; no schema1 execution compatibility",
+      "Static and execution paths share build_ui_launch_spec; execution delegates to unchanged run_owned_job and absolute deadline",
+      "Packet executable/hash become mandatory evidence-root/executable/SHA256 context",
+      "Fixture verifies complete context and binary hash before Playwright starts; qualification supplies executable_path without channel fallback",
+      "New caller imports one new-source tooling package; original source-bound manifest/interpreter links remain independently hash-verified",
+      "Failed v2 debit and completed emergency cleanup are immutable predecessors; no budget reset"
+    ],
+    "red": {
+      "consumer": {
+        "junit": ".tmp/authoring-launch-contract-20261205/consumer-red.xml",
+        "sha256": "8ed56dd147529f306fb4b9ba456b976b2be3248dad29a42b1db3fdb9d0027173",
+        "failed": 10,
+        "passed_controls": 21
+      },
+      "producer": {
+        "junit": ".tmp/authoring-launch-contract-20261205/producer-red.xml",
+        "sha256": "c06af17367e0ec0e4e2ca7e64cb8dd2a1a32f0a772d650e2cf627539a6fa94b7",
+        "failed": 8,
+        "reason": "Proposed adapter did not yet exist; not eight product defects"
+      },
+      "preflight": {
+        "junit": ".tmp/authoring-launch-contract-20261205/preflight-red.xml",
+        "sha256": "db19f576e426da2a5c6e797e624d420b5351045c717f84e3235c8b0a59b60874",
+        "failed": 2,
+        "reason": "Old UI schema was not refused and static materialization required an existing output directory"
+      },
+      "parent_path_control": "Existing canonical guard already rejected traversal; initial test expected the wrong exception class. No new production traversal vulnerability claimed."
+    },
+    "green": {
+      "junit": ".tmp/authoring-launch-contract-20261205/contract-final.xml",
+      "sha256": "2389c246239ebef86fc691a5fbde1513d68871ee5ea92ab32e64a713d9664ac7",
+      "passed": 53,
+      "selection": [
+        "scripts/tests/test_owned_ui_launch.py",
+        "ui_web/tests/test_report_browser_lifecycle.py",
+        "scripts/tests/test_owned_qualification_job.py"
+      ],
+      "network_attempts": 0
+    },
+    "caller_consumption": {
+      "junit": ".tmp/authoring-launch-contract-20261205/caller-green.xml",
+      "sha256": "1152269a18beda973a94e51cde765995243e541604aeb33458bf2c2c01d6953a",
+      "passed": 2,
+      "scope": "Real v3 main/require AST bodies with synthetic admission and Job/browser IO, real launch adapter and real BrowserPage; both check-only and dispatch branches",
+      "not_proven": "Actual admission, Chrome execution, native ownership or mounted UI success",
+      "network_attempts": 0
+    },
+    "module_gate": {
+      "passed": true,
+      "fetched_origin": true,
+      "checked_files": 1473,
+      "baseline_violations": 62,
+      "output": ".tmp/authoring-launch-contract-20261205/module-boundaries.json"
+    },
+    "incremental_review": {
+      "agent_id": "d67d5b98-2de3-4139-aca4-91fabded4deb",
+      "model": "gpt-5.5",
+      "reasoning_effort": "xhigh",
+      "verdict": "No blocking findings; implementation-only and draft-readiness may commit",
+      "blocking_findings": 0,
+      "independent_pure_rerun": "53 passed in1.68s; network_attempts=0",
+      "setup_failure_retained": "First reviewer invocation omitted asyncio loop-scope and stopped on warning-as-error; explicit function loop-scope rerun passed",
+      "limit": "Not exact v3 readiness, Chrome qualification, historical waiver or human acceptance"
+    },
+    "native_dispatched": false,
+    "cumulative_seconds": 6542.926313000134,
+    "new_native_authorization": "NOT_GIVEN",
+    "docs_impact": "Operations/config: docs/validation/dashboard-ai-e2e-runbook.zh.md",
+    "whole_authoring_or_parent_closed": false
+  },
   "test_design_review": {
     "reviewer_agent_id": "e4bf587f-7072-4b2a-a3e3-53e59d5ffeb0",
     "model": "gpt-5.5",

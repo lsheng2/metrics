@@ -5,6 +5,12 @@ This file preserves historical evidence and decisions, not current task status.
 Use [tasks.md](tasks.md) for the current frontier, checkbox ledger and approved execution order.
 Old pauses, paths, versions and pending statements below must be interpreted at their recorded time.
 
+## Completed Mounted Fixture Failure Disposition
+
+Moved verbatim from tasks.md on 2026-12-05 after0f0f113; the failed native result remains unchanged.
+
+- AUTHOR.MOUNTED.FAILURE (delegated, 2026-12-05 after7f1691f): retain failed v2 and fullCLI104.9630824 debit; exact reviewer d67d5b98 confirms unconsumed Chrome pin and subTest failfast defects. Only worktree fixture fixes proceed: explicit absolute browser pin and first-error propagation,5 RED->24 fake-IO PASS, independent P0-P3 blocking0. No new native run/old packet reset; consumed owner grant is preserved verbatim in execution-history.md.
+
 ## Consumed Mounted UI Grant
 
 Moved verbatim from tasks.md on 2026-12-05 after the failed v2 attempt; failure and actual debit remain preserved.

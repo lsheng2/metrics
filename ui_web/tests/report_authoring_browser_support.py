@@ -1,3 +1,4 @@
+import hashlib
 import json
 import os
 import socket
@@ -181,18 +182,13 @@ class BrowserPage:
         self.before_goto = before_goto
 
     def __enter__(self):
+        launch = browser_launch_options()
         self._stack = ExitStack()
         original_connect = socket.socket.connect
         self._stack.callback(setattr, socket.socket, 'connect', original_connect)
         socket.socket.connect = local_only_connect
         try:
             self.playwright = self._stack.enter_context(sync_playwright())
-            launch = {'headless': True, 'channel': 'chrome'}
-            executable = os.environ.get('AUTHORING_UI_CHROME_EXECUTABLE')
-            if executable is not None:
-                if not Path(executable).is_absolute():
-                    raise ValueError('Explicit browser executable must be absolute')
-                launch['executable_path'] = executable
             self.browser = self.playwright.chromium.launch(**launch)
             self._stack.callback(self.browser.close)
             self.context = self.browser.new_context(
@@ -223,6 +219,30 @@ class BrowserPage:
 
     def __exit__(self, exc_type, exc, traceback):
         return self._stack.__exit__(exc_type, exc, traceback)
+
+
+def browser_launch_options():
+    evidence, executable, expected = (
+        os.environ.get(name) for name in (
+            'AUTHORING_UI_EVIDENCE_ROOT', 'AUTHORING_UI_CHROME_EXECUTABLE', 'AUTHORING_UI_CHROME_SHA256',
+        )
+    )
+    if evidence is None and executable is None and expected is None:
+        return {'headless': True, 'channel': 'chrome'}
+    if evidence is None or executable is None or expected is None:
+        raise ValueError('Complete qualified browser binding is required')
+    if not Path(evidence).is_absolute() or not Path(executable).is_absolute():
+        raise ValueError('Qualified browser paths must be absolute')
+    if len(expected) != 64 or any(char not in '0123456789abcdef' for char in expected):
+        raise ValueError('Qualified browser hash is invalid')
+    try:
+        with Path(executable).open('rb') as stream:
+            actual = hashlib.file_digest(stream, 'sha256').hexdigest()
+    except OSError as error:
+        raise ValueError('Qualified browser file is unavailable') from error
+    if actual != expected:
+        raise ValueError('Qualified browser bytes changed')
+    return {'headless': True, 'executable_path': executable}
 
 
 def form_fields_from_request(request):

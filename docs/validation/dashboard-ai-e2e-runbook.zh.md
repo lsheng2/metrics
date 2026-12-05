@@ -133,9 +133,14 @@ Outlook接收端、真实provider及调度器分别属于RA38、RA40、RA70–RA
 JUnit最终只有首个testcase且带4个failure；其余5个节点未运行，不能把终端的“1 passed”当作UI成功。
 原始Job的应急清理证明complete-empty，但没有正常退出verdict。
 
-当前工作树已增加显式冻结执行文件输入与首异常传播，5个RED后24项fake-IO检查通过；
-没有重跑Chrome，也没有改写失败v2。下一份独立发行物必须把其hash-bound
-`chrome_executable`传给测试夹具的`AUTHORING_UI_CHROME_EXECUTABLE`，证明启动参数实际消费该值。
+当前资格启动采用单一消费链：UI packet schema2中的`chrome_executable`及bindings哈希，
+由`owned_ui_launch`构造实际LaunchSpec；静态检查与执行使用同一builder，仍委托原Job控制器。
+夹具要求`AUTHORING_UI_EVIDENCE_ROOT`、`AUTHORING_UI_CHROME_EXECUTABLE`、
+`AUTHORING_UI_CHROME_SHA256`三个字段完整，并在启动Playwright driver前复核路径和磁盘哈希。
+资格模式只传`executable_path`，不再使用channel发现；字段缺失或文件变化直接拒绝。
+普通非资格测试保留原行为。首异常直接传播，不再由`subTest`吞掉。
+53项契约/生命周期/原Job替身检查及2项新调度入口接线检查通过，均没有启动真实浏览器。
+这些证据不等于mounted UI资格；失败v2与其已消费的一次授权保持原样。
 不要安装另一份Chrome、恢复用户`LOCALAPPDATA`、复制全部ambient环境或删除一次性marker来重试。
 只有新的exact冻结/审批才能再执行；H1、Checkpoint2与整个authoring资格仍然分开。
 

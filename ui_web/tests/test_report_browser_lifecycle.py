@@ -1,3 +1,4 @@
+import hashlib
 import socket
 from types import SimpleNamespace
 import unittest
@@ -7,6 +8,21 @@ import pytest
 from ui_web.tests import report_authoring_browser_support as support
 from ui_web.tests import test_report_completion_browser as completion_tests
 from ui_web.tests import test_report_template_browser as templates
+
+
+@pytest.fixture(autouse=True)
+def isolated_browser_binding(monkeypatch):
+    for name in ("AUTHORING_UI_EVIDENCE_ROOT", "AUTHORING_UI_CHROME_EXECUTABLE", "AUTHORING_UI_CHROME_SHA256"):
+        monkeypatch.delenv(name, raising=False)
+
+
+def qualified_browser(monkeypatch, tmp_path):
+    executable = tmp_path / "pinned-chrome.exe"
+    executable.write_bytes(b"synthetic browser image, never executed")
+    monkeypatch.setenv("AUTHORING_UI_EVIDENCE_ROOT", str(tmp_path))
+    monkeypatch.setenv("AUTHORING_UI_CHROME_EXECUTABLE", str(executable))
+    monkeypatch.setenv("AUTHORING_UI_CHROME_SHA256", hashlib.sha256(executable.read_bytes()).hexdigest())
+    return executable
 
 
 class InjectedFailure(RuntimeError):
@@ -131,22 +147,22 @@ def test_browser_observer_failure_releases_browser_and_driver_before_navigation(
 
 def test_browser_consumes_explicit_frozen_executable_without_channel_discovery(monkeypatch, tmp_path):
     resources = BrowserResources(None)
-    executable = str(tmp_path / "pinned-chrome.exe")
-    monkeypatch.setenv("AUTHORING_UI_CHROME_EXECUTABLE", executable)
+    executable = qualified_browser(monkeypatch, tmp_path)
     monkeypatch.setattr(support, "sync_playwright", lambda: resources)
 
     with support.BrowserPage("http://127.0.0.1:1/"):
         pass
 
     assert resources.launch_arguments == [{
-        "headless": True, "channel": "chrome", "executable_path": executable,
+        "headless": True, "executable_path": str(executable),
     }]
 
 
 @pytest.mark.parametrize("executable", ["", "relative-chrome.exe"])
-def test_invalid_explicit_browser_path_refuses_without_discovery(monkeypatch, executable):
+def test_invalid_explicit_browser_path_refuses_without_discovery(monkeypatch, tmp_path, executable):
     resources = BrowserResources(None)
     original_connect = socket.socket.connect
+    qualified_browser(monkeypatch, tmp_path)
     monkeypatch.setenv("AUTHORING_UI_CHROME_EXECUTABLE", executable)
     monkeypatch.setattr(support, "sync_playwright", lambda: resources)
 
@@ -155,8 +171,49 @@ def test_invalid_explicit_browser_path_refuses_without_discovery(monkeypatch, ex
             pytest.fail("Invalid explicit browser path must not enter the body")
 
     assert resources.launch_arguments == []
-    assert resources.stops == 1
+    assert resources.stops == 0
     assert socket.socket.connect is original_connect
+
+
+@pytest.mark.parametrize("missing", [
+    ("AUTHORING_UI_CHROME_EXECUTABLE", "AUTHORING_UI_CHROME_SHA256"),
+    ("AUTHORING_UI_CHROME_EXECUTABLE",),
+    ("AUTHORING_UI_CHROME_SHA256",),
+    ("AUTHORING_UI_EVIDENCE_ROOT",),
+])
+def test_partial_qualification_context_refuses_before_driver_start(monkeypatch, tmp_path, missing):
+    qualified_browser(monkeypatch, tmp_path)
+    for name in missing:
+        monkeypatch.delenv(name)
+    resources = BrowserResources(None)
+    monkeypatch.setattr(support, "sync_playwright", lambda: resources)
+
+    with pytest.raises(ValueError, match="binding"):
+        with support.BrowserPage("http://127.0.0.1:1/"):
+            pytest.fail("Partial qualification must not fall back to browser discovery")
+
+    assert resources.launch_arguments == []
+    assert resources.stops == 0
+
+
+@pytest.mark.parametrize("fault", ["changed", "missing", "malformed-hash"])
+def test_qualified_browser_integrity_refuses_before_driver_start(monkeypatch, tmp_path, fault):
+    executable = qualified_browser(monkeypatch, tmp_path)
+    if fault == "changed":
+        executable.write_bytes(b"different synthetic image")
+    elif fault == "missing":
+        executable.unlink()
+    else:
+        monkeypatch.setenv("AUTHORING_UI_CHROME_SHA256", "not-a-sha256")
+    resources = BrowserResources(None)
+    monkeypatch.setattr(support, "sync_playwright", lambda: resources)
+
+    with pytest.raises(ValueError, match="browser"):
+        with support.BrowserPage("http://127.0.0.1:1/"):
+            pytest.fail("An unverified browser must not be launched")
+
+    assert resources.launch_arguments == []
+    assert resources.stops == 0
 
 
 @pytest.mark.parametrize("method_name", [

@@ -485,6 +485,43 @@ Diagnostic base-table metadata has no retained events and excludes the live WAL;
 it supplies no complete historical coverage. User-impact observations remain
 unreported. Stop this investigation rather than expanding to unrelated records.
 
+### Mounted qualification executable authority
+
+The v2 failure exposed an authority split, not a missing Chrome installation.
+The issuer bound one executable, while the fixture independently resolved a
+channel under an isolated environment. Static integrity did not prove consumption.
+Separately, nested unittest subTest handling defeated the outer fail-fast promise.
+
+The 2026-12-05T20:08 owner request selects a narrow qualification-layer repair:
+
+| Boundary | Authority and required proof |
+| --- | --- |
+| Packet -> launch plan | A tooling-owned adapter under scripts/validation consumes the existing chrome_executable and its bindings hash, validates the local file and constructs the actual LaunchSpec. No second executable selection or ambient environment copy. |
+| Launch plan -> fixture | Explicit AUTHORING_UI_EVIDENCE_ROOT, AUTHORING_UI_CHROME_EXECUTABLE and AUTHORING_UI_CHROME_SHA256 travel together. Partial qualification context refuses instead of falling back to channel discovery. |
+| Fixture -> Playwright | Before starting the driver, validate the absolute path and expected hash; pass executable_path without a competing channel in qualification mode. Ordinary nonqualification tests retain their existing channel behavior. |
+| Launch -> cleanup | Delegate to the existing run_owned_job and original WorkloadScope. No new process manager, SLE public API, PID discovery, profile or business deadline. |
+| Failure -> verdict | The first context exception propagates; exact JUnit and original Job verdict decide success. Markers are supplementary only. |
+| Static -> native qualification | Cross-boundary fake-IO tests must execute packet -> actual LaunchSpec -> actual fixture -> fake launcher, including omitted/tampered binding negatives. They do not replace a newly approved native run. |
+
+The adapter belongs to tooling, not the generic lifecycle engine or report domain.
+The UI fixture consumes environment values without importing tooling internals.
+This separates policy/configuration from reusable native control and avoids a
+test-only production API or another launcher implementation.
+The current private UI packet schema is2 and refuses schema1; the older failed
+packet remains historical, not a compatibility path. Static plan materialization
+uses the same builder as execution and must not create an output directory.
+The separate v3 dispatcher draft calls this adapter instead of constructing another
+LaunchSpec. Its source snapshot imports one consistent tooling package; original
+base input/link bindings are checked against the fixed already-qualified manifest.
+The issuer's code-delta allowlist excludes app/SLE/control changes, and the dispatcher
+also requires byte-equal original Job control. No old-source ROOT is overwritten
+to make a new-source validation pass. The latest failed UI debit and complete
+emergency cleanup remain explicit, hash-bound predecessors.
+
+Original v2 source, scripts, receipts and consumed grant remain immutable.
+The latest cumulative debit is6542.926313000134/9000. Fixing code or producing a
+new inactive candidate does not reactivate that grant, waive H1 or sign Checkpoint2.
+
 ## Design sources (not native qualification)
 
 - [Kernel cgroup v2 contract](https://docs.kernel.org/admin-guide/cgroup-v2.html):
