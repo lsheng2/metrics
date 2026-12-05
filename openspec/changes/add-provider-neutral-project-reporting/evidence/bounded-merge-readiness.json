@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-05",
+  "kind": "Read-only merge-readiness review receipt; not an execution ledger",
+  "reviewed_head": "a963c2e786c4cd36e63ba703a4c2f308b9c93be0",
+  "main": "419d377",
+  "branch": "lsheng2/f17-b2-integration",
+  "reviewer": {
+    "agent_id": "c9298f1f-7970-499c-8192-5ca0f06d92cc",
+    "role": "Validation Engineer",
+    "model": "gpt-5.5",
+    "reasoning_effort": "xhigh",
+    "mode": "Read-only; no tests, native processes, browser, edits or cleanup"
+  },
+  "verdict": "NEEDS_FIX",
+  "branch_snapshot": {
+    "commits_beyond_main": 160,
+    "changed_files": 256,
+    "main_is_ancestor": true,
+    "main_checkout_clean": true,
+    "main_checkout": "D:\\AIGC\\scrum_dashboard"
+  },
+  "supported_scope": {
+    "ownership": "Sourceb1b60f7:137 fresh cases,8 normal-empty Jobs,16 applicable manifests and independent signoff",
+    "summary_recovery_trust": "Existing SUMMARY manifest7/7; not reopened by the UI launcher failure",
+    "completion": "RA16 Python9 and RA08/09 Node36 support only their named lower-layer contracts"
+  },
+  "findings": [
+    {
+      "id": "MERGE-V3-RECORD",
+      "fact": "Reviewed authorization-only HEAD did not yet record completed v3 failure",
+      "subsequent_resolution": "a0b0dd6 records original v3 failure and complete cumulative debit; no retroactive PASS"
+    },
+    {
+      "id": "MERGE-MOUNTED",
+      "fact": "v3 failed before page access;1 failure/5 not run; no current mounted success at review",
+      "authority": "evidence/authoring-mounted-qualification.json supplies subsequent source-bound results"
+    },
+    {
+      "id": "MERGE-HUMAN",
+      "fact": "H1 informed disposition and Checkpoint2 are not given",
+      "owner_response": "Explicit H1 form was attempted; user unavailable and will review later. No acceptance inferred."
+    },
+    {
+      "id": "MERGE-RELEASE",
+      "fact": "The whole branch has no completed Release Gate for the state to be merged",
+      "authority": "openspec/docs/validation/gate-and-ci-plan.md:14,40-52,70-78",
+      "requirement": "Complete Full Local Gate, then Grafana artifact, browser and runtime evidence add-ons",
+      "limit": "Historical ownership manifests support unchanged scoped authority, not a substitute for the entire merge gate. Resolve legacy interpreter examples against current isolated-lane and9000-second constraints before execution; no broad suite was silently launched."
+    },
+    {
+      "id": "MERGE-RETENTION",
+      "fact": "Committed receipts reference worktree-local .tmp and external/session artifacts",
+      "requirement": "Prove explicit evidence retention before removing the worktree; do not discard hash-bound inputs"
+    }
+  ],
+  "parent_change_archive_allowed": false,
+  "merge_performed": false,
+  "push_performed": false,
+  "branch_or_worktree_deleted": false,
+  "current_frontier_authority": "../tasks.md"
+}

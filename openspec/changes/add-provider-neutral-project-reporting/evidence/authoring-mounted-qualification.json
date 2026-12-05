@@ -350,7 +350,36 @@
       "verdict": "Narrow code commit allowed; not merge/cleanup or browser qualification",
       "failure_preservation": "v3 Job/JUnit/result/debit, v2 debit and original eight-job state hashes verified unchanged"
     },
-    "new_v4_drafts": ".tmp/authoring-ui-v4-20261205; unissued; carries both failed UI debits through6862.766818000134",
+    "v4_candidate": {
+      "status": "STATIC_EXACT_READY_INACTIVE",
+      "root": "D:\\AIGC\\m13-1205\\authoring-mounted-v4",
+      "source_commit": "a0b0dd628758a1783135fcdf71ed0721d939dafe",
+      "packet_sha256": "8521bdcc8b534b29f0ec05e5e59f36eff276c906db6311ac7b1213d4ed0b3e48",
+      "inactive_approval_sha256": "3528929f0305f012a178996e2b0b9ca675ec98d6ab4ad5bf2c3d657e29db9ec1",
+      "expected_boolean_only_active_sha256": "53a483e0203c0c5233f7e259bdbf11eb07cbdf46a850cb72ac8b1b6afb6c4e1c",
+      "source_archive_sha256": "2d339d510971f936eb67cd13dcd8da7af1645fa9512aa52a4fe0c2c5ecf7b847",
+      "preparation_sha256": "48f264aea52c4f9524244167f25118f0a07b4f52776ba60aa8557d8c6a046e3d",
+      "source_files": 2450,
+      "chrome_files": 268,
+      "new_bindings": 2731,
+      "exact_nodes": 6,
+      "static_check": "PASS; real frozen-source builder emits owned USERPROFILE/AppData/{Local,Roaming}; exact Chrome pin preserved; no output directory created",
+      "exact_review": {
+        "agent_id": "d67d5b98-2de3-4139-aca4-91fabded4deb",
+        "model": "gpt-5.5",
+        "reasoning_effort": "xhigh",
+        "blocking_findings": 0,
+        "fresh_check_only_exit_code": 0,
+        "verdict": "STATIC_EXACT_READY_INACTIVE; one boolean-only activation and single600s+5s dispatch technically ready",
+        "budget_reserve_after_declared_job_cleanup": 1532.2331819998662,
+        "limit": "Reserve still funds full-CLI overhead; no native result, H1, Checkpoint2 or Release Gate acceptance"
+      },
+      "prior_seconds": 6862.766818000134,
+      "ceiling_seconds": 9000,
+      "job_seconds": 600,
+      "cleanup_seconds": 5,
+      "native_dispatched": false
+    },
     "native_dispatched": false
   },
   "test_design_review": {
