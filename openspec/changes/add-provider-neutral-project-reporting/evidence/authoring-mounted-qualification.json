@@ -280,7 +280,7 @@
     },
     "native_dispatched": false,
     "cumulative_seconds": 6542.926313000134,
-    "new_native_authorization": "NOT_GIVEN",
+    "new_native_authorization": "Owner2026-12-05T21:39:22+08:00 continuation after3f8c6bb authorizes fresh reviewed v3 once600s+5s; no H1/Checkpoint2 substitution",
     "docs_impact": "Operations/config: docs/validation/dashboard-ai-e2e-runbook.zh.md",
     "whole_authoring_or_parent_closed": false
   },

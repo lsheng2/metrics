@@ -5,6 +5,12 @@ This file preserves historical evidence and decisions, not current task status.
 Use [tasks.md](tasks.md) for the current frontier, checkbox ledger and approved execution order.
 Old pauses, paths, versions and pending statements below must be interpreted at their recorded time.
 
+## Completed Mounted Executable Authority Repair
+
+Moved verbatim from tasks.md on 2026-12-05 after3f8c6bb; source1139f2c and inactive v3 have independent signoff, not native qualification.
+
+- AUTHOR.LAUNCH.CONTRACT (owner, 2026-12-05T20:08+08:00 after0f0f113): deep root-cause analysis then narrow fix. Packet path/hash -> tooling LaunchSpec -> mandatory fixture pin validation -> explicit Playwright path, with real producer/consumer fake-IO proof; no generic SLE/domain change or new process manager. Partial qualification context must not fall back. Preserve failfast and all old failures/debit; no automatic native retry or human signoff. Prior failure decision is in execution-history.md.
+
 ## Completed Mounted Fixture Failure Disposition
 
 Moved verbatim from tasks.md on 2026-12-05 after0f0f113; the failed native result remains unchanged.
