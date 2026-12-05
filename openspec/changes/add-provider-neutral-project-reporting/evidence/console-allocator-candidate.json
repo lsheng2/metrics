@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-05",
+  "status": "implementation_PASS_exact_corrected_role_proof_READY_not_executed",
+  "source_commit": "b1b60f7",
+  "core_commits": ["c793d22", "2fd8a4f"],
+  "root": "D:/AIGC/m13-1205/own-console-role-v2",
+  "proof_root": "D:/AIGC/m13-1205/own-console-allocator-proof-v2",
+  "candidate_sha256": "5423b786ef124448329ae78cf700089d52b6e84a0744819a0b27951adb91230c",
+  "inactive_proof_approval_sha256": "c715cf5432c79d1a68104a79c5209327d2c60eadcc3ad8f1849d49b6b8a31b2e",
+  "bindings": 37239,
+  "unchanged_entry_phase_bytecodes": 6,
+  "proof_payload_sha256": "7362c7f00e5942d647bdc27a229f36d169ae85a31c4dea3f26e828e416194f97",
+  "combined_review": {
+    "gate": ".tmp/console-intent-20261205/implementation-review-state.json",
+    "run_id": "ab173d50b2cdd65594611fc1",
+    "agent_id": "01a24379-4cae-7cc2-bb98-25df01440818",
+    "submission_id": "01a243e3-c207-76a3-bf01-e4b054af44db",
+    "model": "gpt-5.5",
+    "reasoning_effort": "xhigh",
+    "status": "complete; clean1/1; P0-P3=0",
+    "boundary": "Implementation and only one corrected-role proof after rehash/boolean activation; fresh8 qualification excluded"
+  },
+  "payload_origin": "Exact b1b60f7 Git object equals baseline LF bytes; archive CRLF representation remains unchanged in source copy",
+  "preparation_failure_preserved": {
+    "root": "D:/AIGC/m13-1205/own-console-role-v1",
+    "receipt": "preparation-failure.json",
+    "cause": "CRLF archive payload differs from LF exact Git/baseline bytes; normalized equality proved",
+    "native_dispatched": false,
+    "old_scripts_preserved": true
+  },
+  "implementation": {
+    "public": "Keyword-only console_role worker/allocator; strict values and explicit allocator stdio",
+    "private": "Allocator unattached creation and hidden-display hint; same atomic Job and stdio",
+    "unchanged": "Worker/session flags, allocation-only ControlSession.open, original Job runner/schema2/eight-job order",
+    "consumer": "Only host selects allocator",
+    "budget": "One source-bound9000 constant, retaining all prior spend and complete-job admission",
+    "frozen_oracles": "Only two xfail markers and one unused import removed; assertions unchanged"
+  },
+  "verification": {
+    "core_red": 13,
+    "controller_red": 4,
+    "controller_red_controls": 25,
+    "visibility_red": 1,
+    "core_focus_green": 61,
+    "controller_green": 40,
+    "deterministic_host_green": 80,
+    "deterministic_nonhost_green": 104,
+    "deterministic_manifests_done": 12,
+    "collection_only": {"N1_N4": 4, "N5_N6": 2, "host": 67, "nonhost": 64},
+    "isolated_no_network_django_check": "0 issues",
+    "module_boundary": "1471 checked, 62 retained baseline, zero new problems",
+    "inactive_proof_entry_guards": "Both refused before output/marker",
+    "openspec_size_whitespace": "PASS"
+  },
+  "budget": {
+    "prior_seconds": 3531.8064398001334,
+    "cumulative_seconds": 9000,
+    "original_job_seconds": [20, 600, 2700],
+    "cleanup_seconds": 5,
+    "accounting": "Full CLI once, replacing overlapping internal timer"
+  },
+  "carried_native_evidence": [],
+  "required_next": [
+    "Exact rehash and boolean-only proof activation",
+    "One successful same-payload allocator proof, original Job normal-empty and checked console release",
+    "Freeze separate fresh eight-job packet with actual post-proof debit",
+    "Fresh N1-N6, then independently budget-admitted host67/nonhost64",
+    "All applicable manifests and incremental final signoff; historical/human gates remain separate"
+  ],
+  "native_dispatched": false
+}

@@ -980,3 +980,9 @@ Moved verbatim; current creator-intent work preserves these existing oracles.
 
 - Checkpoint 1: approved 2026-12-04 (e556d2a), delegated exact N3 fixture creation/cleanup amendment; actual assignment, worker calls and all final assertions/deadlines preserved. No native PASS implied.
 - Checkpoint 1: approved 2026-12-04 (9123268), delegated exact oracle owner correction; final assertions, N2 and original limits unchanged. Independent31/18 pure PASS; no native acceptance implied.
+
+## Completed Settlement Amendment (2026-12-05)
+
+Moved verbatim; later fresh qualification does not rewrite its original boundary.
+
+- Checkpoint 1: approved 2026-12-04 (822dd7d), delegated exact N1/N3/nested settlement timing amendment; final assertions/N2 and original limits unchanged. This approves implementation of the observed boundary correction, not a new native packet or retrospective success.
