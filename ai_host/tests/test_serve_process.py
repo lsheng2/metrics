@@ -1,24 +1,28 @@
 import hashlib
 from http.client import HTTPException
 import json
+import os
 from pathlib import Path
 import re
 import socket
-import subprocess
 import sys
 import time
 import urllib.error
 import urllib.request
 
+from ai_host.tests.owned_console_host import owned_console_host
+from service_lifecycle_engine import LaunchSpec, StdioSpec, StopFile
 
-def test_real_serve_stops_project_and_runtime_without_leaving_its_listener(tmp_path):
+
+def test_real_serve_stops_project_and_runtime_without_leaving_its_listener(tmp_path, owned_control_session):
     root = Path(__file__).resolve().parents[2]
     source_paths = (
         'ai_host/management/commands/serve.py', 'ai_host/lifecycle.py', 'ai_host/state.py',
         'ai_host/settings.py', 'ai_host/serve_control.py', 'ai_host/serve_exit.py',
-        'ai_host/exit_inventory.py', 'ai_host/exit_processes.py', 'ai_host/wiring.py',
+        'ai_host/exit_inventory.py', 'service_lifecycle_engine/_ownership.py', 'ai_host/wiring.py',
         'ai_host/runtime_artifact.json', 'project_management/runtime.py',
         'project_management/app/api/run_factories.py', 'ai_host/tests/serve_test_entry.py',
+        'ai_host/tests/owned_console_host.py',
         'ai_host/tests/test_serve_process.py', 'scripts/validation/run_report_authoring_tests.py',
     )
 
@@ -31,21 +35,23 @@ def test_real_serve_stops_project_and_runtime_without_leaving_its_listener(tmp_p
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
     stop_file = tmp_path / 'stop.flag'
     log_file = tmp_path / 'serve.log'
-    evidence = {'port': port, 'source_before': fingerprints(), 'responses': {}, 'forced_cleanup': False}
+    evidence = {'port': port, 'source_before': fingerprints(), 'responses': {}, 'forced_cleanup': None}
     command = [
         sys.executable, '-I', str(root / 'ai_host/tests/serve_test_entry.py'),
         str(tmp_path), str(port), str(stop_file),
     ]
-    with log_file.open('wb') as log:
-        process = subprocess.Popen(
-            command, cwd=root, stdout=log, stderr=subprocess.STDOUT,
-            creationflags=subprocess.CREATE_NO_WINDOW if sys.platform == 'win32' else 0,
-        )
-        evidence['pid'] = process.pid
-        try:
+    spec = LaunchSpec(
+        tuple(command), root,
+        tuple((key, value) for key, value in os.environ.items()
+              if key.upper() in {"SYSTEMROOT", "WINDIR", "TEMP", "TMP", "PATH"}),
+        StdioSpec(stdout=log_file, stderr="stdout"), StopFile(stop_file),
+    )
+    try:
+        with owned_console_host(owned_control_session, spec, artifacts=tmp_path) as host:
+            evidence['pid'] = host.root.creation_pid
             deadline = time.monotonic() + 40
             while True:
-                assert process.poll() is None, log_file.read_text(encoding='utf-8', errors='replace')
+                assert host.root.poll().state == "running", log_file.read_text(encoding='utf-8', errors='replace')
                 try:
                     with opener.open(f'http://127.0.0.1:{port}/', timeout=2) as response:
                         assert response.status == 200
@@ -54,6 +60,7 @@ def test_real_serve_stops_project_and_runtime_without_leaving_its_listener(tmp_p
                 except (urllib.error.URLError, TimeoutError, HTTPException):
                     assert time.monotonic() < deadline, log_file.read_text(encoding='utf-8', errors='replace')
                     time.sleep(0.1)
+            host.mark_ready()
             with opener.open(f'http://127.0.0.1:{port}/ai/', timeout=3) as response:
                 evidence['responses']['/ai/'] = response.status
                 html = response.read().decode('utf-8')
@@ -66,24 +73,20 @@ def test_real_serve_stops_project_and_runtime_without_leaving_its_listener(tmp_p
                     assert response.read()
             stopped_at = time.monotonic()
             stop_file.write_text('stop\n', encoding='utf-8')
-            evidence['returncode'] = process.wait(timeout=15)
-            evidence['stop_seconds'] = time.monotonic() - stopped_at
-        finally:
-            if process.poll() is None:
-                stop_file.write_text('stop\n', encoding='utf-8')
-                try:
-                    process.wait(timeout=15)
-                except subprocess.TimeoutExpired:
-                    evidence['forced_cleanup'] = True
-                    process.kill()
-                    process.wait(timeout=5)
-            evidence['source_after'] = fingerprints()
-            evidence['returncode'] = process.returncode
-            (tmp_path / 'serve-evidence.json').write_text(json.dumps(evidence, indent=2), encoding='utf-8')
+            evidence['returncode'] = host.wait_exit(expected_code=0, deadline=stopped_at + 15)
+            evidence['stop_seconds'] = host.exited_at - stopped_at
+            host.wait_empty(deadline=stopped_at + 15)
+    finally:
+        evidence['source_after'] = fingerprints()
+        receipt_path = tmp_path / 'owned-process.json'
+        if receipt_path.exists():
+            receipt = json.loads(receipt_path.read_text(encoding='utf-8'))
+            evidence['forced_cleanup'] = receipt['abort'] is not None
+        (tmp_path / 'serve-evidence.json').write_text(json.dumps(evidence, indent=2), encoding='utf-8')
     output = log_file.read_text(encoding='utf-8', errors='replace')
-    assert process.returncode == 0, output
+    assert evidence['returncode'] == 0, output
     assert 'Traceback (most recent call last)' not in output
-    assert not evidence['forced_cleanup']
+    assert evidence['forced_cleanup'] is False
     assert evidence['source_before'] == evidence['source_after']
     events = [json.loads(line) for line in output.splitlines() if line.startswith('{"schema_version"')]
     stopped = next(event for event in events if event.get('event') == 'project_runtime_stopped')

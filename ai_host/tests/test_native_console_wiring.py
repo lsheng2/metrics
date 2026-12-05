@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 from types import SimpleNamespace
 
 import pytest
@@ -54,10 +55,10 @@ def wired(monkeypatch, tmp_path, module, phase="normal"):
         host.exited_at = clock[0]
         events.append("wait")
         records = [
-            {"event": "serve_exit_cleanup", "errors": []},
-            {"event": "project_runtime_stopped", "stopped": True, "unresolved": [],
+            {"schema_version": 1, "event": "serve_exit_cleanup", "errors": []},
+            {"schema_version": 1, "event": "project_runtime_stopped", "stopped": True, "unresolved": [],
              "active_operation_id": None},
-            {"event": "serve_exit_inventory"},
+            {"schema_version": 1, "event": "serve_exit_inventory"},
         ]
         output = "\n".join(json.dumps(row) for row in records) + "\n"
         if phase != "normal":
@@ -91,6 +92,7 @@ def wired(monkeypatch, tmp_path, module, phase="normal"):
         events.append("launch")
         yield host
         events.append("release")
+        (artifacts / "owned-process.json").write_text(json.dumps({"abort": None}), encoding="utf-8")
 
     def forbidden(*args, **kwargs):
         raise AssertionError("raw process creation is forbidden")
@@ -100,6 +102,39 @@ def wired(monkeypatch, tmp_path, module, phase="normal"):
     monkeypatch.setattr(module.time, "monotonic", lambda: clock[0])
     monkeypatch.setattr(subprocess, "Popen", forbidden)
     return session, events
+
+
+def test_stop_file_fixture_uses_original_owned_capability(monkeypatch, tmp_path):
+    from ai_host.tests import test_serve_process as cases
+
+    session, events = wired(monkeypatch, tmp_path, cases)
+    original_owned = cases.owned_console_host
+
+    @contextmanager
+    def exact_entry(control, spec, *, artifacts):
+        root = Path(cases.__file__).resolve().parents[2]
+        assert spec.cwd == root
+        assert spec.argv[:3] == (sys.executable, "-I", str(root / "ai_host/tests/serve_test_entry.py"))
+        assert spec.stop.path == tmp_path / "stop.flag"
+        with original_owned(control, spec, artifacts=artifacts) as host:
+            yield host
+
+    monkeypatch.setattr(cases, "owned_console_host", exact_entry)
+
+    @contextmanager
+    def response(url, **kwargs):
+        body = b'<script src="/ai/assets/app.js"></script>' if url.endswith('/ai/') else b"synthetic"
+        yield SimpleNamespace(status=200, read=lambda: body)
+
+    monkeypatch.setattr(cases.urllib.request, "build_opener",
+                        lambda *args: SimpleNamespace(open=response))
+    cases.test_real_serve_stops_project_and_runtime_without_leaving_its_listener(
+        tmp_path, owned_control_session=session)
+    assert events == ["launch", "ready", "wait", "empty", "release"]
+    evidence = json.loads((tmp_path / "serve-evidence.json").read_text())
+    assert evidence["pid"] == 123 and evidence["returncode"] == 0
+    assert evidence["forced_cleanup"] is False
+    assert evidence["source_before"] == evidence["source_after"]
 
 
 @pytest.mark.parametrize("trigger,phase,event", [

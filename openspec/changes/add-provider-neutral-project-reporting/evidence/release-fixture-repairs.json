@@ -29,7 +29,7 @@
     }
   },
   "serve_stop_file_ownership": {
-    "status": "IN_WORKTREE_INDEPENDENTLY_REVIEWED_PENDING_OWN_COMMIT_AND_ENTRY_PROFILE",
+    "status": "INDEPENDENTLY_REVIEWED_PURE_PASS_PENDING_ENTRY_PROFILE",
     "owner": "ai_host/tests/test_serve_process.py",
     "fix": "Reuse owned_console_host/ControlSession/original WorkloadScope, retained creation PID, original root wait and complete-empty verdict; remove raw Popen/kill fallback",
     "fingerprint_fix": "Replace retired ai_host/exit_processes.py with actual SLE ownership owner and include reused fixture",
