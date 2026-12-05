@@ -141,6 +141,13 @@ JUnit最终只有首个testcase且带4个failure；其余5个节点未运行，�
 普通非资格测试保留原行为。首异常直接传播，不再由`subTest`吞掉。
 53项契约/生命周期/原Job替身检查及2项新调度入口接线检查通过，均没有启动真实浏览器。
 这些证据不等于mounted UI资格；失败v2与其已消费的一次授权保持原样。
+随后获准的v3已实际使用该Chrome，但启动在180秒后超时：Chrome拒绝默认/无法辨识为非默认
+数据目录的远程调试。只有首个节点失败，其余5个未运行；原Job应急清理complete-empty，
+不是正常UI通过。full CLI新增319.840505秒，累计6862.766818000134/9000。
+新的边界检查复现了Windows目录语义问题：扁平APPDATA/LOCALAPPDATA与
+`USERPROFILE\AppData\Roaming`和`USERPROFILE\AppData\Local`不一致，两个真实目录查询均失败。
+当前修复使用并预建上述owned子目录；55项检查通过，其中2项为真实只读Windows目录API。
+它尚不能替代下一份独立候选的浏览器实证；不禁用Chrome保护、不修改策略或借用用户profile。
 不要安装另一份Chrome、恢复用户`LOCALAPPDATA`、复制全部ambient环境或删除一次性marker来重试。
 只有新的exact冻结/审批才能再执行；H1、Checkpoint2与整个authoring资格仍然分开。
 

@@ -522,6 +522,20 @@ Original v2 source, scripts, receipts and consumed grant remain immutable.
 The latest cumulative debit is6542.926313000134/9000. Fixing code or producing a
 new inactive candidate does not reactivate that grant, waive H1 or sign Checkpoint2.
 
+The owner's21:39 continuation consumed one separate v3 grant. Its log proves
+the executable pin reaches Chrome and first-failure stop works, but Chrome's
+remote-debugging default-directory guard refuses before page access.
+The preserved full CLI319.840505 advances the ledger to6862.766818000134.
+Fresh Windows SHGetFolderPathW checks expose a second boundary defect:
+the flat APPDATA/LOCALAPPDATA directories disagree with the User Shell Folders
+expansion under the owned USERPROFILE. Both checks return0x80070003 before
+the fix; creating and emitting USERPROFILE/AppData/{Roaming,Local} makes both
+real queries resolve to the intended owned paths. This changes tooling layout,
+not browser security policy, the original Job or a real user profile.
+Public Chromium source explains why unknown default-directory classification
+can deny debugging. Exact installed-version attribution and actual browser
+recovery still require a new source-bound packet; the failed v3 stays stopped.
+
 ## Design sources (not native qualification)
 
 - [Kernel cgroup v2 contract](https://docs.kernel.org/admin-guide/cgroup-v2.html):

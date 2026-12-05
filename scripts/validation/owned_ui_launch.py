@@ -46,6 +46,8 @@ def build_ui_launch_spec(packet, *, system_environment, artifacts):
     environment = dict(system_environment)
     environment.update({name: str(output / name.lower()) for name in OWNED_DIRECTORIES})
     environment.update({
+        "APPDATA": str(output / "userprofile" / "AppData" / "Roaming"),
+        "LOCALAPPDATA": str(output / "userprofile" / "AppData" / "Local"),
         "AUTHORING_UI_EVIDENCE_ROOT": str(output),
         "AUTHORING_UI_CHROME_EXECUTABLE": str(executable),
         "AUTHORING_UI_CHROME_SHA256": expected,
@@ -67,5 +69,5 @@ def run_ui_job(packet, *, system_environment, artifacts, deadline):
     spec = build_ui_launch_spec(packet, system_environment=system_environment, artifacts=artifacts)
     environment = dict(spec.environment)
     for name in OWNED_DIRECTORIES:
-        Path(environment[name]).mkdir(exist_ok=False)
+        Path(environment[name]).mkdir(parents=True, exist_ok=False)
     return run_owned_job(spec, artifacts=artifacts, deadline=deadline)

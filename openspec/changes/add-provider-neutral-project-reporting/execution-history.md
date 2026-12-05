@@ -5,6 +5,12 @@ This file preserves historical evidence and decisions, not current task status.
 Use [tasks.md](tasks.md) for the current frontier, checkbox ledger and approved execution order.
 Old pauses, paths, versions and pending statements below must be interpreted at their recorded time.
 
+## Consumed v3 Mounted UI Grant
+
+Moved verbatim from tasks.md after v3 failed before page access; failure and319.840505 full-CLI debit remain immutable.
+
+- AUTHOR.V3.EXECUTE (owner, 2026-12-05T21:39:22+08:00 after3f8c6bb): continue to bounded-topic closure and merge/main/branch-worktree cleanup when gates pass. Fresh one-shot source1139f2c/packet8059adb1/inactive784acf0e -> boolean-only active9cc92804; independent exact0 blocking, fresh check-only verified2730/6. Exact6 UI nodes600s+5s, fullCLI starts6542.926313000134/9000; first unexpected failure stops. No v2 reopening, budget reset, fake H1/Checkpoint2, automatic whole-parent archive, real provider/service action or push. Preserve evidence before any managed cleanup.
+
 ## Completed Mounted Executable Authority Repair
 
 Moved verbatim from tasks.md on 2026-12-05 after3f8c6bb; source1139f2c and inactive v3 have independent signoff, not native qualification.

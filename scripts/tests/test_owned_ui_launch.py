@@ -1,5 +1,7 @@
 """Packet-to-browser consumption checks; every process/browser IO boundary is fake."""
 import hashlib
+import os
+from pathlib import Path
 
 import pytest
 
@@ -47,7 +49,7 @@ def test_packet_pin_reaches_actual_fixture_launcher_without_ambient_discovery(mo
         assert spec.argv[:2] == (packet["actor_python"], "-I")
         assert str(output / "junit.xml") in spec.argv
         environment = dict(spec.environment)
-        assert environment["LOCALAPPDATA"] == str(output / "localappdata")
+        assert environment["LOCALAPPDATA"] == str(output / "userprofile" / "AppData" / "Local")
         assert environment["AUTHORING_UI_EVIDENCE_ROOT"] == str(output)
         assert environment["AUTHORING_UI_CHROME_EXECUTABLE"] == str(browser)
         assert environment["AUTHORING_UI_CHROME_SHA256"] == packet["bindings"][str(browser)]
@@ -143,3 +145,34 @@ def test_browser_rechecks_pin_if_bytes_change_after_plan_construction(monkeypatc
 
     assert resources.launch_arguments == []
     assert resources.stops == 0
+
+
+@pytest.mark.skipif(os.name != "nt", reason="Windows known-folder contract")
+@pytest.mark.parametrize("name,csidl", [("LOCALAPPDATA", 0x1C), ("APPDATA", 0x1A)])
+def test_owned_environment_resolves_windows_known_folders(monkeypatch, tmp_path, name, csidl):
+    import ctypes
+    from scripts.validation import owned_ui_launch as subject
+
+    packet, output, _ = packet_fixture(tmp_path)
+    query = ctypes.WinDLL("shell32").SHGetFolderPathW
+    query.argtypes = (ctypes.c_void_p, ctypes.c_int, ctypes.c_void_p,
+                      ctypes.c_uint32, ctypes.c_wchar_p)
+    query.restype = ctypes.c_long
+
+    def inspect_before_job(spec, **kwargs):
+        environment = dict(spec.environment)
+        for key, value in environment.items():
+            if key != "SYSTEMROOT":
+                monkeypatch.setenv(key, value)
+        resolved = ctypes.create_unicode_buffer(260)
+        result = query(None, csidl, None, 0, resolved)
+        assert result == 0, f"{name} cannot resolve: HRESULT={result & 0xffffffff:#x}"
+        assert Path(resolved.value) == Path(environment[name])
+        assert Path(resolved.value).is_dir()
+        assert Path(resolved.value).is_relative_to(output)
+
+    monkeypatch.setattr(subject, "run_owned_job", inspect_before_job)
+    subject.run_ui_job(
+        packet, system_environment={"SYSTEMROOT": os.environ["SYSTEMROOT"]},
+        artifacts=output, deadline=1234.5,
+    )

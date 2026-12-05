@@ -508,9 +508,12 @@ Its emergency cleanup proved empty, not normal UI qualification; see the
 The original eight-job state is unchanged; unused budget authorizes no new run.
 The executable-authority repair now routes the frozen UI browser path/hash through
 one tooling LaunchSpec builder and validates it again before Playwright startup.
-The separate v3 source1139f2c/packet8059adb1 has independent static-exact readiness
-with inactive approval784acf0e. Its plan consumes the pinned Program Files Chrome;
-native permission is not given and no native result exists. See the
+The subsequently authorized v3 source1139f2c/packet8059adb1 consumed the pinned
+Chrome but failed its remote-debugging data-directory admission before a page.
+First-failure stop worked; original Job emergency cleanup was complete-empty.
+Its full CLI319.840505 advances the current cumulative debit to6862.766818000134/9000.
+An independently reproduced Windows known-folder mismatch is corrected in the
+working source, not the failed candidate; fresh browser proof remains required. See the
 [current UI qualification procedure](../validation/dashboard-ai-e2e-runbook.zh.md#独立-mounted-小包失败已停).
 The [source-bound receipt](../../openspec/changes/add-provider-neutral-project-reporting/evidence/console-ownership-qualification.json)
 includes independent technical signoff and separates it from pending historical

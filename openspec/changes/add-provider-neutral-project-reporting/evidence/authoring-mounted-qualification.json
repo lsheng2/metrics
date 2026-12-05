@@ -160,7 +160,7 @@
     "not_closed": "Future dispatcher must propagate its exact pinned executable to this fixture, prove consumption and obtain a new exact one-shot gate. No corrected mounted result exists."
   },
   "launch_contract_repair": {
-    "status": "IMPLEMENTATION_REVIEWED_STATIC_EXACT_READY_INACTIVE",
+    "status": "V3_FAILED_STOP_CHROME_DEFAULT_DIRECTORY_ADMISSION",
     "source_commit": "1139f2cd66b4f7ad15f23ab3906480d62b1b9f84",
     "root_cause": "Integrity binding and launch-time selection were independent authorities; a pinned executable was never consumed. subTest additionally defeated first-error stop.",
     "producer": "scripts/validation/owned_ui_launch.py",
@@ -232,6 +232,7 @@
       "limit": "Not exact v3 readiness, Chrome qualification, historical waiver or human acceptance"
     },
     "inactive_candidate": {
+      "snapshot_phase": "Historical pre-activation readiness; current v3 execution is recorded separately below",
       "root": "D:\\AIGC\\m13-1205\\authoring-mounted-v3",
       "source_commit": "1139f2cd66b4f7ad15f23ab3906480d62b1b9f84",
       "packet_schema_version": 2,
@@ -278,11 +279,79 @@
       "cleanup_seconds": 5,
       "qualification_passed": false
     },
-    "native_dispatched": false,
-    "cumulative_seconds": 6542.926313000134,
+    "v3_result": {
+      "passed": false,
+      "active_approval_sha256": "9cc92804562837af188cef6c1ac4cc9fe9d553dbf47b65a76b89acd35c6c7e6e",
+      "activation": "Only approved:false->true; original inactive bytes retained as approval-inactive.json",
+      "creation_pid": 48828,
+      "root_exit_code": 1,
+      "job_seconds": 219.5598619999946,
+      "normal_verdict": null,
+      "emergency_cleanup": "complete-empty; cleanup_complete=true; errors=[]",
+      "junit_failed": 1,
+      "remaining_nodes_not_run": 5,
+      "browser_executable_consumed": true,
+      "browser_launch_pid_from_log": 45464,
+      "browser_ready": false,
+      "mounted_page_reached": false,
+      "failure": "BrowserType.launch timeout180000ms; Chrome refused remote debugging as default/non-distinguishable data directory despite explicit owned --user-data-dir",
+      "other_stderr": "Machine-level cloud-policy cached-key signature verification failure; not established as the cause",
+      "failfast": "First exception propagated; no second context attempt or success marker",
+      "full_cli_seconds": 319.840505,
+      "consumed_seconds": 6862.766818000134,
+      "remaining_seconds": 2137.233181999866,
+      "sha256": {
+        "run-once/job.json": "8ec643c2ad8a61f8e6b368b9b8e78541b493ee79dd9c38ef7524e9f1599fc8f1",
+        "run-once/junit.xml": "40c390a50db9253073af6aa1e079a92adf28bd54b9b5ac1890ef6a4a444b8033",
+        "run-once/ui-result.json": "e4f21333e1053818b8c2f80473faf82b22a96df806c77a2f54475d50e44a7f94",
+        "full-cli-debit.json": "8f86de191630f2d8cdf1a13fb918646893caf070ccbce13cb36bd8b7a43449c8"
+      }
+    },
+    "native_dispatched": true,
+    "cumulative_seconds": 6862.766818000134,
     "new_native_authorization": "Owner2026-12-05T21:39:22+08:00 continuation after3f8c6bb authorizes fresh reviewed v3 once600s+5s; no H1/Checkpoint2 substitution",
     "docs_impact": "Operations/config: docs/validation/dashboard-ai-e2e-runbook.zh.md",
     "whole_authoring_or_parent_closed": false
+  },
+  "profile_layout_correction": {
+    "status": "IMPLEMENTATION_REVIEWED_PENDING_NEW_EXACT_CANDIDATE",
+    "reproduced_defect": "The launcher created flat APPDATA/LOCALAPPDATA siblings, while Windows User Shell Folders resolve %USERPROFILE%\\AppData\\Roaming and Local. Both real SHGetFolderPathW calls fail on a fresh old-layout profile.",
+    "change": "Map APPDATA/LOCALAPPDATA to their owned USERPROFILE subdirectories and create parent directories before the original Job starts",
+    "browser_causality_limit": "Public Chromium source treats unknown default-directory classification as denied. This explains a candidate failure mechanism; the installed158 binary source tag was unavailable, so a corrected real browser result is still required.",
+    "policy_observation": "No UserDataDir/RemoteDebuggingAllowed/DeveloperToolsAvailability value returned from the two named HKCU/HKLM Chrome policy keys; not proof all enterprise/cloud policy is absent",
+    "references": [
+      "https://developer.chrome.com/blog/remote-debugging-port",
+      "https://raw.githubusercontent.com/chromium/chromium/16d865e41eb57f091e24622be22f79f2a264afe5/chrome/common/chrome_paths.cc",
+      "https://raw.githubusercontent.com/chromium/chromium/16d865e41eb57f091e24622be22f79f2a264afe5/chrome/common/chrome_paths_win.cc",
+      "https://raw.githubusercontent.com/chromium/chromium/909e76b78e9186f40699ef4bf258bf4032a95906/base/base_paths_win.cc",
+      "https://raw.githubusercontent.com/chromium/chromium/main/chrome/browser/devtools/remote_debugging_server.cc"
+    ],
+    "red": {
+      "junit": ".tmp/authoring-launch-contract-20261205/known-folders-red.xml",
+      "sha256": "67d77f152b61e9d596197d61e9d8b593d215b2c05d309eae52d3094264c5e079",
+      "failed": 2,
+      "failure": "Both real Windows folder resolutions returned HRESULT0x80070003"
+    },
+    "green": {
+      "junit": ".tmp/authoring-launch-contract-20261205/known-folders-green.xml",
+      "sha256": "d48485dbd6b8d7a6bbc28e8ddc603c08d0b4a43fb1aae1ff0bcb84632cd2d05e",
+      "passed": 55,
+      "scope": "53 process/browser fake-IO checks plus2 actual read-only Windows known-folder API checks against fresh owned test directories",
+      "network_attempts": 0,
+      "browser_or_job_launched": false
+    },
+    "safety": "No Chrome feature/policy disabling, no user profile adoption, no new browser installation, no old source or receipt changes",
+    "review": {
+      "agent_id": "d67d5b98-2de3-4139-aca4-91fabded4deb",
+      "model": "gpt-5.5",
+      "reasoning_effort": "xhigh",
+      "blocking_findings": 0,
+      "independent_rerun": "55 passed in1.44s; network_attempts=0; no browser or Job",
+      "verdict": "Narrow code commit allowed; not merge/cleanup or browser qualification",
+      "failure_preservation": "v3 Job/JUnit/result/debit, v2 debit and original eight-job state hashes verified unchanged"
+    },
+    "new_v4_drafts": ".tmp/authoring-ui-v4-20261205; unissued; carries both failed UI debits through6862.766818000134",
+    "native_dispatched": false
   },
   "test_design_review": {
     "reviewer_agent_id": "e4bf587f-7072-4b2a-a3e3-53e59d5ffeb0",
