@@ -5,6 +5,12 @@ This file preserves historical evidence and decisions, not current task status.
 Use [tasks.md](tasks.md) for the current frontier, checkbox ledger and approved execution order.
 Old pauses, paths, versions and pending statements below must be interpreted at their recorded time.
 
+## Completed Caret Preconditions And Mounted Supplement
+
+Moved verbatim after v6/source3de6ea8 passed all six original nodes under a normal complete-empty Job and independent final signoff; parent/human gates are separate.
+
+- AUTHOR.LINK.CARET (under owner22:48 fix/23:23 unattended technical authority): original-order postmortem shows whole marked text replaced by unmarked1, not tag-only loss. Repair only test edit preconditions: keyboard collapse/left, focused owned-link caret/text readiness beforetype/Delete, preserved finalanchor/negative/positive assertions.6 RED->32Node plus55guard PASS; independent review/sourcefreeze/exact gate before freshv6 six-node600s+5s from7718.079625800135/9000. No runtime patch or diagnostic carry; precise old scheduling not claimed.
+
 ## Completed Original-Order Postmortem
 
 Moved verbatim after the original failure reproduced with unmarked text1 in both DOM and PM state; no qualification claim.

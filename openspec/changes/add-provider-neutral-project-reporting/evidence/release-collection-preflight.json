@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "status": "NONHOST_COLLECTION_EXACT_READY_INACTIVE",
+  "purpose": "Release Gate collection-only preflight; not an execution ledger or acceptance evidence",
+  "authority": "Owner2026-12-05T23:23 unattended technical continuation; coordinator declares this bounded supplement",
+  "root": "D:\\AIGC\\m13-1205\\f17-release-collection-v1",
+  "source_commit": "c49eb36bcb314b9e55fbb2063ecd2a1ff845decf",
+  "code_basis": "Same repaired runtime/test code as v6 source3de6ea8; later differences are recorded evidence/docs",
+  "packet_sha256": "5e22ff8180f82a77f0d15fc8cd5958a3045972e89343d1a8578ed5a029d0f6b8",
+  "nonhost_inactive_approval_sha256": "baab1bef01834fd0c4df81f03953982cd25e4b7c327b70aa9b6ca94c37ac9a07",
+  "nonhost_expected_boolean_only_active_sha256": "73efed64f79bf8f91b65fb7bf501897acfb23f97e6176f962a2f128a352d78a7",
+  "source_files": 2453,
+  "bindings": 2464,
+  "selection": {
+    "roots": [
+      "ai_host", "bug_metrics", "forecast", "jira_history", "jira_sync", "metrics",
+      "project_management", "provider_sync", "pull_requests", "scripts",
+      "service_lifecycle_engine", "tasks", "ui_web", "velocity"
+    ],
+    "nonhost_files": 477,
+    "host_files": 73,
+    "format": "Explicit frozen tracked test_*.py file list, no command-line globs/default discovery",
+    "duplicates": 0,
+    "host": "Separate allocator lane, not mixed with other roots",
+    "host_approval": "Not issued until actual nonhost debit/result/Job/catalog are successful and hash-bound"
+  },
+  "isolation": {
+    "runner": "Existing run_report_authoring_tests.py for both lanes",
+    "dotenv": "Disabled by existing runner",
+    "settings": "Synthetic temporary database/state/archive and credentials",
+    "external_and_loopback_network": "Denied during collection; only existing internal socketpair exception",
+    "test_bodies": "Not executed; --collect-only is mandatory",
+    "host_entry_profiles_issued": false,
+    "existing_services_touched": false,
+    "real_provider_or_model": false
+  },
+  "budget": {
+    "original_qualification_ceiling": 9000,
+    "original_qualification_spent": 7906.730740100134,
+    "supplement_setup_seconds": 1800,
+    "new_cumulative_ceiling": 9706.730740100134,
+    "lane_seconds": 600,
+    "cleanup_seconds": 5,
+    "accounting": "Old receipts unchanged; every new full CLI added once; failed/uncertain lane blocks successors"
+  },
+  "guards": {
+    "junit": ".tmp/release-gate-20261205/collection-guards.xml",
+    "sha256": "78c06eb85b7b6baf1fc42df022885190ab9d3ef21a27d47e25980e9dc514d50e",
+    "passed": 6,
+    "network_attempts": 0,
+    "scope": "Collection-only actor, no-op static mode, original Job/deadline routing, full-budget refusal, failed/successful predecessor-bound host issuance"
+  },
+  "coordinator_static_check": "Nonhost exit0;477 explicit files; no native dispatch",
+  "nonhost_exact_review": {
+    "agent_id": "c9298f1f-7970-499c-8192-5ca0f06d92cc",
+    "model": "gpt-5.5",
+    "reasoning_effort": "xhigh",
+    "blocking_findings": 0,
+    "actual_check_only": "Exit0;477 files; worker; no dispatch/output artifacts",
+    "verdict": "READY for nonhost collect-only after exact boolean-only activation; host and acceptance not admitted"
+  },
+  "acceptance_tests_passed": 0,
+  "release_gate_passed": false,
+  "collection_dispatched": false
+}
