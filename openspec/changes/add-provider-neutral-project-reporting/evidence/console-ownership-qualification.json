@@ -432,12 +432,12 @@
     "boundary": "OWN.E accepted; OWN.F technical signoff child PASS but parent stays open for historical disposition and human Checkpoint2"
   },
   "historical_incident_disposition": {
-    "status": "OWNER_RECOMMENDATIONS_ACCEPTED_H1_IMPACT_CHECK_PENDING",
+    "status": "H1_RECORD_CHECK_COMPLETE_NEW_IDENTITY_LEAD_OWNER_DISPOSITION_PENDING",
     "owner_response_at": "2026-12-05T17:24:21.003+08:00",
     "owner_response": "接受你的建议，请继续",
     "decision_record": "../process-ownership-decision.md#owner-accepted-historical-disposition-2026-12-05",
     "items": {
-      "H1_original_eight_objects": "Conditional disposition accepted; shared-host-owner retained-record impact check result not supplied",
+      "H1_original_eight_objects": "Bounded record check complete; WER strongly correlates PID80192/birth to Microsoft Copilot desktop. Other7 identities, termination actions and user impact unresolved; informed owner disposition pending",
       "H2_PID29684": "Residual historical exit-proof uncertainty accepted; old failure retained",
       "H3_SrTasks_parent_chain": "Residual failure-time chain uncertainty accepted; no global-absence claim",
       "H4_Git_A1_A4": "Prior conditional acceptance retained; selected qualification/negative guards/independent signoff linked",
@@ -445,7 +445,9 @@
       "H6_B3_execution_boundary": "Distinct discipline/evidence-gap disposition accepted; result quarantined and existing debit retained",
       "H7_failed_packets": "Original failures retained; no retries or retrospective PASS"
     },
-    "impact_check_performed": false,
+    "impact_check_performed": true,
+    "impact_check_scope": "Automated read-only retained Application/System and specific Copilot diagnostic metadata; not an owner attestation of no user impact",
+    "impact_check_receipt": "h1-retained-record-review.json",
     "absence_of_historical_impact_proved": false,
     "unresolved": [
       "Original eight objects' ownership, termination outcomes and shared-host effects",

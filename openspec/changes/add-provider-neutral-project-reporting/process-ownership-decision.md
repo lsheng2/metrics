@@ -437,8 +437,10 @@ authorized by this card.
 Their disposition is separate from technical qualification. The owner's
 2026-12-05T17:24:21+08:00 response accepted the seven-item recommendations below.
 This accepts the scoped disposition, not new facts about the old events.
-The first recommendation included a shared-host-owner impact check; its result
-has not been supplied and cannot be inferred from agreement to proceed.
+The first recommendation included an impact check. The owner authorized a
+bounded retained-record investigation at17:55; its new evidence is recorded below.
+That investigation is not a shared-host-owner attestation of no impact, and the
+new application-identity lead must not inherit an uninformed risk waiver.
 Human Checkpoint2, push/publication, real-data migration and archive remain
 separate. New technical PASS does not itself close those gates.
 
@@ -450,7 +452,7 @@ The owner said: "接受你的建议，请继续" after the seven-item account at
 
 | Item | Established facts and retained uncertainty | Accepted disposition and remaining condition |
 | --- | --- | --- |
-| H1: original eight objects | Old reporting had49 passing assertions/root0, but the scanner entered termination handling for PIDs80192/61196/77352/69912/89152/88308/87164/87256. Images, original chains, discovery times and per-object action outcomes are incomplete; ownership and shared-host impact remain unknown. | First have the shared-host owner check retained interruption/incident/feedback records. If damage is linked, investigate as an incident; otherwise accept irrecoverable uncertainty for bounded technical closure. The check result is still pending, not "no impact". |
+| H1: original eight objects | Old reporting had49 passing assertions/root0, but the scanner entered termination handling for PIDs80192/61196/77352/69912/89152/88308/87164/87256. The retained-record review now strongly correlates80192/PID+birth with Microsoft Copilot desktop; other identities, original chains and per-object action outcomes remain incomplete. | The bounded record check is complete, not a no-impact finding. Seek owner evidence of Copilot interruption/lost work around13:02-13:04 on December3 or informed acceptance of the disclosed uncertainty. Keep H1 open until that disposition; do not label all8 Copilot or claim actual termination. |
 | H2: PID29684 | safe-host42 passed; recorded conhost identity query raised PermissionError. cleanup_actions was empty; later PID absence does not explain the earlier error. | Accept the missing historical exit proof and unknown cause. Preserve failed qualification; no old-PID lookup, retry or claim of harmless race/no residue. |
 | H3: SrTasks/parent chain | v3-reporting stopped near938s on candidate32780/parent86152 query WinError5. PID reuse has recorded evidence, but the failure-time parent incarnation is missing. New SrTasks identity was not registered or terminated; two registered identities were confirmed terminated. | Accept unrecoverable failure-time chain uncertainty. Empty remaining means registered-set only, never global absence. Preserve the interrupted run; do not repair/reuse the old global scanner. |
 | H4: Git A1-A4 | A1 cancel settlement, A2 fourth adoption prepare and A4 unknown-attempt guard lack distinct timeout/stdin/join attribution. A3 is pre-dispatch budget exhaustion with unknown time consumer. | Retain the earlier conditional owner acceptance. Link current selected qualification, negative guards and independent signoff as its technical prerequisites; do not relabel old causes or extend business deadlines. |
@@ -464,6 +466,24 @@ They do not supply the missing H1-H7 historical facts. Acceptance of H2-H7 is
 not a statement that the old shared machine was unaffected.
 No general permission to access privileged logs, scan current processes,
 contact third parties or perform remediation is granted by this disposition.
+
+### H1 retained-record check, 2026-12-05
+
+The [review receipt](evidence/h1-retained-record-review.json) preserves the
+bounded Application/System query scope and the precise WER identity correlation.
+The query phase took378.2645574 seconds under the30-minute cap; no native run,
+Security/Sysmon retry, process lookup, dump/chat read or service mutation occurred.
+Microsoft Copilot desktop is distinct from GitHub Copilot CLI. The matched
+noncritical JS report predates cleanup by about23 minutes, so it is not evidence
+that cleanup caused that error. The report's session GUID encodes the same PID
+and birth as the old receipt; this interpretation was cross-checked against a
+separate retained event exposing explicit PID/start-time fields.
+No application crash/hang or service-failure event was returned in the selected
+cleanup window, but forced termination need not emit one. Specific temporary
+attachments are gone; Crashpad report/attachment directories are empty.
+Diagnostic base-table metadata has no retained events and excludes the live WAL;
+it supplies no complete historical coverage. User-impact observations remain
+unreported. Stop this investigation rather than expanding to unrelated records.
 
 ## Design sources (not native qualification)
 

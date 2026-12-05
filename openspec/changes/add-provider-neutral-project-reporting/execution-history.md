@@ -5,6 +5,12 @@ This file preserves historical evidence and decisions, not current task status.
 Use [tasks.md](tasks.md) for the current frontier, checkbox ledger and approved execution order.
 Old pauses, paths, versions and pending statements below must be interpreted at their recorded time.
 
+## Completed Acceptance Preparation Decision
+
+Moved verbatim from tasks.md on 2026-12-05 after95d3e67; human gates are not closed by preparation.
+
+- OWN.ACCEPTANCE.PREP (owner direction, 2026-12-05T12:07+08:00 after6814ea7): agree recommended bounded closure route; reconcile technical parent summaries and linked current docs, preserve original completed records, and prepare human signoff/E2E instructions. This is not signed Checkpoint2 or a historical-risk waiver. No new native run, real provider/model access, runtime activation, push or archive.
+
 ## Completed Fresh Eight-Job Decisions
 
 Moved verbatim from tasks.md on 2026-12-05 after technical signoff6814ea7.
