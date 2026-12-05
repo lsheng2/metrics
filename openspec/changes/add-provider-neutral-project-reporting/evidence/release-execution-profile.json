@@ -182,6 +182,7 @@
     "root": "D:\\AIGC\\m13-1205\\f17-release-sle-v1",
     "packet_sha256": "0afce43400aa9f004204d8535c2264a384bb14091bdb944f5a332bb8e56b100e",
     "inactive_approval_sha256": "59ae6734508f917dc6e2f7526453bef9a3f848e26973f58cd391f9c9aa319ad4",
+    "expected_boolean_only_active_sha256": "e5e199c274e6e5f0659a85fe73fefeb866f170363242349c53cfcdcd7fdd6272",
     "source_commit": "c69ca8177c74a3e7d9a3d312cca32c73563c5d12",
     "source_reused_from": "p1_v2; immutable source unchanged",
     "nodes": 304,
@@ -198,7 +199,12 @@
     "ceiling_seconds": 20116.454728200137,
     "job_seconds": 600,
     "cleanup_seconds": 5,
-    "exact_review": "PENDING",
+    "exact_review": {
+      "agent_id": "83207a1d-34f2-4b75-a267-3a278aa45664",
+      "blocking_findings": 0,
+      "check_only": "Fresh exit0/304, all4944 bindings and normal predecessor verified; no output/claim/debit",
+      "verdict": "READY only for304 worker nodes; four native probes remain held"
+    },
     "static_check": "Exit0/304; native_dispatched=false",
     "native_dispatched": false
   },
