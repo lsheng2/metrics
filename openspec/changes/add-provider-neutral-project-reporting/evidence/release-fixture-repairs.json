@@ -2,7 +2,7 @@
   "schema_version": 1,
   "purpose": "Focused fixture repairs required by safe Release Gate, not a second execution ledger",
   "p1_readonly_copy": {
-    "status": "INDEPENDENTLY_REVIEWED_PENDING_FRESH_PACKET",
+    "status": "INDEPENDENTLY_REVIEWED_FRESH_P1_V2_206_PASS",
     "owner": "provider_sync/tests/test_jql_runtime.py",
     "cause": "copytree's default copy2 propagates immutable-source read-only file attributes into a fixture that must deliberately mutate its private copy",
     "fix": "copy_function=shutil.copyfile copies bytes without read-only metadata; original source remains unchanged and protected",
@@ -19,7 +19,7 @@
       "network_attempts": 0,
       "node_or_job_launched": false
     },
-    "native_p1_requalification": "NOT_RUN",
+    "native_p1_requalification": "Fresh c69ca81 P1-v2:206 exact testcase PASS; root30592 normal complete-empty/no emergency; release-execution-profile.json pins raw results. Old failed P1 retained.",
     "review": {
       "agent_id": "c9298f1f-7970-499c-8192-5ca0f06d92cc",
       "model": "gpt-5.5",
