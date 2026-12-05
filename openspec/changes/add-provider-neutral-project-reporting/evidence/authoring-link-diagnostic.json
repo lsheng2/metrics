@@ -72,7 +72,7 @@
     }
   },
   "event_observer_candidate": {
-    "status": "EXACT_READY_AFTER_REVIEW_RECEIPT_CORRECTION",
+    "status": "COMPLETED_ORIGINAL_METHOD_PASSED_NO_QUALIFICATION",
     "root": "D:\\AIGC\\m13-1205\\authoring-link-diagnostic-v2",
     "packet_sha256": "c41eb3d65085dcccfb93a3a274ca6c96a2657d6e8341dc992dfeb160ec109646",
     "inactive_approval_sha256": "9863530c7544aad1f5871ad68d4ca5922c10a518cc57686d672a179bf150219a",
@@ -93,7 +93,7 @@
     "ceiling_seconds": 9000,
     "job_seconds": 600,
     "cleanup_seconds": 5,
-    "native_dispatched": false,
+    "native_dispatched": true,
     "qualification_passed": false,
     "exact_review": {
       "agent_id": "d67d5b98-2de3-4139-aca4-91fabded4deb",
@@ -105,6 +105,61 @@
       "independent_v2_check_only_rerun": false,
       "coordinator_actual_v2_check_only": "Exit0,2744 bindings,1 node; exact .tmp/authoring-link-events-20261205/run_ui_packet.py",
       "limit": "Diagnostic-only; no root-cause conclusion, qualification or human acceptance"
+    },
+    "result": {
+      "root_creation_pid": 18172,
+      "job_seconds": 39.02941619999183,
+      "root_exit_code": 0,
+      "normal": true,
+      "scope": "complete-empty",
+      "emergency_cleanup": null,
+      "events": 21,
+      "truncated": false,
+      "original_test_passed": true,
+      "observed": "Native caret moves8->7; typing and Delete retain link. DOM updates before the PM doc, and mutation processing brings them into agreement before subsequent keys.",
+      "full_cli_seconds": 147.4479086,
+      "consumed_seconds": 7502.928245300134,
+      "sha256": {
+        "run-once/job.json": "4c570a8518a79ca85e2f59a5b72e27f921f66e0df27a7dfd5696cfcf88cdab74",
+        "run-once/junit.xml": "bdbd9682b68414bc402e20c71d20b08d133e876f7c7b01bbef4349b30b1cf01a",
+        "run-once/link-state.jsonl": "8583e19afef09bd89b1186c773ca3e9e8c7b7b0f2b9c4bc2272c3521d4ae2f03",
+        "full-cli-debit.json": "9f2418d48f4417d4428d6faa5ad7fe59ee6c4165436cae123cf658a703c3600d"
+      }
+    }
+  },
+  "attribution_limit": "Both diagnostics selected one method whereas failed qualification selected six in order. Observer overhead and preceding-test/order effects are confounded; neither successful trace proves why v5 lost its link.",
+  "postmortem_candidate": {
+    "status": "DIAGNOSTIC_ONLY_EXACT_READY_INACTIVE",
+    "root": "D:\\AIGC\\m13-1205\\authoring-link-diagnostic-v3",
+    "packet_sha256": "ef8091de6f390f5870c2d7e5c3f8c1142336f99de32cc1aa763d5bf2dd050bbc",
+    "inactive_approval_sha256": "1cc798fff59e3c3eebd70f077b39ac2076b89c97d51ac44ec4bae966bb5f3d55",
+    "expected_boolean_only_active_sha256": "f1f6902a3ed88bc009c6e7d1f4a8d18dd362088fd58147a602021224dc12c5d5",
+    "preparation_sha256": "ad767902c98454d3dd583752447fd17e0d4b403ea2295e15dbc2e074be6daff3",
+    "original_fixture_sha256": "bcf848a53cabc58eee8be1f752c1ea477a9d69875347b365b074bf6b86c315b0",
+    "instrumented_fixture_sha256": "297a50c5422164e9c48633e4aee1f21d8d78ed061dd98950ca76998b67e648d7",
+    "capture_helper_sha256": "3ab52935a4113deb0660a582410196346e39800ecc4d5d995ee475558457971c",
+    "scope": "Exact original v5 six-node order and byte-identical test module; BrowserPage exit captures only after original failure, then always performs original cleanup. No observation on successful paths.",
+    "pure_guards": {
+      "passed": 6,
+      "junit": ".tmp/authoring-link-postmortem-20261205/capture-contract.xml",
+      "sha256": "9597daaf05727a1ddd78351db6f46674c95c85be66aeb5ffc8a4244338d13eb4",
+      "scope": "Only exit-call replacement; success has no observation; original/capture/cleanup failures preserved in all combinations"
+    },
+    "bindings": 2749,
+    "nodes": 6,
+    "prior_seconds": 7502.928245300134,
+    "ceiling_seconds": 9000,
+    "job_seconds": 600,
+    "cleanup_seconds": 5,
+    "native_dispatched": false,
+    "qualification_passed": false,
+    "exact_review": {
+      "agent_id": "497b3fd2-856e-4a04-9c89-7df5ccdfa433",
+      "model": "gpt-5.5",
+      "reasoning_effort": "xhigh",
+      "blocking_findings": 0,
+      "actual_check_only": "Exit0;2749 bindings;6 exact v5 nodes; pinned Chrome",
+      "verdict": "READY; successful paths unobserved, failure-only capture always followed by original cleanup, test module byte-identical"
     }
   }
 }

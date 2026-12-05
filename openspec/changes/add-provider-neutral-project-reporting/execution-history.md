@@ -5,6 +5,12 @@ This file preserves historical evidence and decisions, not current task status.
 Use [tasks.md](tasks.md) for the current frontier, checkbox ledger and approved execution order.
 Old pauses, paths, versions and pending statements below must be interpreted at their recorded time.
 
+## Completed In-Page Event Diagnostic
+
+Moved verbatim after the one-method event diagnostic passed without reproducing v5; prior order remains a confounder and no causal conclusion is accepted.
+
+- AUTHOR.LINK.EVENTS (technical re-plan under owner22:48, continued23:23 unattended technical delegation): snapshot diagnostic137.9046275 changes observed outcome and proves no fix. One new diagnostic-only original-action copy uses bounded200-event in-page listener/model-DOM capture; install before sequence/save afterDelete, no interposed waits/file IO.3 guards PASS; corrected independent exact review before600s+5s from7355.480336700134/9000. Keep qualificationfalse/all old receipts and actual-balance admission; do not invent personal acceptance or historical facts.
+
 ## Completed Passive Snapshot Diagnostic
 
 Moved verbatim after original actions passed only with observation round trips; no qualification or root-cause inference.
