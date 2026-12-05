@@ -506,6 +506,12 @@ adds104.9630824 seconds, for a current total6542.926313000134/9000.
 Its emergency cleanup proved empty, not normal UI qualification; see the
 [failed UI receipt](../../openspec/changes/add-provider-neutral-project-reporting/evidence/authoring-mounted-qualification.json).
 The original eight-job state is unchanged; unused budget authorizes no new run.
+The executable-authority repair now routes the frozen UI browser path/hash through
+one tooling LaunchSpec builder and validates it again before Playwright startup.
+The separate v3 source1139f2c/packet8059adb1 has independent static-exact readiness
+with inactive approval784acf0e. Its plan consumes the pinned Program Files Chrome;
+native permission is not given and no native result exists. See the
+[current UI qualification procedure](../validation/dashboard-ai-e2e-runbook.zh.md#独立-mounted-小包失败已停).
 The [source-bound receipt](../../openspec/changes/add-provider-neutral-project-reporting/evidence/console-ownership-qualification.json)
 includes independent technical signoff and separates it from pending historical
 incident disposition and human Checkpoint2. Reporting/F17/AIB parent scope remains open.

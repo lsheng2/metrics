@@ -160,7 +160,8 @@
     "not_closed": "Future dispatcher must propagate its exact pinned executable to this fixture, prove consumption and obtain a new exact one-shot gate. No corrected mounted result exists."
   },
   "launch_contract_repair": {
-    "status": "IMPLEMENTATION_REVIEWED_PENDING_NEW_INACTIVE_CANDIDATE",
+    "status": "IMPLEMENTATION_REVIEWED_STATIC_EXACT_READY_INACTIVE",
+    "source_commit": "1139f2cd66b4f7ad15f23ab3906480d62b1b9f84",
     "root_cause": "Integrity binding and launch-time selection were independent authorities; a pinned executable was never consumed. subTest additionally defeated first-error stop.",
     "producer": "scripts/validation/owned_ui_launch.py",
     "consumer": "ui_web/tests/report_authoring_browser_support.py",
@@ -229,6 +230,53 @@
       "independent_pure_rerun": "53 passed in1.68s; network_attempts=0",
       "setup_failure_retained": "First reviewer invocation omitted asyncio loop-scope and stopped on warning-as-error; explicit function loop-scope rerun passed",
       "limit": "Not exact v3 readiness, Chrome qualification, historical waiver or human acceptance"
+    },
+    "inactive_candidate": {
+      "root": "D:\\AIGC\\m13-1205\\authoring-mounted-v3",
+      "source_commit": "1139f2cd66b4f7ad15f23ab3906480d62b1b9f84",
+      "packet_schema_version": 2,
+      "packet_sha256": "8059adb1fed997fe326fe744a9ceae65e08576227a917ad8342b9d4203575800",
+      "inactive_approval_sha256": "784acf0ea76227672c465dc3371c8b85ff5ded6d2975f4e78b6a1a3b8861f9ff",
+      "archive_sha256": "23c5c722f7cc77d5b636994a0eddc7e11322e6325940e9d10cf0be4a493785b6",
+      "preparation_sha256": "d3be0374d5ba8cd93eb88c220c987e733104bb1595936229b5ceb9b7ae63352b",
+      "source_files": 2450,
+      "chrome_files": 268,
+      "new_bindings": 2730,
+      "exact_nodes": 6,
+      "scripts": {
+        ".tmp/authoring-ui-v3-20261205/prepare_ui_candidate.py": "129844c7b30f03ecd2e23b465f51b6230c45a7612aa44f3fca242623a344b7c0",
+        ".tmp/authoring-ui-v3-20261205/run_ui_packet.py": "a46c7e95fc6664ef61995070072cd97d79dac29c0727499b46437026b3ffa72b",
+        ".tmp/authoring-ui-v3-20261205/dispatch_ui_packet.ps1": "9ce778b2126486ec714c548aa2826732002605ae064641aba3838610f4c97075"
+      },
+      "coordinator_static_check": {
+        "command": "Selected wrapper python -I -B .tmp\\authoring-ui-v3-20261205\\run_ui_packet.py --check-only",
+        "static_inputs_verified": true,
+        "planned_browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+        "planned_browser_sha256": "b0e30c8a3b531dee8f5688da8dac56c8d3beef311d45ad4f304830f47dfc6ce7",
+        "native_dispatched": false
+      },
+      "independent_exact_review": {
+        "agent_id": "d67d5b98-2de3-4139-aca4-91fabded4deb",
+        "model": "gpt-5.5",
+        "reasoning_effort": "xhigh",
+        "verdict": "STATIC_EXACT_READY_INACTIVE",
+        "blocking_findings": 0,
+        "fresh_check_only_exit_code": 0,
+        "binding": "Exact source/packet/inactive approval/archive/scripts above; actual planned browser path/hash verified",
+        "continuity": "Old v2 failed source/scripts/receipts and original eight-job state preserved",
+        "native_permission": "NOT_GIVEN",
+        "qualification": "NOT_RUN"
+      },
+      "approved": false,
+      "inactive_guards": "Python and PowerShell both rejected the exact inactive approval before run-once/dispatch-inflight/full-cli-debit; approval hash unchanged",
+      "run_once_absent": true,
+      "dispatch_inflight_absent": true,
+      "full_cli_debit_absent": true,
+      "prior_seconds": 6542.926313000134,
+      "ceiling_seconds": 9000,
+      "job_seconds": 600,
+      "cleanup_seconds": 5,
+      "qualification_passed": false
     },
     "native_dispatched": false,
     "cumulative_seconds": 6542.926313000134,
