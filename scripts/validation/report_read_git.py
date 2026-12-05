@@ -4,7 +4,6 @@ from contextlib import contextmanager
 from time import time
 
 from project_management.app.domain.captures import ArchiveError
-from project_management.app.spi.archive_reads import ArchiveBlobRequest
 from project_management.app.spi.archive import CommitReceipt
 
 
@@ -100,6 +99,7 @@ def fast_import_records(repository, records) -> None:
     if not records:
         return
     payload = bytearray()
+    materialized = {}
     initial_head = repository.head()
     for index, (record_id, files, fingerprint, _pseudo) in enumerate(records, 1):
         message = f'archive {record_id}\n\nfingerprint {fingerprint}\n'.encode('utf-8')
@@ -111,13 +111,11 @@ def fast_import_records(repository, records) -> None:
         if index == 1:
             payload.extend(f'from {initial_head}\n'.encode('ascii'))
         for path, data in sorted(files.items()):
+            materialized[path] = bytes(data)
             payload.extend(f'M 100644 inline {path}\n'.encode('utf-8'))
             payload.extend(f'data {len(data)}\n'.encode('ascii'))
             payload.extend(data + b'\n')
     repository.git.run(['fast-import'], input_data=bytes(payload), timeout=120, output_limit=1024 * 1024)
-    with repository.open_read_view() as view:
-        head = view.head()
-        paths = tuple(view._tree(head))
-        contents = view.read_files(tuple(ArchiveBlobRequest(head, path) for path in paths))
-    if repository._materialize(head, None, dict(zip(paths, contents))) != 'current':
+    head = repository.head()
+    if repository._materialize(head, initial_head, materialized) != 'current':
         raise ValueError('Native fixture checkout was not materialized.')

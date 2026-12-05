@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "P0_P1_V2_SLE_V2_PASSED_REMAINING_RELEASE_OPEN",
+  "status": "P0_P1_V2_SLE_V2_PASSED_PM_STOPPED_GIT_READ_DEADLINE",
   "authority": "Owner2026-12-05T23:23 unattended technical continuation; coordinator declares bounded execution supplement, not personal acceptance",
   "catalog": {
     "source": "release-collection-preflight.json",
@@ -327,7 +327,32 @@
       "verdict": "READY only for PM1084 via boolean activation; not full PM or release acceptance"
     },
     "native_dispatched": true,
-    "execution_status": "IN_FLIGHT; actual collection1084/exact=true observed before bodies; no result or full-CLI debit yet"
+    "execution_status": "FAILED/STOP; original packet may not be retried",
+    "result": {
+      "passed": false,
+      "testcase_passed": 172,
+      "testcase_failed": 1,
+      "selected_not_run": 911,
+      "failure": "test_s1_scale_fixture_materializes_100_native_publications: Git cat-file batch-check hit remaining8.8983144s of the original10s read-view deadline during fast_import_records materialization",
+      "root_cause_status": "Not established; no timeout extension, case deletion or unchanged retry",
+      "git_failure": "process_deadline/nonzero_exit; returncode1; pipes finished, no read/write/close/output-limit error; no process-tree sampling",
+      "root_creation_pid": 35256,
+      "root_exit_code": 1,
+      "normal_verdict": null,
+      "emergency_cleanup": "complete-empty; cleanup_complete=true; errors=[]",
+      "job_seconds": 2360.8499594000023,
+      "full_cli_seconds": 2466.8801681,
+      "consumed_seconds": 11176.892108200134,
+      "network_attempts": 0,
+      "sha256": {
+        "full-cli-debit.json": "6b8487ea5ad102e58660cd322710eeb96eb00ee03e45897adda252e3aea467bf",
+        "run-once/job.json": "67628db2b300a024538c8eaf78567aa2f9def31ce19c2a89af6cf6e2e283ba16",
+        "run-once/junit.xml": "cc5b17daa7697a4dda03567536d13bafc8fd80456f27b819b2d0bd56302028b1",
+        "run-once/collected-nodes.json": "6d512e7ce3d4ff1a482d11e3bfe671c25e7210b4fe2513bb8ea30322ff957d8f",
+        "run-once/result.json": "bc38562a496b03e82ff776c1229db0089730caf220935edcd8e766566c12dcec"
+      },
+      "acceptance_limit": "172 assertions in a failed Job are not an accepted PM packet"
+    }
   },
   "pending_static_eligibility": {
     "scripts": {
