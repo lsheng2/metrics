@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "SCALE_REPAIR_SIX_PASSED_PM_REMAINDER_OPEN",
+  "status": "SCALE_REPAIR_PASSED_UNRUN924_STOPPED_AT_OUTER_DEADLINE",
   "authority": "Owner2026-12-05T23:23 unattended technical continuation; coordinator declares bounded execution supplement, not personal acceptance",
   "catalog": {
     "source": "release-collection-preflight.json",
@@ -478,7 +478,31 @@
       "partition": "911 original unrun+13guards=924; CLI/fullstack/scale excluded",
       "verdict": "READY only for V2; parent/actor authenticated pre-import ordering and child cache policy verified"
     },
-    "native_dispatched": false
+    "native_dispatched": true,
+    "result": {
+      "passed": false,
+      "failure": "Original2700s Job deadline reached; no test assertion failure reported before cutoff",
+      "root_creation_pid": 11976,
+      "root_state": "timeout",
+      "root_exit": null,
+      "normal_verdict": null,
+      "emergency_cleanup": "complete-empty; cleanup_complete=true; errors=[]",
+      "job_seconds": 2700.0065552000015,
+      "full_cli_seconds": 2817.9247359,
+      "consumed_seconds": 14352.760981900134,
+      "junit_exists": false,
+      "accepted_testcases": 0,
+      "progress_limit": "Stdout reached summary_trust_proposal; last stdout write was about28s before Job receipt. Dots are not JUnit or acceptance.",
+      "source_postcondition": "Parent post-bootstrap/source verification passed; candidate pyc count0",
+      "sha256": {
+        "full-cli-debit.json": "5c84673564e70ced7337481b29989e2b8ee4f940186cf3a380110fdd831028b7",
+        "run-once/job.json": "913f1a3b7fbec6578c9cb57e919c7df58a45086275ee362c6ec761142811554e",
+        "run-once/collected-nodes.json": "02a8bbc8b115d920ebd4290dc9a85641eaee7a6744de43b16506708c92e4ecee",
+        "run-once/result.json": "423573594a7591ff1dbd3e3bb8bb811fcc6842d3a1a7c177af4f90c72baf11e5",
+        "run-once/stdout.log": "dc82638be20cc92fb24e057990d2a3bf4830ea69e6b72ce4601e455689bc4d1a",
+        "run-once/stderr.log": "6516957e5377bcc1633abbaf9196b2dc361a651d40c2a398ccd5b99facdc0d44"
+      }
+    }
   },
   "pending_static_eligibility": {
     "scripts": {
