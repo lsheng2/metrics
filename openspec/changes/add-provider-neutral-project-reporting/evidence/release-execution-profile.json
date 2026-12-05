@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "P0_EXACT_READY_INACTIVE",
+  "status": "P0_PASSED_P1_EXACT_READY_INACTIVE",
   "authority": "Owner2026-12-05T23:23 unattended technical continuation; coordinator declares bounded execution supplement, not personal acceptance",
   "catalog": {
     "source": "release-collection-preflight.json",
@@ -33,7 +33,7 @@
     "dotenv": "Disabled; synthetic settings only",
     "other_test_bodies_admitted": false,
     "host_profiles_issued": false,
-    "native_dispatched": false,
+    "native_dispatched": true,
     "coordinator_static_check": "Exit0;560 exact nodes; prior8116.454728200135",
     "exact_review": {
       "agent_id": "c9298f1f-7970-499c-8192-5ca0f06d92cc",
@@ -49,9 +49,63 @@
       "passed": 6,
       "network_attempts": 0,
       "scope": "Exact node payload/scratch redirect; static no-dispatch; original Job deadline and failure/JUnit/input-drift propagation"
+    },
+    "result": {
+      "passed": 560,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "root_creation_pid": 29464,
+      "normal": true,
+      "scope": "complete-empty",
+      "emergency_cleanup": null,
+      "job_seconds": 17.35639830000582,
+      "full_cli_seconds": 112.174544,
+      "consumed_seconds": 8228.629272200134,
+      "sha256": {
+        "full-cli-debit.json": "9107901c4816dfbec4a340d347d36d519ef7f08f189fdac6cbfbf6c4eadee6a9",
+        "run-once/job.json": "d86ee07e170a676a9fbb094983862353c25c8279c84d91b558d3e5e15d6972c2",
+        "run-once/junit.xml": "71c5370a880b5511f2b89922c88d679a62e4ef0b7e53a01e31d8a6e8215e2c5c",
+        "run-once/result.json": "be4505b117f97b6ab141b3aae8e1f02eba208a4ca25a72171dbb95a4eee07759"
+      }
     }
   },
-  "remaining_scope": "metrics/provider/scripts/SLE/PM/UI/host need separate exact chunk admission; host runtime entries/Grafana/Node/source-copy prerequisites remain explicit gates",
+  "p1": {
+    "root": "D:\\AIGC\\m13-1205\\f17-release-p1-v1",
+    "packet_sha256": "6054b520935104d0e0181c4a6a1b6631679312c1a7314d7c0bfda38cbde02331",
+    "inactive_approval_sha256": "a66b58bebc407eabf816c520ec8220fce43ab51ad309741c6b4787192c17b5e0",
+    "expected_boolean_only_active_sha256": "2ff44dee8e2be065900b7d5ffd09fe2aed318fa58b73e522287b2fc4ef3b1fe9",
+    "nodes": 203,
+    "roots": ["metrics", "provider_sync"],
+    "bindings": 2478,
+    "prior_seconds": 8228.629272200134,
+    "ceiling_seconds": 20116.454728200137,
+    "job_seconds": 600,
+    "cleanup_seconds": 5,
+    "node_executable": "C:\\Program Files\\nodejs\\node.exe",
+    "node_version": "26.13.1",
+    "node_sha256": "f5109dc868ec38703ad8f305e0aceece717cb60d4889873f434017af4e96cccb",
+    "path_policy": "Only prepend the canonical pinned Node directory to the already reviewed minimal system/Git PATH; no ambient PATH restore",
+    "actor_payload": "Byte-equal P0 run_nodes.py; original Job/controller unchanged",
+    "child_settings": "Provider command subprocess settings explicitly disable dotenv and use synthetic/temp state; metrics settings subprocess also patches read_env",
+    "owned_fixture_scratch": "Provider child settings may create synthetic source/.tmp/provider-connection-tests; no input code, old receipt, user/main state or real credential path is modified",
+    "excluded_not_passed": [
+      "provider_sync/tests/test_live_hsdes_smoke.py::TestLiveHsdesSmoke::test_shouldSyncConfiguredHsdesProfileThroughLiveSmokeCommand",
+      "provider_sync/tests/test_provider_sync_performance.py::TestProviderSyncPerformance::test_shouldMaterializeLargeDeterministicProviderPayloadWithinDocumentedThreshold"
+    ],
+    "exclusion_basis": "Existing normal local gate's two explicit opt-in live/performance cases remain outside local acceptance; neither is silently counted as PASS",
+    "static_check": "Exit0;203 unique eligible nodes; Node hash/version pinned",
+    "exact_review": {
+      "agent_id": "c9298f1f-7970-499c-8192-5ca0f06d92cc",
+      "model": "gpt-5.5",
+      "reasoning_effort": "xhigh",
+      "blocking_findings": 0,
+      "actual_check_only": "Exit0;203 nodes; prior8228.629272200134; unchanged ceiling",
+      "verdict": "READY only for local203; two explicit opt-ins remain NOTRUN/NOTPASS"
+    },
+    "native_dispatched": false
+  },
+  "remaining_scope": "P1 plus scripts/SLE/PM/UI/host still need exact execution/results; host runtime entries/Grafana/source-copy prerequisites remain explicit gates",
   "whole_release_gate_passed": false,
   "human_acceptance": false,
   "merge_performed": false
