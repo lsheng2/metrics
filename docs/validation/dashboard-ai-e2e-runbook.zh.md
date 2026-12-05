@@ -101,6 +101,23 @@ ownership/qualification 限定技术交付。验收方式为证据审阅，不�
 
 ## 状态与边界
 
+### 当前 authoring 证据适用性
+
+2026-12-05的 [W6.AUTHOR.R只读核对](../../openspec/changes/add-provider-neutral-project-reporting/evidence/authoring-evidence-applicability.json)
+完成了RA01–RA72静态映射和历史回执完整性检查，不是完整authoring验收。
+旧workflow的7份JUnit原hash匹配，199个case元素去重为179；dev10的PM973/UI773回执也仍有效，
+但都只证明各自旧候选。对当前私有候选，workflow47项指纹中32项仅换行规范化后相等、15项不同或未证明；
+dev10限定1188项执行相关输入中598项原字节相等、430项仅规范化相等、160项不同或未证明。
+这些差异不是相应数量的产品缺陷，单文件相等也不能证明新解释器/runtime/fixture依赖等价。
+
+本轮137例ownership/SUMMARY/embedding资格没有任何`ui_web`节点，不能替代mounted编辑器证据。
+现有Django live-server/Playwright测试可证明实际编辑器交互，但不能自动证明private `serve` 的原始Job归属。
+RA16的403/404到`COMPLETION_ITEM_UNAVAILABLE`映射已存在，直接消费者断言仍需补证；
+RA08/RA09的完整无查询上下文矩阵也尚未由本次静态审查证明。
+下一步先限定无网络错误映射验证，不先改产品、不盲跑全套。
+收据中的12个现存nodeid只是诊断候选，不覆盖全部RA，不授权启动浏览器或服务。
+Outlook接收端、真实provider及调度器分别属于RA38、RA40、RA70–RA72的独立外部/延期门禁。
+
 本 runbook 描述 MDB-2 当前发布链路：Dashboard 进程内 runtime tools、runtime approval、Grafana import、`AiChartPublication` 历史，以及 Workbench 只读历史查看。
 
 旧外部伴随服务、旧 HTTP business API、旧 Grafana CLI precondition、旧 proof id、旧 demo approval prefix、旧 demo publish endpoint 和旧 host-action 消息协议都不是当前操作说明。历史案例若提到这些术语，只能作为旧证据阅读。

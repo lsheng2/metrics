@@ -5,6 +5,12 @@ This file preserves historical evidence and decisions, not current task status.
 Use [tasks.md](tasks.md) for the current frontier, checkbox ledger and approved execution order.
 Old pauses, paths, versions and pending statements below must be interpreted at their recorded time.
 
+## Completed H1 Read-Only Investigation Grant
+
+Moved verbatim from tasks.md on 2026-12-05 after0d5c015; investigation completion is not risk acceptance.
+
+- OWN.H1.READONLY (owner, 2026-12-05T17:55:14+08:00 after1e943b6): execute one bounded historical-impact check, max30min, exact birth/cleanup windows and accessible retained Application/System records only; follow concrete leads, stop if absent/denied/inconclusive. No Security/Sysmon retry, privilege escalation, current PID lookup, native replay, live data/provider/model calls or no-impact inference. Completed acceptance-preparation decision is preserved in execution-history.md.
+
 ## Completed Acceptance Preparation Decision
 
 Moved verbatim from tasks.md on 2026-12-05 after95d3e67; human gates are not closed by preparation.

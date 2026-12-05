@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-05",
+  "scope": "W6.AUTHOR.R read-only evidence applicability; not whole authoring acceptance",
+  "status": "READ_ONLY_REVIEW_COMPLETE_W6_AUTHOR_R_OPEN",
+  "repository_head": "0d5c015",
+  "compared_candidate": {
+    "source_commit": "b1b60f7",
+    "source_root": "D:\\AIGC\\m13-1205\\own-console-role-v2\\source",
+    "runtime": "0.1.1.dev13+qualification.cc42b7a",
+    "python": "3.13.10",
+    "qualification_packet_sha256": "80be07d334024671393d85e1a3f2cc98c85cc8f42fe6668368003cbc37b3a540"
+  },
+  "historical_audit": {
+    "receipt": "C:\\Users\\lsheng2\\.copilot\\session-state\\1c8c37dc-01d0-4f79-831d-f73c0cacafa8\\files\\authoring-historical-applicability-20261205.json",
+    "sha256": "5ab201c9e5e5910daaee367cfa2e986797adaa713de9780abb84bd6a4a4011c1",
+    "daily_nov5": {
+      "source": "9852e37ed5ac83843fceb80231721137ad46d437",
+      "sdk": "0.2.0a1",
+      "bound_files": 4,
+      "raw_equal": 0,
+      "lf_normalized_only": 1,
+      "different_or_unproven": 3
+    },
+    "workflow_nov8": {
+      "source_baseline": "bb0e8417f757518dbb2f9ba236a8d7cdfcef8def",
+      "sdk": "0.2.0a1",
+      "receipt_location": "D:\\AIGC\\scrum_dashboard\\.tmp\\dashboard-user-workflow-20261107\\validation-receipt-8e719262-6f28-4931-9e02-21c2a01f8770.json",
+      "bound_files": 47,
+      "raw_equal": 0,
+      "lf_normalized_only": 32,
+      "different_or_unproven": 15,
+      "junit_files_hash_verified": 7,
+      "case_elements": 199,
+      "unique_cases": 179,
+      "failed_errored_skipped": 0,
+      "changed_or_unproven_owners": {"project_management": 2, "ui_web": 13}
+    },
+    "week_nov6": {
+      "source": "6b1b543ded78aae0d5e299edaa37ba3159540c29",
+      "sdk": "0.2.0a1",
+      "candidate_kind": "working_tree_not_clean_install",
+      "raw_result_hash_verified": true,
+      "scope": "Historical six daily/one weekly flow, not current embedded candidate"
+    },
+    "dev10_functional": {
+      "source": "3b60b05830062605aa4c225bb6e7a98c6e1c7594",
+      "runtime": "0.1.1.dev10",
+      "inputs_sha256_verified": "8430138c0d6ea1505395bede276ba097ef8502a7fae59f357acc632ed750d35e",
+      "execution_related_input_files_compared": 1188,
+      "raw_equal": 598,
+      "lf_normalized_only": 430,
+      "different_or_unproven": 160,
+      "project_management_junit": {"cases": 973, "hash_verified": true, "failed_errored_skipped": 0},
+      "ui_web_junit": {"cases": 773, "hash_verified": true, "failed_errored_skipped": 0},
+      "not_claimed": "Blanket reuse of old whole-module PASS for new source/interpreter/runtime/ownership"
+    },
+    "dev11_live": {
+      "receipt": "../../embed-ai-base-runtime-in-process/evidence/windows-live-acceptance-dev11.json",
+      "classification": "Historical bounded actual-provider/model evidence only",
+      "private_business_evidence_read": false,
+      "not_claimed": "Current private candidate live acceptance, Outlook, HSD or multi-day live qualification"
+    },
+    "comparison_rules": [
+      "LF-normalized equality is not exact-byte equality or complete dependency equivalence",
+      "different_or_unproven is not a confirmed regression",
+      "Per-file equality is insufficient when interpreter/runtime/shared fixture/lifecycle changed",
+      "Overlapping historical counts are not summed or relabelled as fresh execution"
+    ]
+  },
+  "validation_review": {
+    "reviewer": "Validation Engineer",
+    "agent_id": "e4bf587f-7072-4b2a-a3e3-53e59d5ffeb0",
+    "model": "gpt-5.5",
+    "reasoning_effort": "xhigh",
+    "mode": "Read-only source/AST; no tests/browser/native execution or edits",
+    "initial_verdict": "PASS_WITH_FOLLOWUP for validation-plan assessment only",
+    "transcript": "C:\\Users\\lsheng2\\.copilot\\session-state\\1c8c37dc-01d0-4f79-831d-f73c0cacafa8\\files\\authoring-validation-review-20261205.txt",
+    "transcript_sha256": "25f3f9a2dde12d457153f07ead3a1c2e32c83f87635c4c7b0572c9a9411ab93c",
+    "requirements_inventoried": "RA01-RA72; existence/partial/deferred states, not passed-case counts",
+    "refinement_completed": true,
+    "refinement_scope": "Exact12 existing diagnostic node candidates and RA08/RA09/RA16 owner-boundary trace; no execution",
+    "RA16_conclusion": "COVERAGE_UNPROVEN_NOT_MISSING_IMPLEMENTATION: ProviderReadSession carries403/404 status through JiraProviderReferenceReader; ReportCompletionService maps permission/http errors with these statuses to COMPLETION_ITEM_UNAVAILABLE. Nearest existing assertions do not directly prove both public outcomes.",
+    "RA08_RA09_conclusion": "Existing tests prove several no-requery, escape/caret/length/hard-break behaviors, but this review does not establish the full bare-ID/URL/hotkey/GET/template/headings/code/link no-query matrix. Not a demonstrated product defect.",
+    "whole_authoring_signoff": false
+  },
+  "diagnostic_node_candidates_not_full_acceptance": {
+    "mounted_L3_requires_readiness": [
+      "ui_web/tests/test_report_completion_browser.py::TestReportCompletionBrowser::test_shouldAnchorCompletionMenuToTokenAndNotRequeryAfterEscapeFocus",
+      "ui_web/tests/test_report_completion_browser.py::TestReportCompletionBrowser::test_shouldDismissEscapedTokenAcrossSelectionMovementUntilInputChanges",
+      "ui_web/tests/test_report_completion_browser.py::TestReportCompletionBrowser::test_shouldNotQueryWhenCaretMovesOntoAnotherExistingToken",
+      "ui_web/tests/test_report_completion_browser.py::TestReportCompletionBrowser::test_shouldShowTooLongErrorWithoutCompletionRequest",
+      "ui_web/tests/test_report_completion_browser.py::TestReportCompletionBrowser::test_shouldRejectBadOptionEnvelopeAndShowLocalizedErrorWithoutApplying",
+      "ui_web/tests/test_report_authoring_edit_runtime_browser.py::TestReportAuthoringEditRuntimeBrowser::test_shouldNotCaptureSyntheticTokenAcrossHardBreak",
+      "ui_web/tests/test_report_authoring_edit_runtime_browser.py::TestReportAuthoringEditRuntimeBrowser::test_shouldSaveTaskTableCodeBlockAndBlockStyleWithoutSourceMode"
+    ],
+    "provider_nearest_evidence_not_RA16_proof": [
+      "provider_sync/tests/test_provider_capture_gateway.py::TestCaptureSession::test_shouldRetainFailedBodyBeforeRejectingIt",
+      "provider_sync/tests/test_provider_request_session.py::TestProviderRequestSession::test_shouldHonorDeadlineDownloadAndFailedRequestAccounting",
+      "provider_sync/tests/test_provider_request_session.py::TestProviderRequestSession::test_shouldCarryProviderStatusAndRetryAfterForSingleItemReads"
+    ],
+    "completion_owner_nearest_evidence": [
+      "project_management/tests/test_report_completion.py::test_shouldMapProviderErrorsPreciselyWithDefaultRetryAfter",
+      "project_management/tests/test_report_completion.py::test_shouldFailScopeAndQualificationBeforeProviderOrBudget"
+    ],
+    "limitations": [
+      "These12 nodes diagnose partial coverage and are not a replacement for the72 RA requirements",
+      "Capture403 classification and429 status-carriage tests do not prove public completion403/404 indistinguishability",
+      "Code-block save is not a no-query-in-code assertion",
+      "Django live-server/Chrome mounted UI is not private native serve/profile qualification",
+      "No command or execution budget is activated by this list"
+    ]
+  },
+  "next_bounded_packet": {
+    "priority": "RA16 public completion error-mapping proof",
+    "owner": "project_management/tests/test_report_completion.py with existing provider status-carriage boundary",
+    "hypothesis": "Provider403 and404 both expose COMPLETION_ITEM_UNAVAILABLE without retained title/owner disclosure; no behavior change is presumed",
+    "first_action": "Freeze a focused no-network regression selection for the actual public completion consumer, preserving existing assertions and error categories",
+    "production_change_policy": "Do not alter already-correct mapping unless a discriminating check demonstrates a defect",
+    "later_actions": [
+      "Resolve RA08/RA09 full no-query matrix at its actual owner before new mounted execution",
+      "Bind current candidate, fixture, source, ownership, cleanup and budget for smallest required mounted/joined supplement",
+      "Keep RA38/RA40/RA70-72 in their separate external/deferred packets"
+    ],
+    "not_authorized_here": "New pytest/browser/native runs, old-environment activation, full-suite discovery or whole W6 closure"
+  },
+  "evidence_boundaries": {
+    "fresh_ownership_cases": 137,
+    "fresh_ui_web_nodes": 0,
+    "current_mounted_browser_claim": "NOT_QUALIFIED_BY_OWNERSHIP_PACKET",
+    "browser_fixture": "Django StaticLiveServerTestCase plus Playwright Chrome and patched services can test mounted UI, not private manage.py serve ownership",
+    "closure_gate_profile": ["feature-ui", "runtime", "selected governance/artifact"],
+    "external_or_deferred": {
+      "RA38": "Outlook receiving-client proof requires separate environment and authorization",
+      "RA40": "Real-provider proof requires separate live scope and authorization",
+      "RA70_RA72": "W7 scheduling remains deferred, not removed from parent requirements"
+    },
+    "summary_ownership_manifests": "Their DONE results do not compute RA01-RA72 authoring acceptance"
+  },
+  "execution": {
+    "tests_run": false,
+    "browser_or_service_started": false,
+    "historical_environments_activated": false,
+    "new_native_budget_consumed": false,
+    "product_or_frozen_oracle_changed": false,
+    "whole_W6_AUTHOR_R_passed": false,
+    "H1_or_Checkpoint2_signed": false,
+    "parent_closed": false
+  }
+}
