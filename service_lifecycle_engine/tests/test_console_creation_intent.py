@@ -7,8 +7,6 @@ import pytest
 from service_lifecycle_engine.tests.test_owned_windows_adapter import wired
 from service_lifecycle_engine.tests.test_control_session import exited, wired as session_wired
 
-pytestmark = pytest.mark.xfail(reason="OWN-CONSOLE-ROLE exact contract pending implementation")
-
 
 def allocator(api, spec):
     return replace(spec, console_role="allocator",

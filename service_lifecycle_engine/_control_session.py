@@ -7,7 +7,7 @@ from time import monotonic as _monotonic
 
 from . import _control_state as state
 from . import _owned_console as console_io
-from ._owned_values import ControlReceipt, ScopeStateError, UnsupportedProfileError
+from ._owned_values import ControlReceipt, LaunchSpec, ScopeStateError, UnsupportedProfileError
 from ._ownership import OwnedRoot, WorkloadScope
 
 
@@ -65,6 +65,8 @@ class ControlSession:
 
     def launch(self, scope: WorkloadScope, spec) -> OwnedRoot:
         with state.lock, self._operation():
+            if isinstance(spec, LaunchSpec) and spec.console_role == "allocator":
+                raise ScopeStateError("a console session launches workers, not allocators")
             if self._scope is not None or not isinstance(scope, WorkloadScope):
                 raise ScopeStateError("a fresh scope is required")
             with scope._lock:

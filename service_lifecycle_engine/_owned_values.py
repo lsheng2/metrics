@@ -1,5 +1,5 @@
 """Neutral immutable workload inputs and observation receipts."""
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Literal
 
@@ -65,6 +65,7 @@ class LaunchSpec:
     environment: tuple[tuple[str, str], ...]
     stdio: StdioSpec
     stop: StopFile | None = None
+    console_role: Literal["worker", "allocator"] = field(default="worker", kw_only=True)
 
     def __post_init__(self):
         if (type(self.argv) is not tuple or not self.argv or not self.argv[0]
@@ -86,6 +87,11 @@ class LaunchSpec:
             raise TypeError("stdio must be StdioSpec")
         if self.stop is not None and not isinstance(self.stop, StopFile):
             raise TypeError("stop must be StopFile or None")
+        if type(self.console_role) is not str or self.console_role not in ("worker", "allocator"):
+            raise ValueError("console_role must be worker or allocator")
+        if self.console_role == "allocator" and "inherit" in (
+                self.stdio.stdin, self.stdio.stdout, self.stdio.stderr):
+            raise ValueError("A console allocator requires explicit non-inherited stdio")
 
 
 @dataclass(frozen=True, slots=True)

@@ -973,3 +973,10 @@ Moved verbatim; the new owner advance authorization does not rewrite this grant.
 Moved verbatim; the new bounded9000 decision retains all prior debit and limits.
 
 - OWN.PACKET.BUDGET (delegated implementation of owner grant, 2026-12-05): keep the cumulative ceiling in the existing frozen qualifier source, now one7200 constant; no new schema, manager or reset path. Required controller-source hashing binds this policy in each new packet; old copied controllers remain unchanged. Require the entire original job ceiling plus5s cleanup to fit before creation, never clip a job. Preserve all20/600/2700 limits and failure/inflight rules. Rebase only the exhausted-budget pure fixture3596->7196; its refusal/no-dispatch assertions stay unchanged.
+
+## Completed Native Fixture Amendments (2026-12-05)
+
+Moved verbatim; current creator-intent work preserves these existing oracles.
+
+- Checkpoint 1: approved 2026-12-04 (e556d2a), delegated exact N3 fixture creation/cleanup amendment; actual assignment, worker calls and all final assertions/deadlines preserved. No native PASS implied.
+- Checkpoint 1: approved 2026-12-04 (9123268), delegated exact oracle owner correction; final assertions, N2 and original limits unchanged. Independent31/18 pure PASS; no native acceptance implied.

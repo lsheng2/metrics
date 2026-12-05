@@ -466,9 +466,18 @@ despite window0 and redirected stdio; `AllocConsole` then refused with error5.
 Thus the selected ordinary headless launch does not meet the later allocator's
 unattached-process precondition. The [narrow creator-intent contract](../../openspec/changes/add-provider-neutral-project-reporting/console-creation-intent.md)
 adds a declared allocator role at creation, not an ambient-console workaround.
-It is awaiting exact acceptance freeze/implementation. A bounded9000 cumulative
-grant retains3531.8064398001334 prior debit and must be bound into the new qualifier
-before corrected-role proof, fresh six probes and joined qualification.
+The exact acceptance freeze is recorded in the
+[console intent approval](../../openspec/changes/add-provider-neutral-project-reporting/evidence/console-intent-oracle-freeze.json);
+the linked design remains its preserved preapproval snapshot.
+`LaunchSpec.console_role` is keyword-only, defaults to `worker`, and admits only
+`worker` or `allocator`. Allocators require non-inherited stdin/stdout/stderr and
+are created unattached through the same Job/stdio boundary. This requests a
+creation precondition; it does not grant console ownership. `ControlSession`
+refuses allocator intent before lease/native creation and still obtains ownership
+only from successful allocation. Ordinary and session worker behavior is unchanged.
+The qualifier's host-only selection and bounded9000 policy remain the next
+consumer increment. The grant retains3531.8064398001334 prior debit and must be
+bound before corrected-role proof, fresh six probes and joined qualification.
 
 See [environment and validation](reporting-delivery.md#environment) and the
 [ownership delta](../../openspec/changes/add-provider-neutral-project-reporting/specs/owned-workload-capabilities/spec.md)
