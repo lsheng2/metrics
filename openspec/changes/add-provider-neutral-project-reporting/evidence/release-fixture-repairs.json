@@ -61,6 +61,32 @@
       "readiness": "Independent exact READY followed by actual304 collected/304 PASS under normal original Job; release-execution-profile.json pins raw results"
     }
   },
+  "pm_child_cli_isolation": {
+    "status": "INDEPENDENTLY_REVIEWED_PURE_PASS_PENDING_NATIVE_PACKET",
+    "owned_files": [
+      "project_management/tests/process_settings.py",
+      "project_management/tests/test_project_cli_process.py"
+    ],
+    "root_cause": "Child settings imported development/defaults and called Env.read_env outside the parent interpreter's patch; child command lacked isolated explicit-entry flags",
+    "repair": "Reuse existing no-dotenv synthetic settings factory and network/socketpair guards, per-child data inside owned database parent, shared catalog preserved; absolute manage.py -I -B, DEVNULL stdin/noninteractive Windows creation, unchanged40s timeout",
+    "oracle_preservation": "Original migrate/create/show/invalid-path-redaction assertions unchanged; actual child workflow remains NOTRUN",
+    "dotenv_red_sha256": "cb1948033c3ef56fab1a9e449cea690409f45e3c79303e6048789e147a3350e6",
+    "entry_red_sha256": "89a7550c7547b2bfdec0c14f5d86bc79f86d3d4629f6e47e1337918e3b1eeace",
+    "final_green_junit": ".tmp/release-pm-20261205/child-guards-final.xml",
+    "final_green_sha256": "220a7b8cae049b675ee282547ef93ffd5f6efd329a526e51d19004d363e2dc13",
+    "pure_passed": 2,
+    "test_isolation": "Restores environment, sys.modules and settings package attributes; process IO doubled; no native child run",
+    "django_check": "Actual child settings via selected isolated interpreter:0 issues, no server; session files/check_project_cli_settings.py",
+    "module_gate": "1473 files/62 existing baseline violations, passed=true",
+    "review": {
+      "agent_id": "624e6082-cb01-4e42-8490-4004917e4ae9",
+      "model": "gpt-5.5",
+      "reasoning_effort": "xhigh",
+      "blocking_findings": 0,
+      "verdict": "Source-ready including final package-attribute restoration; actual standalone child workflow remains unrun"
+    },
+    "native_dispatched": false
+  },
   "serve_stop_file_ownership": {
     "status": "INDEPENDENTLY_REVIEWED_PURE_PASS_PENDING_ENTRY_PROFILE",
     "owner": "ai_host/tests/test_serve_process.py",
@@ -88,6 +114,15 @@
       "guards": "3RED->3purePASS: capture before closure; existing output preserved; observation error never reaches closure",
       "red_sha256": "a1483f9e32e3e9104557c4a5059810b44b16cda7fcf904b6a99a7013ae6cf38f",
       "green_sha256": "39e5db257884f33234a36878b755bd6767f80a8bff1e9686c779ba9cb660edfb",
+      "helper_review": "bc07617d:0 blocking findings for helper only; no native/profile readiness",
+      "observation_contract_draft": {
+        "path": ".tmp/release-host-observe-20261205/observation_contract.py",
+        "scope": "Requires retained FAILED exit3 Job/empty emergency cleanup, specific refusal, complete raw JSON and compiled-original frame identities; never promotes qualification",
+        "red_sha256": "6d9982eed496c06f8a54bd219ed8e5f09efac58b529fa905765115c8f36fb87c",
+        "green_sha256": "8b3e85234559e020bf422d12d7ad8dde810a5a7265ae47889b819749b2776ebc",
+        "result": "1RED/7negativePASS ->11combined purePASS including3 instrumentation guards",
+        "review_status": "Not independently reviewed or dispatched"
+      },
       "remaining_controller_requirements": "Direct unchanged actor -I entry args; original20+5 Job must retain expected exit3 as FAILED/emergency-empty, never normal PASS; require diagnostic_observation_only output/refusal and qualification_passed=false",
       "taint": "Instrumented collector/code hashes and generated copied-source pyc cannot become production profile truth; later original-byte restoration/static relocation/recompile plus independent issuance required",
       "native_dispatched": false,

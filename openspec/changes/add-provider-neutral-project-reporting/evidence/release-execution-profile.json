@@ -326,7 +326,29 @@
       "check_only": "Fresh exit0/1084;9881 bindings,2456 read-only source files,35 holds, declared scratch, normal predecessor and absent attempt artifacts verified",
       "verdict": "READY only for PM1084 via boolean activation; not full PM or release acceptance"
     },
-    "native_dispatched": false
+    "native_dispatched": true,
+    "execution_status": "IN_FLIGHT; actual collection1084/exact=true observed before bodies; no result or full-CLI debit yet"
+  },
+  "pending_static_eligibility": {
+    "scripts": {
+      "agent_id": "7d1b9170-e042-4ba1-9b40-6d21361d3f34",
+      "catalog_nodes": 1231,
+      "worker_candidates": 1117,
+      "held": 114,
+      "holds": "Release-pinned installer37; PowerShell/archive/launcher/native/loopback families; three source-Git-dependent gates; real shared-host snapshot and process-window qualification",
+      "execution_admitted": false
+    },
+    "ui": {
+      "agent_id": "efbc6a96-f395-44f4-95e1-b943d1f38cec",
+      "catalog_nodes": 823,
+      "worker_candidates": 689,
+      "held": 134,
+      "held_split": "82 browsers use pin-consuming shared helper;43 direct browser launchers bypass pins;1 loopback-only fixture;8 preparer/fixed-port fixture cases",
+      "geometry_child": "Exactly one isolated -I -X utf8 ui_geometry_contract.py self-documenting subprocess; no Django/browser/service/network",
+      "constraint": "No blanket browser admission: all43 direct launchers must consume exact pins or receive separate exact evidence; owned loopback is not permission to existing3001/8017 services",
+      "execution_admitted": false
+    },
+    "limit": "Static eligibility only, not test PASS, packet issuance or whole Release Gate"
   },
   "remaining_scope": "Scripts/PM/UI/host and four SLE native probes still need exact execution/results or reviewed applicability; host runtime entries/Grafana/source-copy prerequisites remain explicit gates",
   "whole_release_gate_passed": false,
