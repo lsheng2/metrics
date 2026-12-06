@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "SCRIPTS_V3_FAILED_CHILD_PYTEST_ISOLATION_CLASS_REPLAN",
+  "status": "SCRIPTS_V3_FAILED_IO106_BOUNDARY_INACTIVE",
   "authority": "Owner2026-12-05T23:23 unattended technical continuation; coordinator declares bounded execution supplement, not personal acceptance",
   "catalog": {
     "source": "release-collection-preflight.json",
@@ -902,6 +902,33 @@
       "replan": "Stop whole-shard retries. Audit actual child/source-copy boundaries by reachability, repair the observed fixture, then admit bounded boundary groups only after independent readiness. Old partial passes and cache-contaminated source never gain acceptance."
     }
   },
+  "scripts_io_boundary": {
+    "root": "D:\\AIGC\\m13-1205\\f17-release-scripts-io-v1",
+    "source_commit": "9a6739185d3c2e32294840cca5bc0e2bd7f99a57",
+    "packet_sha256": "9163e9cc123aede4e1c63d4bab596b962794ca993d068e3d0fea3f890bbc6279",
+    "inactive_approval_sha256": "9b0f34ef7c3676c1110fe5a6e2fc2e6dd90556f89c7dd8c30a8001eae84d8410",
+    "expected_boolean_only_active_sha256": "9d82a174ce83f4cdcd3102440616afd259bfd05e8804f9d588cc3f755656368c",
+    "nodes": 106,
+    "bindings": 34755,
+    "source_files": 2463,
+    "prior_seconds": 20934.320684000133,
+    "ceiling_seconds": 29116.454728200137,
+    "job_seconds": 600,
+    "cleanup_seconds": 5,
+    "completion_reserve_seconds": 180,
+    "selection": "Original reconciliation51/retirement49 plus6 isolation guards; no old partial credit and no whole-shard retry",
+    "predecessor_policy": "Require FAILED v3/root42572/exit1/null normal scope/verdict and complete-empty emergency cleanup; exact failed debit retained",
+    "old_source_policy": "All115 v3 extra caches bound through immutable audit as evidence only, never imported or cleaned; old source remains NOT CLOSED",
+    "actor": "Unchanged executed actor and original Job; new source closed/readonly before imports and after execution",
+    "coordinator_check_only": "Exact inactive approval: exit0/106/pre-import closed source/new0pyc/oldv3still115pycs",
+    "exact_review": {
+      "agent_id": "7d1b9170-e042-4ba1-9b40-6d21361d3f34",
+      "mode": "Strict static PowerShell/source reads only",
+      "blocking_findings": 0,
+      "verdict": "READY only for IO106; exact52/49/5 selection, corrected source/child policy, closed inputs and retained115-cache failure evidence verified"
+    },
+    "native_dispatched": false
+  },
   "pending_static_eligibility": {
     "sle_native_carry": {
       "reviewer": "83207a1d-34f2-4b75-a267-3a278aa45664",
@@ -940,7 +967,7 @@
         "mode": "Static actual-call/monkeypatch reachability; no execution",
         "next_proposed_boundary": "Original reconciliation51+retirement49 plus6 supplemental isolation guards =106; exact packet readiness still required",
         "remaining_original": "1054 original nodes outside this boundary; proposed1044 further worker candidates plus10 additional child/native holds, no automatic admission",
-        "additional_child_holds": "compute_done realpytest1; Grafana renderCLI1; two ASCII-encoding auditCLIs2; host-conformance pre-native CLI1",
+        "additional_child_holds": "compute_done realpytest1; Grafana renderCLI1; two CP1252-encoding auditCLIs2; host-conformance pre-native CLI1",
         "additional_native_holds": "Four platform_ops actual process lifecycle tests plus1 multiprocessing filesystem-lock test",
         "encoding_constraint": "-I ignores PYTHONIOENCODING; do not blindly add-I and claim the original controlled-encoding oracle was preserved",
         "limit": "These are required readiness holds, not opt-in waivers. No fourth full-shard attempt or partial-result acceptance."
