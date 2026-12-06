@@ -308,8 +308,39 @@
     "source": "Exact worker-v2 nodes minus accepted class69; candidate is10 Windows performance/process replay files with real toy/native nodes excluded",
     "reviewer": "7170be0b-7b08-4164-85f8-2df55f7c95d1",
     "review_scope": "Concrete303-node effects/fixtures and cleanup repair, not generic Full Gate advice",
-    "status": "PENDING_NO_ISSUANCE",
+    "status": "EXACT303_SCOPE_AND_INACTIVE_ISSUANCE_REVIEWED",
     "limit": "Partition and static investigation are not acceptance or permission to launch"
+  },
+  "windows_replay_packet": {
+    "source_commit": "a4822a748cd815ac792633cd0b2944071505d076",
+    "root": "D:\\AIGC\\m13-1206\\f17-release-windows-replay-v1",
+    "nodes": 303,
+    "reviewer": "7170be0b-7b08-4164-85f8-2df55f7c95d1",
+    "issuance_review": "READY_FOR_INACTIVE_ISSUANCE; exact scope, producer/consumer models and draft tools checked",
+    "issuance_authorization": "Coordinator under owner16:47 authorizes NEW readonly copy and inactive packet only after draft rehash; exact issued bytes need independent dispatch readiness",
+    "issued": {
+      "source_files": 2480,
+      "bindings": 47191,
+      "packet_sha256": "8cab1299c897b1b33d802ad0cf1051e3d0c68fb57eb38ad90c003894344d9be3",
+      "inactive_approval_sha256": "0020877aeb97c477c2e47c1414df27dfe9faa50dc8599cc9e197ae1a0b90d935",
+      "expected_boolean_only_active_sha256": "5673b1253e5884b467280d1a03c1a33ad7c940a44e36a90d10b04860af3f1aba",
+      "check_only_seconds": 119.9239738,
+      "full_source_postcheck_files": 2480,
+      "source_pyc_count": 0,
+      "attempt_absent": true
+    },
+    "dispatch_review": "7170be0b READY_FOR_ONE_BOUNDED_DISPATCH; exact hashes/5approval inputs/303selection/2480readonly source/original controller/attempt absence checked",
+    "dispatch_authorization": "Coordinator under owner16:47 authorizes one303 synthetic replay after rehash and boolean-only activation preserving11CRLF. Full600+5+180 plus measured119.9239738 preflight fits6148.7217502 balance. Stop successors on first failure; debit actual full CLI once. No671/88holds/host/performance authorization.",
+    "draft_hashes": {
+      "selection.py": "4e2330587adaba38cb41af30570dc140ffacec01ed047c5582f72820bbdaea4b",
+      "prepare_packet.py": "b51b91909044b347ac775062e746c708e06889ee360613223d251ca20e517195",
+      "run_packet.py": "ff712d1353cfa3d04572412202c2e2a5feea3d6fcc38fc87c658f1d36d4e4bc2",
+      "dispatch_packet.ps1": "740c2cc6863376fa8e1511282bac42e7a83db625fca3b2aa5c7757c04f36eaec"
+    },
+    "prior_seconds": 22967.73297800013,
+    "ceiling_seconds": 29116.454728200137,
+    "limit": "Synthetic replay303 only;671other originals/88holds, real Windows performance, host and full release are not included",
+    "native_dispatched": false
   },
   "native_budget": {
     "consumed_seconds": 22967.73297800013,
