@@ -77,8 +77,38 @@
     "stop": "First unexpected failure stops successors, gives zero packet acceptance and retains actual fullCLI debit and original evidence",
     "limit": "No other37 holds, real workspace archival/removal, service/data operation, full filesystem sandbox, host/native contract, merge/push or human acceptance"
   },
-  "native_dispatched": false,
-  "acceptance_credit": 0,
+  "native_dispatched": true,
+  "result": {
+    "passed": 17,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "root_creation_pid": 12088,
+    "root_exit_code": 0,
+    "normal": true,
+    "scope": "complete-empty",
+    "scope_complete": true,
+    "emergency_cleanup": null,
+    "job_seconds": 105.23235320000094,
+    "full_cli_seconds": 366.7344419,
+    "consumed_seconds": 26535.967755500136,
+    "network_attempts": 0,
+    "source_pyc_count": 0,
+    "source_literal_systemdrive_absent": true,
+    "sha256": {
+      "full-cli-debit.json": "163cd9cfc7300e6e5e96ab12e0a7b963be7073cfeecee8481c81dd7d48f164cc",
+      "run-once/job.json": "0f13d012fddf6c5062894a368118d6a91354cf58e41e07993ca639a107b6b372",
+      "run-once/junit.xml": "e3e2412123e4a801a6511d8696374a79d05440a5b0eb63b8878543f0cffef75c",
+      "run-once/result.json": "29d04c4d1c19565e051890765e8d2a920b361dc42b796f8faf3cb5cfc603e5a0"
+    },
+    "independent_signoff": {
+      "reviewer": "38718939-4ee1-4606-82fd-31211b0a06d3",
+      "turn": 32,
+      "verdict": "BOUNDED_ORIGINAL_SEVENTEEN_ACCEPTED",
+      "limit": "Synthetic fixtures only; no real-worktree archive or remaining37/release/human acceptance"
+    }
+  },
+  "acceptance_credit": 17,
   "limit": "No current-source Git substitution, real worktree archive, full filesystem sandbox, other37 holds, host/native contract, release, merge/deletion or human acceptance. First unexpected failure gives zero packet acceptance.",
   "docs_impact": "none: execution evidence only; no maintenance implementation or user operation changed"
 }
