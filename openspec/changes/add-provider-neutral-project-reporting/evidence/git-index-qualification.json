@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "purpose": "Private Git construction and single file-rule qualification evidence, not an execution ledger",
+  "frontier": "../tasks.md",
+  "scope": "Only parent-I-B test_every_tracked_repository_file_is_claimed_by_a_rule_or_an_exemption; EXP7/EXP9 and other direct-I nodes remain held for shared startup-cache safety",
+  "failed_construction_v1": {
+    "root": "D:\\AIGC\\m13-1206\\f17-release-git-index-v1",
+    "scripts": ".tmp\\release-git-index-20261206",
+    "source_commit": "c872c2b7a64e141c67d3547b008c5645ef38cbb9",
+    "issuer_review": "38718939-4ee1-4606-82fd-31211b0a06d3 turn48 INACTIVE_ISSUANCE_READY",
+    "failure": "Post-pruning git ls-files exited128: fatal not a git repository",
+    "cause": "Detached bundle checkout and origin removal left refs empty; generic empty-directory pruning removed the mandatory .git/refs directory.",
+    "readonly_observation": {
+      "head_matches": true,
+      "objects_present": true,
+      "refs_present": false,
+      "packet_present": false,
+      "approval_present": false,
+      "run_once_present": false
+    },
+    "preserved_without_repair": true,
+    "native_dispatched": false,
+    "native_budget_changed": false,
+    "acceptance_credit": 0
+  },
+  "construction_v2": {
+    "root": "D:\\AIGC\\m13-1206\\f17-release-git-index-v2",
+    "scripts": ".tmp\\release-git-index-v2-20261206",
+    "source_commit": "c872c2b7a64e141c67d3547b008c5645ef38cbb9",
+    "repair": "Create and bind real refs/heads/qualification at selected COMMIT before pruning. Verify ref, HEAD and ls-files afterwards; no fake marker ref, history alteration or v1 reuse.",
+    "design_review": "38718939-4ee1-4606-82fd-31211b0a06d3 turn49 no objection",
+    "exact_issuer_review": "Turn50 unsupported hash report retracted; turn51 re-read/re-hashed actual bytes and supplied corrected INACTIVE_ISSUANCE_READY",
+    "preissuance_hash_gate": {
+      "blocked_before_construction": true,
+      "destination_absent": true,
+      "unchanged_selection_hash_matched": true,
+      "other_reported_hashes_matched": false,
+      "readonly_regeneration": "All5 actual draft files match the derivation generator byte-for-byte; no unexpected coordinator rewrite detected",
+      "actual_sha256": {
+        "private_git_source.py": "0895d78ea83f3c940650e4edc4d42f75e562ad3f816d1db87ad423d51c546253",
+        "prepare_packet.py": "3d2e3b5ea9462bcdf2658839e4a58f77dfe1ac342c9716a13fd784498d4e3ec2",
+        "run_packet.py": "b1319295994f0d45b0a81600b46909a4f98eb851daf4ad2c4cc5161723699872",
+        "dispatch_packet.ps1": "d8a47fbcaf271a70bfa4205bcda6291a07d559c751d8e429248c86f181e89d9d",
+        "derive_git_index_v2_packet.py": "f4cdb9058e8eae767d13c4b9a11df9d5002b0061b0c81b5c6544948e8a3419d6"
+      }
+    },
+    "issued": true,
+    "packet_sha256": "15b8b93d287fda6b565e3feb94e0ab24b4d99c18aa0e1c8d7b27186a150ce3c8",
+    "inactive_approval_sha256": "1041f2de18928bf5434a9b09ce4e50c4cbdf1b04558b7671689b60b72b815ceb",
+    "precheck_failure": {
+      "message": "Original Job controller changed",
+      "cause": "Private core.autocrlf=false produced LF bytes instead of the original successful CRLF checkout/export bytes.",
+      "observed_job_bytes": 3935,
+      "observed_job_sha256": "db087609647b6fac3ed7236816b09ef89fee941b801edd6d2ebb8a2f14d0e1ad",
+      "required_job_bytes": 4021,
+      "required_job_sha256": "656a3ad0ae2e502085ea9659f4bbe0fc6a6629fdc7cb4cf6244586696564b5e1",
+      "normalized_text_equal": true,
+      "normalization_waiver_applied": false,
+      "original_repo_core_autocrlf": "true",
+      "preserved_without_repair": true,
+      "native_budget_changed": false
+    },
+    "native_dispatched": false,
+    "acceptance_credit": 0
+  },
+  "construction_v3": {
+    "root": "D:\\AIGC\\m13-1206\\f17-release-git-index-v3",
+    "scripts": ".tmp\\release-git-index-v3-20261206",
+    "source_commit": "c872c2b7a64e141c67d3547b008c5645ef38cbb9",
+    "repair": "Private core.autocrlf=true matches original byte-production policy; assert exact Job/actor raw hashes before freezing. No verifier normalization or old-candidate mutation.",
+    "design_review": "38718939-4ee1-4606-82fd-31211b0a06d3 turn52 direction accepted",
+    "exact_issuer_review": "NEEDS_FIX: fresh independent byte audit e00cc5eb-244b-4f4c-bf3e-ca13584fc5eb found undeclared post-checkout runtime manifest overwrite",
+    "invalid_prior_review": "38718939 turn53 repeated v2 hashes as v3; readiness discarded before construction. Fresh tool-measured v3 hashes differ.",
+    "actual_sha256": {
+      "private_git_source.py": "371ef992ec9ad02e4b89d5d663e5ff4ad8a5d0b3030e9d62bcffc2b0794fc9ea",
+      "prepare_packet.py": "1922e48e5bccc03a612ce78610abc5c397cf451f29bcf79f8d702e471075bbac",
+      "run_packet.py": "dd538a069d999a69754d906ab9938c25b29360730d938a3819f5339b08227b00",
+      "dispatch_packet.ps1": "6ad352839374c6351128026415f0f74903527b74646e801557223b9c9b8ecfa0",
+      "derive_git_index_v3_packet.py": "625a1140adea670e66b2054a50b56734cc32878ab9612853d4f2a31cc0239c31"
+    },
+    "runtime_overlay_boundary": {
+      "path": "ai_host/runtime_artifact.json",
+      "tracked": true,
+      "repository_manifest_sha256": "3fcb58d1a5300bdd33896359fe83bccce9fca0b2847089c93a00c84e497f4928",
+      "private_runtime_manifest_sha256": "a59b5c35cd1bdb1e157984cb129fac5eacac0c10b9f3dbc19d35d158743cdb3b",
+      "finding": "Existing private-runtime source preparation replaces released-dev12 manifest; this Git profile must declare the overlay and prove the exact post-overlay diff, not claim pristine checkout.",
+      "architecture_review": "ca3054f2-e468-4b80-a734-78f138981b90 turn0 permits exactly one declared qualification-data overlay for Git1, never a pristine/deployment claim; post-overlay index/diff/source invariants required"
+    },
+    "issued": false,
+    "native_dispatched": false,
+    "acceptance_credit": 0
+  },
+  "construction_v4": {
+    "root": "D:\\AIGC\\m13-1206\\f17-release-git-index-v4",
+    "scripts": ".tmp\\release-git-index-v4-20261206",
+    "source_commit": "c872c2b7a64e141c67d3547b008c5645ef38cbb9",
+    "scope": "Private Git at selected commit plus exactly one declared qualification runtime manifest overlay; tracked-filename coverage only, not pristine checkout",
+    "overlay_proof": "Exact base/override hashes; empty staged/untracked sets; working diff only ai_host/runtime_artifact.json; HEAD/ref/tracked names/index bytes unchanged; resulting source and.git fully bound/read-only",
+    "exact_issuer_review": "ca3054f2-e468-4b80-a734-78f138981b90 turn1 INACTIVE_ISSUANCE_READY",
+    "construction_failure": {
+      "stage": "Base working-file hash assertion before overlay or packet publication",
+      "cause": "Git tracked blob hash was incorrectly used as checkout-working-byte hash",
+      "git_blob_sha256": "3fcb58d1a5300bdd33896359fe83bccce9fca0b2847089c93a00c84e497f4928",
+      "checkout_working_bytes_sha256": "c9192fa0c7ca19848570309d9d464799c804224e4999a5b6d3994ed8d6c5c74a",
+      "blob_bytes": 22860,
+      "checkout_bytes": 23060,
+      "checkout_crlf": 200,
+      "overlay_applied": false,
+      "preserved_without_repair": true,
+      "native_budget_changed": false
+    },
+    "issued": false,
+    "native_dispatched": false,
+    "acceptance_credit": 0
+  },
+  "construction_v5": {
+    "root": "D:\\AIGC\\m13-1206\\f17-release-git-index-v5",
+    "scripts": ".tmp\\release-git-index-v5-20261206",
+    "source_commit": "c872c2b7a64e141c67d3547b008c5645ef38cbb9",
+    "correction": "Keep selected Git blob3fcb, raw checkoutc919 and private overridea59 as three distinct exact authorities; no normalization waiver",
+    "design_review": "ca3054f2-e468-4b80-a734-78f138981b90 turn2 confirmed hash-namespace correction",
+    "exact_issuer_review": "ca3054f2-e468-4b80-a734-78f138981b90 turn3 INACTIVE_ISSUANCE_READY",
+    "issuer_sha256": {
+      "private_git_source.py": "6a766a2997f5914acea44061f64d4c3bfc82596674ec873e23d36a049cd1a694",
+      "prepare_packet.py": "21b0f2557238b643fa38e04e0953b060d654efc5e1fba6f8d5924f21be3fe08f",
+      "run_packet.py": "0b15897f8c4d6c155296a99b77619cd388772035663c95739f9f440f0063a5b5",
+      "selection.py": "878e232d8fa99255ecf537d9e72371cff3357cd2ca227ffc818bdacc83007c19",
+      "dispatch_packet.ps1": "1cdc1cb34a2cc0968e0ecaa20a43e033651e69a2e62110a21e6c452fdd5c535c",
+      "derive_git_index_v5_packet.py": "7f18773325d130a6c68a96b3ee3cb1449583f3ebe1871a3253220ca69f91fc5c"
+    },
+    "issued": true,
+    "packet_sha256": "4f3c73589b2991f4ff023bff9135cd14253ba6745fa1e300f6fe76651b4740df",
+    "inactive_approval_sha256": "8577955132f85cbcad80d8090a9515822364517c55c6fb134189858e8c49e389",
+    "planned_active_approval_sha256": "87b0eb61edd03812bbfe73e3964205c88c8d3cbe9d61e5b637a99cc11bbbd54a",
+    "nodes": 1,
+    "source_and_git_files": 2500,
+    "bindings": 79700,
+    "tracked_files": 2490,
+    "baseline_history_revisions": 12,
+    "runtime_overlay": {
+      "path": "ai_host/runtime_artifact.json",
+      "base_blob_sha256": "3fcb58d1a5300bdd33896359fe83bccce9fca0b2847089c93a00c84e497f4928",
+      "base_working_bytes_sha256": "c9192fa0c7ca19848570309d9d464799c804224e4999a5b6d3994ed8d6c5c74a",
+      "override_sha256": "a59b5c35cd1bdb1e157984cb129fac5eacac0c10b9f3dbc19d35d158743cdb3b",
+      "index_sha256": "73a60cc717da538d843e4c34d861031df2752957f079f7e2180646f7203dde8d",
+      "staged_diff": [],
+      "working_diff": ["ai_host/runtime_artifact.json"],
+      "untracked": [],
+      "tracked_names_unchanged": true,
+      "pristine_checkout": false
+    },
+    "precheck": {
+      "static_verified": true,
+      "seconds": 130.2791814,
+      "post_source_and_git_files": 2500,
+      "source_pyc_count": 0,
+      "prior_seconds": 27113.924800300138,
+      "ceiling_seconds": 29116.454728200137,
+      "required_with_full_job_cleanup_reserve_seconds": 915.2791814,
+      "available_seconds": 2002.5299278999992,
+      "native_dispatched": false
+    },
+    "dispatch_readiness": {
+      "reviewer": "ca3054f2-e468-4b80-a734-78f138981b90",
+      "turn": 4,
+      "verdict": "ISSUED_BYTE_DISPATCH_READY",
+      "precheck_sha256": "85ef8a395397039d8aa3025765be995f05bcb8740a7cda90178deed7bf5c0550",
+      "active_hash_independently_matched": true,
+      "attempt_absent": true
+    },
+    "authorization": {
+      "basis": "Existing OWN.CONTINUE/RELEASE.BUDGET2, explicit overlay boundary and independent exact byte readiness",
+      "decision": "One600s worker Job for original tracked-filename rule coverage only,5s cleanup/180s reserve; private Git/index/history plus exactly one declared runtime overlay",
+      "activation": "After committed record and exact rehash, change only approved:false to true preserving11CRLF and require planned87b0eb61 active hash",
+      "stop": "First failure or any source/.git drift stops successors; preserve every earlier candidate and actual fullCLI debit, no restoration or exclusion",
+      "limit": "Not pristine source, released-dev12 deployment purity, Git2/direct-I cache qualification, other29 holds, host/native contract, merge/removal/push or human acceptance"
+    },
+    "native_dispatched": false,
+    "acceptance_credit": 0
+  },
+  "budget_predecessor": "Actual scratch5 consumed27113.924800300138 of29116.454728200137; failed preparations dispatched no native qualification",
+  "limit": "No shared/main Git, alternates, hardlinks, source/git exclusions or post-run restoration. No Git2/direct-I cache waiver, merge/removal or human acceptance.",
+  "docs_impact": "none: qualification preparation only; no product or original oracle changed"
+}
