@@ -116,6 +116,18 @@
     "reviewer_clarification": "Confirmed: only authority-defined opt-ins such as live HSD/50k performance are nonblocking NOTRUN. Required host/browser/scripts/SLE/PM readiness holds remain merge blockers;21 pure stop-file guards cannot replace native/profile evidence.",
     "verdict": "NEEDS_FIX for merge and worktree deletion"
   },
+  "merge_first_execution_2026_12_06": {
+    "owner_approval": "16:27: detail the fastest safe paths and start the approved merge-first plan",
+    "baseline": "397e553061e316b51290b6fd24e659cb3292cdc4",
+    "evidence": "merge-convergence-execution.json",
+    "scope_review": "Independent critical-path review complete; exact current-node applicability closure remains open",
+    "first_execution": "Retention-v2 with structured-reference supplement and two doctor simulation fixture repairs",
+    "critical_path": "Fake-operation repairs and host input/cache preparation are independent; missing required scripts/host/PM/UI lanes and their genuine hosted-lifetime dependencies must close before merge",
+    "host_input_correction": "Direct target-I/entry remains unchanged; controller-I-B and a separately qualified prebound-cache candidate, not a target argv shortcut",
+    "remaining_merge_authority": "NEEDS_FIX; no required hold waived, no fresh full Release Gate or runtime-neutrality claim",
+    "removal_authority": "Snapshot and reference audit are not final prose/delta coverage, terminal handoff or absence-of-consumer proof",
+    "human_boundary": "H1/Checkpoint2 and parent acceptance are not implied and do not independently block every technical merge"
+  },
   "merge_performed": false,
   "push_performed": false,
   "branch_or_worktree_deleted": false,

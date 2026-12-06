@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "purpose": "Measured merge-first execution evidence; tasks.md is the sole execution ledger",
+  "source_baseline": "397e553061e316b51290b6fd24e659cb3292cdc4",
+  "owner_direction": "2026-12-06T16:27: agree the steps, detail the fastest safe paths and start execution",
+  "read_only_git_snapshot": {
+    "main": "419d3774be9e024545e0af05d3cb3c62b99c2972",
+    "main_only_commits": 0,
+    "integration_only_commits": 218,
+    "both_worktrees_clean_before_this_wave": true,
+    "limit": "Point-in-time Git state is not runtime or merge readiness"
+  },
+  "retention_snapshot_v2": {
+    "root": "D:\\AIGC\\m13-1206\\f17-worktree-retention-v2",
+    "files_preserved": 547,
+    "bytes_preserved": 25015051,
+    "link_records_not_traversed": 44,
+    "ignored_paths_classified": 21280,
+    "generated_paths_not_archived": 20723,
+    "scope": "All physical worktree .tmp files, all34 current session files and11 ignored non-cache evidence files outside .tmp",
+    "archive_sha256": "3122d355ef1b8f374127e07e0d353dfa6cb1fb218bc8e3abf1090e5945528474",
+    "inventory_sha256": "1dcb6a67c183d8a7b50eb00383e5d1e1e6586c0038d04905fccb94cf03eee1f3",
+    "verification": "ZIP CRC, exact member set, every member hash and every original-file hash checked after archiving",
+    "helper_elapsed_seconds": 3.0216574000078253,
+    "originals_deleted_or_modified": false,
+    "worktree_removal_permitted": false,
+    "limits": [
+      "Generated node_modules and ordinary caches classified but not archived; .tmp bytecode retained as evidence",
+      "Links recorded without traversal or materialization",
+      "Tracked source retained by Git commit; uncommitted or future changes are outside this snapshot",
+      "Transitive reference/hash closure and subsequent snapshot delta remain required",
+      "Runtime consumers, terminal ownership and main relocation readiness remain unproven"
+    ]
+  },
+  "structured_reference_audit": {
+    "input_json_files": 199,
+    "raw_reference_values": 225,
+    "actual_file_references": 223,
+    "base_snapshot_matches": 206,
+    "tracked_files_supplemented": 17,
+    "raw_missing_values": 2,
+    "missing_value_disposition": "Both are narrative strings beginning with an existing selection.py path followed by semicolon commentary; both actual files and their hashes match v2 archive members",
+    "hash_mismatch": 0,
+    "audit_sha256": "513fbe941479a96be04018632ac3b3b0a6ef4d385a013e7c6ca8171de8173207",
+    "supplement_archive_sha256": "76cec3ffc0e95dc4e1ebfbc5fd3087702a901e050b399f8a50d33276e5e4dd3f",
+    "disposition_sha256": "0b25825e88068805cb6fe503b6234f0ab0f3847c5ea2f6465b7d36b3dc01301f",
+    "supplement_members_verified": 19,
+    "limit": "Structured JSON scope only; original audit retained unchanged, no claim about all prose references or future evidence"
+  },
+  "independent_scope_review": {
+    "agent_id": "de0f20d1-ad40-45f2-8b8b-8b7e92376416",
+    "mode": "Static read-only architecture/readiness review; no imports, tests or dispatch",
+    "status": "CRITICAL_PATH_REVIEWED_NOT_MERGE_READY",
+    "pre_merge": [
+      "Missing scripts1024 candidate nodes and107 mandatory holds",
+      "Host555 collection has no full-lane acceptance; target bootstrap/source-closure remains unqualified",
+      "PM35 holds: CLI1, fullstack33 and archive-in-code1",
+      "UI134 holds: actual browser125, loopback1 and preparer8",
+      "Fresh applicability for changed package/imports and required Release Gate add-ons",
+      "Only the hosted-lifetime/consumer dependency chains actually reached by mandatory gates"
+    ],
+    "post_merge": "Unselected owner consumers, final topic acceptance and parent requirements; no missing mandatory lane may be deferred",
+    "corrected_recommendation": "Initial target-I-B/no-cache recommendation rejected against RELEASE.HOST.INPUT and source. Reviewer corrected: target remains direct-I/entry, controller-I-B; separately bound offline3.13.10 caches plus closed pre/post inventory in a NEW candidate",
+    "source_pointers": [
+      "service_lifecycle_engine/_entry_facts.py:116-126,150-159",
+      "service_lifecycle_engine/_host_entry.py:78-90",
+      ".tmp/release-host-observe-20261205/observation_contract.py:37-45"
+    ],
+    "first_safe_packet": "Incomplete fake-operation repairs are independent of host bootstrap; begin with the two exact doctor fixtures, not all19 without per-case inspection",
+    "limit": "Architecture/readiness assessment only; not a refreshed exact selector closure or release signoff"
+  },
+  "doctor_fixture_repair": {
+    "file": "scripts/tests/test_service_lifecycle_cli.py",
+    "root_cause": "Two intended simulations omitted get_listening_process_ids and reached real netstat through ServiceLifecycleEngine.diagnose_services",
+    "fix": "Explicit listener models at PlatformOperationSet while keeping real CLI/config/storage/engine behavior; raw process IO denial guards prevent leakage",
+    "existing_assertions": "Preserved; listener JSON and identity_unknown output checks added",
+    "evidence_root": "D:\\AIGC\\m13-1206\\merge-doctor-fixture-v1",
+    "setup_failure": {
+      "junit": "red.xml",
+      "sha256": "2782b03800fc12694ef301617037c6d81620a55ba75a0050844883363550bb34",
+      "result": "1pass/3setup errors because basetemp parent did not exist; not a product RED or acceptance. Original receipt preserved."
+    },
+    "red": {
+      "junit": "red2.xml",
+      "sha256": "97b2c96dc92284b899ed0071696a89470e334de68edb131a0fc4529fc008e076",
+      "result": "2fail/2pass; both leaks blocked before subprocess execution, network0"
+    },
+    "green": {
+      "junit": "green.xml",
+      "sha256": "36afd20d9aa9950bdc72527e8f59105621a64b87ddcaf9584b8e14bd79d754d8",
+      "result": "4pass/0fail/error/skip, network0; no native workload selected"
+    },
+    "not_claimed": "Remaining17 incomplete simulations, real startup-abort, full scripts release acceptance, host qualification or production lifetime migration"
+  },
+  "native_budget": {
+    "consumed_seconds": 22319.39270790013,
+    "ceiling_seconds": 29116.454728200137,
+    "new_native_dispatches": 0,
+    "new_native_debit_seconds": 0
+  },
+  "local_gates": {
+    "focused_scope": "scripts/tests/test_service_lifecycle_cli.py only; selected isolated no-dotenv runner with strict xfail and raw-process guards",
+    "module_boundary_after_fetch": {
+      "output": ".tmp\\merge-convergence-boundaries-20261206.json",
+      "passed": true,
+      "checked_files": 1485,
+      "existing_baseline_violations": 62
+    },
+    "docs_and_hygiene": "Strict OpenSpec, scoped size and diff-whitespace checks passed before commit",
+    "limit": "No product source or Django integration changed; not a Full Local/Release Gate"
+  },
+  "merge_performed": false,
+  "branch_or_worktree_deleted": false,
+  "human_acceptance": false
+}

@@ -1,10 +1,16 @@
 from __future__ import annotations
 
 import argparse
+import ctypes
 import importlib.util
 import json
+import os
+import subprocess
 import sys
 from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT / "scripts") not in sys.path:
@@ -12,6 +18,22 @@ if str(ROOT / "scripts") not in sys.path:
 
 import service_lifecycle_engine_cli
 from service_lifecycle_engine import PlatformOperationSet, ServiceLifecycleEngine, ServiceSpec
+
+
+@pytest.fixture(autouse=True)
+def no_native_process_io(monkeypatch):
+    def forbidden(*args, **kwargs):
+        pytest.fail("Doctor simulation reached native process IO")
+
+    monkeypatch.setattr(subprocess, "run", forbidden)
+    monkeypatch.setattr(subprocess, "Popen", forbidden)
+    monkeypatch.setattr(os, "kill", forbidden)
+    monkeypatch.setattr(ctypes, "WinDLL", forbidden, raising=False)
+    monkeypatch.setattr(
+        ctypes, "windll",
+        SimpleNamespace(kernel32=SimpleNamespace(OpenProcess=forbidden)),
+        raising=False,
+    )
 
 
 def test_doctor_resolves_relative_paths_from_workspace(monkeypatch, tmp_path, capsys):
@@ -22,6 +44,13 @@ def test_doctor_resolves_relative_paths_from_workspace(monkeypatch, tmp_path, ca
     outside = tmp_path / "outside"
     outside.mkdir()
     monkeypatch.chdir(outside)
+    monkeypatch.setattr(
+        service_lifecycle_engine_cli, "ServiceLifecycleEngine",
+        lambda *args, **kwargs: ServiceLifecycleEngine(
+            *args, **kwargs,
+            platform_ops=PlatformOperationSet(get_listening_process_ids=lambda host, port: ()),
+        ),
+    )
 
     args = argparse.Namespace(
         workspace=str(workspace),
@@ -37,6 +66,7 @@ def test_doctor_resolves_relative_paths_from_workspace(monkeypatch, tmp_path, ca
     diagnostics = json.loads(capsys.readouterr().out)
     assert diagnostics[0]["service"] == "web"
     assert diagnostics[0]["status"] == "not_registered"
+    assert diagnostics[0]["listener_pids_by_port"] == {"8123": []}
 
 
 def test_diagnose_services_reports_identity_unknown_for_running_legacy_state(monkeypatch, tmp_path):
@@ -51,7 +81,7 @@ def test_diagnose_services_reports_identity_unknown_for_running_legacy_state(mon
     assert diagnostics[0]["command_matches"] is None
 
 
-def test_doctor_fail_on_problem_exits_nonzero_for_identity_unknown(monkeypatch, tmp_path):
+def test_doctor_fail_on_problem_exits_nonzero_for_identity_unknown(monkeypatch, tmp_path, capsys):
     workspace = tmp_path / "workspace"
     config = workspace / "services.json"
     workspace.mkdir()
@@ -62,7 +92,13 @@ def test_doctor_fail_on_problem_exits_nonzero_for_identity_unknown(monkeypatch, 
     original_engine = service_lifecycle_engine_cli.ServiceLifecycleEngine
 
     def engine_with_fake_ops(*args, **kwargs):
-        return original_engine(*args, **kwargs, platform_ops=PlatformOperationSet(process_exists=lambda pid: True))
+        return original_engine(
+            *args, **kwargs,
+            platform_ops=PlatformOperationSet(
+                process_exists=lambda pid: True,
+                get_listening_process_ids=lambda host, port: (12345,),
+            ),
+        )
 
     monkeypatch.setattr(service_lifecycle_engine_cli, "ServiceLifecycleEngine", engine_with_fake_ops)
 
@@ -81,6 +117,10 @@ def test_doctor_fail_on_problem_exits_nonzero_for_identity_unknown(monkeypatch, 
         assert error.code == 1
     else:
         raise AssertionError("doctor should fail on identity_unknown when requested")
+
+    diagnostics = json.loads(capsys.readouterr().out)
+    assert diagnostics[0]["status"] == "identity_unknown"
+    assert diagnostics[0]["listener_pids_by_port"] == {"8123": [12345]}
 
 
 def test_legacy_port_lifecycle_cli_entrypoint_is_removed():
