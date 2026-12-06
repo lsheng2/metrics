@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "SCRIPTS_V3_FAILED_IO106_BOUNDARY_INACTIVE",
+  "status": "SCRIPTS_IO106_PASSED_WORKER1044_INACTIVE",
   "authority": "Owner2026-12-05T23:23 unattended technical continuation; coordinator declares bounded execution supplement, not personal acceptance",
   "catalog": {
     "source": "release-collection-preflight.json",
@@ -926,6 +926,60 @@
       "mode": "Strict static PowerShell/source reads only",
       "blocking_findings": 0,
       "verdict": "READY only for IO106; exact52/49/5 selection, corrected source/child policy, closed inputs and retained115-cache failure evidence verified"
+    },
+    "native_dispatched": true,
+    "result": {
+      "testcase_passed": 106,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "root_creation_pid": 42776,
+      "root_exit_code": 0,
+      "normal": true,
+      "scope": "complete-empty",
+      "emergency_cleanup": null,
+      "network_attempts": 0,
+      "job_seconds": 45.14020490000257,
+      "full_cli_seconds": 208.1316806,
+      "consumed_seconds": 21142.452364600133,
+      "source_pyc_count": 0,
+      "sha256": {
+        "full-cli-debit.json": "aa84654489d08dd625d52df427a3c43619cee747b13468b0d139f91595af5884",
+        "run-once/job.json": "33a55b1c021a2efadc0536df84920ad861c902776865de1a28a8673731d6265d",
+        "run-once/junit.xml": "c2ce774879c946361b4e2364ed456656bfa7db2b89dc3e3b4a4eb1c9a5ae5e9e",
+        "run-once/result.json": "87a6be11c2730f0723419d4e4debd677352777fc6dedbf42a6d47469fe9d969b",
+        "run-once/test-events.jsonl": "bcc6398eab481ecfd67f6b542a1991a40ed8f8c90ea6fb4787ec4da9f2ae3862"
+      }
+    },
+    "final_signoff": {
+      "agent_id": "7d1b9170-e042-4ba1-9b40-6d21361d3f34",
+      "blocking_findings": 0,
+      "verdict": "106 actual cases and original normal-empty Job verified, network0/source0pyc; collection remains zero acceptance credit"
+    }
+  },
+  "scripts_worker_boundary": {
+    "root": "D:\\AIGC\\m13-1205\\f17-release-scripts-worker-v1",
+    "source_commit": "30e820c3bd55e2c691d4a2c991ebaa972591aa1b",
+    "packet_sha256": "cb5117290ca00831cfc5da0ccc6e68665efd81e6428c73233305e3ab3a784f74",
+    "inactive_approval_sha256": "27ed453bfea40569c10d028d9cb55046c35d2dc3d6df0a82acdef432ebb6ccf8",
+    "expected_boolean_only_active_sha256": "503b51d12a7a2fca7f203f0dcfa676823e7efa22394cdc9d225cb8c0ab0e0c50",
+    "nodes": 1044,
+    "bindings": 37232,
+    "source_files": 2463,
+    "prior_seconds": 21142.452364600133,
+    "ceiling_seconds": 29116.454728200137,
+    "job_seconds": 600,
+    "cleanup_seconds": 5,
+    "completion_reserve_seconds": 180,
+    "selection": "Original1154 minus accepted IO100 original nodes minus exact10 audited child/native holds; no repeated six supplemental guards and no87 held nodes",
+    "source_policy": "NEW frozen copy; do not expose the successful IO source to unverified tests",
+    "predecessor_policy": "Require actual normal IO106 Job, complete-empty/no emergency and exact full-CLI debit; earlier failed data/caches retained as evidence only",
+    "coordinator_check_only": "Exact inactive approval: exit0/1044/pre-import closed source/postcheck0pyc",
+    "exact_review": {
+      "agent_id": "7d1b9170-e042-4ba1-9b40-6d21361d3f34",
+      "mode": "Strict static PowerShell/source reads only",
+      "blocking_findings": 0,
+      "verdict": "READY only for1044; exact disjoint selection/87 holds absent, closed new source, normal IO predecessor, retained old failure data and full budget verified"
     },
     "native_dispatched": false
   },
