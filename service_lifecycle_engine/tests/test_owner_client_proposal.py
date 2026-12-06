@@ -9,7 +9,6 @@ from service_lifecycle_engine.tests.owner_wire_support import (
 from service_lifecycle_engine.tests.test_owner_host_lifetime_proposal import reject_native_io
 
 
-@pytest.mark.xfail(reason="OWNER-WIRE-4 pending exact CP1")
 @pytest.mark.parametrize("sequence", [3, 17])
 def test_authenticated_client_persists_exact_request_before_send(tmp_path, sequence):
     from service_lifecycle_engine import OwnerReceipt
@@ -30,7 +29,6 @@ def test_authenticated_client_persists_exact_request_before_send(tmp_path, seque
     assert set(peer.client_hello) == {"type", "schema_version", "namespace", "client_nonce"}
 
 
-@pytest.mark.xfail(reason="OWNER-WIRE-5 pending exact CP1")
 def test_each_connection_uses_a_fresh_32_byte_nonce(tmp_path):
     client, first, transport = make_client(tmp_path)
     assert invoke(client, lambda body: None).accepted
@@ -46,7 +44,6 @@ def test_each_connection_uses_a_fresh_32_byte_nonce(tmp_path):
     assert first.closed and second.closed and transport.connections == 2
 
 
-@pytest.mark.xfail(reason="OWNER-WIRE-4 pending exact CP1")
 def test_persistence_failure_propagates_unchanged_without_request_send(tmp_path):
     client, peer, _ = make_client(tmp_path)
     failure = OSError("Synthetic durable write failure")
@@ -61,7 +58,6 @@ def test_persistence_failure_propagates_unchanged_without_request_send(tmp_path)
     assert peer.events == ["hello"] and len(peer.messages) == 1 and peer.closed
 
 
-@pytest.mark.xfail(reason="OWNER-WIRE-5 pending exact CP1")
 @pytest.mark.parametrize("field,value", [
     ("offered_sequence", 8), ("server_monotonic_now", 20.0),
     ("max_frame_bytes", 32768), ("server_instance_id", "foreign-server"),
@@ -78,7 +74,6 @@ def test_tampered_server_hello_cannot_authorize_persistence_or_send(tmp_path, fi
     assert saved == [] and peer.events == ["hello"] and peer.closed
 
 
-@pytest.mark.xfail(reason="OWNER-WIRE-5 pending exact CP1")
 @pytest.mark.parametrize("scope,field,value", [
     ("client_hello", "client_nonce", "foreign-nonce"),
     ("binding", "pipe_name", "\\\\.\\pipe\\foreign"),
@@ -98,7 +93,6 @@ def test_valid_signature_for_another_context_is_not_server_authentication(
     assert saved == [] and peer.events == ["hello"] and peer.closed
 
 
-@pytest.mark.xfail(reason="OWNER-WIRE-6 pending exact CP1")
 @pytest.mark.parametrize("failure,reason", [
     ("send", "request_send_attempt_failed"),
     ("timeout", "reply_timeout"),
@@ -125,7 +119,6 @@ def test_post_send_loss_remains_unknown_without_retry(tmp_path, failure, reason)
     assert transport.connections == 1 and peer.closed
 
 
-@pytest.mark.xfail(reason="OWNER-WIRE-6 pending exact CP1")
 @pytest.mark.parametrize("scope", ["nonce", "hello"])
 def test_reply_signed_for_another_handshake_cannot_resolve_unknown(tmp_path, scope):
     from service_lifecycle_engine import OwnerTransportUnknown
@@ -143,7 +136,6 @@ def test_reply_signed_for_another_handshake_cannot_resolve_unknown(tmp_path, sco
     assert result.saved_request == expected_request() and peer.closed
 
 
-@pytest.mark.xfail(reason="OWNER-WIRE-7 pending exact CP1")
 def test_replay_preserves_old_sequence_and_deadline_despite_new_offer(tmp_path):
     from service_lifecycle_engine import OwnerReceipt
 

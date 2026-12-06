@@ -1,9 +1,10 @@
 # Foreground Owner Host Protocol
 
-Status: proposed; no exact host CP1, implementation, native qualification or cutover.
+Status: bounded pure lifetime core approved at CP1 fe30302 and implemented;
+native qualification and cutover remain open.
 Owner: service_lifecycle_engine; project adapters compose the foreground host.
 Execution authority: [tasks.md](tasks.md), not this design document.
-Docs impact: none yet; these are pending contracts, not available operations.
+Docs impact: API/development; see docs/development/windows-control-session.md.
 
 ## Confirmed Lifetime Hazard
 
@@ -16,12 +17,12 @@ permission to release its exclusive pipe endpoint.
 
 The host therefore retains a failed-close state, not a second lifecycle manager.
 This preserves the approved policy; it does not change its frozen acceptance tests.
-The first pending oracles target this coordinator boundary. They do not qualify
+The lifetime oracles target this coordinator boundary. They do not qualify
 Windows handles, ACLs, client authentication, service survival or transport framing.
 
-## Lifetime Interface For Pending Oracles
+## Approved Pure Lifetime Interface
 
-The proposed package-root host interface is:
+The package-root host interface is:
 
 ```python
 ForegroundHostedServiceHost(
@@ -92,7 +93,7 @@ or stop-accepting. Only successful retirement permits endpoint release.
 Native release-error handling and startup-retirement retry still require dedicated
 oracles before the complete host contract can be approved.
 
-## Authentication And Client Proposal, Not Yet Frozen
+## Pure Authentication And Native Boundary
 
 The planned transport is Windows-local named pipes only, for the current user SID.
 The endpoint is stable for a canonical workspace/instance/SID namespace, derived
@@ -114,7 +115,7 @@ SID, server instance and frame limit. Signing ambiguous concatenated strings or
 omitting sequence or clock is not acceptable. Operation limits are not handshake
 fields: only existing policy dispatch decides request-specific limits and plans.
 
-The planned owner read-only offer exposes only the existing high-water plus one.
+The owner read-only offer exposes only the existing high-water plus one.
 It uses nonblocking acquisition of the existing lock and reserves no sequence;
 contention returns owner-busy rather than waiting for a blocking dispatch.
 The host must not maintain another high-water, receipt cache or task journal.
@@ -129,26 +130,25 @@ A fresh transport timeout never renews the operation deadline.
 
 The [pure wire proposal](owner-wire-protocol.md) now defines raw stream ownership,
 canonical JSON/errors, minimal hello and authenticated reply context, persistence,
-exact-byte replay and the client API. Nine pure feature groups have pending
-oracles; none is implementation approval. Concurrency admission, startup/release
+exact-byte replay and the client API. Nine pure feature groups are approved and
+implemented under fe30302 CP1. Concurrency admission, startup/release
 errors and the concrete Windows adapter still require further oracles.
 
 ## Acceptance Scope And Gates
 
 `owner-host-lifetime-feature-list.json` maps `OWNER-HOST-LIFE-1..4` to five
-expected-failure tests in `test_owner_host_lifetime_proposal.py`.
-They exercise the future real host coordinator with explicit owner/transport seams,
+acceptance tests in `test_owner_host_lifetime_proposal.py`.
+They exercise the real host coordinator with explicit owner/transport seams,
 including an owner that would return success if incorrectly closed a second time.
 Raw process/native library operations are rejected by an autouse guard.
 
-These pending cases neither alter nor supersede `OWNER-POLICY-1..8`.
-They are preparation for the complete host CP1, not a separate approval or another
-execution list. Before implementation, finish the unresolved host/client/native
-interfaces, their executable acceptance examples and independent review, then obtain
-human approval of the exact proposal commit.
+These cases neither alter nor supersede `OWNER-POLICY-1..8`.
+They are approved by the bounded fe30302 CP1, not another execution list or complete
+native-host qualification. Remaining native/concurrency/bootstrap interfaces and
+their additional acceptance examples still require their own review and approval.
 
-After that approval, the smallest implementation order is failure-safe lifetime,
-authenticated bounded protocol, then the native Windows adapter. Real peer/ACL,
+The pure implementation covers failure-safe lifetime and authenticated bounded
+protocol, not the native Windows adapter. Real peer/ACL,
 first-instance exclusivity, client-exit survival, owner-death cleanup and foreign
 sentinel noninterference require separately admitted native evidence. No pure pass
 authorizes consumer migration, Grafana control, main integration or topic closure.

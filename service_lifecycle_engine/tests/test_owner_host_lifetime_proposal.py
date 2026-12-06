@@ -95,7 +95,6 @@ def make_host(tmp_path):
     return host, owner, transport
 
 
-@pytest.mark.xfail(reason="OWNER-HOST-LIFE-1 pending exact CP1")
 def test_host_cannot_accept_before_binding_publication(tmp_path):
     from service_lifecycle_engine import ScopeStateError
 
@@ -109,7 +108,6 @@ def test_host_cannot_accept_before_binding_publication(tmp_path):
     assert transport.held and owner.close_calls == 0
 
 
-@pytest.mark.xfail(reason="OWNER-HOST-LIFE-2 pending exact CP1")
 def test_failed_publication_retires_own_binding_before_release(tmp_path):
     from service_lifecycle_engine import ScopeStateError
 
@@ -126,7 +124,6 @@ def test_failed_publication_retires_own_binding_before_release(tmp_path):
     assert "accept" not in transport.events
 
 
-@pytest.mark.xfail(reason="OWNER-HOST-LIFE-2 pending exact CP1")
 def test_failed_publication_and_retirement_preserve_exclusivity(tmp_path):
     from service_lifecycle_engine import ScopeStateError
 
@@ -145,7 +142,6 @@ def test_failed_publication_and_retirement_preserve_exclusivity(tmp_path):
     assert "accept" not in transport.events
 
 
-@pytest.mark.xfail(reason="OWNER-HOST-LIFE-3 pending exact CP1")
 def test_owner_close_failure_cannot_be_erased_by_successful_retry(tmp_path):
     from service_lifecycle_engine import ScopeStateError
 
@@ -165,7 +161,6 @@ def test_owner_close_failure_cannot_be_erased_by_successful_retry(tmp_path):
     assert "accept" not in transport.events
 
 
-@pytest.mark.xfail(reason="OWNER-HOST-LIFE-4 pending exact CP1")
 def test_retirement_retry_never_recloses_successfully_closed_owner(tmp_path):
     host, owner, transport = make_host(tmp_path)
     host.open(deadline=15.0)

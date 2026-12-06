@@ -109,13 +109,20 @@ from ._host_observer import HostObservationScope
 from ._ownership import OwnedRoot, WorkloadScope
 from ._control_session import ControlSession
 from ._owned_console import enable_console_interrupts
-from ._owner_policy_values import OwnerHostOffer, OwnerNamespace, RegisteredWorkloadPlan
+from ._owner_policy_values import OwnerHostOffer, OwnerNamespace, OwnerReceipt, RegisteredWorkloadPlan
 from ._hosted_owner import HostedServiceOwner
+from ._owner_host import ForegroundHostedServiceHost
+from ._owner_client import HostedServiceClient
+from ._owner_host_values import (
+    OwnerHostBinding, OwnerHostServeResult, OwnerTransportRefusal, OwnerTransportUnknown,
+)
 from ._owner_wire_codec import (
     OwnerFrameCodec, OwnerProtocolError, decode_owner_json, encode_owner_json,
 )
 
 __all__ = [
+    "ForegroundHostedServiceHost", "HostedServiceClient", "OwnerReceipt", "OwnerHostBinding",
+    "OwnerHostServeResult", "OwnerTransportRefusal", "OwnerTransportUnknown",
     "OwnerFrameCodec", "OwnerProtocolError", "decode_owner_json", "encode_owner_json",
     "HostedServiceOwner", "OwnerHostOffer", "OwnerNamespace", "RegisteredWorkloadPlan",
     "ControlReceipt", "ControlSession",

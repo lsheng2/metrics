@@ -50,7 +50,6 @@ def hello():
             "namespace": NAMESPACE, "client_nonce": "eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHg="}
 
 
-@pytest.mark.xfail(reason="OWNER-WIRE-8 pending exact CP1")
 @pytest.mark.parametrize("failure,reason", [
     ("peer", "peer_principal_mismatch"), ("remote", "remote_client_refused"),
     ("malformed", "invalid_frame"),
@@ -105,7 +104,6 @@ def make_policy_host(tmp_path):
     return host, owner, transport
 
 
-@pytest.mark.xfail(reason="OWNER-WIRE-9 pending exact CP1")
 def test_host_forwards_replay_to_policy_and_authenticates_exact_receipt(tmp_path):
     host, owner, transport = make_policy_host(tmp_path)
     payload = request(1, deadline=9.0)
@@ -132,7 +130,6 @@ def test_host_forwards_replay_to_policy_and_authenticates_exact_receipt(tmp_path
         host.close(deadline=15.0)
 
 
-@pytest.mark.xfail(reason="OWNER-WIRE-9 pending exact CP1")
 def test_lost_server_reply_does_not_claim_no_dispatch_or_undo_receipt(tmp_path):
     from service_lifecycle_engine import OwnerTransportUnknown
 

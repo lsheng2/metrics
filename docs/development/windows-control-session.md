@@ -18,8 +18,10 @@ PID-based control paths or provide a background owner service.
 The [explicit hosted-owner contract](../../openspec/changes/add-provider-neutral-project-reporting/service-owner-lifetime.md)
 has an implemented in-process policy slice: `OwnerNamespace`,
 `RegisteredWorkloadPlan` and `HostedServiceOwner`. It uses registered StopFile
-plans and retained creation capabilities, not PID-based control. This is not a
-hosted owner process or an authenticated control channel.
+plans and retained creation capabilities, not PID-based control. The pure
+`ForegroundHostedServiceHost` and `HostedServiceClient` now compose this policy
+with an injected transport; no concrete Windows pipe adapter or owner process is
+provided by this implementation.
 
 The deployment contract still requires an owner hosted independently of
 short-lived clients; a missing owner must refuse without auto-starting a daemon.
@@ -44,6 +46,29 @@ does not authorize a request or establish peer identity.
 It never waits for an executing policy operation: lock contention yields
 `owner_busy`; a closed policy yields `owner_closed`. Successful observation reads
 only the existing high-water plus one, without accessing plans or the clock.
+
+### Pure Host And Client Core
+
+The foreground core holds its transport's first-instance lease through owner
+cleanup and binding retirement. Owner cleanup failure remains permanent for that
+host object; later calls cannot erase it. If only retirement failed, close retries
+retirement without repeating successful owner cleanup.
+
+The client authenticates domain-separated HMAC hello/reply envelopes, persists
+canonical request bytes through its caller before attempting send, and returns
+transport-unknown after an uncertain send or reply. Replay sends the original bytes,
+sequence and operation deadline; it never retries or renumbers automatically.
+Persistence exceptions propagate unchanged even if disconnect also fails.
+Once authenticated receipt or reply-delivery facts are established, disconnect
+failure cannot replace them. It emits a separate `owner_connection_cleanup_failed`
+warning with the exception type, not secret/request contents, and does not claim
+that the connection was cleaned up successfully.
+
+These APIs require an injected, deadline-aware transport. Its native local-peer,
+SID, ACL, protected-discovery, handle and cleanup guarantees are not supplied by
+the pure core. Synthetic-stream acceptance does not establish native lifetime,
+concurrent host admission, bootstrap/release edge qualification or consumer cutover.
+Current launchers remain unmigrated; there is still no new owner command to run.
 
 ## Qualification Environment Boundaries
 

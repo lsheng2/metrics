@@ -1,16 +1,18 @@
 # Proposed Pure Owner Wire Contract
 
-Status: pending oracles, not CP1-approved or implemented.
+Status: bounded pure core approved at CP1 fe30302 and implemented; native readiness
+and full hosted-owner qualification remain open.
 Execution authority: [tasks.md](tasks.md). This is an interface proposal, not a ledger.
-Docs impact: none yet; no new operation is available to users.
+Docs impact: API/development; current pure APIs and limits are documented in
+`docs/development/windows-control-session.md`. No native owner command is available.
 The existing [host lifetime contract](owner-host-protocol.md) remains applicable.
 
 ## Package-Root Types And API
 
 All proposed values are frozen, slotted dataclasses. Existing `OwnerNamespace`,
 `OwnerReceipt` and owner request validation retain their approved meaning.
-`OwnerReceipt` currently remains internal; this proposal explicitly adds its
-package-root re-export for client callers, without changing the value or policy.
+`OwnerReceipt` is re-exported at package root for client callers, without changing
+the existing value or policy.
 
 ```python
 OwnerHostBinding(
@@ -189,7 +191,7 @@ The owner is exclusively supplied to one host. Serialized host admission, bounde
 acceptance and startup/release error semantics still need their own oracles before
 complete CP1; the read-only offer alone does not qualify concurrent host dispatch.
 
-## Scope Of The Pending Evidence
+## Scope Of The Pure Evidence
 
 `owner-wire-feature-list.json` maps nine pure behaviors to explicit test nodes.
 They use real proposed codec/client/host APIs and the existing owner policy; only
@@ -198,8 +200,8 @@ and approved `OWNER-POLICY-1..8` are unchanged. Only the unapproved lifetime fix
 synthetic secret literal is corrected from 33 to the specified 32 bytes; prior
 evidence remains preserved, and an AST comparison verifies that exact edit.
 
-Still required before complete host CP1: negative schema/discovery validation,
+Still required before complete host/native readiness: complete negative schema/discovery validation,
 pre-request EOF/busy replay preservation, host concurrency admission,
 startup-retirement/release failures, concrete Windows adapter/ACL/bootstrap oracles
-and independent validation-plan signoff. No partial pure manifest permits native
+and independent validation-plan signoff. No pure manifest permits native
 execution, consumer cutover, main merge, deletion or human acceptance.

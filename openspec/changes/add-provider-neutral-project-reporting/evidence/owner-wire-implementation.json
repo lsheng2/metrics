@@ -1,0 +1,96 @@
+{
+  "status": "pure-core-implemented-bounded-independent-signoff",
+  "approved_commit": "fe30302656d63a2bc93b2703b39af7458f6fb243",
+  "approval_record_commit": "c5f6c48",
+  "scope": "Pure owner framing, canonical JSON, readonly sequence offer, foreground lifetime coordinator and authenticated client/server orchestration through injected transport.",
+  "native_dispatched": false,
+  "qualification_passed": false,
+  "checkpoint_2": false,
+  "native_budget": {
+    "cumulative_full_cli_seconds": 27388.03468660014,
+    "ceiling_seconds": 29116.454728200137,
+    "this_wave_debit_seconds": 0
+  },
+  "verification": {
+    "interpreter": "D:\\AIGC\\m13-1202\\cpython-31310-qualification\\venv\\Scripts\\python.exe",
+    "interpreter_flags": ["-I", "-B"],
+    "runner": "C:\\Users\\lsheng2\\.copilot\\session-state\\1c8c37dc-01d0-4f79-831d-f73c0cacafa8\\files\\run_completion_proof.py",
+    "junit": "C:\\Users\\lsheng2\\.copilot\\session-state\\1c8c37dc-01d0-4f79-831d-f73c0cacafa8\\files\\owner-wire-core-green-v2.xml",
+    "sha256": "8782ef6f36d3ae5d0c2145f3810b15ed802b9df670b9476473639462775fd087",
+    "passed": 67,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "frozen_wire": 40,
+    "frozen_lifetime": 5,
+    "existing_policy_and_failure": 16,
+    "supplemental_edges": 6,
+    "network_attempts": 0,
+    "pytest_options": ["-q", "--tb=short", "-p", "no:cacheprovider", "-o", "asyncio_default_fixture_loop_scope=function", "-o", "faulthandler_timeout=0", "-o", "xfail_strict=true"],
+    "selected_files": [
+      "service_lifecycle_engine/tests/test_owner_wire_codec_proposal.py",
+      "service_lifecycle_engine/tests/test_owner_offer_proposal.py",
+      "service_lifecycle_engine/tests/test_owner_host_lifetime_proposal.py",
+      "service_lifecycle_engine/tests/test_owner_client_proposal.py",
+      "service_lifecycle_engine/tests/test_owner_server_proposal.py",
+      "service_lifecycle_engine/tests/test_owner_wire_failure_edges.py",
+      "service_lifecycle_engine/tests/test_hosted_owner_policy_proposal.py",
+      "service_lifecycle_engine/tests/test_hosted_owner_failure_edges.py"
+    ]
+  },
+  "computed_manifests": {
+    "owner-wire-feature-list.json": "9/9 exit0",
+    "owner-host-lifetime-feature-list.json": "4/4 exit0",
+    "owner-policy-feature-list.json": "8/8 exit0"
+  },
+  "frozen_oracle_audit": {
+    "report": "C:\\Users\\lsheng2\\.copilot\\session-state\\1c8c37dc-01d0-4f79-831d-f73c0cacafa8\\files\\owner-wire-freeze-audit-v2.json",
+    "sha256": "1974dac5b9e95678bce329dd85d8bbccedaf0944383d842c36cdeacd4ba4aaee",
+    "test_modules": 5,
+    "allowed_differences_only": "Removed passing xfail markers and marker-only unused pytest import",
+    "unchanged": "Both frozen manifests, original policy manifest/tests and supporting fixtures",
+    "source_binding": "Report binds ten implementation/package-root files by SHA256"
+  },
+  "red_green": [
+    "Framing5 missing-export RED before implementation, then5PASS.",
+    "JSON8 and offer3 missing-export RED before their implementations, then13codec and32combined casesPASS.",
+    "Host/client/server29 missing-export RED before implementation, then29PASS with runxfail.",
+    "Supplemental numeric discovery schema and pre-request EOF guards3RED/1existingPASS, then4PASS after strict schema type and truncated-hello mapping repairs.",
+    "Review found successful authenticated outcomes overwritten by disconnect failure. Supplemental2RED then2PASS; cleanup is a separately logged failure, not mutation of signed policy receipt or dispatch/delivery facts."
+  ],
+  "reviews": [
+    {
+      "agent": "7b95f6ec-0f9d-4d12-a6f8-efa30db82f7a",
+      "turn": 0,
+      "scope": "Committed c5f6c48..ba761f8, WIRE1..3 only",
+      "result": "No blocking findings; raw32PASS reviewed"
+    },
+    {
+      "agent": "7b95f6ec-0f9d-4d12-a6f8-efa30db82f7a",
+      "turn": 1,
+      "scope": "Next-wave pure host/client implementation",
+      "result": "Blocking cleanup/outcome finding reproduced and repaired"
+    },
+    {
+      "agent": "7b95f6ec-0f9d-4d12-a6f8-efa30db82f7a",
+      "turn": 2,
+      "scope": "Cleanup/outcome repair and bounded pure host/client core",
+      "result": "No residual blocking findings; raw2RED/67PASS and frozen audit reviewed. No native/CP2/cutover/topic closure claim."
+    }
+  ],
+  "prior_verification_preserved": {
+    "junit": "C:\\Users\\lsheng2\\.copilot\\session-state\\1c8c37dc-01d0-4f79-831d-f73c0cacafa8\\files\\owner-wire-core-green-v1.xml",
+    "sha256": "ecff8a7b017db579b18cb763fc1c9937b57d76b5ca758704f697fe1f372710f8",
+    "passed": 65,
+    "scope": "Prior snapshot, not proof of later-discovered cleanup handling",
+    "cleanup_red": "C:\\Users\\lsheng2\\.copilot\\session-state\\1c8c37dc-01d0-4f79-831d-f73c0cacafa8\\files\\owner-wire-cleanup-red.xml"
+  },
+  "gates": {
+    "module_boundaries": "1505files,62existing baseline violations,passed",
+    "file_size": "passed",
+    "whitespace": "passed",
+    "openspec_strict": "passed",
+    "django_check": "not applicable: no Django integration changed"
+  },
+  "remaining": "Concrete native Windows transport/ACL/discovery/bootstrap, full concurrency/release edges and native lifecycle qualification, consumer/Grafana migration, current Release Gate applicability, retention/main safety, H1/CP2 and parent acceptance remain open. No new launcher, service process or live action is supplied by this pure core."
+}

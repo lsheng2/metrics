@@ -1,5 +1,6 @@
 {
-  "status": "pending-pure-oracles-bounded-review-passed-with-followup-not-cp1",
+  "status": "preparation-history-with-subsequent-bounded-cp1-approval",
+  "current_implementation_receipt": "owner-wire-implementation.json",
   "base_commit": "3484f4b",
   "proposal": "../owner-wire-protocol.md",
   "feature_list": "../owner-wire-feature-list.json",
