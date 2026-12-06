@@ -227,7 +227,7 @@
       "entry_bytes_unchanged": true,
       "direct_I_argv_unchanged": true,
       "startup_closure_absent": true,
-      "result_review": "PENDING construction-only artifact signoff",
+      "result_review": "bc07617d-087b-4a99-bd35-7be1d0bddb9c turn10 OFFLINE_CONSTRUCTION_SIGNED_OFF; no native or startup-profile readiness",
       "native_dispatched": false,
       "qualification_passed": false,
       "limit": "Construction-only inactive approval; no executable profile, native driver or actual diagnostic exit3 receipt"
@@ -781,10 +781,83 @@
         "run-once/junit.xml": "f0354bb21109dc09c61c2f1a0a3588e611f047ac12d5fa7f8fdab0b9dadcf34b",
         "run-once/result.json": "d83e00a1017530c5f3c4856f20d8d445d44820b86b0c31398d8442d3f792773a"
       },
-      "disposition": "STOP successors; retain failed packet, unexpected cache directories and all raw bytes. No retry/resume or qualification credit. Root-cause review is open."
+      "disposition": "STOP successors; retain failed packet, unexpected cache directories and all raw bytes. No retry/resume or qualification credit. Root-cause review is open.",
+      "root_cause_investigation": {
+        "reviewer": "38718939-4ee1-4606-82fd-31211b0a06d3",
+        "review_turns": [8, 9, 11],
+        "observed_timing_boundary": "JUnit saw no stopper calls, while independent postmortem read found both expected calls later; child completion was not observed before the test assertion",
+        "environment_boundary": "Frozen sparse environment omitted SystemDrive, ProgramData, ComSpec, PATHEXT and PSModulePath. Literal %SystemDrive% cache mutation violates source closure; adding PATH alone is not a complete PowerShell profile.",
+        "rejected_inference": "No proof that missing PATHEXT caused async invocation. Public PowerShell v6.0.0 and current source default absent PATHEXT to executable extensions; they are references, not the installed PS5 implementation.",
+        "reference": "https://github.com/PowerShell/PowerShell/blob/v6.0.0/src/System.Management.Automation/engine/NativeCommandProcessor.cs",
+        "actual_actor": {
+          "path": "D:\\AIGC\\m13-1204\\own-direct-31310-v1\\venv\\Scripts\\python.exe",
+          "resolved_path": "D:\\AIGC\\m13-1202\\cpython-31310-qualification\\python\\python.exe",
+          "is_symlink": true,
+          "pe_subsystem": 3,
+          "sha256": "31ee77e5be63e2416ea25841ddef77f490fd3d6d875ca9796f81c3817c508340"
+        },
+        "next_bounded_observation": "UNISSUED .tmp/powershell-classification-20261206 draft: reflect installed PS5 private IsWindowsApplication on alias and resolved path only,20s originalJob with owned output cwd and unchanged sparse environment; no Python launch or environment repair, no qualification credit",
+        "readiness": "Exact diagnostic issuer/driver/actor review pending; no native dispatch authorized",
+        "scope_decision": "Narrow to the classification boundary rather than retry34, add arbitrary sleeps, spoof SystemDrive, remove source checks or infer OS-cache containment"
+      }
     },
     "scope": "Only34 corrected S0 held originals; no real all-worktree control, source-root scratch, current-source Git or direct-I Grafana imports",
     "limit": "54 other required holds remain unaccepted; no actual service/host/consumer migration, installation, merge, deletion or human acceptance"
+  },
+  "powershell_classification_diagnostic": {
+    "root": "D:\\AIGC\\m13-1206\\powershell-classification-proof-v1",
+    "source_commit": "1472fef36d3c56c737edb762e6101e6625812d44",
+    "observations": 2,
+    "source_files": 2484,
+    "bindings": 59676,
+    "packet_sha256": "b0af9d7ad1308d7cf585bcafdafca5e104ccec3c54e3c7b6a334f217d64bba1a",
+    "inactive_approval_sha256": "383034f764d25f887f147c3d0216e3e66b3047afbf2c7e4a70c7f496060bbb52",
+    "planned_active_approval_sha256": "fd680a28d27b687d3716bc47712ecfb137da68573ff0f575e63d8ff6789144f8",
+    "issuer_review": {
+      "reviewer": "38718939-4ee1-4606-82fd-31211b0a06d3",
+      "turn": 12,
+      "verdict": "INACTIVE_ISSUANCE_READY",
+      "scripts": ".tmp\\powershell-classification-20261206",
+      "sha256": {
+        "run_packet.py": "b7362059c5a3150e1998f1b9be06757128b5abd6f8424b03f5ba1759fc5904cc",
+        "prepare_packet.py": "08fc9894cf4efc524e93f3f5c489f25c6bb18b67cf63811ba07c12bcaec15959",
+        "dispatch_packet.ps1": "6f1f8baa9c4455fa034b79612a7d1e0f459dcedc0f8c388136c6ee9b56f474f4",
+        "selection.py": "d773f045d657a8bdae90c13920c5297411da1361fd8d1707b839955ce8a43434",
+        "classify_actor.ps1": "140405569cfe833d1c725205409744aec8e8c25d347dd9f0cce553efa3d2869f",
+        "derive_powershell_classification_packet.py": "30939a14d8768a6de0262a4679f48448a753be14cc5ae0ed71054232124e0de3"
+      }
+    },
+    "precheck": {
+      "seconds": 131.5263703,
+      "post_source_files": 2484,
+      "source_pyc_count": 0,
+      "prior_seconds": 24855.640351200134,
+      "ceiling_seconds": 29116.454728200137,
+      "root_seconds": 20,
+      "cleanup_seconds": 5,
+      "completion_reserve_seconds": 180,
+      "required_with_full_job_cleanup_reserve_seconds": 336.5263703,
+      "native_dispatched": false
+    },
+    "dispatch_readiness": {
+      "reviewer": "38718939-4ee1-4606-82fd-31211b0a06d3",
+      "turn": 13,
+      "verdict": "DISPATCH_READY_AFTER_EXACT_BOOLEAN_ACTIVATION",
+      "approval_input_mismatches": 0,
+      "attempt_absent": true,
+      "active_hash_independently_matched": true
+    },
+    "authorization": {
+      "basis": "Owner-authorized continued root-cause investigation, OWN.CONTINUE/RELEASE.BUDGET2, and independent exact diagnostic readiness",
+      "decision": "One20s PS5 observation root with5s original-Job cleanup and180s completion reserve; no Python target launch or service operation",
+      "activation": "After committed record and exact rehash, change only approved:false to true preserving11CRLF and require planned fd680a28 active hash",
+      "stop": "Unsupported method or unexpected failure stops this packet; preserve original receipts and actual full CLI once, no resume or guessed replacement API",
+      "limit": "No qualification credit, repaired-environment approval,34/S2 continuation, host dispatch, merge/deletion/push or human acceptance"
+    },
+    "native_dispatched": false,
+    "qualification_passed": false,
+    "scope": "Pinned installed PS5 reflects IsWindowsApplication(string) for actor symlink and resolved console target; no Python target launch, Add-Type, process scan or services; original sparse environment and owned output cwd",
+    "limit": "Metadata observation only, not a repair or test acceptance. Unsupported method fails closed. Failed34 source contamination remains preserved; no source-guard exclusion or shared-system containment claim."
   },
   "native_budget": {
     "consumed_seconds": 24855.640351200134,
