@@ -5,6 +5,14 @@
   "feature_list": "../owner-wire-feature-list.json",
   "production_changed": false,
   "human_checkpoint_1": false,
+  "cp1_request": {
+    "requested_after_user_turn": "2026-12-07T04:04:37.613+08:00",
+    "candidate_commit": "fe30302",
+    "requested_scope": "Freeze OWNER-WIRE-1..9 and lifetime oracles for bounded pure protocol and host-core implementation; native adapter, live actions, main integration/removal and final acceptance remain separately gated.",
+    "response": "User unavailable; no explicit approval received.",
+    "approval_recorded": false,
+    "product_implementation_started": false
+  },
   "qualification_passed": false,
   "native_dispatched": false,
   "native_budget": {
