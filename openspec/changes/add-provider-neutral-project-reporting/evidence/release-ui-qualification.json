@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "purpose": "UI Release Gate evidence only; tasks.md remains the sole execution ledger",
+  "status": "WORKER693_INACTIVE_STATIC_EFFECT_REVIEW_PENDING",
+  "worker": {
+    "root": "D:\\AIGC\\m13-1205\\f17-release-ui-worker-v1",
+    "source_commit": "51aa1bd4dbca2a54b71e246fd7872ca7bf667617",
+    "packet_sha256": "3ba5c50b1843bcd497bd897bae5502e5406ae33fa57792241b1d8f2899103438",
+    "inactive_approval_sha256": "6b72e0851da1a3b9ebe776ba3789a1fde7fa2129d1838edc079e99da6364406f",
+    "nodes": 693,
+    "bindings": 39709,
+    "source_files": 2463,
+    "selection": "689 original non-browser UI nodes plus4 binding guards; exact25 full-file holds106 plus28 method-level holds excluded",
+    "not_accepted": "125 actual-browser nodes,1 loopback fixture and8 preparer-child cases; no scripts/host/PM acceptance",
+    "prior_seconds": 21496.79315270013,
+    "ceiling_seconds": 29116.454728200137,
+    "job_seconds": 2700,
+    "cleanup_seconds": 5,
+    "completion_reserve_seconds": 180,
+    "budget_basis": "New bounded UI storage/view group, not an extension of an existing operation. Full2700+5 plus measured preflight and180 completion reserve must fit before dispatch; debit actual full CLI only.",
+    "child_exception": "Existing geometry self-documenting-I-Xutf8 subprocess prints its standalone registry; no app/browser/service imports",
+    "predecessor": {
+      "root": "D:\\AIGC\\m13-1205\\f17-release-scripts-worker-v1",
+      "debit_sha256": "ad12d0c80ea6c200c71c91631cbc2640eda83bf486179ad87f18916ec7bb7044",
+      "required_state": "FAILED/root35304/exit1/null normal scope/verdict/AssertionError/complete-empty emergency cleanup",
+      "limit": "No old407partial acceptance; scripts-worker retries remain stopped pending corrected native reachability"
+    },
+    "source_policy": "Fresh readonly closed source before import and after execution; no-dotenv, output-owned scratch, deny external and loopback connections",
+    "actor_sha256": "90588483538048c3d3c9b4573afa2eede9d506d672b7a4f7284bac7bf395ec50",
+    "coordinator_check_only": "Exact inactive approval: exit0/693/pre-import closed source/postcheck0pyc",
+    "independent_review": "PENDING: exact packet plus actual helper/default-native/source-copy effect review, not only browser-name exclusion",
+    "native_dispatched": false
+  },
+  "whole_release_gate_passed": false,
+  "human_acceptance": false
+}

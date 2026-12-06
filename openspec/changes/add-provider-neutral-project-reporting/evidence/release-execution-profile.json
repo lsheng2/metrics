@@ -1083,6 +1083,7 @@
     },
     "limit": "Static eligibility only, not test PASS, packet issuance or whole Release Gate"
   },
+  "ui_worker_evidence": "release-ui-qualification.json; separate UI evidence by concern before this file reaches its line cap, not a second execution ledger",
   "remaining_scope": "Scripts/PM/UI/host still need required execution/results; original N1-N4 use selected-candidate-bound carry only, not current-template qualification. Host runtime entries/Grafana/source-copy prerequisites remain explicit gates",
   "whole_release_gate_passed": false,
   "human_acceptance": false,
