@@ -300,6 +300,58 @@
     },
     "limit": "Only the unchanged original multiprocessing lock node, with the new frozen tracked actor. Actual failed31 predecessor retained; no partial credit, remaining30 or other54 qualification."
   },
+  "guarded_remainder30_packet": {
+    "root": "D:\\AIGC\\m13-1206\\f17-release-guarded-remainder-v1",
+    "source_commit": "3da54c73bfbb5bba38a84102c2eb2ae9e02b49ce",
+    "nodes": 30,
+    "source_files": 2487,
+    "bindings": 69674,
+    "packet_sha256": "1fbaedd180e7eefeeaf23cc7a3e4f662d154ea0990c8260ff7f32cba20858c66",
+    "inactive_approval_sha256": "05d12cbe5dd06cdcb35037967ec772745951382d8194fa4a67295cb66b3251b5",
+    "planned_active_approval_sha256": "2a74a1741a2ddd11e1552570346598d06272cfc79e24e0160af9f4432eaa8d3b",
+    "issuer_review": {
+      "reviewer": "38718939-4ee1-4606-82fd-31211b0a06d3",
+      "turn": 26,
+      "verdict": "INACTIVE_ISSUANCE_READY",
+      "scripts": ".tmp\\release-guarded-remainder-20261206",
+      "sha256": {
+        "selection.py": "9c9ebd4e1bc8d28acea37907ee088231f2bb336a57947348431656b311c77fbe",
+        "run_packet.py": "9cd377773d4e5f7f500757eabf0e277d304687435d7853d006859ab5f571290c",
+        "prepare_packet.py": "b4f1595079b7e16c591fdf73386bdf04ef64d566ef877a8fee4e9ce2080636d7",
+        "dispatch_packet.ps1": "486e7dbe968ceb0d75b0d5ba124c058fca4358bcad82174bb51dbc59131bf8b8",
+        "derive_guarded_remainder_packet.py": "3944231df2f2b0f80792411a9b16349f9d2591bd9374f5d95f8ed6a2b1634c9e"
+      }
+    },
+    "precheck": {
+      "static_verified": true,
+      "seconds": 120.0067883,
+      "post_source_files": 2487,
+      "source_pyc_count": 0,
+      "prior_seconds": 25857.365382800137,
+      "ceiling_seconds": 29116.454728200137,
+      "required_with_full_job_cleanup_reserve_seconds": 905.0067883,
+      "available_seconds": 3259.0893453999997,
+      "native_dispatched": false
+    },
+    "dispatch_readiness": {
+      "reviewer": "38718939-4ee1-4606-82fd-31211b0a06d3",
+      "turn": 27,
+      "verdict": "DISPATCH_READY_AFTER_EXACT_BOOLEAN_ACTIVATION",
+      "approval_input_mismatches": 0,
+      "selection_missing_or_extra": 0,
+      "active_hash_independently_matched": true
+    },
+    "authorization": {
+      "basis": "Existing OWN.CONTINUE/RELEASE.BUDGET2, accepted spawn witness and independent exact remaining30 readiness",
+      "decision": "One600s worker30 Job with5s cleanup/180s reserve, unchanged qualified guarded actor and startup PATHEXT; accepted3/1 excluded",
+      "activation": "After committed record and exact rehash, change only approved:false to true preserving11CRLF and require planned2a74a174 active hash",
+      "stop": "First unexpected failure stops successors and gives zero packet acceptance; preserve raw evidence and actual fullCLI debit once",
+      "limit": "No other54 holds, S2/archive, full Windows profile, host/native implementation, real services/data, merge/deletion/push or human acceptance"
+    },
+    "native_dispatched": false,
+    "acceptance_credit": 0,
+    "limit": "Exact failed31 minus accepted1, same qualified guarded actor and startup PATHEXT. First failure gives zero packet credit; no other54 holds, archive, host/native, release or human acceptance."
+  },
   "limit": "Even success proves only this three-case sufficiency boundary, not full34, S2, complete Windows environment, host/pipe, release gate, history disposition or human acceptance. Failed34 remains immutable and unaccepted.",
   "docs_impact": "operations: windows-control-session.md distinguishes Python-only from shell-enabled qualification environments; no production behavior changed"
 }
