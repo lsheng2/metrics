@@ -628,6 +628,36 @@
       }
     }
   },
+  "pm_report_shard": {
+    "root": "D:\\AIGC\\m13-1205\\f17-release-pm-report-v1",
+    "source_commit": "cb9089a0f6fda87bb2f1ef0f17f5e2c7c0a3579c",
+    "packet_sha256": "a9ebe485416e606b09bd675b63678b06b824589db6a7ef697151e5cc969992e4",
+    "inactive_approval_sha256": "b7847e9dd69ff96fd0871f53dc282d91dcbbaad912011e09ae579b4dd6bb92b2",
+    "expected_boolean_only_active_sha256": "340a26c523145da3790898e98ebf93c57b6703b1d75cfed0a11ea1c795b42a2f",
+    "nodes": 424,
+    "bindings": 22246,
+    "source_files": 2462,
+    "partition": "Original report424 only, disjoint from accepted summary114/other386; no prior timed-out result carry",
+    "prior_seconds": 17337.222393400134,
+    "ceiling_seconds": 29116.454728200137,
+    "job_seconds": 2700,
+    "cleanup_seconds": 5,
+    "completion_reserve_seconds": 180,
+    "budget_authority": "Committed RELEASE.BUDGET2; old ceilings and debits unchanged",
+    "reserve_guards": {
+      "red_sha256": "bd1002573c2fef6edf8571758ab4df5a29b04d24605ba0929bd0cde70ffa342b",
+      "green_sha256": "bfb8ee19458ec6f6bd6e3c7bef75c3bd0c1a39f644f1ee79e328d09a4d926eab",
+      "result": "Actual admission expression:1RED->2purePASS; measured preflight plus Job/cleanup/completion reserve must fit; reserve is not a debit"
+    },
+    "coordinator_check_only": "Exact inactive approval: exit0/424/pre-import source verified/postcheck0pyc",
+    "exact_review": {
+      "agent_id": "624e6082-cb01-4e42-8490-4004917e4ae9",
+      "mode": "Strict static PowerShell/source reads only",
+      "blocking_findings": 0,
+      "verdict": "READY only for424; closed source, disjoint selection, normal predecessor and explicit new-ceiling/reserve transition verified"
+    },
+    "native_dispatched": false
+  },
   "pending_static_eligibility": {
     "scripts": {
       "agent_id": "7d1b9170-e042-4ba1-9b40-6d21361d3f34",
