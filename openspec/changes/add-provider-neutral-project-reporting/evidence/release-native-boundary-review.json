@@ -52,6 +52,34 @@
     "approval_boundary": "Changing public process lifetime/control or replacing the launcher-survival oracle requires an explicit owner-approved contract decision, not a silent expansion of this bounded qualification.",
     "coordinator_limit": "No long-term compatibility path is endorsed or implemented. Required release/native gates remain blocked; H1/Checkpoint2/parent acceptance stay distinct from technical merge criteria and are never inferred."
   },
+  "production_consumer_review": {
+    "reviewer": "cf6b9b25-b79f-4085-a7bc-6b14f681a4d6",
+    "finding": "Legacy SLE is still used, not dead code; no production caller of ControlSession.open was found",
+    "launchers": [
+      "scripts/e2e_bug_trend.py:60,126,164,196 and local backend/E2E PowerShell wrappers",
+      "scripts/e2e_provider_parity.py:110,169",
+      "scripts/validation/project_full_stack.py:104,199,209,255,293,296"
+    ],
+    "other_consumers": [
+      "ui_web/workbench_service_status.py:46-70,217-229 reads persisted service state",
+      "scripts/service_lifecycle_engine_cli.py:35 diagnoses legacy state/listeners",
+      "service_lifecycle_engine/lifecycle_state_cli.py:43 records external launcher state",
+      "scripts/validation/windows_migration_inventory.py:96 checks live writers",
+      "scripts/validation/windows_host_processes.py:114,130 and windows_host_process_cleanup.py:140"
+    ],
+    "managed_host_limit": "manage.py/ai_host entry admission observes startup and restores console interrupts; it does not make legacy launchers ControlSession-owned",
+    "user_visible_constraint": "Start/start-backend/full-stack start returns while service must remain available for browser use and later status/restart/stop",
+    "recommendation": "Do not silently substitute kill-on-close or keep PID compatibility. Seek an explicit owner-lifetime contract preserving required launcher UX, or explicitly retire the affected workflow; no implementation authorized by this review.",
+    "human_gate_distinction": "H1/Checkpoint2 block whole-topic/archive/parent acceptance, not every bounded technical merge automatically; mandatory release/runtime/retention and new public-contract approval still block here."
+  },
+  "owner_decision_request": {
+    "status": "USER_UNAVAILABLE_NO_APPROVAL",
+    "question": "Approve separate owner-lifetime migration design preserving launcher UX, keep bounded scope with blockers, or design explicit workflow retirement",
+    "recommended_option": "Design an explicit long-lived owner contract, with exact acceptance review before implementation and no PID compatibility fallback",
+    "observed_response": "User unavailable and will review later; work autonomously where safe, do not proceed on an unfounded assumption",
+    "safe_boundary": "Do not change the public lifetime contract, migrate live services, merge or remove the worktree. Finish the already admitted UI693 operation and preserve actual evidence; unresolved required gates remain open.",
+    "human_acceptance": false
+  },
   "native_dispatch_authorized": false,
   "merge_ready": false
 }

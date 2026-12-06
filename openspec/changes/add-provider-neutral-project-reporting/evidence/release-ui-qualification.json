@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "purpose": "UI Release Gate evidence only; tasks.md remains the sole execution ledger",
-  "status": "WORKER693_STATIC_READY",
+  "status": "WORKER693_PASSED_BOUNDED_SIGNOFF_COMPLETE",
   "worker": {
     "root": "D:\\AIGC\\m13-1205\\f17-release-ui-worker-v1",
     "source_commit": "51aa1bd4dbca2a54b71e246fd7872ca7bf667617",
@@ -37,7 +37,38 @@
       "verdict": "READY for693 with disclosed temp-owned Git effects; no selected actual browser, live-server node, service/process starter, child pytest, fixed service contact, source-cwd write or readonly-copy mutation found",
       "limit": "Actual qualification is still future evidence; no134held/browser/host/full-release/human acceptance"
     },
-    "native_dispatched": false
+    "native_dispatched": true,
+    "result": {
+      "testcase_passed": 693,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "root_creation_pid": 57108,
+      "root_exit_code": 0,
+      "normal": true,
+      "scope": "complete-empty",
+      "emergency_cleanup": null,
+      "network_attempts": 0,
+      "source_pyc_count": 0,
+      "job_seconds": 613.461006700003,
+      "full_cli_seconds": 822.5995552,
+      "consumed_seconds": 22319.39270790013,
+      "sha256": {
+        "full-cli-debit.json": "f3e79bdcc2726f236ea3a45a6bd3b4ba890e68bfe96dead080e807e2f2a82b27",
+        "run-once/job.json": "050709bb858303003ad2887440cf7fa79abc21b29ba86eda829eacac6c69def8",
+        "run-once/junit.xml": "43b22e061e1ac2ee8b3c9c902d718e1c0b78e95fc73ef041f934e1f484aeb322",
+        "run-once/result.json": "b5ac6f4cdec63df351324cf51a673087bfd743e9fc651a9b31ecbc0abc961316",
+        "run-once/test-events.jsonl": "4bf2de0115876a4ac565cb6c39b0efdd60a2ce998d5e48bfce7e63928eafdd47"
+      }
+    },
+    "final_signoff": {
+      "agent_id": "efbc6a96-f395-44f4-95e1-b943d1f38cec",
+      "mode": "Fresh static PowerShell receipt/hash verification only",
+      "blocking_findings": 0,
+      "verdict": "PASS_WITH_FOLLOWUP for exactly693 actual cases and normal-empty Job; source0pyc/network0, all supplied receipt hashes match",
+      "excluded_not_passed": "125 actual-browser cases,1 loopback fixture,8 preparer-child cases and all other required gates"
+    },
+    "limit": "689 original non-browser cases and4 guards only;134 held UI cases remain unaccepted"
   },
   "whole_release_gate_passed": false,
   "human_acceptance": false
