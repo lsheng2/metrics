@@ -4,7 +4,14 @@
   "proposal": "../owner-wire-protocol.md",
   "feature_list": "../owner-wire-feature-list.json",
   "production_changed": false,
-  "human_checkpoint_1": false,
+  "human_checkpoint_1": true,
+  "cp1_approval": {
+    "timestamp": "2026-12-07T06:27:11.495+08:00",
+    "user_response": "批准",
+    "approved_commit": "fe30302656d63a2bc93b2703b39af7458f6fb243",
+    "scope": "OWNER-WIRE-1..9 and OWNER-HOST-LIFE-1..4 pure protocol and host core",
+    "excludes": "Native adapter/qualification, live actions, main integration/removal and final human acceptance"
+  },
   "cp1_request": {
     "requested_after_user_turn": "2026-12-07T04:04:37.613+08:00",
     "candidate_commit": "fe30302",
