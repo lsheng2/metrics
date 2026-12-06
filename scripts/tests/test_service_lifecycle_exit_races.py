@@ -1,3 +1,4 @@
+from scripts.tests.lifecycle_simulation_support import simulation_operations
 from contextlib import nullcontext
 from pathlib import Path
 import sys
@@ -29,7 +30,7 @@ def lifecycle(tmp_path, phase, *, exited=True, exit_code=0):
         end_original()
         return False
 
-    operations = PlatformOperationSet(
+    operations = simulation_operations(
         process_exists=lambda pid: state["alive"],
         process_matches_command=matches,
         process_start_marker=lambda pid: "original" if state["matches"] else "changed",

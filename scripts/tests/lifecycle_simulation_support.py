@@ -1,12 +1,27 @@
 """Raw-IO refusal for explicitly selected lifecycle simulations."""
 import ctypes
 from contextlib import nullcontext
+from dataclasses import fields
+from functools import partial
 import os
 import subprocess
 from types import SimpleNamespace
 
 import pytest
-from service_lifecycle_engine import ProcessExitObservation
+from service_lifecycle_engine import PlatformOperationSet, ProcessExitObservation
+
+
+def _unmodeled(name, *args, **kwargs):
+    pytest.fail(f"Unmodeled simulation operation: {name}")
+
+
+def simulation_operations(**overrides):
+    defaults = {
+        field.name: partial(_unmodeled, field.name)
+        for field in fields(PlatformOperationSet)
+        if callable(field.default) and field.name not in {"creation_flags", "process_group_id"}
+    }
+    return PlatformOperationSet(**{**defaults, **overrides})
 
 
 def unknown_process_exit(pid):

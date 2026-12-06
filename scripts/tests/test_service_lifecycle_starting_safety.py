@@ -1,3 +1,4 @@
+from scripts.tests.lifecycle_simulation_support import simulation_operations
 from pathlib import Path
 import sys
 
@@ -7,7 +8,7 @@ from service_lifecycle_engine import PlatformOperationSet, ServiceLifecycleEngin
 
 def test_normal_prepare_does_not_treat_unregistered_pid_files_as_stop_authority(tmp_path):
     terminated = []
-    operations = PlatformOperationSet(
+    operations = simulation_operations(
         process_exists=lambda pid: True,
         process_matches_command=lambda pid, command: True,
         terminate_process=terminated.append,

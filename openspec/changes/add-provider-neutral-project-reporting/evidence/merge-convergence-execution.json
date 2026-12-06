@@ -145,8 +145,33 @@
     },
     "activation_hash_note": "First LF-reserialization assertion differed from original11 CRLFs; no bytes changed. Byte-only false->true replacement preserves original formatting and every other field.",
     "dispatch_review": "7d1b9170 READY_FOR_ONE_BOUNDED_DISPATCH: exact packet/approval/active hashes, source closure and5approval inputs checked; no known unsafe selected nodes from prior hold list",
-    "native_dispatched": false,
-    "limits": "Fresh qualification only after exact independent dispatch readiness and actual budget admission; old failed407 partial cases confer no acceptance"
+    "native_dispatched": true,
+    "result": {
+      "status": "FAILED_STOP_NO_SUCCESSORS",
+      "root_creation_pid": 33264,
+      "root_exit_code": 1,
+      "normal_scope_and_verdict": null,
+      "emergency_cleanup": "complete-empty, cleanup_complete=true, errors=[]",
+      "observed_passed": 408,
+      "failed": 1,
+      "not_run": 634,
+      "accepted": 0,
+      "failing_node": "scripts/tests/test_service_lifecycle_provenance.py::test_shouldCaptureWrapperOnlyProvenanceWhenNoStrongEvidenceExists",
+      "failure_boundary": "Another incomplete PlatformOperationSet simulation retained process_command_line -> PowerShell; WinError2 before target executable creation",
+      "network_attempts": 0,
+      "source_pyc_count": 0,
+      "job_seconds": 174.43885020000744,
+      "full_cli_seconds": 394.5071314,
+      "consumed_seconds": 22713.89983930013,
+      "sha256": {
+        "full-cli-debit.json": "b667689729c02c6a83b4ff4161a0b4ad477b7decf4af42852a5a3a901d93683b",
+        "run-once/job.json": "a5e54563d065865aa6e53baace30fff192f2a9a45f908f9809d8006690afe5f5",
+        "run-once/junit.xml": "6cb762bd9bcd7e207540992cceacfb60da53015bdc5808b52d3d3f51efe7f52c",
+        "run-once/result.json": "36311000c2b3dd9cafd501006b8eef9c1295f6978e9a01fade5e046bc3cfe88f"
+      }
+    },
+    "replan": "No retry after another incomplete-operation leak. Enumerate the full selected simulation class and enforce fail-closed unmodeled defaults before a fresh separately reviewed packet.",
+    "limits": "Failed original packet and all receipts remain immutable;408 observed assertions confer no qualification and no budget reset"
   },
   "main_runtime_refresh": {
     "request_message": "msg_95c1f63c8e7f",
@@ -169,11 +194,47 @@
     "inferred_disposition": false,
     "technical_execution_may_continue": true
   },
+  "host_input_constructor": {
+    "source": "scripts/validation/host_observation_candidate.py",
+    "consumer": "prepare_candidate -> input-manifest.json -> existing verify_source_tree",
+    "scope": "Synthetic construction only; no actual host candidate, profile issuance, driver or native diagnostic",
+    "evidence_root": "D:\\AIGC\\m13-1206\\host-input-builder-v1",
+    "red_sha256": "676a2c523b9deca58d39d9e6d0cf3a98f6cbf0643979e701c59f0486e384f943",
+    "edges_red_sha256": "77a947f0a879cea9b0ab451ef9a390cddb46d0ed34ae71b17aaf746b8e81f5c0",
+    "original_final_sha256": "b5a7a575995bf09b546b72086fd04121ad60476646990165e2ec8d35b135384d",
+    "tdd": "9 missing-producer RED ->21PASS;5 case-alias/input-drift RED ->26PASS, then one added synthetic artifact-execution proof in combined100PASS",
+    "artifact_execution_scope": "Only a synthetic collector with modeled raw facts is invoked after construction to prove refusal before closure; no real candidate/application module imported",
+    "reviewer": "bc07617d-087b-4a99-bd35-7be1d0bddb9c",
+    "review": "No blockers; commit-ready for input construction only",
+    "current_docs": "docs/development/windows-control-session.md",
+    "native_ready": false
+  },
+  "simulation_class_closure": {
+    "reason": "Worker-v2 exposed incomplete class coverage despite the earlier19-node repairs",
+    "static_owner": "7d1b9170-e042-4ba1-9b40-6d21361d3f34",
+    "audit_scope": "All selected1043 nodes including helper factories and non-service_lifecycle filenames",
+    "construction_sites": 53,
+    "test_files": 15,
+    "implementation": "Test-only simulation_operations returns the real PlatformOperationSet with every unmodeled effectful callable default refusing before IO; explicit models and pure defaults preserved",
+    "bulk_edit_guard": "Function-scoped AST edits assert unselected function bodies and every existing assert/raise are unchanged; native constructors in held functions remain real",
+    "pure_original_nodes": 69,
+    "new_factory_guards": 4,
+    "evidence_root": "D:\\AIGC\\m13-1206\\simulation-class-guard-v1",
+    "selection_sha256": "361910dbede2c4d469ee7f23b5339c609cda92ba120cffe5b966f0eed9690e6f",
+    "factory_red_sha256": "c9570612ae4004de101a834769e903dd30e5bbcbafe0befe6075ef4799416b63",
+    "class_red_sha256": "d61fb1616e20c4b14f0bc9954961f721a0caa872d777e404b4e3f8a3babc3be0",
+    "class_green_sha256": "c99e8c3f862f5dec132b317a5b20bc99a12a2da00ef78cd68fe42f19259c09ee",
+    "combined_final_sha256": "4d57626f088dae673b29d059d4ae3b462f740b18446e5fef88b49fc3e4901669",
+    "results": "4 factory RED; class4 provenance RED/69PASS ->73PASS; with host constructor/closed-source guards100PASS/0fail/error/skip/network0",
+    "implementation_review": "7d1b9170 PASS_WITH_FOLLOWUP, no blockers; exact53-site class repair commit-ready, held/native bodies unchanged, not native-ready",
+    "qualification_plan": "After independent review and commit, first a new exact class73 packet; original remainder974 gets separate classification/readiness. Do not retry the consumed worker-v2 or claim partial408 acceptance.",
+    "gates": "Scoped size/whitespace/OpenSpec passed; module afterfetch1489files/62existingbaseline passed"
+  },
   "native_budget": {
-    "consumed_seconds": 22319.39270790013,
+    "consumed_seconds": 22713.89983930013,
     "ceiling_seconds": 29116.454728200137,
-    "new_native_dispatches": 0,
-    "new_native_debit_seconds": 0
+    "new_native_dispatches": 1,
+    "new_native_debit_seconds": 394.5071314
   },
   "local_gates": {
     "focused_scope": "scripts/tests/test_service_lifecycle_cli.py only; selected isolated no-dotenv runner with strict xfail and raw-process guards",

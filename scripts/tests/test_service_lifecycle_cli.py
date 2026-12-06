@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 import pytest
-from scripts.tests.lifecycle_simulation_support import no_native_process_io
+from scripts.tests.lifecycle_simulation_support import no_native_process_io, simulation_operations
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT / "scripts") not in sys.path:
@@ -32,7 +32,7 @@ def test_doctor_resolves_relative_paths_from_workspace(monkeypatch, tmp_path, ca
         service_lifecycle_engine_cli, "ServiceLifecycleEngine",
         lambda *args, **kwargs: ServiceLifecycleEngine(
             *args, **kwargs,
-            platform_ops=PlatformOperationSet(get_listening_process_ids=lambda host, port: ()),
+            platform_ops=simulation_operations(get_listening_process_ids=lambda host, port: ()),
         ),
     )
 
@@ -54,7 +54,7 @@ def test_doctor_resolves_relative_paths_from_workspace(monkeypatch, tmp_path, ca
 
 
 def test_diagnose_services_reports_identity_unknown_for_running_legacy_state(monkeypatch, tmp_path):
-    operations = PlatformOperationSet(process_exists=lambda pid: True)
+    operations = simulation_operations(process_exists=lambda pid: True)
     lifecycle = ServiceLifecycleEngine("test-project", tmp_path, state_directory=tmp_path / "state", platform_ops=operations)
     lifecycle.write_state({"web": {"port": 8123, "pid": 12345, "lifecycle_state": "ready", "health_url": ""}})
     spec = ServiceSpec.from_values("web", [8123], [sys.executable, "server.py"])
@@ -78,7 +78,7 @@ def test_doctor_fail_on_problem_exits_nonzero_for_identity_unknown(monkeypatch, 
     def engine_with_fake_ops(*args, **kwargs):
         return original_engine(
             *args, **kwargs,
-            platform_ops=PlatformOperationSet(
+            platform_ops=simulation_operations(
                 process_exists=lambda pid: True,
                 get_listening_process_ids=lambda host, port: (12345,),
             ),

@@ -1,4 +1,5 @@
 from __future__ import annotations
+from scripts.tests.lifecycle_simulation_support import simulation_operations
 
 import json
 import socket
@@ -69,7 +70,7 @@ def test_waitReadyShouldRejectHealthyEndpointWhenStartedProcessFails(tmp_path):
         "test-project",
         tmp_path,
         state_directory=tmp_path / "state",
-        platform_ops=PlatformOperationSet(http_status_ok=lambda url: probes.append(url) or True),
+        platform_ops=simulation_operations(http_status_ok=lambda url: probes.append(url) or True),
     )
 
     class FailedProcess:
@@ -93,7 +94,7 @@ def test_waitReadyShouldRejectTransientHealthWhenWrapperExits(tmp_path):
         "test-project",
         tmp_path,
         state_directory=tmp_path / "state",
-        platform_ops=PlatformOperationSet(http_status_ok=lambda url: next(health_results, False)),
+        platform_ops=simulation_operations(http_status_ok=lambda url: next(health_results, False)),
     )
 
     class HandedOffProcess:

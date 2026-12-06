@@ -1,4 +1,5 @@
 from __future__ import annotations
+from scripts.tests.lifecycle_simulation_support import simulation_operations
 
 import sys
 from dataclasses import replace
@@ -62,7 +63,7 @@ class FakeHost:
         self.listeners = {port: owner for port, owner in self.listeners.items() if owner != pid}
 
     def operations(self) -> PlatformOperationSet:
-        return PlatformOperationSet(
+        return simulation_operations(
             is_port_available=lambda host, port: port not in self.listeners,
             process_exists=lambda pid: pid in self.alive,
             process_matches_command=lambda pid, command: pid in self.alive and self.commands.get(pid) == tuple(command),

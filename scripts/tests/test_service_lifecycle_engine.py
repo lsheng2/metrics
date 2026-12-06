@@ -4,7 +4,7 @@ import importlib.util
 import sys
 from dataclasses import asdict
 from pathlib import Path
-from scripts.tests.lifecycle_simulation_support import no_native_process_io
+from scripts.tests.lifecycle_simulation_support import no_native_process_io, simulation_operations
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT / "scripts") not in sys.path:
@@ -56,7 +56,7 @@ def test_shouldRejectUnsafeProjectInstanceAndServiceIdentifiers(tmp_path):
 
 def test_startServiceShouldRejectUnsafeServiceNameBeforeStartingProcess(tmp_path):
     started = []
-    operations = PlatformOperationSet(start_process=lambda *args, **kwargs: started.append(args) or FakeProcess(12345))
+    operations = simulation_operations(start_process=lambda *args, **kwargs: started.append(args) or FakeProcess(12345))
     lifecycle = ServiceLifecycleEngine("project", tmp_path, state_directory=tmp_path / "state", platform_ops=operations)
     spec = ServiceSpec.from_values("../api", [8100], ["python", "api.py"])
 
@@ -87,7 +87,7 @@ def test_restartServicesShouldRejectUnsafeServiceNameBeforePrepareSideEffects(tm
 
 
 def test_prepareStartupShouldRejectUnsafeServiceNameBeforeStoppingExistingService(tmp_path):
-    operations = PlatformOperationSet(
+    operations = simulation_operations(
         process_exists=lambda pid: True,
         process_matches_command=lambda pid, command: True,
         terminate_process=lambda pid: (_ for _ in ()).throw(AssertionError("stop should not run")),
@@ -108,7 +108,7 @@ def test_prepareStartupShouldRejectUnsafeServiceNameBeforeStoppingExistingServic
 
 def test_startServiceShouldUseInjectedProcessStarterAndEmitReadyEvent(tmp_path, no_native_process_io):
     events = []
-    operations = PlatformOperationSet(
+    operations = simulation_operations(
         start_process=lambda *args, **kwargs: FakeProcess(12345),
         process_exists=lambda pid: True,
         process_matches_command=lambda pid, command: True,
@@ -283,7 +283,7 @@ def test_shouldPersistReadyLifecycleStateWithServiceState():
 def test_shouldUseInjectedPlatformOpsForPortResolutionAndReadiness(tmp_path):
     checked_ports = []
     checked_urls = []
-    operations = PlatformOperationSet(
+    operations = simulation_operations(
         is_port_available=lambda host, port: checked_ports.append(port) or port == 8200,
         http_status_ok=lambda url: checked_urls.append(url) or True,
     )
@@ -319,7 +319,7 @@ def test_shouldEmitPreparedAndReadyEventsDuringRestart(monkeypatch, tmp_path):
         tmp_path,
         state_directory=tmp_path / "state",
         event_handler=events.append,
-        platform_ops=PlatformOperationSet(is_port_available=lambda host, port: True),
+        platform_ops=simulation_operations(is_port_available=lambda host, port: True),
     )
     spec = ServiceSpec.from_values("api", [8100], [sys.executable, "api.py"])
 
@@ -402,7 +402,7 @@ def test_shouldEmitAbortedEventWhenRestartStartFails(monkeypatch, tmp_path):
         tmp_path,
         state_directory=tmp_path / "state",
         event_handler=events.append,
-        platform_ops=PlatformOperationSet(is_port_available=lambda host, port: True),
+        platform_ops=simulation_operations(is_port_available=lambda host, port: True),
     )
     spec = ServiceSpec.from_values("api", [8100], [sys.executable, "api.py"])
 
@@ -429,7 +429,7 @@ def test_shouldEmitAbortedEventWhenRestartStartFails(monkeypatch, tmp_path):
 
 def test_restartServicesShouldEmitAbortedEventWithPersistedProvenanceWhenStartFails(monkeypatch, tmp_path, no_native_process_io):
     events = []
-    operations = PlatformOperationSet(
+    operations = simulation_operations(
         is_port_available=lambda host, port: True,
         start_process=lambda *args, **kwargs: FakeProcess(12345),
         process_exists=lambda pid: True,

@@ -1,4 +1,5 @@
 from __future__ import annotations
+from scripts.tests.lifecycle_simulation_support import simulation_operations
 
 import sys
 from pathlib import Path
@@ -17,7 +18,7 @@ from service_lifecycle_engine import (
 
 
 def test_shouldResolveOwnedListenerWhenWrapperAndListenerShareProcessGroup():
-    operations = PlatformOperationSet(
+    operations = simulation_operations(
         get_listening_process_ids=lambda host, port: (222, 333),
         process_group_id=lambda pid: 7 if pid in {111, 222} else 8,
     )
@@ -26,9 +27,10 @@ def test_shouldResolveOwnedListenerWhenWrapperAndListenerShareProcessGroup():
 
 
 def test_shouldCaptureWrapperOnlyProvenanceWhenNoStrongEvidenceExists():
-    operations = PlatformOperationSet(
+    operations = simulation_operations(
         process_exists=lambda pid: True,
         process_matches_command=lambda pid, command: False,
+        process_command_line=lambda pid: "",
         get_listening_process_ids=lambda host, port: (),
         process_start_marker=lambda pid: "started:111",
     )
@@ -42,9 +44,10 @@ def test_shouldCaptureWrapperOnlyProvenanceWhenNoStrongEvidenceExists():
 
 
 def test_shouldCaptureHttpIdentityAsHighestAvailableCapability():
-    operations = PlatformOperationSet(
+    operations = simulation_operations(
         process_exists=lambda pid: True,
         process_matches_command=lambda pid, command: True,
+        process_command_line=lambda pid: "python api.py",
         get_listening_process_ids=lambda host, port: (222,),
         process_group_id=lambda pid: 7 if pid in {111, 222} else None,
         process_start_marker=lambda pid: f"started:{pid}",
@@ -69,9 +72,10 @@ def test_shouldCaptureHttpIdentityAsHighestAvailableCapability():
 
 
 def test_shouldCaptureSingleEndpointListenerWhenWrapperAlreadyExited():
-    operations = PlatformOperationSet(
+    operations = simulation_operations(
         process_exists=lambda pid: pid == 222,
         process_matches_command=lambda pid, command: False,
+        process_command_line=lambda pid: "",
         get_listening_process_ids=lambda host, port: (222,),
         process_start_marker=lambda pid: "",
         http_status_ok=lambda url: True,
@@ -92,7 +96,7 @@ def test_shouldCaptureSingleEndpointListenerWhenWrapperAlreadyExited():
 
 
 def test_shouldNotAdoptSoleListenerWhenWrapperExitedWithoutOwnershipEvidence():
-    operations = PlatformOperationSet(
+    operations = simulation_operations(
         process_exists=lambda pid: pid == 222,
         process_matches_command=lambda pid, command: False,
         process_command_line=lambda pid: "",
@@ -108,9 +112,10 @@ def test_shouldNotAdoptSoleListenerWhenWrapperExitedWithoutOwnershipEvidence():
 
 
 def test_shouldCaptureSingleEndpointListenerWhenWrapperIsNotTheListener():
-    operations = PlatformOperationSet(
+    operations = simulation_operations(
         process_exists=lambda pid: pid in {111, 222},
         process_matches_command=lambda pid, command: pid == 111,
+        process_command_line=lambda pid: "python api.py",
         get_listening_process_ids=lambda host, port: (222,),
         process_start_marker=lambda pid: f"started:{pid}",
         http_status_ok=lambda url: True,

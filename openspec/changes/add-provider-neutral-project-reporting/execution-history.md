@@ -1188,3 +1188,8 @@ The earlier independent review does not claim to cover this later context additi
 - [x] OWNER-LIFE.DESIGN - Scoped hosted-owner design/spec/oracle freeze prepared;8features/10pendingcases,39PASS/10XFAIL, both staticreviews0blockers; no production/native implementation.
 - [x] OWNER-LIFE.CP1 - Owner14:59 approved implementation of presented55dc7f5 exact POLICY contract/oracles; five hashes verified, distinct from human/native acceptance.
 - [x] OWNER-LIFE.POLICY - Implemented approved in-process API via TDD;106purePASS/OWNER-POLICY8/8 and dual review0blockers. Transport/native/consumer qualification remain separate.
+
+## Completed Initial Simulation Repairs
+
+- [x] MERGE.FIX.DOCTOR - First two of19 simulation repairs verified via guarded2RED->4PASS on exact CLI file; real engine/config/storage and old assertions retained, JSON assertions strengthened. No full scripts acceptance or real startup-abort change.
+- [x] MERGE.FIX.FAKE17 - Remaining17 guardedRED->17PASS; final30PASS includes original exit-race negatives and shared doctor guard. Missing exit remains unknown, never fabricated exit0; all business assertions preserved. Independent classification review and fresh worker qualification remain separate.

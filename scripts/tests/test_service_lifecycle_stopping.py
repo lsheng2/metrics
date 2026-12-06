@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import sys
 from pathlib import Path
-from scripts.tests.lifecycle_simulation_support import no_native_process_io, unknown_process_exit
+from scripts.tests.lifecycle_simulation_support import no_native_process_io, unknown_process_exit, simulation_operations
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT / "scripts") not in sys.path:
@@ -86,7 +86,7 @@ def test_shouldMarkTerminateProcessAsForcedWhenPlatformClassifiesItThatWay(tmp_p
 
 def test_restartServicesStopsEachPlannedServiceWithItsOwnGrace(tmp_path):
     observed: list[tuple[str, float]] = []
-    operations = PlatformOperationSet(is_port_available=lambda host, port: True)
+    operations = simulation_operations(is_port_available=lambda host, port: True)
     lifecycle = ServiceLifecycleEngine("test-project", tmp_path, state_directory=tmp_path / "state", platform_ops=operations)
     api = ServiceSpec.from_values("api", [8100], ["python", "api.py"], graceful_timeout_seconds=15.0)
     worker = ServiceSpec.from_values("worker", [8200], ["python", "worker.py"], graceful_timeout_seconds=3.0)
@@ -122,7 +122,7 @@ def test_restartServicesStopsEachPlannedServiceWithItsOwnGrace(tmp_path):
 
 def test_shouldReportForceByPortSourceSeparatelyFromKillEscalation(tmp_path, no_native_process_io):
     process_states = iter((True, False))
-    operations = PlatformOperationSet(
+    operations = simulation_operations(
         process_exists=lambda pid: next(process_states),
         terminate_process=lambda pid: None,
         wait_process_exit=lambda pid, timeout: True,
@@ -141,7 +141,7 @@ def test_shouldReportForceByPortSourceSeparatelyFromKillEscalation(tmp_path, no_
 def test_shouldEmitStoppedEventWithPersistedProvenance(tmp_path, no_native_process_io):
     events = []
     process_states = iter((True, True, False))
-    operations = PlatformOperationSet(
+    operations = simulation_operations(
         process_exists=lambda pid: next(process_states),
         process_matches_command=lambda pid, command: True,
         terminate_process=lambda pid: None,
@@ -179,7 +179,7 @@ def test_shouldEmitStoppedEventWithPersistedProvenance(tmp_path, no_native_proce
 def test_stopServiceShouldValidatePersistedStoppedStateAgainstRunningProcess(tmp_path, no_native_process_io):
     terminated_pids = []
     running_pids = {12345}
-    operations = PlatformOperationSet(
+    operations = simulation_operations(
         process_exists=lambda pid: pid in running_pids,
         process_matches_command=lambda pid, command: True,
         terminate_process=lambda pid: terminated_pids.append(pid),
@@ -215,7 +215,7 @@ def test_stopServiceShouldNotMarkStoppedWhenOwnedListenerSurvivesWrapperExit(tmp
     events = []
     terminated_pids = []
     killed_pids = []
-    operations = PlatformOperationSet(
+    operations = simulation_operations(
         process_exists=lambda pid: pid == 22345,
         process_matches_command=lambda pid, command: pid == 22345,
         get_listening_process_ids=lambda host, port: (22345,),
@@ -255,7 +255,7 @@ def test_stopServiceShouldNotMarkStoppedWhenOwnedListenerSurvivesWrapperExit(tmp
 def test_stopServiceShouldIgnoreOwnedListenerPidWhenItNoLongerListensOnServicePort(tmp_path):
     terminated_pids = []
     killed_pids = []
-    operations = PlatformOperationSet(
+    operations = simulation_operations(
         process_exists=lambda pid: pid == 22345,
         get_listening_process_ids=lambda host, port: (),
         terminate_process=lambda pid: terminated_pids.append(pid),
@@ -288,7 +288,7 @@ def test_stopServiceShouldIgnoreOwnedListenerPidWhenItNoLongerListensOnServicePo
 
 def test_startServiceShouldNotBeBlockedByStaleOwnedListenerPid(tmp_path):
     terminated_pids = []
-    operations = PlatformOperationSet(
+    operations = simulation_operations(
         start_process=lambda *args, **kwargs: FakeProcess(32345),
         process_exists=lambda pid: pid == 22345,
         get_listening_process_ids=lambda host, port: (),
@@ -324,7 +324,7 @@ def test_startServiceShouldNotBeBlockedByStaleOwnedListenerPid(tmp_path):
 
 def test_startServiceShouldNotBeBlockedByStaleRegisteredPidWithCommandMismatch(tmp_path, no_native_process_io):
     terminated_pids = []
-    operations = PlatformOperationSet(
+    operations = simulation_operations(
         start_process=lambda *args, **kwargs: FakeProcess(32345),
         process_exists=lambda pid: pid in {12345, 32345},
         process_matches_command=lambda pid, command: pid == 32345,
@@ -358,7 +358,7 @@ def test_startServiceShouldNotBeBlockedByStaleRegisteredPidWithCommandMismatch(t
 
 
 def test_resolvePortShouldNotReusePortFromStaleRegisteredPidWithCommandMismatch(tmp_path):
-    operations = PlatformOperationSet(
+    operations = simulation_operations(
         process_exists=lambda pid: pid == 12345,
         process_matches_command=lambda pid, command: False,
         is_port_available=lambda host, port: port == 8200,
@@ -385,7 +385,7 @@ def test_resolvePortShouldNotReusePortFromStaleRegisteredPidWithCommandMismatch(
 
 def test_stopServiceShouldRejectOwnedListenerWhenIdentityFingerprintChanges(tmp_path):
     terminated_pids = []
-    operations = PlatformOperationSet(
+    operations = simulation_operations(
         process_exists=lambda pid: pid == 22345,
         get_listening_process_ids=lambda host, port: (22345,),
         http_probe=lambda url: {"body_sha256": "observed"},
@@ -418,7 +418,7 @@ def test_stopServiceShouldRejectOwnedListenerWhenIdentityFingerprintChanges(tmp_
 
 def test_stopServiceShouldRejectRegisteredPidWhenStartMarkerChanges(tmp_path):
     terminated_pids = []
-    operations = PlatformOperationSet(
+    operations = simulation_operations(
         process_exists=lambda pid: True,
         process_matches_command=lambda pid, command: True,
         process_start_marker=lambda pid: "observed-start",
@@ -453,7 +453,7 @@ def test_stopServiceShouldRecheckIdentityAfterStopCommandGraceBeforeEscalating(t
     terminated_pids = []
     killed_pids = []
     markers = iter(("expected-start", "reused-start"))
-    operations = PlatformOperationSet(
+    operations = simulation_operations(
         process_exists=lambda pid: True,
         process_matches_command=lambda pid, command: True,
         process_start_marker=lambda pid: next(markers, "reused-start"),
@@ -492,7 +492,7 @@ def test_stopServiceShouldRecheckIdentityAfterStopCommandGraceBeforeEscalating(t
 def test_shouldFailClosedWhenStoppingStateWithUnknownProvenanceCapability(tmp_path):
     events = []
     process_states = iter((True, True, False))
-    operations = PlatformOperationSet(
+    operations = simulation_operations(
         process_exists=lambda pid: next(process_states),
         process_matches_command=lambda pid, command: True,
         terminate_process=lambda pid: None,
@@ -527,7 +527,7 @@ def test_shouldFailClosedWhenStoppingStateWithUnknownProvenanceCapability(tmp_pa
 def test_stopServiceShouldUseInjectedStopCommandRunner(tmp_path, no_native_process_io):
     commands = []
     process_states = iter((True, True, False, False))
-    operations = PlatformOperationSet(
+    operations = simulation_operations(
         process_exists=lambda pid: next(process_states),
         process_matches_command=lambda pid, command: True,
         run_command=lambda command, cwd: commands.append((command, cwd)),
@@ -568,7 +568,7 @@ def test_pid_reuse_during_termination_wait_prevents_followup_kill(tmp_path, no_n
         marker["value"] = "reused"
         return False
 
-    operations = PlatformOperationSet(
+    operations = simulation_operations(
         process_exists=lambda pid: True,
         process_matches_command=lambda pid, command: True,
         process_start_marker=lambda pid: marker["value"],

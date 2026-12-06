@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import sys
 from pathlib import Path
-from scripts.tests.lifecycle_simulation_support import no_native_process_io, unknown_process_exit
+from scripts.tests.lifecycle_simulation_support import no_native_process_io, unknown_process_exit, simulation_operations
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT / "scripts") not in sys.path:
@@ -22,7 +22,7 @@ from service_lifecycle_engine import (
 def test_conformance_shouldPersistOwnedListenerProvenanceForWrapperListenerSplit(tmp_path):
     events = []
     store = InMemoryStateStore()
-    operations = PlatformOperationSet(
+    operations = simulation_operations(
         start_process=lambda *args, **kwargs: FakeProcess(111),
         process_exists=lambda pid: pid in {111, 222},
         process_matches_command=lambda pid, command: pid == 111,
@@ -47,7 +47,7 @@ def test_conformance_shouldPersistOwnedListenerProvenanceForWrapperListenerSplit
 
 def test_conformance_shouldNotTreatStaleRegisteredPidAsOwnedWhenCommandDiffers(tmp_path, no_native_process_io):
     stopped_pids = []
-    operations = PlatformOperationSet(
+    operations = simulation_operations(
         start_process=lambda *args, **kwargs: FakeProcess(222),
         process_exists=lambda pid: True,
         process_matches_command=lambda pid, command: pid == 222,
@@ -76,7 +76,7 @@ def test_conformance_shouldNotTreatStaleRegisteredPidAsOwnedWhenCommandDiffers(t
 
 
 def test_conformance_shouldResolveEndpointGradeProvenanceForSoleReachableListener():
-    operations = PlatformOperationSet(
+    operations = simulation_operations(
         process_exists=lambda pid: pid == 222,
         process_matches_command=lambda pid, command: False,
         process_command_line=lambda pid: "",
@@ -94,7 +94,7 @@ def test_conformance_shouldResolveEndpointGradeProvenanceForSoleReachableListene
 
 def test_conformance_shouldUseInjectedStateStoreForSnapshotsAndLedgers(tmp_path, no_native_process_io):
     store = InMemoryStateStore()
-    operations = PlatformOperationSet(
+    operations = simulation_operations(
         start_process=lambda *args, **kwargs: FakeProcess(111),
         process_exists=lambda pid: True,
         process_matches_command=lambda pid, command: True,
@@ -116,7 +116,7 @@ def test_conformance_shouldUseInjectedStateStoreForSnapshotsAndLedgers(tmp_path,
 
 
 def test_conformance_shouldKeepForceRequestSeparateFromKillEscalation(tmp_path, no_native_process_io):
-    operations = PlatformOperationSet(
+    operations = simulation_operations(
         process_exists=lambda pid: True,
         terminate_process=lambda pid: None,
         wait_process_exit=lambda pid, timeout: True,

@@ -1,3 +1,4 @@
+from scripts.tests.lifecycle_simulation_support import simulation_operations
 from copy import deepcopy
 from pathlib import Path
 from types import SimpleNamespace
@@ -246,7 +247,7 @@ def test_platform_adapter_declares_exact_resolved_command_before_os_spawn(monkey
         assert tuple(actual) == command
         return SimpleNamespace(pid=123)
 
-    operations = processes.measurement_platform_ops(window, PlatformOperationSet(start_process=spawn))
+    operations = processes.measurement_platform_ops(window, simulation_operations(start_process=spawn))
     assert operations.start_process(command).pid == 123
 
 

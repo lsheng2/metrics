@@ -1,3 +1,4 @@
+from scripts.tests.lifecycle_simulation_support import simulation_operations
 from pathlib import Path
 import json
 import socket
@@ -128,7 +129,7 @@ def test_stop_waits_on_retained_process_observation_not_early_pid_status(tmp_pat
             return True
 
     observation = Observation()
-    operations = PlatformOperationSet(
+    operations = simulation_operations(
         process_exists=lambda pid: not observation.ended,
         process_matches_command=lambda pid, command: True,
         process_start_marker=lambda pid: "started",

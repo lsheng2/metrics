@@ -1,4 +1,5 @@
 from __future__ import annotations
+from scripts.tests.lifecycle_simulation_support import simulation_operations
 
 import gc
 from contextlib import nullcontext
@@ -65,7 +66,7 @@ print(child.pid, flush=True)
 
 
 def test_shouldAllowFakePlatformOpsToProveRegisteredProcessOwnership():
-    operations = PlatformOperationSet(
+    operations = simulation_operations(
         process_exists=lambda pid: pid == 12345,
         process_matches_command=lambda pid, command: pid == 12345 and command == ("python", "api.py"),
     )
@@ -74,7 +75,7 @@ def test_shouldAllowFakePlatformOpsToProveRegisteredProcessOwnership():
 
 
 def test_shouldAllowFakePlatformOpsToDenyUnmatchedRegisteredProcessOwnership():
-    operations = PlatformOperationSet(
+    operations = simulation_operations(
         process_exists=lambda pid: True,
         process_matches_command=lambda pid, command: False,
     )
@@ -83,7 +84,7 @@ def test_shouldAllowFakePlatformOpsToDenyUnmatchedRegisteredProcessOwnership():
 
 
 def test_shouldAllowFakePlatformOpsToResolveListenerOwnershipByProcessGroup():
-    operations = PlatformOperationSet(
+    operations = simulation_operations(
         get_listening_process_ids=lambda host, port: (222,),
         process_group_id=lambda pid: 7 if pid in {111, 222} else 8,
     )
@@ -92,7 +93,7 @@ def test_shouldAllowFakePlatformOpsToResolveListenerOwnershipByProcessGroup():
 
 
 def test_shouldDenyListenerOwnershipWhenProcessGroupDoesNotMatch():
-    operations = PlatformOperationSet(
+    operations = simulation_operations(
         get_listening_process_ids=lambda host, port: (222,),
         process_group_id=lambda pid: 7 if pid == 111 else 8,
     )

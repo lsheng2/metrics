@@ -4,7 +4,7 @@ import json
 import multiprocessing
 import sys
 from pathlib import Path
-from scripts.tests.lifecycle_simulation_support import no_native_process_io
+from scripts.tests.lifecycle_simulation_support import no_native_process_io, simulation_operations
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT / "scripts") not in sys.path:
@@ -255,7 +255,7 @@ def test_engine_shouldNotDeleteFilesystemStateWhenCustomStoreIsInjected(tmp_path
 
 def test_engine_shouldWriteJsonPrimitiveServiceStateToCustomStore(tmp_path, no_native_process_io):
     store = JsonRoundTripStateStore()
-    operations = PlatformOperationSet(
+    operations = simulation_operations(
         start_process=lambda *args, **kwargs: FakeProcess(12345),
         process_exists=lambda pid: True,
         process_matches_command=lambda pid, command: True,
@@ -277,7 +277,7 @@ def test_engine_shouldWriteJsonPrimitiveServiceStateToCustomStore(tmp_path, no_n
 
 def test_engine_shouldWritePrimitiveServiceStateToNonNormalizingCustomStore(tmp_path, no_native_process_io):
     store = InMemoryStateStore()
-    operations = PlatformOperationSet(
+    operations = simulation_operations(
         start_process=lambda *args, **kwargs: FakeProcess(12345),
         process_exists=lambda pid: True,
         process_matches_command=lambda pid, command: True,
@@ -308,7 +308,7 @@ def test_engine_shouldWritePrimitiveTerminationProvenanceToNonNormalizingCustomS
 
 
 def test_engine_shouldReportListenerIdentityChangedInDiagnostics(tmp_path, no_native_process_io):
-    operations = PlatformOperationSet(
+    operations = simulation_operations(
         process_exists=lambda pid: True,
         process_matches_command=lambda pid, command: True,
         http_status_ok=lambda url: True,

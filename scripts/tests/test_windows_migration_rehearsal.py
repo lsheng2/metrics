@@ -1,4 +1,5 @@
 from __future__ import annotations
+from scripts.tests.lifecycle_simulation_support import simulation_operations
 
 from dataclasses import replace
 import hashlib
@@ -213,7 +214,7 @@ def test_snapshot_uses_platform_observation_for_stopped_processes(tmp_path, matc
 
     old, _, _, run_dir = _fixture(tmp_path)
     _service_state(run_dir, lifecycle_state="ready")
-    ops = PlatformOperationSet(
+    ops = simulation_operations(
         process_exists=lambda pid: True,
         process_matches_command=lambda pid, command: matches,
     )
@@ -227,7 +228,7 @@ def test_snapshot_rejects_live_process_even_when_persisted_state_says_stopped(tm
     from scripts.validation.windows_migration_rehearsal import snapshot_source_run
 
     old, _, _, run_dir = _fixture(tmp_path)
-    ops = PlatformOperationSet(
+    ops = simulation_operations(
         process_exists=lambda pid: True,
         process_matches_command=lambda pid, command: True,
     )

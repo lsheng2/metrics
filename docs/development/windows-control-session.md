@@ -31,6 +31,26 @@ updated package root or an unqualified hosted-owner deployment.
 
 ## Startup Profile Binding
 
+### Offline Host Diagnostic Inputs
+
+`scripts.validation.host_observation_candidate.prepare_candidate` constructs
+a new diagnostic-only source copy from hash-bound inputs under the selected
+3.13.10 `-I -B` controller. It never imports that copy. The target command remains
+direct `-I entry`; the original entry bytes and primary profile bytes are retained,
+without adding the test entry to the admitted profile. Only the copied collector
+is instrumented to report its pre-closure observation and refuse admission.
+
+The constructor precompiles checked-hash caches with the new source filenames,
+then binds and freezes every source/cache file through the existing closed-tree
+guard. Unbound, missing, writable or changed caches refuse; this is not the
+worker profile's zero-cache condition or OS-level prevention of attempted writes.
+The output is an input manifest and inactive construction approval, not an
+executable qualification packet, startup-closure profile or native READY claim.
+A later separately reviewed driver must bind the actual budget, owned Job and
+expected diagnostic refusal; no executed host-observation receipt exists yet.
+
+### Startup Closure Schema
+
 The private `windows-startup-closure-v1.json` manifest is strict: unknown/duplicate
 fields refuse. It is not another public profile.
 
