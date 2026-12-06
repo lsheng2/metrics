@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "purpose": "Exact C1 socket allocation qualification receipt, not an execution ledger",
+  "frontier": "../tasks.md",
+  "prior_evidence": "archive-maintenance-qualification.json",
+  "root": "D:\\AIGC\\m13-1206\\f17-release-socket2-v1",
+  "source_commit": "6b20f6ab7a5d55240a108034689abeae561e69a4",
+  "nodes": [
+    "scripts/tests/test_service_lifecycle_process.py::test_resolve_port_skips_occupied_port",
+    "scripts/tests/test_service_lifecycle_process.py::test_resolve_plan_does_not_assign_same_available_port_twice"
+  ],
+  "source_files": 2488,
+  "bindings": 74680,
+  "packet_sha256": "ba5455ed392b9f3588a812e2ae4b875dc09adac05a13ab248de48bdd2d50f607",
+  "inactive_approval_sha256": "470a69d645a53c27da8117af917ed4478ddb7a5b1097f344e09546b9f397845a",
+  "planned_active_approval_sha256": "89c33406828b255d692f29912a428a479bb74c574acb0fbceb257738ff1593ed",
+  "issuer_review": {
+    "reviewer": "38718939-4ee1-4606-82fd-31211b0a06d3",
+    "turn": 34,
+    "verdict": "INACTIVE_ISSUANCE_READY",
+    "scripts": ".tmp\\release-socket2-20261206",
+    "sha256": {
+      "selection.py": "4dea88f44d6bc699516cdc15f53de73c4a91ac2518cc449324aadf7dc74ec0ea",
+      "run_packet.py": "a4ded2499e8e633e36ca7dc8b6c7c169b0c318b83bf2b1c711bbf3c7b0df19bc",
+      "prepare_packet.py": "3caba3bf1ce1ea2f0abcec31e403386b840e1b09e700a3247fd0fb1cb3c86931",
+      "dispatch_packet.ps1": "f5a40122d86484172b82b18496f8557e4ef01edc98aaaf7447c35717782d1682",
+      "derive_socket2_packet.py": "bb4d2d887c7663e0713e50cfe07177e97c78a0fa7eca01dcd854d585fec82a76"
+    }
+  },
+  "effects": "AF_INET sockets bound to127.0.0.1:0, loopback connect_ex/bind availability probes, in-memory port reservations and finally-close; no process scan/control, real service or external-network action",
+  "profile_delta": "Only allow_loopback=True through the existing127.0.0.1/::1/localhost guard; guarded actor/startupPATHEXT/runtime/toolchain otherwise retained",
+  "precheck": {
+    "static_verified": true,
+    "seconds": 126.8500882,
+    "post_source_files": 2488,
+    "source_pyc_count": 0,
+    "prior_seconds": 26535.967755500136,
+    "ceiling_seconds": 29116.454728200137,
+    "job_seconds": 600,
+    "cleanup_seconds": 5,
+    "completion_reserve_seconds": 180,
+    "required_with_full_job_cleanup_reserve_seconds": 911.8500882,
+    "available_seconds": 2580.4869727000005,
+    "native_dispatched": false
+  },
+  "dispatch_readiness": {
+    "reviewer": "38718939-4ee1-4606-82fd-31211b0a06d3",
+    "turn": 35,
+    "verdict": "DISPATCH_READY_AFTER_EXACT_BOOLEAN_ACTIVATION",
+    "approval_input_mismatches": 0,
+    "selection_missing_or_extra": 0,
+    "active_hash_independently_matched": true
+  },
+  "authorization": {
+    "basis": "Existing OWN.CONTINUE/RELEASE.BUDGET2 and exact independent loopback-only scope/issued-byte review",
+    "decision": "One600s worker Job with5s cleanup/180s reserve for the two original ephemeral127.0.0.1 socket cases only",
+    "activation": "After committed record and exact rehash, change only approved:false to true preserving11CRLF and require planned89c33406 active hash",
+    "stop": "First unexpected failure including the original port-race risk stops successors; zero packet credit and actual fullCLI debit retained",
+    "limit": "No other35 holds, real service/process control, external network, host/native contract, merge/removal/push or human acceptance"
+  },
+  "native_dispatched": false,
+  "acceptance_credit": 0,
+  "limit": "Original freed-port race remains possible; first failure gives zero packet credit, not a blind retry. No other35 holds, full network/native/service/host, merge/removal or human acceptance.",
+  "docs_impact": "none: qualification evidence only; no runtime or test implementation changed"
+}
