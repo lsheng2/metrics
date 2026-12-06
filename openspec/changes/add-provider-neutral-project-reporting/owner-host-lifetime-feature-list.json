@@ -1,0 +1,42 @@
+{
+  "change": "add-provider-neutral-project-reporting",
+  "features": [
+    {
+      "id": "OWNER-HOST-LIFE-1",
+      "behavior": "The foreground host acquires exclusivity before publication and refuses connections before successful open; pure coordinator contract only.",
+      "spec": "openspec/changes/add-provider-neutral-project-reporting/specs/hosted-service-owner-host/spec.md",
+      "scenario": "Publish only after acquiring the exclusive endpoint",
+      "acceptance_tests": [
+        "service_lifecycle_engine/tests/test_owner_host_lifetime_proposal.py::test_host_cannot_accept_before_binding_publication"
+      ]
+    },
+    {
+      "id": "OWNER-HOST-LIFE-2",
+      "behavior": "Failed publication cannot admit dispatch or release exclusivity before exact own-binding retirement.",
+      "spec": "openspec/changes/add-provider-neutral-project-reporting/specs/hosted-service-owner-host/spec.md",
+      "scenario": "Retire a failed publication without masking its original failure",
+      "acceptance_tests": [
+        "service_lifecycle_engine/tests/test_owner_host_lifetime_proposal.py::test_failed_publication_retires_own_binding_before_release",
+        "service_lifecycle_engine/tests/test_owner_host_lifetime_proposal.py::test_failed_publication_and_retirement_preserve_exclusivity"
+      ]
+    },
+    {
+      "id": "OWNER-HOST-LIFE-3",
+      "behavior": "Owner cleanup failure permanently fails closed within the host lifetime, even if a second policy close would return successfully.",
+      "spec": "openspec/changes/add-provider-neutral-project-reporting/specs/hosted-service-owner-host/spec.md",
+      "scenario": "Preserve the first owner cleanup failure across close retries",
+      "acceptance_tests": [
+        "service_lifecycle_engine/tests/test_owner_host_lifetime_proposal.py::test_owner_close_failure_cannot_be_erased_by_successful_retry"
+      ]
+    },
+    {
+      "id": "OWNER-HOST-LIFE-4",
+      "behavior": "After successful owner cleanup, retirement retry retains exclusivity and never repeats owner cleanup.",
+      "spec": "openspec/changes/add-provider-neutral-project-reporting/specs/hosted-service-owner-host/spec.md",
+      "scenario": "Retry retirement without reinterpreting owner cleanup",
+      "acceptance_tests": [
+        "service_lifecycle_engine/tests/test_owner_host_lifetime_proposal.py::test_retirement_retry_never_recloses_successfully_closed_owner"
+      ]
+    }
+  ]
+}

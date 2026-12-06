@@ -145,6 +145,10 @@ from this normal-stop request.
 
 ## Transport And Native Gates Still Required
 
+The [foreground host protocol draft](owner-host-protocol.md) records the confirmed
+close-retry hazard and initial pending lifetime oracles. It is not exact host CP1,
+an implemented transport or evidence that existing launchers have migrated.
+
 Before RPC implementation/cutover, freeze a Windows-local named-pipe contract:
 canonical workspace/instance/epoch binding, protected discovery receipt, first
 server instance, remote-client rejection, Windows peer/ACL checks, authenticated
@@ -183,6 +187,8 @@ with approved owner-backed witnesses, not deleted to green a gate.
 The preparation wave and its independent reviews are complete. The approved
 implementation wave is policy-only, with focused tests and independent review.
 No new native execution, service hosting or budget grant is authorized.
-Cumulative native debit remains22319.39270790013 of29116.454728200137.
+Policy implementation ended with native debit22319.39270790013 of29116.454728200137;
+later qualification debits and the current balance are recorded only in tasks.md
+and its linked raw receipts, never reset by this policy-slice design.
 Exact CP1, per-packet native readiness, H1/Checkpoint2, merge and removal remain
 distinct decisions.

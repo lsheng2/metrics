@@ -620,6 +620,67 @@
     "failed_packet_acceptance": 0,
     "limit": "Verified original catalog partition and normal Job/exact JUnit receipts, not full current-source applicability or whole Release Gate"
   },
+  "host_lifetime_oracle_preparation": {
+    "status": "PARTIAL_PROPOSAL_NOT_CP1",
+    "design": "../owner-host-protocol.md",
+    "manifest": "../owner-host-lifetime-feature-list.json",
+    "tests": "service_lifecycle_engine/tests/test_owner_host_lifetime_proposal.py",
+    "finding": "A later non-throwing policy close cannot erase an earlier cleanup failure or authorize the host to release its first-instance endpoint. Preserve failed-closed lifetime state separately from successful-owner-close retirement retry.",
+    "proposal_result": {
+      "junit": "D:\\AIGC\\m13-1206\\owner-host-lifetime-proposal-v1\\pending.xml",
+      "sha256": "13da56951dc5092c1ca3868afdc933928bf7b5a55c71b17a75bdbf621cdb2206",
+      "expected_failures": 5,
+      "errors": 0,
+      "network_attempts": 0,
+      "features_done": 0,
+      "features_total": 4,
+      "compute_done_exit": 1
+    },
+    "boundary_gate": {
+      "output": ".tmp\\owner-host-lifetime-proposal-boundaries-20261206.json",
+      "after_fetch": true,
+      "passed": true,
+      "checked_files": 1490,
+      "existing_baseline_violations": 62
+    },
+    "failure_reason_check": {
+      "junit": "D:\\AIGC\\m13-1206\\owner-host-lifetime-proposal-v1\\missing-interface.xml",
+      "sha256": "e9b117a5dac71b0a56be9e6717680219d2fa5ef533fdbd55cee66fce23be7c42",
+      "runxfail_expected_failures": 5,
+      "reason": "All five fail at the absent ForegroundHostedServiceHost package export, not fixture setup or native IO",
+      "acceptance_credit": 0
+    },
+    "review": {
+      "reviewer": "8ea7a852-dcac-4cb8-baed-76f857f44873",
+      "turn": 5,
+      "verdict": "PREPARATION_ONLY_COMMIT_READY",
+      "blockers": 0,
+      "complete_host_cp1_ready": false
+    },
+    "remaining_contract": "Native release errors, startup-retirement retries, client/framing/authentication/concurrency, Windows adapter signatures and executable oracles before full exact host CP1",
+    "implementation_authorized": false,
+    "native_dispatched": false,
+    "docs_impact": "none: proposed interfaces are explicitly unavailable; current runtime/user operation has not changed"
+  },
+  "scripts88_classification": {
+    "reviewer": "38718939-4ee1-4606-82fd-31211b0a06d3",
+    "artifact": "D:\\AIGC\\m13-1206\\f17-release-scripts-final-v1\\held-node-partition.json",
+    "sha256": "d8bb8661d57d814810318a7c3c30acd703a78385cbbc6bd91b52247c49be1a3d",
+    "groups": {
+      "S0_no_service_profile_candidates": 43,
+      "S1_direct_isolated_cli": 1,
+      "S2_archive_maintenance": 17,
+      "C1_loopback_sockets": 2,
+      "B_native_service_sensor_consumers": 25
+    },
+    "status": "STATIC_CLASSIFICATION_NOT_DISPATCH_READY",
+    "current_prerequisites": "S0 includes3 current-source Git/index/history nodes,5 source-scratch report-lane nodes and1 direct-I Grafana import node. Existing readonly source-only profile cannot silently cover them.",
+    "review_correction": "Reject environment-only PYTHONDONTWRITEBYTECODE advice for explicit-I children. Selected3.13.10 stdlib-only probe observed isolated1/ignore_environment1/dont_write_bytecode false even with the variable set. Preserve argv/oracles and qualify a separate cache profile.",
+    "next_scope": "34 S0 candidates after excluding those9; reviewer turn2 confirmed parent-I-B propagates-B via multiprocessing.spawn and subprocess._args_from_interpreter_flags in selected CPython3.13.10",
+    "scope_review": "Corrected static scope only; exact inactive issuance/dispatch review still required",
+    "native_dispatched": false,
+    "acceptance_credit": 0
+  },
   "native_budget": {
     "consumed_seconds": 24688.525196400133,
     "ceiling_seconds": 29116.454728200137,
