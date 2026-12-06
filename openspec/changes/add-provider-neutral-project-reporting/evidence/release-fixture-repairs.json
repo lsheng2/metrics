@@ -223,6 +223,32 @@
     },
     "limit": "Original179 observed passes earn0packet acceptance; fresh closed source and independent1157-node readiness remain required"
   },
+  "child_pytest_fixture_isolation": {
+    "owner": "scripts/tests/test_pytest_report_reconciliation.py",
+    "failure_root": "D:\\AIGC\\m13-1205\\f17-release-scripts-v3",
+    "root_cause": "_run_pytest_fixture used bare Python-mpytest with PYTHONPATH and ambient environment; child did not inherit parent-I-B/settings isolation and auto-loaded Django plugins/settings",
+    "fix": "Explicit-I-B with source root passed as an argument, minimal environment allowlist, and disabled third-party plugin autoload. Keep real pytest plus the explicit inventory plugin, original JUnit/subtest assertions, args and60s timeout.",
+    "guard": "Actual child pytest uses a private copy of the real inventory plugin, synthetic settings/token sentinels and readonly input files; verifies isolated/no-bytecode flags, no Django/plugin/settings/credential inheritance and no source caches",
+    "root": "D:\\AIGC\\m13-1205\\pytest-child-isolation-proof-v1",
+    "red_sha256": "f8dcd8e30f49a676dbf276efb3b09be29edb9dcc0fdaf75616d39336d80f6a0f",
+    "green_sha256": "ec3fcaa73e451a022b9eeef332e16c665367300e219e0b608ea5dbccc7d7aa66",
+    "result": "Child fixture1RED->101PASS; added real scanner guards2RED -> final106focusedPASS across reconciliation/retirement/source-isolation files; original pytest aggregates/report-refusal assertions preserved",
+    "scanner_caller_fix": "Two real scanner test variants now invoke-I-B; new guards call their original business test against readonly private copies of the real scanner and complete helper closure",
+    "scanner_setup_failure": "First guard attempt omitted project_full_stack_support and failed before report creation; retained scanner-red.xml is setup failure, not causal RED",
+    "scanner_red_sha256": "2e37c39879f344b14dd69618c792d2d1718025289022ef502ad9f7c4dcc1756e",
+    "complete_green_sha256": "ab7eeaa6acabf8baf47f3483224a5a3d77f2ccb803d0616c1b24ac4700a6396a",
+    "exploratory_check": "Additional parent-conftest sentinel already passed; no corresponding implementation change or framework-only test retained. parent-red.xml is an exploratory PASS, not red evidence.",
+    "source_audit_sha256": "bb3bb15973a8d91d616737d31e99bd97701b8bda20fb479b72bf65de9f817b06",
+    "documentation": "windows-control-session.md calls current startup JSON a manifest, avoiding the ambiguous retired-runtime term; retirement checker and all assertions unchanged",
+    "docs_impact": "reference terminology only; production startup contract unchanged",
+    "review": {
+      "agent_id": "7d1b9170-e042-4ba1-9b40-6d21361d3f34",
+      "mode": "Strict static PowerShell/source reads only",
+      "blocking_findings": 0,
+      "verdict": "Commit-ready concrete repair and IO106 partition; remaining1044 worker candidates/10 additional boundary holds need separate review. No native readiness."
+    },
+    "replan": "No fourth whole-shard retry. Review actual child boundaries and split bounded selections before fresh native admission; v3/caches/370partial observations remain unaccepted."
+  },
   "serve_stop_file_ownership": {
     "status": "INDEPENDENTLY_REVIEWED_PURE_PASS_PENDING_ENTRY_PROFILE",
     "owner": "ai_host/tests/test_serve_process.py",

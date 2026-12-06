@@ -18,8 +18,10 @@ sys.path.insert(0, str(ROOT))
 def _env(tmp_path: Path) -> dict[str, str]:
     temp = tmp_path / "env-temp"
     temp.mkdir(parents=True, exist_ok=True)
-    env = dict(os.environ)
-    env["PYTHONPATH"] = str(ROOT)
+    allowed = {"SYSTEMROOT", "WINDIR", "PATH", "PATHEXT", "COMSPEC",
+               "HOME", "USERPROFILE", "APPDATA", "LOCALAPPDATA"}
+    env = {key: value for key, value in os.environ.items() if key in allowed}
+    env["PYTEST_DISABLE_PLUGIN_AUTOLOAD"] = "1"
     env["TEMP"] = str(temp)
     env["TMP"] = str(temp)
     env["NO_PROXY"] = "127.0.0.1,localhost"
@@ -55,7 +57,10 @@ def _run_pytest_fixture(
         index = args.index(option)
         args[index:index + 2] = [f"{option}={args[index + 1]}"]
     completed = subprocess.run(
-        [str(PYTHON), "-m", "pytest", *args],
+        [str(PYTHON), "-I", "-B", "-c",
+         "import sys; sys.path.insert(0, sys.argv.pop(1)); "
+         "import pytest; raise SystemExit(pytest.main(sys.argv[1:]))",
+         str(ROOT), *args],
         cwd=root,
         env=_env(tmp_path),
         capture_output=True,
@@ -74,6 +79,46 @@ def _run_pytest_fixture(
 
 def _load(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def test_pytest_fixture_isolates_imports_settings_and_source(tmp_path, monkeypatch):
+    source = tmp_path / "source"
+    plugin = source / "scripts/validation/pytest_execution_inventory.py"
+    plugin.parent.mkdir(parents=True)
+    plugin.write_bytes((ROOT / "scripts/validation/pytest_execution_inventory.py").read_bytes())
+    marker = tmp_path / "ambient-settings-loaded"
+    settings = source / "ambient_synthetic_settings.py"
+    settings.write_text(
+        f"from pathlib import Path\nPath({str(marker)!r}).write_text('unexpected')\n"
+        "SECRET_KEY = 'synthetic-only'\nINSTALLED_APPS = []\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(sys.modules[__name__], "ROOT", source)
+    monkeypatch.setenv("DJANGO_SETTINGS_MODULE", "ambient_synthetic_settings")
+    monkeypatch.setenv("METRICS_JIRA_API_TOKEN", "synthetic-must-not-be-inherited")
+    plugin.chmod(0o444)
+    settings.chmod(0o444)
+    case = tmp_path / "case"
+    case.mkdir()
+    try:
+        run = _run_pytest_fixture(case, """
+import os
+import sys
+
+def test_child_contract():
+    assert sys.flags.isolated
+    assert sys.dont_write_bytecode
+    assert "django" not in sys.modules
+    assert "pytest_django.plugin" not in sys.modules
+    assert "DJANGO_SETTINGS_MODULE" not in os.environ
+    assert "METRICS_JIRA_API_TOKEN" not in os.environ
+""")
+        assert run["completed"].returncode == 0, run["completed"].stdout + run["completed"].stderr
+        assert not marker.exists()
+        assert not list(source.rglob("__pycache__"))
+    finally:
+        plugin.chmod(0o666)
+        settings.chmod(0o666)
 
 
 def _write(path: Path, payload: dict) -> None:

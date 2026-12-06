@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "SCRIPTS_V2_FAILED_V3_SOURCE_CLEAN_INACTIVE",
+  "status": "SCRIPTS_V3_FAILED_CHILD_PYTEST_ISOLATION_CLASS_REPLAN",
   "authority": "Owner2026-12-05T23:23 unattended technical continuation; coordinator declares bounded execution supplement, not personal acceptance",
   "catalog": {
     "source": "release-collection-preflight.json",
@@ -873,7 +873,34 @@
       "blocking_findings": 0,
       "verdict": "READY only for fresh1157; corrected producer/callers, source closure, exact selection, unchanged actor/authentication and retained failed v2 evidence verified"
     },
-    "native_dispatched": false
+    "native_dispatched": true,
+    "result": {
+      "testcase_passed_observed": 370,
+      "testcase_failed": 1,
+      "not_run": 786,
+      "accepted_cases": 0,
+      "root_creation_pid": 42572,
+      "root_exit_code": 1,
+      "normal": null,
+      "scope": null,
+      "emergency_cleanup": "requested/complete-empty/cleanup_complete=true/errors=[]",
+      "job_seconds": 243.2467609999876,
+      "full_cli_seconds": 338.4333903,
+      "consumed_seconds": 20934.320684000133,
+      "source_pyc_count": 115,
+      "source_audit_sha256": "bb3bb15973a8d91d616737d31e99bd97701b8bda20fb479b72bf65de9f817b06",
+      "source_audit": "2463 original files hash-equal/read-only, missing0/redirected0;115 extra files retained. Source remains NOT CLOSED.",
+      "network_attempts": null,
+      "failed_node": "scripts/tests/test_retired_ai_paths.py::test_current_repository_has_no_retired_windows_paths",
+      "failures": "Retired-term checker rejects sidecar wording for current private startup manifest; independently, child pytest fixture inherits ambient settings/plugins and lacks-I/-B, generating115 source caches",
+      "sha256": {
+        "full-cli-debit.json": "f53c8d5913fb3345abea97888c4597d7491ca531fe756a6b2e34215e6688714c",
+        "run-once/job.json": "8a33a4850f1bdb0389585dcb62d50b23cda570445dd22e9782f4545a5740227a",
+        "run-once/junit.xml": "a131806dc43299b9c0bfa98a7f541b570fa02df502c3deb1436021dc4269bef5",
+        "run-once/result.json": "e6130f805cbbdf37f79a7a8426fe8abe8de54b0c601bc30148dacd70cb62d8f5"
+      },
+      "replan": "Stop whole-shard retries. Audit actual child/source-copy boundaries by reachability, repair the observed fixture, then admit bounded boundary groups only after independent readiness. Old partial passes and cache-contaminated source never gain acceptance."
+    }
   },
   "pending_static_eligibility": {
     "sle_native_carry": {
@@ -907,6 +934,17 @@
       "agent_id": "7d1b9170-e042-4ba1-9b40-6d21361d3f34",
       "catalog_nodes": 1231,
       "worker_candidates": 1154,
+      "candidate_status": "WITHDRAWN_AS_ONE_SOURCE_CLOSED_SHARD; class-wide actual-call audit supersedes coarse eligibility",
+      "class_audit": {
+        "reviewer": "7d1b9170-e042-4ba1-9b40-6d21361d3f34",
+        "mode": "Static actual-call/monkeypatch reachability; no execution",
+        "next_proposed_boundary": "Original reconciliation51+retirement49 plus6 supplemental isolation guards =106; exact packet readiness still required",
+        "remaining_original": "1054 original nodes outside this boundary; proposed1044 further worker candidates plus10 additional child/native holds, no automatic admission",
+        "additional_child_holds": "compute_done realpytest1; Grafana renderCLI1; two ASCII-encoding auditCLIs2; host-conformance pre-native CLI1",
+        "additional_native_holds": "Four platform_ops actual process lifecycle tests plus1 multiprocessing filesystem-lock test",
+        "encoding_constraint": "-I ignores PYTHONIOENCODING; do not blindly add-I and claim the original controlled-encoding oracle was preserved",
+        "limit": "These are required readiness holds, not opt-in waivers. No fourth full-shard attempt or partial-result acceptance."
+      },
       "held": 77,
       "holds": "74 PowerShell/archive/launcher/native/loopback/shared-host cases plus3 current-checkout Git gates",
       "review_correction": "All37 windows_install_smoke nodes use synthetic manifests/wheels/fake environments or pre-spawn refusal; no installed-dev12/shared-interpreter consumption. They may join a synthetic worker without changing their dev12 oracle.",

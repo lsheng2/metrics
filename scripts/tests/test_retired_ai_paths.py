@@ -151,7 +151,7 @@ def test_cli_failure_is_nonzero_and_cannot_overwrite_a_report(source_tree, scrip
     (source_tree / "ui_web/bad.py").write_text(source, encoding="utf-8")
     output = source_tree / "result.json"
     command = [
-        sys.executable, "-I", str(Path(__file__).resolve().parents[2] / "scripts" / script),
+        sys.executable, "-I", "-B", str(Path(__file__).resolve().parents[2] / "scripts" / script),
         "--root", str(source_tree), "--output", str(output), *extra,
     ]
     result = subprocess.run(command, capture_output=True, text=True, timeout=30)

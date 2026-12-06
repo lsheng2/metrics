@@ -11,7 +11,7 @@ profile, deployment qualification or historical-risk waiver is implied.
 
 ## Startup Profile Binding
 
-The private `windows-startup-closure-v1.json` sidecar is strict: unknown/duplicate
+The private `windows-startup-closure-v1.json` manifest is strict: unknown/duplicate
 fields refuse. It is not another public profile.
 
 - Top-level fields are `schema_version: 1`, `profile_sha256` of primary bytes, `purpose: production|qualification`, nonempty `issuer`/`approval_reference`, `artifacts`, `resolutions`, and `entry_phases`.
