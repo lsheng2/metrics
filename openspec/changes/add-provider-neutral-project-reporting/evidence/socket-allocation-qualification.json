@@ -58,8 +58,37 @@
     "stop": "First unexpected failure including the original port-race risk stops successors; zero packet credit and actual fullCLI debit retained",
     "limit": "No other35 holds, real service/process control, external network, host/native contract, merge/removal/push or human acceptance"
   },
-  "native_dispatched": false,
-  "acceptance_credit": 0,
+  "native_dispatched": true,
+  "result": {
+    "passed": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "root_creation_pid": 30392,
+    "root_exit_code": 0,
+    "normal": true,
+    "scope": "complete-empty",
+    "scope_complete": true,
+    "emergency_cleanup": null,
+    "job_seconds": 13.01815109999734,
+    "full_cli_seconds": 276.7904824,
+    "consumed_seconds": 26812.758237900136,
+    "forbidden_network_attempts": 0,
+    "source_pyc_count": 0,
+    "sha256": {
+      "full-cli-debit.json": "745a8445b62c0ed61b286f090f0ce4839e5b5a10b141eadeae0ff1a4c103c47b",
+      "run-once/job.json": "ec79a2b0262004c09e64b0d6a29698e299d79fed88f9309d36cda6c39291485b",
+      "run-once/junit.xml": "52c424d1be18920ee39af58d111e379eaa47e5a37247a81db74fdb3b9109798d",
+      "run-once/result.json": "a2dabebfb73fb63daaf7a53562a020a0382e899c1080443e74f0951ae09d9ec5"
+    },
+    "independent_signoff": {
+      "reviewer": "38718939-4ee1-4606-82fd-31211b0a06d3",
+      "turn": 36,
+      "verdict": "BOUNDED_ORIGINAL_TWO_ACCEPTED",
+      "limit": "Loopback socket allocation only; no remaining35, native service, release or human acceptance"
+    }
+  },
+  "acceptance_credit": 2,
   "limit": "Original freed-port race remains possible; first failure gives zero packet credit, not a blind retry. No other35 holds, full network/native/service/host, merge/removal or human acceptance.",
   "docs_impact": "none: qualification evidence only; no runtime or test implementation changed"
 }
