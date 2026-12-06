@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "purpose": "Source-bound RCA experiment receipt, not an execution ledger",
+  "frontier": "../tasks.md",
+  "context": "merge-convergence-execution.json",
+  "root": "D:\\AIGC\\m13-1206\\powershell-pathext-sufficiency-v1",
+  "source_commit": "67ab2c3f95de7787b27792b6885e10e73a87096b",
+  "packet_sha256": "fc9fdbde428b5ee7ed9a5fb79d6966f9e463d53c5a0ddfd5f52553a5b10eb477",
+  "inactive_approval_sha256": "68097d44aa6f0eaf8884f1aa10bac3c30cd33f86c7a8669077bec0237743f56c",
+  "planned_active_approval_sha256": "161671c19330ad290f1f2e0749e629ef4d10679ac81196a0565416cd67332d67",
+  "source_files": 2484,
+  "bindings": 62173,
+  "nodes": 3,
+  "hypothesis": "Installed PS5 normalizes missing PATHEXT to .CPL only; adding normal executable extensions is sufficient for the original synthetic all-worktrees invocation and exit-propagation assertions.",
+  "premise": "Read-only pinned PS5 probe must return exact .CPL, exit0 and empty stderr before any pytest execution.",
+  "single_variable": {
+    "actor_environment_key": "PATHEXT",
+    "value_after_probe": ".COM;.EXE;.BAT;.CMD",
+    "unchanged": "All source .py/.ps1 bytes and inventories match failed34; same test cwd, test argv, fixtures, isolated runner and source guards. No SystemDrive/ProgramData/ComSpec/PATH change, sleeps, retries or source exclusions."
+  },
+  "issuer_review": {
+    "reviewer": "38718939-4ee1-4606-82fd-31211b0a06d3",
+    "turn": 16,
+    "verdict": "INACTIVE_ISSUANCE_READY",
+    "scripts": ".tmp\\powershell-pathext-20261206",
+    "sha256": {
+      "run_packet.py": "cfd134f608059ba47c8aef59f2b0f371e549c962bc3e7b0aaa77701d6cf30d28",
+      "prepare_packet.py": "57f38e9c28d364b5ae8f073d2b49fe6db086cb45192c5970b7c27a5f5000d1f8",
+      "dispatch_packet.ps1": "dec5eb2ab83563041c67708d2c9aa2516b77ac54c61a3c4c02d208825dd8c355",
+      "selection.py": "3d399299b72a008d4394783a03f0c1382b3c9ff7a0a02813b267e5bbfb566800",
+      "run_environment_cases.py": "5500176e551e331f39f78deca380b9dfafca414d561259834dc72a9b93bd8229",
+      "derive_pathext_sufficiency_packet.py": "74ac604be977a428e10086b2f43e02f6a61b9e184ab49049bed1fc8b03538fab"
+    }
+  },
+  "precheck": {
+    "static_verified": true,
+    "seconds": 121.1534053,
+    "post_source_files": 2484,
+    "source_pyc_count": 0,
+    "code_inventory_unchanged": true,
+    "prior_seconds": 25091.343325400136,
+    "ceiling_seconds": 29116.454728200137,
+    "job_seconds": 600,
+    "probe_timeout_within_job_seconds": 20,
+    "cleanup_seconds": 5,
+    "completion_reserve_seconds": 180,
+    "required_with_full_job_cleanup_reserve_seconds": 906.1534053,
+    "available_seconds": 4025.111402800001,
+    "native_dispatched": false
+  },
+  "predecessor": {
+    "kind": "Successful observation only, not qualification",
+    "root": "D:\\AIGC\\m13-1206\\powershell-classification-proof-v1",
+    "packet_sha256": "b0af9d7ad1308d7cf585bcafdafca5e104ccec3c54e3c7b6a334f217d64bba1a",
+    "debit_sha256": "710804328aa33a36000f99372015f20f438b462beb4993eafe954bd2b3a69bce",
+    "job_sha256": "1f3c1048cf9b02e2aec9a1ab607fa432143eeced8588c6709c2c85f0637b1d96",
+    "consumed_seconds": 25091.343325400136
+  },
+  "dispatch_readiness": {
+    "reviewer": "38718939-4ee1-4606-82fd-31211b0a06d3",
+    "turn": 17,
+    "verdict": "DISPATCH_READY_AFTER_EXACT_BOOLEAN_ACTIVATION",
+    "approval_input_mismatches": 0,
+    "selection_missing_or_extra": 0,
+    "active_hash_independently_matched": true
+  },
+  "authorization": {
+    "basis": "Owner-authorized continued RCA, OWN.CONTINUE/RELEASE.BUDGET2 and independent exact issued-byte review",
+    "decision": "One600s original Job, including20s readonly premise probe,5s cleanup and180s completion reserve; exact.CPL or stop before tests, then solePATHEXT actor-local change",
+    "activation": "After committed record and rehash, change only approved:false to true preserving11CRLF; require active hash161671c19330ad290f1f2e0749e629ef4d10679ac81196a0565416cd67332d67",
+    "stop": "Any unexpected failure stops successors; retain raw evidence and actual fullCLI debit once; never resume failed34 or this packet",
+    "not_authorized": "No other34/S2 nodes, complete Windows environment promotion, host/native implementation or dispatch, service/data operations, merge/deletion/push or human acceptance"
+  },
+  "native_dispatched": false,
+  "acceptance_credit": 0,
+  "limit": "Even success proves only this three-case sufficiency boundary, not full34, S2, complete Windows environment, host/pipe, release gate, history disposition or human acceptance. Failed34 remains immutable and unaccepted.",
+  "docs_impact": "none until evidence supports a current qualification-profile rule; no production behavior changed"
+}

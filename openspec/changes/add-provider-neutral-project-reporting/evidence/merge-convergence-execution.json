@@ -892,6 +892,7 @@
       "acceptance_credit": 0
     },
     "followup_hypothesis": {
+      "experiment_evidence": "powershell-pathext-sufficiency.json",
       "finding": "Installed PS5 does not classify either bound path as GUI. Runtime PATHEXT exists although the admitted input omits it; its value was not captured.",
       "public_reference": "https://github.com/PowerShell/PowerShell/blob/a9cd0454d4d8e47d158b36b913dd3b73638ed01c/src/System.Management.Automation/engine/AutomationEngine.cs",
       "reference_behavior": "Public engine startup sets missing PATHEXT to .CPL. A nonempty extension list without .EXE bypasses the NativeCommandProcessor missing-value fallback.",
