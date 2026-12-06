@@ -4,6 +4,7 @@ import importlib.util
 import sys
 from dataclasses import asdict
 from pathlib import Path
+from scripts.tests.lifecycle_simulation_support import no_native_process_io
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT / "scripts") not in sys.path:
@@ -105,7 +106,7 @@ def test_prepareStartupShouldRejectUnsafeServiceNameBeforeStoppingExistingServic
     assert lifecycle.read_state()["api"]["lifecycle_state"] == "ready"
 
 
-def test_startServiceShouldUseInjectedProcessStarterAndEmitReadyEvent(tmp_path):
+def test_startServiceShouldUseInjectedProcessStarterAndEmitReadyEvent(tmp_path, no_native_process_io):
     events = []
     operations = PlatformOperationSet(
         start_process=lambda *args, **kwargs: FakeProcess(12345),
@@ -113,6 +114,7 @@ def test_startServiceShouldUseInjectedProcessStarterAndEmitReadyEvent(tmp_path):
         process_matches_command=lambda pid, command: True,
         process_command_line=lambda pid: "python api.py",
         process_start_marker=lambda pid: "started:12345",
+        get_listening_process_ids=lambda host, port: (),
         http_status_ok=lambda url: True,
     )
     lifecycle = ServiceLifecycleEngine("project", tmp_path, state_directory=tmp_path / "state", platform_ops=operations, event_handler=events.append)
@@ -425,7 +427,7 @@ def test_shouldEmitAbortedEventWhenRestartStartFails(monkeypatch, tmp_path):
     ]
 
 
-def test_restartServicesShouldEmitAbortedEventWithPersistedProvenanceWhenStartFails(monkeypatch, tmp_path):
+def test_restartServicesShouldEmitAbortedEventWithPersistedProvenanceWhenStartFails(monkeypatch, tmp_path, no_native_process_io):
     events = []
     operations = PlatformOperationSet(
         is_port_available=lambda host, port: True,
@@ -434,6 +436,7 @@ def test_restartServicesShouldEmitAbortedEventWithPersistedProvenanceWhenStartFa
         process_matches_command=lambda pid, command: True,
         process_command_line=lambda pid: "python api.py",
         process_start_marker=lambda pid: "started:12345",
+        get_listening_process_ids=lambda host, port: (),
         terminate_process=lambda pid: None,
         wait_process_exit=lambda pid, timeout: True,
     )

@@ -92,6 +92,38 @@
     },
     "not_claimed": "Remaining17 incomplete simulations, real startup-abort, full scripts release acceptance, host qualification or production lifetime migration"
   },
+  "remaining_simulation_repair": {
+    "evidence_root": "D:\\AIGC\\m13-1206\\merge-fakeops17-v1",
+    "red": {
+      "junit": "red.xml",
+      "sha256": "f87b7c8f7f3f43cff3b366a7ac417be0dc21355e8532bc75fb1de4ecdda7ca1d",
+      "failures": 17,
+      "errors": 0,
+      "boundary_split": "8 listener-discovery leaks and9 retained-exit native-observer leaks; all refused before raw IO"
+    },
+    "green": {
+      "junit": "green.xml",
+      "sha256": "c9508f1a49d3dd401b5a753064f05e13213be2f1eddeef77533cf96bd1effbf5",
+      "passed": 17
+    },
+    "final": {
+      "junit": "final.xml",
+      "sha256": "08061d770bdc06947c1441d61c66f7d03bfbf1070688edbc223e6d3fb631eba0",
+      "passed": 30,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "network_attempts": 0,
+      "scope": "Exact17 repaired nodes plus CLI4 and retained-exit race9"
+    },
+    "semantics": "Inject listener models or an unknown exit observation only; retain existing simulated waits and identity changes. No invented exit0, business assertion deletion, real-native-to-fake conversion or production change.",
+    "independent_reviewer": "7d1b9170-e042-4ba1-9b40-6d21361d3f34",
+    "review_status": "PASS_WITH_FOLLOWUP_NO_BLOCKERS",
+    "classification": "Independent review permits all19 repaired simulations in a newly reviewed worker selection; real startup-abort and other intentional native holds remain excluded and required",
+    "assertion_check": "AST comparison of all72 test functions across6 modified test files preserves every original assert/raise",
+    "module_boundary_after_fetch": "PASS checked1486 with62 existing baseline violations; .tmp/merge-fakeops17-boundaries-20261206.json",
+    "release_limit": "Development proof only; failed worker partial assertions remain0accepted, no current whole-worker/native qualification"
+  },
   "native_budget": {
     "consumed_seconds": 22319.39270790013,
     "ceiling_seconds": 29116.454728200137,

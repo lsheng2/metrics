@@ -3,6 +3,7 @@ from __future__ import annotations
 import importlib
 import sys
 from pathlib import Path
+from scripts.tests.lifecycle_simulation_support import no_native_process_io, unknown_process_exit
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -14,7 +15,7 @@ from service_lifecycle_engine import PlatformOperationSet, ServiceLifecycleEngin
 controlled_stop_module = importlib.import_module("service_lifecycle_engine.controlled_stop")
 
 
-def test_stopServiceShouldFormatStopCommandWithPersistedIdentity(tmp_path):
+def test_stopServiceShouldFormatStopCommandWithPersistedIdentity(tmp_path, no_native_process_io):
     commands = []
     operations = PlatformOperationSet(
         process_exists=lambda pid: pid == 12345,
@@ -22,6 +23,7 @@ def test_stopServiceShouldFormatStopCommandWithPersistedIdentity(tmp_path):
         process_start_marker=lambda pid: "started:12345",
         run_command=lambda command, cwd: commands.append((command, cwd)),
         wait_process_exit=lambda pid, timeout: True,
+        observe_process_exit=unknown_process_exit,
     )
     lifecycle = ServiceLifecycleEngine("project", tmp_path, state_directory=tmp_path / "state", platform_ops=operations)
     lifecycle.write_state({

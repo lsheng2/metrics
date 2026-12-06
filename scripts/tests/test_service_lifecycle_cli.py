@@ -1,16 +1,13 @@
 from __future__ import annotations
 
 import argparse
-import ctypes
 import importlib.util
 import json
-import os
-import subprocess
 import sys
 from pathlib import Path
-from types import SimpleNamespace
 
 import pytest
+from scripts.tests.lifecycle_simulation_support import no_native_process_io
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT / "scripts") not in sys.path:
@@ -20,20 +17,7 @@ import service_lifecycle_engine_cli
 from service_lifecycle_engine import PlatformOperationSet, ServiceLifecycleEngine, ServiceSpec
 
 
-@pytest.fixture(autouse=True)
-def no_native_process_io(monkeypatch):
-    def forbidden(*args, **kwargs):
-        pytest.fail("Doctor simulation reached native process IO")
-
-    monkeypatch.setattr(subprocess, "run", forbidden)
-    monkeypatch.setattr(subprocess, "Popen", forbidden)
-    monkeypatch.setattr(os, "kill", forbidden)
-    monkeypatch.setattr(ctypes, "WinDLL", forbidden, raising=False)
-    monkeypatch.setattr(
-        ctypes, "windll",
-        SimpleNamespace(kernel32=SimpleNamespace(OpenProcess=forbidden)),
-        raising=False,
-    )
+pytestmark = pytest.mark.usefixtures("no_native_process_io")
 
 
 def test_doctor_resolves_relative_paths_from_workspace(monkeypatch, tmp_path, capsys):

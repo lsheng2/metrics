@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import sys
 from pathlib import Path
+from scripts.tests.lifecycle_simulation_support import no_native_process_io, unknown_process_exit
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT / "scripts") not in sys.path:
@@ -44,7 +45,7 @@ def test_conformance_shouldPersistOwnedListenerProvenanceForWrapperListenerSplit
     assert events[-1].provenance.listener_pid == 222
 
 
-def test_conformance_shouldNotTreatStaleRegisteredPidAsOwnedWhenCommandDiffers(tmp_path):
+def test_conformance_shouldNotTreatStaleRegisteredPidAsOwnedWhenCommandDiffers(tmp_path, no_native_process_io):
     stopped_pids = []
     operations = PlatformOperationSet(
         start_process=lambda *args, **kwargs: FakeProcess(222),
@@ -52,6 +53,7 @@ def test_conformance_shouldNotTreatStaleRegisteredPidAsOwnedWhenCommandDiffers(t
         process_matches_command=lambda pid, command: pid == 222,
         process_command_line=lambda pid: "python new-api.py",
         process_start_marker=lambda pid: f"started:{pid}",
+        get_listening_process_ids=lambda host, port: (),
         terminate_process=lambda pid: stopped_pids.append(pid),
         http_status_ok=lambda url: True,
     )
@@ -90,7 +92,7 @@ def test_conformance_shouldResolveEndpointGradeProvenanceForSoleReachableListene
     assert provenance.capability == ProvenanceCapability.ENDPOINT_GRADE
 
 
-def test_conformance_shouldUseInjectedStateStoreForSnapshotsAndLedgers(tmp_path):
+def test_conformance_shouldUseInjectedStateStoreForSnapshotsAndLedgers(tmp_path, no_native_process_io):
     store = InMemoryStateStore()
     operations = PlatformOperationSet(
         start_process=lambda *args, **kwargs: FakeProcess(111),
@@ -98,6 +100,7 @@ def test_conformance_shouldUseInjectedStateStoreForSnapshotsAndLedgers(tmp_path)
         process_matches_command=lambda pid, command: True,
         process_command_line=lambda pid: "python api.py",
         process_start_marker=lambda pid: "started:111",
+        get_listening_process_ids=lambda host, port: (),
         http_status_ok=lambda url: True,
     )
     lifecycle = ServiceLifecycleEngine("project", tmp_path, state_directory=tmp_path / "state", platform_ops=operations, state_store=store)
@@ -112,11 +115,12 @@ def test_conformance_shouldUseInjectedStateStoreForSnapshotsAndLedgers(tmp_path)
     assert "project:default:startup-ledger" in store.locked_keys
 
 
-def test_conformance_shouldKeepForceRequestSeparateFromKillEscalation(tmp_path):
+def test_conformance_shouldKeepForceRequestSeparateFromKillEscalation(tmp_path, no_native_process_io):
     operations = PlatformOperationSet(
         process_exists=lambda pid: True,
         terminate_process=lambda pid: None,
         wait_process_exit=lambda pid, timeout: True,
+        observe_process_exit=unknown_process_exit,
         get_listening_process_ids=lambda host, port: (777,),
         terminate_is_forceful=False,
     )

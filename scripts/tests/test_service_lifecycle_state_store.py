@@ -4,6 +4,7 @@ import json
 import multiprocessing
 import sys
 from pathlib import Path
+from scripts.tests.lifecycle_simulation_support import no_native_process_io
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT / "scripts") not in sys.path:
@@ -252,7 +253,7 @@ def test_engine_shouldNotDeleteFilesystemStateWhenCustomStoreIsInjected(tmp_path
     assert lifecycle.state_file.exists()
 
 
-def test_engine_shouldWriteJsonPrimitiveServiceStateToCustomStore(tmp_path):
+def test_engine_shouldWriteJsonPrimitiveServiceStateToCustomStore(tmp_path, no_native_process_io):
     store = JsonRoundTripStateStore()
     operations = PlatformOperationSet(
         start_process=lambda *args, **kwargs: FakeProcess(12345),
@@ -260,6 +261,7 @@ def test_engine_shouldWriteJsonPrimitiveServiceStateToCustomStore(tmp_path):
         process_matches_command=lambda pid, command: True,
         process_command_line=lambda pid: "python api.py",
         process_start_marker=lambda pid: "started:12345",
+        get_listening_process_ids=lambda host, port: (),
         http_status_ok=lambda url: True,
     )
     lifecycle = ServiceLifecycleEngine("project", tmp_path, state_directory=tmp_path / "state", state_store=store, platform_ops=operations)
@@ -273,7 +275,7 @@ def test_engine_shouldWriteJsonPrimitiveServiceStateToCustomStore(tmp_path):
     assert persisted_state["provenance"]["capability"] == "registered_process"
 
 
-def test_engine_shouldWritePrimitiveServiceStateToNonNormalizingCustomStore(tmp_path):
+def test_engine_shouldWritePrimitiveServiceStateToNonNormalizingCustomStore(tmp_path, no_native_process_io):
     store = InMemoryStateStore()
     operations = PlatformOperationSet(
         start_process=lambda *args, **kwargs: FakeProcess(12345),
@@ -281,6 +283,7 @@ def test_engine_shouldWritePrimitiveServiceStateToNonNormalizingCustomStore(tmp_
         process_matches_command=lambda pid, command: True,
         process_command_line=lambda pid: "python api.py",
         process_start_marker=lambda pid: "started:12345",
+        get_listening_process_ids=lambda host, port: (),
         http_status_ok=lambda url: True,
     )
     lifecycle = ServiceLifecycleEngine("project", tmp_path, state_directory=tmp_path / "state", state_store=store, platform_ops=operations)
@@ -304,12 +307,13 @@ def test_engine_shouldWritePrimitiveTerminationProvenanceToNonNormalizingCustomS
     assert termination_records[0]["provenance"]["capability"] == "registered_process"
 
 
-def test_engine_shouldReportListenerIdentityChangedInDiagnostics(tmp_path):
+def test_engine_shouldReportListenerIdentityChangedInDiagnostics(tmp_path, no_native_process_io):
     operations = PlatformOperationSet(
         process_exists=lambda pid: True,
         process_matches_command=lambda pid, command: True,
         http_status_ok=lambda url: True,
         http_probe=lambda url: {"body_sha256": "observed"},
+        get_listening_process_ids=lambda host, port: (12345,),
     )
     lifecycle = ServiceLifecycleEngine("project", tmp_path, state_directory=tmp_path / "state", platform_ops=operations)
     lifecycle.write_state({
