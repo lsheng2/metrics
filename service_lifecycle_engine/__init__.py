@@ -111,8 +111,10 @@ from ._control_session import ControlSession
 from ._owned_console import enable_console_interrupts
 from ._owner_policy_values import OwnerNamespace, RegisteredWorkloadPlan
 from ._hosted_owner import HostedServiceOwner
+from ._owner_wire_codec import OwnerFrameCodec, OwnerProtocolError
 
 __all__ = [
+    "OwnerFrameCodec", "OwnerProtocolError",
     "HostedServiceOwner", "OwnerNamespace", "RegisteredWorkloadPlan",
     "ControlReceipt", "ControlSession",
     "enable_console_interrupts",

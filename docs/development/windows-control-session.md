@@ -29,6 +29,14 @@ stop need their own qualification. There is no new owner command to run yet.
 The original `b1b60f7` receipts remain valid for that exact candidate, not for the
 updated package root or an unqualified hosted-owner deployment.
 
+### Pure Owner Wire Primitives
+
+`OwnerFrameCodec` frames raw bytes with a four-byte big-endian length and a
+65536-byte body limit. Partial reads retain the original absolute transport
+deadline; oversized input is rejected before body reads and premature EOF raises
+`OwnerProtocolError`. The supplied stream enforces deadlines and writes all bytes
+or raises. This primitive does not open a pipe, authenticate peers or start a host.
+
 ## Qualification Environment Boundaries
 
 A Python-only qualification environment is not automatically suitable for a

@@ -20,7 +20,6 @@ class Stream:
         self.writes.append((payload, deadline))
 
 
-@pytest.mark.xfail(reason="OWNER-WIRE-1 pending exact CP1")
 def test_partial_frames_preserve_body_and_original_deadline():
     from service_lifecycle_engine import OwnerFrameCodec
 
@@ -33,7 +32,6 @@ def test_partial_frames_preserve_body_and_original_deadline():
     assert stream.writes == [(b'\0\0\0\x0b{"ok":true}', 15.0)]
 
 
-@pytest.mark.xfail(reason="OWNER-WIRE-1 pending exact CP1")
 def test_oversized_prefix_refuses_before_reading_body():
     from service_lifecycle_engine import OwnerFrameCodec, OwnerProtocolError
 
@@ -44,7 +42,6 @@ def test_oversized_prefix_refuses_before_reading_body():
     assert stream.reads == [(4, 15.0)]
 
 
-@pytest.mark.xfail(reason="OWNER-WIRE-1 pending exact CP1")
 @pytest.mark.parametrize("fragments", [(b"\0\0",), (b"\0\0\0\x03", b"ab")])
 def test_truncated_frame_refuses_instead_of_returning_partial_bytes(fragments):
     from service_lifecycle_engine import OwnerFrameCodec, OwnerProtocolError
@@ -54,7 +51,6 @@ def test_truncated_frame_refuses_instead_of_returning_partial_bytes(fragments):
     assert caught.value.code == "frame_truncated"
 
 
-@pytest.mark.xfail(reason="OWNER-WIRE-1 pending exact CP1")
 def test_frame_limit_is_utf8_byte_length_and_rejects_oversized_output():
     from service_lifecycle_engine import OwnerFrameCodec, OwnerProtocolError
 
