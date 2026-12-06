@@ -348,8 +348,38 @@
       "stop": "First unexpected failure stops successors and gives zero packet acceptance; preserve raw evidence and actual fullCLI debit once",
       "limit": "No other54 holds, S2/archive, full Windows profile, host/native implementation, real services/data, merge/deletion/push or human acceptance"
     },
-    "native_dispatched": false,
-    "acceptance_credit": 0,
+    "native_dispatched": true,
+    "acceptance_credit": 30,
+    "result": {
+      "passed": 30,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "root_creation_pid": 35588,
+      "root_exit_code": 0,
+      "normal": true,
+      "scope": "complete-empty",
+      "scope_complete": true,
+      "emergency_cleanup": null,
+      "job_seconds": 72.29080129999784,
+      "full_cli_seconds": 311.8679308,
+      "consumed_seconds": 26169.233313600136,
+      "network_attempts": 0,
+      "source_pyc_count": 0,
+      "source_literal_systemdrive_absent": true,
+      "sha256": {
+        "full-cli-debit.json": "60c9e232aa2d7d131a2dacfacc4db845db2a3b579695d6813ba34d3184cbe7b3",
+        "run-once/job.json": "fd3660a8862656c93062f264e16de45a20e60b3861e5b01f9a8abbe6c1842d13",
+        "run-once/junit.xml": "1fcd8577fb735f5384631d35ceb12ac3fb38b6d4e4e89d341a8ec4f1edcdc347",
+        "run-once/result.json": "a64fdee77e4570339240e3c133aed330286bd52c4a1bdd9aeed56091f958e15b"
+      },
+      "independent_signoff": {
+        "reviewer": "38718939-4ee1-4606-82fd-31211b0a06d3",
+        "turn": 28,
+        "verdict": "BOUNDED_ORIGINAL_THIRTY_ACCEPTED",
+        "limit": "No failed31 partial credit or remaining54/host/native/release acceptance"
+      }
+    },
     "limit": "Exact failed31 minus accepted1, same qualified guarded actor and startup PATHEXT. First failure gives zero packet credit; no other54 holds, archive, host/native, release or human acceptance."
   },
   "limit": "Even success proves only this three-case sufficiency boundary, not full34, S2, complete Windows environment, host/pipe, release gate, history disposition or human acceptance. Failed34 remains immutable and unaccepted.",
