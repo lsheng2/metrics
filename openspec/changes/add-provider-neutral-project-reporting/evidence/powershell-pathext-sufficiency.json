@@ -219,6 +219,58 @@
     },
     "limit": "Pure replay guards do not replace the separately reviewed real multiprocessing lock witness"
   },
+  "spawn_witness_packet": {
+    "root": "D:\\AIGC\\m13-1206\\f17-release-spawn-witness-v1",
+    "source_commit": "13eb5d0dbd4b655ffe3be1875559491fe2507497",
+    "nodes": 1,
+    "source_files": 2487,
+    "bindings": 67173,
+    "packet_sha256": "cebbd88645bcda031fa7fe9894b87068ab9c36eefdcafb1db4b88ef8b78596ef",
+    "inactive_approval_sha256": "93eece836a9c2c664dc60b1ade9ddd2125300c883339d3ca0ddc82bd02ea7803",
+    "planned_active_approval_sha256": "1f910cd71965aee70d0f36a430a7bd6da97c6daeac8b8be63756ccfc651d7689",
+    "issuer_review": {
+      "reviewer": "38718939-4ee1-4606-82fd-31211b0a06d3",
+      "turn": 23,
+      "verdict": "INACTIVE_ISSUANCE_READY",
+      "scripts": ".tmp\\release-spawn-witness-20261206",
+      "sha256": {
+        "selection.py": "c1725ede18246c7afa34743a49b2fc83c97cc8de45653201d2fe82f8e94ca092",
+        "run_packet.py": "903da54b9376961796c7bc5e34db7be0d2a3c0db06ff3c1d062443d880631e12",
+        "prepare_packet.py": "7ca586f99f3a95a5bdd2d9aef215d7aeba4091959885d57b344ce895b47919bc",
+        "dispatch_packet.ps1": "db87fe8f6b8cc944657ba9819af96f4b6228eb9e486fca12a130e6bbb0c7cf35",
+        "derive_spawn_witness_packet.py": "95138538e6a0abd20b1556266f4fb3a318d085bca765d6775a5a30cbf72e96bd"
+      }
+    },
+    "precheck": {
+      "static_verified": true,
+      "seconds": 131.5194397,
+      "post_source_files": 2487,
+      "source_pyc_count": 0,
+      "prior_seconds": 25611.187901500136,
+      "ceiling_seconds": 29116.454728200137,
+      "required_with_full_job_cleanup_reserve_seconds": 916.5194397,
+      "available_seconds": 3505.266826700001,
+      "native_dispatched": false
+    },
+    "dispatch_readiness": {
+      "reviewer": "38718939-4ee1-4606-82fd-31211b0a06d3",
+      "turn": 24,
+      "verdict": "DISPATCH_READY_AFTER_EXACT_BOOLEAN_ACTIVATION",
+      "approval_input_mismatches": 0,
+      "original_oracle_bytes_unchanged": true,
+      "active_hash_independently_matched": true
+    },
+    "authorization": {
+      "basis": "Existing OWN.CONTINUE/RELEASE.BUDGET2, reviewed actor repair and exact one-node independent readiness",
+      "decision": "One600s worker Job for the original multiprocessing lock node only,5s cleanup/180s reserve, new frozen guarded actor and startup PATHEXT",
+      "activation": "After committed record and exact rehash, change only approved:false to true preserving11CRLF and require planned1f910cd7 active hash",
+      "stop": "First unexpected failure stops successors; preserve failed31 and all actual fullCLI debits; never resume a consumed packet",
+      "limit": "No remaining30 or other54 holds, host/native implementation, service/data operation, merge/deletion/push or human acceptance"
+    },
+    "native_dispatched": false,
+    "acceptance_credit": 0,
+    "limit": "Only the unchanged original multiprocessing lock node, with the new frozen tracked actor. Actual failed31 predecessor retained; no partial credit, remaining30 or other54 qualification."
+  },
   "limit": "Even success proves only this three-case sufficiency boundary, not full34, S2, complete Windows environment, host/pipe, release gate, history disposition or human acceptance. Failed34 remains immutable and unaccepted.",
   "docs_impact": "operations: windows-control-session.md distinguishes Python-only from shell-enabled qualification environments; no production behavior changed"
 }
