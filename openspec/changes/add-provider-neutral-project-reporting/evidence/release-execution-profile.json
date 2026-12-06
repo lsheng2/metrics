@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "SCALE_REPAIR_PASSED_UNRUN924_STOPPED_AT_OUTER_DEADLINE",
+  "status": "SUMMARY114_PASSED_REMAINING_SHARDS_OPEN",
   "authority": "Owner2026-12-05T23:23 unattended technical continuation; coordinator declares bounded execution supplement, not personal acceptance",
   "catalog": {
     "source": "release-collection-preflight.json",
@@ -531,6 +531,59 @@
       "mode": "Strict static PowerShell/source reads only",
       "blocking_findings": 0,
       "verdict": "READY only for114; partition, clean closed source, timeout predecessor, unchanged budget and diagnostic-only event hook verified"
+    },
+    "final_signoff": {
+      "agent_id": "624e6082-cb01-4e42-8490-4004917e4ae9",
+      "blocking_findings": 0,
+      "verdict": "Actual114-case JUnit and normal Job hashes verified;409 event lines have no acceptance credit"
+    },
+    "native_dispatched": true,
+    "result": {
+      "testcase_passed": 114,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "root_creation_pid": 3356,
+      "root_exit_code": 0,
+      "normal": true,
+      "scope": "complete-empty",
+      "emergency_cleanup": null,
+      "network_attempts": 0,
+      "job_seconds": 1953.2269211999956,
+      "full_cli_seconds": 2080.8726978,
+      "consumed_seconds": 16433.633679700135,
+      "source_pyc_count": 0,
+      "sha256": {
+        "full-cli-debit.json": "92aaea9d95b1f5bd405b24000a892d2512e2f2f01d2f9e8060e99c98553bcd8c",
+        "run-once/job.json": "4bd3a5d949315efcb5a16abb8d1a961bd9097c363e55594623960f7cef69d8c9",
+        "run-once/junit.xml": "5933821a14fcbb707919f4cb29f6968069bd5dd559bd39575225d13222734dbd",
+        "run-once/test-events.jsonl": "ed5802efa0421c6e513ff3488fe0ba0dfef23b1ce4e5d94fe39d70eeef717543",
+        "run-once/result.json": "7cffe0e7f27acf7f68883878d769fb430db574cd810268e960430c48afe33387"
+      },
+      "limit": "Acceptance uses actual114-case JUnit and normal Job, not progress events; no full PM/Release Gate claim"
+    }
+  },
+  "pm_other_shard": {
+    "root": "D:\\AIGC\\m13-1205\\f17-release-pm-other-v1",
+    "source_commit": "b38bc9372758378f6569a0c24f709b7865c3a998",
+    "packet_sha256": "b5f1473e5ae885d83b6951b1366ba17f51694ee8b008aa01bff24fadf8c2d372",
+    "inactive_approval_sha256": "7c44d62d73f8dc0f60feff2dc404f6b6574682cd3df104681e5081e4f209ab88",
+    "expected_boolean_only_active_sha256": "2df201d5c7be98d8de6aae4d0100ba41e4645e1ddf9ecf91d380cabdadc16f21",
+    "nodes": 386,
+    "bindings": 19769,
+    "source_files": 2461,
+    "partition": "Exact complement of summary102/sourceguards12/report424 in the original924; includes the lock-child guard, not CLI/fullstack/scale",
+    "source_policy": "NEW current committed copy; closed readonly input checks; same executed actor/diagnostic journal",
+    "prior_seconds": 16433.633679700135,
+    "ceiling_seconds": 20116.454728200137,
+    "job_seconds": 2700,
+    "cleanup_seconds": 5,
+    "coordinator_check_only": "Exact inactive hash: exit0/386, source verified before import, postcheck0pyc",
+    "exact_review": {
+      "agent_id": "624e6082-cb01-4e42-8490-4004917e4ae9",
+      "mode": "Strict static PowerShell/source reads only",
+      "blocking_findings": 0,
+      "verdict": "READY only for386; closed2461-file source, disjoint selection, normal predecessor, approval inputs and complete budget verified"
     },
     "native_dispatched": false
   },
