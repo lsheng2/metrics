@@ -124,6 +124,51 @@
     "module_boundary_after_fetch": "PASS checked1486 with62 existing baseline violations; .tmp/merge-fakeops17-boundaries-20261206.json",
     "release_limit": "Development proof only; failed worker partial assertions remain0accepted, no current whole-worker/native qualification"
   },
+  "worker_v2_issuance": {
+    "source_commit": "cb4171a3b328b6d2f88db514de98ede4c91338b2",
+    "root": "D:\\AIGC\\m13-1206\\f17-release-scripts-worker-v2",
+    "selection": "Old1044 minus the one real startup-abort; all19 repaired simulations included,88 other required nodes held and unaccepted",
+    "nodes": 1043,
+    "source_files": 2477,
+    "bindings": 42201,
+    "packet_sha256": "896401320bf20cfc4ce4e52379c966ff91d8763ce367a946158a02f3c950a551",
+    "inactive_approval_sha256": "d415306b691462147465424b0256559451e6373f27609f552d48f419c93351e8",
+    "expected_boolean_only_active_sha256": "fe037b323b57008f5ec8a4a985f37fa9ebaacd8482b1e71ac58c9b543d5f37ed",
+    "issuance_review": "7d1b9170 READY_FOR_INACTIVE_ISSUANCE; exact4 draft hashes rechecked before issuance",
+    "authenticated_check_only": {
+      "passed": true,
+      "elapsed_seconds": 102.8371587,
+      "source_pyc_count": 0,
+      "full_source_postcheck_files": 2477,
+      "run_once_exists": false,
+      "approval_unchanged": true
+    },
+    "activation_hash_note": "First LF-reserialization assertion differed from original11 CRLFs; no bytes changed. Byte-only false->true replacement preserves original formatting and every other field.",
+    "dispatch_review": "7d1b9170 READY_FOR_ONE_BOUNDED_DISPATCH: exact packet/approval/active hashes, source closure and5approval inputs checked; no known unsafe selected nodes from prior hold list",
+    "native_dispatched": false,
+    "limits": "Fresh qualification only after exact independent dispatch readiness and actual budget admission; old failed407 partial cases confer no acceptance"
+  },
+  "main_runtime_refresh": {
+    "request_message": "msg_95c1f63c8e7f",
+    "reply_message": "msg_425eb6d145e3",
+    "reply_scope": "Main agent owns no writer/edit/test/runtime action and will remain quiescent; no writer transfer",
+    "scoped_orca_ports": "No associated main-workspace listeners reported at the read-only probe",
+    "remaining_unknown": "Protected8017 current liveness/cwd/reloader and other background consumers are not certified absent by the agent or scoped empty port result",
+    "runtime_neutral_merge_proved": false
+  },
+  "host_input_review_correction": {
+    "reviewer": "bc07617d-087b-4a99-bd35-7be1d0bddb9c",
+    "original_claim": "An original host-observation rootexit3/emergency-empty Job existed and PM report424 remained blocked",
+    "corrected_fact": "Only instrument_collector.py, observation_contract.py and pure XMLs exist; no builder/issuer/driver or executed host-observation diagnostic receipt exists. PM REPORT424/HISTORY172 are already accepted in their recorded scope.",
+    "future_oracle_only": "A future diagnostic must prove rootexit3/refusal and emergency-empty cleanup while qualification_passed staysfalse; never promote it to production qualification",
+    "next_smallest_producer": "New private candidate builder with unchanged direct-I entry, only copied collector instrumentation, offline3.13.10 caches and original closed-source guard; no duplicate wrapper APIs or production validator changes"
+  },
+  "h1_owner_request": {
+    "scope": "80192 desktop Copilot association and retained original8/PID29684/parent-chain uncertainty; separate from technical acceptance",
+    "response": "User unavailable and will review later",
+    "inferred_disposition": false,
+    "technical_execution_may_continue": true
+  },
   "native_budget": {
     "consumed_seconds": 22319.39270790013,
     "ceiling_seconds": 29116.454728200137,
