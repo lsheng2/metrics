@@ -449,6 +449,36 @@
     "next_scope": "New installer38 only (37 originals+1guard);634 other originals remain separate/unaccepted",
     "limit": "No actual install, new native dispatch, failed671 retry or partial509 acceptance"
   },
+  "installer_model_packet": {
+    "source_commit": "6b493144c9beffae60c1134b5fdf9c28ea3b94ca",
+    "root": "D:\\AIGC\\m13-1206\\f17-release-installer-model-v1",
+    "nodes": 38,
+    "reviewer": "de36a387-6c5d-4517-bac0-c6e3fca94ad9",
+    "issuance_review": "READY_FOR_INACTIVE_ISSUANCE, no blockers",
+    "issuance_authorization": "Coordinator under owner16:47 authorizes NEW readonly input copy and inactive packet only after reviewed4-tool rehash; no dispatch before issued-byte review",
+    "issued": {
+      "source_files": 2480,
+      "bindings": 52181,
+      "packet_sha256": "2a2351aa49531cc937e9c6f01e2cce54589a1a4be0f7bba66b2d224be82a3f59",
+      "inactive_approval_sha256": "419a4de84e0f0d74d37230d05ed63dea29543b57498d594c8227c4fa33e5c53b",
+      "expected_boolean_only_active_sha256": "0b921651720f7348d0ce93a4da7efbb4de5ef8d14962fcba48c04c9f2b0be4b9",
+      "check_only_seconds": 154.5092166,
+      "full_source_postcheck_files": 2480,
+      "source_pyc_count": 0,
+      "attempt_absent": true
+    },
+    "dispatch_review": "de36a387 READY_FOR_ONE_BOUNDED_DISPATCH; exact bytes/38selection/2480source/attempt absence/failed671 financial predecessor checked",
+    "dispatch_authorization": "Coordinator under owner16:47 authorizes one installer38 attempt after rehash and boolean-only activation preserving11CRLF. Full600+5+180 plus measured154.5092166 preflight fits5309.5953315 balance. Actual fullCLI once, first failure stops; no real install/634/88holds authority.",
+    "draft_hashes": {
+      "selection.py": "ca39b9cf7903732b6233edc515982a2f754798b14f748c568d0279f0c7c207f7",
+      "prepare_packet.py": "503e4235929a6222a51551f10bd2352960a6f2668f0501442171963f4c06d12e",
+      "run_packet.py": "429c86dcfd22bdf1fa59fc0345ea02856980ef1e0d1fcad5e4efd0080162d1c6",
+      "dispatch_packet.ps1": "9f167ac507945526ad8c6e42599c11b8668c72095cb21e2cbfa9909aa216ae10"
+    },
+    "predecessor": "FAILED671 exact packet/debit/job, actual23806.859396700132 and complete-empty emergency cleanup; no partial509 acceptance",
+    "limit": "37original validation-only installer cases+1 linked-controller guard;634other originals/88required holds and real installation remain outside",
+    "native_dispatched": false
+  },
   "native_budget": {
     "consumed_seconds": 23806.859396700132,
     "ceiling_seconds": 29116.454728200137,
