@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "SCRIPTS_V2_FAILED_READONLY_COPY_AND_CHILD_BYTECODE_REPAIR",
+  "status": "SCRIPTS_V2_FAILED_V3_SOURCE_CLEAN_INACTIVE",
   "authority": "Owner2026-12-05T23:23 unattended technical continuation; coordinator declares bounded execution supplement, not personal acceptance",
   "catalog": {
     "source": "release-collection-preflight.json",
@@ -847,6 +847,33 @@
       },
       "limit": "Failed contaminated v2 retained verbatim, no cache cleanup or acceptance carry; later dispatch stopped"
     }
+  },
+  "scripts_source_clean_shard": {
+    "root": "D:\\AIGC\\m13-1205\\f17-release-scripts-v3",
+    "source_commit": "a97b6210b1d77cfb84410f8a6cc0dd6fa08f33e7",
+    "packet_sha256": "8f459e15838919e24e88d63be195bb9af23b47caf68a56631115c1bc9654661a",
+    "inactive_approval_sha256": "0937fbe928ad3659a42e80618ede27f012dd21b01056d9cf03bb740a133756f9",
+    "expected_boolean_only_active_sha256": "587b27fb31705afc56eac01da84b3b98c320abb8f0cac49b353966da414b9b8f",
+    "nodes": 1157,
+    "bindings": 32158,
+    "source_files": 2463,
+    "prior_seconds": 20595.887293700132,
+    "ceiling_seconds": 29116.454728200137,
+    "job_seconds": 600,
+    "cleanup_seconds": 5,
+    "completion_reserve_seconds": 180,
+    "selection": "Same1154 original scripts plus3 actual source-isolation guards;0 prior acceptance carry",
+    "predecessor_policy": "Require v2 FAILED root49996/exit1/null normal scope/verdict and complete-empty emergency cleanup with exact failed debit",
+    "old_source_policy": "Old v2 remains contaminated; bind both extra caches and independent audit as historical evidence, never import, clean or call that source closed",
+    "new_source_policy": "Fresh committed2463-file source, readonly/closed before imports and after tests; original actor and Job/controller",
+    "coordinator_check_only": "Exact inactive approval: exit0/1157/pre-import closed source/new0pyc; oldv2 retains2pycs",
+    "exact_review": {
+      "agent_id": "7d1b9170-e042-4ba1-9b40-6d21361d3f34",
+      "mode": "Strict static PowerShell/source reads only",
+      "blocking_findings": 0,
+      "verdict": "READY only for fresh1157; corrected producer/callers, source closure, exact selection, unchanged actor/authentication and retained failed v2 evidence verified"
+    },
+    "native_dispatched": false
   },
   "pending_static_eligibility": {
     "sle_native_carry": {
