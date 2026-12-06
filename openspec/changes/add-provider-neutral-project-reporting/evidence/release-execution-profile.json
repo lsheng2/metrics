@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "SCRIPTS_IO106_PASSED_WORKER1044_INACTIVE",
+  "status": "IO106_PASSED_WORKER1044_FAILED_NATIVE_MISCLASSIFICATION",
   "authority": "Owner2026-12-05T23:23 unattended technical continuation; coordinator declares bounded execution supplement, not personal acceptance",
   "catalog": {
     "source": "release-collection-preflight.json",
@@ -981,7 +981,34 @@
       "blocking_findings": 0,
       "verdict": "READY only for1044; exact disjoint selection/87 holds absent, closed new source, normal IO predecessor, retained old failure data and full budget verified"
     },
-    "native_dispatched": false
+    "native_dispatched": true,
+    "result": {
+      "testcase_passed_observed": 407,
+      "testcase_failed": 1,
+      "not_run": 636,
+      "accepted_cases": 0,
+      "root_creation_pid": 35304,
+      "root_exit_code": 1,
+      "normal": null,
+      "scope": null,
+      "emergency_cleanup": "requested/complete-empty/cleanup_complete=true/errors=[]",
+      "network_attempts": 0,
+      "source_pyc_count": 0,
+      "job_seconds": 169.95777760000783,
+      "full_cli_seconds": 354.3407881,
+      "consumed_seconds": 21496.79315270013,
+      "failed_node": "scripts/tests/test_service_lifecycle_process.py::test_start_service_emits_aborted_event_when_process_exits_before_readiness",
+      "actual_boundary": "Real ServiceLifecycleEngine with default PlatformOperationSet, real child command raise SystemExit(3), ephemeral-port helper and native provenance; earlier fake/injected classification was incorrect",
+      "error": "FileNotFoundError WinError2 while native provenance requests PowerShell command-line lookup; target exit/ABORTED oracle was not reached",
+      "safety_boundary": "Do not add ambient PowerShell PATH or replace the intended real test with a fake to green the worker. Quarantine as a required native lane; legacy PID-tree control paths need separate ownership review before execution.",
+      "sha256": {
+        "full-cli-debit.json": "ad12d0c80ea6c200c71c91631cbc2640eda83bf486179ad87f18916ec7bb7044",
+        "run-once/job.json": "9566fda214cfafde1aff6c9f2b246370925b24027e470057cffa83b7ea562e6d",
+        "run-once/junit.xml": "a8333a078ff524096007f84909446928faa2469ba8c7b0923e814871b5afa21b",
+        "run-once/result.json": "e50162a7415cb6c8ceeea5cbac814fd1e91e6669de0ce5e17ab9ab3073e55672"
+      },
+      "limit": "Original Job failure preserved;407partial observations earn0acceptance. No next scripts-worker dispatch until high-level native defaults are accounted for."
+    }
   },
   "pending_static_eligibility": {
     "sle_native_carry": {
@@ -1020,7 +1047,8 @@
         "reviewer": "7d1b9170-e042-4ba1-9b40-6d21361d3f34",
         "mode": "Static actual-call/monkeypatch reachability; no execution",
         "next_proposed_boundary": "Original reconciliation51+retirement49 plus6 supplemental isolation guards =106; exact packet readiness still required",
-        "remaining_original": "1054 original nodes outside this boundary; proposed1044 further worker candidates plus10 additional child/native holds, no automatic admission",
+        "remaining_original": "1054 original nodes outside IO; the previous1044 candidate proposal failed and requires corrected high-level native reachability accounting before reissue",
+        "classification_correction": "One of the proposed1044 is the real startup-abort process test, not a fake. Arithmetic remainder is1043 candidates+11 newer boundary holds, in addition to77 old holds; none of those candidates is newly admitted.",
         "additional_child_holds": "compute_done realpytest1; Grafana renderCLI1; two CP1252-encoding auditCLIs2; host-conformance pre-native CLI1",
         "additional_native_holds": "Four platform_ops actual process lifecycle tests plus1 multiprocessing filesystem-lock test",
         "encoding_constraint": "-I ignores PYTHONIOENCODING; do not blindly add-I and claim the original controlled-encoding oracle was preserved",
