@@ -89,7 +89,7 @@ def make_host(tmp_path):
         transport=transport,
         current_user_sid="S-1-5-21-1-2-3-1001",
         server_instance_id="synthetic-server-instance",
-        epoch_secret=base64.urlsafe_b64encode(b"synthetic-owner-host-secret-00001").decode("ascii"),
+        epoch_secret=base64.urlsafe_b64encode(b"synthetic-owner-host-secret-0001").decode("ascii"),
         clock=lambda: 10.0,
     )
     return host, owner, transport

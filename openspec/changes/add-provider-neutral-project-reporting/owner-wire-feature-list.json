@@ -1,0 +1,117 @@
+{
+  "change": "add-provider-neutral-project-reporting",
+  "features": [
+    {
+      "id": "OWNER-WIRE-1",
+      "behavior": "Pure stream framing preserves bytes and absolute deadlines, rejects oversized input before body read, and rejects truncated or oversized frames.",
+      "spec": "openspec/changes/add-provider-neutral-project-reporting/specs/hosted-service-owner-wire/spec.md",
+      "scenario": "Bound framed bytes without renewing transport deadlines",
+      "acceptance_tests": [
+        "service_lifecycle_engine/tests/test_owner_wire_codec_proposal.py::test_partial_frames_preserve_body_and_original_deadline",
+        "service_lifecycle_engine/tests/test_owner_wire_codec_proposal.py::test_oversized_prefix_refuses_before_reading_body",
+        "service_lifecycle_engine/tests/test_owner_wire_codec_proposal.py::test_truncated_frame_refuses_instead_of_returning_partial_bytes[fragments0]",
+        "service_lifecycle_engine/tests/test_owner_wire_codec_proposal.py::test_truncated_frame_refuses_instead_of_returning_partial_bytes[fragments1]",
+        "service_lifecycle_engine/tests/test_owner_wire_codec_proposal.py::test_frame_limit_is_utf8_byte_length_and_rejects_oversized_output"
+      ]
+    },
+    {
+      "id": "OWNER-WIRE-2",
+      "behavior": "Protocol JSON has a unique canonical UTF-8 object representation and rejects duplicate keys, nonfinite values, malformed UTF-8 and noncanonical input.",
+      "spec": "openspec/changes/add-provider-neutral-project-reporting/specs/hosted-service-owner-wire/spec.md",
+      "scenario": "Reject ambiguous protocol JSON before dispatch",
+      "acceptance_tests": [
+        "service_lifecycle_engine/tests/test_owner_wire_codec_proposal.py::test_owner_json_uses_one_canonical_utf8_representation",
+        "service_lifecycle_engine/tests/test_owner_wire_codec_proposal.py::test_ambiguous_or_noncanonical_json_is_rejected[duplicate]",
+        "service_lifecycle_engine/tests/test_owner_wire_codec_proposal.py::test_ambiguous_or_noncanonical_json_is_rejected[nested-duplicate]",
+        "service_lifecycle_engine/tests/test_owner_wire_codec_proposal.py::test_ambiguous_or_noncanonical_json_is_rejected[nan]",
+        "service_lifecycle_engine/tests/test_owner_wire_codec_proposal.py::test_ambiguous_or_noncanonical_json_is_rejected[infinity]",
+        "service_lifecycle_engine/tests/test_owner_wire_codec_proposal.py::test_ambiguous_or_noncanonical_json_is_rejected[noncanonical]",
+        "service_lifecycle_engine/tests/test_owner_wire_codec_proposal.py::test_ambiguous_or_noncanonical_json_is_rejected[array]",
+        "service_lifecycle_engine/tests/test_owner_wire_codec_proposal.py::test_ambiguous_or_noncanonical_json_is_rejected[utf8]"
+      ]
+    },
+    {
+      "id": "OWNER-WIRE-3",
+      "behavior": "Sequence offers observe existing policy without reservation or blocking on active dispatch.",
+      "spec": "openspec/changes/add-provider-neutral-project-reporting/specs/hosted-service-owner-wire/spec.md",
+      "scenario": "Observe the next sequence without reserving or waiting",
+      "acceptance_tests": [
+        "service_lifecycle_engine/tests/test_owner_offer_proposal.py::test_offer_does_not_reserve_sequence_or_replace_replay_authority",
+        "service_lifecycle_engine/tests/test_owner_offer_proposal.py::test_offer_refuses_contention_without_waiting_for_dispatch",
+        "service_lifecycle_engine/tests/test_owner_offer_proposal.py::test_offer_does_not_read_clock_or_registered_plan_fields"
+      ]
+    },
+    {
+      "id": "OWNER-WIRE-4",
+      "behavior": "The authenticated client persists exact request bytes before send and propagates persistence failure unchanged.",
+      "spec": "openspec/changes/add-provider-neutral-project-reporting/specs/hosted-service-owner-wire/spec.md",
+      "scenario": "Persist before attempting request delivery",
+      "acceptance_tests": [
+        "service_lifecycle_engine/tests/test_owner_client_proposal.py::test_authenticated_client_persists_exact_request_before_send[3]",
+        "service_lifecycle_engine/tests/test_owner_client_proposal.py::test_authenticated_client_persists_exact_request_before_send[17]",
+        "service_lifecycle_engine/tests/test_owner_client_proposal.py::test_persistence_failure_propagates_unchanged_without_request_send"
+      ]
+    },
+    {
+      "id": "OWNER-WIRE-5",
+      "behavior": "Client authentication rejects changed server fields and signatures for another nonce, pipe, principal or namespace.",
+      "spec": "openspec/changes/add-provider-neutral-project-reporting/specs/hosted-service-owner-wire/spec.md",
+      "scenario": "Authenticate the complete server hello context",
+      "acceptance_tests": [
+        "service_lifecycle_engine/tests/test_owner_client_proposal.py::test_each_connection_uses_a_fresh_32_byte_nonce",
+        "service_lifecycle_engine/tests/test_owner_client_proposal.py::test_tampered_server_hello_cannot_authorize_persistence_or_send[sequence]",
+        "service_lifecycle_engine/tests/test_owner_client_proposal.py::test_tampered_server_hello_cannot_authorize_persistence_or_send[clock]",
+        "service_lifecycle_engine/tests/test_owner_client_proposal.py::test_tampered_server_hello_cannot_authorize_persistence_or_send[limit]",
+        "service_lifecycle_engine/tests/test_owner_client_proposal.py::test_tampered_server_hello_cannot_authorize_persistence_or_send[instance]",
+        "service_lifecycle_engine/tests/test_owner_client_proposal.py::test_valid_signature_for_another_context_is_not_server_authentication[nonce]",
+        "service_lifecycle_engine/tests/test_owner_client_proposal.py::test_valid_signature_for_another_context_is_not_server_authentication[pipe]",
+        "service_lifecycle_engine/tests/test_owner_client_proposal.py::test_valid_signature_for_another_context_is_not_server_authentication[sid]",
+        "service_lifecycle_engine/tests/test_owner_client_proposal.py::test_valid_signature_for_another_context_is_not_server_authentication[namespace]"
+      ]
+    },
+    {
+      "id": "OWNER-WIRE-6",
+      "behavior": "After a request write attempt, transport or reply authentication failure retains exact saved bytes as unknown without automatic retry.",
+      "spec": "openspec/changes/add-provider-neutral-project-reporting/specs/hosted-service-owner-wire/spec.md",
+      "scenario": "Preserve uncertainty after request send begins",
+      "acceptance_tests": [
+        "service_lifecycle_engine/tests/test_owner_client_proposal.py::test_post_send_loss_remains_unknown_without_retry[send]",
+        "service_lifecycle_engine/tests/test_owner_client_proposal.py::test_post_send_loss_remains_unknown_without_retry[timeout]",
+        "service_lifecycle_engine/tests/test_owner_client_proposal.py::test_post_send_loss_remains_unknown_without_retry[reply]",
+        "service_lifecycle_engine/tests/test_owner_client_proposal.py::test_post_send_loss_remains_unknown_without_retry[digest]",
+        "service_lifecycle_engine/tests/test_owner_client_proposal.py::test_reply_signed_for_another_handshake_cannot_resolve_unknown[nonce]",
+        "service_lifecycle_engine/tests/test_owner_client_proposal.py::test_reply_signed_for_another_handshake_cannot_resolve_unknown[hello]"
+      ]
+    },
+    {
+      "id": "OWNER-WIRE-7",
+      "behavior": "Replay sends exact saved request bytes despite changed sequence offers and expired original deadlines.",
+      "spec": "openspec/changes/add-provider-neutral-project-reporting/specs/hosted-service-owner-wire/spec.md",
+      "scenario": "Replay the original request without reconstruction",
+      "acceptance_tests": [
+        "service_lifecycle_engine/tests/test_owner_client_proposal.py::test_replay_preserves_old_sequence_and_deadline_despite_new_offer"
+      ]
+    },
+    {
+      "id": "OWNER-WIRE-8",
+      "behavior": "The host closes wrong-principal, remote and malformed pre-handshake connections without dispatch or fabricated signed replies.",
+      "spec": "openspec/changes/add-provider-neutral-project-reporting/specs/hosted-service-owner-wire/spec.md",
+      "scenario": "Reject unauthenticated peers before policy access",
+      "acceptance_tests": [
+        "service_lifecycle_engine/tests/test_owner_server_proposal.py::test_pre_handshake_refusal_closes_connection_without_signed_reply[peer]",
+        "service_lifecycle_engine/tests/test_owner_server_proposal.py::test_pre_handshake_refusal_closes_connection_without_signed_reply[remote]",
+        "service_lifecycle_engine/tests/test_owner_server_proposal.py::test_pre_handshake_refusal_closes_connection_without_signed_reply[malformed]"
+      ]
+    },
+    {
+      "id": "OWNER-WIRE-9",
+      "behavior": "Host dispatch and replay preserve policy receipts, authenticate exact replies, and distinguish dispatch from reply delivery.",
+      "spec": "openspec/changes/add-provider-neutral-project-reporting/specs/hosted-service-owner-wire/spec.md",
+      "scenario": "Keep owner policy authoritative when replies are lost",
+      "acceptance_tests": [
+        "service_lifecycle_engine/tests/test_owner_server_proposal.py::test_host_forwards_replay_to_policy_and_authenticates_exact_receipt",
+        "service_lifecycle_engine/tests/test_owner_server_proposal.py::test_lost_server_reply_does_not_claim_no_dispatch_or_undo_receipt"
+      ]
+    }
+  ]
+}

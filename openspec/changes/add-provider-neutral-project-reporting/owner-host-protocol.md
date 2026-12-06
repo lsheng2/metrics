@@ -92,7 +92,7 @@ or stop-accepting. Only successful retirement permits endpoint release.
 Native release-error handling and startup-retirement retry still require dedicated
 oracles before the complete host contract can be approved.
 
-## Authentication And Client Direction, Not Yet Frozen
+## Authentication And Client Proposal, Not Yet Frozen
 
 The planned transport is Windows-local named pipes only, for the current user SID.
 The endpoint is stable for a canonical workspace/instance/SID namespace, derived
@@ -111,10 +111,12 @@ The HMAC is domain-separated with
 `service_lifecycle_engine.owner_host.server_hello.v1`. Its canonical payload includes
 the complete client hello/nonce, complete server hello, endpoint, namespace, epoch,
 SID, server instance and frame limit. Signing ambiguous concatenated strings or
-omitting sequence, clock or operation-limit fields is not acceptable.
+omitting sequence or clock is not acceptable. Operation limits are not handshake
+fields: only existing policy dispatch decides request-specific limits and plans.
 
-The planned owner read-only offer exposes the existing high-water plus one and
-registered operation limit under the existing lock; it reserves no sequence.
+The planned owner read-only offer exposes only the existing high-water plus one.
+It uses nonblocking acquisition of the existing lock and reserves no sequence;
+contention returns owner-busy rather than waiting for a blocking dispatch.
 The host must not maintain another high-water, receipt cache or task journal.
 Concurrent offers can race; a conflict must not cause automatic renumbering.
 
@@ -125,9 +127,11 @@ missing or invalid reply means transport-unknown with the saved bytes, not proof
 of no dispatch. Recovery replays identical bytes/sequence/original deadline only.
 A fresh transport timeout never renews the operation deadline.
 
-Client, framing, authentication, offer concurrency, startup-retry and concrete
-Windows adapter signatures/oracles are still pending. This document deliberately
-does not authorize implementing their provisional interface.
+The [pure wire proposal](owner-wire-protocol.md) now defines raw stream ownership,
+canonical JSON/errors, minimal hello and authenticated reply context, persistence,
+exact-byte replay and the client API. Nine pure feature groups have pending
+oracles; none is implementation approval. Concurrency admission, startup/release
+errors and the concrete Windows adapter still require further oracles.
 
 ## Acceptance Scope And Gates
 

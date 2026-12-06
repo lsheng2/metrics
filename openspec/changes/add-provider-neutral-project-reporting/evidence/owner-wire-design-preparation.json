@@ -1,0 +1,115 @@
+{
+  "status": "pending-pure-oracles-bounded-review-passed-with-followup-not-cp1",
+  "base_commit": "3484f4b",
+  "proposal": "../owner-wire-protocol.md",
+  "feature_list": "../owner-wire-feature-list.json",
+  "production_changed": false,
+  "human_checkpoint_1": false,
+  "qualification_passed": false,
+  "native_dispatched": false,
+  "native_budget": {
+    "cumulative_full_cli_seconds": 27388.03468660014,
+    "ceiling_seconds": 29116.454728200137,
+    "this_wave_debit_seconds": 0
+  },
+  "environment": {
+    "interpreter": "D:\\AIGC\\m13-1202\\cpython-31310-qualification\\venv\\Scripts\\python.exe",
+    "flags": ["-I", "-B"],
+    "runner": "C:\\Users\\lsheng2\\.copilot\\session-state\\1c8c37dc-01d0-4f79-831d-f73c0cacafa8\\files\\run_completion_proof.py",
+    "pytest_options": ["-q", "--tb=short", "-p", "no:cacheprovider", "-o", "asyncio_default_fixture_loop_scope=function", "-o", "faulthandler_timeout=0", "-o", "xfail_strict=true"],
+    "network_attempts": 0,
+    "raw_native_io": "denied by imported autouse fixture",
+    "first_attempt": "Shell1477 omitted required asyncio_default_fixture_loop_scope=function and exited3 during plugin configuration, before collection. No product/package fix or native execution. Corrected command uses the existing documented fixture option; no failure evidence is replaced."
+  },
+  "pending_run": {
+    "junit": "C:\\Users\\lsheng2\\.copilot\\session-state\\1c8c37dc-01d0-4f79-831d-f73c0cacafa8\\files\\owner-wire-proposal-v3.xml",
+    "sha256": "14c7a115ed3db96a7ceca7b52cd15eacdf3124745105fc1491b7078d3a3f4f47",
+    "new_cases": 37,
+    "unchanged_lifetime_cases": 5,
+    "xfailed": 42,
+    "errors": 0,
+    "exit_code": 0,
+    "features_done": 0,
+    "features_total": 9,
+    "compute_done_exit_code": 1,
+    "missing_manifest_nodes": 0
+  },
+  "missing_interface_probe": {
+    "junit": "C:\\Users\\lsheng2\\.copilot\\session-state\\1c8c37dc-01d0-4f79-831d-f73c0cacafa8\\files\\owner-wire-red-v1.xml",
+    "sha256": "7b7a9c387c8cde62f7953a95ea3962a91d6c7e3e979140ddc69f52a0f46bdadd",
+    "log": "C:\\Users\\lsheng2\\.copilot\\session-state\\1c8c37dc-01d0-4f79-831d-f73c0cacafa8\\files\\owner-wire-red-v1.txt",
+    "log_sha256": "abc49a2bec10fdaab5a20e580d2baefef0dda29b29817b7425037baadfb75d62",
+    "extra_option": "--runxfail",
+    "failed": 37,
+    "errors": 0,
+    "failures_other_than_missing_root_export": 0,
+    "exit_code": 1,
+    "limitation": "Missing imports establish pending interfaces only; they do not execute subsequent oracle bodies or prove helper correctness."
+  },
+  "module_gate": {
+    "after_fetch_origin": true,
+    "report": "C:\\Users\\lsheng2\\.copilot\\session-state\\1c8c37dc-01d0-4f79-831d-f73c0cacafa8\\files\\owner-wire-boundaries-v2.json",
+    "sha256": "a2ab22100df4a32f91d31339b80030e2c20b623268a5df601f3bbdbb5a5f73f7",
+    "checked_files": 1497,
+    "existing_baseline_violations": 62,
+    "passed": true
+  },
+  "review": {
+    "agent": "1dfb2ac4-baaf-4c00-ae19-b8d93219971a",
+    "scope": "Read-only pending pure proposal and oracle quality; coordinator alone executes",
+    "status": "PASS_WITH_FOLLOWUP",
+    "final_review_turn": 2,
+    "bounded_conclusion": "No unresolved blocking draft-oracle defect in reviewed delta; not implementation approval, CP1, native qualification or cutover. Reviewer did not rerun tests and did not include coordinator's later boundary rerun in signoff.",
+    "first_verdict": "NEEDS_FIX",
+    "findings": [
+      "Synthetic epoch secret was33bytes rather than specified32; corrected new support and only the unapproved lifetime fixture literal.",
+      "Invoke witness used only sequence7; now exercises offered sequences3 and17.",
+      "Host server hello lacked independent complete schema/HMAC expectation; now independently constructed and compared before reply.",
+      "Nonce shape/freshness lacked witness; same client now connects twice with distinct canonical base64url32 nonces.",
+      "OwnerReceipt root export was implicit; now explicitly proposed as a re-export of the existing value.",
+      "Offer clock/plan-field side effects lacked witness; guarded plan and clock counters now cover successful and busy offers."
+    ],
+    "authority_correction": "Reviewer turn1 confirms no authority issue for this unapproved fixture-only edit with five test-function ASTs preserved. Approved owner policy tests/support remain unchanged."
+  },
+  "revised_pending_run": {
+    "junit": "C:\\Users\\lsheng2\\.copilot\\session-state\\1c8c37dc-01d0-4f79-831d-f73c0cacafa8\\files\\owner-wire-proposal-v4.xml",
+    "sha256": "98a3b945111eb6a98cfe58b77cfc73763bbbfc646bb033f34f1b2bff323d0e74",
+    "new_cases": 40,
+    "lifetime_cases": 5,
+    "xfailed": 45,
+    "errors": 0,
+    "exit_code": 0,
+    "compute_done": "C:\\Users\\lsheng2\\.copilot\\session-state\\1c8c37dc-01d0-4f79-831d-f73c0cacafa8\\files\\owner-wire-done-v2.txt",
+    "compute_done_sha256": "da49364c3af65cdfb9373ec21b30d65af0d247c5d4cdc003d85fb24b36702596",
+    "features_done": 0,
+    "features_total": 9,
+    "compute_done_exit_code": 1,
+    "missing_manifest_nodes": 0
+  },
+  "revised_missing_interface_probe": {
+    "junit": "C:\\Users\\lsheng2\\.copilot\\session-state\\1c8c37dc-01d0-4f79-831d-f73c0cacafa8\\files\\owner-wire-red-v2.xml",
+    "sha256": "5c95ba2b4df6e0906e38353d548a29f0cc6c317700dda365913016f090dfb92e",
+    "log": "C:\\Users\\lsheng2\\.copilot\\session-state\\1c8c37dc-01d0-4f79-831d-f73c0cacafa8\\files\\owner-wire-red-v2.txt",
+    "log_sha256": "398afc76225734404559c8a243fc002db3fa7b67f22715c55f6e38a6b54f655e",
+    "failed": 40,
+    "errors": 0,
+    "failures_other_than_missing_root_export": 0,
+    "exit_code": 1,
+    "limitation": "Missing exports stop subsequent bodies; these runs do not qualify helpers, authentication, threads or native IO."
+  },
+  "lifetime_fixture_ast_proof": {
+    "path": "C:\\Users\\lsheng2\\.copilot\\session-state\\1c8c37dc-01d0-4f79-831d-f73c0cacafa8\\files\\owner-wire-lifetime-fixture-proof-v1.json",
+    "sha256": "dadaf699b956de06300ae28dd333d13d5d39e91c4b59dc5053a7826c45009485",
+    "test_function_asts_unchanged": 5,
+    "entire_module_only_ast_change": "synthetic fixture secret33->32bytes",
+    "approved_policy_tests_changed": false
+  },
+  "remaining_before_complete_host_cp1": [
+    "Negative schema and protected discovery validation",
+    "Pre-request EOF and unavailable/busy replay preserve prior uncertainty",
+    "Serialized host admission and startup/release failure oracles",
+    "Concrete Windows adapter, ACL and foreground bootstrap contracts/oracles",
+    "Independent complete validation-plan signoff and exact human CP1"
+  ],
+  "closure": "No new native ownership, Release Gate, consumer migration, main merge/removal, incident disposition, human acceptance or parent completion. Session evidence must join final retention before worktree removal."
+}
