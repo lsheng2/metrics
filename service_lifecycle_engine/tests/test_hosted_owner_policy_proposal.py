@@ -8,12 +8,6 @@ from service_lifecycle_engine.tests.hosted_owner_policy_support import (
 )
 
 
-pytestmark = pytest.mark.xfail(
-    reason="OWNER-POLICY-1..8: proposed interface, exact CP1 and implementation pending",
-    raises=ImportError,
-)
-
-
 def test_registered_plan_boundary_rejects_wire_authority(monkeypatch, tmp_path):
     owner, kernel, _, _ = make_owner(monkeypatch, tmp_path)
     try:

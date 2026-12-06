@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "status": "POLICY8_OF8_GREEN_INDEPENDENT_REVIEW_COMPLETE",
+  "authority": {
+    "owner_timestamp": "2026-12-06T14:59:14.552+08:00",
+    "owner_message": "pls start the implementation",
+    "approved_contract_commit": "55dc7f58a65ea306a2d00ef4f493df8edf7f7e06",
+    "baseline_head": "d252a4f62626113e94ac2d6c0fa8c7a3e96561a0",
+    "frozen_bindings_rechecked_before_edit": true,
+    "native_or_live_execution_authorized": false
+  },
+  "implementation": {
+    "owner": "service_lifecycle_engine",
+    "files": ["_hosted_owner.py", "_owner_policy_values.py", "__init__.py"],
+    "public_exports": ["OwnerNamespace", "RegisteredWorkloadPlan", "HostedServiceOwner"],
+    "scope": "In-process registered StopFile policy using existing WorkloadScope and OwnedRoot; no new process manager, daemon, transport or service launcher",
+    "boundaries": "Strict request shape/principal/namespace/plan, original deadlines, serialized high-water replay protection, bounded receipts, original-capability cleanup and explicit uncertainty",
+    "frozen_oracle_change": "Only pending xfail marker removed; compared exact test text to approved55dc7f5",
+    "unchanged_approval_artifacts": "Feature manifest, delta requirement behavior and raw-kernel support remain unchanged; design edits are implementation status only"
+  },
+  "verification": {
+    "root": "D:\\AIGC\\m13-1206\\owner-policy-implementation-v1",
+    "red": {
+      "sha256": "7b1b4794500ea4cf618c8e84853e8d01706ef788fd1936503b4d085f7acc4bf9",
+      "result": "10 frozen cases fail on missing HostedServiceOwner with--runxfail; no oracle edits"
+    },
+    "first_green": {
+      "sha256": "e5a1974adf17eb8c5c033acd26b4c48ce9a0b982050dbf424249d5f1daeb24da",
+      "result": "10 frozen policy cases pass"
+    },
+    "failure_edge_red": {
+      "sha256": "093d888c65b4fa03135e07b2a60b8c54c9c9763ae66990c1153cd4e36ebbc8d6",
+      "result": "2RED/3PASS exposed swallowed cleanup interruption and reuse of a previous normal receipt on a new request failure"
+    },
+    "failure_edge_green": {
+      "sha256": "4b9cb0da8de5f368b77a6729fdf0af9c80f324869a28daa6c28143225baf17fe",
+      "result": "15 combined policy/edge cases pass after fixes"
+    },
+    "peer_type_red": {
+      "sha256": "ea1747e15f62dfcaaf6ab73fcdc5d6db435ecd4ea1df2da96d6fa7dcd8f7ad4b",
+      "result": "1RED: non-string peer with permissive equality was admitted; strict peer type check fixes the policy boundary, not Windows authentication"
+    },
+    "final": {
+      "junit": "final.xml",
+      "sha256": "71676e2a0510c4f057bf2ec22501e3646dce70a838ae8773d086bd91f57075f3",
+      "passed": 106,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "network_attempts": 0,
+      "scope": "10 frozen policy cases,6 supplemental fault cases and90 affected owned/control primitive cases; raw IO doubles only",
+      "compute_done": "8/8 OWNER-POLICY features done, exit0; not parent/native acceptance"
+    },
+    "module_gate": "After git fetch origin:1485 files/62 unchanged baseline violations, passed",
+    "hygiene": "File-size and whitespace passed",
+    "openspec": "Strict validation passed"
+  },
+  "native_applicability": {
+    "new_native_debit_seconds": 0,
+    "retained_consumed_seconds": 22319.39270790013,
+    "retained_ceiling_seconds": 29116.454728200137,
+    "old_candidates_changed": false,
+    "current_package_limit": "New package-root exports/eager modules change current source identity. Original b1b60f7 native evidence remains scoped to that exact candidate, not automatic qualification of this updated package or a hosted owner."
+  },
+  "docs_impact": "Current library README and Windows control guide describe implemented policy separately from unimplemented hosting/transport/Grafana/cutover",
+  "independent_review": {
+    "architecture_agent": "cf6b9b25-b79f-4085-a7bc-6b14f681a4d6",
+    "architecture_result": "Static implementation review:0 blockers; policy-only commit-ready, no native/host/pipe/Grafana/human/release approval",
+    "validation_agent": "fbf8bc04-77bd-4ecc-bad7-2a532c5c9755",
+    "validation_result": "Static code/oracle/XML review:0 blockers;106 actual testcases/0fail/error/skip verified, policy8/8 supported; no Django/browser/native/full-release gate implied"
+  },
+  "native_qualification_passed": false,
+  "whole_release_gate_passed": false,
+  "human_acceptance": false,
+  "merge_or_removal_performed": false
+}

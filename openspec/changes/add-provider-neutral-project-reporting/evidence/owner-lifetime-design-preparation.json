@@ -1,11 +1,19 @@
 {
   "schema_version": 1,
-  "status": "CONTRACT_COMMITTED_EXACT_CP1_REQUESTED_USER_UNAVAILABLE",
+  "status": "EXACT_POLICY_CP1_APPROVED_POLICY_IMPLEMENTED",
+  "implementation_evidence": "owner-policy-implementation.json; proposal XFAIL receipts below remain historical, not rewritten",
   "authority": {
     "owner_timestamp": "2026-12-06T14:03:13.353+08:00",
     "owner_message": "agree with your suggestion; please start the execution",
     "scope": "Recommended independent owner-lifetime design and acceptance preparation",
-    "exact_cp1_approved": false,
+    "exact_cp1_approved": true,
+    "exact_cp1_response": {
+      "owner_timestamp": "2026-12-06T14:59:14.552+08:00",
+      "owner_message": "pls start the implementation",
+      "approved_commit": "55dc7f58a65ea306a2d00ef4f493df8edf7f7e06",
+      "scope": "OWNER-POLICY-1..8 in-process policy implementation only; frozen artifacts rehashed before editing",
+      "not_approved_by_this_response": "Native host/transport/Grafana qualification, live service operations, H1/Checkpoint2 or parent closure"
+    },
     "exact_cp1_request": {
       "commit": "55dc7f58a65ea306a2d00ef4f493df8edf7f7e06",
       "scope": "Implement only the frozen OWNER-POLICY-1..8 contract using TDD; explicit hosted-owner prerequisite and StopFile-only first slice",

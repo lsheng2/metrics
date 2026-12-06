@@ -1,8 +1,8 @@
 # Explicit Hosted Service Ownership
 
-Status: proposed; direction approved2026-12-06T14:03, exact contract approval pending.
+Status: exact policy CP1 approved2026-12-06T14:59 at55dc7f5; policy implemented and independently reviewed.
 Owner: service_lifecycle_engine, with project-specific composition in existing launchers.
-Docs impact: architecture/operations/reference. This is not implemented runtime behavior.
+Docs impact: architecture/operations/reference. Hosted transport/native/cutover remain unimplemented.
 Execution authority: [tasks.md](tasks.md), the sole ledger.
 
 ## Outcome And Scope
@@ -59,10 +59,10 @@ No PID, persisted marker, command-line match or reconstructed process object is
 accepted by a control API. Stored state contains diagnostic identities and owner
 references only. A new epoch does not import previous native capabilities.
 
-## Policy Interface Proposed For The First Freeze
+## Policy Interface Approved For The First Slice
 
-The following names are proposed exports from the package root. They are not
-available APIs yet:
+The following package-root exports implement the in-process policy only.
+They do not start an owner host or implement a client transport:
 
 ```text
 OwnerNamespace(workspace_key, instance_key, epoch_id)
@@ -180,7 +180,8 @@ the transport/native/cutover gates above. Existing frozen owner and SUMMARY
 oracles are unchanged; obsolete launcher-survival fixtures are replaced only
 with approved owner-backed witnesses, not deleted to green a gate.
 
-This preparation budget is one design/oracle wave and one independent review.
+The preparation wave and its independent reviews are complete. The approved
+implementation wave is policy-only, with focused tests and independent review.
 No new native execution, service hosting or budget grant is authorized.
 Cumulative native debit remains22319.39270790013 of29116.454728200137.
 Exact CP1, per-packet native readiness, H1/Checkpoint2, merge and removal remain

@@ -15,13 +15,19 @@ The current local/E2E/full-stack launchers still use the legacy lifecycle engine
 The private owned-control qualification above does not certify that engine's
 PID-based control paths or provide a background owner service.
 
-An [explicit hosted-owner migration](../../openspec/changes/add-provider-neutral-project-reporting/service-owner-lifetime.md)
-is proposed, not implemented. Its first policy slice uses registered StopFile
-plans and an owner hosted independently of short-lived clients; a missing owner
-must refuse without auto-starting a daemon. The owner-host prerequisite and exact
-contract still require approval before implementation. Grafana is not a StopFile
-consumer: its private-console readiness and graceful-stop qualification are a
-separate mandatory gate. There is no new owner command to run yet.
+The [explicit hosted-owner contract](../../openspec/changes/add-provider-neutral-project-reporting/service-owner-lifetime.md)
+has an implemented in-process policy slice: `OwnerNamespace`,
+`RegisteredWorkloadPlan` and `HostedServiceOwner`. It uses registered StopFile
+plans and retained creation capabilities, not PID-based control. This is not a
+hosted owner process or an authenticated control channel.
+
+The deployment contract still requires an owner hosted independently of
+short-lived clients; a missing owner must refuse without auto-starting a daemon.
+Native lifetime, transport and consumer migration remain separate gates.
+Grafana is not a StopFile consumer: private-console readiness and normal graceful
+stop need their own qualification. There is no new owner command to run yet.
+The original `b1b60f7` receipts remain valid for that exact candidate, not for the
+updated package root or an unqualified hosted-owner deployment.
 
 ## Startup Profile Binding
 

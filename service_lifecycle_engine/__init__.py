@@ -109,8 +109,11 @@ from ._host_observer import HostObservationScope
 from ._ownership import OwnedRoot, WorkloadScope
 from ._control_session import ControlSession
 from ._owned_console import enable_console_interrupts
+from ._owner_policy_values import OwnerNamespace, RegisteredWorkloadPlan
+from ._hosted_owner import HostedServiceOwner
 
 __all__ = [
+    "HostedServiceOwner", "OwnerNamespace", "RegisteredWorkloadPlan",
     "ControlReceipt", "ControlSession",
     "enable_console_interrupts",
     "AbortResult", "AdmissionError", "EntryProofError", "HostObservationScope",

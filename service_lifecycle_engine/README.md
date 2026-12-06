@@ -4,6 +4,30 @@
 
 ## Public API
 
+### Hosted Owner Policy
+
+`OwnerNamespace`, `RegisteredWorkloadPlan` and `HostedServiceOwner` provide an
+in-process StopFile policy over the existing `WorkloadScope` / `OwnedRoot`.
+Only owner-registered plans can launch. Requests bind namespace, service,
+generation, sequence and an absolute monotonic deadline; wire argv/env/PID/path
+fields are rejected. Peer identity is a trusted owner-side input, not authentication
+performed by this policy.
+
+The owner copies plan registration and operation limits, retains creation
+capabilities across requests, and serializes dispatch. Its bounded receipt cache
+keeps an independent sequence high-water mark: eviction does not permit replay.
+Normal stop requires the original root's exit0 and complete-empty normal verdict.
+Unknown observation, startup failure and emergency cleanup remain non-normal.
+`close(deadline=...)` returns retained generation receipts and surfaces cleanup
+exceptions after attempting release; handle release alone does not prove cleanup.
+
+This API does not host an owner, provide named-pipe authentication, create a daemon
+or migrate existing launchers. Console/Grafana control and native owner/client
+lifetime require separate qualification. The
+[approved policy contract](../openspec/changes/add-provider-neutral-project-reporting/service-owner-lifetime.md)
+defines that boundary. Existing native receipts remain bound to their original
+source; new package-root exports do not inherit that native qualification.
+
 Core lifecycle:
 
 - `ServiceLifecycleEngine`
