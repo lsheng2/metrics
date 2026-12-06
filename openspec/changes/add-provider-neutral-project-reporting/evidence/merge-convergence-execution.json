@@ -382,6 +382,37 @@
     "independent_review": "de36a387 PASS, no blockers; test-only factory scope and explicit overrides preserved. Exact61 may rejoin671 static freeze readiness after commit, not execution permission.",
     "limit": "No production liveness bypass, real migration/data operation, native dispatch or671 acceptance"
   },
+  "remaining_scripts_packet": {
+    "source_commit": "2cabe85ff5abcd962d4803ccc715736c5c40a87f",
+    "root": "D:\\AIGC\\m13-1206\\f17-release-scripts-remainder-v1",
+    "nodes": 671,
+    "scope": "Original1043 minus qualified class69 and synthetic replay303; repaired migration61 included,88 required holds remain unaccepted",
+    "reviewer": "de36a387-6c5d-4517-bac0-c6e3fca94ad9",
+    "issuance_review": "READY_FOR_INACTIVE_ISSUANCE, no blockers",
+    "issuance_authorization": "Coordinator under owner16:47 authorizes new readonly copy and inactive packet after exact draft rehash; independent issued-byte dispatch review still required",
+    "issued": {
+      "source_files": 2480,
+      "bindings": 49686,
+      "packet_sha256": "07d6912c8a72f9c071f5b9dfa95fe6b119eb7b73564f229def4b96657a07d2b3",
+      "inactive_approval_sha256": "6ca42a4857109dcc8c5e6990001c398e24f81021607322ea5409f62ae6019938",
+      "expected_boolean_only_active_sha256": "4b6982f9f932cbba27368f00c0bab00067c78e62f3f9b08aa9414468784639d2",
+      "check_only_seconds": 137.9949121,
+      "full_source_postcheck_files": 2480,
+      "source_pyc_count": 0,
+      "attempt_absent": true
+    },
+    "dispatch_review": "de36a387 READY_FOR_ONE_BOUNDED_DISPATCH, no blockers; exact bytes/671 selection/repaired61/source/attempt absence/normal303 predecessor checked",
+    "dispatch_authorization": "Coordinator under owner16:47 authorizes one671 attempt after exact rehash and byte-only false->true preserving11CRLF. Full600+5+180 plus measured137.9949121 preflight fits5793.6133899 remaining. First failure stops successors; actual full CLI charged once. No88hold/host/fullRelease/human permission.",
+    "draft_hashes": {
+      "selection.py": "954bcb52b723944fba9d4ac7b255d8c0885fcfc70939da3cc371c8408baeb25e",
+      "prepare_packet.py": "8023575bd103e1c39546fffb0cb87a3acf9d18d96829c5c2a6337c7a6f07d748",
+      "run_packet.py": "cc533fefd74bea4e252eb8e03eb573752d4c8b8f53dcf62b97ef1399bd218361",
+      "dispatch_packet.ps1": "f0006707c4f3601e41745bfc6b2f7901013eae8593adc86e48522d702996df5d"
+    },
+    "prior_seconds": 23322.84133830013,
+    "ceiling_seconds": 29116.454728200137,
+    "native_dispatched": false
+  },
   "native_budget": {
     "consumed_seconds": 23322.84133830013,
     "ceiling_seconds": 29116.454728200137,
