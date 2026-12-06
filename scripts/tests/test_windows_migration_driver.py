@@ -5,8 +5,12 @@ from types import SimpleNamespace
 
 import pytest
 
+from scripts.tests.lifecycle_simulation_support import migration_process_model
 from scripts.tests.test_windows_migration_admission import migration_case
 from scripts.validation.windows_qualification_inputs import QualificationError
+
+
+pytestmark = pytest.mark.usefixtures("migration_process_model")
 
 
 @pytest.mark.parametrize("role", ["new", "old"])

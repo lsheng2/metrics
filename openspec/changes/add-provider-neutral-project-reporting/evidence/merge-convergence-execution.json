@@ -366,6 +366,22 @@
       "independent_signoff": "7170be0b EXACT303_BOUNDED_SIGNOFF, no blockers; fresh original receipt hashes and fields verified without rerun"
     }
   },
+  "migration_liveness_repair": {
+    "reviewer": "de36a387-6c5d-4517-bac0-c6e3fca94ad9",
+    "exact_remaining": 671,
+    "blocked_nodes": 61,
+    "other_static_candidates": 610,
+    "per_file_blocked": {"admission": 10, "driver": 13, "history": 24, "rehearsal": 14},
+    "root_cause": "Synthetic stopped PID12345 fixture calls validate_source_run without platform_ops, falling through to real host process_exists despite persisted stopped state",
+    "authorization": "Coordinator under owner16:47: test-only factory injection at windows_migration_inventory.PlatformOperationSet; first fail-closed RED before raw IO, then explicit absent synthetic processes, preserving real validation/copy/rechecks and explicit live/mismatch overrides",
+    "evidence_root": "D:\\AIGC\\m13-1206\\migration-liveness-model-v1",
+    "selection_sha256": "be2a604fc880267dad51a805bad7feedf95909a849410f61564b8aeb134bd462",
+    "red_sha256": "1dd9b0c2b1c444b30a46a07e79bf9f5997e87da71b34875dadb03ea1eda26ee7",
+    "green_sha256": "ef2183c11ea7cb1327b793910777bf8bd828ce8ea8e558dd37f2e67042609d47",
+    "results": "61RED at unmodeled process_exists before OS access ->65PASS, including4 explicit live/mismatch/post-copy-writer protections; network0",
+    "independent_review": "de36a387 PASS, no blockers; test-only factory scope and explicit overrides preserved. Exact61 may rejoin671 static freeze readiness after commit, not execution permission.",
+    "limit": "No production liveness bypass, real migration/data operation, native dispatch or671 acceptance"
+  },
   "native_budget": {
     "consumed_seconds": 23322.84133830013,
     "ceiling_seconds": 29116.454728200137,

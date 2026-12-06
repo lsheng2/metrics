@@ -4,9 +4,13 @@ from pathlib import Path
 
 import pytest
 
+from scripts.tests.lifecycle_simulation_support import migration_process_model
 from scripts.tests.test_qualify_ai_runtime import _sha, _write_json
 from scripts.tests.test_windows_migration_admission import migration_case
 from scripts.validation.windows_qualification_inputs import QualificationError
+
+
+pytestmark = pytest.mark.usefixtures("migration_process_model")
 
 
 def _history_declaration(root: Path, *, repository: str | None = None, marker_payload: dict | None = None) -> dict:

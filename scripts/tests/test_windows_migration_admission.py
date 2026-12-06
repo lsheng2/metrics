@@ -9,10 +9,14 @@ import sys
 
 import pytest
 
+from scripts.tests.lifecycle_simulation_support import migration_process_model
 from scripts.tests.test_qualify_ai_runtime import _base_case, _sha, _write_json
 from scripts.tests.test_windows_migration_rehearsal import _fixture
 from scripts.validation.windows_migration_rehearsal import snapshot_source_run
 from scripts.validation.windows_qualification_inputs import QualificationError
+
+
+pytestmark = pytest.mark.usefixtures("migration_process_model")
 
 
 def migration_case(tmp_path, monkeypatch, *, historical_root: Path | None = None):

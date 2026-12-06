@@ -1,5 +1,5 @@
 from __future__ import annotations
-from scripts.tests.lifecycle_simulation_support import simulation_operations
+from scripts.tests.lifecycle_simulation_support import migration_process_model, simulation_operations
 
 from dataclasses import replace
 import hashlib
@@ -7,6 +7,9 @@ import json
 from pathlib import Path
 
 import pytest
+
+
+pytestmark = pytest.mark.usefixtures("migration_process_model")
 
 
 OLD_COMMIT = "e" * 40

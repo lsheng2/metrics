@@ -29,6 +29,16 @@ def unknown_process_exit(pid):
 
 
 @pytest.fixture
+def migration_process_model(monkeypatch):
+    from scripts.validation import windows_migration_inventory as inventory
+
+    monkeypatch.setattr(
+        inventory, "PlatformOperationSet",
+        lambda: simulation_operations(process_exists=lambda pid: False),
+    )
+
+
+@pytest.fixture
 def no_native_process_io(monkeypatch):
     def forbidden(*args, **kwargs):
         pytest.fail("Lifecycle simulation reached native process IO")
