@@ -70,12 +70,15 @@ def install_input(tmp_path, monkeypatch):
     (root / 'owner.json').write_text(json.dumps({
         'owner': 'mdb2-windows-closure', 'root': str(root), 'repository': str(source),
     }), encoding='utf-8')
+    bootstrap = root / 'bootstrap/python.exe'
+    bootstrap.parent.mkdir()
+    bootstrap.write_bytes(b'synthetic bootstrap marker, never executed')
     inputs = {
         'schema_version': 1,
         'source': {'repository': str(source)},
         'owned_root': {'path': str(root), 'marker': str(root / 'owner.json')},
         'candidate': {'wheel': str(wheel), 'version': '0.1.1.dev12', 'wheel_sha256': digest},
-        'python': {'bootstrap': sys.executable, 'new_environment_root': str(root / 'venv')},
+        'python': {'bootstrap': str(bootstrap), 'new_environment_root': str(root / 'venv')},
         'wheelhouse': {
             'path': str(root / 'wheels'),
             'manifest': {'path': str(lock), 'sha256': lock_sha256},
@@ -96,6 +99,26 @@ def test_valid_input_does_not_create_environment_before_validation(install_input
     assert request.wheelhouse_manifest_sha256 == inputs['wheelhouse']['manifest']['sha256']
     assert not request.environment.exists()
     assert not (root / 'evidence').exists()
+
+
+def test_synthetic_install_input_does_not_depend_on_linked_controller(tmp_path, monkeypatch):
+    controller = tmp_path / 'controller-target.exe'
+    controller.write_bytes(b'synthetic controller, never executed')
+    linked = tmp_path / 'controller.exe'
+    linked.symlink_to(controller)
+    monkeypatch.setattr(sys, 'executable', str(linked))
+
+    installer, data, path, root, _ = install_input.__wrapped__(tmp_path, monkeypatch)
+    request = installer.load_request(path, root / 'evidence/result.json')
+
+    assert request.bootstrap.is_relative_to(root)
+    assert request.bootstrap.is_file() and not request.bootstrap.is_symlink()
+    assert not request.environment.exists()
+    assert not (root / 'evidence').exists()
+    data['python']['bootstrap'] = str(linked)
+    path.write_text(json.dumps(data), encoding='utf-8')
+    with pytest.raises(ValueError, match='reparse or symlink'):
+        installer.load_request(path, root / 'evidence/result.json')
 
 
 @pytest.mark.parametrize('mutation', [

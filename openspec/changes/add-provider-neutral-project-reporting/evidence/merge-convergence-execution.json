@@ -411,13 +411,49 @@
     },
     "prior_seconds": 23322.84133830013,
     "ceiling_seconds": 29116.454728200137,
-    "native_dispatched": false
+    "native_dispatched": true,
+    "result": {
+      "status": "FAILED_STOP_NO_SUCCESSORS",
+      "root_creation_pid": 46792,
+      "root_exit_code": 1,
+      "normal_scope_and_verdict": null,
+      "emergency_cleanup": "requested/complete-empty/cleanup_complete=true/errors=[]",
+      "observed_passed": 509,
+      "failed": 1,
+      "not_run": 161,
+      "accepted": 0,
+      "failing_node": "scripts/tests/test_windows_install_smoke.py::test_valid_input_does_not_create_environment_before_validation",
+      "root_cause": "Validation-only synthetic installer fixture uses ambient sys.executable; qualified direct actor is a symlink, correctly rejected by the unchanged production canonical/no-reparse boundary",
+      "network_attempts": 0,
+      "job_seconds": 225.6912091000122,
+      "full_cli_seconds": 484.0180584,
+      "consumed_seconds": 23806.859396700132,
+      "sha256": {
+        "full-cli-debit.json": "bf499d565b95f545a8241235ccf036734dd16c90cbfc08fac5f66f9da27a8709",
+        "run-once/job.json": "b5cdf69f447cea6214eea74fa72bae5e53e7a4669a6923f0a864d52286f8206c",
+        "run-once/junit.xml": "fb15fd9f8fc13f67c390fdf398207bd1c34637822680185481436b7195692f30",
+        "run-once/result.json": "4b29ea1a2060f06fdefa8c01e7360759f5571abf8f3aa5f3bf6e770fe666828f"
+      }
+    },
+    "replan": "No retry. Reproduce linked-controller fixture failure on owned synthetic files, use a regular owned bootstrap marker for validation-only fixture, and audit analogous canonicalization assumptions before new bounded readiness. Real interpreter-observation tests remain real."
+  },
+  "installer_bootstrap_repair": {
+    "file": "scripts/tests/test_windows_install_smoke.py",
+    "scope": "Validation-only fixture uses owned regular bootstrap marker; real interpreter probes and production canonical/no-reparse checks unchanged",
+    "evidence_root": "D:\\AIGC\\m13-1206\\installer-bootstrap-fixture-v1",
+    "red_sha256": "4583d0223e86c1e944bdc5aa190639f1db647272cd3865f3bb8a5cb652b730a4",
+    "green_sha256": "a3db513c7d4be7b72b22609ccb4bcc8654ba62be0ac543a94a0818be900ce214",
+    "result": "1 linked-controller RED ->38PASS/network0; explicit linked bootstrap remains rejected by production guard",
+    "reviewer": "de36a387-6c5d-4517-bac0-c6e3fca94ad9",
+    "review": "PASS bounded commit/scope readiness;7 original fixture-marker paths repaired, no analogous selected migration probe issue found",
+    "next_scope": "New installer38 only (37 originals+1guard);634 other originals remain separate/unaccepted",
+    "limit": "No actual install, new native dispatch, failed671 retry or partial509 acceptance"
   },
   "native_budget": {
-    "consumed_seconds": 23322.84133830013,
+    "consumed_seconds": 23806.859396700132,
     "ceiling_seconds": 29116.454728200137,
-    "new_native_dispatches": 3,
-    "new_native_debit_seconds": 1003.4486304
+    "new_native_dispatches": 4,
+    "new_native_debit_seconds": 1487.4666888
   },
   "local_gates": {
     "focused_scope": "scripts/tests/test_service_lifecycle_cli.py only; selected isolated no-dotenv runner with strict xfail and raw-process guards",
