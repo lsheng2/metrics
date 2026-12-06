@@ -112,6 +112,59 @@
   },
   "finding": "Profile-level root cause is supported for the synthetic all-worktrees boundary: sparse input omitted PATHEXT, installed PS5 produced .CPL only, and changing only PATHEXT restored all three original assertions with clean source closure. No application/test code repair or broad environment qualification is implied.",
   "acceptance_credit": 3,
+  "startup_bound_remainder31": {
+    "root": "D:\\AIGC\\m13-1206\\f17-release-shell-remainder-v1",
+    "source_commit": "692c31d9171850f3fb3ebc4b77debf721d553afe",
+    "nodes": 31,
+    "source_files": 2485,
+    "bindings": 64672,
+    "packet_sha256": "365e7b4ba7540b95f2180989e4f6167d580799a6d7b3aced65c07eda22a464e8",
+    "inactive_approval_sha256": "823e0af237bc377c6c72330eafe01ae5b316b7d231f05d0e410b18bf3553c077",
+    "planned_active_approval_sha256": "a232cc7a9724040e4bc07b6ee7b04f9c79c406050a0a397905aceb2431883269",
+    "issuer_review": {
+      "reviewer": "38718939-4ee1-4606-82fd-31211b0a06d3",
+      "turn": 19,
+      "verdict": "INACTIVE_ISSUANCE_READY",
+      "scripts": ".tmp\\release-shell-remainder-20261206",
+      "sha256": {
+        "selection.py": "08a7cc4d4bd12d691b3e6d67da7e4add1d99382520d2060165c3e929fe9e6f3a",
+        "run_packet.py": "4d2b69764b759847c1cffc712285a202facfeac4bd08eb7eedbcec08f0c8fd70",
+        "prepare_packet.py": "d7c754a39e97aabbf6f55e4af8d4556c818c4d22692c41149b2f8d8649476650",
+        "dispatch_packet.ps1": "49bc7123fa7c220805fb18da6ae453b7d13dc596ba04306619ef4153d3cd6323",
+        "derive_remaining_shell_packet.py": "5aecaf3163813ec5996c7db916e2d8135480f9595618857a7d8d838480b893de"
+      }
+    },
+    "profile": "Only startup-bound PATHEXT=.COM;.EXE;.BAT;.CMD added to sparse PowerShell profile; original standard run_nodes actor, no runtime probe or fallback; accepted3 excluded",
+    "precheck": {
+      "static_verified": true,
+      "seconds": 116.9057259,
+      "post_source_files": 2485,
+      "source_pyc_count": 0,
+      "prior_seconds": 25347.382391200135,
+      "ceiling_seconds": 29116.454728200137,
+      "required_with_full_job_cleanup_reserve_seconds": 901.9057259,
+      "available_seconds": 3769.0723370000014,
+      "native_dispatched": false
+    },
+    "dispatch_readiness": {
+      "reviewer": "38718939-4ee1-4606-82fd-31211b0a06d3",
+      "turn": 20,
+      "verdict": "DISPATCH_READY_AFTER_EXACT_BOOLEAN_ACTIVATION",
+      "approval_input_mismatches": 0,
+      "selection_missing_or_extra": 0,
+      "active_hash_independently_matched": true
+    },
+    "authorization": {
+      "basis": "Existing OWN.CONTINUE/RELEASE.BUDGET2, bounded3-case sufficiency signoff and exact independent31 readiness",
+      "decision": "One600s worker31 Job with5s cleanup/180s reserve, startup-bound PATHEXT and the original actor; no diagnostic fallback or repeated accepted3",
+      "activation": "After committed record/rehash, change only approved:false to true preserving11CRLF; require planned a232cc7a active hash",
+      "stop": "First unexpected failure stops successors and gives zero packet acceptance; preserve all receipts and debit actual full CLI once",
+      "limit": "No54other holds, S2, host/native implementation, services/data operations, merge/deletion/push or human acceptance"
+    },
+    "native_dispatched": false,
+    "acceptance_credit": 0,
+    "limit": "54 other original holds remain required; first failure gives zero packet acceptance. No archive, real service, host/native contract, whole release, merge/deletion or human acceptance."
+  },
   "limit": "Even success proves only this three-case sufficiency boundary, not full34, S2, complete Windows environment, host/pipe, release gate, history disposition or human acceptance. Failed34 remains immutable and unaccepted.",
   "docs_impact": "operations: windows-control-session.md distinguishes Python-only from shell-enabled qualification environments; no production behavior changed"
 }
