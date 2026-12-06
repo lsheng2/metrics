@@ -558,7 +558,36 @@
       "stop": "First unexpected failure stops successors; record actual full CLI once, preserve failed receipts, and do not resume this packet",
       "not_authorized": "No budget reset, required88 holds, host/consumer runtime action, actual installation, main merge/deletion, push or human acceptance"
     },
-    "native_dispatched": false,
+    "native_dispatched": true,
+    "result": {
+      "passed": 634,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "root_creation_pid": 41488,
+      "root_exit_code": 0,
+      "normal": true,
+      "scope": "complete-empty",
+      "scope_complete": true,
+      "emergency_cleanup": null,
+      "network_attempts": 0,
+      "source_pyc_count": 0,
+      "job_seconds": 258.62120819999836,
+      "full_cli_seconds": 537.6113745,
+      "consumed_seconds": 24688.525196400133,
+      "sha256": {
+        "full-cli-debit.json": "49a0fe4fecf5d7eebd4428c1c0059d32f6abac4258d85c6799ae38deaa66ca17",
+        "run-once/job.json": "30d66713299113f69de6bfa92a4652e667f4ca1d6847906e86b6d33339060892",
+        "run-once/junit.xml": "27b4d14a402a97ef6b316bdd4528cbc06a957f6052a63e28319a210eefe97f73",
+        "run-once/result.json": "09087b5a0047c0a1c3a30a4b66704c00bd454b5880e274f8d21e65e541ed1cbe"
+      },
+      "independent_signoff": {
+        "verdict": "BOUNDED_PASS",
+        "reviewer": "de36a387-6c5d-4517-bac0-c6e3fca94ad9",
+        "turn": 13,
+        "whole_release_gate_passed": false
+      }
+    },
     "scope": "Failed671 minus qualified installer37, with no partial acceptance or extra guard in this original-node selection. Real isolated interpreter observations remain real.",
     "limit": "No required88 holds, host, browser, actual installation, consumer migration, service restart, main merge or deletion authorization"
   },
@@ -575,14 +604,27 @@
       "passed": 65,
       "explicit_live_writer_guards_included": 3
     },
+    "independent_review": "de36a387-6c5d-4517-bac0-c6e3fca94ad9 turn13 found no concrete issue with this bounded fixture-delta carry",
     "limit": "Dependency rationale for these fixture deltas only, not full branch applicability, a new native qualification, or whole Release Gate acceptance",
     "docs_impact": "none: validation-only evidence; runtime and user operations remain unchanged"
   },
+  "original_scripts_partition": {
+    "audit": "D:\\AIGC\\m13-1206\\f17-release-scripts-final-v1\\original-node-coverage.json",
+    "audit_sha256": "dba83266ac5bf1f2c436a7f617bfa5501e56eaffc253225835bba0a77bcf94db",
+    "catalog_count": 1231,
+    "accepted_original_count": 1143,
+    "additional_qualified_guards": 11,
+    "required_unaccepted_count": 88,
+    "successful_original_shards": [100, 69, 303, 37, 634],
+    "duplicate_nodes": 0,
+    "failed_packet_acceptance": 0,
+    "limit": "Verified original catalog partition and normal Job/exact JUnit receipts, not full current-source applicability or whole Release Gate"
+  },
   "native_budget": {
-    "consumed_seconds": 24150.913821900132,
+    "consumed_seconds": 24688.525196400133,
     "ceiling_seconds": 29116.454728200137,
-    "new_native_dispatches": 5,
-    "new_native_debit_seconds": 1831.521114
+    "new_native_dispatches": 6,
+    "new_native_debit_seconds": 2369.1324885
   },
   "local_gates": {
     "focused_scope": "scripts/tests/test_service_lifecycle_cli.py only; selected isolated no-dotenv runner with strict xfail and raw-process guards",
