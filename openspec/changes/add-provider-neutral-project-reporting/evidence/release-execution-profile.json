@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "REPORT424_PASSED_HISTORY172_INACTIVE_REMAINING_GATES_OPEN",
+  "status": "HISTORY172_PASSED_SCRIPTS1154_INACTIVE_REMAINING_GATES_OPEN",
   "authority": "Owner2026-12-05T23:23 unattended technical continuation; coordinator declares bounded execution supplement, not personal acceptance",
   "catalog": {
     "source": "release-collection-preflight.json",
@@ -709,6 +709,56 @@
       "blocking_findings": 0,
       "verdict": "READY only for172; complete disjoint selection, closed inputs, original actor, normal predecessor and full budget admission verified"
     },
+    "native_dispatched": true,
+    "result": {
+      "testcase_passed": 172,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "root_creation_pid": 48268,
+      "root_exit_code": 0,
+      "normal": true,
+      "scope": "complete-empty",
+      "emergency_cleanup": null,
+      "network_attempts": 0,
+      "job_seconds": 2106.7950593999994,
+      "full_cli_seconds": 2252.7196859,
+      "consumed_seconds": 20220.879598200132,
+      "source_pyc_count": 0,
+      "sha256": {
+        "full-cli-debit.json": "65b774c1645cb8df5e83a7c35ec44d519f9335ee67a3896324ef7e063ce680b1",
+        "run-once/job.json": "9e3a1fffc054b1267d0fe73b6822d12afd559e90d4d064823270d805dbeb7bfd",
+        "run-once/junit.xml": "61d1adf56786603bc01925d1738fa07262fdfa8d60da1422025f6f8aa8f27a5e",
+        "run-once/result.json": "4c18431822ea96a70a5785e0b228cf14a32e2cfc8b049497fdfdc38252d529c2",
+        "run-once/test-events.jsonl": "04d9adb86da1b62cbdaa1b1da85522dea21bc4afb2391654216c0400b09245f4"
+      }
+    },
+    "final_signoff": {
+      "agent_id": "624e6082-cb01-4e42-8490-4004917e4ae9",
+      "blocking_findings": 0,
+      "verdict": "172 actual cases and original normal Job verified;520 event lines remain diagnostic only",
+      "original_pm_union": "3scale+102summary+385other+424report+170history=1084 unique original admitted PM nodes; missing0/extra0",
+      "supplemental_union": "3materializer+12source+1lock+2history=18 supplemental guards, separate from original1084; five accepted packets total1102 unique nodes",
+      "not_accepted": "Original CLI1/fullstack33/archive-inside-code1; no entire PM/Release Gate/human acceptance"
+    }
+  },
+  "scripts_shard": {
+    "root": "D:\\AIGC\\m13-1205\\f17-release-scripts-v1",
+    "source_commit": "27cd13ef082e39c7f1afae6772262174dd17c450",
+    "packet_sha256": "c9f10769affcedbcdbfb76f362ba937c055598f283d503d691d5490ff773fb78",
+    "inactive_approval_sha256": "b99d6d19b2d8aa3db76929d9e7ba6e76dca378c4bba6c142568b8d5b07b101ee",
+    "nodes": 1154,
+    "bindings": 27196,
+    "source_files": 2462,
+    "partition": "Original scripts1231 minus74 native/PowerShell/loopback holds and3 checkout-Git gates;37 synthetic installer nodes included without installed-dev12 claims",
+    "prior_seconds": 20220.879598200132,
+    "ceiling_seconds": 29116.454728200137,
+    "job_seconds": 600,
+    "cleanup_seconds": 5,
+    "completion_reserve_seconds": 180,
+    "actor": "Byte-identical executed REPORT/HISTORY actor referenced at its original bound path",
+    "coordinator_check_only": "Exact inactive approval: exit0/1154/pre-import closed source/postcheck0pyc",
+    "exact_review": "PENDING; strict static only",
     "native_dispatched": false
   },
   "pending_static_eligibility": {
