@@ -1,11 +1,18 @@
 {
   "schema_version": 1,
-  "status": "POLICY_CONTRACT_ORACLE_FREEZE_READY_EXACT_CP1_PENDING",
+  "status": "CONTRACT_COMMITTED_EXACT_CP1_REQUESTED_USER_UNAVAILABLE",
   "authority": {
     "owner_timestamp": "2026-12-06T14:03:13.353+08:00",
     "owner_message": "agree with your suggestion; please start the execution",
     "scope": "Recommended independent owner-lifetime design and acceptance preparation",
     "exact_cp1_approved": false,
+    "exact_cp1_request": {
+      "commit": "55dc7f58a65ea306a2d00ef4f493df8edf7f7e06",
+      "scope": "Implement only the frozen OWNER-POLICY-1..8 contract using TDD; explicit hosted-owner prerequisite and StopFile-only first slice",
+      "response": "User unavailable and will review later",
+      "approval_inferred": false,
+      "limit": "Direction approval remains valid, but no implementation, native host/pipe, live service, Grafana cutover or human acceptance is approved by this unanswered request."
+    },
     "human_acceptance": false,
     "native_dispatch_authorized": false
   },
