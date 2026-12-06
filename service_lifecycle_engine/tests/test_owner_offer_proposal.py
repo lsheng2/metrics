@@ -2,15 +2,12 @@
 from concurrent.futures import ThreadPoolExecutor
 from threading import Event
 
-import pytest
-
 from service_lifecycle_engine.tests.hosted_owner_policy_support import (
     close_owner, dispatch, make_owner, request,
 )
 from service_lifecycle_engine.tests.test_owner_host_lifetime_proposal import reject_native_io
 
 
-@pytest.mark.xfail(reason="OWNER-WIRE-3 pending exact CP1")
 def test_offer_does_not_reserve_sequence_or_replace_replay_authority(monkeypatch, tmp_path):
     from service_lifecycle_engine import OwnerHostOffer
 
@@ -29,7 +26,6 @@ def test_offer_does_not_reserve_sequence_or_replace_replay_authority(monkeypatch
     assert owner.peek_next_sequence() == OwnerHostOffer(False, "owner_closed", None)
 
 
-@pytest.mark.xfail(reason="OWNER-WIRE-3 pending exact CP1")
 def test_offer_refuses_contention_without_waiting_for_dispatch():
     from service_lifecycle_engine import (
         HostedServiceOwner, OwnerHostOffer, OwnerNamespace, RegisteredWorkloadPlan,
@@ -72,7 +68,6 @@ def test_offer_refuses_contention_without_waiting_for_dispatch():
             owner.close(deadline=15.0)
 
 
-@pytest.mark.xfail(reason="OWNER-WIRE-3 pending exact CP1")
 def test_offer_does_not_read_clock_or_registered_plan_fields():
     from service_lifecycle_engine import (
         HostedServiceOwner, OwnerHostOffer, OwnerNamespace, RegisteredWorkloadPlan,

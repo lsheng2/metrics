@@ -40,6 +40,10 @@ or raises. This primitive does not open a pipe, authenticate peers or start a ho
 unescaped Unicode. Decode rejects duplicate keys at every depth, nonfinite values,
 malformed UTF-8, non-object roots and noncanonical re-encoding. JSON validity alone
 does not authorize a request or establish peer identity.
+`HostedServiceOwner.peek_next_sequence()` returns a non-reserving `OwnerHostOffer`.
+It never waits for an executing policy operation: lock contention yields
+`owner_busy`; a closed policy yields `owner_closed`. Successful observation reads
+only the existing high-water plus one, without accessing plans or the clock.
 
 ## Qualification Environment Boundaries
 

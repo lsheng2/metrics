@@ -109,7 +109,7 @@ from ._host_observer import HostObservationScope
 from ._ownership import OwnedRoot, WorkloadScope
 from ._control_session import ControlSession
 from ._owned_console import enable_console_interrupts
-from ._owner_policy_values import OwnerNamespace, RegisteredWorkloadPlan
+from ._owner_policy_values import OwnerHostOffer, OwnerNamespace, RegisteredWorkloadPlan
 from ._hosted_owner import HostedServiceOwner
 from ._owner_wire_codec import (
     OwnerFrameCodec, OwnerProtocolError, decode_owner_json, encode_owner_json,
@@ -117,7 +117,7 @@ from ._owner_wire_codec import (
 
 __all__ = [
     "OwnerFrameCodec", "OwnerProtocolError", "decode_owner_json", "encode_owner_json",
-    "HostedServiceOwner", "OwnerNamespace", "RegisteredWorkloadPlan",
+    "HostedServiceOwner", "OwnerHostOffer", "OwnerNamespace", "RegisteredWorkloadPlan",
     "ControlReceipt", "ControlSession",
     "enable_console_interrupts",
     "AbortResult", "AdmissionError", "EntryProofError", "HostObservationScope",

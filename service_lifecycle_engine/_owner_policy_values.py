@@ -66,6 +66,13 @@ class RegisteredWorkloadPlan:
 
 
 @dataclass(frozen=True, slots=True)
+class OwnerHostOffer:
+    accepted: bool
+    reason: str
+    offered_sequence: int | None
+
+
+@dataclass(frozen=True, slots=True)
 class OwnerReceipt:
     accepted: bool
     state: str

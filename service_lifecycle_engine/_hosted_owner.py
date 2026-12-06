@@ -8,7 +8,7 @@ from ._owned_cleanup import raise_failures
 from ._owned_values import LaunchSpec, ScopeStateError
 from ._ownership import WorkloadScope
 from ._owner_policy_values import (
-    Generation, OwnerNamespace, OwnerReceipt, RegisteredWorkloadPlan, RequestRecord,
+    Generation, OwnerHostOffer, OwnerNamespace, OwnerReceipt, RegisteredWorkloadPlan, RequestRecord,
     finite, parse_request, positive, text,
 )
 
@@ -39,6 +39,18 @@ class HostedServiceOwner:
         if not finite(now):
             raise ValueError("Owner clock must return finite monotonic time")
         return now
+
+    def peek_next_sequence(self):
+        if not self._lock.acquire(blocking=False):
+            return OwnerHostOffer(False, "owner_busy", None)
+        try:
+            if self._closed:
+                return OwnerHostOffer(False, "owner_closed", None)
+            if self._busy:
+                return OwnerHostOffer(False, "owner_busy", None)
+            return OwnerHostOffer(True, "ok", self._high_water + 1)
+        finally:
+            self._lock.release()
 
     @staticmethod
     def _refuse(reason):
