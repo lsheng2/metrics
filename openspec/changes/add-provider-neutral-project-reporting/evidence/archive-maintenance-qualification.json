@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "purpose": "Exact synthetic archive17 qualification receipt, not an execution ledger or real workspace archive",
+  "frontier": "../tasks.md",
+  "prior_evidence": "powershell-pathext-sufficiency.json",
+  "root": "D:\\AIGC\\m13-1206\\f17-release-archive17-v1",
+  "source_commit": "f28cade97003dd27e22784b9bf73eaeae18e1dee",
+  "nodes": 17,
+  "source_files": 2487,
+  "bindings": 72178,
+  "packet_sha256": "fd1f14cc1154f4278d530b9405e52614cacd5a1ef379e59919b8c557ca7d6fff",
+  "inactive_approval_sha256": "8a8fc6f3b6d0bd86baf5c989f05cdd0ac894cc152d9525be1dc061e3e4bbd903",
+  "planned_active_approval_sha256": "94dc50eca17d8bfeaf807ea3242e2fd80243270d2f035b3eca7b17302639b88a",
+  "issuer_review": {
+    "reviewer": "38718939-4ee1-4606-82fd-31211b0a06d3",
+    "turn": 30,
+    "verdict": "INACTIVE_ISSUANCE_READY",
+    "scripts": ".tmp\\release-archive17-20261206",
+    "sha256": {
+      "selection.py": "d094d65cf8a5953e0d02487d68f8214a116f529a7e9e5183f26df0026350775b",
+      "run_packet.py": "9d50b1b0980b6a67e1181264993a3d175e65d86064be4f0eea56c00ec522a441",
+      "prepare_packet.py": "5a205774fc97a1477c863294740908f846b536650378a41721e4f85ca79bd1ba",
+      "dispatch_packet.ps1": "bf50f2c435e36a50f305f9c22cfbb45fd91657daff88a780f0511bcbd875c64c",
+      "derive_archive17_packet.py": "ce803a49c93f8c7349b66254605aa6432b479714e1d1b0a15ea22391bac44cb3"
+    }
+  },
+  "tools": {
+    "pwsh": {
+      "path": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+      "sha256": "e94166ed9f376559c1359bafb08bc49e463a494c330f67644ec1d9f1ffeb5ee5",
+      "version": "7.6.10"
+    },
+    "git": {
+      "path": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "sha256": "37c5725818d602e951ba2563b870d62763322956b73373da4c33a0b566a80bc9",
+      "version": "2.53.0.windows.2"
+    },
+    "robocopy": {
+      "path": "C:\\Windows\\System32\\robocopy.exe",
+      "sha256": "e9062b9f540aaf5a557c9d4877410d4d0dcf8cbec126f42b58d0c71d178fcad9",
+      "version": "10.0.26100.1"
+    },
+    "icacls": {
+      "path": "C:\\Windows\\System32\\icacls.exe",
+      "sha256": "cb9e55d4c02f4e55100724d2da9a1267f49e196bd39fcdf36cec6ea6314fad2a",
+      "version": "10.0.26100.1"
+    }
+  },
+  "profile": "Prepend only pinned pwsh directory to accepted30 PATH; retain guarded actor, startupPATHEXT, existing Git/mingw/PS5/Node bindings and output-owned temp/home/profile. Synthetic standalone Git, ACL and junction fixtures only.",
+  "precheck": {
+    "static_verified": true,
+    "seconds": 133.5091821,
+    "post_source_files": 2487,
+    "source_pyc_count": 0,
+    "tool_hashes_and_selector_resolution_verified": true,
+    "prior_seconds": 26169.233313600136,
+    "ceiling_seconds": 29116.454728200137,
+    "job_seconds": 600,
+    "cleanup_seconds": 5,
+    "completion_reserve_seconds": 180,
+    "required_with_full_job_cleanup_reserve_seconds": 918.5091821,
+    "available_seconds": 2947.2214146000006,
+    "native_dispatched": false
+  },
+  "dispatch_readiness": {
+    "reviewer": "38718939-4ee1-4606-82fd-31211b0a06d3",
+    "turn": 31,
+    "verdict": "DISPATCH_READY_AFTER_EXACT_BOOLEAN_ACTIVATION",
+    "approval_input_mismatches": 0,
+    "selection_missing_or_extra": 0,
+    "active_hash_independently_matched": true
+  },
+  "authorization": {
+    "basis": "Existing OWN.CONTINUE/RELEASE.BUDGET2 and independent exact archive17 toolchain/scope/issued-byte review",
+    "decision": "One600s worker Job with5s cleanup/180s reserve for17 synthetic temporary archive fixtures only; no real worktree or shared installation changes",
+    "activation": "After committed record and exact rehash, change only approved:false to true preserving11CRLF and require planned94dc50ec active hash",
+    "stop": "First unexpected failure stops successors, gives zero packet acceptance and retains actual fullCLI debit and original evidence",
+    "limit": "No other37 holds, real workspace archival/removal, service/data operation, full filesystem sandbox, host/native contract, merge/push or human acceptance"
+  },
+  "native_dispatched": false,
+  "acceptance_credit": 0,
+  "limit": "No current-source Git substitution, real worktree archive, full filesystem sandbox, other37 holds, host/native contract, release, merge/deletion or human acceptance. First unexpected failure gives zero packet acceptance.",
+  "docs_impact": "none: execution evidence only; no maintenance implementation or user operation changed"
+}
