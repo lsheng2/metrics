@@ -71,8 +71,47 @@
     "stop": "Any unexpected failure stops successors; retain raw evidence and actual fullCLI debit once; never resume failed34 or this packet",
     "not_authorized": "No other34/S2 nodes, complete Windows environment promotion, host/native implementation or dispatch, service/data operations, merge/deletion/push or human acceptance"
   },
-  "native_dispatched": false,
-  "acceptance_credit": 0,
+  "native_dispatched": true,
+  "result": {
+    "passed": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "root_creation_pid": 62576,
+    "root_exit_code": 0,
+    "normal": true,
+    "scope": "complete-empty",
+    "scope_complete": true,
+    "emergency_cleanup": null,
+    "job_seconds": 24.89597599999979,
+    "full_cli_seconds": 256.0390658,
+    "consumed_seconds": 25347.382391200135,
+    "observed_pathext_stdout": ".CPL\n",
+    "probe_returncode": 0,
+    "probe_stderr": "",
+    "changed_environment_keys": ["PATHEXT"],
+    "applied_pathext": ".COM;.EXE;.BAT;.CMD",
+    "code_inventory_unchanged": true,
+    "source_pyc_count": 0,
+    "source_literal_systemdrive_absent": true,
+    "network_attempts": 0,
+    "sha256": {
+      "full-cli-debit.json": "5415353b5ee78c1ee89cf63e190235587aab70c911da6022cb5de5e222c98d72",
+      "run-once/job.json": "92d827fb1929c508b23485081195bf4b2795d660123f0cf6a1a05d2054fc366e",
+      "run-once/junit.xml": "aad2173ee8e5c61a5af31e21a60ec97b20964874c23a86b6b70fbf6422d26ad6",
+      "run-once/result.json": "1649f7946da546ca64cf2304761e0eca1af857d87129032984ffd177bab01a4e",
+      "run-once/environment-observation.json": "0f7c23d8f9de1c1011fc63c86b2718246746988e8f30a08dad32d28d1e1c9c9f",
+      "run-once/environment-applied.json": "8ea3bcce8f044ce6b83b953aeb4fd60edcd4aeff10ef3db4446f2e0395c34a5c"
+    },
+    "independent_signoff": {
+      "reviewer": "38718939-4ee1-4606-82fd-31211b0a06d3",
+      "turn": 18,
+      "verdict": "BOUNDED_THREE_ORIGINAL_NODES_ACCEPTED",
+      "scope": "Original unchanged all-worktrees nodes under this specific profile only; remaining31, failed34, S2 and whole release unaccepted"
+    }
+  },
+  "finding": "Profile-level root cause is supported for the synthetic all-worktrees boundary: sparse input omitted PATHEXT, installed PS5 produced .CPL only, and changing only PATHEXT restored all three original assertions with clean source closure. No application/test code repair or broad environment qualification is implied.",
+  "acceptance_credit": 3,
   "limit": "Even success proves only this three-case sufficiency boundary, not full34, S2, complete Windows environment, host/pipe, release gate, history disposition or human acceptance. Failed34 remains immutable and unaccepted.",
-  "docs_impact": "none until evidence supports a current qualification-profile rule; no production behavior changed"
+  "docs_impact": "operations: windows-control-session.md distinguishes Python-only from shell-enabled qualification environments; no production behavior changed"
 }

@@ -642,6 +642,10 @@
     "successful_original_shards": [100, 69, 303, 37, 634],
     "duplicate_nodes": 0,
     "failed_packet_acceptance": 0,
+    "incremental_accepted_originals": 3,
+    "current_accepted_original_count": 1146,
+    "current_required_unaccepted_count": 85,
+    "increment_evidence": "powershell-pathext-sufficiency.json",
     "limit": "Verified original catalog partition and normal Job/exact JUnit receipts, not full current-source applicability or whole Release Gate"
   },
   "host_lifetime_oracle_preparation": {
@@ -902,10 +906,10 @@
     "limit": "Metadata observation only, not a repair or test acceptance. Unsupported method fails closed. Failed34 source contamination remains preserved; no source-guard exclusion or shared-system containment claim."
   },
   "native_budget": {
-    "consumed_seconds": 25091.343325400136,
+    "consumed_seconds": 25347.382391200135,
     "ceiling_seconds": 29116.454728200137,
-    "new_native_dispatches": 8,
-    "new_native_debit_seconds": 2771.9506175
+    "new_native_dispatches": 9,
+    "new_native_debit_seconds": 3027.9896833
   },
   "local_gates": {
     "focused_scope": "scripts/tests/test_service_lifecycle_cli.py only; selected isolated no-dotenv runner with strict xfail and raw-process guards",

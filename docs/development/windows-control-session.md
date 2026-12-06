@@ -29,6 +29,28 @@ stop need their own qualification. There is no new owner command to run yet.
 The original `b1b60f7` receipts remain valid for that exact candidate, not for the
 updated package root or an unqualified hosted-owner deployment.
 
+## Qualification Environment Boundaries
+
+A Python-only qualification environment is not automatically suitable for a
+PowerShell child. A shell-enabled profile must pin the selector actually used
+(`powershell.exe` is not `pwsh.exe`) and declare its environment before creation,
+without inheriting unrelated ambient variables or changing a shared interpreter.
+
+On pinned WindowsPowerShell `5.1.26100.9818`, omitting `PATHEXT` produced a runtime
+value of `.CPL` only. The original synthetic all-worktrees invocation then observed
+child completion too late, and its packet also accumulated unbound Windows cache
+files under the frozen source. With all Python/PowerShell source bytes unchanged,
+changing only `PATHEXT` to `.COM;.EXE;.BAT;.CMD` restored the three original cases
+with a normal empty Job and clean source closure.
+
+This [bounded evidence](../../openspec/changes/add-provider-neutral-project-reporting/evidence/powershell-pathext-sufficiency.json)
+supports an explicit executable-extension binding for that shell-enabled class.
+It does not qualify every Windows environment, archive tooling or real service.
+Keep the original Python-only six-probe validator unchanged; a new shell-enabled
+packet needs its own reviewed manifest and consumer evidence. Do not substitute
+sleep/retry, widen source exclusions, spoof system paths or treat old failed
+partial results as accepted.
+
 ## Startup Profile Binding
 
 ### Offline Host Diagnostic Inputs
