@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "purpose": "Exact five report-lane wrapper qualification receipt, not an execution ledger",
+  "frontier": "../tasks.md",
+  "root": "D:\\AIGC\\m13-1206\\f17-release-scratch5-v1",
+  "source_commit": "9f69906b30b39fff77adc9cad1ece45e92995062",
+  "nodes": 5,
+  "source_files": 2490,
+  "bindings": 77184,
+  "packet_sha256": "271ad8b4316609b6d5bcf9ac549caf9bc5a56ca62c37ed635fdbeb8c683c197b",
+  "inactive_approval_sha256": "2690401fd95b18a6b2873782697b334227f9f4b33410f2c6672e5d85adf5a9e7",
+  "planned_active_approval_sha256": "dad12ecbb8e14712098c81f1dbdc6b70e07b548eac99c7ab92859d124ac8542f",
+  "issuer_review": {
+    "reviewer": "38718939-4ee1-4606-82fd-31211b0a06d3",
+    "turn": 42,
+    "verdict": "INACTIVE_ISSUANCE_READY",
+    "scripts": ".tmp\\release-scratch5-20261206",
+    "sha256": {
+      "prepare_packet.py": "2e80f540729fbfa831cddd4f49853933982a4ed16b9f402bb35830c597592259",
+      "run_packet.py": "bfb4c4c888155cd9b59c82e933527d7832a53fb38a6c53c2cec6bb74e6bd1ece",
+      "selection.py": "866dea5b1ca5ef01458900345bd111db76600acda96aa952807064ea6df74b62",
+      "dispatch_packet.ps1": "8e2cc10b0e0ab81260c5f55f893b52cb4a73f3a7ba35ab4a4ed57d437bf4469e",
+      "derive_scratch5_packet.py": "dd0c94c49273f4f4097383d1e26985589c24d25c7533030c3f2b9e2779eb0f3a"
+    }
+  },
+  "effects": {
+    "refusal_nodes": 2,
+    "positive_child_nodes": 3,
+    "child_semantics": "Separate ai_host/reporting processes; local file-SQLite/threaded publication with patched Grafana importer, local publication-boundary checks and synthetic summary-delta domain cases; no managed serve bootstrap or provider/model call",
+    "child_argv": "Original -I -B and90s timeout unchanged",
+    "runtime_scratch": "Only source/tmp_ui_validation/.owned-runtime-scratch.json precreated/read-only/hash-bound; temporary child directories use existing TemporaryDirectory cleanup, marker-only state required before/after",
+    "guard": "Existing strict full-tree guard unchanged, no exclusions or external cleanup",
+    "parent_loopback_allowed": false
+  },
+  "precheck": {
+    "static_verified": true,
+    "seconds": 127.5878292,
+    "post_source_files": 2490,
+    "source_pyc_count": 0,
+    "scratch_marker_only": true,
+    "prior_seconds": 26812.758237900136,
+    "ceiling_seconds": 29116.454728200137,
+    "job_seconds": 600,
+    "cleanup_seconds": 5,
+    "completion_reserve_seconds": 180,
+    "required_with_full_job_cleanup_reserve_seconds": 912.5878292,
+    "available_seconds": 2303.6964903000007,
+    "native_dispatched": false
+  },
+  "dispatch_readiness": {
+    "reviewer": "38718939-4ee1-4606-82fd-31211b0a06d3",
+    "turn": 43,
+    "verdict": "DISPATCH_READY_AFTER_EXACT_BOOLEAN_ACTIVATION",
+    "approval_input_mismatches": 0,
+    "selection_missing_or_extra": 0,
+    "marker_only_readonly": true,
+    "active_hash_independently_matched": true
+  },
+  "authorization": {
+    "basis": "Existing OWN.CONTINUE/RELEASE.BUDGET2 and exact independent issued-byte/child-effect/scratch review",
+    "decision": "One600s worker Job for exact5 wrappers,5s cleanup/180s reserve; preserve original90s childtimeouts and separate host/reporting processes",
+    "activation": "After committed record and exact rehash, change only approved:false to true preserving11CRLF and require planneddad12ecb active hash",
+    "stop": "First unexpected failure or scratch residue stops successors, zero packet credit, actual fullCLI debit and raw evidence retained",
+    "limit": "Only declared marker-owned scratch; no exclusions, external cleanup, direct-I/shared-runtime writes, other30 holds, host/native contract, merge/removal/push or human acceptance"
+  },
+  "native_dispatched": false,
+  "acceptance_credit": 0,
+  "limit": "Exact five wrapper nodes only, not broad writable source or full child-module acceptance. Shared-runtime direct-I cache safety, other30 holds, host/native contract, merge/removal and human acceptance remain separate.",
+  "docs_impact": "none: a reviewed qualification scratch profile only; production/test/runner implementation unchanged"
+}
