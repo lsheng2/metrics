@@ -906,10 +906,10 @@
     "limit": "Metadata observation only, not a repair or test acceptance. Unsupported method fails closed. Failed34 source contamination remains preserved; no source-guard exclusion or shared-system containment claim."
   },
   "native_budget": {
-    "consumed_seconds": 25347.382391200135,
+    "consumed_seconds": 25611.187901500136,
     "ceiling_seconds": 29116.454728200137,
-    "new_native_dispatches": 9,
-    "new_native_debit_seconds": 3027.9896833
+    "new_native_dispatches": 10,
+    "new_native_debit_seconds": 3291.7951936
   },
   "local_gates": {
     "focused_scope": "scripts/tests/test_service_lifecycle_cli.py only; selected isolated no-dotenv runner with strict xfail and raw-process guards",

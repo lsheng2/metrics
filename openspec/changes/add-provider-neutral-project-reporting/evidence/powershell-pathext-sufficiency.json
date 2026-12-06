@@ -161,9 +161,63 @@
       "stop": "First unexpected failure stops successors and gives zero packet acceptance; preserve all receipts and debit actual full CLI once",
       "limit": "No54other holds, S2, host/native implementation, services/data operations, merge/deletion/push or human acceptance"
     },
-    "native_dispatched": false,
+    "native_dispatched": true,
     "acceptance_credit": 0,
-    "limit": "54 other original holds remain required; first failure gives zero packet acceptance. No archive, real service, host/native contract, whole release, merge/deletion or human acceptance."
+    "result": {
+      "passed": false,
+      "observed_passed": 1,
+      "observed_failures": 1,
+      "not_run": 29,
+      "root_creation_pid": 56732,
+      "root_exit_code": 1,
+      "scope": null,
+      "verdict": null,
+      "emergency_cleanup": "requested; complete-empty; cleanup_complete=true; errors=[]",
+      "job_seconds": 20.001399900007527,
+      "full_cli_seconds": 263.8055103,
+      "consumed_seconds": 25611.187901500136,
+      "source_pyc_count": 0,
+      "source_literal_systemdrive_absent": true,
+      "network_attempts": 0,
+      "failure": "test_shouldShareFilesystemLocksAcrossProcesses: spawned children reexecuted unguarded run_nodes.py as __mp_main__, entered pytest and hit FileExistsError opening the parent's test-events.jsonl",
+      "sha256": {
+        "full-cli-debit.json": "de0dbcac24b399c0dea4a1ea4a11894bb9b13d1d99353024fea7831ebc4415a6",
+        "run-once/job.json": "c47cecb54e4432b8bc1a754d0aec54969694a1964687c4516c13c2158e49132c",
+        "run-once/junit.xml": "fd7329b85a269fe24725803e51f1221e6119b72d65ad1c0d6c4981a8a4a2beb6",
+        "run-once/result.json": "f72267c768a58121b5726195837004980bd62798efe40ffff13779bf00b9f4dc"
+      },
+      "review": "38718939-4ee1-4606-82fd-31211b0a06d3 turn21 confirmed harness reentry RCA, not product lock failure; entire failed packet0accepted"
+    },
+    "limit": "All31 remain unaccepted alongside54 other holds; first observed pass gives no credit. No archive, real service, host/native contract, whole release, merge/deletion or human acceptance."
+  },
+  "spawn_safe_actor_repair": {
+    "source": "scripts/validation/owned_node_actor.py",
+    "tests": "scripts/tests/test_owned_node_actor.py",
+    "root": "D:\\AIGC\\m13-1206\\owned-node-actor-main-guard-v1",
+    "red_sha256": "160f83fe8fb57c48a59b40a4248ca2d7f52dee96fea1f00251fc792d739b1f6f",
+    "green_sha256": "fdecc8ad7f20fddec9be7081c3a8dfd84dcbcb8b00d2457ab8aaeb97ff682182",
+    "red_failures": 2,
+    "green_passed": 2,
+    "network_attempts": 0,
+    "old_actor_sha256": "90588483538048c3d3c9b4573afa2eede9d506d672b7a4f7284bac7bf395ec50",
+    "new_actor_sha256": "e9b9169d07b4cac3dbeb91b76abc434f7aaa3c30cf90b4556aa35bd3005b749e",
+    "preservation": "AST comparison confirms all27 original top-level execution statements are unchanged inside a sole __name__ == __main__ guard; no file-lock or frozen test-oracle edits",
+    "old_bound_actor_modified": false,
+    "native_witness_passed": false,
+    "review": {
+      "reviewer": "38718939-4ee1-4606-82fd-31211b0a06d3",
+      "turn": 22,
+      "verdict": "COMMIT_READY_NOT_NATIVE_READY",
+      "blocking_findings": 0
+    },
+    "boundary_gate": {
+      "output": ".tmp\\owned-node-actor-boundaries-20261206.json",
+      "after_fetch": true,
+      "passed": true,
+      "checked_files": 1492,
+      "existing_baseline_violations": 62
+    },
+    "limit": "Pure replay guards do not replace the separately reviewed real multiprocessing lock witness"
   },
   "limit": "Even success proves only this three-case sufficiency boundary, not full34, S2, complete Windows environment, host/pipe, release gate, history disposition or human acceptance. Failed34 remains immutable and unaccepted.",
   "docs_impact": "operations: windows-control-session.md distinguishes Python-only from shell-enabled qualification environments; no production behavior changed"

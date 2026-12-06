@@ -51,6 +51,20 @@ packet needs its own reviewed manifest and consumer evidence. Do not substitute
 sleep/retry, widen source exclusions, spoof system paths or treat old failed
 partial results as accepted.
 
+### Multiprocessing-Safe Test Actor
+
+New closed-node packets that use Windows multiprocessing bind
+`scripts/validation/owned_node_actor.py` from their immutable source copy.
+Its authentication, closed collection, isolated settings and network policy run
+only as `__main__`. A spawned interpreter can replay the file as `__mp_main__`
+without rereading the execution packet, starting pytest or reopening the parent's
+exclusive event journal.
+
+Keep historical packet-bound actors unchanged. Selecting the tracked actor is a
+new packet input, not permission to retarget an old receipt or bypass the owned
+controller. Pure replay tests prove import inertness only; a separately admitted
+real multiprocessing witness is still required before claiming native behavior.
+
 ## Startup Profile Binding
 
 ### Offline Host Diagnostic Inputs
