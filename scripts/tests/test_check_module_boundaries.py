@@ -458,7 +458,7 @@ class GitRepo:
 
     def run(self, *args: str) -> subprocess.CompletedProcess:
         return subprocess.run(
-            [sys.executable, "-I", str(GATE), "--root", str(self.root), *args],
+            [sys.executable, "-I", "-B", str(GATE), "--root", str(self.root), *args],
             cwd=self.tmp, env=self.env, capture_output=True, encoding="utf-8", check=False,
         )
 

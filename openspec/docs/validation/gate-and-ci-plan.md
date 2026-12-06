@@ -69,6 +69,15 @@ Current observed result on 2026-11-13: plain lane `932 passed, 2 skipped` in 242
 - Legacy allowances name already-oversized files with an owner and split plan. They apply only in changed-file mode, only while the base revision (`HEAD`) is already over the limit, and allow zero added lines. Explicit paths and `--all` are strict.
 - `scripts/tests/test_check_file_size_limits.py` keeps the matcher, ratchet and whole-repository coverage honest. `scripts/tests` is outside `pytest.ini` defaults; run it explicitly.
 
+### Module-Boundary Gate Source Isolation
+
+Direct execution of `scripts/check_module_boundaries.py` disables bytecode writes
+before importing repository-local helpers, including when called with `-I` alone.
+This does not alter gate assertions, explicit baseline writes or output validation.
+Qualification callers still use the pinned interpreter with `-I -B` and verify
+closed source inputs before and after execution; the CLI safeguard is not a
+general permission to import other tools from a frozen source tree.
+
 ## Release Gate
 
 Use this before merge to the default branch, release branches, or broad release-readiness claims. Run the complete [Full Local Gate](#full-local-gate) first, then run:

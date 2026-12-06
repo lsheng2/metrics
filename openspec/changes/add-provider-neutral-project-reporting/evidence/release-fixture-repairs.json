@@ -197,6 +197,32 @@
     },
     "limit": "Focused repair proof only. Original scripts1154 packet remains failed with0accepted; fresh independent qualification required."
   },
+  "scripts_source_isolation": {
+    "failure_root": "D:\\AIGC\\m13-1205\\f17-release-scripts-v2",
+    "readonly_copy_root_cause": "scripts/tests/test_jql_runtime_qualification.py vendor_root uses copytree/copy2 then edits copied artifacts; read-only source metadata leaks into mutable test data",
+    "readonly_copy_fix": "Use copy_function=shutil.copyfile, matching the already corrected provider tamper fixture; never chmod actual frozen inputs",
+    "bytecode_root_cause": "GitRepo.run starts -I without-B; module gate imports exactly module_boundaries_support/project_full_stack_support, producing the observed two313 caches. Unchanged SyntheticRepo acceptance callers also reproduce this.",
+    "bytecode_fix": "Unit GitRepo explicitly uses-I-B. More importantly direct module-boundary CLI sets dont_write_bytecode before local imports, covering unchanged acceptance/direct callers without editing frozen acceptance tests.",
+    "root": "D:\\AIGC\\m13-1205\\scripts-source-isolation-proof-v1",
+    "initial_red_sha256": "e287af7322a10cbd0e98d8a4e22cbb83b458810a55f6734fa6a1c5cd34460d8a",
+    "initial_green_sha256": "818bf6c43211bb8ebb24e6f6fe22aa6ae90164dd9498cc3616e8a9fae3e124ee",
+    "caller_expansion_red_sha256": "786ba1ba897529e4f101fa9e896679488df0dffa9ca24ebaf6d7366c0d299f6d",
+    "complete_green_sha256": "010c70bc328ed63f4a95139df78642c87b27d2cbe5d06bbadbac36d7268fd910",
+    "proof": "2RED->63focusedPASS; expanded actual acceptance-caller guard1RED/2PASS ->72focusedPASS with2 current-checkout Git tests deliberately deselected, not passed",
+    "guards": "Three supplemental cases exercise real readonly copying and real CLI helper imports from a private minimal source copy; no fake bytecode emitter or mocked business validator",
+    "old_extra_cache_hashes": {
+      "module_boundaries_support.cpython-313.pyc": "12ba4f20db8a35efd3f77348ad21c14b783bf2e5560395a7ba0934c477152be3",
+      "project_full_stack_support.cpython-313.pyc": "591aacc312715d519fd50967302c26302feace89d872458c2b98983861ae2f95"
+    },
+    "docs_impact": "operations: direct CLI source-isolation semantics documented in openspec/docs/validation/gate-and-ci-plan.md; gate assertions and output/baseline rules unchanged",
+    "review": {
+      "agent_id": "7d1b9170-e042-4ba1-9b40-6d21361d3f34",
+      "mode": "Strict static PowerShell/source reads only",
+      "blocking_findings": 0,
+      "verdict": "Commit-ready: producer protects unchanged acceptance callers, three real-boundary guards and retained failure evidence verified. No native readiness."
+    },
+    "limit": "Original179 observed passes earn0packet acceptance; fresh closed source and independent1157-node readiness remain required"
+  },
   "serve_stop_file_ownership": {
     "status": "INDEPENDENTLY_REVIEWED_PURE_PASS_PENDING_ENTRY_PROFILE",
     "owner": "ai_host/tests/test_serve_process.py",

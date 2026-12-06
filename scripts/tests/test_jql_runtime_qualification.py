@@ -13,7 +13,7 @@ pytestmark = pytest.mark.skipif(sys.platform != 'win32', reason='JQL process adm
 @pytest.fixture
 def vendor_root(tmp_path):
     destination = tmp_path / 'provider_sync' / 'out' / '_jql'
-    shutil.copytree(ROOT / 'provider_sync' / 'out' / '_jql', destination)
+    shutil.copytree(ROOT / 'provider_sync' / 'out' / '_jql', destination, copy_function=shutil.copyfile)
     manifest_path = destination / 'manifest.json'
     manifest = json.loads(manifest_path.read_bytes())
     manifest['node_tested'] = '22.18.0'

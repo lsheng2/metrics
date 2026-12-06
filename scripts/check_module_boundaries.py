@@ -19,6 +19,9 @@ from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
 
+if __name__ == "__main__":
+    sys.dont_write_bytecode = True
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.module_boundaries_support import (
     BASELINE_PATH, CONFIG_PATH, ENTRY_KEYS, EXCEPTIONS_PATH, SCHEMA_VERSION, BoundaryException, Config, InputError,

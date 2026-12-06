@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "SCRIPTS_V1_FAILED_V2_REPAIRED_INACTIVE",
+  "status": "SCRIPTS_V2_FAILED_READONLY_COPY_AND_CHILD_BYTECODE_REPAIR",
   "authority": "Owner2026-12-05T23:23 unattended technical continuation; coordinator declares bounded execution supplement, not personal acceptance",
   "catalog": {
     "source": "release-collection-preflight.json",
@@ -818,9 +818,52 @@
       "blocking_findings": 0,
       "verdict": "READY only for fresh1154; repaired source, unchanged actor/selection, original FAILED predecessor/empty emergency cleanup, authentication and complete budget verified"
     },
-    "native_dispatched": false
+    "native_dispatched": true,
+    "result": {
+      "testcase_passed_observed": 179,
+      "testcase_errors": 1,
+      "not_run": 974,
+      "accepted_cases": 0,
+      "root_creation_pid": 49996,
+      "root_exit_code": 1,
+      "normal": null,
+      "scope": null,
+      "emergency_cleanup": "requested/complete-empty/cleanup_complete=true/errors=[]",
+      "job_seconds": 110.26901300001191,
+      "full_cli_seconds": 198.8921922,
+      "consumed_seconds": 20595.887293700132,
+      "source_pyc_count": 2,
+      "network_attempts": null,
+      "network_count_limit": "Post-test source guard raised before actor printed its final count; deny-network policy is not an observed zero count",
+      "failed_node": "scripts/tests/test_jql_runtime_qualification.py::test_qualification_preserves_artifacts_and_only_updates_tested_node",
+      "failures": "Fixture copytree inherited read-only manifest; postcheck separately refused two unbound CPython313 helper caches created during module-boundary subprocess testing",
+      "source_audit": "2462 original files hash-equal/read-only, missing0/redirected0; two extra caches/directories retained, so source remains NOT CLOSED",
+      "source_audit_sha256": "5b1e939e354e3b2c55fee9bc5435f66522f3823f717f20f2dc5b35ada3f9856a",
+      "sha256": {
+        "full-cli-debit.json": "dc17d60d1bb980648e3cb60c1a35ce5849fef2ff72309dcd89307c616a68abbe",
+        "run-once/job.json": "e665e283cceb6676dbdfb1461ce4f43a86a893903760ff7072662af38ad3e4da",
+        "run-once/junit.xml": "77971eff2ecd6f89cc7113639694fad155c63b96df352aa4570ba1c34c1c45bb",
+        "run-once/result.json": "059efd1464b7b07e370b2a0a12a8f9536258b34d7cd6e2c60c41b815f99f1ec0"
+      },
+      "limit": "Failed contaminated v2 retained verbatim, no cache cleanup or acceptance carry; later dispatch stopped"
+    }
   },
   "pending_static_eligibility": {
+    "sle_native_carry": {
+      "reviewer": "83207a1d-34f2-4b75-a267-3a278aa45664",
+      "scope": "Exact original N1-N4 node identities, still claimed only for the selected own-console-role-v2 ownership candidate",
+      "source_commit": "b1b60f7",
+      "packet_sha256": "80be07d334024671393d85e1a3f2cc98c85cc8f42fe6668368003cbc37b3a540",
+      "selected_helper_descriptor_sha256": "3a9991e03175b06e070e68a2d1e263d3f9da4297539176ec5fe18aade587bd41",
+      "unselected_git_template_sha256": "8afd02981672772ff57209355144b8a40aefe43b455cb659b40f0c6e339a91ce",
+      "resolved_difference": "Approved candidate intentionally copied direct/base creator descriptor from own-inner-oracle-v1; Git template names the venv launcher creator. This is not new drift in the selected native candidate.",
+      "dependencies": "Reviewer verified native test/payload/classifier and relevant ownership/Win32/creation/value code unchanged; the stable selector patch does not affect these four cases",
+      "coordinator_recheck": "Original packet/state/descriptor hashes unchanged; all four original Job/JUnit/qualification hashes match, each1actualcase/root0/normal/complete-empty/no emergency; actual creator/actor/conhost file pins still match",
+      "evidence": "console-ownership-qualification.json steps N1-N4; original eight-Job signoff remains the authority",
+      "native_rerun": false,
+      "new_debit_seconds": 0,
+      "limit": "No claim for the unselected Git template, new creator/profile/source candidate, or new resources. Any changed selected runtime/helper/input requires separate fresh admission."
+    },
     "pm_history": {
       "agent_id": "624e6082-cb01-4e42-8490-4004917e4ae9",
       "original_unaccepted": 170,
@@ -866,7 +909,7 @@
     },
     "limit": "Static eligibility only, not test PASS, packet issuance or whole Release Gate"
   },
-  "remaining_scope": "Scripts/PM/UI/host and four SLE native probes still need exact execution/results or reviewed applicability; host runtime entries/Grafana/source-copy prerequisites remain explicit gates",
+  "remaining_scope": "Scripts/PM/UI/host still need required execution/results; original N1-N4 use selected-candidate-bound carry only, not current-template qualification. Host runtime entries/Grafana/source-copy prerequisites remain explicit gates",
   "whole_release_gate_passed": false,
   "human_acceptance": false,
   "merge_performed": false
