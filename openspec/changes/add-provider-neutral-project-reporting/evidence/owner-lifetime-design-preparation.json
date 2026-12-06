@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "status": "POLICY_CONTRACT_ORACLE_FREEZE_READY_EXACT_CP1_PENDING",
+  "authority": {
+    "owner_timestamp": "2026-12-06T14:03:13.353+08:00",
+    "owner_message": "agree with your suggestion; please start the execution",
+    "scope": "Recommended independent owner-lifetime design and acceptance preparation",
+    "exact_cp1_approved": false,
+    "human_acceptance": false,
+    "native_dispatch_authorized": false
+  },
+  "baseline": {
+    "head": "8430819b37ae2c622f5cdaef8ec8ac90af15d7c8",
+    "worktree_clean_before_changes": true,
+    "native_consumed_seconds": 22319.39270790013,
+    "native_ceiling_seconds": 29116.454728200137,
+    "new_native_debit_seconds": 0,
+    "previous_failures_and_qualified_sources_modified": false
+  },
+  "source_inspection": {
+    "codebase_memory_generation": "2026-12-06T06:01:20Z",
+    "ownership_control_files": "metadata_match; best-effort index only, direct source reads used",
+    "scope_gaps": "Only excluded SLE __pycache__ directories reported",
+    "missing_guessed_path": "_control_protocol.py does not exist; no existing RPC functionality assumed",
+    "index_rebuilt": false
+  },
+  "scope": {
+    "proposal": "../service-owner-lifetime.md",
+    "delta": "../specs/hosted-service-owner-policy/spec.md",
+    "policy_manifest": "../owner-policy-feature-list.json",
+    "policy_features": 8,
+    "policy_cases": 10,
+    "implemented_policy_features": 0,
+    "first_slice": "Explicitly hosted owner with registered StopFile plans and in-process policy only",
+    "new_prerequisite": "Owner must be independently hosted before a service client connects; no client auto-spawn or detach",
+    "grafana_limit": "Current Grafana stop uses PID console control and forced stops are abnormal; separate private-console/readiness/normal-stop qualification required",
+    "native_transport_and_cutover": "Separate mandatory gates; not claimed by pure policy tests",
+    "production_code_changed": false
+  },
+  "verification": {
+    "root": "D:\\AIGC\\m13-1206\\owner-lifetime-design-v1",
+    "smoke": {
+      "junit": "smoke.xml",
+      "sha256": "10185206a2515843ad1bf509e77c73418b8c3bc6b77373a4baf162f6eccbec28",
+      "passed": 39,
+      "network_attempts": 0,
+      "scope": "Existing ControlSession and owned-scope tests with IO doubles"
+    },
+    "proposal": {
+      "junit": "proposal.xml",
+      "sha256": "3f14853596a73f686bffeda41833f094e953289fdaea2dfd9d8e4ff93a421c5b",
+      "existing_passed": 39,
+      "proposal_xfailed": 10,
+      "network_attempts": 0,
+      "compute_done": "0/8 features done; exit1 is expected pending status, not acceptance",
+      "limit": "Future API imports fail as expected; this does not validate the future policy implementation or native lifetime."
+    },
+    "final_proposal": {
+      "junit": "proposal-final.xml",
+      "sha256": "269578fa269237854a4fb7e828f8638975a45d296f61b23c002eba196e497e76",
+      "existing_passed": 39,
+      "proposal_xfailed": 10,
+      "network_attempts": 0,
+      "compute_done": "0/8 features done; expected pending exit1 explicitly checked",
+      "review_corrections": "Unknown/principal wire fields, over-limit start/status/stop, existing-id conflict before deadline-limit evaluation, retained expired rejection, raw query-event no-IO checks and native escape guards",
+      "limit": "This supersedes the earlier draft XML for freeze identity only, not as implementation or native acceptance."
+    },
+    "hygiene": "Size and whitespace passed; sole tasks1199 lines",
+    "module_gate": "After git fetch origin: passed=true,1482 files,62 unchanged baseline violations",
+    "openspec": "Strict validation passed",
+    "history": "Six completed observation/settlement decisions moved verbatim to existing execution-history.md and compared with HEAD"
+  },
+  "reviews": {
+    "architecture_agent": "cf6b9b25-b79f-4085-a7bc-6b14f681a4d6",
+    "validation_agent": "fbf8bc04-77bd-4ecc-bad7-2a532c5c9755",
+    "architecture_result": "Final static delta review:0 remaining blockers; contract/oracle preparation ready for exact POLICY CP1, not implementation/native/human acceptance",
+    "validation_result": "Final delta/hash/XML review:0 blocking findings;8 policy features/10 pending nodes, valid39PASS/10XFAIL evidence, no feature/native acceptance",
+    "status": "BOTH_STATIC_REVIEWS_COMPLETE_EXACT_CP1_PENDING"
+  },
+  "proposed_contract_bindings": {
+    "service-owner-lifetime.md": "9ab18cc354c744bff8621ef3394637cfe7334a2b0c53020800a26f49132fe6d7",
+    "specs/hosted-service-owner-policy/spec.md": "104d67985208269bd466c2cbfe761c5bcce8561b00dff589dbd052a0288f05cb",
+    "owner-policy-feature-list.json": "12fac686191fbf60155af60e314627f76746b0e4569c274791771962b6479d1c",
+    "service_lifecycle_engine/tests/test_hosted_owner_policy_proposal.py": "bafa9fd23fa0f72a2bf4f41a880300c963ecf09cc68e29553b7b7ce685c22dd6",
+    "service_lifecycle_engine/tests/hosted_owner_policy_support.py": "06bcacba65a7699cbcabf7b23d13c55f9dc350450703b7a3cf6e38f191dded97"
+  },
+  "docs_impact": "Architecture/operations/reference: current Windows guide explicitly labels migration proposed, with no available owner command",
+  "whole_release_gate_passed": false,
+  "merge_or_removal_performed": false
+}

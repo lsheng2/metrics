@@ -73,11 +73,13 @@
     "human_gate_distinction": "H1/Checkpoint2 block whole-topic/archive/parent acceptance, not every bounded technical merge automatically; mandatory release/runtime/retention and new public-contract approval still block here."
   },
   "owner_decision_request": {
-    "status": "USER_UNAVAILABLE_NO_APPROVAL",
+    "status": "DIRECTION_APPROVED_EXACT_CONTRACT_PENDING",
     "question": "Approve separate owner-lifetime migration design preserving launcher UX, keep bounded scope with blockers, or design explicit workflow retirement",
     "recommended_option": "Design an explicit long-lived owner contract, with exact acceptance review before implementation and no PID compatibility fallback",
     "observed_response": "User unavailable and will review later; work autonomously where safe, do not proceed on an unfounded assumption",
-    "safe_boundary": "Do not change the public lifetime contract, migrate live services, merge or remove the worktree. Finish the already admitted UI693 operation and preserve actual evidence; unresolved required gates remain open.",
+    "owner_response_2026_12_06_1403": "agree with your suggestion; please start the execution",
+    "approved_scope": "Begin recommended independent owner-lifetime design and acceptance preparation. Exact public contract/oracle approval remains a separate gate before implementation.",
+    "safe_boundary": "No production lifetime implementation, live service migration, main merge or worktree removal yet. Preserve completed UI693 evidence, all failures and actual22319.39270790013 debit.",
     "human_acceptance": false
   },
   "native_dispatch_authorized": false,

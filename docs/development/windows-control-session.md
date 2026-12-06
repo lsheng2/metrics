@@ -9,6 +9,20 @@ technical signoff has passed. Historical incident disposition and human Checkpoi
 remain open. No production
 profile, deployment qualification or historical-risk waiver is implied.
 
+## Managed Launcher Boundary
+
+The current local/E2E/full-stack launchers still use the legacy lifecycle engine.
+The private owned-control qualification above does not certify that engine's
+PID-based control paths or provide a background owner service.
+
+An [explicit hosted-owner migration](../../openspec/changes/add-provider-neutral-project-reporting/service-owner-lifetime.md)
+is proposed, not implemented. Its first policy slice uses registered StopFile
+plans and an owner hosted independently of short-lived clients; a missing owner
+must refuse without auto-starting a daemon. The owner-host prerequisite and exact
+contract still require approval before implementation. Grafana is not a StopFile
+consumer: its private-console readiness and graceful-stop qualification are a
+separate mandatory gate. There is no new owner command to run yet.
+
 ## Startup Profile Binding
 
 The private `windows-startup-closure-v1.json` manifest is strict: unknown/duplicate

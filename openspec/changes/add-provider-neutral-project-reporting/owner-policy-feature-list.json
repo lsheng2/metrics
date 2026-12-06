@@ -1,0 +1,65 @@
+{
+  "change": "add-provider-neutral-project-reporting",
+  "features": [
+    {
+      "id": "OWNER-POLICY-1",
+      "behavior": "Owner-side policy rejects unregistered or caller-supplied launch authority before workload IO; not native transport proof.",
+      "spec": "openspec/changes/add-provider-neutral-project-reporting/specs/hosted-service-owner-policy/spec.md",
+      "scenario": "Reject caller-supplied authority before workload IO",
+      "acceptance_tests": ["service_lifecycle_engine/tests/test_hosted_owner_policy_proposal.py::test_registered_plan_boundary_rejects_wire_authority"]
+    },
+    {
+      "id": "OWNER-POLICY-2",
+      "behavior": "Trusted peer facts and exact namespace bind policy dispatch; not a claim of Windows ACL enforcement.",
+      "spec": "openspec/changes/add-provider-neutral-project-reporting/specs/hosted-service-owner-policy/spec.md",
+      "scenario": "Reject peer and namespace mismatch",
+      "acceptance_tests": ["service_lifecycle_engine/tests/test_hosted_owner_policy_proposal.py::test_peer_and_namespace_mismatch_refuse_before_creation"]
+    },
+    {
+      "id": "OWNER-POLICY-3",
+      "behavior": "Request identity and original deadline survive retries and caller mutation without duplicate creation.",
+      "spec": "openspec/changes/add-provider-neutral-project-reporting/specs/hosted-service-owner-policy/spec.md",
+      "scenario": "Repeated request cannot relaunch or extend its deadline",
+      "acceptance_tests": ["service_lifecycle_engine/tests/test_hosted_owner_policy_proposal.py::test_request_replay_cannot_relaunch_or_renew_deadline"]
+    },
+    {
+      "id": "OWNER-POLICY-4",
+      "behavior": "Bounded receipt eviction cannot turn an old sequence into a new operation.",
+      "spec": "openspec/changes/add-provider-neutral-project-reporting/specs/hosted-service-owner-policy/spec.md",
+      "scenario": "Evicted sequence remains non-executable",
+      "acceptance_tests": ["service_lifecycle_engine/tests/test_hosted_owner_policy_proposal.py::test_evicted_request_is_unknown_and_never_executed_again"]
+    },
+    {
+      "id": "OWNER-POLICY-5",
+      "behavior": "Policy retains original scope/root beyond request lifetime and refuses a concurrent same-service generation; not OS client-exit proof.",
+      "spec": "openspec/changes/add-provider-neutral-project-reporting/specs/hosted-service-owner-policy/spec.md",
+      "scenario": "Owner retains a generation beyond request lifetime",
+      "acceptance_tests": ["service_lifecycle_engine/tests/test_hosted_owner_policy_proposal.py::test_owner_retains_generation_after_request_lifetime"]
+    },
+    {
+      "id": "OWNER-POLICY-6",
+      "behavior": "Readiness failure records ABORTED and cleans the originally held scope without PID control.",
+      "spec": "openspec/changes/add-provider-neutral-project-reporting/specs/hosted-service-owner-policy/spec.md",
+      "scenario": "Readiness error cleans the originally created scope",
+      "acceptance_tests": ["service_lifecycle_engine/tests/test_hosted_owner_policy_proposal.py::test_readiness_failure_aborts_and_closes_original_scope"]
+    },
+    {
+      "id": "OWNER-POLICY-7",
+      "behavior": "Normal stop requires registered StopFile, original-root exit0 and successful owned complete-empty verdict.",
+      "spec": "openspec/changes/add-provider-neutral-project-reporting/specs/hosted-service-owner-policy/spec.md",
+      "scenario": "Normal stop uses StopFile and original capabilities",
+      "acceptance_tests": ["service_lifecycle_engine/tests/test_hosted_owner_policy_proposal.py::test_normal_stop_uses_stopfile_and_original_capabilities"]
+    },
+    {
+      "id": "OWNER-POLICY-8",
+      "behavior": "Denied observation, nonzero exit and remaining owned members cannot normalize a failed generation; unresolved cleanup blocks replacement.",
+      "spec": "openspec/changes/add-provider-neutral-project-reporting/specs/hosted-service-owner-policy/spec.md",
+      "scenario": "Unknown stop refuses normal completion and reuse",
+      "acceptance_tests": [
+        "service_lifecycle_engine/tests/test_hosted_owner_policy_proposal.py::test_abnormal_stop_never_normalizes_failed_generation[query-denied]",
+        "service_lifecycle_engine/tests/test_hosted_owner_policy_proposal.py::test_abnormal_stop_never_normalizes_failed_generation[nonzero]",
+        "service_lifecycle_engine/tests/test_hosted_owner_policy_proposal.py::test_abnormal_stop_never_normalizes_failed_generation[remaining-member]"
+      ]
+    }
+  ]
+}

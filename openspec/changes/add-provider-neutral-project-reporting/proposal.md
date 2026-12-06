@@ -8,6 +8,11 @@ Chiplet只是一个项目实例，不能作为生产模块名、默认范围、p
 
 ## What Changes
 
+- 2026-12-06 owner approved preparing the [explicit hosted-owner design](service-owner-lifetime.md)
+  to preserve service survival after a short-lived client exits without PID control.
+  The first proposed gate is StopFile owner policy only; exact contract approval,
+  local authenticated transport, native lifetime proof and Grafana cutover remain
+  separate. No owner host or product migration is implemented by this proposal.
 - 2026-11-11 AI接入改为[MDB-2](../embed-ai-base-runtime-in-process/proposal.md)进程内运行时：未完成的W4.REPLAN/W5
   经project_management同步task-run端口与`ai_profiles`精确`id@version`调用；下列SDK/注册/connector/pack条目仅为历史。
 - 2026-11-06根据语言跳转后的工作台39.6秒、169次Git调用的诊断，
