@@ -510,6 +510,74 @@
       }
     }
   },
+  "scripts_final_packet": {
+    "root": "D:\\AIGC\\m13-1206\\f17-release-scripts-final-v1",
+    "source_commit": "a7e26b54cd8d8e7091db2a3d113581c236089edb",
+    "nodes": 634,
+    "source_files": 2480,
+    "bindings": 54675,
+    "packet_sha256": "e5848055e6320dabb3d2256a755dffccfdd9c019dff0aba9d9e7b28431399b60",
+    "inactive_approval_sha256": "fe406710ada8147d071cc4e39b6092b35f4ab9e7dd4fb3e4d961455badf56a2b",
+    "planned_active_approval_sha256": "1876a0f82b26fdce440fd2872e3b52ff5712b92657066ae55845829b2f8493de",
+    "issuer_review": {
+      "reviewer": "de36a387-6c5d-4517-bac0-c6e3fca94ad9",
+      "turn": 11,
+      "verdict": "INACTIVE_ISSUANCE_READY",
+      "scripts": ".tmp\\release-scripts-final-20261206",
+      "sha256": {
+        "selection.py": "fcedc6d08ef1d3efa091cca0bb41aeece962f5e8f293d86fe8c6291b3aa6ce44",
+        "prepare_packet.py": "8c51d4b112e32e23e5493b285ab96f105a52c139905bd7fd2295a8ef18ece550",
+        "run_packet.py": "d134ccc2f20365136fc43adc62a8305c9b0a2da5fcb0a06ec12cf72a7e555053",
+        "dispatch_packet.ps1": "05ca4509ca4509ca48c0364389c6e7ff3571c521d2fc72c0ba97190524f9312e",
+        "derive_final_scripts_packet.py": "f9c1e7bec4d30cbdf188c11e716dd467207172b5470f797d03777a9e64aa1930"
+      }
+    },
+    "precheck": {
+      "static_verified": true,
+      "seconds": 119.6652626,
+      "post_source_files": 2480,
+      "source_pyc_count": 0,
+      "prior_seconds": 24150.913821900132,
+      "ceiling_seconds": 29116.454728200137,
+      "required_with_full_job_cleanup_reserve_seconds": 904.6652626,
+      "available_seconds": 4965.540906300004,
+      "native_dispatched": false
+    },
+    "dispatch_readiness": {
+      "verdict": "READY_FOR_ONE_BOUNDED_DISPATCH",
+      "reviewer": "de36a387-6c5d-4517-bac0-c6e3fca94ad9",
+      "turn": 12,
+      "precheck_sha256": "9aacd19e6b19ea6c6d8c83dde1103691921c2d8beae2d5cef55a7a1044e3b3eb",
+      "attempt_absent": true,
+      "selection_missing_or_extra": 0
+    },
+    "authorization": {
+      "basis": "Existing OWN.CONTINUE/RELEASE.BUDGET2 and explicit user instruction to continue implementation; independent exact issuance and dispatch readiness now satisfied",
+      "decision": "Coordinator authorizes exactly one worker634 attempt with unchanged600s job,5s cleanup and180s completion reserve, after committed record and exact byte rehash",
+      "activation": "Only the unique ASCII approved:false value becomes true; preserve all11 CRLF and require planned active hash",
+      "stop": "First unexpected failure stops successors; record actual full CLI once, preserve failed receipts, and do not resume this packet",
+      "not_authorized": "No budget reset, required88 holds, host/consumer runtime action, actual installation, main merge/deletion, push or human acceptance"
+    },
+    "native_dispatched": false,
+    "scope": "Failed671 minus qualified installer37, with no partial acceptance or extra guard in this original-node selection. Real isolated interpreter observations remain real.",
+    "limit": "No required88 holds, host, browser, actual installation, consumer migration, service restart, main merge or deletion authorization"
+  },
+  "accepted_shard_fixture_delta": {
+    "reviewed_target": "a7e26b54cd8d8e7091db2a3d113581c236089edb",
+    "class73_source": "99c5889e991cb38bab0c9ee69cf6dae13e18ee8e",
+    "replay303_source": "a4822a748cd815ac792633cd0b2944071505d076",
+    "delta": "Later test-only migration factory fixture and installer marker repair; production sources unchanged",
+    "replay303": "No nodes belong to the four changed migration modules or installer module. Added migration fixture is not requested by this selection.",
+    "class73": "Three migration rehearsal nodes now load the module fixture, but explicitly pass their own truthy simulation_operations object. validate_source_run uses platform_ops or PlatformOperationSet(), so the patched default factory is not called for these nodes. Their assertions and operation models are unchanged.",
+    "supplement": {
+      "path": "D:\\AIGC\\m13-1206\\migration-liveness-model-v1\\green.xml",
+      "sha256": "ef2183c11ea7cb1327b793910777bf8bd828ce8ea8e558dd37f2e67042609d47",
+      "passed": 65,
+      "explicit_live_writer_guards_included": 3
+    },
+    "limit": "Dependency rationale for these fixture deltas only, not full branch applicability, a new native qualification, or whole Release Gate acceptance",
+    "docs_impact": "none: validation-only evidence; runtime and user operations remain unchanged"
+  },
   "native_budget": {
     "consumed_seconds": 24150.913821900132,
     "ceiling_seconds": 29116.454728200137,
