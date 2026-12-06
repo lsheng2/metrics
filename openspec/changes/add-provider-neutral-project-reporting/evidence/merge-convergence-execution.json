@@ -919,6 +919,15 @@
       "issued": false,
       "native_dispatched": false
     },
+    "git_startup_cache_split": {
+      "review_turn": 46,
+      "safe_scope_candidate": "Only file-size alltracked node with parent-I-B and native Git reads, after private standalone Git profile review",
+      "held_nodes": "EXP7 and EXP9 invoke a direct-I Python child without-B; script-level bytecode suppression starts after site/.pth initialization",
+      "metadata_only_observation": "Original base binds1095stdlib.py/262stdlib.pyc and11906site-packages.py/1site-packages.pyc. Bound pywin32.pth and bootstrap cache hashes match but ReadOnly=false; counts are not a complete immutable startup-cache proof.",
+      "required_next": "Private runtime/cache profile or independently reviewed complete immutable startup-cache closure; no shared attributes/cache changes",
+      "issued": false,
+      "native_dispatched": false
+    },
     "report_lane_scratch": {
       "review_turn": 38,
       "nodes": 5,
