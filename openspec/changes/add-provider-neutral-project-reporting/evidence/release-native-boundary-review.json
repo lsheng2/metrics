@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "purpose": "Read-only execution-effect findings; not a second execution ledger or authorization",
+  "reviewer": "7d1b9170-e042-4ba1-9b40-6d21361d3f34",
+  "mode": "Static actual-call/default-operation review, no imports or execution",
+  "trigger": "Worker1044 failed because a real default-platform startup-abort test was misclassified as fake",
+  "correction": {
+    "original_scripts_catalog": 1231,
+    "accepted_original_io": 100,
+    "previous_holds": 87,
+    "additional_selected_holds": 20,
+    "total_required_holds": 107,
+    "remaining_candidates": 1024,
+    "acceptance_credit_from_failed_worker": 0,
+    "scope_limit": "Candidate arithmetic is not readiness. Holds remain required, not opt-in exclusions."
+  },
+  "additional_selected_holds": [
+    "scripts/tests/test_service_lifecycle_process.py::test_start_service_emits_aborted_event_when_process_exits_before_readiness",
+    "scripts/tests/test_service_lifecycle_cli.py::test_doctor_resolves_relative_paths_from_workspace",
+    "scripts/tests/test_service_lifecycle_cli.py::test_doctor_fail_on_problem_exits_nonzero_for_identity_unknown",
+    "scripts/tests/test_service_lifecycle_state_store.py::test_engine_shouldReportListenerIdentityChangedInDiagnostics",
+    "scripts/tests/test_service_lifecycle_engine.py::test_startServiceShouldUseInjectedProcessStarterAndEmitReadyEvent",
+    "scripts/tests/test_service_lifecycle_engine.py::test_restartServicesShouldEmitAbortedEventWithPersistedProvenanceWhenStartFails",
+    "scripts/tests/test_service_lifecycle_conformance.py::test_conformance_shouldNotTreatStaleRegisteredPidAsOwnedWhenCommandDiffers",
+    "scripts/tests/test_service_lifecycle_conformance.py::test_conformance_shouldUseInjectedStateStoreForSnapshotsAndLedgers",
+    "scripts/tests/test_service_lifecycle_conformance.py::test_conformance_shouldKeepForceRequestSeparateFromKillEscalation",
+    "scripts/tests/test_service_lifecycle_controlled_stop.py::test_stopServiceShouldFormatStopCommandWithPersistedIdentity",
+    "scripts/tests/test_service_lifecycle_state_store.py::test_engine_shouldWriteJsonPrimitiveServiceStateToCustomStore",
+    "scripts/tests/test_service_lifecycle_state_store.py::test_engine_shouldWritePrimitiveServiceStateToNonNormalizingCustomStore",
+    "scripts/tests/test_service_lifecycle_stopping.py::test_shouldReportForceByPortSourceSeparatelyFromKillEscalation",
+    "scripts/tests/test_service_lifecycle_stopping.py::test_shouldEmitStoppedEventWithPersistedProvenance",
+    "scripts/tests/test_service_lifecycle_stopping.py::test_stopServiceShouldValidatePersistedStoppedStateAgainstRunningProcess",
+    "scripts/tests/test_service_lifecycle_stopping.py::test_stopServiceShouldNotMarkStoppedWhenOwnedListenerSurvivesWrapperExit",
+    "scripts/tests/test_service_lifecycle_stopping.py::test_startServiceShouldNotBeBlockedByStaleRegisteredPidWithCommandMismatch",
+    "scripts/tests/test_service_lifecycle_stopping.py::test_stopServiceShouldRecheckIdentityAfterStopCommandGraceBeforeEscalating",
+    "scripts/tests/test_service_lifecycle_stopping.py::test_stopServiceShouldUseInjectedStopCommandRunner",
+    "scripts/tests/test_service_lifecycle_stopping.py::test_pid_reuse_during_termination_wait_prevents_followup_kill"
+  ],
+  "effects": [
+    "Default start_service creates a real child and gathers native provenance before readiness.",
+    "Several partially injected operations retain default listener scans through diagnose_services or start_service provenance.",
+    "Several stop simulations retain default observe_process_exit, which can observe real OS process identities.",
+    "Legacy platform_ops includes taskkill/PID/T and PID-reopening termination; this is not authorized by the owned-worker profile."
+  ],
+  "required_distinction": "Do not turn the intentionally real startup-abort oracle into a fake. Incomplete simulation fixtures may receive explicit non-native operation models while preserving their business assertions. Real lifecycle cases require a separately justified ownership-safe lane.",
+  "architecture_review": {
+    "agent_id": "cf6b9b25-b79f-4085-a7bc-6b14f681a4d6",
+    "status": "READ_ONLY_DECISION_COMPLETE_NO_IMPLEMENTATION",
+    "scope": "Existing owned APIs versus legacy lifecycle/lifetime contracts, minimum safe qualification and approval boundary; no implementation or automatic parent expansion",
+    "finding": "Legacy Popen/PID control deliberately allows child survival after launcher exit. Fresh WorkloadScope/ControlSession does not provide detached/adopted lifetime; silently replacing one with the other breaks that observable contract.",
+    "separable_work": "Isolate19 incomplete simulation fixtures without changing business assertions; qualify independent safe groups. Do not turn intentionally real native cases into fakes.",
+    "approval_boundary": "Changing public process lifetime/control or replacing the launcher-survival oracle requires an explicit owner-approved contract decision, not a silent expansion of this bounded qualification.",
+    "coordinator_limit": "No long-term compatibility path is endorsed or implemented. Required release/native gates remain blocked; H1/Checkpoint2/parent acceptance stay distinct from technical merge criteria and are never inferred."
+  },
+  "native_dispatch_authorized": false,
+  "merge_ready": false
+}

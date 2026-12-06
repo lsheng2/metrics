@@ -1,12 +1,13 @@
 {
   "schema_version": 1,
   "purpose": "UI Release Gate evidence only; tasks.md remains the sole execution ledger",
-  "status": "WORKER693_INACTIVE_STATIC_EFFECT_REVIEW_PENDING",
+  "status": "WORKER693_STATIC_READY",
   "worker": {
     "root": "D:\\AIGC\\m13-1205\\f17-release-ui-worker-v1",
     "source_commit": "51aa1bd4dbca2a54b71e246fd7872ca7bf667617",
     "packet_sha256": "3ba5c50b1843bcd497bd897bae5502e5406ae33fa57792241b1d8f2899103438",
     "inactive_approval_sha256": "6b72e0851da1a3b9ebe776ba3789a1fde7fa2129d1838edc079e99da6364406f",
+    "expected_boolean_only_active_sha256": "d4a739a2f1b61d7c8f5cfd82aa4e5fc79745d9cc4dbf1285ac74bf2856b3aca3",
     "nodes": 693,
     "bindings": 39709,
     "source_files": 2463,
@@ -19,6 +20,7 @@
     "completion_reserve_seconds": 180,
     "budget_basis": "New bounded UI storage/view group, not an extension of an existing operation. Full2700+5 plus measured preflight and180 completion reserve must fit before dispatch; debit actual full CLI only.",
     "child_exception": "Existing geometry self-documenting-I-Xutf8 subprocess prints its standalone registry; no app/browser/service imports",
+    "git_effects": "Temp-owned report/archive Git operations remain explicitly admitted through the already pinned Git binaries; this is a non-browser group, not a no-subprocess claim. No real data, network Git remote or existing service permission.",
     "predecessor": {
       "root": "D:\\AIGC\\m13-1205\\f17-release-scripts-worker-v1",
       "debit_sha256": "ad12d0c80ea6c200c71c91631cbc2640eda83bf486179ad87f18916ec7bb7044",
@@ -28,7 +30,13 @@
     "source_policy": "Fresh readonly closed source before import and after execution; no-dotenv, output-owned scratch, deny external and loopback connections",
     "actor_sha256": "90588483538048c3d3c9b4573afa2eede9d506d672b7a4f7284bac7bf395ec50",
     "coordinator_check_only": "Exact inactive approval: exit0/693/pre-import closed source/postcheck0pyc",
-    "independent_review": "PENDING: exact packet plus actual helper/default-native/source-copy effect review, not only browser-name exclusion",
+    "independent_review": {
+      "agent_id": "efbc6a96-f395-44f4-95e1-b943d1f38cec",
+      "mode": "Strict static PowerShell/source reads only",
+      "blocking_findings": 0,
+      "verdict": "READY for693 with disclosed temp-owned Git effects; no selected actual browser, live-server node, service/process starter, child pytest, fixed service contact, source-cwd write or readonly-copy mutation found",
+      "limit": "Actual qualification is still future evidence; no134held/browser/host/full-release/human acceptance"
+    },
     "native_dispatched": false
   },
   "whole_release_gate_passed": false,
