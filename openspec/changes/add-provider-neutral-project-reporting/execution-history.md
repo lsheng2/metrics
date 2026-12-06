@@ -5,6 +5,13 @@ This file preserves historical evidence and decisions, not current task status.
 Use [tasks.md](tasks.md) for the current frontier, checkbox ledger and approved execution order.
 Old pauses, paths, versions and pending statements below must be interpreted at their recorded time.
 
+## Completed Inner Qualification And N3 Fixture Authorization
+
+Completed decisions moved verbatim from `tasks.md`; neither grants a new execution.
+
+- OWN.INNER.QUALIFY (delegated, 2026-12-05; sourceac04eb0): independent exact readinessbc12e30f complete1/1 authorizes only rehash of packetc73c5cf1/false approvalc345b3b3/equivalence7a40e837 and pinned scripts, then boolean-only activation, initialize once, N5->N6 sequentially. Confirm output/markers absent before initialize, carried N1-N4/next_index4/prior3069.1137189001333, ZIP absence and original20s+5s. After each check normal Job, exact JUnit, state and prior+fullCLI without double count; first unexpected failure stops. Long host/nonhost approvals are separate; no old retry, publication/restart/history waiver/human acceptance.
+- OWN.N3.FIXTURE (delegated, 2026-12-04): captured stderr proves pywin32 string conversion rejects None before native self-Job setup. Approve exact fixture-only amendment: existing typed CreateJobObjectW(NULL,NULL), checked allocation and CloseHandle, immediate ExitStack registration for self Job/worker scope. Keep actual pywin32 self assignment, native worker IO, all assertions/deadlines and public library code unchanged; no named-object fallback/new API. Four pure failure-path guards precede implementation; corrected native evidence and exact execution plan remain separate.
+
 ## Completed Corrected Allocator Proof Authorization
 
 Moved verbatim on 2026-12-06 to keep the sole task ledger within1200 lines; the proof and later qualification already completed.

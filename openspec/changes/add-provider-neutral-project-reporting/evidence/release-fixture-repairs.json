@@ -213,6 +213,15 @@
         "review_status": "Not independently reviewed or dispatched"
       },
       "remaining_controller_requirements": "Direct unchanged actor -I entry args; original20+5 Job must retain expected exit3 as FAILED/emergency-empty, never normal PASS; require diagnostic_observation_only output/refusal and qualification_passed=false",
+      "closed_host_input_design": {
+        "reviewer": "bc07617d-087b-4a99-bd35-7be1d0bddb9c",
+        "status": "STATIC_DESIGN_ONLY_NOT_ISSUED",
+        "decision": "Keep target direct argv unchanged; controller remains pinned -I -B. A NEW host copy may precompile exact3.13.10 caches offline and bind every expected cache/file/directory before launch.",
+        "reason": "Production direct entry requires argv[1]=-I and argv[2]=entry. Adding-B there breaks entry identity; the existing no-bytecode worker runtime guard is not a host-target contract.",
+        "required_proof": "Selected compiler/target identity, expected cached paths/code digests, complete read-only single-link canonical source inventory and hashes checked before/after; any added or changed cache fails and remains preserved.",
+        "limit": "Pre/post inventory proves no persistent mutation, not an OS-level impossibility of attempted writes. No PYTHONDONTWRITEBYTECODE fallback, ignored caches, source cleanup, modified checker or auto-allowlist from diagnostic observations.",
+        "next_gate": "Pure host-input contract guards and independent exact packet readiness before any native diagnostic; current observation-contract draft still needs independent review."
+      },
       "taint": "Instrumented collector/code hashes and generated copied-source pyc cannot become production profile truth; later original-byte restoration/static relocation/recompile plus independent issuance required",
       "native_dispatched": false,
       "qualification_passed": false

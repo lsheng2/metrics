@@ -659,6 +659,18 @@
     "native_dispatched": false
   },
   "pending_static_eligibility": {
+    "pm_history": {
+      "agent_id": "624e6082-cb01-4e42-8490-4004917e4ae9",
+      "original_unaccepted": 170,
+      "new_history_scratch_guards": 2,
+      "selection": ".tmp/release-pm-history-20261206/selection.py",
+      "derivation": "Original1084 minus original911 in V2 partition minus3 separately accepted scale consumers, then2 new guards;172 unique, no CLI/fullstack or accepted partition overlap",
+      "measured_prior_junit_seconds": 2129.63,
+      "max_prior_case_seconds": 91.523,
+      "limit": "Timing from failed historical packet is planning evidence only, not acceptance or a2700s completion guarantee",
+      "review": "Static design0blockers;3 original history consumers now use owned TEMP; coordinator verified closed172-node set only",
+      "execution_admitted": false
+    },
     "scripts": {
       "agent_id": "7d1b9170-e042-4ba1-9b40-6d21361d3f34",
       "catalog_nodes": 1231,
@@ -667,6 +679,7 @@
       "holds": "74 PowerShell/archive/launcher/native/loopback/shared-host cases plus3 current-checkout Git gates",
       "review_correction": "All37 windows_install_smoke nodes use synthetic manifests/wheels/fake environments or pre-spawn refusal; no installed-dev12/shared-interpreter consumption. They may join a synthetic worker without changing their dev12 oracle.",
       "git_gate_plan": "Three exact source-Git nodes need a separate frozen C/read-only checkout lane, not a fabricated .git directory in an archive",
+      "selection_draft": ".tmp/release-scripts-20261206/selection.py; frozen catalog hash and every held selector count checked:1154 selected/77 held, including37 synthetic installer nodes; no test bodies",
       "execution_admitted": false
     },
     "ui": {
