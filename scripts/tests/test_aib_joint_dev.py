@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from functools import partial
 import importlib
 import json
 from pathlib import Path
@@ -110,6 +111,8 @@ def test_development_subprocess_environment_disables_bytecode(tmp_path):
 
 def test_source_mode_runs_from_owned_dashboard_copy_without_original_tmp_or_pyc(tmp_path, monkeypatch):
     dashboard = dashboard_source(init_git_repo(tmp_path / "dashboard"))
+    monkeypatch.setattr(cli(), "validate_source_request",
+                        partial(inputs().validate_source_request, dashboard_root=dashboard))
     (dashboard / "scripts/validation").mkdir(parents=True)
     (dashboard / "scripts/validation/aib_joint_dev_worker.py").write_text("# copied worker\n", encoding="utf-8")
     aib = runtime_source(init_git_repo(tmp_path / "aib"))
@@ -152,6 +155,8 @@ def test_source_mode_runs_from_owned_dashboard_copy_without_original_tmp_or_pyc(
     assert not list(aib.rglob("*.pyc"))
     run_dir = calls[0]["run_dir"]
     receipt = json.loads((run_dir / "evidence/aib-joint-development-receipt.json").read_text(encoding="utf-8"))
+    assert Path(receipt["source_before"]["dashboard"]["root"]) == dashboard
+    assert (calls[0]["cwd"] / "requirements.txt").read_text(encoding="utf-8") == "ai-base-runtime==0.1.1.dev8\n"
     assert Path(receipt["copied_dashboard"]) == calls[0]["cwd"]
     assert receipt["source_aib_src"] == str(aib / "packages/runtime/src")
     origin = Path(receipt["module_origins"]["origin"])
@@ -172,6 +177,8 @@ def test_source_mode_runs_from_owned_dashboard_copy_without_original_tmp_or_pyc(
 
 def test_source_failure_receipt_measures_copy_test_and_postcheck_phases(tmp_path, monkeypatch):
     dashboard = dashboard_source(init_git_repo(tmp_path / "dashboard"))
+    monkeypatch.setattr(cli(), "validate_source_request",
+                        partial(inputs().validate_source_request, dashboard_root=dashboard))
     (dashboard / "scripts/validation").mkdir(parents=True)
     (dashboard / "scripts/validation/aib_joint_dev_worker.py").write_text("# copied worker\n", encoding="utf-8")
     aib = runtime_source(init_git_repo(tmp_path / "aib"))
@@ -198,6 +205,7 @@ def test_source_failure_receipt_measures_copy_test_and_postcheck_phases(tmp_path
     assert cli().main(["source", "--aib-root", str(aib), "--python", str(python), "--data-root", str(data_root)]) == 1
 
     receipt = json.loads((seen_run_dir / "evidence/aib-joint-development-receipt.json").read_text(encoding="utf-8"))
+    assert Path(receipt["source_before"]["dashboard"]["root"]) == dashboard
     assert receipt["status"] == "failed"
     assert receipt["source_after"] == receipt["source_before"]
     assert receipt["junit"]["valid"] is False
@@ -225,6 +233,8 @@ def test_source_failure_receipt_measures_copy_test_and_postcheck_phases(tmp_path
 )
 def test_source_command_failure_receipt_fails_even_with_green_artifacts(tmp_path, monkeypatch, receipt_update):
     dashboard = dashboard_source(init_git_repo(tmp_path / "dashboard"))
+    monkeypatch.setattr(cli(), "validate_source_request",
+                        partial(inputs().validate_source_request, dashboard_root=dashboard))
     (dashboard / "scripts/validation").mkdir(parents=True)
     (dashboard / "scripts/validation/aib_joint_dev_worker.py").write_text("# copied worker\n", encoding="utf-8")
     aib = runtime_source(init_git_repo(tmp_path / "aib"))
@@ -252,6 +262,7 @@ def test_source_command_failure_receipt_fails_even_with_green_artifacts(tmp_path
     assert cli().main(["source", "--aib-root", str(aib), "--python", str(python), "--data-root", str(data_root)]) == 1
 
     receipt = json.loads((seen_run_dir / "evidence/aib-joint-development-receipt.json").read_text(encoding="utf-8"))
+    assert Path(receipt["source_before"]["dashboard"]["root"]) == dashboard
     assert receipt["status"] == "failed"
     assert receipt["commands"][0] == {"label": "source-tests", "argv": receipt["commands"][0]["argv"], **receipt_update}
     assert receipt["junit"]["valid"] is True

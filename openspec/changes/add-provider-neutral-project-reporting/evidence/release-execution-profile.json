@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "HISTORY172_PASSED_SCRIPTS1154_INACTIVE_REMAINING_GATES_OPEN",
+  "status": "SCRIPTS1154_FAILED_SYNTHETIC_SOURCE_BINDING_REPAIR_REQUIRED",
   "authority": "Owner2026-12-05T23:23 unattended technical continuation; coordinator declares bounded execution supplement, not personal acceptance",
   "catalog": {
     "source": "release-collection-preflight.json",
@@ -765,7 +765,33 @@
       "blocking_findings": 0,
       "verdict": "READY only for1154; exact selector, source closure, actor/bootstrap, runtime pins, absence and full-chunk budget verified"
     },
-    "native_dispatched": false
+    "native_dispatched": true,
+    "result": {
+      "testcase_passed_observed": 3,
+      "testcase_failed": 1,
+      "not_run": 1150,
+      "accepted_cases": 0,
+      "root_creation_pid": 32936,
+      "root_exit_code": 1,
+      "normal": null,
+      "scope": null,
+      "emergency_cleanup": "requested/complete-empty/cleanup_complete=true/errors=[]",
+      "network_attempts": 0,
+      "job_seconds": 16.970656999998027,
+      "full_cli_seconds": 176.1155033,
+      "consumed_seconds": 20396.99510150013,
+      "source_pyc_count": 0,
+      "failed_node": "scripts/tests/test_aib_joint_dev.py::test_source_mode_runs_from_owned_dashboard_copy_without_original_tmp_or_pyc",
+      "original_error": "Dashboard root must be a Git checkout",
+      "investigation": "Test creates synthetic dashboard but CLI validate_source_request is called without its existing dashboard_root keyword, selecting the function's captured ambient source default. The frozen archive correctly has no.git; actual fixture target was never bound.",
+      "sha256": {
+        "full-cli-debit.json": "dc1d9ed543f80b7ceb917d409a4656c85a4e166112c8d181c9531b4d65f692ce",
+        "run-once/job.json": "e1f200ee28f7be36250208556c9cf6f934e1c19707eff4c1a39f7debc6b1717d",
+        "run-once/junit.xml": "726e4c78c7a1c45ec1f1557fd0adfa758b6a8892a7da6f025d03e2700edfe235",
+        "run-once/result.json": "a13b2cba9744504e0a9e607da15288c59187b34be29d94ba02e01289ce03cbca"
+      },
+      "limit": "Original failed packet is immutable and not resumable; later scopes stopped"
+    }
   },
   "pending_static_eligibility": {
     "pm_history": {

@@ -176,6 +176,27 @@
     },
     "native_dispatched": false
   },
+  "aib_source_fixture_identity": {
+    "owner": "scripts/tests/test_aib_joint_dev.py",
+    "failure_root": "D:\\AIGC\\m13-1205\\f17-release-scripts-v1",
+    "original_failure": "Three source-mode test functions create synthetic Dashboard roots but omit the validator's existing dashboard_root keyword. CLI therefore uses the captured ambient root; no.git execution archive correctly fails before fake command.",
+    "counterexample": "Focused run from the real C checkout succeeds at CLI level but the new actual receipt-root assertion exposes C checkout instead of the constructed synthetic Dashboard",
+    "repair": "Bind only the three test callers to functools.partial(real validate_source_request, dashboard_root=dashboard). Keep real input/path/Git/inventory/copy validation, production defaults/refusal and all original success/failure/cleanup assertions.",
+    "docs_impact": "none: synthetic test-target wiring only; production CLI, validation policy, configuration and human workflows are unchanged",
+    "stronger_oracles": "Verify source_before.dashboard.root for all three callers and actual copied requirements bytes for the success case",
+    "root": "D:\\AIGC\\m13-1205\\aib-source-fixture-proof-v1",
+    "red_sha256": "2e12f37ea9f2d9f30254d557c5fa3d235837915855cb5529ddbe4842825a5a2f",
+    "green_sha256": "94b741a082c4778ac719f0567f45e0c693f8ab62ef3ad13daccf48e2a5e581f0",
+    "focused_result": "1RED->53PASS across explicit source/wheel test files;network_attempts0; fake development-command boundary retained, no real AIB build/install",
+    "module_gate": "After git fetch origin: passed=true,1479 files,62 existing baseline violations",
+    "review": {
+      "agent_id": "7d1b9170-e042-4ba1-9b40-6d21361d3f34",
+      "mode": "Strict static PowerShell/source reads only",
+      "blocking_findings": 0,
+      "verdict": "Commit-ready fixture-only repair; all three source CLI callers bound and real validator preserved. No native or release readiness."
+    },
+    "limit": "Focused repair proof only. Original scripts1154 packet remains failed with0accepted; fresh independent qualification required."
+  },
   "serve_stop_file_ownership": {
     "status": "INDEPENDENTLY_REVIEWED_PURE_PASS_PENDING_ENTRY_PROFILE",
     "owner": "ai_host/tests/test_serve_process.py",
