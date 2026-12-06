@@ -1,5 +1,7 @@
 from playwright.sync_api import sync_playwright
 
+from ui_web.tests.browser_launch_policy import browser_launch_options
+
 from ui_web.tests import ui_geometry_contract as geometry
 from ui_web.tests.dashboard_asset_support import (
     feature_scripts_source,
@@ -60,8 +62,9 @@ PHONE_AI_SCRIPT = """() => {
 
 class WorkbenchBrowserTestSupport:
     def _render_workbench_chart_and_click_evidence(self, response, evidence_response):
+        launch_options = browser_launch_options(default_channel=None)
         playwright = sync_playwright().start()
-        browser = playwright.chromium.launch(headless=True)
+        browser = playwright.chromium.launch(**launch_options)
         page = browser.new_page(viewport={'width': 1280, 'height': 900})
         try:
             page.route('**/workbench/**', lambda route: route.fulfill(
@@ -104,8 +107,9 @@ class WorkbenchBrowserTestSupport:
             playwright.stop()
 
     def _post_grafana_selection_message(self, html):
+        launch_options = browser_launch_options(default_channel=None)
         playwright = sync_playwright().start()
-        browser = playwright.chromium.launch(headless=True)
+        browser = playwright.chromium.launch(**launch_options)
         page = browser.new_page()
         try:
             page.route('http://testserver/workbench/', lambda route: route.fulfill(
@@ -139,8 +143,9 @@ class WorkbenchBrowserTestSupport:
             playwright.stop()
 
     def _exercise_workbench_high_density_interactions(self, response):
+        launch_options = browser_launch_options(default_channel=None)
         playwright = sync_playwright().start()
-        browser = playwright.chromium.launch(headless=True)
+        browser = playwright.chromium.launch(**launch_options)
         page = browser.new_page(viewport={'width': 1280, 'height': 900})
         html = inline_dashboard_assets(self._browser_html(response.content.decode()))
         try:
@@ -279,8 +284,9 @@ class WorkbenchBrowserTestSupport:
             playwright.stop()
 
     def _exercise_workbench_phone_layout(self, response):
+        launch_options = browser_launch_options(default_channel=None)
         playwright = sync_playwright().start()
-        browser = playwright.chromium.launch(headless=True)
+        browser = playwright.chromium.launch(**launch_options)
         page = browser.new_page(viewport={'width': 390, 'height': 844})
         html = inline_dashboard_assets(self._browser_html(response.content.decode()))
         try:
@@ -312,8 +318,9 @@ class WorkbenchBrowserTestSupport:
             playwright.stop()
 
     def _exercise_workbench_navigation_state_restore(self):
+        launch_options = browser_launch_options(default_channel=None)
         playwright = sync_playwright().start()
-        browser = playwright.chromium.launch(headless=True)
+        browser = playwright.chromium.launch(**launch_options)
         page = browser.new_page()
         main_js = feature_scripts_source()
         html = f"""
@@ -359,8 +366,9 @@ class WorkbenchBrowserTestSupport:
             playwright.stop()
 
     def _exercise_workbench_scope_sync_and_sidebar_resize(self, response, target_scope_id, target_response=None):
+        launch_options = browser_launch_options(default_channel=None)
         playwright = sync_playwright().start()
-        browser = playwright.chromium.launch(headless=True)
+        browser = playwright.chromium.launch(**launch_options)
         page = browser.new_page(viewport={'width': 1280, 'height': 900})
         main_js = feature_scripts_source()
         html = self._browser_html(response.content.decode()).replace('</body>', f'<script>{main_js}</script></body>')
@@ -410,8 +418,9 @@ class WorkbenchBrowserTestSupport:
             playwright.stop()
 
     def _exercise_workbench_without_runtime(self, response):
+        launch_options = browser_launch_options(default_channel=None)
         playwright = sync_playwright().start()
-        browser = playwright.chromium.launch(headless=True)
+        browser = playwright.chromium.launch(**launch_options)
         page = browser.new_page(viewport={'width': 1280, 'height': 900})
         main_js = feature_scripts_source()
         html = self._browser_html(response.content.decode()).replace('</body>', f'<script>{main_js}</script></body>')
@@ -450,8 +459,9 @@ class WorkbenchBrowserTestSupport:
         )
 
     def _exercise_grafana_preview_theme(self, response):
+        launch_options = browser_launch_options(default_channel=None)
         playwright = sync_playwright().start()
-        browser = playwright.chromium.launch(headless=True)
+        browser = playwright.chromium.launch(**launch_options)
         page = browser.new_page(viewport={'width': 1280, 'height': 900}, color_scheme='light')
         html = inline_dashboard_assets(
             self._browser_html(response.content.decode()),

@@ -4,6 +4,8 @@ from django.test import TestCase
 from django.urls import reverse
 from playwright.sync_api import sync_playwright
 
+from ui_web.tests.browser_launch_policy import browser_launch_options
+
 from bug_metrics.app.api import bug_trend_api
 from ui_web.facades.bug_trend_facade import BugTrendFacade
 from ui_web.tests.bug_trend_scope_config_test_support import FakeSuccessfulScopeMetadataApi
@@ -35,8 +37,9 @@ class TestBugTrendScopeProjectPickerViews(TestCase):
 
     def _measure_project_picker(self, html):
         html = self._browser_html(html)
+        launch_options = browser_launch_options(default_channel=None)
         playwright = sync_playwright().start()
-        browser = playwright.chromium.launch(headless=True)
+        browser = playwright.chromium.launch(**launch_options)
         page = browser.new_page(viewport={'width': 1280, 'height': 900})
         try:
             page.set_content(html, wait_until='domcontentloaded')

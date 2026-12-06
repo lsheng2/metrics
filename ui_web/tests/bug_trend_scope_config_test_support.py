@@ -1,5 +1,7 @@
 from playwright.sync_api import sync_playwright
 
+from ui_web.tests.browser_launch_policy import browser_launch_options
+
 from bug_metrics.app.api import bug_trend_api
 from jira_sync.app.api.scope_metadata import ScopeConfigOptions, TrackerFieldOption, TrackerOption
 from ui_web.tests import ui_geometry_contract as geometry
@@ -115,8 +117,9 @@ class BugTrendScopeConfigViewTestSupport:
 
     def _measure_scope_config_provider_tabs(self, html):
         html = self._scope_library_browser_html(html)
+        launch_options = browser_launch_options(default_channel=None)
         playwright = sync_playwright().start()
-        browser = playwright.chromium.launch(headless=True)
+        browser = playwright.chromium.launch(**launch_options)
         try:
             return {
                 'desktop': self._measure_scope_config_provider_tabs_viewport(browser, html, 1440, 900),
@@ -128,8 +131,9 @@ class BugTrendScopeConfigViewTestSupport:
 
     def _measure_scope_config_dirty_state(self, html):
         html = self._scope_library_browser_html(html)
+        launch_options = browser_launch_options(default_channel=None)
         playwright = sync_playwright().start()
-        browser = playwright.chromium.launch(headless=True)
+        browser = playwright.chromium.launch(**launch_options)
         try:
             page = browser.new_page(viewport={'width': 1280, 'height': 820})
             try:
@@ -168,8 +172,9 @@ class BugTrendScopeConfigViewTestSupport:
 
     def _measure_scope_editor_signature_spacing(self, html):
         html = self._scope_library_browser_html(html)
+        launch_options = browser_launch_options(default_channel=None)
         playwright = sync_playwright().start()
-        browser = playwright.chromium.launch(headless=True)
+        browser = playwright.chromium.launch(**launch_options)
         try:
             page = browser.new_page(viewport={'width': 1280, 'height': 820})
             try:
@@ -197,8 +202,9 @@ class BugTrendScopeConfigViewTestSupport:
 
     def _measure_scope_query_builder_metadata_controls(self, html):
         html = self._scope_library_browser_html(html)
+        launch_options = browser_launch_options(default_channel=None)
         playwright = sync_playwright().start()
-        browser = playwright.chromium.launch(headless=True)
+        browser = playwright.chromium.launch(**launch_options)
         try:
             return {
                 'desktop': self._measure_scope_query_builder_metadata_controls_viewport(browser, html, 1280, 900),
@@ -231,8 +237,9 @@ class BugTrendScopeConfigViewTestSupport:
 
     def _measure_scope_query_builder_empty_metadata_layout(self, html):
         html = self._scope_library_browser_html(html)
+        launch_options = browser_launch_options(default_channel=None)
         playwright = sync_playwright().start()
-        browser = playwright.chromium.launch(headless=True)
+        browser = playwright.chromium.launch(**launch_options)
         page = browser.new_page(viewport={'width': 1280, 'height': 900})
         try:
             page.set_content(html, wait_until='domcontentloaded')
@@ -260,8 +267,9 @@ class BugTrendScopeConfigViewTestSupport:
 
     def _measure_scope_query_builder_picker_after_mode_switch(self, html):
         html = self._scope_library_browser_html(html)
+        launch_options = browser_launch_options(default_channel=None)
         playwright = sync_playwright().start()
-        browser = playwright.chromium.launch(headless=True)
+        browser = playwright.chromium.launch(**launch_options)
         page = browser.new_page(viewport={'width': 1280, 'height': 900})
         try:
             page.set_content(html, wait_until='domcontentloaded')
@@ -290,8 +298,9 @@ class BugTrendScopeConfigViewTestSupport:
 
     def _measure_scope_query_builder_searchable_field_picker(self, html):
         html = self._scope_library_browser_html(html)
+        launch_options = browser_launch_options(default_channel=None)
         playwright = sync_playwright().start()
-        browser = playwright.chromium.launch(headless=True)
+        browser = playwright.chromium.launch(**launch_options)
         page = browser.new_page(viewport={'width': 1280, 'height': 900})
         try:
             page.set_content(html, wait_until='domcontentloaded')
@@ -325,8 +334,9 @@ class BugTrendScopeConfigViewTestSupport:
 
     def _measure_scope_required_validation(self, html):
         html = self._scope_library_browser_html(html)
+        launch_options = browser_launch_options(default_channel=None)
         playwright = sync_playwright().start()
-        browser = playwright.chromium.launch(headless=True)
+        browser = playwright.chromium.launch(**launch_options)
         try:
             page = browser.new_page(viewport={'width': 1280, 'height': 820})
             try:
@@ -418,8 +428,9 @@ class BugTrendScopeConfigViewTestSupport:
 
     def _measure_scope_library_row_actions(self, html):
         html = inline_dashboard_assets(html)
+        launch_options = browser_launch_options(default_channel=None)
         playwright = sync_playwright().start()
-        browser = playwright.chromium.launch(headless=True)
+        browser = playwright.chromium.launch(**launch_options)
         page = browser.new_page(viewport={'width': 1280, 'height': 900})
         try:
             page.set_content(html, wait_until='domcontentloaded')
@@ -482,8 +493,9 @@ class BugTrendScopeConfigViewTestSupport:
 
     def _measure_scope_library_delete_confirmation(self, html, confirmation):
         html = self._scope_library_browser_html(html)
+        launch_options = browser_launch_options(default_channel=None)
         playwright = sync_playwright().start()
-        browser = playwright.chromium.launch(headless=True)
+        browser = playwright.chromium.launch(**launch_options)
         page = browser.new_page(viewport={'width': 1280, 'height': 900})
         try:
             page.set_content(html, wait_until='domcontentloaded')
@@ -523,8 +535,9 @@ class BugTrendScopeConfigViewTestSupport:
 
     def _measure_scope_library_responsive_table(self, html):
         html = self._scope_library_browser_html(html)
+        launch_options = browser_launch_options(default_channel=None)
         playwright = sync_playwright().start()
-        browser = playwright.chromium.launch(headless=True)
+        browser = playwright.chromium.launch(**launch_options)
         try:
             return {
                 'wide': self._measure_scope_library_viewport(browser, html, 1920, 900),

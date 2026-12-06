@@ -1,6 +1,4 @@
-import hashlib
 import json
-import os
 import socket
 import _socket
 from contextlib import ExitStack
@@ -24,6 +22,7 @@ from project_management.storage.report_reference_admission import CompletionAdmi
 from project_management.tests.capture_archive_fixtures import CaptureArchiveScenario, ProjectApiStub
 from project_management.tests.report_draft_fixtures import FixedClock, StaticSourceReader, draft_command
 from ui_web.tests.project_fixtures import ProjectRouteTestSupport
+from ui_web.tests.browser_launch_policy import browser_launch_options
 from ui_web.tests.test_report_authoring_views import AuthoringUiArchive
 
 
@@ -219,30 +218,6 @@ class BrowserPage:
 
     def __exit__(self, exc_type, exc, traceback):
         return self._stack.__exit__(exc_type, exc, traceback)
-
-
-def browser_launch_options():
-    evidence, executable, expected = (
-        os.environ.get(name) for name in (
-            'AUTHORING_UI_EVIDENCE_ROOT', 'AUTHORING_UI_CHROME_EXECUTABLE', 'AUTHORING_UI_CHROME_SHA256',
-        )
-    )
-    if evidence is None and executable is None and expected is None:
-        return {'headless': True, 'channel': 'chrome'}
-    if evidence is None or executable is None or expected is None:
-        raise ValueError('Complete qualified browser binding is required')
-    if not Path(evidence).is_absolute() or not Path(executable).is_absolute():
-        raise ValueError('Qualified browser paths must be absolute')
-    if len(expected) != 64 or any(char not in '0123456789abcdef' for char in expected):
-        raise ValueError('Qualified browser hash is invalid')
-    try:
-        with Path(executable).open('rb') as stream:
-            actual = hashlib.file_digest(stream, 'sha256').hexdigest()
-    except OSError as error:
-        raise ValueError('Qualified browser file is unavailable') from error
-    if actual != expected:
-        raise ValueError('Qualified browser bytes changed')
-    return {'headless': True, 'executable_path': executable}
 
 
 def form_fields_from_request(request):

@@ -4,6 +4,8 @@ from datetime import date, datetime, timezone
 
 from playwright.sync_api import sync_playwright
 
+from ui_web.tests.browser_launch_policy import browser_launch_options
+
 from bug_metrics.models import (
     BugTrendBucket,
     BugTrendBucketIssue,
@@ -71,8 +73,9 @@ class MetricViolations:
 
 class UiDesignBrowserMetricsSupport:
     def _measure_baseline_pages(self, pages):
+        launch_options = browser_launch_options(default_channel=None)
         playwright = sync_playwright().start()
-        browser = playwright.chromium.launch(headless=True)
+        browser = playwright.chromium.launch(**launch_options)
         try:
             results = {}
             for label, html, expectations in pages:
@@ -87,8 +90,9 @@ class UiDesignBrowserMetricsSupport:
             playwright.stop()
 
     def _measure_visual_manifest_pages(self, pages, viewports):
+        launch_options = browser_launch_options(default_channel=None)
         playwright = sync_playwright().start()
-        browser = playwright.chromium.launch(headless=True)
+        browser = playwright.chromium.launch(**launch_options)
         try:
             results = {}
             for label, html in pages:
@@ -107,8 +111,9 @@ class UiDesignBrowserMetricsSupport:
             playwright.stop()
 
     def _measure_required_submit(self, html, submitter_selector):
+        launch_options = browser_launch_options(default_channel=None)
         playwright = sync_playwright().start()
-        browser = playwright.chromium.launch(headless=True)
+        browser = playwright.chromium.launch(**launch_options)
         try:
             page = browser.new_page(viewport={'width': 1440, 'height': 900})
             page.set_content(self._browser_html(html), wait_until='domcontentloaded')

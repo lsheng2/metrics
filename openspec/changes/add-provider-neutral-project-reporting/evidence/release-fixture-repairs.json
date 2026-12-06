@@ -135,6 +135,31 @@
     },
     "native_dispatched": false
   },
+  "ui_direct_browser_binding": {
+    "status": "STATIC_REVIEWED_PURE_PASS_PENDING_NATIVE_BROWSER_PACKET",
+    "scope": "37 direct launch sites/9 files covering43 browser nodes; existing shared BrowserPage retained",
+    "repair": "Extract original launch policy into tiny stdlib-only browser_launch_policy.py; resolve qualified options before Playwright start/enter at every direct site",
+    "ordinary_behavior": "BrowserPage keeps Chrome channel default; existing direct callers pass default_channel=None and retain bundled headless browser with channel omitted",
+    "qualification_behavior": "Complete three-field binding verifies exact executable bytes and returns executable_path without channel; partial binding refuses before driver start",
+    "network_boundary": "Two metadata live-server consumers install exact-origin/data/blob route guard before navigation; other localhost ports and lookalike/external origins denied",
+    "oracle_preservation": "Checked bulk refactor restores identical original AST after removing only binding imports/options/kwargs; business assertions/UI/CSS unchanged; route additions separately tested",
+    "red_sha256": "3a346d732fd7f6dbbf9ea8a0720bd37009f34fbfe720be836defe2ee12882022",
+    "route_red_sha256": "07354015e76f8b52380c1e32b9a7a68188c8680a625ab3bd66fe6c77887aac5f",
+    "green_junit": ".tmp/release-ui-bindings-20261206/final.xml",
+    "green_sha256": "e97fa10b09c5de945db1d98333fbfd58c779033dd2bcf93300fea72fcac6cf51",
+    "pure_passed": 35,
+    "proof_scope": "Four new guards execute actual AST boundary statements with real policy/fake browser IO;31 existing lifecycle guards; no actual browser",
+    "initial_setup_error": "First red.xml retained2 missing basetemp-parent setup errors; red2.xml contains the real two binding failures",
+    "gates": "Size12/whitespace pass; module1478/62 existing baseline violations/pass",
+    "review": {
+      "agent_id": "efbc6a96-f395-44f4-95e1-b943d1f38cec",
+      "mode": "Strict static source review only; no Python/import/browser",
+      "blocking_findings": 0,
+      "verdict": "Narrow commit-ready; all37 consumers, defaults, pre-start ordering and2 exact-origin routes reviewed",
+      "limit": "Reviewer did not independently validate XML/gate results; actual35pure results are coordinator evidence, not native browser qualification"
+    },
+    "native_dispatched": false
+  },
   "serve_stop_file_ownership": {
     "status": "INDEPENDENTLY_REVIEWED_PURE_PASS_PENDING_ENTRY_PROFILE",
     "owner": "ai_host/tests/test_serve_process.py",

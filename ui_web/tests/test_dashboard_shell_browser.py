@@ -6,6 +6,8 @@ from django.test import TestCase, override_settings
 from django.urls import reverse
 from playwright.sync_api import sync_playwright
 
+from ui_web.tests.browser_launch_policy import browser_launch_options
+
 from ui_web.tests.dashboard_asset_support import inline_dashboard_assets
 
 SHELL_ORIGIN = 'http://testserver'
@@ -117,8 +119,9 @@ class TestDashboardShellBrowser(TestCase):
         return inline_dashboard_assets(response.content.decode(), scripts=('js/shell.js', 'js/command-palette.js'))
 
     def _open_shell(self, html, viewport, color_scheme='light'):
+        launch_options = browser_launch_options(default_channel=None)
         playwright = sync_playwright().start()
-        browser = playwright.chromium.launch(headless=True)
+        browser = playwright.chromium.launch(**launch_options)
         context = browser.new_context(viewport=viewport, color_scheme=color_scheme)
         context.add_init_script(RECORD_THEME_EVENTS)
         context.route(f'{SHELL_ORIGIN}/**', lambda route: route.fulfill(

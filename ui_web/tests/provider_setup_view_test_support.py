@@ -2,6 +2,8 @@ import json
 
 from playwright.sync_api import sync_playwright
 
+from ui_web.tests.browser_launch_policy import browser_launch_options
+
 from ui_web.tests import ui_geometry_contract as geometry
 from ui_web.tests.dashboard_asset_support import inline_dashboard_assets
 from ui_web.tests.required_field_browser_support import REQUIRED_STATE_SCRIPT
@@ -43,8 +45,9 @@ class ProviderSetupViewTestSupport:
 
     def _measure_provider_setup_layout(self, html):
         html = self._provider_setup_browser_html(html)
+        launch_options = browser_launch_options(default_channel=None)
         playwright = sync_playwright().start()
-        browser = playwright.chromium.launch(headless=True)
+        browser = playwright.chromium.launch(**launch_options)
         try:
             return {
                 'desktop': self._measure_provider_setup_viewport(browser, html, 1440, 900),
@@ -108,8 +111,9 @@ class ProviderSetupViewTestSupport:
 
     def _measure_provider_row_menu_visibility(self, html):
         html = self._provider_setup_browser_html(html)
+        launch_options = browser_launch_options(default_channel=None)
         playwright = sync_playwright().start()
-        browser = playwright.chromium.launch(headless=True)
+        browser = playwright.chromium.launch(**launch_options)
         try:
             page = browser.new_page(viewport={'width': 1660, 'height': 760})
             try:
@@ -166,8 +170,9 @@ class ProviderSetupViewTestSupport:
 
     def _measure_provider_auth_visibility(self, html):
         html = self._provider_setup_browser_html(html)
+        launch_options = browser_launch_options(default_channel=None)
         playwright = sync_playwright().start()
-        browser = playwright.chromium.launch(headless=True)
+        browser = playwright.chromium.launch(**launch_options)
         try:
             page = browser.new_page(viewport={'width': 1280, 'height': 820})
             try:
@@ -207,8 +212,9 @@ class ProviderSetupViewTestSupport:
 
     def _measure_connection_test_result_layout(self, html):
         html = self._provider_setup_browser_html(html)
+        launch_options = browser_launch_options(default_channel=None)
         playwright = sync_playwright().start()
-        browser = playwright.chromium.launch(headless=True)
+        browser = playwright.chromium.launch(**launch_options)
         try:
             page = browser.new_page(viewport={'width': 1280, 'height': 820})
             try:
@@ -235,8 +241,9 @@ class ProviderSetupViewTestSupport:
 
     def _measure_provider_dirty_state(self, html):
         html = self._provider_setup_browser_html(html)
+        launch_options = browser_launch_options(default_channel=None)
         playwright = sync_playwright().start()
-        browser = playwright.chromium.launch(headless=True)
+        browser = playwright.chromium.launch(**launch_options)
         try:
             page = browser.new_page(viewport={'width': 1280, 'height': 820})
             try:
@@ -295,8 +302,9 @@ class ProviderSetupViewTestSupport:
 
     def _measure_existing_provider_editor_action_state(self, html):
         html = self._provider_setup_browser_html(html)
+        launch_options = browser_launch_options(default_channel=None)
         playwright = sync_playwright().start()
-        browser = playwright.chromium.launch(headless=True)
+        browser = playwright.chromium.launch(**launch_options)
         try:
             page = browser.new_page(viewport={'width': 1280, 'height': 820})
             try:
@@ -351,8 +359,9 @@ class ProviderSetupViewTestSupport:
 
     def _measure_provider_editor_secondary_surfaces(self, html):
         html = self._provider_setup_browser_html(html)
+        launch_options = browser_launch_options(default_channel=None)
         playwright = sync_playwright().start()
-        browser = playwright.chromium.launch(headless=True)
+        browser = playwright.chromium.launch(**launch_options)
         try:
             page = browser.new_page(viewport={'width': 1280, 'height': 820})
             try:
@@ -385,8 +394,9 @@ class ProviderSetupViewTestSupport:
 
     def _measure_provider_required_validation(self, html):
         html = self._provider_setup_browser_html(html)
+        launch_options = browser_launch_options(default_channel=None)
         playwright = sync_playwright().start()
-        browser = playwright.chromium.launch(headless=True)
+        browser = playwright.chromium.launch(**launch_options)
         try:
             page = browser.new_page(viewport={'width': 1280, 'height': 820})
             try:

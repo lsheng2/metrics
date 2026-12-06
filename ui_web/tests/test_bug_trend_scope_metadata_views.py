@@ -9,6 +9,8 @@ from django.test import TestCase, override_settings
 from django.urls import reverse
 from playwright.sync_api import sync_playwright
 
+from ui_web.tests.browser_launch_policy import browser_launch_options, route_owned_origin
+
 from bug_metrics.models import BugTrendAuditEvent, BugTrendCalculationRun, BugTrendScopeProviderBinding, JiraScopeConfig
 from jira_sync.app.api.scope_metadata import ApiForScopeMetadata, ScopeConfigOptions, TrackerFieldOption, TrackerOption
 from jira_history.models import JiraIssue
@@ -128,10 +130,12 @@ class TestBugTrendScopeMetadataBrowser(StaticLiveServerTestCase):
             + f'?scope_id={scope_id}&refresh_metadata=1&source_mode=query_builder'
             + '&query_builder_project=STDEL&query_builder_issue_types=Bug'
         )
+        launch_options = browser_launch_options(default_channel=None)
         with sync_playwright() as playwright:
-            browser = playwright.chromium.launch(headless=True)
+            browser = playwright.chromium.launch(**launch_options)
             try:
                 page = browser.new_page(viewport={'width': 1280, 'height': 900})
+                route_owned_origin(page, self.live_server_url)
                 page.goto(url, wait_until='domcontentloaded')
                 page.wait_for_selector('.scope-semantic-metadata-reference')
                 initial_open = page.locator('.scope-semantic-metadata-reference').evaluate('node => node.open')
@@ -162,10 +166,12 @@ class TestBugTrendScopeMetadataBrowser(StaticLiveServerTestCase):
             + f'?scope_id={scope_id}&refresh_metadata=1&source_mode=query_builder'
             + f'&query_builder_project={project}&query_builder_issue_types=Bug'
         )
+        launch_options = browser_launch_options(default_channel=None)
         with sync_playwright() as playwright:
-            browser = playwright.chromium.launch(headless=True)
+            browser = playwright.chromium.launch(**launch_options)
             try:
                 page = browser.new_page(viewport={'width': 1280, 'height': 900})
+                route_owned_origin(page, self.live_server_url)
                 page.goto(url, wait_until='domcontentloaded')
                 page.wait_for_selector('#scope-semantic-metadata-hints-content', state='attached')
                 return page.locator('#scope-semantic-metadata-hints-content').text_content()

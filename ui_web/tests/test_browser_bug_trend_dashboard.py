@@ -7,6 +7,8 @@ from django.test import TestCase
 from django.urls import reverse
 from playwright.sync_api import sync_playwright
 
+from ui_web.tests.browser_launch_policy import browser_launch_options
+
 from bug_metrics.models import BugTrendBucket, BugTrendBucketIssue, BugTrendCalculationRun, BugTrendScopeProviderBinding, JiraScopeConfig, ProviderProfileConfig
 from jira_history.models import JiraIssue
 from ui_web.tests.dashboard_asset_support import strip_static_asset_tags
@@ -195,8 +197,9 @@ class TestBugTrendDashboardBrowser(TestCase):
         # Given
         self._seed_trend_data()
         response = self.client.get(reverse('ui_web:bug_trend'), {'begin': '2026-08-01', 'end': '2026-08-09'})
+        launch_options = browser_launch_options(default_channel=None)
         playwright = sync_playwright().start()
-        browser = playwright.chromium.launch(headless=True)
+        browser = playwright.chromium.launch(**launch_options)
         page = browser.new_page(viewport={'width': 1280, 'height': 900})
 
         try:
@@ -291,8 +294,9 @@ class TestBugTrendDashboardBrowser(TestCase):
         )
 
     def _render_chart_and_click_evidence(self, response, evidence_response):
+        launch_options = browser_launch_options(default_channel=None)
         playwright = sync_playwright().start()
-        browser = playwright.chromium.launch(headless=True)
+        browser = playwright.chromium.launch(**launch_options)
         page = browser.new_page(viewport={'width': 1280, 'height': 900})
         try:
             page.route('**/partials/bug-trend/evidence/**', lambda route: route.fulfill(

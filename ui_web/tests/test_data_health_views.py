@@ -6,6 +6,8 @@ from django.test import TestCase
 from django.urls import reverse
 from playwright.sync_api import sync_playwright
 
+from ui_web.tests.browser_launch_policy import browser_launch_options
+
 from bug_metrics.container import bug_metrics_container
 from bug_metrics.models import BugTrendAuditEvent, BugTrendCalculationRun, BugTrendScopeProviderBinding, JiraScopeConfig
 from jira_sync.models import JiraSyncCursor
@@ -281,8 +283,9 @@ class TestDataHealthViews(TestCase):
 
     def _measure_data_health_responsive_tables(self, html):
         html = inline_dashboard_assets(html, scripts=())
+        launch_options = browser_launch_options(default_channel=None)
         playwright = sync_playwright().start()
-        browser = playwright.chromium.launch(headless=True)
+        browser = playwright.chromium.launch(**launch_options)
         try:
             return {
                 'desktop': self._measure_data_health_viewport(browser, html, 760, 900),
