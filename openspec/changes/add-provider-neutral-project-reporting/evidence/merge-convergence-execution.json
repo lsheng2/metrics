@@ -197,7 +197,7 @@
   "host_input_constructor": {
     "source": "scripts/validation/host_observation_candidate.py",
     "consumer": "prepare_candidate -> input-manifest.json -> existing verify_source_tree",
-    "scope": "Synthetic construction only; no actual host candidate, profile issuance, driver or native diagnostic",
+    "scope": "Constructor TDD used synthetic inputs; subsequent real-source offline construction is recorded below. No execution profile, driver or native diagnostic.",
     "evidence_root": "D:\\AIGC\\m13-1206\\host-input-builder-v1",
     "red_sha256": "676a2c523b9deca58d39d9e6d0cf3a98f6cbf0643979e701c59f0486e384f943",
     "edges_red_sha256": "77a947f0a879cea9b0ab451ef9a390cddb46d0ed34ae71b17aaf746b8e81f5c0",
@@ -218,7 +218,16 @@
       "primary_sha256": "9f66c606b0314468c37a4c488f0db9b757ed451b916d9aee34a8153769912462",
       "review": "bc07617d-087b-4a99-bd35-7be1d0bddb9c turn9 OFFLINE_CONSTRUCTION_READY",
       "authorization": "Coordinator authorizes one offline construction under OWN.CONTINUE after exact rehash; NEW source only, original entry bytes and direct-I argv preserved, copied collector instrumented, selected3.13.10 checked-hash caches prebound",
-      "constructed": false,
+      "constructed": true,
+      "input_manifest_sha256": "5bc91aaeecc40701d5869c56bfde4a6e81e9f17f608c6456d1e6c00d419102f1",
+      "inactive_approval_sha256": "df39b029cee7558032f8c5cab9518671e74d56aa75a1c27a107c45c19d052048",
+      "closed_source_files": 3975,
+      "readonly_files": 3975,
+      "checked_hash_cache_files": 1490,
+      "entry_bytes_unchanged": true,
+      "direct_I_argv_unchanged": true,
+      "startup_closure_absent": true,
+      "result_review": "PENDING construction-only artifact signoff",
       "native_dispatched": false,
       "qualification_passed": false,
       "limit": "Construction-only inactive approval; no executable profile, native driver or actual diagnostic exit3 receipt"
@@ -750,15 +759,38 @@
       "stop": "First unexpected failure stops successors. Actual full CLI debited once; preserve failed packet and never resume it.",
       "limit": "No budget reset, real services/providers,54other holds, host/native contract implementation, merge/deletion/push or human acceptance"
     },
-    "native_dispatched": false,
+    "native_dispatched": true,
+    "result": {
+      "passed": false,
+      "accepted": 0,
+      "observed_failures": 1,
+      "not_run": 33,
+      "root_creation_pid": 44616,
+      "root_exit_code": 1,
+      "scope": null,
+      "verdict": null,
+      "emergency_cleanup": "requested; complete-empty; cleanup_complete=true; errors=[]",
+      "job_seconds": 13.998086000006879,
+      "full_cli_seconds": 167.1151548,
+      "consumed_seconds": 24855.640351200134,
+      "first_failure": "test_all_worktree_stop_uses_current_code_and_attempts_each_registered_workspace[False]: synthetic stopper calls are empty despite first/second progress output",
+      "postcheck_failure": "Unbound source directory %SystemDrive% containing ProgramData/Microsoft/Windows/Caches databases",
+      "sha256": {
+        "full-cli-debit.json": "95c9503447a8e4534ccc05e6013a69094a8be884cab74f7fbf268fefdeb299d9",
+        "run-once/job.json": "c6f9a0535f9e37d111359f8f994797f94be430b021590c5ccacf6a62f8b184e5",
+        "run-once/junit.xml": "f0354bb21109dc09c61c2f1a0a3588e611f047ac12d5fa7f8fdab0b9dadcf34b",
+        "run-once/result.json": "d83e00a1017530c5f3c4856f20d8d445d44820b86b0c31398d8442d3f792773a"
+      },
+      "disposition": "STOP successors; retain failed packet, unexpected cache directories and all raw bytes. No retry/resume or qualification credit. Root-cause review is open."
+    },
     "scope": "Only34 corrected S0 held originals; no real all-worktree control, source-root scratch, current-source Git or direct-I Grafana imports",
     "limit": "54 other required holds remain unaccepted; no actual service/host/consumer migration, installation, merge, deletion or human acceptance"
   },
   "native_budget": {
-    "consumed_seconds": 24688.525196400133,
+    "consumed_seconds": 24855.640351200134,
     "ceiling_seconds": 29116.454728200137,
-    "new_native_dispatches": 6,
-    "new_native_debit_seconds": 2369.1324885
+    "new_native_dispatches": 7,
+    "new_native_debit_seconds": 2536.2476433
   },
   "local_gates": {
     "focused_scope": "scripts/tests/test_service_lifecycle_cli.py only; selected isolated no-dotenv runner with strict xfail and raw-process guards",
