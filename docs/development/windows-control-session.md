@@ -36,6 +36,10 @@ updated package root or an unqualified hosted-owner deployment.
 deadline; oversized input is rejected before body reads and premature EOF raises
 `OwnerProtocolError`. The supplied stream enforces deadlines and writes all bytes
 or raises. This primitive does not open a pipe, authenticate peers or start a host.
+`encode_owner_json` and `decode_owner_json` use sorted compact UTF-8 objects with
+unescaped Unicode. Decode rejects duplicate keys at every depth, nonfinite values,
+malformed UTF-8, non-object roots and noncanonical re-encoding. JSON validity alone
+does not authorize a request or establish peer identity.
 
 ## Qualification Environment Boundaries
 

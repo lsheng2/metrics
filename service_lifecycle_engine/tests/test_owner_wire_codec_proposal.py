@@ -62,7 +62,6 @@ def test_frame_limit_is_utf8_byte_length_and_rejects_oversized_output():
     assert caught.value.code == "frame_too_large"
 
 
-@pytest.mark.xfail(reason="OWNER-WIRE-2 pending exact CP1")
 def test_owner_json_uses_one_canonical_utf8_representation():
     from service_lifecycle_engine import encode_owner_json, decode_owner_json
 
@@ -71,7 +70,6 @@ def test_owner_json_uses_one_canonical_utf8_representation():
     assert decode_owner_json(expected) == {"a": "\u00e9", "z": 2}
 
 
-@pytest.mark.xfail(reason="OWNER-WIRE-2 pending exact CP1")
 @pytest.mark.parametrize("body", [
     b'{"a":1,"a":2}',
     b'{"a":{"b":1,"b":2}}',

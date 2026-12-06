@@ -1,4 +1,7 @@
 """Bounded owner-protocol framing over deadline-aware raw byte streams."""
+from collections.abc import Mapping
+import json
+
 from ._owner_policy_values import finite
 
 
@@ -6,6 +9,42 @@ class OwnerProtocolError(ValueError):
     def __init__(self, code):
         self.code = code
         super().__init__(code)
+
+
+def encode_owner_json(value):
+    if not isinstance(value, Mapping):
+        raise OwnerProtocolError("invalid_frame")
+    try:
+        return json.dumps(dict(value), sort_keys=True, separators=(",", ":"),
+                          ensure_ascii=False, allow_nan=False).encode("utf-8")
+    except (TypeError, ValueError, UnicodeError, RecursionError) as error:
+        raise OwnerProtocolError("invalid_frame") from error
+
+
+def _unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise OwnerProtocolError("invalid_frame")
+        result[key] = value
+    return result
+
+
+def _reject_constant(value):
+    raise OwnerProtocolError("invalid_frame")
+
+
+def decode_owner_json(body):
+    if type(body) is not bytes:
+        raise OwnerProtocolError("invalid_frame")
+    try:
+        value = json.loads(body.decode("utf-8"), object_pairs_hook=_unique_object,
+                           parse_constant=_reject_constant)
+        if type(value) is not dict or encode_owner_json(value) != body:
+            raise OwnerProtocolError("invalid_frame")
+        return value
+    except (TypeError, ValueError, UnicodeError, RecursionError) as error:
+        raise OwnerProtocolError("invalid_frame") from error
 
 
 class OwnerFrameCodec:
