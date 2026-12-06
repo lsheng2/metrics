@@ -5,6 +5,12 @@ This file preserves historical evidence and decisions, not current task status.
 Use [tasks.md](tasks.md) for the current frontier, checkbox ledger and approved execution order.
 Old pauses, paths, versions and pending statements below must be interpreted at their recorded time.
 
+## Completed Corrected Allocator Proof Authorization
+
+Moved verbatim on 2026-12-06 to keep the sole task ledger within1200 lines; the proof and later qualification already completed.
+
+- OWN.CORRECTED.PROOF (delegated, 2026-12-05; independent exactab173d50 complete1/1): sourceb1b60f7/candidate5423b786, inactiveproofc715cf54, unchanged LFpayload7362c7f0 and37239 bound inputs. Authorize exact rehash and only approved=false->true, one allocator-role20s+5s proof at own-console-allocator-proof-v2. Require self==creation, before query incomplete/count0, successful AllocConsole/checked FreeConsole, after self-only complete, original Job normal-empty/no emergency, old state/source/ZIP unchanged and fullCLI once after3531.8064398001334/9000. No fresh8 dispatch until actual debit and its separate exact gate; no release/history/human claim.
+
 ## Completed Release Collection Preflight
 
 Moved verbatim after separate nonhost4246/host555 collection Jobs completed normally with zero test bodies or acceptance credit; cumulative8116.454728200135.

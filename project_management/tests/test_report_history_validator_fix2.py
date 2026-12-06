@@ -77,7 +77,7 @@ def test_should_reject_bad_nested_context_records(label, mutator):
 class TestPreparedSeedValidationFix2(TestCase):
     def setUp(self):
         self.actor = ProjectActor('archive-owner')
-        self.temporary = TemporaryDirectory(prefix='history-core-fix2-', dir=Path.cwd() / 'tmp_ui_validation')
+        self.temporary = TemporaryDirectory(prefix='history-core-fix2-')
         self.addCleanup(self.temporary.cleanup)
 
     def test_should_reject_existing_seed_with_context_meeting_mismatch_or_unknown_keys(self):

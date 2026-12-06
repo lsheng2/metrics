@@ -180,7 +180,7 @@ def test_should_roll_new_week_to_last_note_and_unresolved_actions_only():
 class TestReportHistoryCoreReviewSeed(TestCase):
     def setUp(self):
         self.actor = ProjectActor('archive-owner')
-        self.temporary = TemporaryDirectory(prefix='history-core-review-', dir=Path.cwd() / 'tmp_ui_validation')
+        self.temporary = TemporaryDirectory(prefix='history-core-review-')
         self.addCleanup(self.temporary.cleanup)
 
     def test_should_prepare_initial_seed_without_baseline_and_refuse_standalone_baseline(self):

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "SUMMARY114_PASSED_REMAINING_SHARDS_OPEN",
+  "status": "SUMMARY114_OTHER386_PASSED_REMAINING_GATES_OPEN",
   "authority": "Owner2026-12-05T23:23 unattended technical continuation; coordinator declares bounded execution supplement, not personal acceptance",
   "catalog": {
     "source": "release-collection-preflight.json",
@@ -14,6 +14,19 @@
     "execution_supplement_seconds": 12000,
     "new_cumulative_ceiling": 20116.454728200137,
     "rule": "Every full CLI added once; previous windows/receipts unchanged; complete-chunk admission and first unexpected failure stop; further budget only through an explicit recorded re-plan"
+  },
+  "budget_replan_2026_12_06": {
+    "authority": "Coordinator under owner2026-12-05T23:23 unattended technical continuation; not a claim that the owner specified this numeric amount",
+    "retained_consumed_seconds": 17337.222393400134,
+    "previous_ceiling_seconds": 20116.454728200137,
+    "remaining_before_replan_seconds": 2779.2323348,
+    "measured_latest_full_cli_overhead_seconds": 146.8776617,
+    "reason": "Remaining balance cannot safely accommodate another2700+5 Job and observed full-CLI completion cost, while report424/earlier170 and other release/native gates remain",
+    "supplement_seconds": 9000,
+    "new_cumulative_ceiling_seconds": 29116.454728200137,
+    "completion_reserve_seconds": 180,
+    "reserve_rule": "Admission includes already measured preflight plus full Job/cleanup plus180s completion reserve; only actual full CLI is debited",
+    "limits_unchanged": "20/600/2700 work and5 cleanup; no failed-packet resume, old-ceiling rewrite, real-service/data permission or human acceptance"
   },
   "p0": {
     "root": "D:\\AIGC\\m13-1205\\f17-release-p0-v1",
@@ -585,7 +598,35 @@
       "blocking_findings": 0,
       "verdict": "READY only for386; closed2461-file source, disjoint selection, normal predecessor, approval inputs and complete budget verified"
     },
-    "native_dispatched": false
+    "final_signoff": {
+      "agent_id": "624e6082-cb01-4e42-8490-4004917e4ae9",
+      "blocking_findings": 0,
+      "verdict": "386 actual JUnit cases and normal Job verified;1245 event lines all diagnostic-only"
+    },
+    "native_dispatched": true,
+    "result": {
+      "testcase_passed": 386,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "root_creation_pid": 50492,
+      "root_exit_code": 0,
+      "normal": true,
+      "scope": "complete-empty",
+      "emergency_cleanup": null,
+      "network_attempts": 0,
+      "job_seconds": 756.7110519999987,
+      "full_cli_seconds": 903.5887137,
+      "consumed_seconds": 17337.222393400134,
+      "source_pyc_count": 0,
+      "sha256": {
+        "full-cli-debit.json": "e58bdf44a4a5cc034b2ce6fb50d89ef837df1743fdcdbd1a14009c6fd0891c14",
+        "run-once/job.json": "4c5721d878dc6017f3adc14ae01e7ab365b1a4ff9a5f1d2127b0799f5983007b",
+        "run-once/junit.xml": "5e1d1997dad842ee3dd4dc7e3f0612b042eed77191b55a93d762bd669d19dac9",
+        "run-once/test-events.jsonl": "113e65ded9d20f28b260dec4417f43da741bd15324b510e0e96e5bd3137f2623",
+        "run-once/result.json": "b10dd79becd9dcfce41620ceb0ab3b9a4f6818c107b64e2fcf4bc63d712983ac"
+      }
+    }
   },
   "pending_static_eligibility": {
     "scripts": {

@@ -160,6 +160,22 @@
     },
     "native_dispatched": false
   },
+  "history_fixture_scratch": {
+    "status": "STATIC_REVIEWED_TWO_PURE_PASS_PENDING_NATIVE_CONSUMERS",
+    "scope": "Two history test setUp methods serving three business tests; original bodies/assertions unchanged",
+    "repair": "Use existing owned TEMP/TMP default for TemporaryDirectory instead of source-cwd/tmp_ui_validation; remove the need for a source-tree scratch exception",
+    "guard": "Executes both real setUp methods with an owned temporary root and separate synthetic checkout, preserving cleanup and import state",
+    "red_sha256": "1e72200c2f57b8db385968f90a7aa6c181222eaa22a26fc857adf013db256c6a",
+    "green_sha256": "0e273ee8119944dcadf4efdb9c3bd6d64d6fafefac9ee4cf6ca2eadee28824de",
+    "pure_passed": 2,
+    "gates": "Module1479/62 baseline/pass; size3/whitespace pass",
+    "review": {
+      "agent_id": "624e6082-cb01-4e42-8490-4004917e4ae9",
+      "blocking_findings": 0,
+      "verdict": "Real setUp scratch location/cleanup and unchanged business oracles reviewed; native three-consumer proof remains pending"
+    },
+    "native_dispatched": false
+  },
   "serve_stop_file_ownership": {
     "status": "INDEPENDENTLY_REVIEWED_PURE_PASS_PENDING_ENTRY_PROFILE",
     "owner": "ai_host/tests/test_serve_process.py",
