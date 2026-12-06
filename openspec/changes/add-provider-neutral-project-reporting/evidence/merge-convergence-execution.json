@@ -251,7 +251,31 @@
     },
     "dispatch_review": "7d1b9170 READY_FOR_ONE_BOUNDED_DISPATCH,0blockers; exact issued hashes,2480closed source files,5approval inputs and failed financial predecessor checked",
     "dispatch_authorization": "Coordinator under owner16:47 authorizes only one class73 dispatch after exact rehash and byte-only false->true activation preserving11CRLFs. Full600+5+180+measured95.7890728 fits6402.5548889 balance. Stop on first failure and charge full CLI once; no974/88hold or host dispatch.",
-    "native_dispatched": false,
+    "native_dispatched": true,
+    "result": {
+      "passed": 73,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "root_creation_pid": 44184,
+      "root_exit_code": 0,
+      "normal": true,
+      "scope": "complete-empty",
+      "scope_complete": true,
+      "emergency_cleanup": null,
+      "network_attempts": 0,
+      "source_pyc_count": 0,
+      "job_seconds": 16.93946729999152,
+      "full_cli_seconds": 253.8331387,
+      "consumed_seconds": 22967.73297800013,
+      "sha256": {
+        "full-cli-debit.json": "92e7aff434d657f0b24fed29f6fdad5174556b783edc0ae54a7b11ef8a89de0b",
+        "run-once/job.json": "83a8c53c3601173d37f552960e83f71efc7c136d8ec91574d8c94bce17192cdd",
+        "run-once/junit.xml": "026574f9c7c39eb0ab3e924a12614f1868540d2b63270a8c4fd2547dda4eccea",
+        "run-once/result.json": "c24ebac0f19601267e51c50a68b62b4bde862df6fa3752ca1555e175ffe5153f"
+      },
+      "independent_signoff": "7d1b9170 PASS_WITH_FOLLOWUP for69original+4guards only;0blockers, failed predecessor unchanged"
+    },
     "draft_hashes": {
       "selection.py": "1b77671f8ed7ef79bd8b5b95ede119d789e8b5c9797f9aac256b17e1d4b50030",
       "prepare_packet.py": "cb14b314d314a4bb7806564d993f5574e59059cfbc244264b3f566b1b99635cb",
@@ -261,11 +285,37 @@
     "predecessor": "FAILED worker-v2; exact packet/debit/job hashes, consumed22713.89983930013 and original complete-empty emergency cleanup required, with no partial acceptance",
     "limits": "600s work +5s cleanup +180s completion reserve plus measured preflight; ceiling29116.454728200137 unchanged"
   },
+  "remainder_cleanup_boundary": {
+    "scope": "Static current-source inspection after generic remainder review did not establish exact effects",
+    "root_cause": "stop_arms always calls global living_children/native_process_fact outside injected PlatformOperationSet; two selected fake-engine tests left these real despite simulated PIDs321/556",
+    "authorization": "Under owner16:47, first guard these raw metadata seams, reproduce refusal before OS lookup, then provide explicit synthetic observations while retaining existing business assertions",
+    "result": {
+      "evidence_root": "D:\\AIGC\\m13-1206\\cleanup-metadata-model-v1",
+      "red": "2fail/2pass; living_children/native_process_fact refused before OS access",
+      "red_sha256": "0c52db23fe42a898df62493ac3be67ace00cbf87b4d4c7d54ac3f49878828871",
+      "green": "All9 exact selected non-native performance-process cases passed; network0",
+      "green_sha256": "c8cb5be4a92fcfd3201a83a156fda9c48cef91f9c9cfa16018797642b193f518",
+      "assertions": "Original assertions retained; exact observation_errors now prove live synthetic processes, not missing native observations, cause refusal"
+    },
+    "class_trace": "LSP native_process_fact references only cleanup; capture helper has3 direct test callers plus stop_arms. Contract callers explicitly model both raw seams; the other host-qualification fake has no ops and refuses before capture.",
+    "limit": "Pure cleanup simulation repair only; no new native dispatch, no974 acceptance, no conversion of actual native tests"
+  },
+  "remainder_partition": {
+    "parent_nodes": 974,
+    "windows_synthetic_candidate": 303,
+    "other_original_nodes": 671,
+    "existing_native_boundary_holds": 88,
+    "source": "Exact worker-v2 nodes minus accepted class69; candidate is10 Windows performance/process replay files with real toy/native nodes excluded",
+    "reviewer": "7170be0b-7b08-4164-85f8-2df55f7c95d1",
+    "review_scope": "Concrete303-node effects/fixtures and cleanup repair, not generic Full Gate advice",
+    "status": "PENDING_NO_ISSUANCE",
+    "limit": "Partition and static investigation are not acceptance or permission to launch"
+  },
   "native_budget": {
-    "consumed_seconds": 22713.89983930013,
+    "consumed_seconds": 22967.73297800013,
     "ceiling_seconds": 29116.454728200137,
-    "new_native_dispatches": 1,
-    "new_native_debit_seconds": 394.5071314
+    "new_native_dispatches": 2,
+    "new_native_debit_seconds": 648.3402701
   },
   "local_gates": {
     "focused_scope": "scripts/tests/test_service_lifecycle_cli.py only; selected isolated no-dotenv runner with strict xfail and raw-process guards",

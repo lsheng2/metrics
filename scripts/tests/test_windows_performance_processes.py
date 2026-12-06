@@ -12,6 +12,27 @@ import time
 import pytest
 
 
+@pytest.fixture
+def cleanup_metadata(monkeypatch):
+    from scripts.validation import windows_host_process_cleanup as cleanup
+
+    def unmodeled(*args, **kwargs):
+        pytest.fail("Unmodeled cleanup metadata must not query native processes")
+
+    monkeypatch.setattr(cleanup, "living_children", unmodeled)
+    monkeypatch.setattr(cleanup, "native_process_fact", unmodeled)
+    return cleanup
+
+
+def _synthetic_running_native_fact(pid, *, parent_pid=None, image_name=""):
+    return {
+        "schema_version": 1, "pid": pid, "parent_pid": parent_pid,
+        "image_name": image_name or "synthetic.exe", "native_creation": 123,
+        "handle_opened": True, "handle_closed": True,
+        "terminal_exit_code": None, "terminal_running": True, "terminal_observed": False,
+    }
+
+
 def test_process_classifier_rejects_foreign_or_unresolved_metrics_workload():
     from scripts.validation.windows_host_processes import classify_process_observations
 
@@ -133,9 +154,12 @@ def test_cleanup_requires_descendant_and_listener_absence_not_parent_exit_only()
     assert cleanup_is_normal(missing_facts) is False
 
 
-def test_stop_arms_derives_descendant_and_listener_absence_from_observations():
+def test_stop_arms_derives_descendant_and_listener_absence_from_observations(monkeypatch, cleanup_metadata):
     from service_lifecycle_engine.models import StopResult
     from scripts.validation.windows_host_processes import stop_arms
+
+    monkeypatch.setattr(cleanup_metadata, "living_children", lambda root_pid: [])
+    monkeypatch.setattr(cleanup_metadata, "native_process_fact", _synthetic_running_native_fact)
 
     class Ops:
         def process_exists(self, pid):
@@ -143,6 +167,10 @@ def test_stop_arms_derives_descendant_and_listener_absence_from_observations():
 
         def get_listening_process_ids(self, host, port):
             return [321] if port == 8123 else []
+
+        @contextmanager
+        def observe_process_exit(self, pid):
+            yield lambda: None
 
     class Engine:
         platform_ops = Ops()
@@ -158,9 +186,10 @@ def test_stop_arms_derives_descendant_and_listener_absence_from_observations():
     assert cleanup["normal"] is False
     assert cleanup["owned_descendants_absent"] is False
     assert cleanup["listeners_absent"] is False
+    assert cleanup["observations"]["candidate"]["observation_errors"] == ["owned_process_still_running:321"]
 
 
-def test_stop_arms_retains_descendant_exit_observation_before_stop(monkeypatch):
+def test_stop_arms_retains_descendant_exit_observation_before_stop(monkeypatch, cleanup_metadata):
     from service_lifecycle_engine.models import StopResult
     from scripts.validation import windows_host_process_cleanup as cleanup
     from scripts.validation.windows_host_processes import stop_arms
@@ -168,6 +197,7 @@ def test_stop_arms_retains_descendant_exit_observation_before_stop(monkeypatch):
     monkeypatch.setattr(cleanup, "living_children", lambda root_pid: [
         {"pid": 556, "parent_pid": root_pid, "created": 123},
     ])
+    monkeypatch.setattr(cleanup_metadata, "native_process_fact", _synthetic_running_native_fact)
 
     class Observation:
         def __init__(self, pid):
@@ -205,9 +235,10 @@ def test_stop_arms_retains_descendant_exit_observation_before_stop(monkeypatch):
     assert cleanup["owned_descendants_absent"] is False
     assert cleanup["observations"]["candidate"]["owned_processes"][556]["terminal_exit_code"] is None
     assert "owned_process_still_running:556" in cleanup["observations"]["candidate"]["observation_errors"]
+    assert cleanup["observations"]["candidate"]["observation_errors"] == ["owned_process_still_running:556"]
 
 
-def test_stop_arms_missing_pid_port_or_platform_observation_is_failure():
+def test_stop_arms_missing_pid_port_or_platform_observation_is_failure(cleanup_metadata):
     from service_lifecycle_engine.models import StopResult
     from scripts.validation.windows_host_processes import stop_arms
 
@@ -306,7 +337,7 @@ def test_owner_registration_rejects_descendant_native_creation_mismatch(monkeypa
     assert 556 not in {row["pid"] for row in facts["registrations"]}
 
 
-def test_cleanup_native_observation_does_not_default_non_python_descendant_image(monkeypatch):
+def test_cleanup_native_observation_does_not_default_non_python_descendant_image(monkeypatch, cleanup_metadata):
     from contextlib import ExitStack, contextmanager
     from scripts.validation import windows_host_process_cleanup as cleanup
 
