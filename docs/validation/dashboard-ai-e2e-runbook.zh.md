@@ -1,5 +1,32 @@
 # Dashboard AI 发布联调 Runbook
 
+## Main 整合与扩展所有权 topic 的最终验收
+
+整体顺序以唯一 [执行计划](../../openspec/changes/add-provider-neutral-project-reporting/tasks.md#merge-first-topic-closure-plan-2026-12-06) 为准：
+优先完成当前候选必需的合并门禁、证据留存与 main 运行安全核对，再合并、迁移执行会话并清理旧工作树。
+合并不代表 owner 宿主/pipe、原生生命周期、Grafana/消费者迁移或人工验收已经完成。
+若其中某项实际阻塞当前合并门禁，只前置其完整依赖范围，不跳过必需测试来提前合并。
+
+后文2026-12-05的137例及 Checkpoint2 文本仅针对旧 `b1b60f7` 候选；
+它们不能签收新增 hosted owner 或最终扩展 topic。最终验收前 coordinator 应提供新的源码、解释器、
+runtime/profile、冻结接口与适用 manifest 身份，以及实际可用的隔离入口、精确命令和证据路径。
+当前没有由本计划启动的新实例或可交付 URL；不得自行代入旧8017或猜测尚未实现的 CLI。
+使用 synthetic 数据，不调用真实 provider/model；真实服务、Grafana实例或数据操作仍需单独授权。
+
+| 最终验收步骤 | 用户观察或审阅 | 通过条件 |
+| --- | --- | --- |
+| 1. 核对交付身份 | 查看候选、注册计划、隔离实例及正常/应急停止说明 | 与最终技术签合一致，能够区分 owner 终端与短命 client 终端 |
+| 2. 验证短命 client | 在已明确启动的前台 owner 下启动测试服务，仅退出 client，再由新 client 查询 | 服务仍存活，仍由原 owner/原 generation 持有；没有自动脱离的 daemon 或 PID 接管 |
+| 3. 验证正常停止与新一代 | 正常停止，再按交付命令显式启动新的 generation | 前一代 root exit0、Job complete-empty、normal=true；新旧回执独立，无强制停止冒充正常 |
+| 4. 审阅故障与身份拒绝 | 查看 owner 缺失、错误 peer/epoch、未知回执、owner death 和 foreign sentinel 的自动化原始证据 | 不重复创建、不接管 PID、不误伤外部对象；owner death 不以外层强制清理冒充内层成功 |
+| 5. 验证迁移消费者 | 在批准的隔离实例上操作 backend/full-stack 与 Grafana 对应启动、状态及停止流程 | 消费者使用同一所有权契约；Grafana 有真实控制就绪证据和正常退出，不仅是 HTTP 健康 |
+| 6. 分别签核 | 分开记录 H1 知情处置及绑定最终候选的 Checkpoint2 | 保留未知事实；明确哪些步骤亲自操作、哪些只审阅证据，不代签、不沿用旧候选验收 |
+
+owner death/故障注入由已审查的有界自动化包执行，用户不需要扫描或手动终止任何 PID。
+任一步不满足即保留失败、停止后续验收，由 coordinator 仅收尾本包持有的资源。
+可提前完成 H1 知情处置，但最终 Checkpoint2 在完整技术签合后进行；H2-H7 已接受的建议不重复索取批准。
+关闭这个 topic 不关闭 reporting/F17/AIB 的其余需求，也不自动归档其父 OpenSpec。
+
 ## 2026-12-05 限定所有权验收
 
 本节是当前 Windows ownership/qualification 子 topic 的人工验收入口，不是第二份执行清单。

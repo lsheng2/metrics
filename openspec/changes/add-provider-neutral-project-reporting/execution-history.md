@@ -1132,3 +1132,52 @@ Moved verbatim; current creator-intent work preserves these existing oracles.
 Moved verbatim; later fresh qualification does not rewrite its original boundary.
 
 - Checkpoint 1: approved 2026-12-04 (822dd7d), delegated exact N1/N3/nested settlement timing amendment; final assertions/N2 and original limits unchanged. This approves implementation of the observed boundary correction, not a new native packet or retrospective success.
+
+## AI Base Counterpart Boundary
+
+2026-11-11起本节与下节仅为历史：W4.REPLAN/W5前提由MDB-2运行时版本准入与task-run端口定义，API-EVO-01不兼容原则保留。
+2026-11-01用户要求从整个基座角度列出独立增强，不只满足本应用。
+`ai-base-enhancement-request.md`定义E1-E9公共能力及BASE-A/B/C/D交付分组，
+不在此维护基座实施状态。W5.APP消费实际profile/schema loader与版本包；
+W5.CLIENT消费Run/输入/结果/身份/usage/恢复API；W5.ACCEPT保留本地领域校验。
+BASE-A fake pack只支持合成适配，不放行生产模型；真实切换要求匹配BASE-B能力资格及应用验收。
+CLI、交互skill、MCP/工具型任务及其他应用全迁移不作为不使用它们的首批阻塞。
+精确generic协议以基座正式OpenSpec为准；旧严格任务建议不是全平台硬编码标准。
+本轮仅补设计和当前文档，不实现平台、不操作凭据、不改变W1.R未通过状态。
+后续消费者分析见增强请求5.1/5.2/6.1：RCA草稿/评审、SoC流水线/GUI、Sample及旧Dashboard
+Chat按实际调用分别验收，并检查共享启动/策略/资源/存储/SDK升级影响。
+已定位测试不等于已运行；上一轮独立中立性审查不覆盖本次追加分析。
+W4.REPLAN先冻结基座版本与实际consumer闭包，W5.REPLAN核对迁移回执和新Task资格。
+
+## API Evolution And Handoff Amendment
+
+2026-11-01用户明确：早期开发可以积极修改基座/SDK API，其他应用可同步更新；
+必须有专门的变更记录及可转交Agent的迁移说明。API-EVO-01已批准，取代默认旧API兼容要求。
+具体API-01至06仍是待基座review的候选，不把授权写成平台已重构或应用已迁移。
+`ai-api-evolution.md`维护决策、记录格式、候选及版本/迁移保证；
+`ai-base-review-handoff.md`是唯一完整提示词，要求基座review后按自己的OpenSpec增强。
+本仓新增W5.MIGRATE以覆盖已有AI工作台，不能用可选W5.CHAT豁免公共SDK升级影响。
+
+Docs-only owner_paths: this change's proposal/design/tasks/spec and integration appendices;
+openspec/docs/current-baseline/project-reporting.md; .github/ai-governance/repo-context.md.
+profile_source=repo-local; agent_routing_mode=multiagent-configured.
+Main agent owns docs; independent Architect Planner Reviewer checks policy/consumer/validation consistency.
+Implementation/Debugger agents skipped: no product implementation or incident in this amendment.
+No new runtime/credentials/live calls, no W1.R closure, no external repository edits or deployment.
+Existing task ledger remains the only Dashboard implementation status; base implementation status belongs to its own change.
+
+Amendment evidence: strict OpenSpec PASS; whitespace PASS; configured size gate PASS for the one
+changed governance file (OpenSpec Markdown has no matching size rule). 13 selected documents / 31
+relative file targets and fence balance PASS; all 24 leaf packets map once to this ledger,
+including W5.MIGRATE and W5.R's dependency on it.
+Independent GPT-5.5/xhigh reviewer Franklin found no P0/P1/P2 document issues; two nonblocking clarity
+suggestions were applied (mandatory Dashboard consumer reading; explicitly historical old review receipts).
+These are documentation checks, not W1.R, base implementation, application migration or live acceptance.
+The unrelated whole-worktree W1 size obstruction is not reclassified or waived.
+
+Handoff context clarification: the same handoff now starts with the daily standup use case,
+donor -> Dashboard -> AI Base rationale, scope/capture/delta/AI/acceptance/publication workflow,
+business-to-E1/E7 mapping, other-app impact references and current-versus-planned boundaries.
+The receiver must restate that understanding in its review, not only return an API inventory.
+This is documentation clarification only; it does not change API-EVO-01, implementation status or authorization.
+The earlier independent review does not claim to cover this later context addition.

@@ -1,10 +1,10 @@
 # Provider-Neutral Project Reporting Execution Plan
 > Do not execute parent summaries as one giant task.
 ## Now / Next / Blockers
-Now: OWNER-LIFE.POLICY implemented in-process:10frozenRED->10PASS, supplemental2RED andpeer1RED fixed, final106purePASS/0skip/network0; compute_done8/8policy exit0. Frozen test differs only byxfail removal. Architecturecf6b9b25 andvalidationfbf8bc04 implementationreviews0blockers; afterfetchmodule1485/62baseline/hygiene/OpenSpec passed. Native22319.39270790013/29116.454728200137 unchanged.
-Next: Separate hosted transport/bootstrap contract and executable native/consumer gates before any owner-host deployment or launcher cutover. Public package imports changed: oldb1 native receipts do not qualify this updated package. Preserve exact policy oracles, historical failures and existing runtime state; no auto-daemon/PID fallback, real service action, merge/delete or human acceptance.
-Blockers: No blocker to approved policy implementation. Transport/native/cutover, scripts1024candidates/107holds,UI134holds,host/PM/release/retention and main runtime safety remain open. CP1 is not H1/CP2/human acceptance, deployment, merge or worktree removal.
-Assumptions: existing Windows artifacts and main/dev12 remain immutable; Linux/WSL/Docker work is deferred and not blocking. No business deadline/archive-byte rewrite, real-data/provider/model action or publication. One ledger; platform qualification and historical incident disposition remain separate.
+Now: OWNER-LIFE.POLICY committed3721b46:106purePASS/8of8, dual independent review0blockers. Owner2026-12-06T16:18 approved merge-first planning, not gate waiver or topic acceptance. Read-only baseline: main419d377 is ancestor, both trees clean,217commits/308files to integrate; refresh before execution. Native22319.39270790013/29116.454728200137 unchanged.
+Next: MERGE.SCOPE defines the exact current-candidate Release Gate deficit and separates real merge prerequisites from post-merge owner work; MERGE.RETAIN can proceed independently. This request prepares the plan only; no product/native/merge/delete execution. Current policy package imports invalidate automatic carry of oldb1 native receipts.
+Blockers: Mandatory scripts1024candidates/107holds,UI134holds,host/PM/release evidence, complete retention and main runtime safety remain open. Transport/native/cutover moves after merge only where not required by the current merge gate. H1/CP2 and parent acceptance remain separate; missing required evidence is not a waiver.
+Assumptions: immutable candidates, AIB/shared environments and dev12 remain protected; main changes only through gated MERGE.MAIN, then becomes the development workspace. Linux/WSL/Docker remain deferred. No business deadline/archive-byte rewrite, real-data/provider/model action or publication. One ledger; qualification and historical disposition remain separate.
 Evidence: evidence/console-ownership-qualification.json pins qualification/signoff; evidence/h1-retained-record-review.json records scoped Application/System queries, WER PID80192/birth correlation and missing impact proof. Earlier failures and native6437.963230600134/9000 debit remain unchanged; technical PASS is not historical attribution.
 Docs impact: operations/validation; the E2E runbook distinguishes9 Python/36 Node lower-layer proof, fresh137 ownership cases and v6's named6 mounted cases. GET/template-switch and four format contexts now have bounded mounted proof; whole-authoring/external/human acceptance remain open. Release evidence preserves every failed predecessor and exact cumulative debit.
 - [x] SUMMARY.RECOVERY - Deadline-bound observation, bounded durable journaling and same-stage recovery are implemented; frozen SUMMARY-1..3 and supplemental cancellation/contract/deadline guards pass in the installed full run. Topic-level attribution and human gates remain separate.
@@ -14,7 +14,44 @@ Docs impact: operations/validation; the E2E runbook distinguishes9 Python/36 Nod
 - [x] OWNER-LIFE.CP1 - Owner14:59 approved implementation of presented55dc7f5 exact POLICY contract/oracles; five hashes verified, distinct from human/native acceptance.
 - [x] OWNER-LIFE.POLICY - Implemented approved in-process API via TDD;106purePASS/OWNER-POLICY8/8 and dual review0blockers. Transport/native/consumer qualification remain separate.
 - [ ] OWNER-LIFE.CUTOVER - Separate exact native/CLI consumer gates and remove obsolete PID paths atomically at completed cutover; no compatibility fallback, parent closure or live migration implied.
+## Merge-First Topic Closure Plan (2026-12-06)
+Scope: close the Dashboard+AIB Windows ownership/qualification topic, not every reporting/F17/AIB parent requirement. This section orders the existing work; it is not a second ledger or approval of an undecided interface.
+Priority: MERGE.SCOPE -> MERGE.GATE -> MERGE.MAIN -> MERGE.CLEAN, with MERGE.RETAIN independent before MAIN. Then finish remaining OWNER phases on main; never trade a mandatory gate for an earlier merge.
+Budget: one scope/readiness milestone before execution; re-plan after two blocked/overrunning milestones rather than indefinite qualification retries. Native balance is about6797.06s, not an estimate that all remaining work fits or a new grant; insufficient balance blocks dispatch until a separately recorded bounded budget decision.
+Native admission always includes measured preflight, full20/600/2700s job,5s cleanup and180s completion reserve; debit actual full CLI once. Preserve all old ceilings, failures and immutable candidates; stop successors at first unexpected native failure.
+Use the selected isolated interpreter/runner, explicit nodes and separate host/nonhost processes. No broad discovery, ambient imports, real provider/model/data actions, shared-environment changes or process-scan cleanup.
+### P0 - Reach The Earliest Safe Main Integration
+- [ ] MERGE.SCOPE - Refresh exact HEADs, clean status, ancestry and mandatory node/profile/manifest inventory; independently classify each outstanding item as current-merge prerequisite or post-merge feature. Verify against gate-and-ci-plan.md and dependency-bound source evidence, not aggregate pass counts.
+  Output: update evidence/bounded-merge-readiness.json with candidate identity, missing exact lanes, carry rationale and minimal critical path. Existing catalog4801 is discovery only; scripts/host/PM/UI/Grafana required holds remain blockers until accepted.
+- [ ] MERGE.GATE - After SCOPE, execute only missing mandatory current-candidate gates and prerequisite repairs, with independent exact packet readiness. Verify fresh original Job/JUnit/state/full-CLI receipts, applicability manifests, Django/frontend/static gates and bounded independent signoff.
+  If a mandatory lane depends on hosted transport, native owner lifetime or Grafana cutover, pull only its complete dependency chain from P1 before merge. Do not skip, fake, disable a consumer, cherry-pick around a gate or relabel a required test optional.
+  Rebind changed code/fixtures/package imports; carry only proven unaffected evidence. A failure starts bounded RCA/TDD and a fresh candidate, not resumption of a failed packet. Gate closure does not require unrelated parent features or H1/CP2.
+- [ ] MERGE.RETAIN - Independently inventory tracked, untracked and ignored evidence plus referenced session helpers/packets; archive exact needed bytes outside this worktree and verify full inventory/hash/ZIP integrity. The old125-file snapshot is not sufficient.
+  Verify every retained receipt resolves through an external original or an explicit relocation map without rewriting historical bytes; classify unreferenced scratch before removal. Re-audit additions after GATE and preserve a rollback commit reference before MAIN.
+- [ ] MERGE.MAIN - Requires GATE, final RETAIN and refreshed main coordination: no competing writer, clean trees, ancestry, and known service/import/watcher impact. Unknown live impact blocks until an explicit maintenance decision; no implicit stop/restart.
+  Verify the reviewed candidate and current main, then fast-forward only; stop on divergence, do not force/reset/squash. Verify matching main SHA, clean tree and evidence links; assess relocation-sensitive inputs and run admitted targeted smoke before CLEAN. Failure retains the old tree. No push, deployment, parent archive or human acceptance.
+- [ ] MERGE.CLEAN - Requires MAIN and a responsive coordinator session rooted at D:\AIGC\scrum_dashboard using the same tasks.md, selected interpreter and cumulative budget. Verify no owned jobs, terminal cwd, watcher or evidence consumer still needs the old worktree.
+  From outside the old worktree, use reviewed Orca removal for only f17-b2-integration and its merged local branch; never delete the executing session underneath itself. Verify main remains intact and exact registrations/branch are gone. Other worktrees need separate ownership/unique-commit/use audits; no blanket pruning.
+### P1 - Finish Owner Lifetime On Main (Pull Forward Only Proven Merge Prerequisites)
+- [ ] OWNER.HOST.CONTRACT - Freeze foreground hosting/bootstrap and authenticated Windows-local pipe contracts/oracles from service-owner-lifetime.md. Include workspace/instance/epoch, ACL/peer/server identity, bounded framing/queues/deadlines, uncertain replay and owner-unavailable refusal.
+  Verify strict OpenSpec, pending executable acceptance tests and independent architecture/validation readiness; record exact CP1 before implementation. Direction approval is not approval of new undecided public/security behavior. No daemon installation, arbitrary wire commands, PID adoption or permanent fallback.
+- [ ] OWNER.HOST.IMPLEMENT - After exact CONTRACT approval, implement foreground owner and clients around the approved policy and creator-held capabilities, using TDD and real boundary negatives. Verify focused tests and frozen acceptance manifest; pure/mock passes are not pipe/native qualification.
+- [ ] OWNER.NATIVE - After IMPLEMENT, qualify real peer/namespace/epoch rejection, client exit with service survival, owner death/last-handle cleanup, foreign sentinel noninterference, unavailable owner, uncertain replay and readiness/receipt failures.
+  Verify independently admitted fresh packets on exact new source/runtime/profile: original Job/JUnit/state/debit, normal versus emergency separation and no adoption. Outer recovery must not manufacture proof of inner cleanup; oldb1 receipts cannot qualify the new package.
+- [ ] OWNER.CONSUMERS - After applicable HOST/NATIVE gates, migrate complete StopFile vertical slices: backend first, then full-stack app/model. Include start/status/stop/restart, missing-owner refusal and readiness/error paths; qualify changed real launchers, not just fake operation sets.
+  Verify exact consumer inventory and focused plus joined native gates. Remove each migrated path's obsolete PID controls/writers/tests/docs in the same vertical cutover; retain no compatibility selector. Unmigrated consumers remain explicitly open.
+- [ ] OWNER.GRAFANA - Freeze and qualify the separate private-console actor/profile, actual control-handler readiness and graceful shutdown; HTTP health alone is insufficient. Then migrate Grafana/parity, wrappers, Workbench/status/doctor and remaining migration observers according to the consumer inventory.
+  Verify root exit0 and complete-empty normal stop, never forced-as-normal; maintain foreign sentinel and error facts. Close OWNER-LIFE.CUTOVER only after final search plus executable checks prove all listed production controls use original capabilities and no PID fallback remains.
+### P2 - Technical Signoff, Human Acceptance And Scoped Closure
+- [ ] CLOSE.TECHNICAL - After all OWNER phases, freeze the final source/runtime/profile and compute every applicable ownership/SUMMARY/embedding/AIB manifest from fresh exact evidence or justified unchanged-leaf carry; run required post-cutover Release Gate and incremental independent review.
+  Verify no required NOTRUN/failed/unknown lane is represented as PASS, update current operations/API docs and the E2E handoff, and complete final retention. Leaf carry proves no new ownership; technical PASS does not dispose of historical incidents.
+- [ ] CLOSE.HUMAN - After TECHNICAL, hand over isolated synthetic E2E commands/URL/account/data scope, owner identity, receipts and cleanup ownership; follow docs/validation/dashboard-ai-e2e-runbook.zh.md. Record actual user results, not automated impersonation.
+  Request H1 informed disposition separately, retaining original8/PID29684/parent-chain uncertainty and the80192 association without claiming termination/no impact. Do not reopen already accepted H2-H7. Checkpoint2 must name the final candidate and accepted scope, not reuse the oldb1-only statement.
+- [ ] CLOSE.TOPIC - Requires TECHNICAL and explicit human acceptance plus H1 disposition. Record technical, historical and human outcomes separately; mark only this topic's nodes complete and retain remaining parent obligations.
+  Do not archive the entire add-provider-neutral-project-reporting change until its own full manifest, tasks and human gate pass. Topic closure, local main integration, remote publication and parent closure are distinct outcomes.
+Docs impact: operations/validation; the runbook explains candidate-specific final acceptance. This planning wave changes no production behavior, frozen oracle, native budget or historical verdict.
 ## Decisions
+- MERGE.FIRST (owner,2026-12-06T16:18, baseline3721b46): accepts earliest-safe local main integration and exact branch/worktree retirement as priority within the overall topic-closure plan. Mandatory Release Gate, retention and runtime safety remain binding; this turn is planning only, with remaining owner work on main unless it is a proven merge prerequisite. No push, live action, risk waiver, human acceptance or parent archive.
 - Checkpoint 1: approved 2026-12-06T14:59 (55dc7f58a65ea306a2d00ef4f493df8edf7f7e06, OWNER-POLICY-1..8), owner "pls start the implementation" following exact contract presentation. Freeze five hashes in owner-lifetime-design-preparation.json; scope only in-process StopFile owner policy/TDD. No host/pipe/Grafana/live action/native budget change/parent acceptance or merge/delete.
 - OWNER.LIFE.DESIGN (owner,2026-12-06T14:03, base8430819): "agree with your suggestion; please start the execution" approves recommended independent owner-lifetime design/acceptance preparation preserving launcher UX; exact contract remains for review before implementation. One preparation wave plus independent review; native grant/debit unchanged, no new service/owner creation, main/AIB/dev12 mutation, push or human acceptance. Completed observation/settlement decisions moved verbatim to execution-history.md.
 - RELEASE.HOST.INPUT (coordinator under OWN.CONTINUE; staticbc07617d): retain direct target argv-I/entry and production validator; future NEW copy may use offline selected3.13.10 prebound exact caches with closed inventory pre/post, while controller retains-I-B. This is a separate host-target input contract, not worker-guard compliance or OS write-prevention proof. No hidden cache deletion/fallback/auto-allowlist; pure guards and exact review precede any diagnostic, whose original exit3 Job stays FAILED/emergency-empty. Design only, no native/profile issuance.
@@ -1077,54 +1114,9 @@ On non-continue REPLAN record `refreeze_actions(action,reason)`, `updated_artifa
 and `post_refreeze_preflight_result(method,result)`. No implementation of next wave before PASS.
 No deterministic completion date or percent; evaluate next user outcome, not total green test count.
 
-## AI Base Counterpart Boundary
+## Historical Counterpart And API Evolution
 
-2026-11-11起本节与下节仅为历史：W4.REPLAN/W5前提由MDB-2运行时版本准入与task-run端口定义，API-EVO-01不兼容原则保留。
-2026-11-01用户要求从整个基座角度列出独立增强，不只满足本应用。
-`ai-base-enhancement-request.md`定义E1-E9公共能力及BASE-A/B/C/D交付分组，
-不在此维护基座实施状态。W5.APP消费实际profile/schema loader与版本包；
-W5.CLIENT消费Run/输入/结果/身份/usage/恢复API；W5.ACCEPT保留本地领域校验。
-BASE-A fake pack只支持合成适配，不放行生产模型；真实切换要求匹配BASE-B能力资格及应用验收。
-CLI、交互skill、MCP/工具型任务及其他应用全迁移不作为不使用它们的首批阻塞。
-精确generic协议以基座正式OpenSpec为准；旧严格任务建议不是全平台硬编码标准。
-本轮仅补设计和当前文档，不实现平台、不操作凭据、不改变W1.R未通过状态。
-后续消费者分析见增强请求5.1/5.2/6.1：RCA草稿/评审、SoC流水线/GUI、Sample及旧Dashboard
-Chat按实际调用分别验收，并检查共享启动/策略/资源/存储/SDK升级影响。
-已定位测试不等于已运行；上一轮独立中立性审查不覆盖本次追加分析。
-W4.REPLAN先冻结基座版本与实际consumer闭包，W5.REPLAN核对迁移回执和新Task资格。
-
-## API Evolution And Handoff Amendment
-
-2026-11-01用户明确：早期开发可以积极修改基座/SDK API，其他应用可同步更新；
-必须有专门的变更记录及可转交Agent的迁移说明。API-EVO-01已批准，取代默认旧API兼容要求。
-具体API-01至06仍是待基座review的候选，不把授权写成平台已重构或应用已迁移。
-`ai-api-evolution.md`维护决策、记录格式、候选及版本/迁移保证；
-`ai-base-review-handoff.md`是唯一完整提示词，要求基座review后按自己的OpenSpec增强。
-本仓新增W5.MIGRATE以覆盖已有AI工作台，不能用可选W5.CHAT豁免公共SDK升级影响。
-
-Docs-only owner_paths: this change's proposal/design/tasks/spec and integration appendices;
-openspec/docs/current-baseline/project-reporting.md; .github/ai-governance/repo-context.md.
-profile_source=repo-local; agent_routing_mode=multiagent-configured.
-Main agent owns docs; independent Architect Planner Reviewer checks policy/consumer/validation consistency.
-Implementation/Debugger agents skipped: no product implementation or incident in this amendment.
-No new runtime/credentials/live calls, no W1.R closure, no external repository edits or deployment.
-Existing task ledger remains the only Dashboard implementation status; base implementation status belongs to its own change.
-
-Amendment evidence: strict OpenSpec PASS; whitespace PASS; configured size gate PASS for the one
-changed governance file (OpenSpec Markdown has no matching size rule). 13 selected documents / 31
-relative file targets and fence balance PASS; all 24 leaf packets map once to this ledger,
-including W5.MIGRATE and W5.R's dependency on it.
-Independent GPT-5.5/xhigh reviewer Franklin found no P0/P1/P2 document issues; two nonblocking clarity
-suggestions were applied (mandatory Dashboard consumer reading; explicitly historical old review receipts).
-These are documentation checks, not W1.R, base implementation, application migration or live acceptance.
-The unrelated whole-worktree W1 size obstruction is not reclassified or waived.
-
-Handoff context clarification: the same handoff now starts with the daily standup use case,
-donor -> Dashboard -> AI Base rationale, scope/capture/delta/AI/acceptance/publication workflow,
-business-to-E1/E7 mapping, other-app impact references and current-versus-planned boundaries.
-The receiver must restate that understanding in its review, not only return an API inventory.
-This is documentation clarification only; it does not change API-EVO-01, implementation status or authorization.
-The earlier independent review does not claim to cover this later context addition.
+Completed counterpart and API-evolution preparation is retained verbatim in [execution history](execution-history.md#ai-base-counterpart-boundary); current module/API authority remains AI_CONTRACT.md.
 
 ## AI Base Independent Review Response
 2026-11-01基座返回独立评审。应用方在ai-base-review-response.md回应全部AIB及Q1-Q4，
