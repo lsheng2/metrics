@@ -230,6 +230,37 @@
     "qualification_plan": "After independent review and commit, first a new exact class73 packet; original remainder974 gets separate classification/readiness. Do not retry the consumed worker-v2 or claim partial408 acceptance.",
     "gates": "Scoped size/whitespace/OpenSpec passed; module afterfetch1489files/62existingbaseline passed"
   },
+  "simulation_class_packet": {
+    "source_commit": "99c5889e991cb38bab0c9ee69cf6dae13e18ee8e",
+    "root": "D:\\AIGC\\m13-1206\\f17-release-simulation-class-v1",
+    "scope": "69 original simulation nodes plus4 factory guards only",
+    "authority": "Owner16:47 continuation and MERGE.SIMULATION.CLASS; coordinator records exact bounded decisions here, tasks.md remains sole execution ledger",
+    "inactive_issuance_review": "7d1b9170 READY_FOR_INACTIVE_ISSUANCE, no blockers",
+    "inactive_issuance_authorization": "Rehash4 reviewed drafts and generate NEW readonly source/input packet with inactive approval only; no native dispatch at that stage",
+    "issued": {
+      "nodes": 73,
+      "source_files": 2480,
+      "bindings": 44697,
+      "packet_sha256": "d646bef8a9d910aed9604ee3d7f765c62639be60acba804679896497653bf066",
+      "inactive_approval_sha256": "aa968d56622ed207f93e96d499245265067b3aa89f0d6efc4e2147391a491267",
+      "expected_boolean_only_active_sha256": "744342f690faa827faae1c37349bab8e39c4f74787c9f0dfc16736b5419026af",
+      "check_only_seconds": 95.7890728,
+      "full_source_postcheck_files": 2480,
+      "source_pyc_count": 0,
+      "attempt_absent": true
+    },
+    "dispatch_review": "7d1b9170 READY_FOR_ONE_BOUNDED_DISPATCH,0blockers; exact issued hashes,2480closed source files,5approval inputs and failed financial predecessor checked",
+    "dispatch_authorization": "Coordinator under owner16:47 authorizes only one class73 dispatch after exact rehash and byte-only false->true activation preserving11CRLFs. Full600+5+180+measured95.7890728 fits6402.5548889 balance. Stop on first failure and charge full CLI once; no974/88hold or host dispatch.",
+    "native_dispatched": false,
+    "draft_hashes": {
+      "selection.py": "1b77671f8ed7ef79bd8b5b95ede119d789e8b5c9797f9aac256b17e1d4b50030",
+      "prepare_packet.py": "cb14b314d314a4bb7806564d993f5574e59059cfbc244264b3f566b1b99635cb",
+      "run_packet.py": "16274c23c53e69949e4e6a97bb9dfe43d389b51053adea569e82126aa87e0a64",
+      "dispatch_packet.ps1": "32c34f262ba79706d9ef47714cbf588c99f473fa6e2374eb93b40085a946a254"
+    },
+    "predecessor": "FAILED worker-v2; exact packet/debit/job hashes, consumed22713.89983930013 and original complete-empty emergency cleanup required, with no partial acceptance",
+    "limits": "600s work +5s cleanup +180s completion reserve plus measured preflight; ceiling29116.454728200137 unchanged"
+  },
   "native_budget": {
     "consumed_seconds": 22713.89983930013,
     "ceiling_seconds": 29116.454728200137,
