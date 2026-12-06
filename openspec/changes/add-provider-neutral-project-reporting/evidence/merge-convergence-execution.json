@@ -477,13 +477,44 @@
     },
     "predecessor": "FAILED671 exact packet/debit/job, actual23806.859396700132 and complete-empty emergency cleanup; no partial509 acceptance",
     "limit": "37original validation-only installer cases+1 linked-controller guard;634other originals/88required holds and real installation remain outside",
-    "native_dispatched": false
+    "native_dispatched": true,
+    "result": {
+      "passed": 38,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "root_creation_pid": 24428,
+      "root_exit_code": 0,
+      "normal": true,
+      "scope": "complete-empty",
+      "scope_complete": true,
+      "emergency_cleanup": null,
+      "network_attempts": 0,
+      "source_pyc_count": 0,
+      "job_seconds": 18.834981199994218,
+      "full_cli_seconds": 344.0544252,
+      "consumed_seconds": 24150.913821900132,
+      "sha256": {
+        "full-cli-debit.json": "65109ce242c87c69434ec6dffcd52c0cabeab3c558a3e3a3c7c35d8b461f2441",
+        "run-once/job.json": "e8e98bffd9298529251b23846464da1f218e1ab8231a5789db158dce3f55e8c7",
+        "run-once/junit.xml": "e75fbde93ef6edd62b0e4e3253d85029946740c1370c0c50d618793dd85ce87e",
+        "run-once/result.json": "15484d4aa44eb009656031eb150f50541c7442c890da69029681d820a9b936a9"
+      },
+      "independent_signoff": {
+        "verdict": "BOUNDED_PASS",
+        "reviewer": "de36a387-6c5d-4517-bac0-c6e3fca94ad9",
+        "turn": 10,
+        "scope": "37 original installer simulation nodes plus one linked-controller guard only; static raw receipt and hash review",
+        "remaining634": "STATIC_READY only; new exact issuance and dispatch readiness required",
+        "whole_release_gate_passed": false
+      }
+    }
   },
   "native_budget": {
-    "consumed_seconds": 23806.859396700132,
+    "consumed_seconds": 24150.913821900132,
     "ceiling_seconds": 29116.454728200137,
-    "new_native_dispatches": 4,
-    "new_native_debit_seconds": 1487.4666888
+    "new_native_dispatches": 5,
+    "new_native_debit_seconds": 1831.521114
   },
   "local_gates": {
     "focused_scope": "scripts/tests/test_service_lifecycle_cli.py only; selected isolated no-dotenv runner with strict xfail and raw-process guards",
