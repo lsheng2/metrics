@@ -740,9 +740,18 @@
       "catalog_nodes": 823,
       "worker_candidates": 689,
       "held": 134,
-      "held_split": "82 browsers use pin-consuming shared helper;43 direct browser launchers bypass pins;1 loopback-only fixture;8 preparer/fixed-port fixture cases",
+      "held_split": "125 actual browsers (82 shared,43 formerly direct);1 loopback-only fixture;8 fixture-safety child-process cases",
       "geometry_child": "Exactly one isolated -I -X utf8 ui_geometry_contract.py self-documenting subprocess; no Django/browser/service/network",
-      "constraint": "No blanket browser admission: all43 direct launchers must consume exact pins or receive separate exact evidence; owned loopback is not permission to existing3001/8017 services",
+      "constraint": "b38bc93 binds all37 direct launch sites serving43 cases, with35pure guards; actual125-browser qualification is still required. Owned loopback is not permission to existing3001/8017 services.",
+      "fixture_refinement": {
+        "reviewer": "efbc6a96-f395-44f4-95e1-b943d1f38cec",
+        "mode": "Static PowerShell/source reads only",
+        "full_preparer_children": 2,
+        "early_refusal_children": 6,
+        "fact": "All8 launch child Python;2 fully migrate/seed owned fixtures and1 also parses generated commands in PowerShell.8017 occurs only in generated command text, not an actual serve invocation.",
+        "limit": "Six early-refusal cases could use a separately bound scratch/child lane;2 include symlink-dependent skips. None is admitted by the current no-browser candidate review; no existing-service interference is claimed."
+      },
+      "supplemental_worker_guards": "Four new explicit test_browser_launch_bindings.py AST/fake-boundary guards can join original689; no browser/subprocess/network, but not actual browser qualification",
       "execution_admitted": false
     },
     "limit": "Static eligibility only, not test PASS, packet issuance or whole Release Gate"

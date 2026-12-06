@@ -82,6 +82,40 @@
     "django_check": "Existing no-dotenv runner setup with pytest entry replaced only by call_command('check'):0 issues/0 network attempts; selected interpreter; no service started",
     "budget_constraint": "Historical runner-lane timing in gate plan is6869.90s alone; current bounded budget cannot be silently expanded for an unplanned full release run"
   },
+  "main_coordination_2026_12_06": {
+    "request_head": "8abf00df26fd72ce30617e61ffece6fa704d60a9",
+    "terminal": "term_6b38ee1b-37c1-4abc-b16c-9e4d54a71eb6",
+    "message_id": "msg_c3fd22a33b54",
+    "delivery": "Orca accepted mail into a live terminal-only mailbox; reading or agreement is not established",
+    "request": "Report current main writer/pending changes and service/watcher reload constraints; do not merge, edit main, execute tests or stop/restart anything",
+    "status": "REPLIED_NO_ACTIVE_WRITER_RUNTIME_UNKNOWN",
+    "reply_id": "msg_bb758558a4c5",
+    "writer_statement": "Main terminal holds no active product-writer lease, pending implementation, running test or merge, and will write neither worktree or start tests/runtime actions",
+    "runtime_statement": "Agent has not inspected current8017/service/watcher behavior and cannot certify fast-forward runtime neutrality; live consumers remain unknown, not absent",
+    "coordinator_read_only_checks": {
+      "main_head": "419d3774be9e024545e0af05d3cb3c62b99c2972",
+      "main_status_short": "",
+      "integration_head": "8abf00df26fd72ce30617e61ffece6fa704d60a9",
+      "main_is_ancestor": true,
+      "commits_beyond_main": 200,
+      "orca_main_terminals": "Only the previously identified Copilot terminal was listed; no additional managed service terminal",
+      "known_port_probe": "Get-NetTCPConnection -LocalPort8017 -StateListen returned no matching objects; no process metadata was queried or controlled",
+      "limit": "Point-in-time8017 non-listening and managed-terminal inventory do not establish absence of other background consumers/watchers or guarantee runtime-neutral merge"
+    },
+    "required_before_merge": "Recheck both HEAD/status, preserve unrelated changes, establish read-only service cwd/import/watcher evidence; explicit maintenance decision if a live consumer may be affected or remains unknown",
+    "limit": "Reply grants no service stop/restart/data operation or human acceptance. Cleanup separately needs exact worktree ownership, dependency absence and complete evidence retention."
+  },
+  "release_scope_clarification_2026_12_06": {
+    "reviewer": "c9298f1f-7970-499c-8192-5ca0f06d92cc",
+    "mode": "Static authority/applicability review; no execution",
+    "catalog": "4801 is a discovery catalogue, not4801 passing cases or automatic permission to execute every native/opt-in lane",
+    "merge_requirement": "Full Local Gate equivalent plus required Grafana static, browser, C0/C1 and hygiene checks; every required lane needs source-bound acceptance evidence, not just a held label",
+    "carry_rule": "Only exact unchanged scope and dependencies with normal Job/JUnit evidence may carry; failed partial assertions, collection and skipped opt-ins never count as PASS",
+    "parent_boundary": "Human H1/Checkpoint2, parent F17/reporting/AIB acceptance and OpenSpec archive are not inferred from bounded technical integration",
+    "held_boundary": "Missing profiles or unadmitted ordinary fixtures remain readiness blockers. Their NOTRUN status is not a waiver of a mandatory gate or changed-fixture native validation.",
+    "reviewer_clarification": "Confirmed: only authority-defined opt-ins such as live HSD/50k performance are nonblocking NOTRUN. Required host/browser/scripts/SLE/PM readiness holds remain merge blockers;21 pure stop-file guards cannot replace native/profile evidence.",
+    "verdict": "NEEDS_FIX for merge and worktree deletion"
+  },
   "merge_performed": false,
   "push_performed": false,
   "branch_or_worktree_deleted": false,
