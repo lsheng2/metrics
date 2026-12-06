@@ -203,7 +203,7 @@
     "new_actor_sha256": "e9b9169d07b4cac3dbeb91b76abc434f7aaa3c30cf90b4556aa35bd3005b749e",
     "preservation": "AST comparison confirms all27 original top-level execution statements are unchanged inside a sole __name__ == __main__ guard; no file-lock or frozen test-oracle edits",
     "old_bound_actor_modified": false,
-    "native_witness_passed": false,
+    "native_witness_passed": true,
     "review": {
       "reviewer": "38718939-4ee1-4606-82fd-31211b0a06d3",
       "turn": 22,
@@ -267,8 +267,37 @@
       "stop": "First unexpected failure stops successors; preserve failed31 and all actual fullCLI debits; never resume a consumed packet",
       "limit": "No remaining30 or other54 holds, host/native implementation, service/data operation, merge/deletion/push or human acceptance"
     },
-    "native_dispatched": false,
-    "acceptance_credit": 0,
+    "native_dispatched": true,
+    "acceptance_credit": 1,
+    "result": {
+      "passed": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "root_creation_pid": 59112,
+      "root_exit_code": 0,
+      "normal": true,
+      "scope": "complete-empty",
+      "scope_complete": true,
+      "emergency_cleanup": null,
+      "job_seconds": 12.289448499999708,
+      "full_cli_seconds": 246.1774813,
+      "consumed_seconds": 25857.365382800137,
+      "network_attempts": 0,
+      "source_pyc_count": 0,
+      "sha256": {
+        "full-cli-debit.json": "7a67980aaa50c2d64d0a7468625fe5c11ec20bee0dff2d70135a849f929eaf3b",
+        "run-once/job.json": "eaa0798ee62ed0530bc5eccc0bb763f818e25fdc7667f5dd585f95474b3d498e",
+        "run-once/junit.xml": "4afe3c3b04abff26ef26bee973813234664762a70acf05c76811d48487ee0474",
+        "run-once/result.json": "9f1165cf6a65e7022a06690f8fd1eeef470f538d66ecccc3d708f7cfc4497d5b"
+      },
+      "independent_signoff": {
+        "reviewer": "38718939-4ee1-4606-82fd-31211b0a06d3",
+        "turn": 25,
+        "verdict": "BOUNDED_ORIGINAL_ONE_ACCEPTED",
+        "limit": "No failed31 partial credit, remaining30, archive, host/native or release acceptance"
+      }
+    },
     "limit": "Only the unchanged original multiprocessing lock node, with the new frozen tracked actor. Actual failed31 predecessor retained; no partial credit, remaining30 or other54 qualification."
   },
   "limit": "Even success proves only this three-case sufficiency boundary, not full34, S2, complete Windows environment, host/pipe, release gate, history disposition or human acceptance. Failed34 remains immutable and unaccepted.",
