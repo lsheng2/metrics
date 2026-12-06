@@ -340,13 +340,37 @@
     "prior_seconds": 22967.73297800013,
     "ceiling_seconds": 29116.454728200137,
     "limit": "Synthetic replay303 only;671other originals/88holds, real Windows performance, host and full release are not included",
-    "native_dispatched": false
+    "native_dispatched": true,
+    "result": {
+      "passed": 303,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "root_creation_pid": 63240,
+      "root_exit_code": 0,
+      "normal": true,
+      "scope": "complete-empty",
+      "scope_complete": true,
+      "emergency_cleanup": null,
+      "network_attempts": 0,
+      "source_pyc_count": 0,
+      "job_seconds": 97.83552019999479,
+      "full_cli_seconds": 355.1083603,
+      "consumed_seconds": 23322.84133830013,
+      "sha256": {
+        "full-cli-debit.json": "63a9ba4506ff95c6b3424ae95524589baea924a542970c5a19640b26d020509d",
+        "run-once/job.json": "d9b98241b5979703ecae12191a59066e3513e7b3d1fc12f4f31f644f297fcf5a",
+        "run-once/junit.xml": "c80cadd98f96d90c7f4e89183ea4e078fb5bf8d533bfd85a0cd10e459388fd18",
+        "run-once/result.json": "eb15a4fec550563aec8842e0eaed55246cbb6371c734e47c7586b92f33317c3d"
+      },
+      "independent_signoff": "7170be0b EXACT303_BOUNDED_SIGNOFF, no blockers; fresh original receipt hashes and fields verified without rerun"
+    }
   },
   "native_budget": {
-    "consumed_seconds": 22967.73297800013,
+    "consumed_seconds": 23322.84133830013,
     "ceiling_seconds": 29116.454728200137,
-    "new_native_dispatches": 2,
-    "new_native_debit_seconds": 648.3402701
+    "new_native_dispatches": 3,
+    "new_native_debit_seconds": 1003.4486304
   },
   "local_gates": {
     "focused_scope": "scripts/tests/test_service_lifecycle_cli.py only; selected isolated no-dotenv runner with strict xfail and raw-process guards",
