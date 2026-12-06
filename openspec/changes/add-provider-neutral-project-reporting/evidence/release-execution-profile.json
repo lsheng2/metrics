@@ -747,6 +747,7 @@
     "source_commit": "27cd13ef082e39c7f1afae6772262174dd17c450",
     "packet_sha256": "c9f10769affcedbcdbfb76f362ba937c055598f283d503d691d5490ff773fb78",
     "inactive_approval_sha256": "b99d6d19b2d8aa3db76929d9e7ba6e76dca378c4bba6c142568b8d5b07b101ee",
+    "expected_boolean_only_active_sha256": "f023f34839e57c653eeef73a4c57c9cf6ddddd0c48968599c6eaf5434228d359",
     "nodes": 1154,
     "bindings": 27196,
     "source_files": 2462,
@@ -758,7 +759,12 @@
     "completion_reserve_seconds": 180,
     "actor": "Byte-identical executed REPORT/HISTORY actor referenced at its original bound path",
     "coordinator_check_only": "Exact inactive approval: exit0/1154/pre-import closed source/postcheck0pyc",
-    "exact_review": "PENDING; strict static only",
+    "exact_review": {
+      "agent_id": "7d1b9170-e042-4ba1-9b40-6d21361d3f34",
+      "mode": "Strict static PowerShell/source reads only",
+      "blocking_findings": 0,
+      "verdict": "READY only for1154; exact selector, source closure, actor/bootstrap, runtime pins, absence and full-chunk budget verified"
+    },
     "native_dispatched": false
   },
   "pending_static_eligibility": {
@@ -802,6 +808,7 @@
         "limit": "Six early-refusal cases could use a separately bound scratch/child lane;2 include symlink-dependent skips. None is admitted by the current no-browser candidate review; no existing-service interference is claimed."
       },
       "supplemental_worker_guards": "Four new explicit test_browser_launch_bindings.py AST/fake-boundary guards can join original689; no browser/subprocess/network, but not actual browser qualification",
+      "selection_draft": ".tmp/release-ui-worker-20261206/selection.py; exact25fullfile106holds plus28methodholds give134held/689original;4newguards added=693unique, validated without test execution",
       "execution_admitted": false
     },
     "limit": "Static eligibility only, not test PASS, packet issuance or whole Release Gate"
