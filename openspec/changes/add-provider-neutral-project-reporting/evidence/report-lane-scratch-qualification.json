@@ -63,8 +63,39 @@
     "stop": "First unexpected failure or scratch residue stops successors, zero packet credit, actual fullCLI debit and raw evidence retained",
     "limit": "Only declared marker-owned scratch; no exclusions, external cleanup, direct-I/shared-runtime writes, other30 holds, host/native contract, merge/removal/push or human acceptance"
   },
-  "native_dispatched": false,
-  "acceptance_credit": 0,
+  "native_dispatched": true,
+  "result": {
+    "passed": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "root_creation_pid": 62312,
+    "root_exit_code": 0,
+    "normal": true,
+    "scope": "complete-empty",
+    "scope_complete": true,
+    "emergency_cleanup": null,
+    "job_seconds": 31.47241099999519,
+    "full_cli_seconds": 301.1665624,
+    "consumed_seconds": 27113.924800300138,
+    "forbidden_network_attempts": 0,
+    "source_pyc_count": 0,
+    "scratch_marker_only_after": true,
+    "external_cleanup_performed": false,
+    "sha256": {
+      "full-cli-debit.json": "2908520e89866187e562757cccd042bdf43504861317a5978060148be45ec59c",
+      "run-once/job.json": "bdd9bbba7bdabc68d285e73909c06fd081e90761e15f13da5061a5cee8bbeee5",
+      "run-once/junit.xml": "e96fde6940b6db8a9fd0ab757d696543f3ad06c323b3ea1049d2c3ba3c267efa",
+      "run-once/result.json": "303d6f291f8710ff8ad2d48697bda430b3a6f4b8e3c32e4575cfbea35531fd4f"
+    },
+    "independent_signoff": {
+      "reviewer": "38718939-4ee1-4606-82fd-31211b0a06d3",
+      "turn": 44,
+      "verdict": "BOUNDED_ORIGINAL_WRAPPER_FIVE_ACCEPTED",
+      "limit": "No additional child-module, remaining30, full Windows profile, host/native or human acceptance"
+    }
+  },
+  "acceptance_credit": 5,
   "limit": "Exact five wrapper nodes only, not broad writable source or full child-module acceptance. Shared-runtime direct-I cache safety, other30 holds, host/native contract, merge/removal and human acceptance remain separate.",
   "docs_impact": "none: a reviewed qualification scratch profile only; production/test/runner implementation unchanged"
 }

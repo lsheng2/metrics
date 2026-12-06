@@ -642,12 +642,13 @@
     "successful_original_shards": [100, 69, 303, 37, 634],
     "duplicate_nodes": 0,
     "failed_packet_acceptance": 0,
-    "incremental_accepted_originals": 53,
-    "current_accepted_original_count": 1196,
-    "current_required_unaccepted_count": 35,
+    "incremental_accepted_originals": 58,
+    "current_accepted_original_count": 1201,
+    "current_required_unaccepted_count": 30,
     "increment_evidence": "powershell-pathext-sufficiency.json",
     "archive_increment_evidence": "archive-maintenance-qualification.json",
     "socket_increment_evidence": "socket-allocation-qualification.json",
+    "scratch_increment_evidence": "report-lane-scratch-qualification.json",
     "limit": "Verified original catalog partition and normal Job/exact JUnit receipts, not full current-source applicability or whole Release Gate"
   },
   "host_lifetime_oracle_preparation": {
@@ -922,17 +923,19 @@
       "review_turn": 38,
       "nodes": 5,
       "design": "NEW source/tmp_ui_validation with one read-only hash-bound owner marker; only this declared runtime scratch may receive temporary children. Existing strict source guard unchanged before/after and empty-after except marker; no cleanup workaround or exclusion.",
-      "remaining_review": "Positive wrapper cases execute full publication_contention, publication_boundaries and summary_delta child selections. Their transitive fixture/native effects must be confirmed, not mistaken for collection-only wrappers.",
-      "issued": false,
-      "native_dispatched": false
+      "child_effect_review": "Turn40 confirmed separate child processes with synthetic DB/thread/domain effects and no managed serve bootstrap; positives are execution, not collection-only wrappers.",
+      "issued": true,
+      "native_dispatched": true,
+      "result": "Exact wrapper5 accepted by turn44; source/scratch marker-only closure held, no extra child-module credit",
+      "evidence": "report-lane-scratch-qualification.json"
     },
-    "limit": "Static findings only; neither profile is issued or dispatch-ready, and all35 required holds remain unaccepted"
+    "limit": "Scratch5 is now accepted only through its exact receipt; direct-I2 remains held for shared-runtime cache safety. Other30 original holds remain required."
   },
   "native_budget": {
-    "consumed_seconds": 26812.758237900136,
+    "consumed_seconds": 27113.924800300138,
     "ceiling_seconds": 29116.454728200137,
-    "new_native_dispatches": 14,
-    "new_native_debit_seconds": 4493.36553
+    "new_native_dispatches": 15,
+    "new_native_debit_seconds": 4794.5320924
   },
   "local_gates": {
     "focused_scope": "scripts/tests/test_service_lifecycle_cli.py only; selected isolated no-dotenv runner with strict xfail and raw-process guards",
