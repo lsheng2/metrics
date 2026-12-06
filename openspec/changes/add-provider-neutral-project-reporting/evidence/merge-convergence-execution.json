@@ -907,6 +907,27 @@
     "scope": "Pinned installed PS5 reflects IsWindowsApplication(string) for actor symlink and resolved console target; no Python target launch, Add-Type, process scan or services; original sparse environment and owned output cwd",
     "limit": "Metadata observation only, not a repair or test acceptance. Unsupported method fails closed. Failed34 source contamination remains preserved; no source-guard exclusion or shared-system containment claim."
   },
+  "remaining_script_profile_findings": {
+    "reviewer": "38718939-4ee1-4606-82fd-31211b0a06d3",
+    "direct_I_cache_safety": {
+      "review_turn": 37,
+      "status": "HOLD_SHARED_RUNTIME_CACHE_SAFETY_NOT_PROVEN",
+      "nodes": 2,
+      "reason": "Prebinding repository pyc does not cover stdlib/site-packages/.pth cache writes before or outside source. Direct-I ignores bytecode environment suppression; existing runtime hashes do not prove every external cache present/current/read-only.",
+      "required_next": "A separately reviewed complete external-cache manifest or a fully owned private runtime/cache profile, with unchanged target argv. No shared interpreter/cache/ACL mutation or experimental shared-input contamination.",
+      "issued": false,
+      "native_dispatched": false
+    },
+    "report_lane_scratch": {
+      "review_turn": 38,
+      "nodes": 5,
+      "design": "NEW source/tmp_ui_validation with one read-only hash-bound owner marker; only this declared runtime scratch may receive temporary children. Existing strict source guard unchanged before/after and empty-after except marker; no cleanup workaround or exclusion.",
+      "remaining_review": "Positive wrapper cases execute full publication_contention, publication_boundaries and summary_delta child selections. Their transitive fixture/native effects must be confirmed, not mistaken for collection-only wrappers.",
+      "issued": false,
+      "native_dispatched": false
+    },
+    "limit": "Static findings only; neither profile is issued or dispatch-ready, and all35 required holds remain unaccepted"
+  },
   "native_budget": {
     "consumed_seconds": 26812.758237900136,
     "ceiling_seconds": 29116.454728200137,
