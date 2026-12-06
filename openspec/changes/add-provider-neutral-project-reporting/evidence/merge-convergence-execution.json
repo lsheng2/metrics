@@ -207,7 +207,22 @@
     "reviewer": "bc07617d-087b-4a99-bd35-7be1d0bddb9c",
     "review": "No blockers; commit-ready for input construction only",
     "current_docs": "docs/development/windows-control-session.md",
-    "native_ready": false
+    "native_ready": false,
+    "offline_construction": {
+      "source_commit": "4bedcf085bc1ba1974b31e7cf2b316e1804d6bf0",
+      "destination": "D:\\AIGC\\m13-1206\\f17-host-observation-inputs-v1",
+      "archive": "D:\\AIGC\\m13-1206\\f17-host-observation-archive-v1\\source.zip",
+      "archive_sha256": "2c026c7eef36813e1edc7324a63227d6114fddecf6a30033beb22d08fedf8474",
+      "wrapper": "C:\\Users\\lsheng2\\.copilot\\session-state\\1c8c37dc-01d0-4f79-831d-f73c0cacafa8\\files\\prepare_host_observation_inputs.py",
+      "wrapper_sha256": "2a4abe93cd8aaba955c49c4842bc8b748fde807d7074f308bd03e2b3dc09d77d",
+      "primary_sha256": "9f66c606b0314468c37a4c488f0db9b757ed451b916d9aee34a8153769912462",
+      "review": "bc07617d-087b-4a99-bd35-7be1d0bddb9c turn9 OFFLINE_CONSTRUCTION_READY",
+      "authorization": "Coordinator authorizes one offline construction under OWN.CONTINUE after exact rehash; NEW source only, original entry bytes and direct-I argv preserved, copied collector instrumented, selected3.13.10 checked-hash caches prebound",
+      "constructed": false,
+      "native_dispatched": false,
+      "qualification_passed": false,
+      "limit": "Construction-only inactive approval; no executable profile, native driver or actual diagnostic exit3 receipt"
+    }
   },
   "simulation_class_closure": {
     "reason": "Worker-v2 exposed incomplete class coverage despite the earlier19-node repairs",
@@ -680,6 +695,64 @@
     "scope_review": "Corrected static scope only; exact inactive issuance/dispatch review still required",
     "native_dispatched": false,
     "acceptance_credit": 0
+  },
+  "scripts_synthetic34_packet": {
+    "root": "D:\\AIGC\\m13-1206\\f17-release-scripts-synthetic-v1",
+    "source_commit": "4bedcf085bc1ba1974b31e7cf2b316e1804d6bf0",
+    "nodes": 34,
+    "source_files": 2484,
+    "bindings": 57176,
+    "packet_sha256": "fecab9db1c497e528ae02da9536fc8862f200aef2e3fa54f5c27e60c0927a0d3",
+    "inactive_approval_sha256": "0862401befa704a7fffe7edca255c33157de95c0dcdb0f917bd0fc1b408dc787",
+    "planned_active_approval_sha256": "2047ba0b9cd482b27d1065f4ac896d3fb294c3d5fe4c5598ec9cf72531dc7322",
+    "issuer_review": {
+      "reviewer": "38718939-4ee1-4606-82fd-31211b0a06d3",
+      "turn": 5,
+      "verdict": "INACTIVE_ISSUANCE_READY",
+      "prior_finding": "Initial unissued draft bound pwsh but26 selected nodes call powershell; corrected before issuance, without changing test argv or installing anything",
+      "scripts": ".tmp\\release-scripts-synthetic-20261206",
+      "sha256": {
+        "selection.py": "5a29e8ba9242d6ea868f26221573d858c331d3b2fc1963395e6f4821b1a7964e",
+        "prepare_packet.py": "647cb629735599b81433a806ba8e78af2eb4d36b66932629a34d78e8d8884524",
+        "run_packet.py": "d903d09ff335eb237c983a1bf625e6ab5f42c376886aeec45b1e1182e1062410",
+        "dispatch_packet.ps1": "3ad8c2f1b7a39feca0dc1e87ab7636049069358be2981f76fce85516acaf9fe1"
+      }
+    },
+    "powershell": {
+      "path": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "sha256": "d8f182560210d43baaf767d482ad1dc1207372522e91413b9d5e515a875e552d",
+      "file_version": "10.0.26100.9818",
+      "selection": "Its directory precedes the already pinned Node and original base PATH; explicit which(powershell) and binary hash are verified"
+    },
+    "precheck": {
+      "static_verified": true,
+      "seconds": 146.870815,
+      "post_source_files": 2484,
+      "source_pyc_count": 0,
+      "prior_seconds": 24688.525196400133,
+      "ceiling_seconds": 29116.454728200137,
+      "required_with_full_job_cleanup_reserve_seconds": 931.870815,
+      "available_seconds": 4427.929531800004,
+      "native_dispatched": false
+    },
+    "dispatch_readiness": {
+      "reviewer": "38718939-4ee1-4606-82fd-31211b0a06d3",
+      "turn": 6,
+      "verdict": "EXACT_ISSUED_BYTES_DISPATCHABLE_AFTER_AUTHORIZED_BOOLEAN_ACTIVATION",
+      "selection_missing_or_extra": 0,
+      "approval_input_mismatches": 0,
+      "attempt_absent": true
+    },
+    "authorization": {
+      "basis": "Existing OWN.CONTINUE/RELEASE.BUDGET2 and explicit continuation; independent exact issuance and issued-byte dispatch review satisfied",
+      "decision": "Exactly one worker34 attempt after committed authority, byte-only activation and exact rehash;600s job/5s cleanup/180s reserve remain unchanged",
+      "activation": "Unique approved:false becomes true, preserving11CRLF; require planned active hash2047ba0b9cd482b27d1065f4ac896d3fb294c3d5fe4c5598ec9cf72531dc7322",
+      "stop": "First unexpected failure stops successors. Actual full CLI debited once; preserve failed packet and never resume it.",
+      "limit": "No budget reset, real services/providers,54other holds, host/native contract implementation, merge/deletion/push or human acceptance"
+    },
+    "native_dispatched": false,
+    "scope": "Only34 corrected S0 held originals; no real all-worktree control, source-root scratch, current-source Git or direct-I Grafana imports",
+    "limit": "54 other required holds remain unaccepted; no actual service/host/consumer migration, installation, merge, deletion or human acceptance"
   },
   "native_budget": {
     "consumed_seconds": 24688.525196400133,
