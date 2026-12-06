@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "SCRIPTS1154_FAILED_SYNTHETIC_SOURCE_BINDING_REPAIR_REQUIRED",
+  "status": "SCRIPTS_V1_FAILED_V2_REPAIRED_INACTIVE",
   "authority": "Owner2026-12-05T23:23 unattended technical continuation; coordinator declares bounded execution supplement, not personal acceptance",
   "catalog": {
     "source": "release-collection-preflight.json",
@@ -792,6 +792,33 @@
       },
       "limit": "Original failed packet is immutable and not resumable; later scopes stopped"
     }
+  },
+  "scripts_repaired_shard": {
+    "root": "D:\\AIGC\\m13-1205\\f17-release-scripts-v2",
+    "source_commit": "b58bd27ab24e111aea6b49e9a743ffacc190f503",
+    "packet_sha256": "65e6da0f2493bc02d56ee538eedcc5e69a66dda585223afae6cdb7e73639220e",
+    "inactive_approval_sha256": "afe1ad82d62661fbf6b8408ca9f8ea468f7a94782d1743f0a26bacad5cbefc49",
+    "expected_boolean_only_active_sha256": "ff43cc138a1a13d5299a2c649e5cb90ccb4c0c63993f06e882df15feaf6d1ad3",
+    "nodes": 1154,
+    "bindings": 29674,
+    "source_files": 2462,
+    "prior_seconds": 20396.99510150013,
+    "ceiling_seconds": 29116.454728200137,
+    "job_seconds": 600,
+    "cleanup_seconds": 5,
+    "completion_reserve_seconds": 180,
+    "predecessor_policy": "Require original v1 FAILED root32936/exit1/null normal scope/verdict and complete-empty emergency cleanup; retain exact failed debit and all artifacts, never convert it to normal PASS",
+    "selection": "Same1154 original selectors including3 previously observed passes;0 acceptance carry",
+    "derivation": "Hash-checked old script bytes, checked single replacements into NEW files only; first CRLF mismatch stopped before creating any new directory/candidate, then explicit CRLF-preserving derivation succeeded",
+    "actor": "Same bound executed REPORT/HISTORY actor; no actor, production validator or original Job changes",
+    "coordinator_check_only": "Exact inactive approval: exit0/1154/pre-import closed source/postcheck0pyc",
+    "exact_review": {
+      "agent_id": "7d1b9170-e042-4ba1-9b40-6d21361d3f34",
+      "mode": "Strict static PowerShell/source reads only",
+      "blocking_findings": 0,
+      "verdict": "READY only for fresh1154; repaired source, unchanged actor/selection, original FAILED predecessor/empty emergency cleanup, authentication and complete budget verified"
+    },
+    "native_dispatched": false
   },
   "pending_static_eligibility": {
     "pm_history": {
