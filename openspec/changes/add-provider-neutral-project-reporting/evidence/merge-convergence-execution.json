@@ -854,16 +854,57 @@
       "stop": "Unsupported method or unexpected failure stops this packet; preserve original receipts and actual full CLI once, no resume or guessed replacement API",
       "limit": "No qualification credit, repaired-environment approval,34/S2 continuation, host dispatch, merge/deletion/push or human acceptance"
     },
-    "native_dispatched": false,
+    "native_dispatched": true,
     "qualification_passed": false,
+    "result": {
+      "observation_completed": true,
+      "root_creation_pid": 6992,
+      "root_exit_code": 0,
+      "normal": true,
+      "scope": "complete-empty",
+      "scope_complete": true,
+      "emergency_cleanup": null,
+      "job_seconds": 3.217112199985422,
+      "full_cli_seconds": 235.7029742,
+      "consumed_seconds": 25091.343325400136,
+      "powershell_version": "5.1.26100.9818",
+      "alias_is_windows_application": false,
+      "target_is_windows_application": false,
+      "both_pe_subsystems": 3,
+      "runtime_pathext_present": true,
+      "runtime_systemdrive_present": false,
+      "cache_paths_observed": [],
+      "source_pyc_count": 0,
+      "source_literal_systemdrive_absent": true,
+      "python_launched": false,
+      "sha256": {
+        "full-cli-debit.json": "710804328aa33a36000f99372015f20f438b462beb4993eafe954bd2b3a69bce",
+        "run-once/job.json": "1f3c1048cf9b02e2aec9a1ab607fa432143eeced8588c6709c2c85f0637b1d96",
+        "run-once/diagnostic.json": "fe257d60beff5d20d69f6c288c4491f40cdabf455e5b0cc1040395de82685c83",
+        "run-once/result.json": "26a1fcb64a6b7f4e17ff05b62c31166d842f305190da839448fcdb347df27064"
+      },
+      "independent_signoff": {
+        "reviewer": "38718939-4ee1-4606-82fd-31211b0a06d3",
+        "turn": 14,
+        "verdict": "OBSERVATION_ONLY_PASS",
+        "qualification_credit": 0
+      },
+      "acceptance_credit": 0
+    },
+    "followup_hypothesis": {
+      "finding": "Installed PS5 does not classify either bound path as GUI. Runtime PATHEXT exists although the admitted input omits it; its value was not captured.",
+      "public_reference": "https://github.com/PowerShell/PowerShell/blob/a9cd0454d4d8e47d158b36b913dd3b73638ed01c/src/System.Management.Automation/engine/AutomationEngine.cs",
+      "reference_behavior": "Public engine startup sets missing PATHEXT to .CPL. A nonempty extension list without .EXE bypasses the NativeCommandProcessor missing-value fallback.",
+      "limit": "Public code is not installedPS5 causal proof. Observe the actual value before testing a PATHEXT-only profile correction; do not claim an environment fix or retry failed34."
+    },
     "scope": "Pinned installed PS5 reflects IsWindowsApplication(string) for actor symlink and resolved console target; no Python target launch, Add-Type, process scan or services; original sparse environment and owned output cwd",
     "limit": "Metadata observation only, not a repair or test acceptance. Unsupported method fails closed. Failed34 source contamination remains preserved; no source-guard exclusion or shared-system containment claim."
   },
   "native_budget": {
-    "consumed_seconds": 24855.640351200134,
+    "consumed_seconds": 25091.343325400136,
     "ceiling_seconds": 29116.454728200137,
-    "new_native_dispatches": 7,
-    "new_native_debit_seconds": 2536.2476433
+    "new_native_dispatches": 8,
+    "new_native_debit_seconds": 2771.9506175
   },
   "local_gates": {
     "focused_scope": "scripts/tests/test_service_lifecycle_cli.py only; selected isolated no-dotenv runner with strict xfail and raw-process guards",
