@@ -175,8 +175,39 @@
       "stop": "First failure or any source/.git drift stops successors; preserve every earlier candidate and actual fullCLI debit, no restoration or exclusion",
       "limit": "Not pristine source, released-dev12 deployment purity, Git2/direct-I cache qualification, other29 holds, host/native contract, merge/removal/push or human acceptance"
     },
-    "native_dispatched": false,
-    "acceptance_credit": 0
+    "native_dispatched": true,
+    "acceptance_credit": 1,
+    "result": {
+      "passed": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "root_creation_pid": 18992,
+      "root_exit_code": 0,
+      "normal": true,
+      "scope": "complete-empty",
+      "scope_complete": true,
+      "emergency_cleanup": null,
+      "job_seconds": 12.665642400010256,
+      "full_cli_seconds": 274.1098863,
+      "consumed_seconds": 27388.03468660014,
+      "source_pyc_count": 0,
+      "network_attempts": 0,
+      "index_sha256_unchanged": "73a60cc717da538d843e4c34d861031df2752957f079f7e2180646f7203dde8d",
+      "source_and_git_postclosure_passed": true,
+      "sha256": {
+        "full-cli-debit.json": "b03daa4c1ce6f57e8c5ae3e82cb1c57c1a752b1f5b29cf98bb7f710115fc29ab",
+        "run-once/job.json": "caefe6a2ca261280d835cbff4c7cf414751d413781ee68d44a445719931ca032",
+        "run-once/junit.xml": "d74479ac1ff149359873191a1e48131e14b754e20e5b81c676bd45631b0ccb01",
+        "run-once/result.json": "0fbd4429a2dafa1458cf6374d4debaffc817644f106d246eb624ded0ae376f05"
+      },
+      "independent_signoff": {
+        "reviewer": "ca3054f2-e468-4b80-a734-78f138981b90",
+        "turn": 5,
+        "verdict": "ACCEPT_ORIGINAL1_ONLY",
+        "limit": "Tracked filename rules under the explicit private-runtime overlay; not pristine/deployment/runtime admission/full gate/human acceptance"
+      }
+    }
   },
   "budget_predecessor": "Actual scratch5 consumed27113.924800300138 of29116.454728200137; failed preparations dispatched no native qualification",
   "limit": "No shared/main Git, alternates, hardlinks, source/git exclusions or post-run restoration. No Git2/direct-I cache waiver, merge/removal or human acceptance.",

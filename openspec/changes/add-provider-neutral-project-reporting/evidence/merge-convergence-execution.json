@@ -642,13 +642,14 @@
     "successful_original_shards": [100, 69, 303, 37, 634],
     "duplicate_nodes": 0,
     "failed_packet_acceptance": 0,
-    "incremental_accepted_originals": 58,
-    "current_accepted_original_count": 1201,
-    "current_required_unaccepted_count": 30,
+    "incremental_accepted_originals": 59,
+    "current_accepted_original_count": 1202,
+    "current_required_unaccepted_count": 29,
     "increment_evidence": "powershell-pathext-sufficiency.json",
     "archive_increment_evidence": "archive-maintenance-qualification.json",
     "socket_increment_evidence": "socket-allocation-qualification.json",
     "scratch_increment_evidence": "report-lane-scratch-qualification.json",
+    "git_increment_evidence": "git-index-qualification.json",
     "limit": "Verified original catalog partition and normal Job/exact JUnit receipts, not full current-source applicability or whole Release Gate"
   },
   "host_lifetime_oracle_preparation": {
@@ -941,10 +942,10 @@
     "limit": "Scratch5 is now accepted only through its exact receipt; direct-I2 remains held for shared-runtime cache safety. Other30 original holds remain required."
   },
   "native_budget": {
-    "consumed_seconds": 27113.924800300138,
+    "consumed_seconds": 27388.03468660014,
     "ceiling_seconds": 29116.454728200137,
-    "new_native_dispatches": 15,
-    "new_native_debit_seconds": 4794.5320924
+    "new_native_dispatches": 16,
+    "new_native_debit_seconds": 5068.6419787
   },
   "local_gates": {
     "focused_scope": "scripts/tests/test_service_lifecycle_cli.py only; selected isolated no-dotenv runner with strict xfail and raw-process guards",
