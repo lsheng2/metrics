@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "SUMMARY114_OTHER386_PASSED_REMAINING_GATES_OPEN",
+  "status": "REPORT424_PASSED_HISTORY172_INACTIVE_REMAINING_GATES_OPEN",
   "authority": "Owner2026-12-05T23:23 unattended technical continuation; coordinator declares bounded execution supplement, not personal acceptance",
   "catalog": {
     "source": "release-collection-preflight.json",
@@ -655,6 +655,59 @@
       "mode": "Strict static PowerShell/source reads only",
       "blocking_findings": 0,
       "verdict": "READY only for424; closed source, disjoint selection, normal predecessor and explicit new-ceiling/reserve transition verified"
+    },
+    "native_dispatched": true,
+    "result": {
+      "testcase_passed": 424,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "root_creation_pid": 12428,
+      "root_exit_code": 0,
+      "normal": true,
+      "scope": "complete-empty",
+      "emergency_cleanup": null,
+      "network_attempts": 0,
+      "job_seconds": 477.65555779999704,
+      "full_cli_seconds": 630.9375189,
+      "consumed_seconds": 17968.159912300132,
+      "source_pyc_count": 0,
+      "sha256": {
+        "full-cli-debit.json": "ea6b3ce7246eb8d30dc9ab62ce51e4b6503a7c89da79bd64f44262aadfba39c1",
+        "run-once/job.json": "1c21b213772af93b07c6d5615000f03e2bb001a04d1af5f08f48db33b64c34c4",
+        "run-once/junit.xml": "71504fc08cfb031331bebd8d058b844664304fdb7db11a79f8399ac2151a86a7",
+        "run-once/result.json": "01b3f7eda986f2a1f1bcea7d15e6432882eb6b27b45859e26afdf191dde174e6",
+        "run-once/test-events.jsonl": "9a92e7659a6d912b83a202e0451429b6c989855009cef41d8a31b621be1ecc39"
+      }
+    },
+    "final_signoff": {
+      "agent_id": "624e6082-cb01-4e42-8490-4004917e4ae9",
+      "blocking_findings": 0,
+      "verdict": "424 actual JUnit cases and normal Job verified;1278 event lines remain diagnostic only"
+    }
+  },
+  "pm_history_shard": {
+    "root": "D:\\AIGC\\m13-1205\\f17-release-pm-history-v1",
+    "source_commit": "9191950ff1248f0cf954471198b278126816ae3b",
+    "packet_sha256": "53e07fa9575a5c9a05317c1a096ec932b4ad050f201afcab7960034b9d3cffdc",
+    "inactive_approval_sha256": "0490ad3fa9b59b1fe62ab8ab07c94a09f3b1f6524893681c9717476675c5327b",
+    "expected_boolean_only_active_sha256": "64618fdcf0ccbad7b28808a19e3d68a98eabaa0bea32b7fab110062fe53de4d6",
+    "nodes": 172,
+    "bindings": 24721,
+    "source_files": 2462,
+    "partition": "170 original PM nodes observed only in failed PM-v1 plus2 new history scratch guards; no old result carry",
+    "prior_seconds": 17968.159912300132,
+    "ceiling_seconds": 29116.454728200137,
+    "job_seconds": 2700,
+    "cleanup_seconds": 5,
+    "completion_reserve_seconds": 180,
+    "actor": "Byte-identical executed REPORT424 actor, referenced at its original bound path",
+    "coordinator_check_only": "Exact inactive approval: exit0/172/pre-import closed source/postcheck0pyc",
+    "exact_review": {
+      "agent_id": "624e6082-cb01-4e42-8490-4004917e4ae9",
+      "mode": "Strict static PowerShell/source reads only",
+      "blocking_findings": 0,
+      "verdict": "READY only for172; complete disjoint selection, closed inputs, original actor, normal predecessor and full budget admission verified"
     },
     "native_dispatched": false
   },
