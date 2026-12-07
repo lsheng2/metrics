@@ -1,0 +1,21 @@
+{
+  "kind": "original-full-week-replacement-readiness-failure",
+  "candidate": "51939b490e9b60f78e02cae9ff971900c5af0565",
+  "report": "D:\\AIGC\\m13-1208\\independent-full-week-51939b4-0043-c2f7\\final-review.json",
+  "report_sha256": "c721e232740cc8b22e91ee7ace16c42d7778b1d79e059a1ea9e9699cca9db1e7",
+  "result": "FAILED_ORIGINAL_FULL_WEEK",
+  "completed_days": ["2026-10-26", "2026-10-27"],
+  "initial_summary_dispatches": 3,
+  "additional_dispatches": 0,
+  "failure": "Wednesday replacement app did not return readiness200 within45s",
+  "http_status_or_transport_error": "UNKNOWN; original poller discarded details",
+  "root_cause": "UNVERIFIED",
+  "old_app_openpyxl_callback": "not_required_empty",
+  "normal_service_exit_codes": [0, 0, 0],
+  "outer_job": "failed; emergency complete-empty",
+  "cli_seconds": 550.8026823999826,
+  "whole_journey_deadline_exhausted": false,
+  "not_reached": ["Wednesday prepare", "remaining dates", "weekly", "next-week", "pending-gap"],
+  "acceptance_boundary": "No resumed or spliced day evidence; RA67 and whole topic remain open.",
+  "docs_impact": "none: failure evidence only; current documented runtime behavior is unchanged"
+}

@@ -7,47 +7,20 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: new2700s full-week at1fb1da9 passed Monday/Tuesday, then failed Wednesday
-normal restart: openpyxl's registered shutdown callback is unknown.505.227s,
-not timeout; model exit0, outer emergency complete-empty, no replacement app.
-evidence/fast-convergence-week-restart-failure.json retains the exact failure.
-Candidate repair recognizes only the exact openpyxl callback/origin with an empty
-actual tempfile list; nonempty/missing/malformed remains fail-closed. Real workbook
-export/command-exit RED reproduced exit3; focused GREEN24 and isolated check passed.
-Independent24-node host-only rerun passed21.99s; outer Job normal complete-empty,
-inner probes no abort. Reviewer alias-count preflight failure remains NOT_RUN in
-evidence/fast-convergence-openpyxl-exit.json; no code/safety blocker remains.
-Next: commit, then one NEW full-week at2700s/5s with the original complete oracle;
-no source edits during execution, no resume and stop at first execution failure.
-No unverified path deletion or claim about the dead app's registry.
-Keep readiness20s/45s, service stop15s, failure cleanup5s, browser/product call
-deadlines and every existing week assertion unchanged. No arbitrary CLI override.
-No frozen feature-list tests or product behavior changed.
-Prior run used285.95s before first Finalize; runtime tasks used0.410/0.127/0.116s.
-Measured Git fan-out dominates:821 worker calls/175.933s of219.075s. This limited
-wave is not a full-week performance solution. The full-week appendix has no300s
-product SLA; any new journey budget needs a separate measured re-plan, not an
-extension of a running/failed packet or weakened assertions.
-Blockers: HSD API reference retrieval is policy-blocked. Full RA67 remains unproven;
-the five failed week packets remain failures, not completed-day evidence.
-Other retained parent/evidence work is still open, not reduced to human-only gates.
-Live/data/publication
-permissions and whole-product human acceptance remain separate.
-Assumptions: retain admitted dev12/de8c007 for Dashboard; do not silently promote
-HEAD or remove parent requirements to manufacture closure. No ordinary-serve rerun.
-Budget: focused ai_host proof and independent review completed; authorize one new
-full-week after the scoped commit,2700s operation/5s cleanup with no resume.
-Rationale:8 prepare flows (6 main dates+2 gap) at230s first-prepare reference,
-8 editing/export allowances of80s, plus220s setup/weekly/cleanup allowance.
-These are conservative planning allowances, not measured later-day durations or
-a latency SLA. Source/code/runtime/old packet deadlines remain immutable.
-Do not repeat first-prepare profiling solely to measure this small read saving.
-First execution failure stops the new packet; retain evidence and re-plan.
-No legacy L2 driver, live execution, runtime promotion or acceptance rewrite.
-Files: tasks.md/scoped evidence, ai_host/settings.py, ai_host/exit_inventory.py,
-ai_host/tests/test_serve_exit_inventory.py and the current reporting delivery guide.
-No export semantics, frozen tests, dependency pin or runtime artifact changes.
-Authority: this remains the sole execution ledger; matrices record facts, not plans.
+Now: readiness fix passed46 L0 cases and independent46 rerun; original43 tests unchanged.
+Independent copied-state startup/restart returned200 in10.323s/9.813s inside45s;
+all services/Job exited normally, zero AI. evidence/fast-convergence-readiness-fix.json binds proof.
+The51939b4 full-week failure remains FAILED; no completed days are carried forward.
+Next: commit, then ONE fresh original full-week from Monday,2700s/5s; stop at first failure.
+Freeze every source/input during execution. No resume, diagnostic copy or spliced day acceptance.
+Retain readiness20s/45s, stop15s, model1s probes, browser/product deadlines and all assertions.
+Budget rationale remains evidence/fast-convergence-week-budget.json;2700s is not a product SLA.
+Blockers: full RA67 and FC3/FC4 remain open; HSD reference retrieval is policy-blocked.
+Retained parent work, M13/consumer qualification and live/data/publication/human gates remain separate.
+Assumptions: admitted dev12/de8c007 only; no promotion, real-data action, L2 or ordinary-serve rerun.
+Files: tasks.md/two scoped receipts/consumer matrix, project_week_owned.py and its tests,
+plus reporting-delivery.md; no product/export/runtime/feature-list/browser-oracle change.
+Authority: this is the sole execution ledger; no parent requirement is removed to manufacture closure.
 
 ## Current Owner Decisions
 

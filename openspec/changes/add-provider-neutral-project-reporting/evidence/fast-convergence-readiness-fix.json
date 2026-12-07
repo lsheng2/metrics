@@ -1,0 +1,62 @@
+{
+  "kind": "bounded-app-readiness-request-allocation",
+  "base_commit": "51939b490e9b60f78e02cae9ff971900c5af0565",
+  "diagnostic": {
+    "report": "D:\\AIGC\\m13-1208\\readiness-diagnostic-0100-d5e8\\report.json",
+    "sha256": "3e928256d4a477ea7efc85dd9a4aaa377e1eeec7e25da4fc53234fa1eaea3611",
+    "original_readiness": "43 requests timed out under1s cap;45.018s readiness failure",
+    "separate_same_route_request": "HTTP200 in1.941s;82404-byte HTML",
+    "normal_services_and_job": true,
+    "ai_calls": 0,
+    "historical_files_unchanged": 509,
+    "bound_inputs_unchanged": 3220,
+    "causal_limit": "Reproduces populated-page/request-cap mismatch on a new copy; does not recover historical HTTP outcomes or separate rendering/Git/queue costs."
+  },
+  "change": {
+    "producer": "Authenticated populated project_stage_reports HTTP route",
+    "consumer": "scripts/validation/project_week_owned.py:OwnedWeek.wait_ready",
+    "behavior": "App GET uses remaining original45s readiness budget; model requests retain1s cap and20s total.",
+    "evidence": "Per-launch readiness.json records ready/attempts/elapsed/deadline/last HTTP status/error class, without headers, response bodies or error text.",
+    "unchanged": ["requested route and authentication", "HTTP200 requirement", "retained handles", "2700s journey deadline", "15s normal stop", "5s failure cleanup", "browser oracle", "product code", "admitted runtime"]
+  },
+  "focused_tests": {
+    "command": "D:\\AIGC\\d12-1202\\venv-r2\\Scripts\\python.exe -I -B scripts\\validation\\run_report_authoring_tests.py scripts\\tests\\test_project_week_owned.py -q -p no:cacheprovider -o asyncio_default_fixture_loop_scope=function -o faulthandler_timeout=0 --basetemp <fresh-external-temp> --junitxml <fresh-external-junit>",
+    "classification": "L0 models; no native HTTP/process/browser proof",
+    "red": {
+      "path": "D:\\AIGC\\m13-1208\\readiness-fix-51939b4\\red.xml",
+      "sha256": "1c78abc3f177e32dd4d3cf9ab6cf58385b43cbf1fee1b68aa215e8a96ccb5687",
+      "failed": 3,
+      "passed": 43
+    },
+    "green": {
+      "path": "D:\\AIGC\\m13-1208\\readiness-fix-51939b4\\green.xml",
+      "sha256": "ae9deb5538a4c8480e27c09e94e4b1dfbe10588cab66170b699882c97933b448",
+      "passed": 46,
+      "pytest_seconds": 2.56
+    }
+  },
+  "independent_review": {
+    "report": "D:\\AIGC\\m13-1208\\independent-readiness-0117-a6d2\\final-review.json",
+    "sha256": "f2f70b38bb7f5dfd6893932bd4826c3c1d7f215ae4059bd167d7a117f8e827aa",
+    "verdict": "PASS within readiness-only scope; no blocking findings",
+    "l0_passed": 46,
+    "l0_pytest_seconds": 2.19,
+    "original_43_tests_ast_unchanged": true,
+    "verifier_sha256": "c2b992172c82faf2a51d79f6f679cad3b8ef233b16a3af907fe157d1acd0b59f",
+    "tests_sha256": "9eb6f603cfdd0bb071f987df2995c04fdaa2a321d977dbcce80b0f42d0cf46d5"
+  },
+  "native_fixed_readiness": {
+    "scope": "One new copied-state initial startup and normal same-port restart, not a full-week run",
+    "initial_app_seconds": 10.323,
+    "replacement_app_seconds": 9.813,
+    "http_statuses": [200, 200],
+    "attempt_counts": [4, 4],
+    "model_unchanged": true,
+    "ai_calls": 0,
+    "service_exit_codes": [0, 0, 0],
+    "job": "normal complete-empty; no emergency cleanup",
+    "source_dependencies_and_old_evidence_stable": true
+  },
+  "full_week": "FAILED; no new attempt authorized by this receipt",
+  "docs_impact": "operations: current reporting-delivery guide describes bounded app requests and sanitized receipts"
+}

@@ -147,5 +147,8 @@ command/runKey/cutoff/meeting/deadline，只有一次capture/start，恢复走lo
 它们只覆盖实际断言：RA29使用合成source/archive，不推广为完整HTTP或native Git。
 当前HSD单票引用缺乏默认适配路径，其官方API参考被工具的内网地址策略拒绝；
 没有绕过该限制或猜测接口。RA12不据此降级或删除。
-原RA67的五日/换周完整旅程仍未执行；现有driver的PID-based restart/stop为L2，
-不能借外层Job在共享桌面运行。以上是具体实现/证明阻断，不是整个产品已验收。
+原PID-based restart/stop driver仍为L2，不能借外层Job在共享桌面运行。
+当前`project_week_owned.py`改用原始创建句柄，已执行完整旅程尝试，但尚未通过。
+最新`51939b4`候选的周一/周二通过，周三旧服务正常退出后，新服务就绪检查超时；
+[失败记录](evidence/fast-convergence-week-readiness-failure.json)不等于全周或换周验收。
+以上是具体实现/证明阻断，不是整个产品已验收。

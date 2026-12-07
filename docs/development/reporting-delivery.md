@@ -1010,8 +1010,8 @@ The retained Job contains prepare/model/ordinary `manage.py serve`/browser/check
 Original `Popen`s survive Wednesday restart; unique StopFiles and exit0 precede replacement.
 No saved/discovered-PID authority, port-owner killing or console events.
 New runs share one absolute2700s journey budget across Job/worker/model, including setup (not a latency SLA); readiness20s(model)/45s(app), stop15s/service.
-Outer-Job failure cleanup is5s and remains failure. No internal `--worker` invocation
-or increased call ceilings; replacement uses the same owned endpoint.
+App readiness GETs use the remaining45s total budget; model probes stay1s. Each launch records sanitized status/error classes in `readiness.json`.
+Outer-Job failure cleanup is5s and remains failure. No direct `--worker` invocation or extended deadlines; replacement uses the same owned endpoint.
 
 No resume/adopt/legacy-engine fallback exists; the direct `project_week_browser.py`
 CLI refuses execution. After interruption, preserve prior responses, canonical

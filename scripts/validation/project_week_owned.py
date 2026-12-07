@@ -9,7 +9,7 @@ import socket
 import subprocess
 import sys
 from time import monotonic, sleep
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from urllib.request import ProxyHandler, Request, build_opener
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -132,7 +132,8 @@ class OwnedWeek:
 
     def wait_ready(self, child):
         model = child is self.model
-        limit = min(self.deadline, monotonic() + (20 if model else 45))
+        started = monotonic()
+        limit = min(self.deadline, started + (20 if model else 45))
         opener = build_opener(ProxyHandler({}))
         url = f"http://127.0.0.1:{child.port}"
         headers = {}
@@ -141,21 +142,36 @@ class OwnedWeek:
             token = base64.b64encode(f'{auth["username"]}:{auth["password"]}'.encode()).decode()
             headers["Authorization"] = "Basic " + token
         url += "/health" if model else self.manifest["routes"]["project_stage_reports"]
-        while True:
-            self.require_live(child)
-            remaining(limit, 1)
-            if not model or child.launch.connection_file.exists():
-                if model:
-                    self.connection = self.model_connection(child)
-                try:
-                    with opener.open(Request(url, headers=headers), timeout=remaining(limit, 1)) as response:
-                        if response.status == 200:
-                            self.require_live(child)
-                            remaining(limit, 1)
-                            return
-                except (URLError, TimeoutError, OSError):
-                    pass
-            sleep(remaining(limit, .05))
+        ready, attempts, last_status, last_error = False, 0, None, None
+        try:
+            while True:
+                self.require_live(child)
+                remaining(limit, 1)
+                if not model or child.launch.connection_file.exists():
+                    if model:
+                        self.connection = self.model_connection(child)
+                    attempts += 1
+                    last_status = last_error = None
+                    try:
+                        # The populated report page is not a constant-cost health endpoint.
+                        timeout = remaining(limit, 1 if model else 45)
+                        with opener.open(Request(url, headers=headers), timeout=timeout) as response:
+                            last_status = response.status
+                            if response.status == 200:
+                                self.require_live(child)
+                                remaining(limit, 1)
+                                ready = True
+                                return
+                    except (URLError, TimeoutError, OSError) as error:
+                        last_status = error.code if isinstance(error, HTTPError) else None
+                        last_error = type(error).__name__
+                sleep(remaining(limit, .05))
+        finally:
+            write_json(child.launch.directory / "readiness.json", {
+                "ready": ready, "attempts": attempts, "deadline": limit,
+                "elapsed_seconds": monotonic() - started,
+                "last_status": last_status, "last_error": last_error,
+            })
 
     def start(self):
         if self.children:

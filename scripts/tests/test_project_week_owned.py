@@ -187,6 +187,68 @@ def test_failure_after_creation_retains_new_handle_for_cleanup(monkeypatch, tmp_
     assert all(child.stopped for child in owner.children)
 
 
+def test_restart_accepts_populated_page_within_original_readiness_deadline(monkeypatch, tmp_path):
+    subject, owner, state = wired(monkeypatch, tmp_path)
+    owner.start()
+    deadline = owner.deadline
+    observed = []
+
+    class Response:
+        status = 200
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            pass
+
+    def populated_page(request, timeout):
+        observed.append(request.full_url)
+        state["now"] += min(2., timeout)
+        if timeout < 2:
+            raise TimeoutError("synthetic populated page needs two seconds")
+        return Response()
+
+    monkeypatch.setattr(subject, "build_opener",
+                        lambda *args: SimpleNamespace(open=populated_page))
+    old = owner.app
+    owner.restart_app()
+    assert old.stopped and owner.app is not old
+    assert observed == ["http://127.0.0.1:49102/reports/"]
+    assert owner.deadline == deadline
+    assert state["now"] == 103.
+    receipt = json.loads((owner.app.launch.directory / "readiness.json").read_text())
+    assert receipt["ready"] and receipt["attempts"] == 1
+    assert receipt["last_status"] == 200 and receipt["elapsed_seconds"] == 2.
+    owner.stop()
+
+
+@pytest.mark.parametrize("remaining_seconds", [2., 200.])
+def test_stalled_readiness_preserves_deadline_and_failure_evidence(monkeypatch, tmp_path, remaining_seconds):
+    subject, owner, state = wired(monkeypatch, tmp_path)
+    owner.start()
+    started = state["now"]
+    owner.deadline = started + remaining_seconds
+
+    def stalled_page(request, timeout):
+        state["now"] += timeout
+        raise TimeoutError("synthetic credential must not be recorded")
+
+    monkeypatch.setattr(subject, "build_opener",
+                        lambda *args: SimpleNamespace(open=stalled_page))
+    with pytest.raises(TimeoutError):
+        owner.restart_app()
+    expected_limit = min(started + remaining_seconds, started + 1. + 45.)
+    assert state["now"] == pytest.approx(expected_limit)
+    text = (owner.app.launch.directory / "readiness.json").read_text()
+    receipt = json.loads(text)
+    assert not receipt["ready"] and receipt["last_status"] is None
+    assert receipt["last_error"] == "TimeoutError"
+    assert receipt["deadline"] == expected_limit
+    assert "credential" not in text and "PASSWORD" not in text
+    assert all(child.process in state["handles"] for child in owner.children)
+
+
 @pytest.mark.parametrize("failure", ["nonzero", "timeout", "late", "stop_ceiling"])
 def test_bad_exit_never_becomes_normal_or_restarts(monkeypatch, tmp_path, failure):
     _, owner, state = wired(monkeypatch, tmp_path)
