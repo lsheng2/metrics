@@ -14,7 +14,9 @@ Independent delta review PASS: original RA67 synthetic contract/JOIN continuity 
 FC3 classification delivered via evidence/fast-convergence-current-frontier.json; not72RA/39parent acceptance.
 Now also: owner approved b66dbdb at2026-12-08T06:30:48.575+08:00; LISTS-C1..5 oracle adopted unchanged.
 Both external packets remain failed(parser, then fetch); standalone fetch/module gate recovered without repeating pytest.
-Next: implement LISTS-C-1 against its two frozen nodes, with fresh baseline and focused affected-consumer checks.
+Now C1 is independently signed off:88 unique cases passed; receipt:evidence/provider-list-c1-proof.json.
+Next: commit C1, then verify the frozen C2 replay node before changing any replay implementation.
+Three expiring config-only records register the exact new paths; no dependency/source-edge waiver or baseline expansion.
 Approved C implementation uses isolated synthetic state only; no real migration/provider/model/deployment action.
 SUMMARY entries/tests stay unchanged; C assertions/support are frozen, with only passing-node xfail removal permitted.
 Blockers: FC4/parent remain open; HSD authority is policy-blocked, external/human gates are not waived.
@@ -31,6 +33,11 @@ Authority: this is the sole execution ledger; no parent requirement is removed t
   five-entry manifest append. Implement C in five acceptance-group milestones
   before re-plan; D, real data/migration/provider/model and activation are excluded.
   Prior SUMMARY acceptance is unchanged; approval is not feature qualification.
+- C1 ownership disposition,2026-12-08: the checker treats every added files/public
+  pattern as config_relaxed, including previously unclaimed new files. Register
+  the reviewed three exact patterns under LISTS-C-1 until2026-12-10, removing
+  them after origin integration. No allow rule, source-edge exception or baseline
+  is widened; this corrects the earlier assumption that registration needs no record.
 
 - Source: `executor-directive-2026-12-07.md`, SHA256
   `5c36b425777aa70563c0198e00ab4162ff554d62a4f0037ab12d7cf9938e5bec`.
@@ -107,9 +114,42 @@ Authority: this is the sole execution ledger; no parent requirement is removed t
 
 ## Approved W3.LISTS.C Milestones
 
-- [ ] C1 / LISTS-C-1: PM projection, parser/B mapping and minimal owned
-  confirmation persistence; freeze exact PM-owned files before writing.
-  Verify both C1 nodes plus directly affected PM catalog/transaction consumers.
+- [x] C1 / LISTS-C-1: PM projection, parser/B mapping and minimal owned
+  confirmation persistence; review fixes and scoped gate signed off;
+  no production route/command activation.
+  Owned: app/api/{provider_lists.py,__init__.py}, app/domain/{provider_lists.py,
+  provider_list_values.py,selection_codec.py,contracts.py,validation.py,service.py},
+  services/provider_list_input.py, out/{provider_lists.py,orm_repository.py},
+  container.py, app/spi/provider_lists.py,
+  models.py, models_provider_lists.py, migrations/0005_project_frozen_list.py,
+  tests/test_provider_list_foundation.py; frozen oracle only C1 marker removal
+  after actual strict XPASS. All paths above are under project_management/.
+  Baseline: repository run_report_authoring_tests.py, catalog/scope/transaction
+  files plus two C1 nodes:26 PASS/2 XFAIL; separate --runxfail proves missing
+  provider_lists ImportError at both nodes. Original Job normal baseline;
+  RED exit1/owned emergency cleanup; no unstable inputs.
+  Verify same focused selection, B/parser/serialized consumers, isolated check,
+  migration consistency, size/whitespace and fetched module gate. All native
+  packets use selected dev12 -I -B -X utf8, external fresh root,
+  retained original owned_qualification_job,300s operation/5s failure cleanup.
+  Initial result: both C1 nodes strict-XPASSed before their exact marker removal;
+  final focused packet77 PASS,0 skipped/failed; normal Job complete-empty,
+  2557 inputs stable. Isolated Django check, migration consistency, size,
+  whitespace and OpenSpec validation PASS. compute_done:LISTS-C-1 only.
+  Initial failed module packet64/62 remains retained; parent subsequently added
+  exact API/service ownership claims. Review fix: container constructs real B and
+  injects its context admission via PM SPI; API re-exports class via container.
+  New real-B endpoint/profile/provider RED:11 PASS/3 FAIL, wrong endpoint approved;
+  binding receipt to original safe profile fixes all3; foundation14 PASS.
+  Final combined packet88 PASS,0 skipped/failed; normal Job complete-empty in
+  11.711s,2559 inputs stable. Existing C1 markers/support/manifest unchanged.
+  Isolated check and migration consistency PASS; no C2-C5 nodes were run.
+  Earlier fetched gate exit1 for the three exact config patterns remains retained.
+  Parent dated registration now passes1492 files/62 baseline/0 new; no source-edge
+  waiver or dependency/baseline expansion. Independent delta signoff has no blocker.
+  Raw JUnit header149 disagrees with88 unique testcase nodes and stdout88passed;
+  count only the verified nodes, preserve discrepancy and leave cause unknown.
+  C2-C5 not executed/closed; reader/replay/atomic foundation is not their proof.
 - [ ] C2 / LISTS-C-2: exact owner-bound replay with no current-source IO.
   Depends on C1; verify the frozen C2 node and existing immutable replay checks.
 - [ ] C3 / LISTS-C-3: transaction failure and independent-connection convergence.

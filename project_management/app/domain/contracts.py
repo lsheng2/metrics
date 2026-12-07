@@ -15,6 +15,11 @@ ERROR_MESSAGES = {
     'SOURCE_CHANGED': 'Source changed during stage preparation.',
     'PROJECT_LIMIT': 'Project stage limit has been reached.',
     'PROJECT_BUSY': 'Project storage is busy. Retry the same request later.',
+    'LIST_RESOLUTION_REQUIRED': 'Verified identity resolution is required.',
+    'LIST_METADATA_LIMIT': 'List approval metadata exceeds its bound.',
+    'FROZEN_LIST_NOT_FOUND': 'Approved list is not available.',
+    'FROZEN_LIST_INVALID': 'Approved list integrity validation failed.',
+    'SOURCE_ARTIFACT_CORRUPT': 'The stored source artifact is damaged.',
 }
 
 
@@ -34,6 +39,7 @@ class ProjectActor:
 class ScopeSelection:
     profile_id: str
     scope_id: int | None = None
+    frozen_list_id: str | None = None
 
 
 @dataclass(frozen=True, slots=True)

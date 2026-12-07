@@ -8,6 +8,7 @@ from project_management.app.domain.contracts import (
     ProjectDetail, ProjectError, ProjectSummary, ScopeDescriptor, ScopeSelection, StageSummary,
 )
 from project_management.app.domain.validation import project_uuid
+from project_management.app.domain.selection_codec import selection_from_json, selection_to_json
 from project_management.models import Project, ProjectAuditEvent, ProjectStage
 
 
@@ -58,14 +59,14 @@ class OrmProjectRepository:
                 raise ProjectError('PROJECT_ARCHIVED')
             existing = project.stages.filter(key=key).first()
             if existing:
-                if (existing.name != name or existing.selection_json != asdict(selection)
+                if (existing.name != name or existing.selection_json != selection_to_json(selection)
                         or existing.descriptor_json != asdict(descriptor)):
                     raise ProjectError('STAGE_RULE_IMMUTABLE')
                 return self._stage(existing, 'current')
             if project.stages.count() >= 100:
                 raise ProjectError('PROJECT_LIMIT')
             stage = ProjectStage.objects.create(
-                project=project, key=key, name=name, selection_json=asdict(selection),
+                project=project, key=key, name=name, selection_json=selection_to_json(selection),
                 descriptor_json=asdict(descriptor), definition_hash=descriptor.definition_hash(),
             )
             self._audit(project, actor, 'stage_created', stage.id)
@@ -106,6 +107,6 @@ class OrmProjectRepository:
         if descriptor.definition_hash() != row.definition_hash:
             raise ValueError('Stored stage integrity validation failed.')
         return StageSummary(
-            str(row.id), row.key, row.name, ScopeSelection(**row.selection_json),
+            str(row.id), row.key, row.name, selection_from_json(row.selection_json),
             descriptor, row.definition_hash, row.created_at, source_status,
         )

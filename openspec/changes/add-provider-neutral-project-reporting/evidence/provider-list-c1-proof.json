@@ -1,0 +1,48 @@
+{
+  "kind": "LISTS-C-1-scoped-implementation-and-review",
+  "approval": "b66dbdb2638b3fa424ffb2f7da83865aa0215b9d; recorded by e50a0fd",
+  "verdict": "PASS_SCOPED",
+  "report": "D:\\AIGC\\lists-c1-review-20261208-0657\\run-report.json",
+  "report_sha256": "28450a46ea7136bc56eaab2eab3fede152bcd4f59f8694fc6fcb946f04b61ba8",
+  "earlier_report": "D:\\AIGC\\lists-c1-20261208-0636\\run-report.json",
+  "behavior": "PM-owned canonical workbook approval, complete identity projection and minimal atomic list/Stage/audit persistence; actual B resolver via container-owned composition.",
+  "review_fix": "Before projection, bind the actual B receipt profile/provider/endpoint to the original safe profile. Real B registry flip-back and two receipt-boundary fault cases failed before the tuple-binding fix.",
+  "validation": {
+    "baseline": "26 existing regressions passed; two frozen C1 nodes xfailed, then explicit --runxfail confirmed the missing API cause.",
+    "marker_removal": "Exactly two C1 xfail decorators removed after observed strict XPASS; all assertions/support and other feature markers unchanged.",
+    "binding_red": "11 passed,3 failed; original Job emergency cleanup complete-empty, retained as RED.",
+    "final_junit": "D:\\AIGC\\lists-c1-review-20261208-0657\\focused-green\\junit.xml",
+    "final_junit_sha256": "9148d57a2c1e6d33b93f1a1dcc275f7b5fefe42d35e16564ce304f984b69ef5d",
+    "unique_testcases": 88,
+    "failures_errors_skips": 0,
+    "terminal_seconds": 8.59,
+    "job_seconds": 11.711,
+    "normal_exit": 0,
+    "scope": "complete-empty",
+    "emergency_cleanup": null,
+    "source_inputs_stable": 2559,
+    "header_discrepancy": "JUnit suite header says149; actual88 testcase nodes/88 unique identities and stdout88 passed agree. Cause unknown; do not claim149 tests.",
+    "consumers": "Catalog/scope/transactions, foundation/default B/context/HSD, parser/archive/B identity, project CLI and signed-preview/Stage HTTP consumers.",
+    "compute_done": "With this scoped JUnit, LISTS-C-1 alone is DONE,1/12 and exit1. Unselected SUMMARY/C2-C5 results are missing, not regressed or accepted."
+  },
+  "boundary_gate": {
+    "report": "D:\\AIGC\\lists-c1-review-20261208-0657\\parent-module-registration.json",
+    "report_sha256": "5502e322a35cc99ac8909b3c95adf31d7be9014c03df655c36f5fa92c28e190e",
+    "passed": true,
+    "checked_files": 1492,
+    "baseline_violations": 62,
+    "new_import_violations": 0,
+    "registration": "Two exact new file claims and one exact public API claim, with three config_relaxed records expiring2026-12-10; remove after origin integration.",
+    "unchanged": "Dependency allow rules, source-edge checks, checker and baseline. Service remains private; no reverse provider dependency.",
+    "retained_failures": "Earlier unclaimed and later config-ratchet failures remain in their original reports; neither is rewritten."
+  },
+  "independent_review": {
+    "reviewer": "Architect Planner Reviewer",
+    "agent_id": "cd6be56b-d443-4b3f-9b9f-a1ec42ca0bfc",
+    "blocking_findings": [],
+    "scope": "C1 code fixes, default real-B composition, receipt binding, frozen bytes and exact ownership ratchet.",
+    "execution": "Read-only source/hash/XML review; no reviewer test rerun or cross-vendor claim."
+  },
+  "docs_impact": "API/architecture/migration: current-baseline/project-reporting.md documents C1 foundation, limits and synthetic-only0005 migration. Later human-doc edits are not part of the original test input-stability claim.",
+  "remaining": "C2-C5, D, production CLI/UI activation, actual provider/model/data migration, runtime promotion, deployment and whole-parent acceptance."
+}

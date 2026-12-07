@@ -46,6 +46,13 @@ def validate_selection(selection):
         raise ProjectError('INVALID_SELECTION')
     if selection.scope_id is not None and (type(selection.scope_id) is not int or selection.scope_id <= 0):
         raise ProjectError('INVALID_SELECTION')
+    if selection.frozen_list_id is not None:
+        try:
+            if (type(selection.frozen_list_id) is not str or selection.scope_id is not None
+                    or str(UUID(selection.frozen_list_id)) != selection.frozen_list_id):
+                raise ValueError
+        except (ValueError, TypeError, AttributeError):
+            raise ProjectError('INVALID_SELECTION') from None
 
 
 def validate_endpoint(endpoint):

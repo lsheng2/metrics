@@ -1,14 +1,39 @@
 from pathlib import Path
 from django.conf import settings
 
-from project_management.app.api import ApiForProjectManagement
+from project_management.app.api import ApiForProjectManagement, ProjectError
 from project_management.app.api.capture_archive import ArchiveError, ArchiveLimits, ArchiveStorageConfig, CaptureArchiveService
 from project_management.out.capture_archive import LocalArchiveRepositoryFactory
 from project_management.out.dashboard_scope_catalog import DashboardScopeCatalog
+from project_management.services.provider_list_input import ProjectListInputService
+from provider_sync.app.api.access_contracts import AccessError, validate_request_context
+from provider_sync.app.api.list_identity import ProviderListIdentityResolver
 
 
 def build_project_api() -> ApiForProjectManagement:
     return ApiForProjectManagement(DashboardScopeCatalog())
+
+
+def _validate_project_list_context(context, *, actor, project_id, profile):
+    if context is None:
+        return
+    validate_request_context(context)
+    if context.actor != actor or str(context.project_id) != str(project_id):
+        raise ProjectError('INVALID_SELECTION')
+    if profile.provider_id != 'jira':
+        raise AccessError('PART_CONTRACT_UNQUALIFIED')
+
+
+def build_project_list_input_service(*, registry_loader, resolver_factory, identity_resolver=None):
+    if identity_resolver is None:
+        identity_resolver = ProviderListIdentityResolver(
+            ApiForProjectManagement(DashboardScopeCatalog(registry_loader=registry_loader)),
+            registry_loader, resolver_factory,
+        )
+    return ProjectListInputService(
+        registry_loader=registry_loader, resolver_factory=resolver_factory,
+        identity_resolver=identity_resolver, context_validator=_validate_project_list_context,
+    )
 
 
 def archive_config_from_settings(source):

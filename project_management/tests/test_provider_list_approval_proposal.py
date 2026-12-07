@@ -30,7 +30,6 @@ from project_management.tests.spreadsheet_fixtures import workbook_bytes
 pytestmark = pytest.mark.django_db(transaction=True)
 
 
-@pytest.mark.xfail(reason='add-provider-neutral-project-reporting LISTS-C-1')
 def test_projection_preserves_parser_rows_and_excludes_volatile_resolution(tmp_path, monkeypatch):
     from project_management.app.api import provider_lists as proposed
     from project_management.app.api.spreadsheet import extract_workbook, SpreadsheetBounds
@@ -84,7 +83,6 @@ def test_projection_preserves_parser_rows_and_excludes_volatile_resolution(tmp_p
     assert all(response.raw.closed for response in s.transport.responses)
 
 
-@pytest.mark.xfail(reason='add-provider-neutral-project-reporting LISTS-C-1')
 def test_new_approval_rejects_drift_partial_and_unqualified_inputs(tmp_path, monkeypatch):
     from project_management.app.api import provider_lists as proposed
     from provider_sync.app.api.access_contracts import AccessError

@@ -34,6 +34,8 @@ class ProjectManagementService:
         validate_actor(actor)
         name = validate_key_name(key, name)
         validate_selection(selection)
+        if selection.frozen_list_id is not None:
+            raise ProjectError('INVALID_SELECTION')
         detail = self.repository.get(actor, project_id)
         if detail.project.archived:
             raise ProjectError('PROJECT_ARCHIVED')
@@ -46,6 +48,8 @@ class ProjectManagementService:
         validate_actor(actor)
         name = validate_key_name(key, name)
         validate_selection(selection)
+        if selection.frozen_list_id is not None:
+            raise ProjectError('INVALID_SELECTION')
         detail = self.repository.get(actor, project_id)
         if detail.project.archived:
             raise ProjectError('PROJECT_ARCHIVED')
@@ -63,6 +67,8 @@ class ProjectManagementService:
         return self.repository.archive(actor, project_id)
 
     def _source_status(self, stage):
+        if stage.selection.frozen_list_id is not None:
+            return 'unchecked'
         try:
             descriptor = self.catalog.resolve(stage.selection)
             validate_descriptor(descriptor, stage.selection)
