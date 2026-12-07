@@ -1,0 +1,92 @@
+{
+  "kind": "synthetic-summary-profile-alignment",
+  "base_commit": "fe009d3bedb938b27f39fac23b25597cdcddc141",
+  "scope": "Shared single/week fixture profile pin and behavioral regression cases only.",
+  "source_sha256": {
+    "scripts/validation/project_full_stack_fixture.py": "29c4166c601123181978f38fc0a2f9d502877e2811fc80d33173428f53b4f10f",
+    "scripts/tests/test_project_model_input.py": "1ee493366265078537872874e0e252cfb6ff5dbb2a88141a1589a7ab7852a7c1"
+  },
+  "root_cause": {
+    "producer": "project_management/app/api/ai_profiles.py current summary contract @3",
+    "consumer": "project_full_stack_fixture.PROFILE_REVISION shared by both vector builders",
+    "sole_normalized_difference": "input.profile_revision: fixture @1 versus persisted actual request @3",
+    "persisted_input_sha256_verified": "09b5793fc6f3e6a1e46e3caaa9ca3f3b6e1b61d2776f7f291160777628fbe013",
+    "original_wire_envelope_sha256_verified": "b73b7c22b2d32c8f48ed12b210efb685ffd073c72280af645c8dfd8958aca4cf",
+    "strict_matcher_or_product_or_original_business_assertions_changed": false
+  },
+  "focused_proof": {
+    "selector": "scripts/tests/test_project_model_input.py",
+    "red": {
+      "failed": 2,
+      "passed": 5,
+      "path": "D:\\AIGC\\m13-1207\\ra67-vector-profile\\red.xml",
+      "sha256": "e9f2660b7027faba7c8296ae2255420e0945d1e3fa156c58adb137368545abeb"
+    },
+    "closed_replay": {
+      "repository_cases": 7,
+      "external_saved_request_cases": 1,
+      "passed": 8,
+      "pytest_seconds": 1.23,
+      "warnings_are_errors": true,
+      "path": "D:\\AIGC\\m13-1207\\ra67-vector-profile\\closed-replay.xml",
+      "sha256": "cf23193129b1ec1592bb1e803adedc08ff8e340cfca19635ec0e571049a24388",
+      "replay_script": "D:\\AIGC\\m13-1207\\ra67-vector-profile\\test_saved_request_replay_closed.py",
+      "replay_sha256": "5028f05e2dbba3b1ba4094506cc66ae4885dbc3ed287b5ee2925e935037fb7e6"
+    },
+    "coverage": "Both builders/all week cases accept current profile and reject retired @1. Exact saved request is replayed without mutation; original wire hash and current input/output schemas checked."
+  },
+  "independent_review": {
+    "path": "D:\\AIGC\\m13-1207\\independent-ra67-profile-closed-20261207-2128-e7a3\\final-review.json",
+    "sha256": "4889ddc4f10ea59b33a7cfef73a2225b3f5ce67129f6913d7618b0f95d3400a7",
+    "profile_delta": "PASS",
+    "offline_cases_passed": 8,
+    "offline_pytest_seconds": 1.13,
+    "offline_job_seconds": 3.99239149998175,
+    "offline_normal_complete_empty": true
+  },
+  "native_result": {
+    "verdict": "FAIL",
+    "attempts": 1,
+    "operation_cap_seconds": 300,
+    "failure_cleanup_cap_seconds": 5,
+    "job_seconds": 285.94925050000893,
+    "deadline_exhaustion": false,
+    "summary_requests_succeeded": 3,
+    "summary_stable_ids": ["101", "102", "103"],
+    "first_and_duplicate_prepare": "draft_ready; same operation and draft",
+    "save_status": 200,
+    "saved_revision": 2,
+    "completed_days": 0,
+    "canonical_checkpoints": 0,
+    "failure": "First-day post-Save oracle rejects the always-present Previous final label although its value is Initial report and pending draft remains.",
+    "product_baseline_defect_established": false,
+    "model_and_app_exit_zero": true,
+    "outer_job": "Failed worker; emergency cleanup complete-empty, not normal qualification.",
+    "remaining_week_budget_proven": false
+  },
+  "preserved_failures": [
+    {
+      "root": "D:\\AIGC\\m13-1207\\independent-ra67-native-fe009d3-20261207-2110-a6c4",
+      "review_sha256": "eacf53c232aa35d24a615e83b880ca271916b92d386c8542e7fa07d194895837",
+      "failure": "Original stale profile vector rejected first request.",
+      "native_attempts": 1
+    },
+    {
+      "root": "D:\\AIGC\\m13-1207\\independent-ra67-profile-20261207-2122-c8b1",
+      "review_sha256": "399492ab7bb1a1543a418c906d239c62a8e454a4388bd5d9fb6b10f9233a65ea",
+      "failure": "External wrapper cp1252 decoding; no tests executed.",
+      "native_attempts": 0
+    },
+    {
+      "root": "D:\\AIGC\\m13-1207\\independent-ra67-profile-utf8-20261207-2124-f2d9",
+      "review_sha256": "6ddd4c3ea125b5f1df256f3a4dffe1b7648117b3c01a7a188070729fdb8089c6",
+      "failure": "Eight assertions passed but unclosed external SQLite connections failed teardown and Job.",
+      "native_attempts": 0
+    }
+  ],
+  "docs_impact": "none: internal fixture pin repair; existing operations guide and product contract unchanged.",
+  "full_ra67_accepted": false,
+  "parent_accepted": false,
+  "human_or_live_acceptance": false,
+  "unverified": ["first-day finalize", "Wednesday restart", "weekly/export", "next-week carry", "pending-gap branch"]
+}

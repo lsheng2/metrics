@@ -44,7 +44,7 @@ ENDPOINT = 'https://tracker.example.test/jira'
 FROZEN_JQL = 'project = ALPHA AND issuekey = ALPHA-101'
 ACTOR_SUBJECT = 'basic:SYNTHETIC_ALICE'
 CAPTURE_PLACEHOLDER = '00000000-0000-0000-0000-000000000000'
-PROFILE_REVISION = 'metrics.project_summary@1'
+PROFILE_REVISION = 'metrics.project_summary@3'
 
 
 def synthetic_profile_records(query=FROZEN_JQL) -> list[dict]:

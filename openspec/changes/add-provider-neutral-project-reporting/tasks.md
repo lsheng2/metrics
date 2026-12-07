@@ -7,23 +7,25 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: owned supervisor/layout and user.input parser increments verified;42 L0
-cases pass. Independent parser review confirms the installed dev12 producer and
-reruns5 cases; no blocker. Receipt: evidence/fast-convergence-week-harness.json.
-Next: save this scoped increment, then one new synthetic full-week packet under
-unchanged300s operation/5s cleanup caps. First downstream failure stops the packet.
+Now: profile pin repair independently passes8 offline cases and the native run
+accepts all3 summaries, same-day duplicate prepare and Save revision2.
+Full week fails before first Finalize: the old oracle treats the always-present
+Previous final label as a finalized baseline; actual value remains Initial report.
+Next: save the verified profile increment; narrow to semantic oracle review and
+existing timing evidence. Do not retry the whole week or extend its deadline.
+The failed run used285.95s before first Finalize, so remaining budget is unproven.
 Blockers: HSD API reference retrieval is policy-blocked. Full RA67 remains unproven;
-the three failed week packets remain failures, not completed-day evidence.
+the five failed week packets remain failures, not completed-day evidence.
 Other retained parent/evidence work is still open, not reduced to human-only gates.
 Live/data/publication
 permissions and whole-product human acceptance remain separate.
 Assumptions: retain admitted dev12/de8c007 for Dashboard; do not silently promote
 HEAD or remove parent requirements to manufacture closure. No ordinary-serve rerun.
-Budget: one independent supervisor review and, only if approved, one native week run.
-First failure stops that packet; preserve it and diagnose before another decision.
+Budget: offline predicate/timing diagnosis only; no further native week approved.
+Preserve all failures and review the next bounded experiment before execution.
 No legacy L2 driver, live execution, runtime promotion or acceptance rewrite.
-Files: tasks.md, reporting-delivery.md, project_week_owned.py and its model tests,
-project_week_browser.py, project_model_fixture.py and test_project_model_input.py.
+Files: tasks.md, project_full_stack_fixture.py, test_project_model_input.py and
+scoped evidence receipt. Harness and operations guide are saved in fe009d3.
 Authority: this remains the sole execution ledger; matrices record facts, not plans.
 
 ## Current Owner Decisions
