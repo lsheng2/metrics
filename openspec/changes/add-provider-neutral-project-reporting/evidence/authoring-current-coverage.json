@@ -96,7 +96,9 @@
     "fast-convergence-recovery-proof.json",
     "fast-convergence-two-day-proof.json",
     "fast-convergence-assist-nextweek-proof.json",
-    "fast-convergence-joined43-proof.json"
+    "fast-convergence-joined43-proof.json",
+    "fast-convergence-joined67-proof.json",
+    "fast-convergence-independent-workflow-proof.json"
   ],
   "requirements": [
     {
@@ -440,7 +442,9 @@
         "history-storage",
         "joined-continuity"
       ],
-      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+      "status": "SCOPED_SYNTHETIC_THREE_DAY_PROOF_REVIEWED",
+      "evidence": "fast-convergence-joined43-proof.json",
+      "limit": "Synthetic task SPI; later preparation/finalization through service API; independent static review, not live model qualification"
     },
     {
       "id": "RA44",
@@ -637,7 +641,9 @@
       "candidate_groups": [
         "joined-continuity"
       ],
-      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+      "status": "SCOPED_SYNTHETIC_JOINED_PROOF_INDEPENDENTLY_RERUN",
+      "evidence": "fast-convergence-independent-workflow-proof.json",
+      "limit": "Date/draft preparation via service API; mounted AI/human/reference/Save/reopen/Finalize with real Git; synthetic source/task/reference, not deployed live week"
     },
     {
       "id": "RA68",
@@ -645,7 +651,9 @@
       "candidate_groups": [
         "daily-recovery"
       ],
-      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+      "status": "SCOPED_TWO_PROCESS_RECOVERY_INDEPENDENTLY_RERUN",
+      "evidence": "fast-convergence-independent-workflow-proof.json",
+      "limit": "Synthetic task/provider; controlled exit after lost-submit boundary, not power-loss/torn-write or scheduler qualification"
     },
     {
       "id": "RA69",

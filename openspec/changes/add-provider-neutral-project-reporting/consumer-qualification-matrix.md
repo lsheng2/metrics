@@ -65,8 +65,12 @@ H4保持历史剩余风险的接受处置，不标根因技术PASS，不重现�
 
 外部review覆盖`f252308`及当时变化中的工作树，不自动覆盖`c9cbdcc`。
 本轮请求了一次限定增量审查，但agent端点返回模型不可用，未产生审查结果。
-该项保留为`INDEPENDENT_REVIEW_PENDING`；协调者静态检查不能替代独立签合。
+这次失败调用未产生签合；协调者静态检查不能替代独立签合。
 普通serve的既有人工确认不因此失效，也不扩展到整个父级或AIB。
+
+19:01恢复后，[独立增量审查](evidence/fast-convergence-independent-review.json)
+对FC1和f637bd2三天补证给出无阻断代码发现的静态结论，核对了原AST和证据哈希。
+未重跑测试、未宣称跨厂商审查；它关闭FC1的限定审查缺口，不关闭整个产品。
 
 ## 当前有界补证
 
@@ -116,3 +120,23 @@ RA01-RA72已经逐项保留在[要求索引](evidence/authoring-current-coverage
 `ai_base_runtime/testkit/host_support/_resource_observer.py`首次不匹配并停止。
 尚无完整差异清单，不推断产品回归，也不能宣称候选与HEAD字节等价。
 私有解释器未执行、候选未推广；旧资格范围和共享dev12保持不变。
+
+恢复后已完成[差异归因](evidence/fast-convergence-m13-attribution.json)：
+178个wheel/私有安装文件匹配原manifest；与源码相比仅4个testkit文件CRLF/LF不同，
+归一化后内容完全相同，`cc42b7a..6738dc8`无runtime源码差异。
+因此没有发现此前担心的testkit行为变化，但仍不声称原始字节相同或新的消费者资格。
+
+[RA67联合补证](evidence/fast-convergence-joined67-proof.json)已将AI候选、人工删改、
+颜色、实际`#`引用、Save/reopen和三次浏览器Finalize串联到次日与新周。
+DOM/canonical/hash核对通过，旧出版同时核对历史commit和当前工作树字节。
+准备日期/草稿通过service API，task/source/reference仍是合成SPI；
+不冒充真实provider/runtime链路或完整全周部署验收。
+
+[独立复验](evidence/fast-convergence-independent-workflow-proof.json)已对RA67及新增RA68
+两个精确节点实际重跑：2项通过，Job188.49秒正常排空，2512个输入保持稳定。
+RA68由两个独立进程重开同一临时SQLite/真实Git，跨业务午夜仍保留原
+command/runKey/cutoff/meeting/deadline，只有一次capture/start，恢复走lookup/result。
+它不覆盖断电、撕裂写或已有draft写入后的崩溃；SPI仍合成，不能算AIB持久化资格。
+实现阶段第一次packet因协调者文档变动而失败，虽测试通过也未计为正常成功；
+第二次及独立复验输入稳定。父级仍需要FC3逐项对账和保留要求的落实，
+并非“全部自动化完成，只剩人工验收”。

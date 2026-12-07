@@ -1,0 +1,50 @@
+{
+  "kind": "complete-read-only-m13-candidate-attribution",
+  "aib_source_commit": "6738dc8f6c9362f9f610d75fb0f6f3d122fdff9f",
+  "candidate_version": "0.1.1.dev13+qualification.cc42b7a",
+  "wheel": "D:\\AIGC\\m13-1202\\private-cc42b7a-v1\\wheels\\ai_base_runtime-0.1.1.dev13+qualification.cc42b7a-py3-none-any.whl",
+  "wheel_sha256": "ea372942b14475c8fe874cc2520c7719b027724136df646856a4ec0eb63f0fbf",
+  "package_files": 178,
+  "wheel_and_private_install_match_manifest": true,
+  "extra_or_missing_package_files": [],
+  "runtime_source_git_diff_from_cc42b7a": [],
+  "wheel_vs_source_byte_differences": [
+    {
+      "path": "ai_base_runtime/testkit/host_support/_resource_observer.py",
+      "wheel_sha256": "7fa226b5b733ecb2394831f2e7ca247720f1defe260a444125fb899152056129",
+      "source_sha256": "8a1f69a112cc8c749a87b84ad8325ddc70a9950fb1036b87a0fc4ca081673d6c",
+      "wheel_crlf": 304,
+      "source_crlf": 0,
+      "line_ending_normalized_equal": true
+    },
+    {
+      "path": "ai_base_runtime/testkit/host_support/_windows_handle_api.py",
+      "wheel_sha256": "603da0304234413192162ca9beb83270c2799e2cdb410f95eb3cde4d411c5448",
+      "source_sha256": "a1ac8dfe618782f6c68b5656d0168f7e4cc38e8d10a68fe37261e0882f5936a9",
+      "wheel_crlf": 180,
+      "source_crlf": 0,
+      "line_ending_normalized_equal": true
+    },
+    {
+      "path": "ai_base_runtime/testkit/host_support/_windows_handle_windows.py",
+      "wheel_sha256": "c63506f4c3b6d767d4b5f54fb9c64f3e772a6c2c6cc0989cca7326bb19cba1ed",
+      "source_sha256": "4cb88482da7b5e6ca05c55f96fae89a71151d1f714a503391fabb0f4b7779cd1",
+      "wheel_crlf": 132,
+      "source_crlf": 0,
+      "line_ending_normalized_equal": true
+    },
+    {
+      "path": "ai_base_runtime/testkit/host_support/_windows_handles.py",
+      "wheel_sha256": "e942ab5c33bb8fb73ea42863c525eaf8624f32666082b4320792b6e875d75bc9",
+      "source_sha256": "863823898393692794abb4e7a37f8cd28d73d64abe178cda7253507ce4bf61aa",
+      "wheel_crlf": 336,
+      "source_crlf": 0,
+      "line_ending_normalized_equal": true
+    }
+  ],
+  "conclusion": "All four differences are CRLF vs LF only. No normalized source change; exact bytes remain different. Original immutable identity is retained, not rewritten.",
+  "candidate_executed": false,
+  "promoted": false,
+  "real_state_migrated": false,
+  "qualification_boundary": "Artifact attribution only; existing private qualification limits remain. This is not new host/consumer qualification."
+}

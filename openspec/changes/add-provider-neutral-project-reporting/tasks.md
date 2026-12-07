@@ -7,19 +7,19 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: OWNER_PAUSED for execution handoff. New RA43 supplementary real-Git proof
-and3 unchanged mounted regressions passed; original test-class AST unchanged.
-All five packets settled; four diagnostic failures remain preserved, not passes.
-Next: successor resumes only on owner instruction; address RA67/RA68 joined/restart
-gaps and independent review, then qualify a deliberately selected M13 candidate.
-FC1 and acceptance-gap review have no independent result: model endpoint400.
+Now: FC1 static delta review accepted; RA67 joined AI/human/reference/day/week
+and RA68 two-process recovery independently rerun and passed with synthetic SPIs.
+M13 differences fully attributed to four CRLF/LF files, not behavioral changes.
+Next: Validation Engineer completes static FC3 assertion/evidence reconciliation
+for all72 RA and39 parent rows; select only the resulting concrete missing proof.
 Blockers: shared-desktop L2 execution, live providers/models, real-state migration,
 broader human acceptance and publication retain their separate authorization gates.
 Assumptions: retain admitted dev12/de8c007 for Dashboard; do not silently promote
 HEAD or remove parent requirements to manufacture closure. No ordinary-serve rerun.
-Budget: prior evidence milestones and supplementary300s/5s packets ended;
-no active run or automatic continuation. Do not retry failed directories.
-Files: tasks.md, consumer matrix, coverage index, joined43 receipt and assist test.
+Budget: two supplements complete; static FC3 reassessment before another run.
+Retain300s/5s native packet envelopes and never reuse failed output directories.
+Files: tasks.md, consumer matrix, coverage index, review/workflow/M13 receipts,
+assist browser test and two new daily restart test/helper files.
 Authority: this remains the sole execution ledger; matrices record facts, not plans.
 
 ## Current Owner Decisions
@@ -92,6 +92,10 @@ Authority: this remains the sole execution ledger; matrices record facts, not pl
   agent to continue execution. No new native/product work after this request.
   Evidence bookkeeping and a verified local handoff commit are the remaining actions;
   no push, promotion, real-data action or whole-topic closure.
+- Owner resume (2026-12-07T19:01:17+08:00): resume remaining execution toward
+  whole-topic closure after subagent connectivity recovered. Ordinary safe
+  implementation proceeds; independent/human, live/data and publication gates
+  are not waived by this instruction.
 
 ## Fast Convergence Milestones
 
@@ -100,14 +104,16 @@ The failed platform fixture experiment remains rolled back and is not resumed.
 Existing unaffected evidence may be carried only with explicit source/dependency
 binding. Historical test counts are not added to current candidate totals.
 
-- [ ] FC1 - Incremental review of c9cbdcc against f252308, with current evidence
+- [x] FC1 - Incremental review of c9cbdcc against f252308, with current evidence
   hashes and a disposition for each of the nine remaining L2 functions. Keep
   NOT_RUN for native L2; do not change production stop paths to clear a metric.
   Verify: read-only delta review, exact selector/hash reconciliation and retained
   seven-case receipt check. Exit: no unresolved delta blocker; gaps remain explicit.
-  Current: coordinator checks preserve11 original test bodies, confirm platform
-  rollback and all9 L2 dispositions. Independent reviewer invocation failed with
-  model-endpoint400; no review result or self-signoff is inferred.
+  Result: independent Architect Planner Reviewer after endpoint recovery accepted
+  the bounded delta with no blocking code findings. Static review verified11
+  original function ASTs,13 family hashes,9 L2 dispositions and the retained7-case
+  receipt. It did not rerun tests and is not cross-vendor/full-family acceptance.
+  The prior failed invocations remain failures, not reviews.
 - [x] FC2 - Consumer/capability/artifact matrix for Dashboard, runtime HEAD,
   Sample/RCA AppPackages and legacy SoC/Query profiles. Distinguish declared,
   installed and qualified identities; record SoC stub/trust limitations.
@@ -190,6 +196,19 @@ binding. Historical test counts are not added to current candidate totals.
   owned emergency cleanup; no product defect is inferred from these failures.
   v3 stdout decoding also failed on a non-UTF8 error page; original bytes remain,
   and later packets explicitly use UTF8 output without changing test assertions.
+  Resumed supplements: RA67 joined reference/day/week case passed once; RA68
+  two-process/cross-midnight recovery passed after one wrapper-only correction.
+  The original RA68 packet's test passed but its all-files stability check failed
+  on three coordinator documents; preserved as failed, not normal qualification.
+  No executing source/test changed between attempts. Independent Validation
+  Engineer then reviewed and reran exactly RA67+RA68 in one stable packet:
+  2 passed,185.12s pytest/188.49s Job, normal complete-empty, no emergency cleanup,
+  2512 inputs stable. [Independent receipt](evidence/fast-convergence-independent-workflow-proof.json).
+  RA67 preparation uses service API; AI/source/reference are synthetic. RA68 is
+  controlled exit after unknown submit, not power-loss/torn-write or live runtime.
+  The reviewer found no blocking defect in these supplements but explicitly kept
+  parent verdict NEEDS_FIX for remaining acceptance/retained-contract gaps.
+  Follow-up source assessment maps all72/39 rows without launching another suite.
 - [ ] FC4 - Select the release/acceptance packet from FC1-FC3 facts. Complete
   authorized safe implementation and consumer checks for retained contracts;
   stop only at a concrete live/data/human or newly required contract decision.
@@ -206,6 +225,11 @@ binding. Historical test counts are not added to current candidate totals.
   Complete difference attribution remains open; no private candidate was executed,
   installed, promoted or modified. Do not equate version or source ancestor with
   identical testkit behavior, and do not reactivate the old bounded qualification.
+  Complete attribution now supersedes that provisional uncertainty: all178 wheel
+  and private installed files match the original manifest; only4 source files
+  differ byCRLF/LF, with normalized content equal and no runtime-source Git delta
+  fromcc42b7a to6738dc8. [Attribution](evidence/fast-convergence-m13-attribution.json).
+  This is source/artifact analysis only, not candidate activation or qualification.
 
 FC1-FC3 evidence changes use strict OpenSpec validation, size and whitespace gates.
 Behavior changes additionally use their focused tests and module/Django gates.

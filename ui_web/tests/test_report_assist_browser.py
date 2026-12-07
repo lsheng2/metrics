@@ -9,13 +9,18 @@ from django.test import override_settings
 from project_management.app.api import reports as report_api
 from project_management.app.domain.report_authoring_fragments import plain_text_fragment, rich_text_fragment_plain_text
 from project_management.services.report_assist_receipts import ReportAssistReceiptVerifier
+from project_management.services.report_completion import ReportCompletionService
+from project_management.services.report_reference_receipts import ReferenceReceiptVerifier
+from project_management.storage.report_reference_admission import CompletionAdmissionStore
 from project_management.tests.history_persistence_fixtures import (
     git_head, history_fixture, prepare_daily, publication_file_bytes, ref_for,
 )
 from project_management.tests.report_draft_fixtures import draft_command
 from project_management.tests.test_report_assist_service import make_assist_environment
 from ui_web.tests.project_fixtures import ProjectRouteTestSupport
-from ui_web.tests.report_authoring_browser_support import fetch_local_route_response, fulfill_route_response
+from ui_web.tests.report_authoring_browser_support import (
+    BrowserReferenceReader, fetch_local_route_response, fulfill_route_response,
+)
 from ui_web.tests.report_history_ui_support import ReportHistoryUiBrowserSupport
 from ui_web.tests.test_report_template_browser import project_page
 from ui_web.views.report_assists import ReportAssistView
@@ -37,6 +42,126 @@ class TestReportAssistContinuityBrowser(ReportHistoryUiBrowserSupport):
         self.recovery = report_api.ReportRecoveryService(self.service)
         self._patch_report_facades()
         self._patch_b2_facades()
+
+    def test_shouldCarryEditedAiReferenceThroughNextDayAndNewWeek(self):
+        fixture = self.fixture
+        evidence = Path('.tmp/dashboard-assist-20261106') / f'browser-{uuid4()}'
+        evidence.mkdir(parents=True)
+        reader = BrowserReferenceReader()
+        verifier = ReferenceReceiptVerifier('synthetic-joined-week-reference')
+        self.service.reference_verifier = verifier
+        self.completion = ReportCompletionService(
+            self.service, self.source, reader, verifier,
+            CompletionAdmissionStore(self.archive.config.root),
+        )
+        self.enterContext(patch.multiple(
+            fixture.archive, create=True, actor=self.actor, project=self.project, stage=self.stage,
+        ))
+
+        def prepare(index, day, baseline):
+            daily = prepare_daily(fixture, index, day, baseline)
+            return self.service.create_authored(
+                self.actor, self.project.id, self.stage.id,
+                command_id=daily.command_id, selection=daily.selection,
+                template=fixture.template_selection, preparation_id=daily.preparation_id,
+            )
+
+        def finalize(page):
+            page.locator('[data-report-finalize-confirm]').check()
+            with page.expect_response(lambda response: response.url.endswith('/finalize/')
+                                      and response.request.method == 'POST') as response:
+                page.locator('[data-report-finalize-button]').click(no_wait_after=True)
+            self.assertEqual(302, response.value.status, response.value.headers)
+            page.wait_for_url('**/publications/*/')
+            return self.service.get_publication(
+                self.actor, self.project.id, self.stage.id, page.url.rstrip('/').rsplit('/', 1)[-1],
+            )
+
+        draft = prepare(1, '2026-11-02', None)
+        env = make_assist_environment(Path(self.temporary.name), draft_service=self.service, draft=draft)
+        self.service.assist_verifier = ReportAssistReceiptVerifier(env.service.contract)
+        note_id = draft.authoring_context['current_observations'][0]['note_id']
+        key = draft.snapshot.rows[0].identity.display_key
+        href = 'https://tracker.example.test/jira/browse/' + key
+        human_text = 'Human correction: validation pending. Follow '
+        with patch.object(ReportAssistView, 'service_factory', staticmethod(lambda: env.service)):
+            with project_page(self.editor_url(draft.draft_id)) as page:
+                region = TestReportAssistBrowser.daily_region(self, page, note_id)
+                TestReportAssistBrowser.generate_candidate(self, page, region)
+                page.locator('[data-report-assist-apply]').click()
+                self.assertIn('Review the validation result.', region.inner_text())
+                editor = region.locator('.ProseMirror')
+                editor.fill(human_text)
+                editor.press('Control+End')
+                with page.expect_response('**/completions/') as response:
+                    page.keyboard.type('#' + key)
+                self.assertEqual(200, response.value.status, response.value.text())
+                page.locator('.report-completion-option').nth(2).wait_for()
+                editor.press('ArrowDown')
+                editor.press('ArrowDown')
+                editor.press('Enter')
+                region.locator(f'a[href="{href}"]').wait_for()
+                editor.press('Control+A')
+                page.locator('[data-report-command="foreground"][data-color="#aa0000"]').click()
+                with page.expect_response('**/save/') as saved_response:
+                    page.locator('[data-report-save-button]').click()
+                self.assertEqual(200, saved_response.value.status, saved_response.value.text())
+                page.wait_for_function("document.querySelector('[data-report-editor]')?.dataset.revision === '2'")
+                page.reload(wait_until='domcontentloaded')
+                region = TestReportAssistBrowser.daily_region(self, page, note_id)
+                self.assertIn(human_text, region.inner_text())
+                self.assertNotIn('Review the validation result.', region.inner_text())
+                self.assertEqual('rgb(170, 0, 0)', region.locator(f'a[href="{href}"] [style*="color"]').first.evaluate(
+                    '(node) => getComputedStyle(node).color',
+                ))
+                page.screenshot(path=str(evidence / 'monday-saved.png'), full_page=True)
+                publication = first_publication = finalize(page)
+
+        saved = self.service.get(self.actor, self.project.id, self.stage.id, draft.draft_id)
+        original_note = next(note for note in saved.authoring_context['notes'] if note['note_id'] == note_id)
+        links = [node for block in original_note['body_fragment']['blocks']
+                 for node in block['content'] if node['type'] == 'link']
+        self.assertEqual(1, len(links))
+        self.assertTrue(links[0]['reference_id'])
+        self.assertEqual(href, links[0]['href'])
+        self.assertEqual('#aa0000', links[0]['content'][0]['foreground'])
+        original_files = publication_file_bytes(fixture, first_publication)
+        records = []
+        for index, day in ((2, '2026-11-03'), (3, '2026-11-09')):
+            fixture.source_reader.source_commit = git_head(fixture.archive_root, self.project.id, self.stage.id)
+            following = prepare(index, day, ref_for(publication))
+            retained = next(note for note in following.authoring_context['notes'] if note['note_id'] == note_id)
+            self.assertEqual(original_note, retained)
+            if day == '2026-11-09':
+                self.assertIn(note_id, following.authoring_context['weekly_seed']['note_refs'])
+                self.assertEqual('2026-11-02', retained['meeting']['local_date'])
+            with project_page(self.editor_url(following.draft_id)) as page:
+                matrix = page.locator('[data-continuity-matrix]')
+                self.assertIn(human_text, matrix.inner_text())
+                self.assertNotIn('Review the validation result.', matrix.inner_text())
+                self.assertEqual('rgb(170, 0, 0)', matrix.locator(f'a[href="{href}"] [style*="color"]').first.evaluate(
+                    '(node) => getComputedStyle(node).color',
+                ))
+                page.screenshot(path=str(evidence / f'{day}-inherited.png'), full_page=True)
+                publication = finalize(page)
+            records.append({'date': day, 'draft_id': following.draft_id,
+                            'publication_id': publication.manifest.publication_id,
+                            'note_hash': retained['body_hash']})
+        self.assertEqual(original_files, publication_file_bytes(fixture, first_publication))
+        current_publication_root = (
+            fixture.archive_root / 'projects' / self.project.id / 'stages' / self.stage.id
+            / 'archive' / 'report_publications' / first_publication.manifest.publication_id
+        )
+        self.assertEqual(original_files, {name: (current_publication_root / name).read_bytes() for name in original_files})
+        self.assertEqual(1, len(reader.calls))
+        self.assertEqual(1, len([item for item in env.requests if item[0] == 'start']))
+        (evidence / 'result.json').write_text(json.dumps({
+            'mode': 'synthetic-task-and-reference-spi-real-git',
+            'note_hash': original_note['body_hash'], 'reference_id': links[0]['reference_id'],
+            'inherited': records, 'task_starts': 1, 'reference_lookups': 1,
+            'original_publication_unchanged_at_head': True,
+            'preparation_boundary': 'service API; editing/reopen/finalize are mounted browser actions',
+        }, indent=2), encoding='utf-8')
 
     def test_shouldRetainHumanReplacementOfAiAcrossThreeDaysWithRealGit(self):
         fixture = self.fixture

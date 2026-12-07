@@ -1,0 +1,49 @@
+{
+  "kind": "joined-ai-human-reference-day-week-supplement",
+  "root": "D:\\AIGC\\m13-1207\\fast-f637bd2-joined67",
+  "source_base": "f637bd2815666ee11f6fec614b8e26a120b45e07",
+  "source_binding": "inputs.json plus source.diff; supplementary test added, no product changes",
+  "selector": "ui_web\\tests\\test_report_assist_browser.py::TestReportAssistContinuityBrowser::test_shouldCarryEditedAiReferenceThroughNextDayAndNewWeek",
+  "passed": 1,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "pytest_seconds": 89.36,
+  "job_seconds": 92.43572710000444,
+  "normal_complete_empty": true,
+  "emergency_cleanup": null,
+  "runtime_lane": "released-dev12 / CPython3.13.7",
+  "source_files_bound": 1345,
+  "artifacts": {
+    "inputs.json": "af3322370057edfa90ae252f6f525addd26f26e2070c4b06fa640516b75b397f",
+    "source.diff": "5038917aef8d3de0edfc2a0724f5117045c4d88f4f0725aa0201482595393861",
+    "executed-runner.py": "55226d2244327ed66859ed3e7be74e9fa2a17ce2c7f5a96cd5f76ec73213d219",
+    "job.json": "d26e6de0a923fcb19bab59606878959ae942a6934e8693e36744ff37201229ec",
+    "post-run.json": "40eacf5e4abaff8f8dcee07e21d9f3853265d6c47a585b53929c9165edeeda4f",
+    "stdout.txt": "a3f8e05155dc6ecf0fb4161cb2fc2b663bc60fe1c0aaed7fa19f811e8cd7eff4",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "junit.xml": "b09456f883b15f52f3c9452019514c05e61036b7e5a6cdaf6dca6e3a1d3bde55"
+  },
+  "ui_artifacts": {
+    ".tmp\\dashboard-assist-20261106\\browser-5b2d8bdf-921b-4bc9-8e8b-acd02dbcd69b\\2026-11-03-inherited.png": "231dcebc5c2a20e23f0f46e85030f728cf7fbf8da55671c1b06c862862457b36",
+    ".tmp\\dashboard-assist-20261106\\browser-5b2d8bdf-921b-4bc9-8e8b-acd02dbcd69b\\2026-11-09-inherited.png": "ff919c2c90e5761e4ba3bfdc0bc6834a9892f8474632600b628071811cadfd36",
+    ".tmp\\dashboard-assist-20261106\\browser-5b2d8bdf-921b-4bc9-8e8b-acd02dbcd69b\\monday-saved.png": "1ca3f3d57329d8647cbb99d57c1757d2676bd2ead7d2604dc05f496fd18914c1",
+    ".tmp\\dashboard-assist-20261106\\browser-5b2d8bdf-921b-4bc9-8e8b-acd02dbcd69b\\result.json": "5961d8ba02c2acbc84c333838bd085568d3e42194d7cbf9f7e4b62b978bcb117"
+  },
+  "established": [
+    "One synthetic AI candidate is applied in the mounted editor, replaced by human text with a signed # reference and red paint",
+    "Browser Save/reopen preserves canonical text/link/color; browser Finalize creates real-Git publication",
+    "Next-day and next-week editors show the exact prior human note/reference without resurrecting AI text",
+    "All three dates finalize through browser; prior note retains original date/hash and weekly seed reference",
+    "Original publication bytes match both historical commit and current archive worktree",
+    "One task start and one reference lookup across the whole chain"
+  ],
+  "boundary": "Date/draft preparation uses service API; editing/reopen/finalize use browser. Task, source and reference SPIs are synthetic. Not full provider/runtime/live week qualification.",
+  "not_claimed": [
+    "RA68 process restart",
+    "live model/provider",
+    "parent acceptance",
+    "M13 promotion"
+  ],
+  "harness_label_correction": "The reused wrapper's final print mentions three-day plus regressions; exact argv/JUnit contains only this one RA67 node and is the authoritative count."
+}
