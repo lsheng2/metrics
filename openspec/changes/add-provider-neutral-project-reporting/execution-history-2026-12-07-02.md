@@ -61,3 +61,19 @@ both binary catalog versions were separately scanned. No G2 authorization is imp
 - [ ] VERIFY.REVIEW - One read-only final-candidate review; then refresh the verified bundle.
 - [ ] VERIFY.PUBLICATION - Reproducibly scan all new commit content `419d377..candidate`
   for credentials using redacted local tooling; never expose findings' secret values.
+
+## Completed G2 Publication And Retention
+
+The owner approved G2 at 2026-12-07T13:38:01.157+08:00. The exact candidate
+`5176548c168b644ad4d24d712d626f24b5a040e8` and archive tag were published;
+clean main was fast-forwarded and the remote SHA was verified at 13:42:24 +08:00.
+Retention verified 6,136 physical files, including 150 XML reports and the
+session completion helper. Original files and historical failures remain intact.
+Handoff and conditional removal are still current tasks, not inferred from publication.
+
+- [ ] G2.REQUEST - Present final candidate, lane results, F1 receipt, credential scan
+  and remaining limitations. Recheck main; any advancement requires owner direction.
+- [ ] MERGE.PUBLISH - After G2, push branch and archive tag, fast-forward main, push main
+  and verify remote SHAs. No rebase, squash, reset, cherry-pick or amended commits.
+- [ ] MERGE.RETAIN - Preserve referenced worktree and session artifacts, including
+  JUnit, helpers and original receipts. Git bundles do not contain session files.

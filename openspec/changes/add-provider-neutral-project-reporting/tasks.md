@@ -7,15 +7,15 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: G1 commit `1056548` approved by owner at 2026-12-07 10:27:55.550 +08:00.
-Implementation clock started at 10:28:23 +08:00; hard deadline is 13:28:23 +08:00.
-The 2026-12-07 D1-D6 directive was received at 09:18:53.475 +08:00 and is the current owner decision.
-Next: request G2 for the final evidence-only candidate; steps 3-4 validation,
-final review, complete redacted scans and the refreshed bundle have completed.
-Current code `de850bc` has 1,045 unique Python passes, 21 Node passes and a fresh
-ordinary dev12 F1 pass. Final read-only review found no blocker; failed runs remain preserved.
-Blockers: No push, main merge or worktree/branch deletion is authorized before G2.
-Both entry-boundary and real ordinary startup/StopFile evidence now pass; G2 is still pending.
+Now: Owner approved G2 at 2026-12-07T13:38:01.157+08:00 for candidate `5176548`.
+Main was fast-forwarded from `419d377`; origin main and integration branch were
+verified at `5176548`, and the owner archive tag was published.
+RETAIN copied and SHA256-verified 6,136 files outside the removable worktree.
+Next: transfer coordination to the responsive main-side session, then remove only
+the authorized integration worktree and branch after the old coordinator stops.
+Blockers: no technical publication blocker; removal still requires actual handoff.
+Manual product acceptance, L2 and parked parent work remain separate.
+Evidence: `evidence/convergence-g2-publication-2026-12-07.json`.
 
 ## Current Owner Decisions
 
@@ -36,6 +36,11 @@ Both entry-boundary and real ordinary startup/StopFile evidence now pass; G2 is 
 - Two gates: G1 approves implementation and its finite time cap; G2 approves publication/integration.
   System changes, real provider/model/data actions, shared environments and other worktrees
   still require their separately stated authorization.
+- G2: approved 2026-12-07T13:38:01.157+08:00 (`5176548`), owner "Approved".
+  Scope includes publication, fast-forward main, retention, main-side transfer and
+  conditional removal of this integration worktree/branch, not manual acceptance.
+  Steps 3-4 ended at 13:25:45 +08:00 before their 13:28:23 deadline;
+  the G2 approval wait and publication are outside that completed time box.
 
 ## G1: One Contract And Execution Package
 
@@ -47,12 +52,6 @@ The 10,800-second ceiling includes implementation, diagnosis, validation and evi
 
 ## G2: Publication, Integration And Safe Removal
 
-- [ ] G2.REQUEST - Present final candidate, lane results, F1 receipt, credential scan
-  and remaining limitations. Recheck main; any advancement requires owner direction.
-- [ ] MERGE.PUBLISH - After G2, push branch and archive tag, fast-forward main, push main
-  and verify remote SHAs. No rebase, squash, reset, cherry-pick or amended commits.
-- [ ] MERGE.RETAIN - Preserve referenced worktree and session artifacts, including
-  JUnit, helpers and original receipts. Git bundles do not contain session files.
 - [ ] MERGE.HANDOFF - Confirm a responsive main-side session and no required consumer
   still depends on this worktree. Do not delete underneath the active coordinator.
 - [ ] MERGE.CLEAN - Only after explicit authorization, retention and handoff, remove
