@@ -7,19 +7,19 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: ad9eab6 records the route/matrix/72-entry inventory and20 focused passes;
-20f7fec preserves the first mounted setup failure. The fresh outside-checkout
-packet passed the unchanged two-day workflow in145.73s with normal empty Job.
-Next: FC3 remaining AI-assisted/cross-week requirement-to-node reconciliation,
-then select only the missing joined proof; FC1 independent delta signoff remains
-unavailable because the reviewer endpoint rejected its model.
+Now: two further unchanged packets passed:3 mounted AI-assist cases and1 real-Git
+three-day/next-week case. Both Jobs exited normally with stable inputs; their
+separate results do not close joined RA43/RA67 or restart RA68.
+Next: reconcile the actual joined/restart driver and M13 candidate prerequisites,
+without running its L2 launcher or reactivating a historic private qualification.
+FC1 and the distinct acceptance-gap review have no independent result: model endpoint400.
 Blockers: shared-desktop L2 execution, live providers/models, real-state migration,
 broader human acceptance and publication retain their separate authorization gates.
 Assumptions: retain admitted dev12/de8c007 for Dashboard; do not silently promote
 HEAD or remove parent requirements to manufacture closure. No ordinary-serve rerun.
 Budget: three bounded evidence milestones before the FC4 release/acceptance gate;
 no repeated fixture experiments, historical H4 investigation or blanket test sweep.
-Files: tasks.md, consumer matrix, coverage index and the successful mounted receipt.
+Files: tasks.md, consumer matrix, coverage index and assist/next-week receipt.
 Authority: this remains the sole execution ledger; matrices record facts, not plans.
 
 ## Current Owner Decisions
@@ -71,6 +71,12 @@ Authority: this remains the sole execution ledger; matrices record facts, not pl
   all-consumers-on-HEAD, public-export reduction and another process architecture
   are not closure prerequisites. Approval changes execution order, not frozen
   acceptance tests, real-data authority or the parent product scope.
+- Continued execution (owner, 2026-12-07T18:05): proceed with remaining safe work
+  rather than stopping at a progress report. The next evidence milestone has two
+  sequential packets: three existing mounted AI-assist nodes and one existing
+  real-Git next-week node. Each has a 300-second total bound and five-second
+  failure cleanup, no input changes during execution, and no L2/live dispatch.
+  This authorizes neither a substitute human signoff nor a real-data migration.
 
 ## Fast Convergence Milestones
 
@@ -134,6 +140,28 @@ binding. Historical test counts are not added to current candidate totals.
   [two-day proof](evidence/fast-convergence-two-day-proof.json).
   This establishes actual manual edit/save/reopen/finalize and next-day editable
   reference inheritance, not AI-to-new-week/three-day/restart or all RA acceptance.
+  Next mounted selectors, all in `TestReportAssistBrowser`:
+  `test_shouldApplyDailyCandidateThenSaveItsProvenanceThroughMountedEditor`,
+  `test_shouldRejectCandidateAfterPaintOnlyChange`, and
+  `test_shouldKeepManualEditingAvailableWhenAiIsUnavailableInChinese`.
+  Fixtures exercise real mounted editors/services with a fake task SPI and fake
+  archive Git SPI; they do not prove embedded runtime/model execution.
+  Next persistence selector: `test_report_history_persistence_chain.py::`
+  `test_should_preserve_three_day_and_nextweek_semantics_and_original_six_files`.
+  This uses real temporary Git/ORM and a synthetic source, with retained Popen
+  cleanup. It proves service-layer continuity, not mounted full-week or restart.
+  Both are process-control L1; same released interpreter, no-dotenv repository
+  runner and owned Job as the successful two-day packet. No new product behavior
+  or current reader-document change is introduced by this evidence-only wave.
+  Result: mounted3 passed in22.93s pytest/26.09s Job; next-week1 passed in54.12s
+  pytest/56.62s Job. Each root exit0, normal complete-empty, no emergency cleanup;
+  1345 source bindings stable per packet. See
+  [receipt](evidence/fast-convergence-assist-nextweek-proof.json).
+  A distinct read-only Validation Engineer review of remaining acceptance gaps
+  failed at the same model endpoint; no review result and no further blind retry.
+  Source inspection: the week driver calls `project_full_stack.restart_app` and
+  `stop`; its ServiceLifecycleEngine defaults remain L2 on Windows. Do not execute
+  it merely because browser fixtures passed or an outer Job is present.
 - [ ] FC4 - Select the release/acceptance packet from FC1-FC3 facts. Complete
   authorized safe implementation and consumer checks for retained contracts;
   stop only at a concrete live/data/human or newly required contract decision.

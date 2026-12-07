@@ -1,0 +1,91 @@
+{
+  "kind": "bounded-mounted-assist-and-real-git-continuity-proof",
+  "status": "PASS_WITH_SCOPED_EVIDENCE_NOT_JOINED_ACCEPTANCE",
+  "source_commit": "8cba3b13347dc498d965babb02c40942eb3c6781",
+  "runtime_lane": "released-dev12 / CPython3.13.7",
+  "process_control_class": "L1",
+  "operation_seconds_per_packet": 300,
+  "failure_cleanup_seconds_per_packet": 5,
+  "source_files_bound_per_packet": 1345,
+  "packets": [
+    {
+      "root": "D:\\AIGC\\m13-1207\\fast-8cba3b1-assist",
+      "selectors": [
+        "ui_web/tests/test_report_assist_browser.py::TestReportAssistBrowser::test_shouldApplyDailyCandidateThenSaveItsProvenanceThroughMountedEditor",
+        "ui_web/tests/test_report_assist_browser.py::TestReportAssistBrowser::test_shouldRejectCandidateAfterPaintOnlyChange",
+        "ui_web/tests/test_report_assist_browser.py::TestReportAssistBrowser::test_shouldKeepManualEditingAvailableWhenAiIsUnavailableInChinese"
+      ],
+      "cases": {"passed": 3, "failed": 0, "errors": 0, "skipped": 0},
+      "pytest_seconds": 22.93,
+      "job_seconds": 26.08916709999903,
+      "normal_complete_empty": true,
+      "root_exit": 0,
+      "emergency_cleanup": null,
+      "inputs_and_chrome_stable": true,
+      "artifacts": {
+        "inputs.json": "5986b8da2a81af8cf7dc62fe528eb58394f6057137ecb8ea129c5ea1aee6029c",
+        "job.json": "4ff894119914fe63e9e0f9daa35489af2f7512cb6b0b9b72f0746ecb5e06e10c",
+        "post-run.json": "0d62580e5333d4756105546f5ce5821095836e418cd6fb72a619c06c17b2ddbe",
+        "stdout.txt": "07f9d98ebf93a602829d0362f9ae2ab5ca9d0907c53ce95300e7946dcc51f5fc",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "junit.xml": "96fd7112c0548b4fc82d978f7529d4f00a1792c9864f269cf3a8887cb8d45922"
+      },
+      "established": [
+        "Mounted Generate/Apply leaves persistence unchanged until Save; Save retains server-verified AI provenance with exactly one fake task start",
+        "Paint-only target mutation disables Apply and retains a dirty human edit without saving or inserting the stale candidate",
+        "Chinese AI-unavailable state keeps manual editing and Save usable with no task SPI calls"
+      ],
+      "boundary": "Real browser/editor/services; fake task SPI and fake archive Git SPI. Four hashed UI/response artifacts in post-run.json."
+    },
+    {
+      "root": "D:\\AIGC\\m13-1207\\fast-8cba3b1-nextweek",
+      "selectors": [
+        "project_management/tests/test_report_history_persistence_chain.py::test_should_preserve_three_day_and_nextweek_semantics_and_original_six_files"
+      ],
+      "cases": {"passed": 1, "failed": 0, "errors": 0, "skipped": 0},
+      "pytest_seconds": 54.12,
+      "job_seconds": 56.618204099999275,
+      "normal_complete_empty": true,
+      "root_exit": 0,
+      "emergency_cleanup": null,
+      "inputs_stable": true,
+      "artifacts": {
+        "inputs.json": "686cbd93cc859bde5efd41c06b1999f3f976a0abc7b426aa6b96027b7ed61b67",
+        "job.json": "0cc510a9d0cb45577532c519482af19a007e1814f7ed62ccf220c891f736f4a7",
+        "post-run.json": "8b57e120dcc2296f0c55d36fc28b5f04b1ac9564d15e6b46373b07f24a9a511c",
+        "stdout.txt": "e21e532348236b62f6f9910f1fd83aac1a96b402610ae42d2f082e1171e58105",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "junit.xml": "353071364b0865fc6288401cdf607ac0a45ab9ea4b1e20a05e9f1e006ad3e465"
+      },
+      "established": [
+        "Day-three rendering retains day-one/day-two human notes and their original meeting prefixes",
+        "Next-week seed retains unresolved action IDs and only the explicitly carry-forward persistent note",
+        "All six original day-one publication files remain byte-identical after subsequent publication"
+      ],
+      "boundary": "Real temporary Git/ORM and production continuity services; synthetic source, no mounted browser or AI execution."
+    }
+  ],
+  "requirement_support_not_whole_case_acceptance": {
+    "RA29": "Mounted Chinese AI-unavailable manual Save",
+    "RA32": "Apply is dirty-only; Save persists provenance, not full concurrent-revision coverage",
+    "RA45": "Mounted paint-only stale-candidate refusal",
+    "RA43": "Human continuity proven separately; joined AI deletion-to-next-day lineage still unproven",
+    "RA51_RA54_RA55_RA63": "Selected service-level three-day/next-week continuity and immutable publication assertions, not all branches",
+    "RA67": "Separate AI and continuity proofs cannot be combined into one joined acceptance result",
+    "RA68": "No process-restart qualification in either packet"
+  },
+  "independent_validation_review": {
+    "scope": "Current RA evidence and remaining workflow gap, distinct from c9cbdcc lifecycle delta review",
+    "result": "UNAVAILABLE_NO_REVIEW",
+    "error": "400 model gpt-6-astra is not accessible via the /chat/completions endpoint",
+    "signoff": false
+  },
+  "not_claimed": [
+    "Whole RA01-RA72 or parent acceptance",
+    "Joined AI-to-new-week workflow or process restart",
+    "Live model/provider/HSD/Outlook",
+    "L2 launcher qualification",
+    "AIB HEAD/M13 consumption or migration",
+    "Independent or human signoff"
+  ]
+}

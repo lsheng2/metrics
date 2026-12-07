@@ -94,3 +94,12 @@ RA01-RA72已经逐项保留在[要求索引](evidence/authoring-current-coverage
 首轮因验证脚本将TEMP置于源码树内而被归档保护拒绝；
 [原失败](evidence/fast-convergence-two-day-failure.json)保留，修正仅为新packet的仓库外临时根。
 产品保护、原测试断言与300秒/5秒边界均未修改。
+
+[AI 编辑与跨周补证](evidence/fast-convergence-assist-nextweek-proof.json)分别通过：
+3项 mounted AI 候选/Save来源、仅颜色变更拒绝旧候选、中文AI不可用时手工保存；
+1项真实临时Git的三天/跨周继承及原六文件不变。两个Job正常排空，
+分别26.09秒、56.62秒，未强制清理，原测试与输入哈希未变。
+前者使用fake task/Git SPI，后者没有AI派发或浏览器；不能拼接成RA67全链路通过，
+也未证明RA43的AI删改跨日血缘或RA68的进程重启恢复。
+当前验收缺口的独立Validation Engineer审查同样遭遇模型端点400，未产生结论；
+与之前生命周期增量审查是不同范围，两项都不得由协调者自签。
