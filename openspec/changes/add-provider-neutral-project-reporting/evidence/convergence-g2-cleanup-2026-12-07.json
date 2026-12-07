@@ -1,0 +1,66 @@
+{
+  "kind": "authorized-main-side-handoff-and-exact-cleanup-receipt",
+  "date": "2026-12-07",
+  "approval": "C:\\Users\\lsheng2\\metrics-git-backup\\g2-5176548-approval.json",
+  "handoff_message": "msg_47d364e17001",
+  "main_worktree": "D:\\AIGC\\scrum_dashboard",
+  "main_and_live_origin_before_metadata_commit": "a26221b43798cf31eebe3213ad2d0167fb661b20",
+  "approved_candidate": "5176548c168b644ad4d24d712d626f24b5a040e8",
+  "preconditions": {
+    "main_and_target_clean": true,
+    "integration_is_ancestor_of_main": true,
+    "old_coordinator_agent_state": "done",
+    "old_coordinator_terminal_tui_idle": true,
+    "other_target_agent_states": ["done"],
+    "target_scoped_listeners": 0,
+    "consumer_evidence_limit": "Scoped Orca metadata; not proof of global process absence",
+    "retention_manifest_sha256": "4d83c332a1f631b20f8523acb565b982e2ddad680f9cae4fc33abe1e506916d8",
+    "retained_payload_files_verified": 6136,
+    "retained_payload_bytes_verified": 150722820,
+    "target_ignored_retained_files_verified": 596,
+    "target_explicit_regenerable_files": 20737,
+    "target_recorded_internal_aliases_verified": 44,
+    "unexpected_ignored_content": 0,
+    "external_target_links": 0,
+    "initial_inventory_check": "Stopped on a recorded alias; corrected to validate the manifest's separate alias inventory before any removal"
+  },
+  "retention": {
+    "root": "C:\\Users\\lsheng2\\metrics-git-backup\\retained-20261207-5176548",
+    "bundle": "C:\\Users\\lsheng2\\metrics-git-backup\\metrics-all-20261207T1353-a26221b.bundle",
+    "bundle_sha256": "fc6ed91948864bbcbc40336956e2ea65467fd3a4edf5ae37032bca4ff27702d3",
+    "git_bundle_verify": "complete history; okay",
+    "original_session_and_external_evidence_roots_preserved": true
+  },
+  "removal": {
+    "worktree_identity": "wt2:local:c651b573-cfe3-447f-9496-324cb4b844a4",
+    "worktree_path": "C:\\Users\\lsheng2\\orca\\workspaces\\scrum_dashboard\\f17-b2-integration",
+    "branch": "lsheng2/f17-b2-integration",
+    "command": "orca worktree rm --worktree identity:wt2:local:c651b573-cfe3-447f-9496-324cb4b844a4 --delete-branch --json",
+    "force_used": false,
+    "archive_hooks_run": false,
+    "orca_receipt": "C:\\Users\\lsheng2\\metrics-git-backup\\g2-main-cleanup-orca-20261207.json",
+    "orca_removed": true,
+    "path_absent": true,
+    "git_worktree_absent": true,
+    "orca_selector_absent": true,
+    "local_branch_absent": true,
+    "origin_branch_absent": true,
+    "origin_delete_expected_sha": "5176548c168b644ad4d24d712d626f24b5a040e8"
+  },
+  "preserved": {
+    "archive_tag": "archive/owner-core-cd2d14f",
+    "archive_tag_object": "a7a710dcdb31e5cc95f177e5ba00121362900012",
+    "archive_tag_target": "cd2d14f8155a3b81144f19f3c24cf13de45085dc",
+    "dev12_consumer_unblock_head": "7e4c151495fd5ac20b22379240725e3da6908188",
+    "scrum_dashboard_f17_head": "cb5f32c9c285d962dc9728a1a42c7de0639bd570",
+    "service_or_shared_runtime_operations": false,
+    "product_or_test_code_changes": false
+  },
+  "remaining": [
+    "Checkpoint2 actual user acceptance, including manual Ctrl+C",
+    "Separately authorized isolated L2 checks",
+    "H4 Git stall follow-up and requirement-driven ownership reconsideration",
+    "Parent reporting/F17/AIB work stays parked; no parent archive"
+  ],
+  "docs_impact": "none: repository cleanup and ownership metadata only; no product behavior or operator command changed"
+}

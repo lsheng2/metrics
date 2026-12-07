@@ -3,19 +3,19 @@
 This is the sole execution authority. Historical checkboxes are not current tasks.
 Prior records: [original history](execution-history.md) and the
 [verbatim pre-directive volume](execution-history-2026-12-07-01.md), plus
-[completed G1 preparation](execution-history-2026-12-07-02.md).
+[completed G1/G2 execution](execution-history-2026-12-07-02.md).
 
 ## Now / Next / Blockers
 
-Now: Owner approved G2 at 2026-12-07T13:38:01.157+08:00 for candidate `5176548`.
-Main was fast-forwarded from `419d377`; origin main and integration branch were
-verified at `5176548`, and the owner archive tag was published.
-RETAIN copied and SHA256-verified 6,136 files outside the removable worktree.
-Next: transfer coordination to the responsive main-side session, then remove only
-the authorized integration worktree and branch after the old coordinator stops.
-Blockers: no technical publication blocker; removal still requires actual handoff.
-Manual product acceptance, L2 and parked parent work remain separate.
-Evidence: `evidence/convergence-g2-publication-2026-12-07.json`.
+Now: G2 publication, retention, explicit main-side handoff and exact cleanup are complete.
+Main-side coordination accepted `msg_47d364e17001` after the old coordinator stopped.
+The integration worktree and its local/origin branch are absent; main and the archive
+tag remain intact. All 6,136 retained files were independently hash-verified.
+Next: owner-directed manual product acceptance, including Ctrl+C; separately scope
+an isolated L2 environment before executing deferred L2 checks.
+Blockers: Checkpoint2 remains open; L2 is not authorized on the shared desktop.
+No automatic restart of parked parent work or historical native qualification.
+Evidence: `evidence/convergence-g2-cleanup-2026-12-07.json`.
 
 ## Current Owner Decisions
 
@@ -41,21 +41,24 @@ Evidence: `evidence/convergence-g2-publication-2026-12-07.json`.
   conditional removal of this integration worktree/branch, not manual acceptance.
   Steps 3-4 ended at 13:25:45 +08:00 before their 13:28:23 deadline;
   the G2 approval wait and publication are outside that completed time box.
+- G2 cleanup: explicit main-side ownership transfer `msg_47d364e17001` accepted
+  2026-12-07. Verified idle/done coordinator, clean merged source, retained payloads
+  and scoped consumers before non-force Orca removal of the exact approved worktree.
+  Deleted only its merged local branch and exact-SHA-guarded origin branch.
+  No service, shared runtime, other worktree or manual acceptance was changed.
 
 ## G1: One Contract And Execution Package
 
 Checkpoint 1: approved 2026-12-07T10:27:55.550+08:00 (`1056548`), owner "approved".
 The 10,800-second ceiling includes implementation, diagnosis, validation and evidence work.
 
-## Implementation And Verification After G1
+## Completed G1/G2 Scope
 
-
-## G2: Publication, Integration And Safe Removal
-
-- [ ] MERGE.HANDOFF - Confirm a responsive main-side session and no required consumer
-  still depends on this worktree. Do not delete underneath the active coordinator.
-- [ ] MERGE.CLEAN - Only after explicit authorization, retention and handoff, remove
-  the exact integration worktree/branch and verify main remains intact.
+Implementation, selected validation, publication, retention, handoff and exact
+cleanup are recorded in [execution history](execution-history-2026-12-07-02.md).
+This does not close Checkpoint2 or the parent OpenSpec. Docs impact of this cleanup
+is none: only repository lifecycle metadata changed; current user/runtime guides
+already describe the approved ordinary serve behavior.
 
 ## Stop Rules And Reporting
 

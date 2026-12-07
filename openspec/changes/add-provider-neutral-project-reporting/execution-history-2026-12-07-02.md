@@ -77,3 +77,48 @@ Handoff and conditional removal are still current tasks, not inferred from publi
   and verify remote SHAs. No rebase, squash, reset, cherry-pick or amended commits.
 - [ ] MERGE.RETAIN - Preserve referenced worktree and session artifacts, including
   JUnit, helpers and original receipts. Git bundles do not contain session files.
+
+## Completed Main-Side Handoff And Exact Cleanup
+
+The following prior frontier and task text is preserved verbatim. It described the
+state before main-side ownership transfer, not the current pending work:
+
+Now: Owner approved G2 at 2026-12-07T13:38:01.157+08:00 for candidate `5176548`.
+Main was fast-forwarded from `419d377`; origin main and integration branch were
+verified at `5176548`, and the owner archive tag was published.
+RETAIN copied and SHA256-verified 6,136 files outside the removable worktree.
+Next: transfer coordination to the responsive main-side session, then remove only
+the authorized integration worktree and branch after the old coordinator stops.
+Blockers: no technical publication blocker; removal still requires actual handoff.
+Manual product acceptance, L2 and parked parent work remain separate.
+Evidence: `evidence/convergence-g2-publication-2026-12-07.json`.
+
+- [ ] MERGE.HANDOFF - Confirm a responsive main-side session and no required consumer
+  still depends on this worktree. Do not delete underneath the active coordinator.
+- [ ] MERGE.CLEAN - Only after explicit authorization, retention and handoff, remove
+  the exact integration worktree/branch and verify main remains intact.
+
+Main accepted explicit transfer `msg_47d364e17001` on 2026-12-07. The sender's
+agent state was done and its terminal satisfied `tui-idle`. The only other agent
+listed for the target worktree was also done; its scoped port list was empty.
+These are bounded consumer observations, not a global process-absence claim.
+
+The retained manifest and all 6,136 payloads (150,722,820 bytes), plus the latest
+complete Git bundle, were independently verified before removal. The first
+ignored-file check stopped on a recorded directory alias because that check
+handled only physical files. The corrected read-only check verified all 596
+retained ignored physical files, 20,737 explicitly regenerable files and 44
+recorded internal aliases; it found no new unretained content or external links.
+
+Non-force Orca removal deleted only the authorized integration worktree and its
+fully merged local branch. Origin branch deletion used an exact expected-SHA
+lease, not a rewritten history. Git/Orca inventories and filesystem/ref checks
+confirmed absence. Main/origin remained `a26221b` before this metadata update;
+the archive tag and both other worktrees remained unchanged. The retained root,
+original session directory and external historical artifacts were not removed.
+
+See `evidence/convergence-g2-cleanup-2026-12-07.json` for exact identities and
+receipts. No product tests were rerun for this metadata-only cleanup; previous
+candidate-bound results are historical evidence, not newly executed passes.
+H1 remains owner acceptance of unknown attribution; Checkpoint2, post-merge
+follow-ups and parked parent work retain their distinct status in `tasks.md`.
