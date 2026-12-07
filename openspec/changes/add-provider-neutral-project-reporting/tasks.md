@@ -7,15 +7,15 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: G2 publication, retention, explicit main-side handoff and exact cleanup are complete.
-Main-side coordination accepted `msg_47d364e17001` after the old coordinator stopped.
-The integration worktree and its local/origin branch are absent; main and the archive
-tag remain intact. All 6,136 retained files were independently hash-verified.
-Next: owner-directed manual product acceptance, including Ctrl+C; separately scope
-an isolated L2 environment before executing deferred L2 checks.
-Blockers: Checkpoint2 remains open; L2 is not authorized on the shared desktop.
-No automatic restart of parked parent work or historical native qualification.
-Evidence: `evidence/convergence-g2-cleanup-2026-12-07.json`.
+Now: Safe post-merge preparation is complete: all 125 test functions in 13 families
+are classified; selected L0 has 126 passes and owned L1 has 3 passes, no failures/skips.
+The released-dev12 manual packet has a separate migrated database and static assets;
+ordinary StopFile preflight passed. No service is running for the user yet.
+Next: follow [manual instructions](../../../docs/validation/ordinary-serve-manual-acceptance.zh.md)
+to launch the prepared instance, check the page and personally press Ctrl+C once.
+Blockers: Checkpoint2 requires the actual user; 11 native L2 functions remain deferred.
+No VM/CI/system changes, existing services, real data/provider calls or parent-work restart.
+Evidence: `evidence/postmerge-preparation-2026-12-07.json`.
 
 ## Current Owner Decisions
 
@@ -46,6 +46,15 @@ Evidence: `evidence/convergence-g2-cleanup-2026-12-07.json`.
   and scoped consumers before non-force Orca removal of the exact approved worktree.
   Deleted only its merged local branch and exact-SHA-guarded origin branch.
   No service, shared runtime, other worktree or manual acceptance was changed.
+- Post-merge preparation: owner requested plan adjustment and execution at
+  2026-12-07T14:09:44.820+08:00. Scope is exact safety classification, unchanged
+  safe tests and an isolated synthetic manual acceptance packet, not actual
+  human acceptance or permission to run real L2 on the shared desktop.
+- Preparation result: exact classification separated 111 L0, 3 L1 and 11 L2
+  functions. L1 used an original owned Job with a 90-second operation bound and
+  five-second failure cleanup; all jobs settled normally. No L2 or automated
+  Ctrl+C ran. The manual package tests ordinary foreground startup, not legacy
+  launcher recovery or whole-product acceptance.
 
 ## G1: One Contract And Execution Package
 
@@ -74,9 +83,12 @@ already describe the approved ordinary serve behavior.
 ## Post-Merge Ownership Follow-Ups
 
 - [ ] POST.L2 - Separately authorize an isolated environment or replace unsafe IO with
-  fakes; run deferred unchanged-code L2 tests there, never on the shared desktop.
+  fakes; run the 11 native functions in `postmerge-lifecycle-selection.json`
+  there, never on the shared desktop. Existing modeled proofs are not native coverage.
 - [ ] POST.GIT - Track the pre-existing Git stall independently (H4).
-- [ ] POST.HUMAN - Perform actual user acceptance, including manual Ctrl+C.
+- [ ] POST.HUMAN - Perform actual user acceptance, including manual Ctrl+C, using
+  `D:\AIGC\m13-1207\checkpoint2-0b4f3b8-v1`. Record the user's page/interaction
+  confirmation and technical reports separately; an automated check cannot sign it.
 - [ ] POST.CONTROL - Consider moving retained ControlSession scaffolding out of the product package.
 - [ ] POST.OWNER - Reconsider long-lived/multi-client ownership only for a demonstrated
   requirement; evaluate OS hosting and native peer identity before a custom wire protocol.

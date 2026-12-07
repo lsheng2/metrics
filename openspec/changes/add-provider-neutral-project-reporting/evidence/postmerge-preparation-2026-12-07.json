@@ -1,0 +1,78 @@
+{
+  "kind": "safe-postmerge-validation-and-manual-checkpoint-preparation",
+  "source_commit": "0b4f3b880128bbcaacd68d385850f9898f7d45df",
+  "owner_request_at": "2026-12-07T14:09:44.820+08:00",
+  "classification": {
+    "inventory": "../postmerge-lifecycle-selection.json",
+    "files": 13,
+    "test_functions": 125,
+    "L0_functions": 111,
+    "L1_functions": 3,
+    "L2_functions": 11,
+    "method": "Read every test body and local helper; AST comparison proved exact exhaustive/disjoint function enumeration without importing deferred tests",
+    "L2_executed": 0,
+    "production_or_existing_test_changes": false
+  },
+  "validation": {
+    "python": "D:\\AIGC\\d12-1202\\venv-r2\\Scripts\\python.exe",
+    "runtime": "CPython 3.13.7 / ai-base-runtime 0.1.1.dev12",
+    "runner": "scripts/validation/run_report_authoring_tests.py",
+    "selection": "Each path::function from families[].L0, then families[].L1 in a separate original owned Job",
+    "pytest_options": "-q -x --tb=short -p no:cacheprovider -o asyncio_default_fixture_loop_scope=function -o faulthandler_timeout=0",
+    "L0": {
+      "unique_passed": 126,
+      "pytest_seconds": 8.16,
+      "junit": "D:\\AIGC\\m13-1207\\postmerge-0b4f3b8\\lifecycle-l0.xml",
+      "sha256": "751518ec58141a6961422b18643871428b26bb4518efc553bb4973baf1fe525e"
+    },
+    "L1": {
+      "unique_passed": 3,
+      "pytest_seconds": 1.83,
+      "junit": "D:\\AIGC\\m13-1207\\postmerge-0b4f3b8\\lifecycle-l1\\junit.xml",
+      "sha256": "8d54a8eb946f37505faecd55dccfcfdf647a14362313dbe6c01aef583af7c9af",
+      "job": "D:\\AIGC\\m13-1207\\postmerge-0b4f3b8\\lifecycle-l1\\job.json",
+      "job_sha256": "7ffb62cfe6829cde2040df4f6a10193ee776bc1d4e67e5aa3504c67d1a9a4695",
+      "operation_limit_seconds": 90,
+      "emergency_cleanup_limit_seconds": 5,
+      "verdict": "normal complete-empty; no emergency cleanup"
+    },
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "counting_limit": "Supplemental selected runs may overlap G1 evidence; do not add them to 1045 as new unique repository coverage. L0 does not prove native PID/console behavior."
+  },
+  "manual_packet": {
+    "root": "D:\\AIGC\\m13-1207\\checkpoint2-0b4f3b8-v1",
+    "manifest": "packet.json",
+    "manifest_sha256": "735c7632e64fb806b18180957f0cf70970686bdec8d1edb5eab19815735876cd",
+    "prepare_console_sha256": "aa679a146938fd7c53a402acd991fd6a68b37e69082a51dba6e7903097a857d8",
+    "check_manual_sha256": "0ea6b62c11f4c49fb9b76d582c19ad6c73305aa151223d10d90e1ea10a65ec46",
+    "url": "http://127.0.0.1:10950/",
+    "listener_started_for_user": false,
+    "preparation": "Committed source archive; no ancestor/source dotenv; independent migrated SQLite, collected static files, explicit synthetic environment; model/provider activity disabled",
+    "setup_jobs": ["migrate/job.json", "static/job.json", "check/job.json"],
+    "setup_jobs_verdict": "Each original Job exited zero and settled normal complete-empty",
+    "preflight_job": "preflight/job.json",
+    "preflight_job_sha256": "1e1cac50ba01ac6fbeff1bb160110ae40f90288b7c866dec180e008f69c73641",
+    "preflight_result": "preflight/f1-receipt.json",
+    "preflight_result_sha256": "fb3989d8a15155aed825b98600360716761409097ef619cac6b05a095748f8f7",
+    "preflight_verdict": "Ordinary serve HTTP ready, StopFile exit zero, clean reports, original outer Job normal complete-empty; no emergency cleanup",
+    "script_checks": "PowerShell/Python parsing, prepare-console -CheckOnly, and expected refusal with missing manual evidence (exit 1, no observation receipt)",
+    "human_ctrl_c_executed": false,
+    "checkpoint2_accepted": false,
+    "limit": "StopFile preflight cannot substitute for human foreground Ctrl+C; no live service remains from preparation"
+  },
+  "review": {
+    "internal_agent_attempt": "Validation Engineer failed before execution with HTTP 400 unsupported chat/completions endpoint for gpt-6-astra",
+    "agent_result_used": false,
+    "actual_classification_owner": "Main coordinator static inspection and direct validation",
+    "independent_signoff_claimed": false,
+    "product_review": "Existing G1 final product review is unaffected because product/test code is unchanged"
+  },
+  "docs_impact": "validation/user: docs/validation/ordinary-serve-manual-acceptance.zh.md provides exact prepared-instance instructions and fail-closed acceptance boundaries",
+  "remaining": [
+    "User performs foreground launch, basic page check and one manual Ctrl+C, then confirms acceptance",
+    "Eleven native L2 functions stay deferred to separately authorized isolation or a distinct modeled proof",
+    "H4 and requirement-driven ownership follow-ups remain separate; parent work stays parked"
+  ]
+}

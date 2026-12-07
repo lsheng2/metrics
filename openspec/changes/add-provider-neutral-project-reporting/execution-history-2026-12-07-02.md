@@ -122,3 +122,41 @@ receipts. No product tests were rerun for this metadata-only cleanup; previous
 candidate-bound results are historical evidence, not newly executed passes.
 H1 remains owner acceptance of unknown attribution; Checkpoint2, post-merge
 follow-ups and parked parent work retain their distinct status in `tasks.md`.
+
+## Completed Safe Post-Merge Preparation
+
+The owner requested continued safe preparation at 2026-12-07T14:09:44.820+08:00.
+The following preparation task text is preserved verbatim:
+
+- [ ] POST.PREP.CLASSIFY - Enumerate all functions in the 13 deferred families;
+  separate modeled L0, retained-origin L1 and unsafe L2 with source evidence.
+- [ ] POST.PREP.CHECK - Execute only exact L0 selectors through the released-dev12
+  repository runner; preserve exclusions and do not call modeled checks native PASS.
+- [ ] POST.PREP.MANUAL - Prepare a committed-source export, synthetic database,
+  whitelist environment and direct ordinary serve instructions. Verify preparation
+  without sending console events, then stop for the user's manual Ctrl+C.
+
+Static inspection and AST set comparison classified every one of the 125 functions:
+111 L0, 3 retained-origin L1 and 11 L2. The exact L0 selection produced 126 parameter
+cases passing. After inspection established retained origin, the three L1 functions
+ran separately under `run_owned_job`, passed and settled normal complete-empty.
+No product or test body was changed. No L2 function ran, and these supplemental
+counts must not be added to earlier G1 counts as distinct repository coverage.
+
+The prepared manual instance is a `0b4f3b8` source export with an independent
+synthetic database, static assets and whitelist environment. Migration, static
+collection, Django check and an ordinary serve/StopFile preflight all finished
+inside their original owned Jobs. The actual manual instance has not started.
+PowerShell/Python helper parsing and the non-starting preparation check passed;
+missing manual evidence was rejected without producing an acceptance record.
+
+The internal Validation Engineer request failed before execution with the known
+model endpoint error. No agent result or independent signoff is claimed; the
+coordinator performed the classification directly. Existing product-review evidence
+is unchanged, not a fresh review of these preparation artifacts.
+
+Current user instructions are in
+`docs/validation/ordinary-serve-manual-acceptance.zh.md`; exact paths, hashes and
+limits are in `evidence/postmerge-preparation-2026-12-07.json`. The remaining gate
+is real user interaction/acceptance, separately from deferred native L2 and parked
+parent work. No automated Ctrl+C or existing-service control was performed.
