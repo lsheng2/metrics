@@ -1,0 +1,75 @@
+{
+  "kind": "synthetic-first-prepare-git-fanout-diagnosis",
+  "source_commit": "62c36aa08a3aca74010e8ebc1f158de860b49399",
+  "source_delta": "Coordinator tasks.md only; no product edit during profiling.",
+  "report": "D:\\AIGC\\m13-1207\\ra67-first-prepare-profile-20261207-2222-c93d\\diagnosis.json",
+  "sha256": "ef0d70e90c031d2499fee2a050573728f4f859ccb603473cbf99dff8401319dc",
+  "scope": "One first-day prepare through real app/HTTP/worker with synthetic provider/model; no duplicate, Save, Finalize or later day.",
+  "native_attempts": 1,
+  "summary_requests": 3,
+  "state": "draft_ready",
+  "operation_cap_seconds": 300,
+  "cleanup_cap_seconds": 5,
+  "seconds": {
+    "total_operation": 269.4210385000333,
+    "first_prepare": 229.50878289999673,
+    "worker_execute": 219.07485709997127,
+    "normal_cleanup": 1.1550018999841996
+  },
+  "worker_git": {
+    "calls": 821,
+    "summed_seconds": 175.9326775991358,
+    "share_of_worker_wall_approximately": 0.803,
+    "capture_calls": 133,
+    "capture_git_seconds": 26.267361599602737,
+    "analysis_calls": 542,
+    "analysis_git_seconds": 117.17341700027464,
+    "draft_calls": 133,
+    "draft_git_seconds": 29.840073199302424
+  },
+  "measured_owners": [
+    {
+      "chain": "summary_journal._commit_analysis_event ancestry",
+      "git_calls": 195,
+      "seconds": 43.040,
+      "limit": "Downstream Git calls, not 195 service invocations or wholly removable cost."
+    },
+    {
+      "chain": "project_runs.get -> _store -> operation repository -> verify_identity -> read_file",
+      "git_show_calls": 62,
+      "seconds": 12.651760699867737,
+      "limit": "Identity checks are not authorized for removal."
+    }
+  ],
+  "measurement_method": "Explicit thread tagging, categories and monotonic timers. Worker counts are separate from other threads.",
+  "raw_cprofile_limit": "Contains other-thread records; do not use its nested cumulative values for worker-only attribution or sum overlapping times.",
+  "integrity": {
+    "bound_inputs": 2764,
+    "changed": 0,
+    "runtime": "admitted dev12/de8c007",
+    "normal_complete_empty": true,
+    "model_app_worker_exit_codes": [0, 0, 0],
+    "emergency_cleanup": false
+  },
+  "preserved_failures": [
+    {
+      "root": "D:\\AIGC\\m13-1207\\ra67-first-prepare-profile-20261207-2202-a91d",
+      "report_sha256": "364bb2b7c45a878c8b6136351923dfb4319cb9abfdd5be098c63e1a71bd18e34",
+      "failure": "Static missing bracket; no native execution."
+    },
+    {
+      "root": "D:\\AIGC\\m13-1207\\ra67-first-prepare-profile-20261207-2215-b72c",
+      "report_sha256": "16755cf70d741f68eb0205f221eed13d3d0f2fe6b7e615e8da85548a5cb847ef",
+      "failure": "Instrumentation imported ORM worker before Django setup; native1, model requests0, emergency complete-empty."
+    }
+  ],
+  "architecture_disposition": {
+    "review": "Read-only Architect Planner Reviewer verified this report hash and selected a narrow current-contract wave.",
+    "selected": "Reuse validated attempt intent and directory listing only inside the existing lock and before any append, in claim/cancel/observation/settlement.",
+    "not_selected": "Cross-request caching, identity-check removal, durable-write coalescing, a new storage authority or runtime daemon.",
+    "benefit_limit": "Finite read deduplication, not a full-week performance solution. The 39-call/8.122s group includes non-target callers and is not a promised saving."
+  },
+  "docs_impact": "none: external diagnostic; current product behavior and operating command unchanged.",
+  "full_ra67_accepted": false,
+  "parent_accepted": false
+}

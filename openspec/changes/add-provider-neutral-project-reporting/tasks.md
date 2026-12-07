@@ -7,16 +7,17 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: baseline semantic repair saved asbc8ddd9 (6 L0/10 offline real-DOM cases).
-One read-only storage probe exits normally in2.433s with2847 inputs unchanged.
-verify_identity/head/read_bootstrap each cost about0.23s; full workflow call count
-is unknown, so this is not yet a performance root-cause finding.
-Next: one synthetic first-prepare profiling packet,300s/5s, using existing owned
-lifecycle and isolated data. Record Git call counts/times and worker phase profile,
-then stop normally after draft_ready; no Save/Finalize or full-week attempt.
+Now: one first-prepare diagnostic completes normally in269.421s,3summaries.
+Worker821 Git calls take175.933s of219.075s.2764 inputs unchanged; previous
+authoring/startup failures remain retained. Architecture review selects limited
+lock-local attempt/intent/listing reuse, not removal of identity or durable writes.
+Next: TDD that one module-local wave in summary_journal[_reads].py and a new
+test_summary_journal_read_reuse.py. Preserve public interfaces, frozen tests,
+per-operation checks, exact event bytes/order and fresh reads after append.
 No frozen feature-list tests or product behavior changed. No whole-week retry.
 Prior run used285.95s before first Finalize; runtime tasks used0.410/0.127/0.116s.
-Host capture/analyze/draft phases dominate, but their exact cost cause is unproven.
+Measured Git fan-out dominates; safe reduction and whole-week viability are not
+yet demonstrated. The selected small wave is not promised to solve the full gap.
 Blockers: HSD API reference retrieval is policy-blocked. Full RA67 remains unproven;
 the five failed week packets remain failures, not completed-day evidence.
 Other retained parent/evidence work is still open, not reduced to human-only gates.
@@ -24,14 +25,13 @@ Live/data/publication
 permissions and whole-product human acceptance remain separate.
 Assumptions: retain admitted dev12/de8c007 for Dashboard; do not silently promote
 HEAD or remove parent requirements to manufacture closure. No ordinary-serve rerun.
-Budget: one first-prepare diagnostic at300s/5s, synthetic provider/model only.
-Instrumentation stays external, aggregates categories/times without payloads,
-does not bypass guards or alter original calls, and preserves historical artifacts.
-No retry or full-week launch; failure stops the packet. No product optimization
-until actual hot-path attribution establishes the responsible owner.
+Budget: one implementation wave with focused memory proofs and named retained
+regressions. Replan on failure or wider contract need. No broad suite or native
+first-prepare/full-week rerun yet; independently review benefit/risk before it.
 No legacy L2 driver, live execution, runtime promotion or acceptance rewrite.
-Files: tasks.md and evidence/fast-convergence-storage-probe.json; profiling
-wrappers/results remain outside the checkout. No production edits in this packet.
+Files: tasks.md, scoped evidence, services/summary_journal.py,
+services/summary_journal_reads.py and tests/test_summary_journal_read_reuse.py
+under project_management. No other product files or existing frozen tests.
 Authority: this remains the sole execution ledger; matrices record facts, not plans.
 
 ## Current Owner Decisions
