@@ -1,0 +1,211 @@
+{
+  "kind": "joined-ai-human-three-day-proof-and-owner-pause",
+  "source_base": "8dd7f0c3b8823cca92bf740e1d4ad6b237c07787",
+  "source_delta": "New separate TestReportAssistContinuityBrowser; existing TestReportAssistBrowser AST unchanged",
+  "runtime_lane": "released-dev12 / CPython3.13.7",
+  "process_control_class": "L1; original retained Job, browser and Git processes",
+  "operation_seconds_per_packet": 300,
+  "cleanup_seconds_per_packet": 5,
+  "packets": [
+    {
+      "root": "D:\\AIGC\\m13-1207\\fast-8dd7f0c-joined43",
+      "passed": 0,
+      "failed": 1,
+      "selected": 4,
+      "executed": 1,
+      "selectors": [
+        "ui_web\\tests\\test_report_assist_browser.py::TestReportAssistBrowser::test_shouldRetainHumanReplacementOfAiAcrossThreeDaysWithRealGit",
+        "ui_web\\tests\\test_report_assist_browser.py::TestReportAssistBrowser::test_shouldApplyDailyCandidateThenSaveItsProvenanceThroughMountedEditor",
+        "ui_web\\tests\\test_report_assist_browser.py::TestReportAssistBrowser::test_shouldRejectCandidateAfterPaintOnlyChange",
+        "ui_web\\tests\\test_report_assist_browser.py::TestReportAssistBrowser::test_shouldKeepManualEditingAvailableWhenAiIsUnavailableInChinese"
+      ],
+      "job_seconds": 8.20921480000834,
+      "normal_complete_empty": false,
+      "emergency_cleanup": {
+        "reason": "qualification-failure",
+        "requested": true,
+        "observed_effect": "complete-empty",
+        "cleanup_complete": true,
+        "errors": []
+      },
+      "reason": "New fixture duplicated the inherited synthetic owner's project key; uniqueness correctly refused it",
+      "source_and_chrome_stable_during_run": true,
+      "artifacts": {
+        "inputs.json": "7249c07c903a5a8b4b5df0172c1d4f82c576337c1bbea1a961df9340edb7e266",
+        "job.json": "7f892e065c52e7fdcbe34bcb7e5bc464abf6bdf44a56a533dde58d372721a959",
+        "post-run.json": "3b201b421f1c5960e2eb57ece7916cf9bf278900b28f3bbcf9b7812d1e1aaf5f",
+        "source.diff": "709d5f222a0befb0c8685953b5397c52b1812dc47ac641ce0bb943dda355e230",
+        "junit.xml": "37b7a84b2fbfd47ef4e4faf71916614994ca072998d942019192cd4897082cd5",
+        "stdout.txt": "bd446977daf3ce8f1c07d07951c80e4d0eda0c9cce25ad6b0e4839940c8d3ada",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "ui_artifacts": {}
+    },
+    {
+      "root": "D:\\AIGC\\m13-1207\\fast-8dd7f0c-joined43-v2",
+      "passed": 0,
+      "failed": 1,
+      "selected": 4,
+      "executed": 1,
+      "selectors": [
+        "ui_web\\tests\\test_report_assist_browser.py::TestReportAssistBrowser::test_shouldRetainHumanReplacementOfAiAcrossThreeDaysWithRealGit",
+        "ui_web\\tests\\test_report_assist_browser.py::TestReportAssistBrowser::test_shouldApplyDailyCandidateThenSaveItsProvenanceThroughMountedEditor",
+        "ui_web\\tests\\test_report_assist_browser.py::TestReportAssistBrowser::test_shouldRejectCandidateAfterPaintOnlyChange",
+        "ui_web\\tests\\test_report_assist_browser.py::TestReportAssistBrowser::test_shouldKeepManualEditingAvailableWhenAiIsUnavailableInChinese"
+      ],
+      "job_seconds": 5.4485118000011425,
+      "normal_complete_empty": false,
+      "emergency_cleanup": {
+        "reason": "qualification-failure",
+        "requested": true,
+        "observed_effect": "complete-empty",
+        "cleanup_complete": true,
+        "errors": []
+      },
+      "reason": "Attempted inherited-fixture deletion was correctly refused by protected ProjectStage FK; deletion approach abandoned",
+      "source_and_chrome_stable_during_run": true,
+      "artifacts": {
+        "inputs.json": "a69e2335476ec0a4c184f652c2410def1358ac13352a7cc2760e89d5a5e5d42f",
+        "job.json": "399d239c69929eafc968af5fe0c4f1e991408417ec9ceb9017a3da5a50a4d412",
+        "post-run.json": "3b201b421f1c5960e2eb57ece7916cf9bf278900b28f3bbcf9b7812d1e1aaf5f",
+        "source.diff": "53373531e4c5dc99712c5341ce2739b5e562fc9de553af88efb3a3d56c25bb58",
+        "junit.xml": "914b9a4a01141ff403d532462acd3a7d6c34496d24bb5ed55345a33703eeb7c8",
+        "stdout.txt": "6534ed54486bfe40673a79c4e91f9e4f2f9b9fa4d07ac4690da782b38faac4e4",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "ui_artifacts": {}
+    },
+    {
+      "root": "D:\\AIGC\\m13-1207\\fast-8dd7f0c-joined43-v3",
+      "passed": 0,
+      "failed": 1,
+      "selected": 4,
+      "executed": 1,
+      "selectors": [
+        "ui_web\\tests\\test_report_assist_browser.py::TestReportAssistContinuityBrowser::test_shouldRetainHumanReplacementOfAiAcrossThreeDaysWithRealGit",
+        "ui_web\\tests\\test_report_assist_browser.py::TestReportAssistBrowser::test_shouldApplyDailyCandidateThenSaveItsProvenanceThroughMountedEditor",
+        "ui_web\\tests\\test_report_assist_browser.py::TestReportAssistBrowser::test_shouldRejectCandidateAfterPaintOnlyChange",
+        "ui_web\\tests\\test_report_assist_browser.py::TestReportAssistBrowser::test_shouldKeepManualEditingAvailableWhenAiIsUnavailableInChinese"
+      ],
+      "job_seconds": 24.210011899995152,
+      "normal_complete_empty": false,
+      "emergency_cleanup": {
+        "reason": "qualification-failure",
+        "requested": true,
+        "observed_effect": "complete-empty",
+        "cleanup_complete": true,
+        "errors": []
+      },
+      "reason": "Real archive lacks fake task fixture actor/project/stage metadata; HTTP 500 originated in test SPI, not product",
+      "source_and_chrome_stable_during_run": true,
+      "artifacts": {
+        "inputs.json": "344d97ec00647a1f563e18449a8c0c1bde1395fb8cc35d1f87c7f405229fa68c",
+        "job.json": "9ed24dba1437f4122f0a228252eecd0d8566a81605fc6c7ad1c8bdacf63f01e9",
+        "post-run.json": "3b201b421f1c5960e2eb57ece7916cf9bf278900b28f3bbcf9b7812d1e1aaf5f",
+        "source.diff": "27d8b4b0aa5567034cd09b9798b41db1a63663a5160ef1870720a725087bd263",
+        "junit.xml": "9585f945043fdc26a3cbd51c9c20612166587d76e7b8133d7b6524da1f63d48b",
+        "stdout.txt": "5f6ad6a219d42511197472c64f7102de96f815e758cf208e74d131c17bc9f4d5",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "ui_artifacts": {}
+    },
+    {
+      "root": "D:\\AIGC\\m13-1207\\fast-8dd7f0c-joined43-v4",
+      "passed": 0,
+      "failed": 1,
+      "selected": 4,
+      "executed": 1,
+      "selectors": [
+        "ui_web\\tests\\test_report_assist_browser.py::TestReportAssistContinuityBrowser::test_shouldRetainHumanReplacementOfAiAcrossThreeDaysWithRealGit",
+        "ui_web\\tests\\test_report_assist_browser.py::TestReportAssistBrowser::test_shouldApplyDailyCandidateThenSaveItsProvenanceThroughMountedEditor",
+        "ui_web\\tests\\test_report_assist_browser.py::TestReportAssistBrowser::test_shouldRejectCandidateAfterPaintOnlyChange",
+        "ui_web\\tests\\test_report_assist_browser.py::TestReportAssistBrowser::test_shouldKeepManualEditingAvailableWhenAiIsUnavailableInChinese"
+      ],
+      "job_seconds": 40.98590160001186,
+      "normal_complete_empty": false,
+      "emergency_cleanup": {
+        "reason": "qualification-failure",
+        "requested": true,
+        "observed_effect": "complete-empty",
+        "cleanup_complete": true,
+        "errors": []
+      },
+      "reason": "The new test requested a body for a successful redirect, which Playwright refuses; retain 302 assertion and inspect headers",
+      "source_and_chrome_stable_during_run": true,
+      "artifacts": {
+        "inputs.json": "41d0ae1fe138349fb126b00bf53023f3a734fddf527ccad341cd82cb863cbe04",
+        "job.json": "a2f694f599b7a01e4027fad15fed6d2d07e5700b095447134874dea1ae894fde",
+        "post-run.json": "10be7370fbfcff6288661f5fc9d782315f1f0e4a1623e710943b691096e593e1",
+        "source.diff": "e31c5755aa7d82c21442d4bb7c18f9f8ab6d446c94368cb71aea1e0edd44fe07",
+        "junit.xml": "366adfb5dcbf32ec7d0d495a714cff9edcae6c7d39fab35b0412aa37c1230dfe",
+        "stdout.txt": "64f54219ddf9233eb680ee4b78641e87f0d1ba98e2652da5a6a947c2c008514b",
+        "stderr.txt": "70602b6ac135afae466568a10a32b1debf3a0da51d854914544031a6f0af2976"
+      },
+      "ui_artifacts": {
+        ".tmp\\dashboard-assist-20261106\\browser-c094b81b-d03f-4f8d-8acc-e39918b277c6\\ai-applied.png": "b443fcdf10415d4e4da1ed1e068f91738f8300912eaf4054e4539cf12621b344",
+        ".tmp\\dashboard-assist-20261106\\browser-c094b81b-d03f-4f8d-8acc-e39918b277c6\\human-reopened.png": "13e33a556c1cbcc5b011759c6640249641a6305ffa4da2e2f4e6883d4032561e"
+      }
+    },
+    {
+      "root": "D:\\AIGC\\m13-1207\\fast-8dd7f0c-joined43-v5",
+      "passed": 4,
+      "failed": 0,
+      "selected": 4,
+      "executed": 4,
+      "selectors": [
+        "ui_web\\tests\\test_report_assist_browser.py::TestReportAssistContinuityBrowser::test_shouldRetainHumanReplacementOfAiAcrossThreeDaysWithRealGit",
+        "ui_web\\tests\\test_report_assist_browser.py::TestReportAssistBrowser::test_shouldApplyDailyCandidateThenSaveItsProvenanceThroughMountedEditor",
+        "ui_web\\tests\\test_report_assist_browser.py::TestReportAssistBrowser::test_shouldRejectCandidateAfterPaintOnlyChange",
+        "ui_web\\tests\\test_report_assist_browser.py::TestReportAssistBrowser::test_shouldKeepManualEditingAvailableWhenAiIsUnavailableInChinese"
+      ],
+      "job_seconds": 105.85474400001112,
+      "normal_complete_empty": true,
+      "emergency_cleanup": null,
+      "reason": "PASS",
+      "source_and_chrome_stable_during_run": true,
+      "artifacts": {
+        "inputs.json": "7854f555b197668a4d14a8289036c718efe2f4f35ed3e62b18629c604834634c",
+        "job.json": "39c1d1acf8d05676dc6cdf6ab132698573a8a7e7aa487f7cc9e6d14758a996f2",
+        "post-run.json": "5a46c4a59d00d7db4c021f802e3e636a6192fd8d8cb5473fb76f4e2a32464581",
+        "source.diff": "e3bd74bba98b800cfee443c63eac5dc45be344c5c53700731d5d50321f7249ce",
+        "junit.xml": "90e0b0288cfcac9413dc7dffb9418a14ce6fc0202b948df2a752b3daabf78992",
+        "stdout.txt": "9ff38979148d7564e474635e551879d543a6aaaf84d774a23e8fcd4282b164d6",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "ui_artifacts": {
+        ".tmp\\dashboard-assist-20261106\\browser-9dc426d3-4b4c-4137-b841-bfe35c638be2\\ai-applied.png": "776ff3b83dfef2f0e2ecbaee079cf915af2b8ceb2a46e56bcd6a8e8a60741314",
+        ".tmp\\dashboard-assist-20261106\\browser-9dc426d3-4b4c-4137-b841-bfe35c638be2\\day-2-inherited.png": "0d27a60e04e0fbcdedc8b9011a4549a56a25075ab88d41b73c6b070499f598cb",
+        ".tmp\\dashboard-assist-20261106\\browser-9dc426d3-4b4c-4137-b841-bfe35c638be2\\day-3-inherited.png": "6f12dd77b4582aebed7e062e27e745bdaea67885632e24d06ea0408079205d8a",
+        ".tmp\\dashboard-assist-20261106\\browser-9dc426d3-4b4c-4137-b841-bfe35c638be2\\human-reopened.png": "9028b1ea2ab14d4f52fe51a476c91f743f1b9265b8b7dd4161954f34b33b0504",
+        ".tmp\\dashboard-assist-20261106\\browser-9dc426d3-4b4c-4137-b841-bfe35c638be2\\result.json": "75b6bb4547499d4f1be96b331c982f40d846592fcc023853157bf01624e43409",
+        ".tmp\\dashboard-assist-20261106\\browser-f1ef6d58-4e15-4c01-88ad-529680e7b981\\candidate-phone.png": "884420d67b32b362e1455e198d377d633bc98001f66814aceeaf75daf5fe8d4d",
+        ".tmp\\dashboard-assist-20261106\\browser-f1ef6d58-4e15-4c01-88ad-529680e7b981\\candidate.png": "a6f9fb4f890d4e9008f2e090883d391920b8be2083006a291ce3477edb9d1273",
+        ".tmp\\dashboard-assist-20261106\\browser-f1ef6d58-4e15-4c01-88ad-529680e7b981\\saved.png": "ddf62058f845fa5fd29fbaa2c19294aeb645e70f1a1858c7bfbd54b03894c786",
+        ".tmp\\dashboard-assist-20261106\\browser-f1ef6d58-4e15-4c01-88ad-529680e7b981\\submit.json": "a5e3407441b8c391e30e04c4db5384530998f4ee52c35588a85bbaf92ecb0481"
+      }
+    }
+  ],
+  "established": [
+    "Mounted synthetic AI Apply followed by human replacement and red paint, Save/reopen and browser Finalize",
+    "Real-Git day2/day3 preparation retains the exact human note, hash and paint; browser DOM does not resurrect AI text",
+    "Three publications leave all original day1 publication bytes unchanged; one fake task start",
+    "Three unchanged mounted assist regressions pass in the same successful packet"
+  ],
+  "not_claimed": [
+    "Complete RA67 AI-to-new-week/reference workflow or RA68 process restart",
+    "Actual model/provider qualification, AIB HEAD consumption, independent review or human signoff",
+    "Parent/topic closure or private candidate promotion"
+  ],
+  "m13_read_only_preflight": {
+    "status": "NOT_EQUIVALENT_CHECK_STOPPED",
+    "wheel_sha256_verified": "ea372942b14475c8fe874cc2520c7719b027724136df646856a4ec0eb63f0fbf",
+    "first_source_mismatch": "ai_base_runtime/testkit/host_support/_resource_observer.py",
+    "source_root": "D:\\AIGC\\Report_creater_agent\\packages\\runtime\\src",
+    "source_head": "6738dc8f6c9362f9f610d75fb0f6f3d122fdff9f",
+    "boundary": "Read-only comparison stopped at first mismatch; not a complete difference inventory or product regression",
+    "candidate_executed": false,
+    "promoted": false
+  },
+  "pause": "Owner requested safe pause and execution handoff; no new native run, candidate activation, migration or push",
+  "docs_impact": "none: supplemental tests/evidence only; no product behavior or public contract changed"
+}

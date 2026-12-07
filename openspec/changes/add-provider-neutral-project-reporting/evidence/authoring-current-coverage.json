@@ -95,7 +95,8 @@
     "fast-convergence-authoring-proof.json",
     "fast-convergence-recovery-proof.json",
     "fast-convergence-two-day-proof.json",
-    "fast-convergence-assist-nextweek-proof.json"
+    "fast-convergence-assist-nextweek-proof.json",
+    "fast-convergence-joined43-proof.json"
   ],
   "requirements": [
     {

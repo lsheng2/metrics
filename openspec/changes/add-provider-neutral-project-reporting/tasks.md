@@ -7,19 +7,19 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: two further unchanged packets passed:3 mounted AI-assist cases and1 real-Git
-three-day/next-week case. Both Jobs exited normally with stable inputs; their
-separate results do not close joined RA43/RA67 or restart RA68.
-Next: reconcile the actual joined/restart driver and M13 candidate prerequisites,
-without running its L2 launcher or reactivating a historic private qualification.
-FC1 and the distinct acceptance-gap review have no independent result: model endpoint400.
+Now: OWNER_PAUSED for execution handoff. New RA43 supplementary real-Git proof
+and3 unchanged mounted regressions passed; original test-class AST unchanged.
+All five packets settled; four diagnostic failures remain preserved, not passes.
+Next: successor resumes only on owner instruction; address RA67/RA68 joined/restart
+gaps and independent review, then qualify a deliberately selected M13 candidate.
+FC1 and acceptance-gap review have no independent result: model endpoint400.
 Blockers: shared-desktop L2 execution, live providers/models, real-state migration,
 broader human acceptance and publication retain their separate authorization gates.
 Assumptions: retain admitted dev12/de8c007 for Dashboard; do not silently promote
 HEAD or remove parent requirements to manufacture closure. No ordinary-serve rerun.
-Budget: three bounded evidence milestones before the FC4 release/acceptance gate;
-no repeated fixture experiments, historical H4 investigation or blanket test sweep.
-Files: tasks.md, consumer matrix, coverage index and assist/next-week receipt.
+Budget: prior evidence milestones and supplementary300s/5s packets ended;
+no active run or automatic continuation. Do not retry failed directories.
+Files: tasks.md, consumer matrix, coverage index, joined43 receipt and assist test.
 Authority: this remains the sole execution ledger; matrices record facts, not plans.
 
 ## Current Owner Decisions
@@ -77,6 +77,21 @@ Authority: this remains the sole execution ledger; matrices record facts, not pl
   real-Git next-week node. Each has a 300-second total bound and five-second
   failure cleanup, no input changes during execution, and no L2/live dispatch.
   This authorizes neither a substitute human signoff nor a real-data migration.
+- Local convergence re-plan: after the three evidence milestones, retain the
+  reviewed 300s/5s process envelope for one new supplementary RA43 case. It adds
+  missing proof, not product behavior or a frozen-oracle amendment. Existing
+  methods/assertions, feature_list.json and public interfaces remain unchanged.
+  The full-week launcher is not ported as a prerequisite to this smaller proof.
+  Two setup attempts stopped before the browser: adding a second fixture violated
+  the owner/project-key uniqueness constraint; deleting the inherited fixture was
+  correctly refused by its protected stage FK. Both failed packets remain intact
+  with exit1 and complete emergency cleanup. Re-plan to a separate TestCase setup
+  owning only the real-Git fixture; remove the deletion attempt, retain all
+  assertions and300s/5s. No third variant of mixed-fixture cleanup is attempted.
+- Owner pause (2026-12-07): stop at a safe boundary and supply a prompt for another
+  agent to continue execution. No new native/product work after this request.
+  Evidence bookkeeping and a verified local handoff commit are the remaining actions;
+  no push, promotion, real-data action or whole-topic closure.
 
 ## Fast Convergence Milestones
 
@@ -162,6 +177,19 @@ binding. Historical test counts are not added to current candidate totals.
   Source inspection: the week driver calls `project_full_stack.restart_app` and
   `stop`; its ServiceLifecycleEngine defaults remain L2 on Windows. Do not execute
   it merely because browser fixtures passed or an outer Job is present.
+  Supplementary RA43: new separate `TestReportAssistContinuityBrowser` proves
+  mounted AI Apply -> human replacement/red paint -> Save/reopen/browser Finalize,
+  then real-Git day2/day3 exact-note inheritance with DOM checks and immutable
+  original publication bytes. Task execution is synthetic; later Finalize calls
+  are service-level. This does not close full RA67/new-week or RA68/restart.
+  Successful packet:4 passed in102.68s pytest/105.85s Job, root exit0, normal
+  complete-empty, no emergency cleanup. Original assist class AST unchanged.
+  [Complete evidence](evidence/fast-convergence-joined43-proof.json) retains four
+  failed diagnostic packets: duplicate fixture catalog, protected FK, fake-SPI
+  metadata mismatch, and redirect-body diagnostics. All exited1 and completed
+  owned emergency cleanup; no product defect is inferred from these failures.
+  v3 stdout decoding also failed on a non-UTF8 error page; original bytes remain,
+  and later packets explicitly use UTF8 output without changing test assertions.
 - [ ] FC4 - Select the release/acceptance packet from FC1-FC3 facts. Complete
   authorized safe implementation and consumer checks for retained contracts;
   stop only at a concrete live/data/human or newly required contract decision.
@@ -172,6 +200,12 @@ binding. Historical test counts are not added to current candidate totals.
   qualification second; other AppPackages/profile convergence remains explicit.
   Full close still needs independent delta signoff and retained live/human gates.
   Do not repeat ordinary Ctrl+C or call the two-day fake-provider/manual flow live AI.
+  M13 read-only preflight did not establish HEAD equivalence: wheel ea372942
+  matched its recorded hash, but comparison stopped at source mismatch
+  `ai_base_runtime/testkit/host_support/_resource_observer.py` against AIB6738dc8.
+  Complete difference attribution remains open; no private candidate was executed,
+  installed, promoted or modified. Do not equate version or source ancestor with
+  identical testkit behavior, and do not reactivate the old bounded qualification.
 
 FC1-FC3 evidence changes use strict OpenSpec validation, size and whitespace gates.
 Behavior changes additionally use their focused tests and module/Django gates.

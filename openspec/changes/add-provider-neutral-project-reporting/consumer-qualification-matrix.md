@@ -103,3 +103,16 @@ RA01-RA72已经逐项保留在[要求索引](evidence/authoring-current-coverage
 也未证明RA43的AI删改跨日血缘或RA68的进程重启恢复。
 当前验收缺口的独立Validation Engineer审查同样遭遇模型端点400，未产生结论；
 与之前生命周期增量审查是不同范围，两项都不得由协调者自签。
+
+随后新增[三天AI人工改写证明](evidence/fast-convergence-joined43-proof.json)：
+真实组件接受合成AI候选，人工替换原文并设红色，保存/重开/定稿后，
+真实临时Git的第二、三天仍保留完整人工note与hash，原出版字节不变。
+新用例和3项原有回归同组通过，Job正常排空。四次测试夹具/诊断失败均保留，
+不计为产品回归或通过；没有修改已有测试类的AST或产品实现。
+这补足了RA43的一个实际跨日链路，仍不等于RA67全周/#引用或RA68进程重启资格。
+
+暂停前只读检查M13时，wheel `ea372942`的整体哈希匹配原记录，
+但与AIB `6738dc8`源码比较在
+`ai_base_runtime/testkit/host_support/_resource_observer.py`首次不匹配并停止。
+尚无完整差异清单，不推断产品回归，也不能宣称候选与HEAD字节等价。
+私有解释器未执行、候选未推广；旧资格范围和共享dev12保持不变。

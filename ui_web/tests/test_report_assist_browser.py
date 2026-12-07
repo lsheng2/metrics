@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from uuid import uuid4
 from unittest.mock import patch
 
@@ -8,12 +9,127 @@ from django.test import override_settings
 from project_management.app.api import reports as report_api
 from project_management.app.domain.report_authoring_fragments import plain_text_fragment, rich_text_fragment_plain_text
 from project_management.services.report_assist_receipts import ReportAssistReceiptVerifier
+from project_management.tests.history_persistence_fixtures import (
+    git_head, history_fixture, prepare_daily, publication_file_bytes, ref_for,
+)
+from project_management.tests.report_draft_fixtures import draft_command
 from project_management.tests.test_report_assist_service import make_assist_environment
 from ui_web.tests.project_fixtures import ProjectRouteTestSupport
 from ui_web.tests.report_authoring_browser_support import fetch_local_route_response, fulfill_route_response
 from ui_web.tests.report_history_ui_support import ReportHistoryUiBrowserSupport
 from ui_web.tests.test_report_template_browser import project_page
 from ui_web.views.report_assists import ReportAssistView
+
+
+@override_settings(METRICS_BASIC_AUTH_USERS=ProjectRouteTestSupport.basic_auth_users,
+                   METRICS_PROJECT_LOCAL_OPERATOR_USERNAME='', WHITENOISE_AUTOREFRESH=True)
+class TestReportAssistContinuityBrowser(ReportHistoryUiBrowserSupport):
+    def setUp(self):
+        self.temporary = TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        fixture = self.fixture = history_fixture(Path(self.temporary.name), actor_subject='basic:alice')
+        self.archive, self.actor = fixture.archive, fixture.actor
+        self.project, self.stage = fixture.project, fixture.stage
+        self.source, self.service = fixture.source_reader, fixture.draft_service
+        self.template_service = fixture.template_service
+        self.continuity_service = fixture.continuity
+        self.facade = self._report_facade = None
+        self.recovery = report_api.ReportRecoveryService(self.service)
+        self._patch_report_facades()
+        self._patch_b2_facades()
+
+    def test_shouldRetainHumanReplacementOfAiAcrossThreeDaysWithRealGit(self):
+        fixture = self.fixture
+        evidence = Path('.tmp/dashboard-assist-20261106') / f'browser-{uuid4()}'
+        evidence.mkdir(parents=True)
+
+        def prepare(index, day, baseline):
+            daily = prepare_daily(fixture, index, day, baseline)
+            return self.service.create_authored(
+                self.actor, self.project.id, self.stage.id,
+                command_id=daily.command_id, selection=daily.selection,
+                template=fixture.template_selection, preparation_id=daily.preparation_id,
+            )
+
+        draft = prepare(1, '2026-11-02', None)
+        # The task SPI fixture needs scope metadata, not a replacement archive implementation.
+        self.enterContext(patch.multiple(
+            fixture.archive, create=True, actor=self.actor, project=self.project, stage=self.stage,
+        ))
+        env = make_assist_environment(Path(self.temporary.name), draft_service=self.service, draft=draft)
+        self.service.assist_verifier = ReportAssistReceiptVerifier(env.service.contract)
+        note_id = draft.authoring_context['current_observations'][0]['note_id']
+        replacement = 'Human correction: verification remains pending.'
+        with patch.object(ReportAssistView, 'service_factory', staticmethod(lambda: env.service)):
+            with project_page(self.editor_url(draft.draft_id)) as page:
+                region = TestReportAssistBrowser.daily_region(self, page, note_id)
+                TestReportAssistBrowser.generate_candidate(self, page, region)
+                page.locator('[data-report-assist-apply]').click()
+                self.assertIn('Review the validation result.', region.inner_text())
+                page.screenshot(path=str(evidence / 'ai-applied.png'), full_page=True)
+                editor = region.locator('.ProseMirror')
+                editor.fill(replacement)
+                editor.press('Control+A')
+                page.locator('[data-report-command="foreground"][data-color="#aa0000"]').click()
+                with page.expect_response('**/save/') as response:
+                    page.locator('[data-report-save-button]').click()
+                self.assertEqual(200, response.value.status, response.value.text())
+                page.wait_for_function("document.querySelector('[data-report-editor]')?.dataset.revision === '2'")
+                page.reload(wait_until='domcontentloaded')
+                region = TestReportAssistBrowser.daily_region(self, page, note_id)
+                self.assertIn(replacement, region.inner_text())
+                self.assertNotIn('Review the validation result.', region.inner_text())
+                self.assertEqual('rgb(170, 0, 0)', region.locator('[style*="color"]').first.evaluate(
+                    '(node) => getComputedStyle(node).color',
+                ))
+                page.screenshot(path=str(evidence / 'human-reopened.png'), full_page=True)
+                page.locator('[data-report-finalize-confirm]').check()
+                with page.expect_response(lambda response: response.url.endswith('/finalize/')
+                                          and response.request.method == 'POST') as final:
+                    page.locator('[data-report-finalize-button]').click(no_wait_after=True)
+                self.assertEqual(302, final.value.status, final.value.headers)
+                page.wait_for_url('**/publications/*/')
+                publication_id = page.url.rstrip('/').rsplit('/', 1)[-1]
+
+        original = self.service.get(self.actor, self.project.id, self.stage.id, draft.draft_id)
+        note = next(item for item in original.authoring_context['notes'] if item['note_id'] == note_id)
+        self.assertEqual(replacement, rich_text_fragment_plain_text(note['body_fragment']))
+        self.assertEqual('#aa0000', note['body_fragment']['blocks'][0]['content'][0]['foreground'])
+        edit = next(item for item in original.authored_edits if item.target.get('note_id') == note_id)
+        self.assertEqual('human', edit.origin)
+        self.assertIsNone(edit.source_ai_result_ref)
+        first_publication = self.service.get_publication(
+            self.actor, self.project.id, self.stage.id, publication_id,
+        )
+        original_files = publication_file_bytes(fixture, first_publication)
+        baseline = ref_for(first_publication)
+        inherited = []
+        for index, day in ((2, '2026-11-03'), (3, '2026-11-04')):
+            fixture.source_reader.source_commit = git_head(fixture.archive_root, self.project.id, self.stage.id)
+            following = prepare(index, day, baseline)
+            retained = next(item for item in following.authoring_context['notes'] if item['note_id'] == note_id)
+            self.assertEqual(note, retained)
+            with project_page(self.editor_url(following.draft_id)) as page:
+                matrix = page.locator('[data-continuity-matrix]')
+                self.assertIn(replacement, matrix.inner_text())
+                self.assertNotIn('Review the validation result.', matrix.inner_text())
+                page.screenshot(path=str(evidence / f'day-{index}-inherited.png'), full_page=True)
+            published = self.service.finalize_and_commit(
+                self.actor, self.project.id, self.stage.id, following.draft_id,
+                command_id=draft_command(8900 + index), expected_revision=following.revision,
+            )
+            baseline = ref_for(published)
+            inherited.append({'date': day, 'draft_id': following.draft_id, 'note_hash': retained['body_hash']})
+        self.assertEqual(original_files, publication_file_bytes(fixture, first_publication))
+        self.assertEqual(1, len([item for item in env.requests if item[0] == 'start']))
+        (evidence / 'result.json').write_text(json.dumps({
+            'mode': 'synthetic-task-spi-real-git',
+            'first_publication_id': publication_id,
+            'original_note_hash': note['body_hash'],
+            'inherited': inherited,
+            'original_publication_unchanged': True,
+            'task_starts': 1,
+        }, indent=2), encoding='utf-8')
 
 
 @override_settings(METRICS_BASIC_AUTH_USERS=ProjectRouteTestSupport.basic_auth_users,
