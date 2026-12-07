@@ -1,0 +1,13 @@
+{
+  "kind": "released-dev12-stream-fixture-contract-correction",
+  "failure_root": "D:\\AIGC\\m13-1207\\convergence-e016878\\host-private-console-v2",
+  "result": "17 passed; first chat case returned HTTP422, followed by shared-fixture failure cascades. Original JUnit/Job retained; group did not pass.",
+  "primary_root_cause": "Fixture sent private-runtime deadlineAt and omitted required timeoutSeconds. Installed dev12 domain_routes accepts timeoutSeconds and optional notAfter instead.",
+  "correction": "Use released-dev12 timeoutSeconds=60 and the same once-computed absolute 60-second instant as notAfter. No runtime package, product deadline or business assertion changed.",
+  "coupled_cleanup": "After abort, wait on the original retained root before closing its console lease; no PID lookup. One pure regression failed before repair, then all12 fixture guards passed.",
+  "focused_junit": "C:\\Users\\lsheng2\\.copilot\\session-state\\1c8c37dc-01d0-4f79-831d-f73c0cacafa8\\files\\console-abort-wait-green.xml",
+  "runtime_lane": "released-dev12 unchanged",
+  "same_failure_repair_attempt": 1,
+  "next_run": "Fresh owned allocator run; stop on the first native case failure because its session lease is intentionally no longer reusable after failed workload cleanup.",
+  "acceptance": "No group PASS inferred before that run."
+}

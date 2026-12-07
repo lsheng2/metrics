@@ -62,7 +62,8 @@ def test_real_chat_streams_preserve_identity_and_terminate_before_normal_exit(tm
                         run = host.request("POST", "/ai/api/chat/messages", {
                             "sessionId": session["sessionId"], "content": "Synthetic hold.",
                             "clientMessageKey": f"b5-{index}",
-                            "deadlineAt": (datetime.now(timezone.utc) + timedelta(seconds=60)).isoformat().replace("+00:00", "Z"),
+                            "timeoutSeconds": 60,
+                            "notAfter": (datetime.now(timezone.utc) + timedelta(seconds=60)).isoformat().replace("+00:00", "Z"),
                         })
                         assert replies[index].entered.wait(5)
                         stream = host.stream(f'/ai/api/chat/runs/{run["runId"]}/events')

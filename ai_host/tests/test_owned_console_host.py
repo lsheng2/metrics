@@ -160,3 +160,20 @@ def test_forced_root_timing_is_separate_from_original_lineage_deadline(monkeypat
     receipt = json.loads((tmp_path / "owned-process.json").read_text())
     assert receipt["root_exited_at"] == 100.2 and receipt["lineage_empty_at"] >= 101.2
     assert receipt["lineage_deadline"] == 110. and not receipt["normal_exit"]
+
+
+def test_abort_waits_original_root_before_releasing_console(monkeypatch, tmp_path):
+    subject, session, spec, state, events = wired(monkeypatch, tmp_path)
+    state["code"] = 1
+    failure = ValueError("Synthetic workload failure")
+
+    def close(*, deadline):
+        assert ("wait", deadline) in events
+        events.append("session-close")
+
+    session.close = close
+    with pytest.raises(ValueError) as caught:
+        with subject.owned_console_host(session, spec, artifacts=tmp_path):
+            raise failure
+    assert caught.value is failure
+    assert events[-2:] == ["session-close", "scope-close"]

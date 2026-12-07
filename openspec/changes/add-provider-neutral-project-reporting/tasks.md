@@ -11,7 +11,8 @@ Now: G1 commit `1056548` approved by owner at 2026-12-07 10:27:55.550 +08:00.
 Implementation clock started at 10:28:23 +08:00; hard deadline is 13:28:23 +08:00.
 The 2026-12-07 D1-D6 directive was received at 09:18:53.475 +08:00 and is the current owner decision.
 Next: continue remaining L0/L1 gates. F1 ordinary dev12 witness passed at `b4435d1`.
-Native console group had one setup failure; self-only actor correction is ready for its first retest.
+Actor setup is repaired; the native group reached 17 passing cases before a dev12
+fixture-schema mismatch. Its first correction and coupled cleanup guard are ready for retest.
 Blockers: No push, main merge or worktree/branch deletion is authorized before G2.
 Entry-boundary guards now pass; real ordinary startup and StopFile proof are still pending.
 

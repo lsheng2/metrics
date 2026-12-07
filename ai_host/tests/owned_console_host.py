@@ -105,6 +105,10 @@ def owned_console_host(session, spec, *, artifacts):
                 except BaseException as error:
                     failures.append(error)
                 try:
+                    if host is not None:
+                        stopped = host.root.wait(cleanup_deadline)
+                        if stopped.state != "exited":
+                            raise AssertionError("Original root exit after abort is unproved")
                     session.close(deadline=cleanup_deadline)
                 except BaseException as error:
                     failures.append(error)
