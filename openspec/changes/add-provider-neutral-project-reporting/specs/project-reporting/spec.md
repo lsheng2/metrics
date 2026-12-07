@@ -356,10 +356,10 @@ Each donor capability migration SHALL identify its fixed source revision, depend
 - **AND** SHALL NOT count it as transferred or remove its required acceptance scenarios
 
 ### Requirement: List approval binds an immutable owned population
-The proposed W3.LISTS.C contract SHALL preserve exact source provenance, complete
+The W3.LISTS.C contract SHALL preserve exact source provenance, complete
 identity projection, owned replay and atomic persistence. This new requirement
-and its proposed oracle await scoped human Checkpoint1; they are not implemented
-or approved by existing SUMMARY acceptance.
+and its oracle were approved at scoped Checkpoint1 for b66dbdb; implementation
+is not implied, and existing SUMMARY acceptance does not qualify C.
 
 #### Scenario: List approval binds exact source and complete identity projection
 - **GIVEN** an owned active project, enabled synthetic profile and supplied workbook

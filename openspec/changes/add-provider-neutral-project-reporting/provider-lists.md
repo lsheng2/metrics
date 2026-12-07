@@ -3,9 +3,10 @@
 Status: draft under coordinator reconciliation; independent packet signoff is still required.
 Canonical task status remains `tasks.md`. No source code is implemented by this document.
 
-The current C-only approval candidate is [provider-list-approval.md](provider-list-approval.md)
-with ten proposed tests and an unapplied manifest patch. It explicitly refines
-this draft's projection, API and operational exposure; neither is CODE_READY.
+The approved C-only packet is [provider-list-approval.md](provider-list-approval.md)
+with ten frozen tests and the exact manifest append approved at scoped Checkpoint1.
+It refines this older draft's projection, API and operational exposure; the
+broader C/D draft is not implementation qualification.
 A/B implementation is unchanged. D and online HSD qualification remain separate.
 
 ## 1. Boundary

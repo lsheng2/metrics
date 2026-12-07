@@ -1,10 +1,11 @@
 # W3.LISTS.C Proposed Acceptance Packet
 
-Status: PROPOSED. No new Checkpoint 1, product implementation or feature
-qualification is granted by this document. `tasks.md` remains the only ledger.
+Status: APPROVED FOR IMPLEMENTATION at scoped Checkpoint1,2026-12-08T06:30:48.575+08:00,
+for `b66dbdb2638b3fa424ffb2f7da83865aa0215b9d`. This is not feature qualification.
+`tasks.md` remains the only ledger.
 This narrows the C portion of `provider-lists.md`; A/B remain unchanged and D
 remains separate. The exact proposed tests and append-only manifest patch are
-the approval candidate, not replacements for the existing SUMMARY oracle.
+the approved C oracle, not replacements for the existing SUMMARY oracle.
 
 ## Outcome, Non-goals And Budget
 
@@ -18,7 +19,7 @@ migration, runtime promotion, scheduler or external activation is included.
 Source-independent local archive and report configuration retain their existing
 authorization; C is not an inspection-only lock on every Stage operation.
 
-Proposed implementation budget: five acceptance-group milestones, then re-plan.
+Approved implementation budget: five acceptance-group milestones, then re-plan.
 Each milestone first identifies its exact producer/consumer files and focused
 checks; split module-crossing consumer work before execution. No old validation
 deadline is extended. Real-state actions retain their separate permission gates.
@@ -138,7 +139,7 @@ Workspace availability is derived from the owned Stage as top-level
 remains separate. These are display facts, not mutable configuration or authority.
 No blanket page denial or hidden feature flag is introduced.
 
-## Proposed Oracle And Approval
+## Frozen Oracle And Approval
 
 | Group | Observable requirement | Nodes |
 | --- | --- | --- |
@@ -150,8 +151,8 @@ No blanket page denial or hidden feature flag is introduced.
 
 Tests: `project_management/tests/test_provider_list_approval_proposal.py` and
 `provider_list_approval_proposal_support.py`. Each node is non-strict xfail with
-its exact group reason. The manifest append is only a proposed patch:
-`provider-list-approval-manifest.patch.json`; the current manifest is unchanged.
+its exact group reason. The exact append in `provider-list-approval-manifest.patch.json` was approved and
+applied; the seven existing SUMMARY entries are unchanged.
 All five scenario names are in the change's project-reporting delta spec.
 
 Current results demonstrate intended missing-API XFAILs, not exercised business
@@ -166,6 +167,6 @@ Source design: external contract SHA256
 acceptance-owner mapping SHA256
 `8d36fefc5af85392f8e8b5d174e19ea9940544e18899ffe06aac8aafe6af180f`.
 The acceptance-owner amendments and executable tests refine the older draft.
-Only a person can approve their exact scoped Checkpoint1 before implementation.
+The owner approved their exact scoped Checkpoint1 before implementation.
 Docs impact now: proposal only; current product behavior is unchanged. Future
 implementation must update the human API/architecture/CLI guide, not this draft alone.

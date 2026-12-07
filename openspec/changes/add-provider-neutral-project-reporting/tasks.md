@@ -12,18 +12,25 @@ Inactivity2 passed in213.011s,11 inventories unchanged, normal Job exit0/complet
 First observer failure remains failed; only the test-owned ORM thread boundary was corrected.
 Independent delta review PASS: original RA67 synthetic contract/JOIN continuity supported by composed evidence.
 FC3 classification delivered via evidence/fast-convergence-current-frontier.json; not72RA/39parent acceptance.
-Now also: proposed LISTS-C1..5 oracle has10 intended missing-API XFAILs; business assertions have not executed.
+Now also: owner approved b66dbdb at2026-12-08T06:30:48.575+08:00; LISTS-C1..5 oracle adopted unchanged.
 Both external packets remain failed(parser, then fetch); standalone fetch/module gate recovered without repeating pytest.
-Next: obtain scoped human Checkpoint1 for provider-list-approval.md, five scenarios, ten tests and the unapplied patch.
-Only proposal preparation is authorized; no list persistence/public API implementation or real migration.
-Keep frozen SUMMARY manifest/tests unchanged; C-first/D-separate is a coordinator recommendation, not new human approval.
+Next: implement LISTS-C-1 against its two frozen nodes, with fresh baseline and focused affected-consumer checks.
+Approved C implementation uses isolated synthetic state only; no real migration/provider/model/deployment action.
+SUMMARY entries/tests stay unchanged; C assertions/support are frozen, with only passing-node xfail removal permitted.
 Blockers: FC4/parent remain open; HSD authority is policy-blocked, external/human gates are not waived.
 Retained body/import/deploy/protection contracts, scheduler disposition and M13/consumer/data gates remain separate.
 Assumptions: admitted dev12/de8c007 only; no promotion, real-data action, L2 or ordinary-serve rerun.
-Files: provider_list_approval_proposal_support.py, test_provider_list_approval_proposal.py and scoped proposal/docs.
+Files: exact PM producer/consumer ownership is refined before each C milestone; D and external gates stay separate.
 Authority: this is the sole execution ledger; no parent requirement is removed to manufacture closure.
 
 ## Current Owner Decisions
+
+- Checkpoint 1: approved 2026-12-08T06:30:48.575+08:00
+  (`b66dbdb2638b3fa424ffb2f7da83865aa0215b9d`), owner "批准".
+  Scope: provider-list-approval.md, five scenarios, ten tests/support and exact
+  five-entry manifest append. Implement C in five acceptance-group milestones
+  before re-plan; D, real data/migration/provider/model and activation are excluded.
+  Prior SUMMARY acceptance is unchanged; approval is not feature qualification.
 
 - Source: `executor-directive-2026-12-07.md`, SHA256
   `5c36b425777aa70563c0198e00ab4162ff554d62a4f0037ab12d7cf9938e5bec`.
@@ -97,6 +104,26 @@ Authority: this is the sole execution ledger; no parent requirement is removed t
   whole-topic closure after subagent connectivity recovered. Ordinary safe
   implementation proceeds; independent/human, live/data and publication gates
   are not waived by this instruction.
+
+## Approved W3.LISTS.C Milestones
+
+- [ ] C1 / LISTS-C-1: PM projection, parser/B mapping and minimal owned
+  confirmation persistence; freeze exact PM-owned files before writing.
+  Verify both C1 nodes plus directly affected PM catalog/transaction consumers.
+- [ ] C2 / LISTS-C-2: exact owner-bound replay with no current-source IO.
+  Depends on C1; verify the frozen C2 node and existing immutable replay checks.
+- [ ] C3 / LISTS-C-3: transaction failure and independent-connection convergence.
+  Depends on C1/C2; verify both C3 nodes, original-command retries and no orphans.
+- [ ] C4 / LISTS-C-4: exact codec, reader integrity and compact catalog binding.
+  Depends on C1; verify both C4 nodes and affected serialized/signature consumers.
+- [ ] C5 / LISTS-C-5: operation-specific admission and retained local configuration.
+  Depends on C1/C4; split PM, provider_sync and UI consumer subpackets before coding.
+  Verify three C5 nodes, each owner regression set and required rendered UI gates.
+
+All use the approved ten frozen nodes/support, not rewritten assertions.
+Native packets retain explicit original ownership/bounds and synthetic-only state.
+Five-group budget ends in independent scoped review and re-plan, not automatic
+parent closure. Record each verified commit in this ledger; no second plan.
 
 ## Fast Convergence Milestones
 
