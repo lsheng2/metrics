@@ -199,6 +199,7 @@
       "selectors": [
         "scripts/tests/test_validation_fixture_source_isolation.py",
         "scripts/tests/test_ordinary_serve_harness.py",
+        "scripts/tests/test_owned_console_actor.py",
         "scripts/tests/test_pytest_report_reconciliation.py::test_output_identity_rejects_ambiguous_or_mismatched_equals_arguments",
         "scripts/tests/test_frozen_source_inputs.py",
         "scripts/tests/test_lifecycle_simulation_support.py",

@@ -1,0 +1,82 @@
+{
+  "kind": "current-candidate-validation-and-G2-readiness",
+  "tested_code_commit": "de850bc",
+  "main_baseline": "419d3774be9e024545e0af05d3cb3c62b99c2972",
+  "runtime_lane": "released-dev12, CPython 3.13.7, ai-base-runtime 0.1.1.dev12",
+  "runner": "scripts/validation/run_report_authoring_tests.py",
+  "unique_python_testcases": 1045,
+  "python_L0_passed": 741,
+  "python_L1_passed": 304,
+  "python_failed": 0,
+  "python_errors": 0,
+  "python_skipped": 0,
+  "L2_executed": 0,
+  "node_passed": 21,
+  "groups": {
+    "host-pure": ["D:\\AIGC\\m13-1207\\convergence-de850bc\\host-pure-final.xml", 227],
+    "host-owned-capture": ["D:\\AIGC\\m13-1207\\convergence-de850bc\\host-owned-capture.xml", 25],
+    "host-private-console": ["D:\\AIGC\\m13-1207\\convergence-b6e3f5e\\host-private-console-v3\\junit.xml", 30],
+    "nonhost-pure-product": ["D:\\AIGC\\m13-1207\\convergence-b4435d1\\nonhost-pure-product-v2.xml", 104],
+    "nonhost-owned-product": ["D:\\AIGC\\m13-1207\\convergence-de850bc\\nonhost-owned-product.xml", 142],
+    "nonhost-owned-browser": ["D:\\AIGC\\m13-1207\\convergence-de850bc\\nonhost-owned-browser.xml", 18],
+    "retained-primitives": ["C:\\Users\\lsheng2\\.copilot\\session-state\\1c8c37dc-01d0-4f79-831d-f73c0cacafa8\\files\\f1-primitives-v1.xml", 196],
+    "validation-pure": ["D:\\AIGC\\m13-1207\\convergence-de850bc\\validation-pure-final.xml", 214],
+    "validation-owned": ["D:\\AIGC\\m13-1207\\convergence-de850bc\\validation-owned.xml", 88],
+    "F1": ["D:\\AIGC\\m13-1207\\convergence-de850bc\\f1-native-final.xml", 1]
+  },
+  "counting": "Counted unique classname/name testcase identities across reports, rejecting failures/errors/skips/duplicates. The nonhost-owned suite header counts146 including subtest aggregation; it has142 actual testcase identities. Raw XML is unchanged.",
+  "carry_scope": "Product implementation and primitives are unchanged after b4435d1; later commits only fix validation actor/request/setup behavior. Affected host/validation groups were rerun. No old candidate arithmetic substitutes for current selected evidence.",
+  "F1": {
+    "root": "D:\\AIGC\\m13-1207\\ordinary-serve-de850bc-final",
+    "job_sha256": "e6e111162773eb1b73d082e1cb485f0941e9d0a58c83ebfaa48fd7ad5aaa22aa",
+    "receipt_sha256": "0db82e741917f174431f7bd7da3c92fe4ab1639b76a380b599d8c215e324bc66",
+    "ordinary_argv_without_isolated_flag": true,
+    "runtime": "0.1.1.dev12",
+    "http_ready": true,
+    "stop_file_exit_code": 0,
+    "clean_resource_reports": true,
+    "outer_job": "normal complete-empty",
+    "emergency_cleanup": null,
+    "forced_cleanup": false
+  },
+  "other_gates": {
+    "module_boundaries": "1472 files;62 existing baseline entries;PASS",
+    "file_size_and_whitespace": "PASS",
+    "openspec_strict": "PASS",
+    "isolated_django_check": "Repository runner --django-check: no issues",
+    "frontend": "npm --prefix ui_web/frontend run check: generated/vendor assets current, CSS lint passed,152 contrast pairs with0 failures/warnings",
+    "node": "node --test ui_web/tests/report_completion_boundaries_test.mjs ui_web/tests/report_link_caret_test.mjs:21 passed"
+  },
+  "credential_scan": {
+    "tool_version": "Gitleaks 8.30.1",
+    "tool_path": "C:\\Users\\lsheng2\\metrics-tools\\gitleaks-8.30.1\\gitleaks.exe",
+    "tool_sha256": "17157e2ee8b76fc8b1d8bee607a250e34b8a8023c8bc81822d4b5ee4d78fcb7c",
+    "official_zip_sha256": "d29144deff3a68aa93ced33dddf84b7fdc26070add4aa0f4513094c8332afc4e",
+    "config_sha256": "d56eb8427a4a054face1feb6ba528c0e2bcdba453b2fcb9c9405c5644e07fa11",
+    "command": "gitleaks git . --log-opts=419d377..de850bc --config <task-tools>/full-scan.toml --gitleaks-ignore-path <task-tools>/empty.gitleaksignore --ignore-gitleaks-allow --redact=100 --no-banner --no-color --report-format json --report-path <private-report> --max-archive-depth 2 --timeout 180",
+    "commits_scanned": 269,
+    "raw_exit_code": 1,
+    "findings": 10,
+    "redacted_report": "C:\\Users\\lsheng2\\metrics-git-backup\\scan-de850bc-redacted.json",
+    "report_sha256": "13dbd06044c0c2ccf99effa0b8a7508971cb38269bd08697514c4197735b200c",
+    "disposition": "Four client_run_key, four source_key_hash and two item_key findings in the legacy synthetic fixture at commit715e80d. Domain semantics identify attempt IDs/content hashes/provider identity, not authentication credentials. Independently reviewed; raw findings retained, no allowlist added or zero-findings claim.",
+    "binary_coverage": "Full history numstat identified only django.mo. Both new blob versions were decoded with stdlib gettext to a private directory and scanned separately;0 findings.",
+    "binary_report": "C:\\Users\\lsheng2\\metrics-git-backup\\scan-de850bc-catalogs-redacted.json",
+    "binary_report_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "secret_values_disclosed": false
+  },
+  "final_review": {
+    "agent": "2ce677e6-005d-4d59-83ec-05ce847bf296",
+    "turn": 0,
+    "result": "No blocking finding; de850bc is suitable for a G2 request within D1-D6/G1 scope.",
+    "limit": "Read-only review, not user G2/Checkpoint2. Reviewer header count146 was corrected to142 unique cases by coordinator without changing XML."
+  },
+  "failures_preserved": [
+    "Initial PowerShell junit argument assembly: no tests ran; corrected invocation retained separately",
+    "Initial private-console actor setup WinError5: owned cleanup complete-empty; fixed self-only detach after diagnostic",
+    "Dev12 chat fixture HTTP422 and cleanup cascades: fixed request fields without deadline extension and waited original root after abort",
+    "Fatal-exit fixture missing command registration: retained timeout, then fixed registration and held-Job capture"
+  ],
+  "stop_rule": "No failure required three unsuccessful repair attempts. Validation and review completed before the 13:28:23 +08:00 hard deadline; no extension.",
+  "remaining_authority": "G2 for publication/integration; RETAIN and main-side handoff before authorized removal. L2, manual Ctrl+C and unrelated parent work remain post-merge."
+}

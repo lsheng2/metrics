@@ -10,11 +10,11 @@ Prior records: [original history](execution-history.md) and the
 Now: G1 commit `1056548` approved by owner at 2026-12-07 10:27:55.550 +08:00.
 Implementation clock started at 10:28:23 +08:00; hard deadline is 13:28:23 +08:00.
 The 2026-12-07 D1-D6 directive was received at 09:18:53.475 +08:00 and is the current owner decision.
-Next: continue remaining L0/L1 gates. F1 ordinary dev12 witness passed at `b4435d1`.
-Actor setup is repaired; the native group reached 17 passing cases before a dev12
-fixture-schema mismatch. Its first correction and coupled cleanup guard are ready for retest.
+Next: finalize the evidence-only candidate and refreshed bundle, then request G2.
+Current code `de850bc` has 1,045 unique Python passes, 21 Node passes and a fresh
+ordinary dev12 F1 pass. Final read-only review found no blocker; failed runs remain preserved.
 Blockers: No push, main merge or worktree/branch deletion is authorized before G2.
-Entry-boundary guards now pass; real ordinary startup and StopFile proof are still pending.
+Both entry-boundary and real ordinary startup/StopFile evidence now pass; G2 is still pending.
 
 ## Current Owner Decisions
 
@@ -43,14 +43,6 @@ The 10,800-second ceiling includes implementation, diagnosis, validation and evi
 
 ## Implementation And Verification After G1
 
-- [ ] FIX.CHECKS - Pass focused tests, module boundaries, size, whitespace and isolated
-  Django check in the appropriate lane; then create and verify a new bundle.
-- [ ] VERIFY.L0-L1 - Run the approved current-diff selectors through the repository runner.
-  Changed-code failures on released-dev12 are blockers, not permission to switch runtimes.
-- [ ] VERIFY.F1 - Export a candidate with `git archive`; verify absence of `.env` in
-  the export and each ancestor without reading contents. Run ordinary dev12 serve
-  under a self-owned Job harness, with a whitelist environment and no console events.
-  Require HTTP readiness, StopFile exit 0, clean reports and no unexpected Job members.
 - [ ] VERIFY.REVIEW - One read-only final-candidate review; then refresh the verified bundle.
 - [ ] VERIFY.PUBLICATION - Reproducibly scan all new commit content `419d377..candidate`
   for credentials using redacted local tooling; never expose findings' secret values.

@@ -39,3 +39,17 @@ verbatim below; runtime qualification and publication are separate.
 - [ ] FIX.SCOPE - Forward-delete approved unused modules, exports, exclusive helpers/tests;
   mark retired manifests deferred/superseded with the archive tag and exclude their gates.
   Preserve all historical evidence; update current reader docs and broken spec references.
+
+## Completed Validation Task Text
+
+The current-code validation and read-only final review completed before the G1
+deadline. Current publication/removal authority remains in `tasks.md`.
+
+- [ ] FIX.CHECKS - Pass focused tests, module boundaries, size, whitespace and isolated
+  Django check in the appropriate lane; then create and verify a new bundle.
+- [ ] VERIFY.L0-L1 - Run the approved current-diff selectors through the repository runner.
+  Changed-code failures on released-dev12 are blockers, not permission to switch runtimes.
+- [ ] VERIFY.F1 - Export a candidate with `git archive`; verify absence of `.env` in
+  the export and each ancestor without reading contents. Run ordinary dev12 serve
+  under a self-owned Job harness, with a whitelist environment and no console events.
+  Require HTTP readiness, StopFile exit 0, clean reports and no unexpected Job members.
