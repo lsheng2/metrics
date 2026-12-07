@@ -1,3 +1,4 @@
+import json
 import re
 import threading
 
@@ -19,6 +20,102 @@ from ui_web.tests.report_authoring_browser_support import (
                    METRICS_PROJECT_LOCAL_OPERATOR_USERNAME='',
                    WHITENOISE_AUTOREFRESH=True)
 class TestReportAuthoringLifecycleBrowser(ReportAuthoringBrowserTestCase):
+    def test_shouldDrainCheckpointAndProtectExactSaveBeforeSendingWhileRetainingNewEdits(self):
+        draft = self.create_draft(770)
+        with browser_page(self.editor_url(draft.draft_id)) as page:
+            page.set_default_timeout(10000)
+            page.evaluate("""
+                () => {
+                    const originalFetch = window.fetch.bind(window);
+                    const recoveryUrl = document.querySelector('[data-report-editor]').dataset.recoveryUrl;
+                    const trace = window.__recoverySaveRace = {
+                        checkpoints: [], completed: [], saves: [],
+                        releaseCheckpoint: null, releaseSave: null,
+                    };
+                    window.fetch = async (...args) => {
+                        const url = String(args[0]), options = args[1] || {};
+                        if (url === recoveryUrl && options.method === 'POST') {
+                            const checkpoint = JSON.parse(options.body);
+                            trace.checkpoints.push(checkpoint);
+                            if (trace.checkpoints.length === 1) {
+                                await new Promise(resolve => { trace.releaseCheckpoint = resolve; });
+                            }
+                            const response = await originalFetch(...args);
+                            if (response.ok) trace.completed.push(checkpoint);
+                            return response;
+                        }
+                        if (url.endsWith('/save/') && options.method === 'POST') {
+                            trace.saves.push({
+                                fields: Object.fromEntries(options.body.entries()),
+                                completed: structuredClone(trace.completed),
+                            });
+                            await new Promise(resolve => { trace.releaseSave = resolve; });
+                        }
+                        return originalFetch(...args);
+                    };
+                }
+            """)
+            try:
+                region = self._blank_note(page, 0)
+                self._type_in_editor(region, page, 'older checkpoint')
+                page.wait_for_function('Boolean(window.__recoverySaveRace.releaseCheckpoint)')
+                region.locator('.ProseMirror').fill('submitted B')
+                early_saves = page.evaluate("""
+                    async () => {
+                        document.querySelector('[data-report-authored-form]').requestSubmit();
+                        // A task boundary drains submit's promise continuations without a timed sleep.
+                        await new Promise(resolve => {
+                            const channel = new MessageChannel();
+                            channel.port1.onmessage = () => {
+                                channel.port1.close(); channel.port2.close(); resolve();
+                            };
+                            channel.port2.postMessage(null);
+                        });
+                        return window.__recoverySaveRace.saves.length;
+                    }
+                """)
+                self.assertEqual(0, early_saves, 'Save was sent while its older checkpoint was active')
+                page.evaluate('window.__recoverySaveRace.releaseCheckpoint()')
+                page.wait_for_function('Boolean(window.__recoverySaveRace.releaseSave)')
+                sent = page.evaluate('window.__recoverySaveRace.saves[0]')
+                self.assertEqual(2, len(sent['completed']))
+                protected = sent['completed'][-1]['content']['save_request']
+                self.assertIsNotNone(protected)
+                fields = sent['fields']
+                self.assertEqual(fields['command_id'], protected['command_id'])
+                self.assertEqual(int(fields['expected_revision']), protected['expected_revision'])
+                self.assertEqual(fields['expected_revision_hash'], protected['expected_revision_hash'])
+                self.assertEqual(json.loads(fields['authored_edits']), protected['edits'])
+                self.assertEqual(json.loads(fields['continuity_changes']), protected['continuity_changes'])
+                self.assertIn('submitted B', authored_text_from_fields(fields))
+                self.assertNotIn('older checkpoint', authored_text_from_fields(fields))
+                region.locator('.ProseMirror').fill('submitted B local C')
+                with page.expect_response(lambda response: response.url.endswith('/save/')
+                                          and response.request.method == 'POST') as response:
+                    page.evaluate('window.__recoverySaveRace.releaseSave()')
+                self.assertEqual(200, response.value.status, response.value.text())
+                self._wait_for_save_idle(page)
+                self.assertEqual('true', self._authoring_state(page)['dirty'])
+                page.wait_for_function("""
+                    window.__recoverySaveRace.completed.some(checkpoint =>
+                        checkpoint.base_revision === 2 &&
+                        JSON.stringify(checkpoint.content.edits).includes('local C'))
+                """)
+                latest = page.evaluate('window.__recoverySaveRace.completed.at(-1)')
+                self.assertIsNone(latest['content']['save_request'])
+                saved = self.service.get(self.actor, self.project.id, self.stage.id, draft.draft_id)
+                self.assertEqual(2, saved.revision)
+                self.assertIn('submitted B', fragment_text(saved.authored_edits[0].fragment))
+                self.assertNotIn('local C', fragment_text(saved.authored_edits[0].fragment))
+            finally:
+                page.evaluate("""
+                    () => {
+                        const trace = window.__recoverySaveRace;
+                        trace?.releaseCheckpoint?.();
+                        trace?.releaseSave?.();
+                    }
+                """)
+
     def test_shouldKeepLocalEditDirtyWhenDelayedAcceptedSaveReturnsAndThenSaveIt(self):
         draft = self.create_draft(720)
         save_fields = []
@@ -110,8 +207,11 @@ class TestReportAuthoringLifecycleBrowser(ReportAuthoringBrowserTestCase):
             page.route('**/save/', lose_first_response)
             editor = self._blank_note(page, 0)
             self._type_in_editor(editor, page, 'retry A')
-            page.locator('[data-report-save-button]').click()
-            self.assertTrue(first_accepted.wait(10))
+            with page.expect_event('requestfailed', predicate=lambda request:
+                                   request.method == 'POST' and request.url.endswith('/save/')
+                                   and len(save_fields) == 1, timeout=10000):
+                page.locator('[data-report-save-button]').click()
+            self.assertTrue(first_accepted.is_set())
             self._wait_for_save_idle(page)
             editor.locator('.ProseMirror').click()
             page.keyboard.type(' local B')

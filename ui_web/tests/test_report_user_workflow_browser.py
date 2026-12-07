@@ -127,17 +127,34 @@ class TestReportUserWorkflowBrowser(ReportHistoryUiBrowserSupport):
                 page.locator('[data-continuity-current-note-id] [data-report-editor-surface]').click()
                 page.locator('[data-continuity-current-note-id] .ProseMirror').fill('Server saved but reply lost.')
                 submitted = []
+                accepted = False
+                protected = None
 
                 def lose_save_reply(route):
+                    nonlocal accepted
                     submitted.append(route.request.post_data)
                     response = route.fetch()
                     self.assertEqual(200, response.status, response.text())
+                    accepted = True
                     route.abort()
 
+                def post_acceptance_checkpoint(response):
+                    nonlocal protected
+                    if '/recovery/' not in response.url or response.request.method != 'POST':
+                        return False
+                    payload = json.loads(response.request.post_data or '{}')
+                    intent = payload.get('content', {}).get('save_request')
+                    if not intent:
+                        return False
+                    if protected is None:
+                        protected = payload
+                        return False
+                    return (accepted and payload['client_id'] == protected['client_id']
+                            and payload['sequence'] > protected['sequence']
+                            and intent['command_id'] == protected['content']['save_request']['command_id'])
+
                 page.route('**/save/', lose_save_reply)
-                with page.expect_response(lambda response: '/recovery/' in response.url
-                                          and response.request.method == 'POST'
-                                          and '"save_request":{' in (response.request.post_data or '')) as checkpoint:
+                with page.expect_response(post_acceptance_checkpoint) as checkpoint:
                     page.locator('[data-report-save-button]').click()
                 self.assertEqual(200, checkpoint.value.status, checkpoint.value.text())
                 self.assertFalse(checkpoint.value.json()['result']['restorable'])
@@ -151,6 +168,8 @@ class TestReportUserWorkflowBrowser(ReportHistoryUiBrowserSupport):
                     page.locator('[data-recovery-download]').click()
                 artifact = json.loads(Path(pending.value.path()).read_text(encoding='utf-8'))
                 self.assertIsNotNone(artifact['content']['save_request'])
+                self.assertEqual(protected['client_id'], artifact['client_id'])
+                self.assertEqual(protected['content']['save_request'], artifact['content']['save_request'])
                 self.assertFalse(artifact['restorable'])
                 with page.expect_response(lambda response: '/recovery/' in response.url and response.request.method == 'POST') as deleted:
                     page.locator('[data-recovery-discard]').click()

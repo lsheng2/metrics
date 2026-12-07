@@ -1,0 +1,98 @@
+{
+  "kind": "mounted-recovery-save-ordering-regression",
+  "product_baseline": "8bae6c3940f46910afe1ee75dcba16a9cf32c274",
+  "selector": "ui_web/tests/test_report_authoring_lifecycle_browser.py::TestReportAuthoringLifecycleBrowser::test_shouldDrainCheckpointAndProtectExactSaveBeforeSendingWhileRetainingNewEdits",
+  "red": {
+    "report": "D:\\AIGC\\m13-1208\\recovery-save-mounted-red-0201-f4c2\\report.json",
+    "report_sha256": "2ff0bbd5b1e39caff2a9b8d817f4f6f0ab44f65be8a669e3b1fdd4408af86680",
+    "test_sha256": "0d0f0beed26c522cba4bc12b035ceea9b015c9d23286f4aaf3794282dd682dae",
+    "result": "EXPECTED_ASSERTION_FAILURE",
+    "assertion": "Save was sent while its older checkpoint was active",
+    "checkpoint_completed": 0,
+    "save_fetch_invocations": 1,
+    "pytest_exit_code": 1,
+    "pytest_seconds": 12.07,
+    "total_seconds": 19.732,
+    "bound_inputs": 2712,
+    "inputs_unchanged": true,
+    "operation_seconds": 300,
+    "failure_cleanup_seconds": 5,
+    "job": "normal complete-empty; observer exit0 reports inner pytest exit1",
+    "emergency_cleanup": false
+  },
+  "scope": "Real mounted editor/recovery coordinator with controlled fetch transport and synthetic repository SPI; product code unchanged.",
+  "not_proved": [
+    "The historical Thursday exception was ARCHIVE_BUSY.",
+    "This test held a real Git repository lock.",
+    "Later exact-request and concurrent-edit assertions passed.",
+    "The complete week or RA67 passed."
+  ],
+  "implementation": {
+    "report": "D:\\AIGC\\m13-1208\\recovery-save-implementation-0211-a2d9\\report.json",
+    "report_sha256": "1e3cde2b33fa01d45d0e62efd265652c4c3c643f6de7e856f0df90b8467cc7e4",
+    "node_passed": 19,
+    "behavior": "Drain old checkpoint, protect exact Save intent, pause writes during Save; resume dirty edits and preserve uncertain request identity.",
+    "limitation": "Unknown checkpoint outcome fences Save for this writer lifetime only; no cross-tab/remount quiescence guarantee.",
+    "definite_rejection": "Allow Save with recovery warning; missing optional recovery is a no-op."
+  },
+  "independent_static_review": {
+    "report": "D:\\AIGC\\m13-1208\\independent-recovery-review-0236-c8e5\\final-review.json",
+    "report_sha256": "0b3119a86567ebaa36c7fd3c4c036c0b073a9062d2db55ddc4b9d641780a2a55",
+    "product_blocker_demonstrated": false,
+    "test_findings": [
+      "Select the post-acceptance checkpoint for the same client/command and later sequence, not the new pre-Save checkpoint.",
+      "Replace blocking Event.wait with Playwright-pumped requestfailed synchronization at the same 10-second limit."
+    ],
+    "independent_node_runs": 0,
+    "preflight_failure": "Reviewer whole-module AST comparison misclassified required import json; per-function diagnosis confirmed original functions unchanged.",
+    "disposition": "Accept two fixture-only corrections preserving all original business assertions; retain failed preflight."
+  },
+  "green_preflight_failure": {
+    "report": "D:\\AIGC\\m13-1208\\recovery-save-mounted-green-0240-a6d3\\report.json",
+    "report_sha256": "50cf6f1e64815d434c6d919ac6f8bf1bae928f0662ddee952aa6e9816d65678d",
+    "reason": "External wrapper changed Git system-config visibility and decoded gate output with cp1252.",
+    "native_attempts": 0,
+    "product_failure": false,
+    "resolution": "Coordinator ran repository gates directly with PYTHONUTF8=1 and -X utf8, without changing global/repository Git configuration."
+  },
+  "coordinator_checks": {
+    "node_command": "node --test ui_web\\tests\\report_recovery_test.mjs",
+    "node_passed": 19,
+    "file_size_checked": 10,
+    "whitespace": "PASS",
+    "openspec_strict": "PASS",
+    "module_report": "D:\\AIGC\\m13-1208\\coordinator-recovery-module-b0d7.json",
+    "module_files": 1479,
+    "existing_baseline_violations": 62,
+    "new_module_violations": 0,
+    "tool_shell_id": "9667"
+  },
+  "independent_signoff": {
+    "report": "D:\\AIGC\\m13-1208\\independent-recovery-f1f2-0252-9c31\\final-review.json",
+    "report_sha256": "7b81834d757f50678879b199194533e36570ebbb798ce86dbc467b20b2f86c08",
+    "verdict": "SCOPED_PASS",
+    "closed_findings": ["F1 checkpoint phase selection", "F2 Playwright event pumping"],
+    "independent_node_passed": 19,
+    "mounted_artifacts_verified": 21,
+    "native_rerun": false,
+    "scope": "Allow scoped commit and one fresh original full-week2700s/5s after final gates; no whole-week or parent acceptance."
+  },
+  "green": {
+    "report": "D:\\AIGC\\m13-1208\\recovery-save-mounted-green-0246-c9f7\\report.json",
+    "report_sha256": "0292580070776f56ae65dbf6dd0161d270014ab084c4057b70ba4f1d3ed64002",
+    "junit_sha256": "511b479c98ff896d7e69af2988d3124f0dbdd5136a38626e54da2ddd2440bca2",
+    "passed": 5,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "pytest_seconds": 51.96,
+    "total_seconds": 59.168,
+    "bound_inputs": 2716,
+    "inputs_unchanged": true,
+    "job": "exit0 normal complete-empty",
+    "emergency_cleanup": false,
+    "scope": "Ordering/exact intent, concurrent edit, uncertain accepted Save retry, remount cleanup and downloadable non-replayed lost-response checkpoint.",
+    "test_changes": "Two reviewed synchronization/phase-selection corrections; original business assertions and new ordering oracle retained.",
+    "not_proved": "Real Git lock contention, cross-tab/remount quiescence, historical exception identity or complete RA67/week."
+  }
+}

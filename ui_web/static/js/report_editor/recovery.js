@@ -1,8 +1,42 @@
 import { canRestoreRecovery, createCheckpointWriter } from './recovery_state.js';
 
+export async function requestRecovery(target, payload, csrf) {
+    const response = await fetch(target, {
+        method: payload === undefined ? 'GET' : 'POST', credentials: 'same-origin',
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-CSRFToken': csrf },
+        ...(payload === undefined ? {} : { body: JSON.stringify(payload) }),
+        signal: AbortSignal.timeout(8000),
+    });
+    const value = await response.json();
+    if (response.ok && value?.error === null && value.result !== null && value.result !== undefined) {
+        if (payload?.sequence !== undefined && [
+            'client_id', 'sequence', 'base_revision', 'base_revision_hash', 'snapshot_hash', 'template_hash',
+        ].some(key => value.result[key] !== payload[key])) throw new Error('RECOVERY_FAILED');
+        return value.result;
+    }
+    const error = new Error(value?.error?.code || 'RECOVERY_FAILED');
+    if (!response.ok && response.status >= 400 && (response.status < 500 || response.status === 503)
+        && value?.result === null && typeof value.error?.code === 'string') {
+        error.recoveryOutcome = 'rejected';
+    }
+    throw error;
+}
+
+export function recoverySaveRequest(value) {
+    if (!value) return null;
+    const fields = Object.fromEntries(value.entries);
+    return {
+        command_id: fields.command_id, expected_revision: Number(fields.expected_revision),
+        expected_revision_hash: fields.expected_revision_hash,
+        edits: JSON.parse(fields.authored_edits), continuity_changes: JSON.parse(fields.continuity_changes || '[]'),
+    };
+}
+
 export function createRecoveryController(root, { capture, restore, blocked }) {
     const host = root.querySelector('[data-report-recovery]');
-    if (!host || !root.dataset.recoveryUrl) return { changed() {}, async saved() {}, destroy() {} };
+    if (!host || !root.dataset.recoveryUrl) return {
+        changed() {}, async prepareSave() {}, async saved() {}, resume() {}, destroy() {},
+    };
     const url = root.dataset.recoveryUrl;
     const status = host.querySelector('[data-recovery-status]');
     const choices = host.querySelector('[data-recovery-choices]');
@@ -20,15 +54,7 @@ export function createRecoveryController(root, { capture, restore, blocked }) {
     const setStatus = value => { if (!destroyed) status.textContent = value; };
     async function request(target, payload) {
         const csrf = root.querySelector('[name="csrfmiddlewaretoken"]')?.value || '';
-        const response = await fetch(target, {
-            method: payload === undefined ? 'GET' : 'POST', credentials: 'same-origin',
-            headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-CSRFToken': csrf },
-            ...(payload === undefined ? {} : { body: JSON.stringify(payload) }),
-            signal: AbortSignal.timeout(8000),
-        });
-        const value = await response.json();
-        if (!response.ok || value.error) throw new Error(value.error?.code || 'RECOVERY_FAILED');
-        return value.result;
+        return requestRecovery(target, payload, csrf);
     }
     function syncButtons() {
         const item = loaded.find(value => value.client_id === choices.value);
@@ -108,6 +134,10 @@ export function createRecoveryController(root, { capture, restore, blocked }) {
     refresh();
     return {
         changed() { if (!restoring) writer.changed(); },
+        async prepareSave() {
+            if (restoring || destroyed) throw new Error('RECOVERY_STOPPED');
+            return writer.prepareSave();
+        },
         async saved() {
             await writer.stop();
             for (const item of [receipt, restoredFrom].filter(Boolean)) {
@@ -115,7 +145,7 @@ export function createRecoveryController(root, { capture, restore, blocked }) {
             }
             receipt = restoredFrom = null;
         },
-        resume() { writer.resume(); writer.changed(); },
-        destroy() { destroyed = true; events.abort(); writer.stop(); },
+        resume() { if (!destroyed) { writer.resume(); writer.changed(); } },
+        destroy() { destroyed = true; events.abort(); writer.destroy(); },
     };
 }

@@ -1,0 +1,32 @@
+{
+  "kind": "original-full-week-thursday-save-failure",
+  "candidate": "8bae6c3940f46910afe1ee75dcba16a9cf32c274",
+  "report": "D:\\AIGC\\m13-1208\\independent-full-week-8bae6c3-0122-e9b4\\final-review.json",
+  "report_sha256": "337921849608cba4a858701b5525e124997dee09e1a15ac6ca55aa4f30a0efa1",
+  "result": "FAILED_ORIGINAL_FULL_WEEK",
+  "completed_days": ["2026-10-26", "2026-10-27", "2026-10-28"],
+  "wednesday_restart": "passed",
+  "failure": "Thursday main Save HTTP400 REPORT_ARTIFACT_INVALID; explicit clear is in the submitted batch",
+  "dispatches": 3,
+  "normal_service_exit_codes": [0, 0, 0],
+  "outer_job": "failed; emergency complete-empty",
+  "cli_seconds": 876.368,
+  "deadline_exhausted": false,
+  "initial_diagnosis": {
+    "pure_in_memory_replay": "Saved context, submitted changes and resulting context/edits all validate; empty paragraph is not rejected at this boundary.",
+    "saved_revision_sha256": "cdf208fb1d66dd28fdaa6376f963326c473520adeb4f2da797a0f81d827cf2fb",
+    "response_sha256": "ead862b8c4044167adf1b16fc50a0c0448365b6eccd53d1625efbc5501187be5",
+    "same_editor_recovery": {
+      "client_id": "1c61f5ba-6bbb-49cb-acbd-d6f1cb7c16ad",
+      "sequence": 5,
+      "same_three_edit_ids": true,
+      "saved_at": "2026-12-08T01:35:42.199519+08:00",
+      "file_written_utc": "2026-12-07T17:35:42.5550763Z",
+      "save_response_written_utc": "2026-12-07T17:35:42.2117978Z"
+    },
+    "code_boundary": "ReportRecoveryService.put holds _report_repository(write=True) across saved_at/store.write; ReportDraftService maps ARCHIVE_BUSY to REPORT_ARTIFACT_INVALID. Editor submit pauses recovery only after successful Save.",
+    "limit": "Historical raw exception was not retained. Timestamp/code correlation supports lock overlap; deterministic regression still required."
+  },
+  "not_reached": ["Thursday stale409", "weekly", "next-week", "pending-gap"],
+  "acceptance_boundary": "No partial-day splicing or complete RA67/parent qualification."
+}

@@ -7,19 +7,24 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: readiness fix passed46 L0 cases and independent46 rerun; original43 tests unchanged.
-Independent copied-state startup/restart returned200 in10.323s/9.813s inside45s;
-all services/Job exited normally, zero AI. evidence/fast-convergence-readiness-fix.json binds proof.
-The51939b4 full-week failure remains FAILED; no completed days are carried forward.
-Next: commit, then ONE fresh original full-week from Monday,2700s/5s; stop at first failure.
-Freeze every source/input during execution. No resume, diagnostic copy or spliced day acceptance.
-Retain readiness20s/45s, stop15s, model1s probes, browser/product deadlines and all assertions.
-Budget rationale remains evidence/fast-convergence-week-budget.json;2700s is not a product SLA.
+Now:8bae6c3 full-week passed Monday-Wednesday and restart, then Thursday Save returned400
+REPORT_ARTIFACT_INVALID. All services exited0;876.368s, not timeout; old evidence remains failed.
+Pure replay validates the submitted clear and all note edits; do not weaken artifact validation.
+Same-editor recovery write overlaps failed Save; index.js stops recovery only AFTER successful Save.
+Mounted RED confirmed Save fetch starts before the older checkpoint completes; not a setup failure.
+Receipt: evidence/fast-convergence-recovery-save-ordering.json; historical server exception remains unproven.
+Barrier implemented; Node19 passed. Independent static review found no product blocker and two fixture defects.
+Both fixture corrections and five mounted consumers passed:51.96s pytest,59.168s packet, normal complete-empty.
+Coordinator Node19 and source gates passed; wrapper-only preflight failures remain recorded, not product failures.
+Independent delta signoff closed both fixture findings; independently reran Node19 and verified mounted artifacts.
+Next: final gates/scoped commit, then one fresh original full-week2700s/5s; stop on failure, no partial-day reuse.
+Unknown checkpoint outcomes fence this writer only, not cross-tab/remount execution.
+Implementation writer owns editor recovery/save code and focused tests; coordinator owns ledger/docs/evidence.
+Freeze every source/input during native execution; same selected dev12/Chrome and original oracle.
 Blockers: full RA67 and FC3/FC4 remain open; HSD reference retrieval is policy-blocked.
 Retained parent work, M13/consumer qualification and live/data/publication/human gates remain separate.
 Assumptions: admitted dev12/de8c007 only; no promotion, real-data action, L2 or ordinary-serve rerun.
-Files: tasks.md/two scoped receipts/consumer matrix, project_week_owned.py and its tests,
-plus reporting-delivery.md; no product/export/runtime/feature-list/browser-oracle change.
+Files: tasks.md/scoped receipts, editor JS/focused tests and current project-reporting.md recovery guide.
 Authority: this is the sole execution ledger; no parent requirement is removed to manufacture closure.
 
 ## Current Owner Decisions

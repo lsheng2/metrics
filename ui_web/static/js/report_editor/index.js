@@ -3,7 +3,7 @@ import { mount } from './adapter.js';
 import { createCompletionController, currentReferenceReceipts, stripReferenceMetadata } from './completion.js';
 import { createContinuityController } from './report_continuity.js';
 import { createAssistController } from './assist.js';
-import { createRecoveryController } from './recovery.js';
+import { createRecoveryController, recoverySaveRequest } from './recovery.js';
 import { recoveryTargetKey } from './recovery_state.js';
 
 const EMPTY = { schema_version: 2, blocks: [] };
@@ -349,6 +349,8 @@ function initializeReportAuthoring(root) {
         }
         const body = formDataFromEntries(submittedSave.entries);
         try {
+            await recovery.prepareSave();
+            if (destroyed || submittedEpoch !== saveEpoch) return;
             const response = await fetch(form.action, {
                 method: 'POST',
                 credentials: 'same-origin',
@@ -372,7 +374,6 @@ function initializeReportAuthoring(root) {
                     window.location.assign(payload.redirect_url);
                     return;
                 }
-                recovery.resume();
             }
             rotateCommandId();
             refreshDirty();
@@ -391,10 +392,10 @@ function initializeReportAuthoring(root) {
                 showHumanLinkConversion();
             }
             setDirty(true);
-            recovery.changed();
         } finally {
             if (!destroyed) {
                 saving = false;
+                if (dirty || uncertainSave) recovery.resume();
                 syncDisabled();
             }
         }
@@ -424,16 +425,6 @@ function initializeReportAuthoring(root) {
         if (finalizeRevision) finalizeRevision.textContent = revision;
         const finalizeHash = root.querySelector('[data-report-finalize-revision-hash]');
         if (finalizeHash) finalizeHash.textContent = revisionHash.slice(0, 12);
-    }
-
-    function recoverySaveRequest(value) {
-        if (!value) return null;
-        const fields = Object.fromEntries(value.entries);
-        return {
-            command_id: fields.command_id, expected_revision: Number(fields.expected_revision),
-            expected_revision_hash: fields.expected_revision_hash,
-            edits: JSON.parse(fields.authored_edits), continuity_changes: JSON.parse(fields.continuity_changes || '[]'),
-        };
     }
 
     async function restoreRecovery(content) {
