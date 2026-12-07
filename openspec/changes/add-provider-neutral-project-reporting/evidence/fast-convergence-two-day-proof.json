@@ -1,0 +1,65 @@
+{
+  "kind": "bounded-two-day-mounted-current-release-proof",
+  "status": "PASS_WITH_SCOPED_EVIDENCE_NOT_PARENT_ACCEPTANCE",
+  "source_commit": "20f7fec6159a37ea63a3b7a7dce2ccd1b7fb21e2",
+  "root": "D:\\AIGC\\m13-1207\\fast-ad9eab6-two-day-v2",
+  "selector": "ui_web/tests/test_report_daily_ui_browser.py::TestReportDailyUiBrowser::test_shouldCarryEditablePersistentReferenceIntoActualNextDay",
+  "runtime_lane": "released-dev12 / CPython3.13.7",
+  "source_files_bound": 1345,
+  "input_and_chrome_hashes_stable": true,
+  "normal_complete_empty": true,
+  "root_exit": 0,
+  "emergency_cleanup": null,
+  "job_seconds": 145.73479909999878,
+  "operation_seconds": 300,
+  "cleanup_seconds": 5,
+  "cases": {
+    "passed": 1,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "artifacts": {
+    "inputs.json": "9e6256e29deeec3e974698a3c61f8e29a73b4d08242f280797c1f216c0862389",
+    "job.json": "95302973c4c7e6187fa1c676ea0163b57bf97d5f6fef7742239fba506c67b7af",
+    "post-run.json": "14d13f23ab89f1671326fd295416c1b8c337fa685fe1dac88f424afe159a6d46",
+    "stdout.txt": "2c756d69a62d4a91ad45c3bc0c61c773dea0d4707c0a118637b514b8b8c8c2b1",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "junit.xml": "6c01b906ae723d1089ea4e4495fbf31be6630cdfd882209a3ce13469e87d753b"
+  },
+  "ui_result": {
+    "path": "D:\\AIGC\\scrum_dashboard\\.tmp\\dashboard-delivery-20261105\\daily-two-day-60e9c6b5-6ddf-4d6d-bc11-7b8d750fa05f\\result.json",
+    "sha256": "7d641ec823f57a5c61bddda40e46a10383c3b753cdb23f3954a3db0ee9b0d0d2",
+    "artifact_count": 20,
+    "runtime_task_calls": 0,
+    "reference_lookups": 1,
+    "historical_association_kind": "source_publication"
+  },
+  "established": [
+    "Actual Monday and Tuesday prepare/edit/save/reopen/finalize through browser and temporary Git",
+    "Red Monday note and blue Tuesday reference/text preserved",
+    "Historical reference association bound to Monday publication/hash/commit",
+    "Monday canonical content and all original publication bytes unchanged",
+    "Duplicate Tuesday preparation preserves existing publication and reports unapplied baseline choice",
+    "Editorial baseline advances only on Finalize",
+    "No runtime task call or second reference lookup"
+  ],
+  "scope_to_requirements": {
+    "RA43": "Two-day human content preservation; not three-day case",
+    "RA45": "No AI dispatch here; does not prove late-candidate rejection",
+    "RA52": "Save vs Finalize baseline distinction in this two-day path",
+    "RA63": "Old publication immutability; not all concurrent CAS/correction branches",
+    "RA67": "Mounted two-day manual subset only, not AI-to-new-week joined acceptance"
+  },
+  "prior_failure": "fast-convergence-two-day-failure.json remains FAILED_STOP_NO_RETRY for its original packet",
+  "correction": "Fresh outside-checkout temporary root; identical test body, guard and time limits",
+  "not_claimed": [
+    "Whole RA01-RA72",
+    "AI-assisted full week or process restart",
+    "Live model/provider/HSD/Outlook",
+    "L2 launcher qualification",
+    "AIB HEAD/M13 consumption",
+    "Independent or human signoff",
+    "Whole topic closure"
+  ]
+}

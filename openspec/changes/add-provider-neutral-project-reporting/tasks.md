@@ -7,19 +7,19 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: ad9eab6 records the revised route, consumer matrix,72-entry inventory and20
-focused passes. The first mounted packet stopped at fixture setup: harness TEMP
-was inside the checkout, correctly refused by the existing archive-root guard.
-Next: close that failed packet intact; locally re-plan only its environment root
-outside all source repositories before a fresh bounded packet. No product repair,
-assertion change, timeout increase or identical retry is justified.
+Now: ad9eab6 records the route/matrix/72-entry inventory and20 focused passes;
+20f7fec preserves the first mounted setup failure. The fresh outside-checkout
+packet passed the unchanged two-day workflow in145.73s with normal empty Job.
+Next: FC3 remaining AI-assisted/cross-week requirement-to-node reconciliation,
+then select only the missing joined proof; FC1 independent delta signoff remains
+unavailable because the reviewer endpoint rejected its model.
 Blockers: shared-desktop L2 execution, live providers/models, real-state migration,
 broader human acceptance and publication retain their separate authorization gates.
 Assumptions: retain admitted dev12/de8c007 for Dashboard; do not silently promote
 HEAD or remove parent requirements to manufacture closure. No ordinary-serve rerun.
 Budget: three bounded evidence milestones before the FC4 release/acceptance gate;
 no repeated fixture experiments, historical H4 investigation or blanket test sweep.
-Files: tasks.md and the failed mounted-packet receipt; prior increment is committed.
+Files: tasks.md, consumer matrix, coverage index and the successful mounted receipt.
 Authority: this remains the sole execution ledger; matrices record facts, not plans.
 
 ## Current Owner Decisions
@@ -128,12 +128,22 @@ binding. Historical test counts are not added to current candidate totals.
   prerequisite, not a product bug. Proposed fresh root
   `D:\AIGC\m13-1207\fast-ad9eab6-two-day-v2` passes static ancestor/path checks.
   Finish this failed wave before another dispatch; retain300s/5s and exact node.
+  Re-planned packet result:1 pass,0 failures/errors/skips; root exit0 and normal
+  complete-empty in145.73s, no emergency cleanup. Unchanged source/Chrome bindings,
+  20 UI/result artifacts,0 task calls and1 reference lookup. See
+  [two-day proof](evidence/fast-convergence-two-day-proof.json).
+  This establishes actual manual edit/save/reopen/finalize and next-day editable
+  reference inheritance, not AI-to-new-week/three-day/restart or all RA acceptance.
 - [ ] FC4 - Select the release/acceptance packet from FC1-FC3 facts. Complete
   authorized safe implementation and consumer checks for retained contracts;
   stop only at a concrete live/data/human or newly required contract decision.
   M13 promotion requires a distinct immutable artifact and consumer/migration
   qualification, never overwriting dev12. No full-parent archive while retained
   requirements or required independent/human acceptance are open.
+  Priority: current Dashboard joined user workflow first; M13 immutable consumer
+  qualification second; other AppPackages/profile convergence remains explicit.
+  Full close still needs independent delta signoff and retained live/human gates.
+  Do not repeat ordinary Ctrl+C or call the two-day fake-provider/manual flow live AI.
 
 FC1-FC3 evidence changes use strict OpenSpec validation, size and whitespace gates.
 Behavior changes additionally use their focused tests and module/Django gates.

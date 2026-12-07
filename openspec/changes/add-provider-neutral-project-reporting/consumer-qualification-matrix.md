@@ -86,3 +86,11 @@ RA01-RA72已经逐项保留在[要求索引](evidence/authoring-current-coverage
 
 三个组使用released-dev12/CPython3.13.7、仓库no-dotenv runner和精确选择，
 各有90秒上限，均正常返回，无超时cleanup。没有将它们计为native或真实模型证据。
+
+随后[两天mounted流程](evidence/fast-convergence-two-day-proof.json)在当前released-dev12
+通过：真实组件编辑/补全/颜色、Save/reopen、临时Git定稿、次日可编辑引用继承、
+原出版字节不变及重复准备拒绝。owned Job在145.73秒正常排空，没有强制清理。
+该流程明确为人工模式：0次runtime task调用、1次合成引用lookup，不能计为真实AI或全周资格。
+首轮因验证脚本将TEMP置于源码树内而被归档保护拒绝；
+[原失败](evidence/fast-convergence-two-day-failure.json)保留，修正仅为新packet的仓库外临时根。
+产品保护、原测试断言与300秒/5秒边界均未修改。
