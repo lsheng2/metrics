@@ -1,0 +1,61 @@
+{
+  "kind": "scoped-weekend-readonly-and-no-action-midnight-proof",
+  "candidate_head": "f0f0818ace55f98e457384d1f4d122b512c59938",
+  "verdict": "PASS_SCOPED",
+  "test": "ui_web/tests/test_report_daily_readonly_browser.py",
+  "test_sha256": "c665706f786d221a611aede34326c0e6913ffca04df05303ac0795fc996e06b4",
+  "report": "D:\\AIGC\\m13-1208\\ra67-readonly-thread-0502-93e1\\report.json",
+  "report_sha256": "8d4a7a34368b2e4e70cfb32b3992e778894c9dc59a6f34de6d81ffa34b4b9ec0",
+  "selectors": [
+    "ui_web/tests/test_report_daily_readonly_browser.py::TestReportDailyReadonlyBrowser::test_midnight_and_weekend_readonly_navigation_preserve_original_work",
+    "ui_web/tests/test_report_daily_ui_views.py::test_should_preview_daily_baseline_without_creating_preparation"
+  ],
+  "execution": {
+    "passed": 2,
+    "failures_errors_skips": 0,
+    "junit_suite_seconds": 204.855,
+    "controller_seconds": 213.01149940001778,
+    "operation_seconds": 300,
+    "failure_cleanup_seconds": 5,
+    "normal_exit": 0,
+    "scope": "complete-empty",
+    "emergency_cleanup": null,
+    "source_bindings": 2539,
+    "runtime_bindings": 174,
+    "inputs_stable": true
+  },
+  "proof": {
+    "positive_anchor": "Enabled real worker/capture/analysis services reach accepted/draft_ready with synthetic provider/task SPI; real temporary Git and ORM hold two publications.",
+    "observations": 11,
+    "http": "680 owned-origin GETs; actual mounted period selection, readonly publication GET and refresh.",
+    "invariant": "Capture/attempt/preparation/draft/publication inventories, ORM catalog, data-Git HEAD, original requests/date/deadline and all provider/task/worker calls remain equal to the nonempty baseline.",
+    "clock": "Fixture/service clocks cross Friday midnight and Sunday; no OS/browser clock change or scheduler activation.",
+    "observer_fix": "Test-owned single-thread executor reads committed shared-cache ORM state and closes its own connections; no Django async-safety bypass or product change."
+  },
+  "retained_failure": {
+    "report": "D:\\AIGC\\m13-1208\\ra67-readonly-0530-4c8f\\report.md",
+    "report_sha256": "4f79953b468590e00c60d3c901379e9d5a18ddc427c86a856bc2e3ac20052bc0",
+    "result": "1 failed; nearest regression NOT_RUN; emergency cleanup complete-empty.",
+    "cause": "New test observer evaluated ORM inside Playwright's active async context: SynchronousOnlyOperation.",
+    "preserved_files": 14,
+    "interpretation": "Test-observer failure, not proof of a product write regression; never counted as a pass."
+  },
+  "independent_review": {
+    "report": "D:\\AIGC\\m13-1208\\independent-readonly-0514-d29a\\final-review.json",
+    "report_sha256": "fdc839e3639690d03511f9393ef4634f498f6262b4d753d14da61b1e2289dade",
+    "verdict": "PASS",
+    "blocking_findings": [],
+    "test_reruns": 0,
+    "method": "Source/AST, original artifacts, source/runtime hashes, nonvacuous inventories and dependency-composition review; not a cross-vendor review."
+  },
+  "composition": {
+    "original_RA67_synthetic_contract": "PASS with fast-convergence-complete-week.json and the refreshed4+1 in fast-convergence-current-frontier.json; this two-case packet alone is not a full week.",
+    "JOIN": "Joined synthetic operation/continuity gate supported by existing authoring/DAILY/ASSIST/EXPORT leaves and composed week evidence.",
+    "later_extension": "W6.SKIP two-week skip/restore/resumption remains its separate retained receipt; not newly qualified or silently waived.",
+    "FC3": "Classification deliverable, not72RA/39parent acceptance.",
+    "excluded": "Actual provider/LLM, human acceptance, production SLA, OS scheduler/DST/idle soak, parent contracts, M13 promotion and real-data migration."
+  },
+  "coordinator_verification": "Report and current test hashes,20 artifact hashes, raw JUnit2/0/0/0 and normal Job outcome independently checked.",
+  "docs_impact": "none: supplementary proof and test-only observer correction; no production behavior/API/configuration change.",
+  "spec_status": "Parent change remains open; no supersession or archive."
+}

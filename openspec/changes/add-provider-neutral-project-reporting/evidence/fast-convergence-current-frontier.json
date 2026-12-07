@@ -35,7 +35,19 @@
     "test_change": "Removing only four navigation contexts restores the exact previous module AST; original business assertions preserved.",
     "limit": "No inactivity negative, whole-parent acceptance or historical abort attribution."
   },
-  "missing_negative_assertion": "Explicit weekend read-only selection/refresh and no-action midnight interval with unchanged capture/task/draft/publication/head inventories.",
+  "inactivity_negative": {
+    "receipt": "fast-convergence-readonly-proof.json",
+    "status": "PASS_SCOPED; independent review found no blocking delta.",
+    "scope": "11 unchanged inventories across actual weekend readonly selection/GET/refresh and controlled no-action midnight;2 cases passed with normal Job cleanup.",
+    "retained_failure": "First observer packet failed with SynchronousOnlyOperation; preserved, not reclassified as product failure or successful execution."
+  },
+  "current_classification_deltas": {
+    "RA67": "Original synthetic table/week contract PASS by composition of complete week, refreshed4+1 and inactivity proof. W6.SKIP later extension and external/human gates remain separate.",
+    "RA58": "Adds exact two-period readonly/clock negative evidence, not all GET/auth/error paths.",
+    "RA68": "Retain separately refreshed cross-process midnight evidence, not replaced by inactivity or SUMMARY.",
+    "W6.HTML.R/W6.AUTHOR.R/W6.AUTHOR.REPLAN": "Original week/inactivity evidence gap closed; wider parent acceptance remains bounded.",
+    "FC3": "72RA/39parent classification delivered; other unreviewed, missing, deferred and external classifications remain unchanged. Not FC4/product acceptance."
+  },
   "separate_open_gates": [
     "RA12 authoritative HSD reference contract is policy-blocked.",
     "RA38/40 Outlook/live qualification and human acceptance.",

@@ -7,20 +7,18 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now:b5254a1 passed one pristine original six-date week including weekly/next-week/pending-gap in1840.745s.
-All services/worker/Job exited0, normal complete-empty;3 initial model dispatches and0 additional.
-Receipt:evidence/fast-convergence-complete-week.json. Earlier failed packets stay failed; no splicing.
-SUMMARY21 passed with strict xfail; compute_done exit0/7of7, normal Job cleanup; old observer failure retained.
-Current RA72/parent39 reconciliation carries unchanged owner proofs, but identifies four changed Save consumers.
-Four Save consumers and RA68 midnight1 refreshed in separate300s/5s packets; both normal complete-empty.
-Independent review closed the synchronization finding, preserving original business assertions and unchanged product code.
-Next: commit this verified increment, then add the missing explicit weekend/read-only/no-action-midnight negative proof.
-No new full-week rerun: inspect dependency evidence and run only genuinely stale/missing discriminating checks.
-Freeze every source/input during native execution; same selected dev12 and no-dotenv nonhost lane.
-Blockers: whole RA67 and FC3/FC4 remain open pending reconciliation; HSD reference retrieval is policy-blocked.
-Retained parent work, M13/consumer qualification and live/data/publication/human gates remain separate.
+Now: original six-date week, SUMMARY21/7of7, four Save consumers and RA68 retain their scoped proofs.
+Inactivity2 passed in213.011s,11 inventories unchanged, normal Job exit0/complete-empty; no product changes.
+First observer failure remains failed; only the test-owned ORM thread boundary was corrected.
+Independent delta review PASS: original RA67 synthetic contract/JOIN continuity supported by composed evidence.
+FC3 classification delivered via evidence/fast-convergence-current-frontier.json; not72RA/39parent acceptance.
+Next: prepare the scoped W3.LISTS.C contract/oracle for acceptance-owner review and human Checkpoint1.
+Only proposed test/contract preparation is authorized now; no list persistence/public API implementation.
+Keep frozen SUMMARY manifest/tests unchanged; C-first/D-separate is a coordinator recommendation, not new human approval.
+Blockers: FC4/parent remain open; HSD authority is policy-blocked, external/human gates are not waived.
+Retained body/import/deploy/protection contracts, scheduler disposition and M13/consumer/data gates remain separate.
 Assumptions: admitted dev12/de8c007 only; no promotion, real-data action, L2 or ordinary-serve rerun.
-Files: test_report_assist_browser.py, tasks.md/scoped receipts and consumer matrix; no product edits.
+Files: test_report_daily_readonly_browser.py, tasks.md/scoped receipts and consumer matrix; no product edits.
 Authority: this is the sole execution ledger; no parent requirement is removed to manufacture closure.
 
 ## Current Owner Decisions
@@ -124,13 +122,15 @@ binding. Historical test counts are not added to current candidate totals.
   Result: [matrix](consumer-qualification-matrix.md) and
   [source bindings](evidence/fast-convergence-inventory.json);174 listed installed
   files match, declarations and legacy/new execution chains remain distinguished.
-- [ ] FC3 - Bind RA01-RA72 to current implementation and evidence; use the existing
+- [x] FC3 - Bind RA01-RA72 to current implementation and evidence; use the existing
   39-row parent map rather than reimplementing completed children. Select only
   missing, applicable, safe synthetic proofs with the repository runner and exact
   nodes; separate host/nonhost and released/private runtime lanes.
   Verify: complete unique RA mapping, existing-node checks, evidence dependency
   checks, then focused tests only where justified. Exit: implemented-but-unproven,
   missing implementation, deferred and external-only requirements are distinct.
+  Result: current-frontier classification plus independently reviewed
+  `evidence/fast-convergence-readonly-proof.json`; no whole-parent acceptance.
   Inventory: [72 requirements](evidence/authoring-current-coverage.json) and
   [current families](evidence/authoring-current-families.json). All mapped files
   exist; family existence/46 overlapping G1 cases are not72 acceptance results.
