@@ -1,0 +1,16 @@
+{
+  "kind": "fatal-exit-witness-setup-correction",
+  "failure": "D:\\AIGC\\m13-1207\\convergence-b6e3f5e\\host-owned-capture.log",
+  "root_cause": "The direct Command._exit fixture omitted begin_command. Exit deadline binding therefore raised before explicit process exit while an intentionally blocked non-daemon thread remained.",
+  "correction": "Register the command as the real serve path does, and run the probe through existing run_owned_capture so its complete child lineage has retained Job ownership. Keep the original 15-second timeout and expected exit codes 3/130.",
+  "old_failure_disposition": "Retained; no inferred process-absence claim or PID-based cleanup.",
+  "verification": {
+    "junit": "C:\\Users\\lsheng2\\.copilot\\session-state\\1c8c37dc-01d0-4f79-831d-f73c0cacafa8\\files\\fatal-exit-fixture-green.xml",
+    "passed": 2,
+    "failed": 0,
+    "interpreter_lane": "released-dev12",
+    "safety": "L1"
+  },
+  "product_behavior_changed": false,
+  "same_failure_repair_attempt": 1
+}

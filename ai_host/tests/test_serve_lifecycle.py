@@ -1,7 +1,6 @@
 import io
 import json
 from pathlib import Path
-import subprocess
 import sys
 from types import SimpleNamespace
 
@@ -178,6 +177,9 @@ def test_startup_rollback_outcome_controls_cleanup_failure(monkeypatch, complete
 
 @pytest.mark.parametrize('code', [3, 130])
 def test_fatal_host_exit_flushes_output_without_waiting_for_non_daemon_threads(tmp_path, code):
+    from ai_host.tests.owned_capture import run_owned_capture
+    from scripts.validation.ordinary_serve_harness import witness_environment
+
     runner = Path(__file__).resolve().parents[2] / 'scripts/validation/run_report_authoring_tests.py'
     script = """
 import runpy, sys, threading
@@ -186,15 +188,19 @@ scope = runpy.run_path(sys.argv[1])
 scope['run_tests'].__globals__['ROOT'] = Path(sys.argv[2])
 def exit_owned_process(arguments):
     from ai_host.management.commands.serve import Command
+    from ai_host._producer_fence import begin_command
+    begin_command()
     threading.Thread(target=threading.Event().wait, daemon=False).start()
     print('owned-exit-output', end='')
     Command()._exit(int(sys.argv[3]))
 scope['pytest'].main = exit_owned_process
 scope['run_tests']([])
 """
-    result = subprocess.run(
-        [sys.executable, '-I', '-c', script, str(runner), str(tmp_path), str(code)],
-        capture_output=True, text=True, timeout=15,
+    (tmp_path / 'temp').mkdir()
+    result = run_owned_capture(
+        (sys.executable, '-I', '-B', '-c', script, str(runner), str(tmp_path), str(code)),
+        cwd=runner.parents[2], environment=tuple(witness_environment(tmp_path).items()),
+        artifacts=tmp_path / 'owned-root', timeout=15,
     )
     assert result.returncode == code, result.stderr
     assert 'owned-exit-output' in result.stdout
