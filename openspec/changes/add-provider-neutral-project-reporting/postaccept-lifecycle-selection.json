@@ -1,0 +1,283 @@
+{
+  "kind": "static-process-control-safety-selection",
+  "source_commit": "f2523085c2bdad28a1d305cbf3a259cb3417e5a5",
+  "platform": "Windows",
+  "runtime_lane": "released-dev12 / CPython 3.13.7",
+  "scope": "The 13 deferred families in convergence-test-inventory.json; exact function selectors include all their parameter cases",
+  "rules": {
+    "L0": "No child process/control. Modeled PlatformOperationSet rejects unmodeled callables; direct native APIs are patched where used. Two process-file selectors use only owned ephemeral loopback sockets.",
+    "L1": "Original retained Popen/multiprocessing handle only; original owned outer Job with absolute operation bound and separate five-second emergency cleanup.",
+    "L2": "A reachable normal/error/finally path uses PID-based taskkill/termination or persisted/discovered control. Same-test creation and an outer pytest Job do not remove this hazard.",
+    "uncertain": "None after static review on the recorded Windows source; classification is not execution evidence",
+    "execution": "Current classification, not a new whole-family execution. Only the two moved process-file witnesses and new guard gain native evidence in this wave. The platform_ops experiment was rolled back and its original L2 classification remains."
+  },
+  "dependencies_reviewed": [
+    "scripts/tests/lifecycle_simulation_support.py",
+    "service_lifecycle_engine/platform.py",
+    "service_lifecycle_engine/platform_ops.py",
+    "service_lifecycle_engine/engine.py",
+    "scripts/validation/run_report_authoring_tests.py",
+    "scripts/validation/report_test_lane_guard.py"
+  ],
+  "families": [
+    {
+      "path": "scripts/tests/test_service_lifecycle_platform_ops.py",
+      "L0": [
+        "test_http_protocol_errors_are_unreachable_not_probe_exceptions",
+        "test_successful_http_probe_remains_reachable",
+        "test_shouldAllowFakePlatformOpsToProveRegisteredProcessOwnership",
+        "test_shouldAllowFakePlatformOpsToDenyUnmatchedRegisteredProcessOwnership",
+        "test_shouldAllowFakePlatformOpsToResolveListenerOwnershipByProcessGroup",
+        "test_shouldDenyListenerOwnershipWhenProcessGroupDoesNotMatch",
+        "test_processMatchesCommandShouldRejectSubstringOnlyArgumentMatch",
+        "test_processMatchesCommandShouldAcceptExactTokenizedCommand",
+        "test_processMatchesCommandShouldRejectSameBasenameDifferentQualifiedExecutable",
+        "test_processMatchesCommandShouldRejectUnqualifiedActualForRelativeQualifiedExpected",
+        "test_processMatchesCommandShouldAllowBasenameFallbackForUnqualifiedExecutable"
+      ],
+      "L1": [
+        "test_processExistsShouldReapExitedChildAfterCallerDropsHandle",
+        "test_processExistsShouldUseOsCheckWhenExitCodeWasCollectedElsewhere"
+      ],
+      "L2": [
+        "test_waitProcessExitShouldReapKilledChildAfterCallerDropsHandle",
+        "test_startProcessShouldLeaveChildRunningWhenLauncherExits"
+      ],
+      "reason": "HTTP/command functions patch their IO; simulations are fail-closed. Two short children retain original Popen in the registry. The other native tests call kill_process(pid), which uses taskkill /T on Windows.",
+      "current_sha256": "91780758ae71683367280a291026d85771a435d0705f86f874cc4577dbcd4d37"
+    },
+    {
+      "path": "scripts/tests/test_service_lifecycle_stopping.py",
+      "L0": [
+        "test_shouldRepresentStopSourceSeparatelyFromKillEscalation",
+        "test_shouldMarkTerminateProcessAsForcedWhenPlatformClassifiesItThatWay",
+        "test_restartServicesStopsEachPlannedServiceWithItsOwnGrace",
+        "test_shouldReportForceByPortSourceSeparatelyFromKillEscalation",
+        "test_shouldEmitStoppedEventWithPersistedProvenance",
+        "test_stopServiceShouldValidatePersistedStoppedStateAgainstRunningProcess",
+        "test_stopServiceShouldNotMarkStoppedWhenOwnedListenerSurvivesWrapperExit",
+        "test_stopServiceShouldIgnoreOwnedListenerPidWhenItNoLongerListensOnServicePort",
+        "test_startServiceShouldNotBeBlockedByStaleOwnedListenerPid",
+        "test_startServiceShouldNotBeBlockedByStaleRegisteredPidWithCommandMismatch",
+        "test_resolvePortShouldNotReusePortFromStaleRegisteredPidWithCommandMismatch",
+        "test_stopServiceShouldRejectOwnedListenerWhenIdentityFingerprintChanges",
+        "test_stopServiceShouldRejectRegisteredPidWhenStartMarkerChanges",
+        "test_stopServiceShouldRecheckIdentityAfterStopCommandGraceBeforeEscalating",
+        "test_shouldFailClosedWhenStoppingStateWithUnknownProvenanceCapability",
+        "test_stopServiceShouldUseInjectedStopCommandRunner",
+        "test_pid_reuse_during_termination_wait_prevents_followup_kill"
+      ],
+      "L1": [],
+      "L2": [],
+      "reason": "All controls are simulation_operations, complete ForcefulTerminateOps, or replaced engine methods; process observation is synthetic.",
+      "current_sha256": "37c1e200088f4d19031706a840c6affdc2364b54e10f3b166ff16145eba18550"
+    },
+    {
+      "path": "scripts/tests/test_service_lifecycle_controlled_stop.py",
+      "L0": [
+        "test_stopServiceShouldFormatStopCommandWithPersistedIdentity",
+        "test_controlledStopShouldRejectWrongProcessIdentity",
+        "test_controlled_stop_requires_complete_identity_before_observing_or_signalling",
+        "test_windows_sigterm_request_does_not_silently_send_ctrl_c"
+      ],
+      "L1": [],
+      "L2": [],
+      "reason": "Identity reads and send_control_event/send_windows_control_event are mocked. No AttachConsole or control event reaches Windows.",
+      "current_sha256": "87bf1d05b615483418353a689a2f4af90b89b4a1919870099e10ad7a089dcbcc"
+    },
+    {
+      "path": "scripts/tests/test_service_lifecycle_engine.py",
+      "L0": [
+        "test_shouldExposeGenericEngineImportWithoutPortLifecycleAlias",
+        "test_legacyPortLifecyclePackageShouldNotRemainPublicImport",
+        "test_shouldRejectUnsafeProjectInstanceAndServiceIdentifiers",
+        "test_startServiceShouldRejectUnsafeServiceNameBeforeStartingProcess",
+        "test_restartServicesShouldRejectUnsafeServiceNameBeforePrepareSideEffects",
+        "test_prepareStartupShouldRejectUnsafeServiceNameBeforeStoppingExistingService",
+        "test_startServiceShouldUseInjectedProcessStarterAndEmitReadyEvent",
+        "test_shouldSerializeLifecycleModelsWithStableGenericValues",
+        "test_shouldRepresentAllPersistedLifecycleStatesWithoutFailedState",
+        "test_shouldRepresentFailedAsOperationResultReasonNotPersistedState",
+        "test_shouldRepresentTypedLiveServiceResolution",
+        "test_shouldRepresentResolvedPortPlanWithoutDuplicateServicePorts",
+        "test_shouldKeepServiceSpecFactoryAvailableFromGenericModule",
+        "test_shouldExposeCapabilityBasedProvenanceValues",
+        "test_shouldPersistServiceStateProvenance",
+        "test_shouldPersistReadyLifecycleStateWithServiceState",
+        "test_shouldUseInjectedPlatformOpsForPortResolutionAndReadiness",
+        "test_shouldFailClosedWhenCompatibilityStateFileIsCorrupt",
+        "test_shouldEmitPreparedAndReadyEventsDuringRestart",
+        "test_shouldEmitAbortedEventWhenRestartStartFails",
+        "test_restartServicesShouldEmitAbortedEventWithPersistedProvenanceWhenStartFails"
+      ],
+      "L1": [],
+      "L2": [
+        "test_shouldPersistPreparedThenAbortedWhenDirectStartFails"
+      ],
+      "reason": "L0 uses validation/model/state operations or replaced IO. The excluded test constructs a partial real PlatformOperationSet and starts a real child; failed-start cleanup can reach native PID control.",
+      "current_sha256": "3e8d83fd048a7be28ab5b752fd5e80fe71c94251f9d5c789a279a7c22a0940ee"
+    },
+    {
+      "path": "scripts/tests/test_service_lifecycle_process.py",
+      "L0": [
+        "test_resolve_port_skips_occupied_port",
+        "test_resolve_plan_does_not_assign_same_available_port_twice",
+        "test_waitReadyShouldRejectHealthyEndpointWhenStartedProcessFails",
+        "test_waitReadyShouldRejectTransientHealthWhenWrapperExits"
+      ],
+      "L1": [
+        "test_waitReadyShouldAcceptHealthyEndpointWhenLauncherExitsCleanly",
+        "test_prepare_startup_does_not_force_stop_unowned_ports_by_default",
+        "test_stop_process_uses_creator_handle_without_pid_command"
+      ],
+      "L2": [
+        "test_start_and_stop_service_writes_termination_ledger",
+        "test_stop_all_recovers_from_pid_file_when_state_is_missing",
+        "test_start_service_writes_launch_authority_with_identity_probe",
+        "test_start_service_emits_aborted_event_when_process_exits_before_readiness",
+        "test_prepare_startup_force_stops_unowned_ports_when_requested"
+      ],
+      "reason": "The two readiness/non-force witnesses and guard retain original Popen for cleanup; existing business assertions and wait bounds are unchanged. The five remaining native functions still reach engine PID control.",
+      "current_sha256": "37c7db292c1725335d4f2112275da4034b396b1cff8ecd397ad693a21be3edde"
+    },
+    {
+      "path": "scripts/tests/test_service_lifecycle_cli.py",
+      "L0": [
+        "test_doctor_resolves_relative_paths_from_workspace",
+        "test_diagnose_services_reports_identity_unknown_for_running_legacy_state",
+        "test_doctor_fail_on_problem_exits_nonzero_for_identity_unknown",
+        "test_legacy_port_lifecycle_cli_entrypoint_is_removed"
+      ],
+      "L1": [],
+      "L2": [],
+      "reason": "Whole file uses no_native_process_io and explicit simulation operations; CLI is invoked in-process.",
+      "current_sha256": "9b7c103edf2edf4ea1560e1e3a20d806eff4fb9c256f1cbf0ae41e8bac1ae93a"
+    },
+    {
+      "path": "scripts/tests/test_service_lifecycle_conformance.py",
+      "L0": [
+        "test_conformance_shouldPersistOwnedListenerProvenanceForWrapperListenerSplit",
+        "test_conformance_shouldNotTreatStaleRegisteredPidAsOwnedWhenCommandDiffers",
+        "test_conformance_shouldResolveEndpointGradeProvenanceForSoleReachableListener",
+        "test_conformance_shouldUseInjectedStateStoreForSnapshotsAndLedgers",
+        "test_conformance_shouldKeepForceRequestSeparateFromKillEscalation"
+      ],
+      "L1": [],
+      "L2": [],
+      "reason": "FakeProcess, simulation operations and in-memory/file state; the force-by-port behavior records fake calls, not native control.",
+      "current_sha256": "d1ca788be260dcfa4d0bb15bcf678d0715f57fcd37d4325518f0c6e214d0d7da"
+    },
+    {
+      "path": "scripts/tests/test_service_lifecycle_exit_races.py",
+      "L0": [
+        "test_retained_exit_reconciles_registered_late_exit",
+        "test_live_changed_identity_without_retained_exit_is_never_killed",
+        "test_pid_file_recovery_does_not_kill_a_changed_identity_after_wait",
+        "test_pid_file_recovery_reports_retained_late_exit_without_followup_kill",
+        "test_active_nonzero_late_exit_is_not_a_normal_noop_stop"
+      ],
+      "L1": [],
+      "L2": [],
+      "reason": "Every race/identity/exit observation is supplied by lifecycle() simulation; action lists substitute for process control.",
+      "current_sha256": "0ad520b4a06022beffbb13d02c3f49a2227e57a77bae558a2c24b417bfb4206b"
+    },
+    {
+      "path": "scripts/tests/test_service_lifecycle_exit_status.py",
+      "L0": [
+        "test_normal_stop_requires_observed_zero_service_exit",
+        "test_already_stopped_noop_allows_explicit_recovery_without_rewriting_prior_exit",
+        "test_restart_refuses_new_work_when_this_attempt_stopped_abnormally",
+        "test_stop_waits_on_retained_process_observation_not_early_pid_status",
+        "test_windows_observation_can_wait_for_process_signal_after_exit_code_is_set"
+      ],
+      "L1": [],
+      "L2": [
+        "test_native_service_exit_is_preserved_in_result_and_termination_record"
+      ],
+      "reason": "L0 is synthetic, including a completely mocked WinDLL kernel. Both native parameters have PID-based fallback cleanup; the separate stopper also reconstructs control from persisted state.",
+      "current_sha256": "393f0caacd636fd3f0183bfcd42232b123b0962ee4a937ffc50b69ec829f2a08"
+    },
+    {
+      "path": "scripts/tests/test_service_lifecycle_port_replan.py",
+      "L0": [
+        "test_restartShouldMoveServiceToNextFreePortWhenPortIsTakenBeforeStart",
+        "test_restartShouldRetryOnNextPortWhenServiceExitsBecauseAnotherProcessClaimedItsPort",
+        "test_restartShouldFailWithoutRetryWhenServiceExitsWhileItsPortStaysFree",
+        "test_restartShouldAbortWhenNoPreferredPortRemainsAfterPortIsTaken",
+        "test_failedStartShouldNeitherAdoptNorStopForeignListenerOnItsPort"
+      ],
+      "L1": [],
+      "L2": [],
+      "reason": "FakeHost owns only dictionaries; start/stop/listener operations are explicit simulations.",
+      "current_sha256": "d72b343d9703f8114daff7bd62ec84201fcd87190767d15b6d0c07f52f8699c3"
+    },
+    {
+      "path": "scripts/tests/test_service_lifecycle_provenance.py",
+      "L0": [
+        "test_shouldResolveOwnedListenerWhenWrapperAndListenerShareProcessGroup",
+        "test_shouldCaptureWrapperOnlyProvenanceWhenNoStrongEvidenceExists",
+        "test_shouldCaptureHttpIdentityAsHighestAvailableCapability",
+        "test_shouldCaptureSingleEndpointListenerWhenWrapperAlreadyExited",
+        "test_shouldNotAdoptSoleListenerWhenWrapperExitedWithoutOwnershipEvidence",
+        "test_shouldCaptureSingleEndpointListenerWhenWrapperIsNotTheListener",
+        "test_shouldNotTreatHttpIdentityAsOwnedListenerProofByItself",
+        "test_shouldTreatListenerWithoutWrapperAsWrapperOnlyEvidence",
+        "test_shouldClassifyEndpointGradeWithoutTreatingItAsHttpIdentity"
+      ],
+      "L1": [],
+      "L2": [],
+      "reason": "All external provenance facts use fail-closed simulations; remaining tests are value classification.",
+      "current_sha256": "fe2add05c63672fa8132a567ce1794e50ce732ebdb08d9df8415dd5d6f206730"
+    },
+    {
+      "path": "scripts/tests/test_service_lifecycle_starting_safety.py",
+      "L0": [
+        "test_normal_prepare_does_not_treat_unregistered_pid_files_as_stop_authority",
+        "test_explicit_generic_grace_override_is_not_silently_ignored"
+      ],
+      "L1": [],
+      "L2": [],
+      "reason": "Simulated process boundary or replaced stop_service; only temporary state files are real.",
+      "current_sha256": "be9dbcc5db99d64da9ddbafd7dac42d3cff08b8777ebcb515d64d4e03c5affdc"
+    },
+    {
+      "path": "scripts/tests/test_service_lifecycle_state_store.py",
+      "L0": [
+        "test_shouldIsolateStatePathsByProjectInstanceAndService",
+        "test_shouldWriteAndReadSchemaVersionedStateAtomically",
+        "test_shouldAppendLedgerRecordsInOrder",
+        "test_shouldShareFilesystemLocksAcrossStoreInstances",
+        "test_shouldFailClosedWhenStateIsCorrupt",
+        "test_shouldRejectUnsupportedSchemaVersion",
+        "test_engine_shouldFailClosedWhenServicesPayloadIsNotMapping",
+        "test_engine_shouldFailClosedWhenServiceRecordIsNotMapping",
+        "test_engine_shouldFailClosedWhenServiceRecordMissesRequiredFields",
+        "test_engine_shouldFailClosedWhenServiceRecordHasInvalidLifecycleState",
+        "test_engine_shouldFailClosedWhenServiceRecordHasInvalidProvenance",
+        "test_engine_shouldFailClosedWhenServiceRecordHasNonMappingProvenance",
+        "test_engine_shouldFailClosedWhenServiceRecordHasUnknownProvenanceCapability",
+        "test_engine_shouldNotDeleteFilesystemStateWhenCustomStoreIsInjected",
+        "test_engine_shouldWriteJsonPrimitiveServiceStateToCustomStore",
+        "test_engine_shouldWritePrimitiveServiceStateToNonNormalizingCustomStore",
+        "test_engine_shouldWritePrimitiveTerminationProvenanceToNonNormalizingCustomStore",
+        "test_engine_shouldReportListenerIdentityChangedInDiagnostics",
+        "test_engine_shouldUseInjectedStateStoreForSnapshotsAndLedgers"
+      ],
+      "L1": [
+        "test_shouldShareFilesystemLocksAcrossProcesses"
+      ],
+      "L2": [],
+      "reason": "L0 is state IO or simulation. Cross-process lock test retains its two multiprocessing.Process objects, but needs bounded harness cleanup if join/assert fails.",
+      "current_sha256": "ad1bedcbc73ffce2aced607dba18db5441e7fdae518da96a8ab63514fe8bf47e"
+    }
+  ],
+  "follow_up": "Keep native L2 bodies unchanged and deferred. Existing modeled tests cover decisions, not native Windows PID/console behavior. Isolated L2 execution needs a dedicated disposable Windows environment and separate system/resource approval.",
+  "source_kind": "Source base plus exact working-tree test hashes below",
+  "supersedes_for_current_selection": "postmerge-lifecycle-selection.json",
+  "function_counts": {
+    "L0": 111,
+    "L1": 6,
+    "L2": 9
+  },
+  "total_functions": 126
+}

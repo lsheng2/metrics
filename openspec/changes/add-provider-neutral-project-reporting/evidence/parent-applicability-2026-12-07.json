@@ -1,0 +1,106 @@
+{
+  "kind": "read-only-parent-applicability-map",
+  "source_base": "f2523085c2bdad28a1d305cbf3a259cb3417e5a5",
+  "authority": "../tasks.md remains the sole execution ledger",
+  "scope": "Classify parked parent requirements; not a new whole-product test run or acceptance",
+  "finding": "Unchecked parent rows include already-implemented children, partial capability and external qualification; they are not a list of wholly missing features",
+  "manifest_limit": {
+    "path": "../feature_list.json",
+    "features": "SUMMARY-1 through SUMMARY-7 only",
+    "carried_result": "7/7 from current released-dev12 G1 nonhost-owned-product.xml",
+    "carry_reason": "No project_management, runtime_artifact.json or repository runner diff from de850bc to the reviewed working tree",
+    "not_covered": "W3-W7 as a whole, RA01-RA72, complete AIB/RCAP/SoC qualification"
+  },
+  "groups": [
+    {
+      "tasks": ["W3.N1", "W3.R"],
+      "classification": "PARTIAL_IMPLEMENTATION_WITH_BOUNDED_HISTORICAL_PROOF",
+      "established": "Credential, archive, gateway, CLI and Jira capture children are completed in the retained ledger; current public capture APIs remain present",
+      "sources": ["project_management/app/api/project_capture.py", "project_management/app/api/capture_archive.py"],
+      "remaining": "Full provider/part coverage and exact current synthetic consumer evidence; HSD parity is not implied by Jira",
+      "do_not": "Reimplement the capture/archive core because its parent checkbox is open"
+    },
+    {
+      "tasks": ["W3.LISTS", "W3.LISTS.C", "W3.LISTS.D"],
+      "classification": "PARTIAL_WORKFLOW_NOT_CLOSED",
+      "established": "Historical A/B cover supplied-byte workbook parsing and pre-stage ID resolution; the public spreadsheet API exports parsing only",
+      "sources": ["project_management/app/api/spreadsheet.py", "execution-history-2026-12-07-01.md:360-364"],
+      "remaining": "Immutable approval/replay/catalog and trusted fixed-population workflow are not established by A/B; retain C/D until their own contract and evidence exist",
+      "do_not": "Treat parser tests as end-to-end fixed-list acceptance"
+    },
+    {
+      "tasks": ["W3.DEPENDENCIES", "W3.ATTACHMENTS", "W3.HSD"],
+      "classification": "RETAINED_SCOPE_GAPS_AND_EXTERNAL_QUALIFICATION",
+      "established": "Current summary v3 explicitly excludes attachment and linked-item bodies and discloses BODY_NOT_REQUESTED; source-chain value types exist",
+      "sources": ["openspec/docs/current-baseline/project-reporting.md", "project_management/app/api/capture_archive.py"],
+      "remaining": "Authorized body capture, full dependency grants and HSD-specific qualification remain separate requirements",
+      "do_not": "Treat deliberate body exclusion or a dataclass/API type as completion of body capture and grants"
+    },
+    {
+      "tasks": ["W3.REPLAN", "W4.IMPORT"],
+      "classification": "IMPORT_CONTRACT_AND_PROOF_NOT_ESTABLISHED_BY_CURRENT_SLICE",
+      "established": "SUMMARY-7 verifies immutable pre-change summary histories, not a general historical importer",
+      "sources": ["feature_list.json", "project_management/tests/test_summary_legacy_proposal.py"],
+      "remaining": "Source-closed importer scope, original-byte preservation and explicit data-migration authorization",
+      "do_not": "Run a real migration or infer full import support from summary replay"
+    },
+    {
+      "tasks": ["W4.N1", "W4.INDEX", "W4.DELTA", "W4.EVIDENCE", "W4.R", "W5.INPUT"],
+      "classification": "IMPLEMENTED_CORE_WITH_WIDER_PARENT_REQUIREMENTS",
+      "established": "Capture archive, bounded cumulative-input preparation, acceptance and pinned report readers have completed leaves; full input/index requirements are not all identical to that slice",
+      "sources": ["project_management/app/api/capture_archive.py", "project_management/services/summary_analysis.py", "execution-history-2026-12-07-01.md:419-422"],
+      "remaining": "Map wider retained-version, incomplete/revoked-source and fragment coverage to exact current acceptance nodes",
+      "do_not": "Replace the archive or implement a second index without demonstrating the missing user contract"
+    },
+    {
+      "tasks": ["W4.REPLAN", "W5.N1", "W5.APP", "W5.MIGRATE", "W5.CLIENT", "W5.ACCEPT", "W5.R"],
+      "classification": "CURRENT_BOUNDED_IMPLEMENTATION_NOT_WHOLE_LIVE_ACCEPTANCE",
+      "established": "Versioned profiles, embedded task-run consumer, deadline polling/recovery and separate system validation/human adoption exist; SUMMARY-1..7 have current G1 evidence",
+      "sources": ["ai_host/runtime_artifact.json", "project_management/services/project_run_worker.py", "project_management/services/summary_analysis.py", "project_management/tests/test_summary_trust_proposal.py"],
+      "remaining": "Current user workflow acceptance, authorized live reliability/capacity evidence and cross-App qualification",
+      "do_not": "Reopen F13/F7 as wholly unimplemented, call system_validated factual truth, or infer all unknown exposure can be released"
+    },
+    {
+      "tasks": ["W5.CHAT", "W7.SCHEDULE"],
+      "classification": "OPTIONAL_DEFERRED_NOT_AN_ORDINARY_STARTUP_BLOCKER",
+      "established": "The approved parent records disabled-by-default optional assistant/scheduler scope",
+      "sources": ["execution-history-2026-12-07-01.md:387", "execution-history-2026-12-07-01.md:463", "evidence/authoring-evidence-applicability.json"],
+      "remaining": "Retain as deferred requirements unless the owner explicitly amends parent closure scope; no silent deletion or scheduler activation"
+    },
+    {
+      "tasks": ["W5.REPLAN", "W6.N1", "W6.RENDER", "W6.PUBLISH", "W6.R"],
+      "classification": "IMPLEMENTED_REPORTING_CHILDREN_WITH_ACCEPTANCE_RECONCILIATION",
+      "established": "Public report DTOs, renderer, revisioned drafts, confirmed original-byte Git publication and derived exports exist; HTML/presentation/meeting-skip/user-workflow children have historical bounded proof",
+      "sources": ["project_management/app/api/reports.py", "execution-history-2026-12-07-01.md:390-450"],
+      "remaining": "Bind current required publication/atomic-failure/language/link invariants to applicable current evidence rather than blanket-carrying old SDK suites",
+      "do_not": "Build a replacement editor, renderer or publication architecture as a closure prerequisite"
+    },
+    {
+      "tasks": ["W6.HTML.R", "W6.AUTHOR.R", "W6.AUTHOR.REPLAN"],
+      "classification": "PARTIAL_ACCEPTANCE_AND_EXTERNAL_CLIENT_GATES",
+      "established": "RA16 public 403/404 proof and RA08/09 unit proof exist; v6 six-node mounted qualification subsequently closed its named gaps",
+      "sources": ["evidence/authoring-evidence-applicability.json", "evidence/authoring-completion-proof.json", "evidence/authoring-mounted-qualification.json", "evidence/convergence-step4-2026-12-07.json"],
+      "remaining": "Complete RA01-RA72 applicability/current-dependency map; Outlook RA38, live-provider RA40 and scheduler RA70-72 remain distinct",
+      "do_not": "Count six mounted nodes as all72 requirements or revive the superseded9000-second/private-profile merge gates"
+    },
+    {
+      "tasks": ["W6.REPLAN", "W7.N1", "W7.RUN", "W7.DEPLOY", "W7.PROTECTION"],
+      "classification": "MANUAL_CORE_IMPLEMENTED_DEPLOYMENT_PARENT_OPEN",
+      "established": "Manual worker/status/cancel/recovery APIs exist; ordinary startup/page/Ctrl+C has accepted synthetic human evidence",
+      "sources": ["project_management/app/api/project_runs.py", "project_management/services/project_run_worker.py", "evidence/manual-ctrlc-capture-recovery-2026-12-07.json", "execution-history-2026-12-07-01.md:455-463"],
+      "remaining": "Whole workflow acceptance, install/rollback/identity/retention/backup contracts and separately authorized real-state activation",
+      "do_not": "Re-run accepted Ctrl+C, reactivate8017, migrate real data or confuse StopFile with interactive acceptance"
+    },
+    {
+      "tasks": ["CLOSE.R"],
+      "classification": "INDEPENDENT_REVIEW_AND_PARENT_ACCEPTANCE_OPEN",
+      "established": "Prior bounded G1/G2 and historical signoffs retain their scope; the user has the external review prompt",
+      "sources": ["evidence/convergence-step4-2026-12-07.json", "tasks.md"],
+      "remaining": "External delta review, explicit disposition of deferred requirements, parent human/live/performance gates and authorized publication/archive",
+      "do_not": "Self-sign independent review or archive the parent because SUMMARY7/7 and ordinary startup passed"
+    }
+  ],
+  "new_execution": "No provider/model/browser/native test execution for this read-only map",
+  "cross_repo_limit": "No new AIB/RCAP/SoC source qualification in this wave; external neutral review remains separate",
+  "closure": "Not fully closed; no parent task is marked done merely from this map"
+}

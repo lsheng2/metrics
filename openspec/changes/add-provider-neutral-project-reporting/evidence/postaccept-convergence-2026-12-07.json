@@ -1,0 +1,279 @@
+{
+  "kind": "bounded-postacceptance-execution-and-disposition",
+  "recorded_at": "2026-12-07T17:13:27.036537+08:00",
+  "source_base": "f2523085c2bdad28a1d305cbf3a259cb3417e5a5",
+  "runtime_lane": "released-dev12 / CPython 3.13.7",
+  "production_code_changed": false,
+  "groups": {
+    "git": {
+      "directory": "D:\\AIGC\\m13-1207\\postaccept-f252308\\git",
+      "testcase_status_counts": {},
+      "root_exit": 3,
+      "normal_complete_empty": false,
+      "emergency_cleanup": {
+        "reason": "qualification-failure",
+        "requested": true,
+        "observed_effect": "complete-empty",
+        "cleanup_complete": true,
+        "errors": []
+      },
+      "elapsed_job_seconds": 2.7006848999881186,
+      "artifacts": {
+        "inputs.json": "3d8a7ef44fee1316b42880572328560a4efc72aec07e9c349aaa37fa2ae13949",
+        "job.json": "809459aeba7344c6f354a4928655006efaf5e9956b2d6c0e0ab0610630e4eff7",
+        "stderr.txt": "9a244d9a8c8cd26e1c3984ad21cca9e9a79642ac030c95395a5e3f5b3a8c05bd",
+        "stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "git-configured": {
+      "directory": "D:\\AIGC\\m13-1207\\postaccept-f252308\\git-configured",
+      "testcase_status_counts": {
+        "passed": 51
+      },
+      "root_exit": 0,
+      "normal_complete_empty": true,
+      "emergency_cleanup": null,
+      "elapsed_job_seconds": 53.06027630000608,
+      "artifacts": {
+        "inputs.json": "b8e4bc281634f819077f08d58741217643eb2e42d28ab0536c858f3ef0ff10e8",
+        "job.json": "b59f4371daaf8ee5dad6ebd297ef2ffbc2fb22ce99fd71af2f857bb7e4db296c",
+        "junit.xml": "06762ee73e1f9facaf9a748083a7eae8c0e7fd479095c08cdc51287b86d88b83",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout.txt": "38e771add9a54cc6713d8bbcddc00224a506b621a751a34913256ecf70934b57"
+      }
+    },
+    "guard-red": {
+      "directory": "D:\\AIGC\\m13-1207\\postaccept-f252308\\guard-red",
+      "testcase_status_counts": {
+        "failed": 1
+      },
+      "root_exit": 1,
+      "normal_complete_empty": false,
+      "emergency_cleanup": {
+        "reason": "qualification-failure",
+        "requested": true,
+        "observed_effect": "complete-empty",
+        "cleanup_complete": true,
+        "errors": []
+      },
+      "elapsed_job_seconds": 5.994542899978114,
+      "artifacts": {
+        "inputs.json": "f15642afe9b366c4a341c42f67c747f27ee3165ba6032e0512f03f636013252d",
+        "job.json": "1216874544a69627ae3a09af3a190ac20f51dcfe59b7095770019602404f776a",
+        "junit.xml": "480bc0f8d267649fb0ccfef5fd11b3d418d65a297a207810ef0ca8add1868d8d",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout.txt": "7bf1d73ff2eaf985d4686eb0f2162063dadc89928582d53563eac7a92447c8ec"
+      }
+    },
+    "native-green": {
+      "directory": "D:\\AIGC\\m13-1207\\postaccept-f252308\\native-green",
+      "testcase_status_counts": {
+        "passed": 7
+      },
+      "root_exit": 0,
+      "normal_complete_empty": true,
+      "emergency_cleanup": null,
+      "elapsed_job_seconds": 5.465533500013407,
+      "artifacts": {
+        "inputs.json": "3b72e3292c67c25fd66e10677362f5efc8402d07aed366e949e43b4c8ace8c37",
+        "job.json": "cae5c8a1df1457d22aa8000aae0a030e24e14480180bcf6f304ab9d7bae264ce",
+        "junit.xml": "b5905cf3214e297b8e9b2694a6781af4b340ff3197c1208c8153cf1c31678b69",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout.txt": "185eb091bddad35892582e2b919bb0b3c20059012b00985048c2d6eadb5743e4"
+      }
+    },
+    "reap-red": {
+      "directory": "D:\\AIGC\\m13-1207\\postaccept-f252308\\reap-red",
+      "testcase_status_counts": {
+        "failed": 1
+      },
+      "root_exit": 1,
+      "normal_complete_empty": false,
+      "emergency_cleanup": {
+        "reason": "qualification-failure",
+        "requested": true,
+        "observed_effect": "complete-empty",
+        "cleanup_complete": true,
+        "errors": []
+      },
+      "elapsed_job_seconds": 3.1844416000240017,
+      "artifacts": {
+        "inputs.json": "023de813d0a11344653ee4459df306947b80ac3cd5c556dab501767877f726a2",
+        "job.json": "6e431fae374d731e8e31804e24b1e7f5b2e5791651e7d679c1d3174522ebb886",
+        "junit.xml": "b87b7a15c73e643b3c2650f52a55ef6dcab4ec58ec8673134d86cf60e2b4baf5",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout.txt": "4c7e444149e484673fab46128c623fac7aef728bbe850dd951a0c14eee0b8a99"
+      }
+    },
+    "launcher-red": {
+      "directory": "D:\\AIGC\\m13-1207\\postaccept-f252308\\launcher-red",
+      "testcase_status_counts": {
+        "failed": 1
+      },
+      "root_exit": 1,
+      "normal_complete_empty": false,
+      "emergency_cleanup": {
+        "reason": "qualification-failure",
+        "requested": true,
+        "observed_effect": "complete-empty",
+        "cleanup_complete": true,
+        "errors": []
+      },
+      "elapsed_job_seconds": 3.4335753000050317,
+      "artifacts": {
+        "inputs.json": "f8ec8c46a98a06797f2455ea25fe752a3b5fec57c49e56b77b35a37708fa3335",
+        "job.json": "b0ebbd9238428af9b7a4f002a924c25d17dadd8ccc8cfc1b0c9dffe08e17c109",
+        "junit.xml": "5fcee96496cf61c867ff7244c77057857f02aa9d10b1db9ced9e93da0e4ddea0",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout.txt": "7f2491ed6e1646d0029a6d9c16fc863874bcf89eb944e735251d7a0944434ef8"
+      }
+    },
+    "platform-green": {
+      "directory": "D:\\AIGC\\m13-1207\\postaccept-f252308\\platform-green",
+      "testcase_status_counts": {
+        "passed": 1,
+        "failed": 1
+      },
+      "root_exit": 1,
+      "normal_complete_empty": false,
+      "emergency_cleanup": {
+        "reason": "qualification-failure",
+        "requested": true,
+        "observed_effect": "complete-empty",
+        "cleanup_complete": true,
+        "errors": []
+      },
+      "elapsed_job_seconds": 3.5496607999957632,
+      "artifacts": {
+        "inputs.json": "5fbb768a13dc857ed32271bf31e2398804b7b9852ff473036d55a8cdc7063088",
+        "job.json": "8a9b8697f364eba304765428f814e8bc7b23ad578672d0341dc06254563d1acf",
+        "junit.xml": "6779013a7424bdf1415d7cf15335c5692103e436e949816cf82b1c3fbce0e4ef",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout.txt": "d403674ef8c127d942552c819bcac5c2df7844b134f68c1cec5de51adb23a2bd"
+      }
+    }
+  },
+  "kept_change": {
+    "path": "scripts/tests/test_service_lifecycle_process.py",
+    "sha256": "37c7db292c1725335d4f2112275da4034b396b1cff8ecd397ad693a21be3edde",
+    "fix": "Use original Popen.kill rather than taskkill/PID reconstruction in test cleanup",
+    "moved_L2_to_L1": [
+      "test_waitReadyShouldAcceptHealthyEndpointWhenLauncherExitsCleanly",
+      "test_prepare_startup_does_not_force_stop_unowned_ports_by_default"
+    ],
+    "new_guard": "test_stop_process_uses_creator_handle_without_pid_command",
+    "original_business_assertions_and_waits_preserved": true,
+    "other_unsafe_consumers_not_qualified": true
+  },
+  "failed_experiment": {
+    "path": "scripts/tests/test_service_lifecycle_platform_ops.py",
+    "expected_red_groups": [
+      "reap-red",
+      "launcher-red"
+    ],
+    "failed_group": "platform-green",
+    "cause": "Unescaped newline inside nested launcher code string; launcher returned1 before creating its child",
+    "result": "1 passed,1 failed,2 unexecuted because -x; no group qualification",
+    "disposition": "Entire platform_ops test-file experiment rolled back; no retry or L2-to-L1 credit",
+    "stop_rule": "First unexpected native-test failure stopped further native dispatch at17:10+08:00"
+  },
+  "configuration_failure": {
+    "group": "git",
+    "exit": 3,
+    "test_bodies_executed": 0,
+    "cause": "Missing documented asyncio_default_fixture_loop_scope=function",
+    "correction": "New git-configured directory, correct runner arguments; failure retained"
+  },
+  "current_selection": {
+    "path": "postaccept-lifecycle-selection.json",
+    "sha256": "2ad9f5f0cdae67d08e4c9ca762edd9f7dcb7ff75069b74279a26c2c42d109066",
+    "counts": {
+      "L0": 111,
+      "L1": 6,
+      "L2": 9
+    },
+    "coverage": "Exact AST function partition across13 families; not passed-case totals"
+  },
+  "H4": {
+    "disposition": "Historical uncertainty already conditionally accepted; prerequisites linked, not RCA solved",
+    "owner_decision": "process-ownership-decision.md#owner-accepted-historical-disposition-2026-12-05",
+    "independent_signoff": "evidence/console-ownership-qualification.json: independent_final_signoff and H4_Git_A1_A4",
+    "released_candidate_review": "evidence/convergence-step4-2026-12-07.json: final_review",
+    "current_supplement": "git-configured:51PASS; current Git native archive/diagnostics only",
+    "carried_g1_junit": "D:\\AIGC\\m13-1207\\convergence-de850bc\\nonhost-owned-product.xml",
+    "carried_g1_junit_sha256": "92758289d16a09f03e84454178360dd08903263f0133d0e2b02e33dc058c748a",
+    "carried_negative_nodes": [
+      "project_management.tests.test_summary_recovery_proposal::test_waits_for_twenty_five_second_result_without_redispatch",
+      "project_management.tests.test_summary_recovery_proposal::test_never_terminal_observation_stops_at_original_deadline",
+      "project_management.tests.test_summary_recovery_proposal::test_full_historical_journal_can_record_authoritative_settlement[running]",
+      "project_management.tests.test_summary_recovery_proposal::test_full_historical_journal_can_record_authoritative_settlement[unknown]",
+      "project_management.tests.test_summary_recovery_proposal::test_full_historical_journal_can_record_authoritative_settlement[indeterminate]",
+      "project_management.tests.test_summary_recovery_proposal::test_full_historical_journal_can_record_authoritative_settlement[cancel]",
+      "project_management.tests.test_summary_recovery_proposal::test_full_unknown_journal_keeps_absent_lookup_unknown_without_redispatch",
+      "project_management.tests.test_summary_recovery_proposal::test_full_journal_settlement_cannot_accept_stale_content[deadline]",
+      "project_management.tests.test_summary_recovery_proposal::test_full_journal_settlement_cannot_accept_stale_content[capture]",
+      "project_management.tests.test_summary_trust_proposal::test_unadopted_narrative_never_becomes_trusted_baseline[unsupported]",
+      "project_management.tests.test_summary_trust_proposal::test_unadopted_narrative_never_becomes_trusted_baseline[contradictory]",
+      "project_management.tests.test_summary_trust_proposal::test_unadopted_narrative_never_becomes_trusted_baseline[overgeneralized]",
+      "project_management.tests.test_summary_trust_proposal::test_unadopted_narrative_never_becomes_trusted_baseline[plan-as-completion]",
+      "project_management.tests.test_summary_trust_proposal::test_adoption_selects_trusted_baseline_without_rewriting_candidate",
+      "project_management.tests.test_summary_trust_proposal::test_adoption_rejects_stale_revision_or_content_without_advancing_trust[revision]",
+      "project_management.tests.test_summary_trust_proposal::test_adoption_rejects_stale_revision_or_content_without_advancing_trust[expected_revision]",
+      "project_management.tests.test_summary_trust_proposal::test_adoption_rejects_stale_revision_or_content_without_advancing_trust[content]",
+      "project_management.tests.test_summary_trust_proposal::test_adoption_rejects_stale_revision_or_content_without_advancing_trust[capture]",
+      "project_management.tests.test_summary_trust_proposal::test_adoption_rejects_stale_revision_or_content_without_advancing_trust[owner]",
+      "project_management.tests.test_git_failure_diagnostics::test_failure_retains_all_native_states_without_exposing_content[spawn-flags0]",
+      "project_management.tests.test_git_failure_diagnostics::test_failure_retains_all_native_states_without_exposing_content[deadline-flags1]",
+      "project_management.tests.test_git_failure_diagnostics::test_failure_retains_all_native_states_without_exposing_content[stdin-flags2]",
+      "project_management.tests.test_git_failure_diagnostics::test_failure_retains_all_native_states_without_exposing_content[close-flags3]",
+      "project_management.tests.test_git_failure_diagnostics::test_failure_retains_all_native_states_without_exposing_content[stdout-flags4]",
+      "project_management.tests.test_git_failure_diagnostics::test_failure_retains_all_native_states_without_exposing_content[stderr-flags5]",
+      "project_management.tests.test_git_failure_diagnostics::test_failure_retains_all_native_states_without_exposing_content[join-flags6]",
+      "project_management.tests.test_git_failure_diagnostics::test_failure_retains_all_native_states_without_exposing_content[exit-flags7]",
+      "project_management.tests.test_git_failure_diagnostics::test_failure_retains_all_native_states_without_exposing_content[combined-flags8]",
+      "project_management.tests.test_git_failure_diagnostics::test_failure_retains_all_native_states_without_exposing_content[cleanup-flags9]",
+      "project_management.tests.test_git_failure_diagnostics::test_logging_failure_cannot_replace_or_erase_storage_evidence[exit-OSError]",
+      "project_management.tests.test_git_failure_diagnostics::test_logging_failure_cannot_replace_or_erase_storage_evidence[exit-ValueError]",
+      "project_management.tests.test_git_failure_diagnostics::test_logging_failure_cannot_replace_or_erase_storage_evidence[exit-RuntimeError]",
+      "project_management.tests.test_git_failure_diagnostics::test_logging_failure_cannot_replace_or_erase_storage_evidence[exit-TypeError]",
+      "project_management.tests.test_git_failure_diagnostics::test_logging_failure_cannot_replace_or_erase_storage_evidence[exit-KeyError]",
+      "project_management.tests.test_git_failure_diagnostics::test_logging_failure_cannot_replace_or_erase_storage_evidence[exit-SinkFailure]",
+      "project_management.tests.test_git_failure_diagnostics::test_logging_failure_cannot_replace_or_erase_storage_evidence[spawn-OSError]",
+      "project_management.tests.test_git_failure_diagnostics::test_logging_failure_cannot_replace_or_erase_storage_evidence[spawn-ValueError]",
+      "project_management.tests.test_git_failure_diagnostics::test_logging_failure_cannot_replace_or_erase_storage_evidence[spawn-RuntimeError]",
+      "project_management.tests.test_git_failure_diagnostics::test_logging_failure_cannot_replace_or_erase_storage_evidence[spawn-TypeError]",
+      "project_management.tests.test_git_failure_diagnostics::test_logging_failure_cannot_replace_or_erase_storage_evidence[spawn-KeyError]",
+      "project_management.tests.test_git_failure_diagnostics::test_logging_failure_cannot_replace_or_erase_storage_evidence[spawn-SinkFailure]",
+      "project_management.tests.test_git_failure_diagnostics::test_deadline_and_output_cap_are_both_recorded_without_changing_quota_error",
+      "project_management.tests.test_git_failure_diagnostics::test_standard_handler_failure_does_not_format_raw_spawn_context",
+      "project_management.tests.test_git_failure_diagnostics::test_success_and_expected_nonzero_do_not_spawn_probes_or_log_content[none]",
+      "project_management.tests.test_git_failure_diagnostics::test_success_and_expected_nonzero_do_not_spawn_probes_or_log_content[exit]",
+      "project_management.tests.test_git_failure_diagnostics::test_diagnostic_sink_does_not_suppress_process_interruption[KeyboardInterrupt]",
+      "project_management.tests.test_git_failure_diagnostics::test_diagnostic_sink_does_not_suppress_process_interruption[SystemExit]",
+      "project_management.tests.test_git_failure_diagnostics::test_unknown_operation_is_redacted",
+      "project_management.tests.test_git_failure_diagnostics::test_failed_read_view_correlation_does_not_leak_into_later_writer",
+      "project_management.tests.test_summary_adoption_guards::test_existing_adoption_does_not_bypass_owner_or_exact_replay_binding",
+      "project_management.tests.test_summary_adoption_guards::test_adoption_cannot_interleave_inside_candidate_write_fence[prepare]",
+      "project_management.tests.test_summary_adoption_guards::test_adoption_cannot_interleave_inside_candidate_write_fence[accept]"
+    ],
+    "carry_reason": "git diff de850bc -- project_management ai_host/runtime_artifact.json scripts/validation/run_report_authoring_tests.py is empty",
+    "not_claimed": "No reconstruction of historical A1-A4 timing, exact full replay, permanent no-stall guarantee or new independent review"
+  },
+  "human_slice": "Ordinary startup/page/Ctrl+C accepted in prior receipt; not repeated",
+  "verification": {
+    "source_and_evidence": "Exact hashes verified for13 classified families and every recorded run artifact;11 original process-test bodies AST-identical to HEAD",
+    "parent_map": "All39 parked rows covered exactly once; no parent acceptance inferred",
+    "summary_compute_done": "7/7 using explicitly carried current G1 JUnit, not a fresh test execution",
+    "module_boundaries": "PASS checked_files1472,62 existing baseline violations; origin fetched at0b4f3b8",
+    "module_boundary_report": "D:\\AIGC\\m13-1207\\postaccept-f252308\\module-boundaries.json",
+    "size": "PASS checked9 changed/untracked files after removing duplicated detail; initial1213/1202-line doc failures corrected without changing the1200-line cap",
+    "whitespace": "PASS with untracked files included",
+    "openspec": "Both reporting and embedding changes validate --strict",
+    "django_check": "Not repeated: no Django configuration/integration or production change",
+    "independent_review": "Not performed in this wave; external user-supplied review pending"
+  },
+  "independent_review_of_this_wave": "PENDING_EXTERNAL_REVIEW",
+  "whole_parent_closed": false,
+  "pushed": false,
+  "docs_impact": "Validation guidance only; no runtime behavior/config/API changed"
+}

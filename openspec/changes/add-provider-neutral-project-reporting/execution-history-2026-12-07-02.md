@@ -4,6 +4,42 @@ Historical record only. `tasks.md` remains the sole current execution ledger.
 The following preparation task text is moved verbatim after completion; its original
 checkbox syntax is retained as historical text, not an executable pending list.
 
+## Post-Acceptance Convergence At 16:55-17:10
+
+The owner requested continued execution without waiting for their external reviewer.
+The first wave had a17:55:05 hard limit and a first-unexpected-native-failure stop.
+Selected released-dev12 Git checks passed51 cases after one preserved invocation
+configuration failure (exit3, no test bodies). This supplements current diagnostics
+and native archive checks; it does not reconstruct historical A1-A4 timing.
+
+The process-test cleanup helper held the original Popen but reconstructed authority
+through kill_process(pid). A new guard failed before PID-command dispatch. Replacing
+only that helper call with Popen.kill preserved the original assertions/waits;
+seven selected cases then passed under a normal complete-empty original Job.
+Two old L2 witnesses therefore become L1, with one additional native guard.
+Exact AST partition:126 functions,111 L0,6 L1,9 L2. Historical selection is unchanged.
+
+A separate platform-fixture experiment installed fail-before-PID guards, both RED.
+Its attempted GREEN run had one pass and one failure; -x left two nodes unexecuted.
+An unescaped newline in the nested launcher string caused launcher exit1 before its
+child was created. Original Job emergency cleanup was complete-empty, not normal PASS.
+The whole platform test-file experiment was rolled back to HEAD. Native dispatch
+stopped at17:10; no retry, erased failure or extra reclassification credit.
+
+H4's prior owner disposition already links new-environment qualification, negative
+guards and independent signoff. Current G1-to-base comparison shows no changes in
+project_management, runtime manifest or repository runner. Its SUMMARY manifest
+computes7/7, but covers neither all W3-W7 nor all72 authoring requirements.
+The parent applicability map preserves those distinctions instead of recreating
+completed capture/summary/editor/manual-run implementations.
+
+Current reader docs now distinguish implemented F13/F7/host repairs from the
+November29 proposal, and the embedding frontier points to the sole current ledger.
+No runtime/API/production behavior changed; docs impact is validation/status accuracy.
+External review, remaining native qualification, parent human/live/performance gates
+and publication remain separate. See the postaccept convergence receipt for hashes,
+commands, failures and exact limits. No push or accepted Ctrl+C repetition occurred.
+
 ## Completed Preparation Text
 
 - [ ] G1.CONTRACT - Amend ordinary startup/exit: no product profile or isolated flags,

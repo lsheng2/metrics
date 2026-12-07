@@ -7,16 +7,16 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: The ordinary-start/page/Ctrl+C manual slice is accepted. V2 exited 0 with
-clean recovered reports; the user confirmed both page experience and one-press
-return within 15 seconds at 2026-12-07T16:43:46.304+08:00.
-Original v1 failure and bad v2 capture remain preserved; no rerun is needed.
-Next: await separately scoped follow-up selection, not another Ctrl+C attempt.
-Blockers: 11 native L2 functions, H4 and parked parent acceptance remain open.
-This child acceptance does not close the parent Checkpoint2 or the whole topic.
-No VM/CI/system changes, existing services, real data/provider calls or parent-work restart.
-Evidence: `evidence/manual-ctrlc-capture-recovery-2026-12-07.json`; earlier receipts are unchanged.
-Human confirmation: [dated execution history](execution-history-2026-12-07-02.md).
+Now: Post-acceptance convergence retained the process-test creator-handle fix;
+Git51 and selected process7 passed. H4 disposition and all parked parent rows are mapped.
+Next: external delta review and explicit residual-scope disposition, then the
+smallest current product acceptance packet; do not rebuild completed parent children.
+Bound: native dispatch stopped at17:10+08:00 after a new platform-fixture failure.
+That entire file experiment was rolled back; no retry or extra native credit.
+Blockers:9 L2 functions remain unqualified; independent review and broader human/live
+acceptance remain separate. Push, system changes and real-data/model actions are not inferred.
+Evidence: `evidence/postaccept-convergence-2026-12-07.json` and
+`evidence/parent-applicability-2026-12-07.json`; this remains the sole ledger.
 
 ## Current Owner Decisions
 
@@ -56,6 +56,11 @@ Human confirmation: [dated execution history](execution-history-2026-12-07-02.md
   five-second failure cleanup; all jobs settled normally. No L2 or automated
   Ctrl+C ran. The manual package tests ordinary foreground startup, not legacy
   launcher recovery or whole-product acceptance.
+- Post-acceptance execution (owner, 2026-12-07T16:55:05.774+08:00): proceed without
+  awaiting external review. First inspect existing disposition before reopening H4.
+  Preserve original assertions and deadlines when changing test-only cleanup from
+  PID control to an already-retained creator handle. Such witnesses prove only their
+  named native behavior, not unsafe legacy stop paths or whole-product acceptance.
 
 ## G1: One Contract And Execution Package
 
@@ -83,18 +88,27 @@ already describe the approved ordinary serve behavior.
 
 ## Post-Merge Ownership Follow-Ups
 
-- [ ] POST.L2 - Separately authorize an isolated environment or replace unsafe IO with
-  fakes; run the 11 native functions in `postmerge-lifecycle-selection.json`
-  there, never on the shared desktop. Existing modeled proofs are not native coverage.
-- [ ] POST.GIT - Track the pre-existing Git stall independently (H4).
-- [ ] POST.CONTROL - Consider moving retained ControlSession scaffolding out of the product package.
+- [ ] POST.L2 - Original11 now9: two process-file witnesses use retained creator
+  handles and passed; the new guard is also L1. Current exact selection is
+  `postaccept-lifecycle-selection.json`. Two further platform fixtures remain L2
+  after a rolled-back failed experiment. No remaining L2 execution on the shared desktop;
+  isolation or separately reviewed safe fixture changes are required.
+- [x] POST.GIT - H4 historical uncertainty retains owner acceptance; selected
+  qualification, negative guards and independent signoff are linked in the new
+  receipt. Current Git51 adds bounded evidence, not historical RCA or no-stall proof.
+- [ ] POST.CONTROL - Deferred design consideration, not a merge/acceptance blocker:
+  move retained ControlSession only for a demonstrated package-boundary benefit.
 - [ ] POST.OWNER - Reconsider long-lived/multi-client ownership only for a demonstrated
   requirement; evaluate OS hosting and native peer identity before a custom wire protocol.
 
 ## Parked Parent Reporting Work
 
-These remain open, are not merge prerequisites by default, and are not resumed by this directive.
-The history volume retains their detailed prior scope and evidence.
+These remain open and are not merge prerequisites by default. The current read-only
+[applicability map](evidence/parent-applicability-2026-12-07.json) covers every row:
+implemented children, partial scope, optional deferral and external acceptance are
+distinct. The user authorized convergence, not silent removal of parent requirements.
+Further implementation starts only from a demonstrated missing contract, not an old
+unchecked summary. Historical source/runtime evidence is not blanket current acceptance.
 
 - [ ] W3.N1 - Provider-neutral capture with honest provider coverage.
 - [ ] W3.LISTS - Safe spreadsheet/frozen-list selection and ID resolution.

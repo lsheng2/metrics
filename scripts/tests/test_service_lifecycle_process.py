@@ -13,7 +13,7 @@ if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
 
 from service_lifecycle_engine import LifecycleState, PlatformOperationSet, ServiceExitedBeforeReadyError, ServiceLifecycleEngine, ServiceSpec, is_port_available, process_exists
-from service_lifecycle_engine.platform_ops import creation_flags, kill_process
+from service_lifecycle_engine.platform_ops import creation_flags
 
 
 def test_resolve_port_skips_occupied_port(tmp_path):
@@ -62,6 +62,27 @@ def test_waitReadyShouldAcceptHealthyEndpointWhenLauncherExitsCleanly(tmp_path):
         lifecycle.wait_ready(spec, port, HandedOffProcess())
     finally:
         stop_process(server)
+
+
+def test_stop_process_uses_creator_handle_without_pid_command(tmp_path, monkeypatch):
+    process = subprocess.Popen(
+        [sys.executable, "-c", "import time; time.sleep(30)"],
+        cwd=tmp_path, stdin=subprocess.DEVNULL,
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        creationflags=creation_flags(),
+    )
+
+    def forbid_command(*args, **kwargs):
+        raise AssertionError("PID command dispatch is forbidden for retained child cleanup")
+
+    monkeypatch.setattr(subprocess, "run", forbid_command)
+    try:
+        stop_process(process)
+        assert process.poll() is not None
+    finally:
+        if process.poll() is None:
+            process.kill()
+        process.wait(timeout=5)
 
 
 def test_waitReadyShouldRejectHealthyEndpointWhenStartedProcessFails(tmp_path):
@@ -258,5 +279,5 @@ def wait_until_listening(port: int) -> None:
 
 def stop_process(process: subprocess.Popen[bytes]) -> None:
     if process.poll() is None:
-        kill_process(process.pid)
+        process.kill()
     process.wait(timeout=5)

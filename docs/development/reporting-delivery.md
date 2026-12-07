@@ -93,8 +93,12 @@ force refresh, scheduling or external publication; secrets and raw evidence stay
 Oversized input remains refused; owner acceptance, changed-history coverage, C5/R4/R7 remain open.
 
 The [2026-11-29 review disposition](../../openspec/changes/embed-ai-base-runtime-in-process/external-review-disposition.md)
-records attempt lockout (F13), store-wide exposure/capacity lockout (F14) and
-missing semantic verification (F7). Proposed recovery/trust changes are not shipped.
+records the original F13/F14/F7 findings, not today's implementation status.
+Current code has deadline-bound observation, same-attempt recovery, separate
+system validation/human adoption, typed submit-refusal handling and fenced maintenance drain.
+These bounded repairs do not certify narrative truth, resolve every unknown execution,
+or provide an unlimited idempotency-record lifecycle. Current qualification and
+remaining gates belong to the [single ledger](../../openspec/changes/add-provider-neutral-project-reporting/tasks.md).
 Do not delete keys, change stage/store or treat timeout as provider termination
 to recover. The configured model name is not verified provider-reported identity.
 Git publication is neither human acceptance nor permission to expand usage.
