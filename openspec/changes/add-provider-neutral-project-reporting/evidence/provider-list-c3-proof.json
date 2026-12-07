@@ -1,0 +1,17 @@
+{
+  "kind": "LISTS-C-3-scoped-qualification",
+  "verdict": "PASS_SCOPED",
+  "baseline": "dd3a45a737d8e38707bbfdb5cae871ed1f17bae7",
+  "report": "D:\\AIGC\\lists-c3-resume-20261208-0731\\run-report.json",
+  "report_sha256": "685846c8c16e687e3b112629b90f779210f4da8f69415357e179c1c112e62e05",
+  "result": "24 actual passed cases; header/stdout agree. C1-C3,foundation and transactions.",
+  "job": "Normal exit0,complete-empty,10.644 seconds; no emergency cleanup;2561 inputs stable; stderr empty.",
+  "behavior": "Audit failure and final metadata drift roll back; archive/limit refuse; independent connections converge on one immutable list/Stage/audit winner and revision.",
+  "oracle_amendment": "Recorded acceptance-owner-approved worker-local native SQLite cleanup only, plus two subsequent C3 marker deletions. Whole-module AST outside cleanup and those decorators unchanged; not globally marker-only.",
+  "oracle_sha256": "386e998868883cc6e2afb6917913f706781903b0b2708f31b00a7aba84c841be",
+  "retained_failures": "Both original lists-c3-20261208-0722 packets failed resource checks and remain failed. New strict XPASS packet has empty stderr but remains exit1, not normal qualification.",
+  "coordinator_review": "Exact cleanup bytes verified before execution; final diff, report hash,24 pass nodes,stdout,empty stderr and normal Job independently checked. No product change.",
+  "gates": "Django/migration,size,whitespace,OpenSpec and fetched module1492/62/0 PASS.",
+  "docs_impact": "Current reporting guide distinguishes verified atomic/concurrent behavior from pending C4-C5.",
+  "remaining": "C4-C5,D,external/human gates. Shared test database is not file-backed or crash durability qualification."
+}

@@ -16,10 +16,11 @@ Now also: owner approved b66dbdb at2026-12-08T06:30:48.575+08:00; LISTS-C1..5 or
 Both external packets remain failed(parser, then fetch); standalone fetch/module gate recovered without repeating pytest.
 Now C1 is committed as e6a6c66:88 unique cases passed; receipt:evidence/provider-list-c1-proof.json.
 Now C2 replay is qualified without product changes; receipt:evidence/provider-list-c2-proof.json.
-Next: verify C3 atomic rollback/convergence against its two frozen nodes.
+Now C3 atomic/concurrent qualification passed after scoped test cleanup; receipt:evidence/provider-list-c3-proof.json.
+Next: C4 codec, owned catalog and reader integrity; preserve compact descriptors and existing stored selections.
 Three expiring config-only records register the exact new paths; no dependency/source-edge waiver or baseline expansion.
 Approved C implementation uses isolated synthetic state only; no real migration/provider/model/deployment action.
-SUMMARY entries/tests stay unchanged; C assertions/support are frozen, with only passing-node xfail removal permitted.
+SUMMARY stays unchanged; C remains frozen except passing-node markers and the recorded C3 worker-cleanup amendment.
 Blockers: FC4/parent remain open; HSD authority is policy-blocked, external/human gates are not waived.
 Retained body/import/deploy/protection contracts, scheduler disposition and M13/consumer/data gates remain separate.
 Assumptions: admitted dev12/de8c007 only; no promotion, real-data action, L2 or ordinary-serve rerun.
@@ -39,6 +40,22 @@ Authority: this is the sole execution ledger; no parent requirement is removed t
   the reviewed three exact patterns under LISTS-C-1 until2026-12-10, removing
   them after origin integration. No allow rule, source-edge exception or baseline
   is widened; this corrects the earlier assumption that registration needs no record.
+- C3 infrastructure amendment,2026-12-08: under the owner's delegated subsequent
+  technical-decision authority, acceptance owner8a8b00f2 accepts only the worker
+  native-connection cleanup below. This is an explicit frozen-byte exception,
+  not amended business acceptance or a new human checkpoint.
+  Oracle before:d0f253b8763032d45c1869df70321a6d52d021b21493ff6c259c4e76ca97677d.
+  Proposed after:30e4a6c566878b5745a1c2cecb8ee384551c246e538b5e7172cb7cd7ef869d6a.
+  Replace only compete()'s finalbody `connections.close_all()` with:
+  `native_connection = connection.connection`; `try: if native_connection is not None:
+  native_connection.close()`; `finally: connections.close_all()`.
+  Whole-module AST outside this exact finalbody is identical; source CRLF preserved.
+  Assertions, barrier, connection identity, service/exception/retry logic, markers,
+  support, manifest, product, runner and warning policy remain unchanged.
+  Main-thread connection remains open; close only the existing worker-local handle.
+  Both failed packets remain failed; require clean pytest exit and normal owned Job.
+  Initial L0 byte calculation assumed LF and refused before any write; corrected
+  CRLF-preserving calculation established the exact proposed hash and AST equality.
 
 - Source: `executor-directive-2026-12-07.md`, SHA256
   `5c36b425777aa70563c0198e00ab4162ff554d62a4f0037ab12d7cf9938e5bec`.
@@ -171,8 +188,24 @@ Authority: this is the sole execution ledger; no parent requirement is removed t
   External packet root:D:/AIGC/lists-c2-20261208-0715; no C3-C5 qualification.
   Coordinator verified marker-only diff, report/JUnit hashes,25 actual pass nodes
   and normal Job settlement. No independent-agent rerun claimed or needed for marker-only change.
-- [ ] C3 / LISTS-C-3: transaction failure and independent-connection convergence.
+- [x] C3 / LISTS-C-3: transaction failure and independent-connection convergence.
   Depends on C1/C2; verify both C3 nodes, original-command retries and no orphans.
+  Qualified after the Current Owner Decisions cleanup-only oracle amendment;
+  coordinator verified exact delta and raw clean result. No product fix or assertion change.
+  Original2 failed packets retained:D:/AIGC/lists-c3-20261208-0722.
+  They exposed in-memory SQLite worker handles not closed by Django close_all();
+  both original Job emergency cleanups were complete-empty/error-free.
+  Authorized native-handle finally cleanup observed2 strict XPASS with empty
+  stderr; exit1 retained with owned emergency complete-empty, not a normal pass.
+  Then deleted exactly2 C3 markers; final C3+C1/C2+foundation+transactions:
+  24 unique nodes/24 stdout/header24 passed; stderr empty,2561 inputs stable.
+  Original300s/5s Job normal complete-empty in10.644s; no emergency cleanup.
+  Isolated Django check normal; migration consistency covered by foundation.
+  Fetch separate; module1492/62 baseline/0 new,size,whitespace,OpenSpec PASS.
+  Scoped compute_done:LISTS-C1..3 done; exit1 for missing SUMMARY/C4/C5 only.
+  Evidence:D:/AIGC/lists-c3-resume-20261208-0731/run-report.json and .md.
+  Oracle delta is authorized cleanup plus2 markers, NOT globally marker-only.
+  No support/manifest/product/policy edits; no C4/C5 or file/crash durability claim.
 - [ ] C4 / LISTS-C-4: exact codec, reader integrity and compact catalog binding.
   Depends on C1; verify both C4 nodes and affected serialized/signature consumers.
 - [ ] C5 / LISTS-C-5: operation-specific admission and retained local configuration.

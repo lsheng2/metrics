@@ -46,7 +46,7 @@
     "RA58": "Adds exact two-period readonly/clock negative evidence, not all GET/auth/error paths.",
     "RA68": "Retain separately refreshed cross-process midnight evidence, not replaced by inactivity or SUMMARY.",
     "W6.HTML.R/W6.AUTHOR.R/W6.AUTHOR.REPLAN": "Original week/inactivity evidence gap closed; wider parent acceptance remains bounded.",
-    "W3.LISTS.C": "C1 foundation and C2 owned no-IO replay qualified by provider-list-c1-proof.json and provider-list-c2-proof.json; C3-C5 remain open, not a complete list workflow or D qualification.",
+    "W3.LISTS.C": "C1-C3 foundation,owned replay,atomic rollback and independent-connection convergence qualified by provider-list-c1/c2/c3-proof.json; C4-C5 remain open, not a complete list workflow or D qualification.",
     "FC3": "72RA/39parent classification delivered; other unreviewed, missing, deferred and external classifications remain unchanged. Not FC4/product acceptance."
   },
   "separate_open_gates": [

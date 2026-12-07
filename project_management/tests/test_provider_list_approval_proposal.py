@@ -185,7 +185,6 @@ def test_owned_replay_survives_source_loss_and_rejects_conflicts_without_io(tmp_
     assert len(s.loads) == loads
 
 
-@pytest.mark.xfail(reason='add-provider-neutral-project-reporting LISTS-C-3')
 def test_audit_failure_final_metadata_drift_and_limits_leave_no_partial_commit(tmp_path, monkeypatch):
     from project_management.app.api import provider_lists as proposed
 
@@ -237,7 +236,6 @@ def test_audit_failure_final_metadata_drift_and_limits_leave_no_partial_commit(t
     assert s.model.objects.count() == 0
 
 
-@pytest.mark.xfail(reason='add-provider-neutral-project-reporting LISTS-C-3')
 def test_independent_connections_converge_without_orphan_or_extra_revision(tmp_path, monkeypatch):
     from project_management.app.api import provider_lists as proposed
 
@@ -268,7 +266,12 @@ def test_independent_connections_converge_without_orphan_or_extra_revision(tmp_p
             except ProjectError as error:
                 return error.code
             finally:
-                connections.close_all()
+                native_connection = connection.connection
+                try:
+                    if native_connection is not None:
+                        native_connection.close()
+                finally:
+                    connections.close_all()
 
         with ThreadPoolExecutor(max_workers=2) as pool:
             results = list(pool.map(compete, (0, 1)))
