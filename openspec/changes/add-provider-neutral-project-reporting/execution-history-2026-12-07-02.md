@@ -191,3 +191,24 @@ settled normally in three retained-origin Jobs. Helper checks passed; no v2 serv
 was started. The v1 StopFile witness remains unchanged and is not interactive proof.
 The next step requires the user's real Ctrl+C attempt and experience confirmation.
 Checkpoint2, native L2 and parent acceptance remain open. No new push was performed.
+
+## 2026-12-07: V2 Manual Exit0 And Clipboard Capture Recovery
+
+At 16:38:59 +08:00 the user reported actual Ctrl+C exit0 and supplied the terminal
+output. The saved `serve.stdout` had only 221 bytes: two PowerShell commands and no
+exit reports. Copying the capture/check commands had replaced the log clipboard.
+The unchanged checker correctly refused that file. No product/checker fix was needed.
+
+Preserved the wrong capture and exit-code file, and retained the exact user message
+`51e42ed0-85d0-4959-9d80-3cffed43d8ed` in the v2 `capture-recovery` directory.
+The original source-bound `validate_exit_reports` accepted that full message:
+unique clean inventory/cleanup reports, sealed producers and complete child-empty
+host scope. Exit0 was read from the original file, no StopFile existed, and a bounded
+10951 connection returned WSAECONNREFUSED. The wrong capture still fails validation.
+See `evidence/manual-ctrlc-capture-recovery-2026-12-07.json` for provenance and hashes.
+
+The guide now uses editor paste/save before copying a checker command, and marks v2
+as already used. No service restart, automatic signal, output-file overwrite or
+acceptance-rule relaxation occurred. The user has not yet explicitly confirmed
+page/navigation/style or one-press return within 15 seconds; full Checkpoint2 stays
+open, independently of native L2 and parent acceptance. No push was performed.

@@ -33,7 +33,23 @@ signal handler，也不能按“服务端口不再监听”推断优雅退出。
 [PowerShell 7.6.10 的重定向判定](https://github.com/PowerShell/PowerShell/blob/16ac95d24d87c61a5d8300dae2d0619db06c555c/src/System.Management.Automation/engine/NativeCommandProcessor.cs#L1759-L1852)、
 [停止路径](https://github.com/PowerShell/PowerShell/blob/16ac95d24d87c61a5d8300dae2d0619db06c555c/src/System.Management.Automation/engine/NativeCommandProcessor.cs#L1449-L1473)。
 
-## 已准备的本机实例
+## 本次 v2 结果与剩余确认
+
+v2 已由用户执行，Ctrl+C 后返回 `0`。原 `serve.stdout` 实际保存了两条
+PowerShell 命令，而不是日志：复制下一条操作命令会替换剪贴板中的日志。
+检查器正确拒绝该文件；这是取证步骤的易错点，不是又一次服务退出失败。
+
+本次已从用户消息原文恢复记录，并通过未修改的退出报告校验：
+两份报告无错误、资源 scope 完整且为空、producers sealed；原退出码文件为
+`0`、无 fallback StopFile，10951 的后续连接被拒绝。恢复证据位于实例的
+`capture-recovery`，原错误文件保留，不补写或覆盖。
+这些是退出技术证据，不代替页面体验或人工签署。
+
+**本实例已经使用，不要重新执行下面的启动步骤，也不必再次运行检查器。**
+尚需确认页面／导航／样式正常，以及是否一次 Ctrl+C 在 15 秒内返回。
+下列步骤保留为本次操作说明；未来若要重新尝试，必须先准备新实例并替换路径。
+
+## 本机实例
 
 - 源码候选：`0b4f3b880128bbcaacd68d385850f9898f7d45df` 的 Git 导出；
   后续验收准备文档不改变该候选的产品代码。
@@ -44,7 +60,7 @@ signal handler，也不能按“服务端口不再监听”推断优雅退出。
   如启动时报占用，停止本次验收，不结束占用它的进程。
 - 使用该目录内独立 SQLite、state、archive 和 temp；数据库及静态资源已准备。
   模型配置为空，项目运行与 HSD live sync 关闭，不复制真实业务数据或凭据。
-- 没有等待人工操作的后台服务。须由下面的命令在专用前台终端启动。
+- 本次服务已退出；没有为下一次操作准备的运行实例。
 
 源代码及所有上级目录均检查过 `.env` 不存在，启动准备会再次只检查存在性，
 不读取内容。v2 的迁移、静态收集和 Django check 单独执行；沿用未改产品
@@ -107,17 +123,15 @@ $serveExitCode
 
 ## 5. 检查技术记录并反馈
 
-先在终端选择并复制本次服务的完整输出，尤其是 `serve_exit_inventory`
-和 `serve_exit_cleanup` 两条完整 JSON，不能只复制截图或折断的片段。
-确认剪贴板只有你刚复制的本次服务输出，再保存：
+未来新实例需要保存记录时，先在终端复制服务的完整输出，**直接粘贴到文本
+编辑器**，再另存为新实例的 `manual\serve.stdout`（UTF-8）。
+务必包含 `serve_exit_inventory` 和 `serve_exit_cleanup` 两条完整 JSON，
+不能只复制截图或折断的片段。保存完成后，再复制并运行该新实例的检查命令。
+不要先复制日志、随后再复制一条使用 `Get-Clipboard` 的命令；后者会覆盖前者。
 
-```powershell
-[IO.File]::WriteAllText('D:\AIGC\m13-1207\checkpoint2-0b4f3b8-v2\manual\serve.stdout', (Get-Clipboard -Raw))
-& 'D:\AIGC\d12-1202\venv-r2\Scripts\python.exe' -I -B 'D:\AIGC\m13-1207\checkpoint2-0b4f3b8-v2\check-manual.py'
-```
-
-这里的 `serve.stdout` 是退出后人工复制的终端记录，不是启动重定向文件。
-检查脚本未放宽：它只读取日志和退出码、探测这一端口是否仍可连接，并检查既有 exit/resource
+这里的 `serve.stdout` 是退出后人工保存的终端记录，不是启动重定向文件。
+本次 v2 的错误记录不覆盖、不重验；恢复记录已经单独校验并保留来源。
+检查规则未放宽：只读取日志和退出码、探测这一端口是否仍可连接，并检查既有 exit/resource
 报告；不查找 PID、不结束任何进程。成功会生成
 `manual\manual-observation.json`，但仍不会自动签署人工验收。
 

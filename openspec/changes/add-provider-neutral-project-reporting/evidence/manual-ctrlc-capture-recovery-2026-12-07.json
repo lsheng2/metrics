@@ -1,0 +1,63 @@
+{
+  "kind": "manual-checkpoint2-recovered-technical-observation",
+  "observed_at": "2026-12-07T08:41:25.839192+00:00",
+  "candidate": "0b4f3b880128bbcaacd68d385850f9898f7d45df",
+  "packet": {
+    "path": "D:\\AIGC\\m13-1207\\checkpoint2-0b4f3b8-v2\\packet.json",
+    "sha256": "3fe28eda00d61af75d91a74e67d8c94b6835cd1f1c8f44889848d323859688a5",
+    "bytes": 2066
+  },
+  "user_message_id": "51e42ed0-85d0-4959-9d80-3cffed43d8ed",
+  "user_message_timestamp": "2026-12-07T08:38:59.516Z",
+  "recovered_input": {
+    "path": "D:\\AIGC\\m13-1207\\checkpoint2-0b4f3b8-v2\\capture-recovery\\user-terminal-message.txt",
+    "sha256": "bd290d85a167685f5b35d15db6574bbd856c44f4db7b7f003fbec4d8673aa584",
+    "bytes": 11657
+  },
+  "input_provenance": "Exact user message containing pasted terminal output; not original stdout redirection",
+  "failed_capture": {
+    "path": "D:\\AIGC\\m13-1207\\checkpoint2-0b4f3b8-v2\\manual\\serve.stdout",
+    "sha256": "87745dcb99df024d802b231aafe16410e44e3d875589a5c196f6ea39ca4a81b0",
+    "bytes": 221
+  },
+  "capture_defect": "Two copied PowerShell commands, zero exit reports; clipboard was replaced before file write",
+  "original_artifacts_preserved": true,
+  "exit_code_file": {
+    "path": "D:\\AIGC\\m13-1207\\checkpoint2-0b4f3b8-v2\\manual\\terminal-exit-code.txt",
+    "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+    "bytes": 1
+  },
+  "exit_code": 0,
+  "stop_file_used": false,
+  "validator": {
+    "path": "D:\\AIGC\\m13-1207\\checkpoint2-0b4f3b8-v2\\source\\scripts\\validation\\ordinary_serve_harness.py",
+    "sha256": "4a87444598438e708b399e3ba890f25f6a2392ae9684d4e3ffa49731048481df",
+    "bytes": 6918
+  },
+  "exit_reports_clean": true,
+  "wrong_capture_still_rejected": true,
+  "port": 10951,
+  "port_connect_ex": 10061,
+  "port_observation": "WSAECONNREFUSED; scoped observation, not machine-wide inventory",
+  "scope": {
+    "state": "complete-empty",
+    "complete": true,
+    "member_pids": [
+      14272
+    ],
+    "errors": [],
+    "role": "host",
+    "scope_id": "b07976c65a494bfda01f1084ae4d1bd1",
+    "self_pid": 14272,
+    "coverage_start": 246582.5663957,
+    "observed_from": 246636.8792155,
+    "observed_through": 246636.8793382,
+    "phase": "final"
+  },
+  "human_report": "User reports pressing Ctrl+C and observing exit 0",
+  "human_acceptance": "Pending page/navigation/style confirmation and one-press return within 15 seconds",
+  "scope_limit": "Technical exit observation only; not full Checkpoint2, L2, reporting or AIB acceptance",
+  "product_or_checker_changed": false,
+  "server_restarted": false,
+  "automatic_console_event": false
+}
