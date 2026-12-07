@@ -1,0 +1,42 @@
+{
+  "kind": "independent-original-complete-synthetic-week",
+  "candidate": "b5254a1416601bc2183fa751850a40269082c32b",
+  "report": "D:\\AIGC\\m13-1208\\independent-full-week-b5254a1-0316-e4b9\\final-review.json",
+  "report_sha256": "6939c433ada5de47ecbb1c713d508451829ab060af95548659454beb32629816",
+  "verdict": "PASS_ORIGINAL_COMPLETE_SYNTHETIC_WEEK",
+  "oracle": "report-authoring-validation.md:324-383; original run_week assertions unchanged",
+  "dates": ["2026-10-26", "2026-10-27", "2026-10-28", "2026-10-29", "2026-10-30", "2026-11-02"],
+  "branches": [
+    "Repeated prepare and pending draft before first Finalize",
+    "Wednesday ordinary app restart with the same model",
+    "Thursday explicit clear, paint-only Save, stale409 input preservation and reconciliation",
+    "Weekly publication and downloads",
+    "Next-week Friday-daily baseline, persistent notes and unresolved actions",
+    "Pending-gap rejection, explicit acknowledgement and original draft byte preservation"
+  ],
+  "counts": {
+    "completed_days": 6,
+    "initial_model_dispatches": 3,
+    "additional_model_dispatches": 0,
+    "synthetic_publications": 7,
+    "canonical_files": 42,
+    "downloaded_files": 14
+  },
+  "lifecycle": {
+    "service_exit_codes": [0, 0, 0],
+    "worker_and_cli_exit": 0,
+    "job": "normal complete-empty",
+    "emergency_cleanup": false,
+    "operation_limit_seconds": 2700,
+    "failure_cleanup_limit_seconds": 5,
+    "cli_seconds": 1840.745,
+    "inputs_unchanged": true
+  },
+  "qualification_limits": [
+    "No whole-RA67 or parent qualification without exact clause/dependency reconciliation.",
+    "Joined AI-candidate/manual-edit/reference and idle/midnight scenarios keep separate evidence.",
+    "No live provider/model, Outlook fidelity, performance SLA or human acceptance.",
+    "No consumer promotion, migration, external publication or cross-remount unknown-write quiescence.",
+    "Earlier failed packets remain failures; no resumed or spliced days."
+  ]
+}

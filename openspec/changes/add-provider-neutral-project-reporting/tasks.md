@@ -7,20 +7,18 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now:50cde4a commits the scoped recovery/Save fix with Node19, mounted5 and independent delta signoff.
-Its fresh full-week failed Monday after Save200/revision2: next preview goto ERR_ABORTED;0/6 days,261.214s.
-Service exits0; outer failure cleanup complete-empty, not acceptance. Original navigation HTTP status is unknown.
-WeekUi.save observed revision before product cleanup/redirect; focused helper RED2/GREEN8 confirms the gap.
-Independent mounted navigation witness passed1 in13.08s; packet20.673s, normal complete-empty, scoped signoff.
-Next: final gates/scoped commit, then one fresh original full-week2700s/5s; stop on first failure.
-Product Save semantics, week oracle and time limits are unchanged; earlier failed days are not reused.
-Receipts: evidence/fast-convergence-recovery-save-ordering.json and fast-convergence-week-navigation.json.
-Coordinator owns this helper/test/docs fix; all previous worker agents are idle.
-Freeze every source/input during native execution; same selected dev12/Chrome and original oracle.
-Blockers: full RA67 and FC3/FC4 remain open; HSD reference retrieval is policy-blocked.
+Now:b5254a1 passed one pristine original six-date week including weekly/next-week/pending-gap in1840.745s.
+All services/worker/Job exited0, normal complete-empty;3 initial model dispatches and0 additional.
+Receipt:evidence/fast-convergence-complete-week.json. Earlier failed packets stay failed; no splicing.
+Next: refresh the frozen SUMMARY-1..7 manifest's21 cases and reconcile current RA72/parent39 dependencies.
+SUMMARY budget:2100s operation/5s failure cleanup, based on1441.65s historical test time; no deadline extension.
+Only one native packet; independent remaining-clause review is read-only and does not change inputs.
+No new full-week rerun: inspect dependency evidence and run only genuinely stale/missing discriminating checks.
+Freeze every source/input during native execution; same selected dev12 and no-dotenv nonhost lane.
+Blockers: whole RA67 and FC3/FC4 remain open pending reconciliation; HSD reference retrieval is policy-blocked.
 Retained parent work, M13/consumer qualification and live/data/publication/human gates remain separate.
 Assumptions: admitted dev12/de8c007 only; no promotion, real-data action, L2 or ordinary-serve rerun.
-Files: WeekUi helper, baseline/mounted tests, tasks.md/scoped receipt and reporting-delivery.md.
+Files: tasks.md/scoped receipts, consumer matrix and reporting-delivery.md; no product edits in this packet.
 Authority: this is the sole execution ledger; no parent requirement is removed to manufacture closure.
 
 ## Current Owner Decisions

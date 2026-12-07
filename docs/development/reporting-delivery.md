@@ -980,7 +980,7 @@ reject content rather than rely on openpyxl's truncating string assignment.
 browser Clipboard API readback after Save, including paint in HTML. That proves
 the browser route, not Outlook/native-app paste. Current evidence and limitations
 are in [export delivery](../../openspec/changes/add-provider-neutral-project-reporting/export-delivery.md).
-The original full-week/cross-week scenario has its own retained qualification receipt.
+The [current synthetic full-week proof](../../openspec/changes/add-provider-neutral-project-reporting/evidence/fast-convergence-complete-week.json) covers the original journey, not whole-product/live/human acceptance.
 
 ## Full Week Qualification
 

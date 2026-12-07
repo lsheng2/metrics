@@ -148,10 +148,12 @@ command/runKey/cutoff/meeting/deadline，只有一次capture/start，恢复走lo
 当前HSD单票引用缺乏默认适配路径，其官方API参考被工具的内网地址策略拒绝；
 没有绕过该限制或猜测接口。RA12不据此降级或删除。
 原PID-based restart/stop driver仍为L2，不能借外层Job在共享桌面运行。
-当前`project_week_owned.py`改用原始创建句柄，已执行完整旅程尝试，但尚未通过。
+当前`project_week_owned.py`改用原始创建句柄；`b5254a1`的全新原始旅程已通过，
+见[完整合成周证据](evidence/fast-convergence-complete-week.json)：6日、weekly、换周及pending-gap，
+初始3次模型调用、额外0次，全部服务exit0且Job正常排空；不等于整个RA67、live或人工验收。
 `51939b4`的[周三就绪失败](evidence/fast-convergence-week-readiness-failure.json)已定位并修复。
 完整周`8bae6c3`通过周一至周三和重启，但[周四Save失败](evidence/fast-convergence-week-save-failure.json)。
 后续Save/恢复写入顺序修复已有[定向浏览器证据](evidence/fast-convergence-recovery-save-ordering.json)，
 `50cde4a`的新周尝试在周一Save200后跳转中断；验证器已补上
-[保存导航同步证据](evidence/fast-convergence-week-navigation.json)。不能拼接此前完成日替代完整周验收。
+[保存导航同步证据](evidence/fast-convergence-week-navigation.json)。这些失败记录保持不变，新成功未拼接旧日。
 以上是具体实现/证明阻断，不是整个产品已验收。
