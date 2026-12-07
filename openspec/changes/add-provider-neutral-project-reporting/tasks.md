@@ -10,8 +10,8 @@ Prior records: [original history](execution-history.md) and the
 Now: G1 commit `1056548` approved by owner at 2026-12-07 10:27:55.550 +08:00.
 Implementation clock started at 10:28:23 +08:00; hard deadline is 13:28:23 +08:00.
 The 2026-12-07 D1-D6 directive was received at 09:18:53.475 +08:00 and is the current owner decision.
-Next: commit the verified F1/D2 implementation and refresh its bundle, then run
-the remaining approved L0/L1 groups and the actual ordinary-entry witness.
+Next: continue remaining L0/L1 gates. F1 ordinary dev12 witness passed at `b4435d1`.
+Native console group had one setup failure; self-only actor correction is ready for its first retest.
 Blockers: No push, main merge or worktree/branch deletion is authorized before G2.
 Entry-boundary guards now pass; real ordinary startup and StopFile proof are still pending.
 

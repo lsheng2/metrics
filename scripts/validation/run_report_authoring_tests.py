@@ -114,9 +114,14 @@ def run_tests(arguments, *, allow_loopback=True, network_attempts=None, runtime_
 
 
 if __name__ == '__main__':
-    if sys.argv[1:] == ['--django-check']:
+    arguments = sys.argv[1:]
+    if arguments[:1] == ['--owned-console-actor']:
+        from scripts.validation.console_actor import detach_current_console
+        detach_current_console()
+        arguments = arguments[1:]
+    if arguments == ['--django-check']:
         from django.core.management import call_command
 
         with patch.object(pytest, 'main', lambda arguments: call_command('check') or 0):
             raise SystemExit(run_tests([], allow_loopback=False))
-    raise SystemExit(run_tests(sys.argv[1:]))
+    raise SystemExit(run_tests(arguments))

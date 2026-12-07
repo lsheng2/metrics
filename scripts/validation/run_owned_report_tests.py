@@ -33,8 +33,10 @@ def main():
     if not any(not arg.startswith("-") and arg.split("::", 1)[0].endswith(".py")
                for arg in selected):
         raise ValueError("Explicit pytest selectors are required")
+    actor_options = ("--owned-console-actor",) if args.console_allocator else ()
     argv = (str(args.python), "-I", "-B",
-            str(ROOT / "scripts/validation/run_report_authoring_tests.py"), *selected)
+            str(ROOT / "scripts/validation/run_report_authoring_tests.py"),
+            *actor_options, *selected)
     spec = LaunchSpec(
         argv, ROOT, tuple(witness_environment(output).items()),
         StdioSpec(stdout=output / "stdout.log", stderr=output / "stderr.log"),
