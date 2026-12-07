@@ -1,0 +1,169 @@
+{
+  "kind": "manual-ctrlc-failure-diagnosis",
+  "recorded_at": "2026-12-07T08:25:45.556882+00:00",
+  "candidate": "0b4f3b880128bbcaacd68d385850f9898f7d45df",
+  "outcome": "Confirmed runbook redirection defect; failure consistent with shell force-kill; human Ctrl+C not accepted",
+  "failed_attempt": {
+    "root": "D:\\AIGC\\m13-1207\\checkpoint2-0b4f3b8-v1",
+    "exit_code": -1,
+    "output_files": [
+      {
+        "path": "D:\\AIGC\\m13-1207\\checkpoint2-0b4f3b8-v1\\manual\\serve.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "modified_utc": "2026-12-07T07:36:50.666380+00:00"
+      },
+      {
+        "path": "D:\\AIGC\\m13-1207\\checkpoint2-0b4f3b8-v1\\manual\\serve.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "modified_utc": "2026-12-07T07:36:50.670002+00:00"
+      },
+      {
+        "path": "D:\\AIGC\\m13-1207\\checkpoint2-0b4f3b8-v1\\manual\\terminal-exit-code.txt",
+        "sha256": "1bad6b8cf97131fceab8543e81f7757195fbb1d36b376ee994ad1cf17699c464",
+        "bytes": 2,
+        "modified_utc": "2026-12-07T08:14:06.012552+00:00"
+      }
+    ],
+    "fallback_stop_used": false,
+    "exit_reports_present": false
+  },
+  "retention": {
+    "root": "D:\\AIGC\\m13-1207\\checkpoint2-ctrlc-failure-v1",
+    "original_bytes_verified": true,
+    "screenshot": {
+      "path": "D:\\AIGC\\m13-1207\\checkpoint2-ctrlc-failure-v1\\user-terminal.png",
+      "sha256": "3bd269d4b070a2cc03e6fd6aca63ae13f2fceb8ac956dd2a0968a597f6f4d619",
+      "bytes": 81666,
+      "modified_utc": "2026-12-07T08:15:36.949015+00:00"
+    }
+  },
+  "mechanism": {
+    "installed_runtime": {
+      "observed_at": "2026-12-07T16:24:40.0378630+08:00",
+      "powershell": "7.6.10",
+      "powershell_product": "7.6.10 SHA: 16ac95d24d87c61a5d8300dae2d0619db06c555c+16ac95d24d87c61a5d8300dae2d0619db06c555c",
+      "source_tag_commit": "16ac95d24d87c61a5d8300dae2d0619db06c555c",
+      "dotnet": ".NET 10.0.15",
+      "kill_method": "Void Kill()",
+      "calls": [
+        {
+          "il_offset": 25,
+          "target": "Boolean TerminateProcess(Microsoft.Win32.SafeHandles.SafeProcessHandle, Int32)",
+          "previous_opcode": 21,
+          "argument": "ldc.i4.m1 (-1)"
+        }
+      ],
+      "process_control_invoked": false
+    },
+    "proof": {
+      "path": "D:\\AIGC\\m13-1207\\checkpoint2-ctrlc-failure-v1\\installed-mechanism.json",
+      "sha256": "defcb4dc40346927b15f289b6c0d2e4bdeed5c7af57216e09904e7d6873ebc12",
+      "bytes": 599,
+      "modified_utc": "2026-12-07T08:24:40.152544+00:00"
+    },
+    "powershell_source": {
+      "path": "D:\\AIGC\\m13-1207\\checkpoint2-ctrlc-failure-v1\\powershell-7.6.10-NativeCommandProcessor.cs",
+      "sha256": "4fde11767f950a63ce1a9d82e48efe578b0ac9afef9628f1e45b4e510340a999",
+      "bytes": 103023,
+      "modified_utc": "2026-12-07T08:16:54.916122+00:00"
+    },
+    "powershell_url": "https://github.com/PowerShell/PowerShell/blob/16ac95d24d87c61a5d8300dae2d0619db06c555c/src/System.Management.Automation/engine/NativeCommandProcessor.cs",
+    "powershell_chain": "CalculateIORedirection -> _runStandAlone=false -> StopProcessing -> KillProcess -> Process.Kill",
+    "venv_redirector": {
+      "path": "D:\\AIGC\\d12-1202\\venv-r2\\Scripts\\python.exe",
+      "sha256": "200d001707ed494066ef00e31e38330e32490c2a74a450ca5d66d2179396fd0e",
+      "bytes": 255320,
+      "modified_utc": "2025-08-14T07:33:40+00:00"
+    },
+    "installed_template": {
+      "path": "C:\\Python313\\Lib\\venv\\scripts\\nt\\venvlauncher.exe",
+      "sha256": "200d001707ed494066ef00e31e38330e32490c2a74a450ca5d66d2179396fd0e",
+      "bytes": 255320,
+      "modified_utc": "2025-08-14T07:33:40+00:00"
+    },
+    "venv_source": {
+      "path": "D:\\AIGC\\m13-1207\\checkpoint2-ctrlc-failure-v1\\cpython-3.13.7-venvlauncher.c",
+      "sha256": "b858d176ae095a193d1eabdacded5551a1eb474912011f48db862e11f4db65d2",
+      "bytes": 13533,
+      "modified_utc": "2026-12-07T08:22:26.418272+00:00"
+    },
+    "venv_url": "https://github.com/python/cpython/blob/v3.13.7/PC/venvlauncher.c",
+    "venv_chain": "Launcher ignores console events, creates kill-on-close Job and attempts child assignment, waits and relays child exit when not killed; actual assignment was not captured",
+    "host_path": "First signal sets stop_event; normal explicit_exit emits reports and exits 0; cleanup errors select 3",
+    "limits": "No captured event timeline or automatic Ctrl+C reproduction; shell mechanism does not prove actual host cleanup state"
+  },
+  "port_observation": {
+    "address": "127.0.0.1:10950",
+    "first_async_probe": "1200ms timeout",
+    "subsequent_connect_ex": 10061,
+    "meaning": "Connection refused only; not process inventory or graceful-exit proof"
+  },
+  "corrective_action": "Direct foreground invocation without redirection, pipelines or transcription; copy terminal output after exit",
+  "product_code_changed": false,
+  "new_packet": {
+    "path": "D:\\AIGC\\m13-1207\\checkpoint2-0b4f3b8-v2\\packet.json",
+    "sha256": "3fe28eda00d61af75d91a74e67d8c94b6835cd1f1c8f44889848d323859688a5",
+    "bytes": 2066,
+    "modified_utc": "2026-12-07T08:22:46.117213+00:00",
+    "port": 10951,
+    "setup": [
+      {
+        "path": "D:\\AIGC\\m13-1207\\checkpoint2-0b4f3b8-v2\\setup\\migrate\\job.json",
+        "sha256": "de3b4ef74bf114f4288e19e02cf6d50c8d0eb682cd4be6f9d63eba57219b8d8c",
+        "bytes": 932,
+        "modified_utc": "2026-12-07T08:22:39.182987+00:00",
+        "elapsed_seconds": 7.397739100008039,
+        "exit_code": 0,
+        "normal_complete_empty": true
+      },
+      {
+        "path": "D:\\AIGC\\m13-1207\\checkpoint2-0b4f3b8-v2\\setup\\static\\job.json",
+        "sha256": "e763de3ab1c348fb61cbca88a22a2c4094fce50794a4e70fc0b1f38e7b8ce922",
+        "bytes": 932,
+        "modified_utc": "2026-12-07T08:22:42.130682+00:00",
+        "elapsed_seconds": 2.945429299987154,
+        "exit_code": 0,
+        "normal_complete_empty": true
+      },
+      {
+        "path": "D:\\AIGC\\m13-1207\\checkpoint2-0b4f3b8-v2\\setup\\check\\job.json",
+        "sha256": "98f3c07c37d2e80f9268ac07063ea1f090c9499d8053a0ebaf7371984bc2ab63",
+        "bytes": 932,
+        "modified_utc": "2026-12-07T08:22:46.109574+00:00",
+        "elapsed_seconds": 3.975957799993921,
+        "exit_code": 0,
+        "normal_complete_empty": true
+      }
+    ],
+    "source_archive_sha256": "d6ed6b962662e7284c5eb2bcfa217eece8bd726b45fc37e53168c2859e617797",
+    "helpers_unchanged": true,
+    "server_started": false,
+    "human_accepted": false,
+    "stopfile_evidence": "Reused unchanged v1 noninteractive proof, not v2 Ctrl+C proof"
+  },
+  "checks": [
+    "PowerShell AST: one command, no redirections, no syntax errors",
+    "Preparation CheckOnly and helper parsing passed",
+    "Missing v2 manual evidence rejected without acceptance record",
+    "Empty v1 output rejected by unchanged report validator",
+    "Existing v1 StopFile reports still parse; no reclassification as Ctrl+C",
+    "Three setup Jobs normal exit0 and complete-empty",
+    "Relevant source bytes match candidate archive in both packets and main",
+    "No product test suite rerun for documentation-only changes"
+  ],
+  "boundary_gate": {
+    "path": "D:\\AIGC\\m13-1207\\checkpoint2-ctrlc-failure-v1\\boundaries.json",
+    "sha256": "f809193d746d3e31b9d75a28b5d412b2cfece62c74b4f124091ffdf580d83acb",
+    "bytes": 19157,
+    "modified_utc": "2026-12-07T08:24:56.716786+00:00"
+  },
+  "not_done": [
+    "Manual v2 Ctrl+C and page confirmation",
+    "Checkpoint2",
+    "Deferred native L2",
+    "Parent acceptance"
+  ],
+  "safety": "No automatic console events, PID lookup/control, AIB changes, runtime changes, real model/provider actions or push"
+}

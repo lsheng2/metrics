@@ -7,15 +7,16 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: Safe post-merge preparation is complete: all 125 test functions in 13 families
-are classified; selected L0 has 126 passes and owned L1 has 3 passes, no failures/skips.
-The released-dev12 manual packet has a separate migrated database and static assets;
-ordinary StopFile preflight passed. No service is running for the user yet.
+Now: The actual v1 Ctrl+C attempt failed with terminal exit -1 and empty output files.
+The old runbook incorrectly redirected native output, enabling PowerShell's
+pipeline-cancellation kill path. Failure artifacts are preserved; no clean exit is proved.
+The corrected unredirected v2 packet has its own synthetic database and static assets;
+three setup Jobs settled normally. No v2 server has been started.
 Next: follow [manual instructions](../../../docs/validation/ordinary-serve-manual-acceptance.zh.md)
-to launch the prepared instance, check the page and personally press Ctrl+C once.
-Blockers: Checkpoint2 requires the actual user; 11 native L2 functions remain deferred.
+to use v2, check the page, manually press Ctrl+C once and copy output AFTER exit.
+Blockers: Checkpoint2 remains failed/pending a new user attempt; 11 native L2 functions are deferred.
 No VM/CI/system changes, existing services, real data/provider calls or parent-work restart.
-Evidence: `evidence/postmerge-preparation-2026-12-07.json`.
+Evidence: `evidence/manual-ctrlc-diagnosis-2026-12-07.json`; earlier preparation is unchanged.
 
 ## Current Owner Decisions
 
@@ -87,7 +88,8 @@ already describe the approved ordinary serve behavior.
   there, never on the shared desktop. Existing modeled proofs are not native coverage.
 - [ ] POST.GIT - Track the pre-existing Git stall independently (H4).
 - [ ] POST.HUMAN - Perform actual user acceptance, including manual Ctrl+C, using
-  `D:\AIGC\m13-1207\checkpoint2-0b4f3b8-v1`. Record the user's page/interaction
+  `D:\AIGC\m13-1207\checkpoint2-0b4f3b8-v2`. Preserve failed v1; use no startup
+  redirection/pipeline/transcription. Record the user's page/interaction
   confirmation and technical reports separately; an automated check cannot sign it.
 - [ ] POST.CONTROL - Consider moving retained ControlSession scaffolding out of the product package.
 - [ ] POST.OWNER - Reconsider long-lived/multi-client ownership only for a demonstrated

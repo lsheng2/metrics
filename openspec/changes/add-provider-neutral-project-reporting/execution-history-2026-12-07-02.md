@@ -160,3 +160,34 @@ Current user instructions are in
 limits are in `evidence/postmerge-preparation-2026-12-07.json`. The remaining gate
 is real user interaction/acceptance, separately from deferred native L2 and parked
 parent work. No automated Ctrl+C or existing-service control was performed.
+
+## 2026-12-07: Actual Manual Ctrl+C Failure And Runbook Correction
+
+The user followed the v1 runbook on PowerShell 7.6.10 and recorded exit -1.
+Both output files are zero bytes; no exit/resource reports exist and no fallback
+StopFile was present. A later bounded connection to 10950 returned WSAECONNREFUSED;
+that is not a process inventory or evidence of graceful cleanup. Original artifacts
+and a separate local copy are retained, including the user screenshot.
+
+The faulty instruction was the foreground invocation with `1>` and `2>`.
+PowerShell's installed product commit matches v7.6.10 source: redirection disables
+`_runStandAlone`, and `StopProcessing` kills a non-standalone native process.
+Read-only inspection of installed .NET 10.0.15 IL confirmed that `Process.Kill()`
+passes -1 to `TerminateProcess`; no process-control method was invoked.
+The selected venv executable exactly matches its installed redirector template.
+CPython's launcher uses a kill-on-close Job for the actual interpreter, so killing
+the launcher can interrupt host cleanup. This establishes a concrete runbook
+defect and a mechanism consistent with the failure, not a captured event timeline.
+
+The correction is plain unredirected foreground invocation, with terminal output
+copied only after exit. No wrapper, application signal change, exit-code waiver,
+console automation or unrelated ownership redesign was introduced. Current human
+guides explain the restriction. The unchanged technical validator still requires
+exit 0, no fallback StopFile, clean exit/resource reports and a closed selected port.
+
+A fresh v2 packet uses the same source archive and released-dev12 interpreter,
+separate synthetic state and port 10951. Migration, static collection and check
+settled normally in three retained-origin Jobs. Helper checks passed; no v2 server
+was started. The v1 StopFile witness remains unchanged and is not interactive proof.
+The next step requires the user's real Ctrl+C attempt and experience confirmation.
+Checkpoint2, native L2 and parent acceptance remain open. No new push was performed.
