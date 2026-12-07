@@ -1,0 +1,45 @@
+{
+  "change": "add-provider-neutral-project-reporting",
+  "features": [
+    {
+      "id": "ORDINARY-SERVE-1",
+      "behavior": "Ordinary manage serve dispatch needs no qualification profile or console-control operation; capture and self-observation precede application dispatch.",
+      "spec": "openspec/changes/add-provider-neutral-project-reporting/specs/ordinary-serve-entry/spec.md",
+      "scenario": "Dispatch ordinary serve without qualification inputs",
+      "acceptance_tests": [
+        "ai_host/tests/test_ordinary_serve_entry_proposal.py::test_manage_dispatches_without_profile_or_console_control"
+      ]
+    },
+    {
+      "id": "ORDINARY-SERVE-2",
+      "behavior": "Current-process read-only observation does not require a source/path-bound profile and reuses its original cached scope.",
+      "spec": "openspec/changes/add-provider-neutral-project-reporting/specs/ordinary-serve-entry/spec.md",
+      "scenario": "Observe the current process without signing its source location",
+      "acceptance_tests": [
+        "ai_host/tests/test_ordinary_serve_entry_proposal.py::test_observer_needs_no_path_bound_profile_and_is_reused[working-tree]",
+        "ai_host/tests/test_ordinary_serve_entry_proposal.py::test_observer_needs_no_path_bound_profile_and_is_reused[relocated]"
+      ]
+    },
+    {
+      "id": "ORDINARY-SERVE-3",
+      "behavior": "Native self-observation acquisition failure prevents application dispatch and releases known owned handles without a PID fallback.",
+      "spec": "openspec/changes/add-provider-neutral-project-reporting/specs/ordinary-serve-entry/spec.md",
+      "scenario": "Keep actual observation failure fail-closed",
+      "acceptance_tests": [
+        "ai_host/tests/test_ordinary_serve_entry_proposal.py::test_observation_failure_still_refuses_before_django_dispatch"
+      ]
+    },
+    {
+      "id": "ORDINARY-SERVE-4",
+      "behavior": "Existing exit behavior still distinguishes unknown resources from empty resources and preserves earlier cleanup failure.",
+      "spec": "openspec/changes/add-provider-neutral-project-reporting/specs/ordinary-serve-entry/spec.md",
+      "scenario": "Preserve failure-aware exit resource handling",
+      "acceptance_tests": [
+        "ai_host/tests/test_exit_cleanup_resource_gates.py::test_unknown_child_inventory_blocks_dependent_callback_but_not_owned_finalizer[PermissionError]",
+        "ai_host/tests/test_exit_cleanup_resource_gates.py::test_unknown_child_inventory_blocks_dependent_callback_but_not_owned_finalizer[NotImplementedError]",
+        "ai_host/tests/test_exit_cleanup_resource_gates.py::test_clean_final_observation_preserves_normal_exit",
+        "ai_host/tests/test_exit_cleanup_resource_gates.py::test_later_empty_observation_cannot_erase_initial_failure"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "status": "preparation-reviewed-ready-for-exact-amended-cp1",
+  "source_baseline": "cd2d14f",
+  "owner_preparation_approval": "2026-12-07T08:27:55.585+08:00 confirmed",
+  "implementation_approved": false,
+  "product_code_changed": false,
+  "native_workload_dispatched": false,
+  "real_ordinary_start_stop_verified": false,
+  "push_merge_or_deletion_performed": false,
+  "external_audit": {
+    "path": "C:\\Users\\lsheng2\\.copilot\\session-state\\1c8c37dc-01d0-4f79-831d-f73c0cacafa8\\files\\paste-1796603004671.txt",
+    "sha256": "32b4a756113d48cfc41e9bd50dc4aaf6edefabb2465319279c2b27ba82e01e74",
+    "authority": "Review input, not permission or unverified fact authority",
+    "verified_f1": "Ordinary manage serve calls profile-gated entry before Django; profile absent; exit inventory requires the cached observer.",
+    "corrections": "Current ledger was1200lines/159973bytes, not1085lines. Job containment is not host isolation against outside-PID operations; plain nonce is not equivalent to secret-based server authentication. Budget authorizations require their recorded context, not a blanket inference."
+  },
+  "environment_observation": {
+    "method": "Targeted Get-CimInstance Win32_OperatingSystem/Win32_ComputerSystem/Win32_OptionalFeature, Get-Command WindowsSandbox.exe, Get-Service vmms, Get-Module Hyper-V, exact executable Test-Path",
+    "os": "Microsoft Windows 11 Enterprise",
+    "version": "10.0.26300",
+    "architecture": "64-bit",
+    "hypervisor_present": true,
+    "optional_features": {
+      "Microsoft-Hyper-V-All": {"install_state": 2, "meaning": "disabled"},
+      "Containers-DisposableClientVM": {"install_state": 2, "meaning": "disabled"}
+    },
+    "sandbox_executable_found": false,
+    "hyperv_module_found": false,
+    "vmms_service_found": false,
+    "ready_isolated_runner_confirmed": false,
+    "limit": "No feature enablement, installation, reboot, VM/service startup or remote runner access. Hypervisor presence can reflect other Windows virtualization features."
+  },
+  "proposal_verification": {
+    "interpreter": "D:\\AIGC\\m13-1202\\cpython-31310-qualification\\venv\\Scripts\\python.exe",
+    "flags": ["-I", "-B"],
+    "runner": "C:\\Users\\lsheng2\\.copilot\\session-state\\1c8c37dc-01d0-4f79-831d-f73c0cacafa8\\files\\run_completion_proof.py",
+    "lane": "host-only explicit pure selectors; no owned_control_session fixture requested",
+    "junit": "C:\\Users\\lsheng2\\.copilot\\session-state\\1c8c37dc-01d0-4f79-831d-f73c0cacafa8\\files\\ordinary-serve-proposal-v2.xml",
+    "sha256": "27601293dec13604a16c226bb27f460f07559b1255d6db505cba748eba6c386d",
+    "existing_exit_passed": 4,
+    "new_entry_xfailed": 4,
+    "errors": 0,
+    "network_attempts": 0,
+    "computed_features": "1/4, existing exit behavior only; no missing node IDs",
+    "limitation": "Real manage/entry/factory control flow, modeled raw kernel and Django dispatch; isolated test interpreter is not an actual ordinary non-I server witness."
+  },
+  "red_probe": {
+    "junit": "C:\\Users\\lsheng2\\.copilot\\session-state\\1c8c37dc-01d0-4f79-831d-f73c0cacafa8\\files\\ordinary-serve-red-v2.xml",
+    "sha256": "fc493bb175ab76569a9a3d0ef9758755805bee771aebcbcae597a49b61399a54",
+    "failed": 4,
+    "errors": 0,
+    "reasons": [
+      "manage exits3 before dispatch",
+      "working-tree entry_profile_unavailable",
+      "relocated entry_profile_unavailable",
+      "profile refusal prevents reaching the modeled native acquisition-failure boundary"
+    ]
+  },
+  "prior_preparation_reports_preserved": {
+    "pending_v1_sha256": "1b4000eec7646d46f6be341ac95894e8d095c1c9321081a61ece003b0822a14e",
+    "red_v1_sha256": "af3c0a2deac8651b825c83eea6cce461e9ed5e91703346bb722c1bb4015e0445",
+    "location": "Same session files directory, ordinary-serve-proposal-v1.xml and ordinary-serve-red-v1.xml",
+    "fixture_delta": "Added exec/exit/spawn denial; optional monkeypatching of obsolete profile helpers permits their future removal without retaining dead product functions."
+  },
+  "merge_scope_inventory": {
+    "comparison": "git diff --name-only 419d377 cd2d14f",
+    "changed_paths": 362,
+    "family_counts": {
+      "openspec": 76,
+      "service_lifecycle_engine": 74,
+      "ai_host": 66,
+      "scripts": 54,
+      "project_management": 47,
+      "ui_web": 32,
+      ".github": 6,
+      "docs": 4,
+      "AI_CONTRACT.md": 1,
+      "manage.py": 1,
+      "provider_sync": 1
+    },
+    "classification": {
+      "ordinary_entry_repair": "manage.py, entry_admission, host observer/entry; assess console-preparation consumers together",
+      "preserve_exit_safety": "exit_inventory/serve_exit, producer fencing and existing cleanup failure oracles",
+      "pause_not_delete": "Unused owner/host/wire expansion and consumer/Grafana migration pending requirement/merge-scope decision",
+      "retain_product_regression_obligations": "Reporting, SUMMARY, UI and ai_host changes cannot be waived using old gate counts",
+      "not_a_commit_extraction_plan": "Families are a dependency-review starting point, not permission for cherry-pick, reset or physical code removal"
+    },
+    "entry_manifests_requiring_explicit_amendment": [
+      "ownership-entry-feature-list.json",
+      "ownership-entry-bridge-proposal-feature-list.json",
+      "ownership-direct-profile-feature-list.json",
+      "ownership-qualification-entry-feature-list.json",
+      "ownership-host-control-feature-list.json",
+      "ownership-native-proposal-feature-list.json"
+    ],
+    "supersession_inventory": "ordinary-serve-recovery.md: 74 exact existing manifest selectors plus named nonmanifest functions; product bootstrap and automatic console obligations separated from retained native/exit/qualification invariants",
+    "existing_bad_spec_link": "Bridge manifest points to absent openspec/specs/host-entry-verifier/spec.md; actual delta exists under this change. Correction belongs to the future approved amendment, not this preparation."
+  },
+  "gates": {
+    "module_boundaries": "1506files,62existing baseline violations,PASS",
+    "size": "Initial tasks1205lines failure corrected by removing five obsolete future-plan instructions; final1200lines,PASS. No completed history rewritten or limit raised.",
+    "whitespace": "PASS",
+    "openspec_strict": "PASS"
+  },
+  "review": {
+    "agent": "cea0257d-0226-4a69-bb8c-49d461f3bd09",
+    "role": "Validation Engineer",
+    "mode": "Read-only pending contract/oracle review",
+    "status": "PASS_WITH_FOLLOWUP; ready to freeze for amended CP1",
+    "initial_review_turn": 0,
+    "initial_conclusion": "No blocking preparation finding; pure model limits and disabled isolation environment stated honestly. Requires exact amended CP1 and real isolated ordinary serve/StopFile witness before implementation/merge claims.",
+    "inventory_review_turn": 1,
+    "inventory_conclusion": "No blocking finding; all74 selectors and two nonmanifest function inventories coherently separate retired product proof from retained resource/native/qualification safety.",
+    "fixture_review_turn": 2,
+    "fixture_conclusion": "No blocker; optional private-helper patches permit removal without weakening remaining guards. Targeted test denial is not a full process sandbox."
+  },
+  "native_budget": {
+    "consumed_seconds": 27388.03468660014,
+    "ceiling_seconds": 29116.454728200137,
+    "new_qualification_debit_seconds": 0
+  },
+  "next_authority": "One exact amended implementation CP1; isolated execution environment must be supplied/approved before real ordinary serve and StopFile qualification. No automatic budget change or shared-host test execution."
+}
