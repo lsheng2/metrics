@@ -14,6 +14,26 @@ The gate classes below are the concrete command layer for the AI-assisted operat
 | Release gate | Before merge to default branch or release branch. | Full local gate plus Grafana artifact, browser, and runtime evidence gates. | Yes. |
 | Exact-pass review gate | For architecture/governance-heavy changes or explicit user request. | `lsheng2-coding-review` gate with required clean passes. | Yes when requested or declared in plan. |
 
+## Owner-Approved Windows Convergence Gate
+
+For the Dashboard/AIB Windows convergence directed on 2026-12-07, use the
+[current Windows merge profile](../../../.github/ai-governance/validation-lane-policy.md#current-windows-merge-profile)
+and its separate process-control L0/L1/L2 classification. This named profile replaces
+whole historical test-count sweeps for that work, not its changed-product regression
+obligations. The sole task ledger and G1 selector inventory define the exact scope.
+
+Before G2 publication/integration require changed-code L0/L1 tests, the actual ordinary
+serve/StopFile witness, module boundaries, size, whitespace and isolated Django check.
+Use released-dev12 for release-pinned checks, the repository no-dotenv runner and
+separate host/nonhost processes. Unchanged-code L2 gaps are recorded post-merge;
+changed-code L2 remains a blocker unless safely hardened to retained-target L1.
+No old native/profile manifest or aggregate count substitutes for these results.
+
+Native budget bookkeeping, per-packet READY/activation and immutable candidate
+preparation are not new gates for this profile. Source/result provenance and
+the G1 total-time ceiling remain required. Historical results below stay historical;
+their command examples are not automatic permission to run unsafe tests locally.
+
 ## Local MVP Governance Gate
 
 Run this before saying the Jira/Grafana MVP governance plan is still green. The first command covers the `bug_metrics`/`ui_web` governance slice; the second command covers additional MVP roots that `pytest.ini` does not include by default.
@@ -90,7 +110,7 @@ Use this before merge to the default branch, release branches, or broad release-
 ```
 
 Windows qualification still requires the selected interpreter, explicit owned
-execution scope, separate host lane and budget admission described in
+execution scope, separate host lane and process-control safety classification in
 [validation lane policy](../../../.github/ai-governance/validation-lane-policy.md).
 This command catalog grants no unbounded/native run or use of the retained legacy
 environment. Static artifact/evidence checkers alone do not complete Release Gate.

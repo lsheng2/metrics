@@ -1,3 +1,4 @@
+Deferred; implementation archived at tag archive/owner-core-cd2d14f; not part of main
 # Process Ownership Decision Card
 
 Status: Owner authorized the Windows-first `f07024e` design/budget at 18:23 and

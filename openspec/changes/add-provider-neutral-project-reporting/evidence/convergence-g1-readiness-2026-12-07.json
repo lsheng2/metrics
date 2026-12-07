@@ -1,0 +1,73 @@
+{
+  "kind": "consolidated-G1-package-readiness",
+  "source_baseline": "b8a21b2",
+  "owner_directive_receipt": "convergence-owner-decisions-2026-12-07.json",
+  "implementation_approved": false,
+  "implementation_clock_started": false,
+  "proposed_steps_3_4_elapsed_limit_seconds": 10800,
+  "F1_outer_subcap_seconds": 900,
+  "business_deadlines_extended": false,
+  "selector_inventory": {
+    "path": "../convergence-test-inventory.json",
+    "sha256": "0d64c6f50374d610ccfe405f287d45b5611c9fc02c32509c1bb03d269ce58091",
+    "file_count": 100,
+    "selector_entries": 125,
+    "deselections": 8,
+    "projected_nodes": 1011,
+    "L0_projected_nodes": 709,
+    "L1_projected_nodes": 302,
+    "L2_executed": 0,
+    "scope": "Pre-D2 projection from current working-tree selectors. Collection is not acceptance; refresh after implementation and new harness tests."
+  },
+  "actual_G1_test_evidence": {
+    "runner": "scripts/validation/run_report_authoring_tests.py",
+    "interpreter": "D:\\AIGC\\d12-1202\\venv-r2\\Scripts\\python.exe",
+    "interpreter_flags": ["-I", "-B"],
+    "fixture_lane": "host",
+    "safety": "L0",
+    "junit": "C:\\Users\\lsheng2\\.copilot\\session-state\\1c8c37dc-01d0-4f79-831d-f73c0cacafa8\\files\\convergence-g1-dev12-proposal.xml",
+    "sha256": "b9018b067fc9330b3ae91828f4f23f7aeb8127bc02e3a8dd9c53e754c7286994",
+    "passed": 4,
+    "xfailed_strict": 6,
+    "failed": 0,
+    "errors": 0,
+    "compute_done": "1/6; existing exit behavior only. Ordinary-entry behavior is not implemented or accepted.",
+    "ordinary_native_witness_executed": false
+  },
+  "collection_records": {
+    "directory": "C:\\Users\\lsheng2\\.copilot\\session-state\\1c8c37dc-01d0-4f79-831d-f73c0cacafa8\\files",
+    "host-pure": ["g1-collect-host-pure-v2.txt", 217],
+    "host-owned-capture": ["g1-collect-host-owned-capture.txt", 25],
+    "host-private-console": ["g1-collect-host-private-console.txt", 30],
+    "nonhost-pure-product": ["g1-collect-nonhost-pure-product.txt", 104],
+    "nonhost-owned-product": ["g1-collect-nonhost-owned-product.txt", 142],
+    "nonhost-owned-browser": ["g1-collect-nonhost-owned-browser.txt", 18],
+    "retained-primitives": ["g1-collect-retained-primitives.txt", 187],
+    "validation-pure": ["g1-collect-validation-pure-v3.txt", 201],
+    "validation-owned": ["g1-collect-validation-owned-v3.txt", 87],
+    "corrections_preserved": "Original collection logs retained. Windows-normalizing --deselect logical node IDs failed to deselect; corrected canonical IDs. Review then corrected three subprocess-bearing file classifications."
+  },
+  "review": {
+    "agent": "f98441ec-33ff-46dd-97a7-7ee6764824b3",
+    "mode": "One read-only G1 package review, followed only by verification of original finding corrections",
+    "initial_turn": 0,
+    "initial_blockers": [
+      "Three subprocess-bearing validation tests incorrectly labeled L0",
+      "Four historical owner design headers absent",
+      "Three owner-only manifests not explicitly named in retirement/exclusion"
+    ],
+    "resolution_turn": 1,
+    "result": "All three original blockers confirmed closed; no unresolved original blocker",
+    "not_a_runtime_or_human_acceptance": true
+  },
+  "preservation": {
+    "old_evidence_files_modified": false,
+    "historical_design_bodies_changed": false,
+    "historical_design_headers_added": 4,
+    "archive_ledger_git_blob": "e71c1bc0640639835c577e5f878a069668996582",
+    "original_ledger_git_blob": "e71c1bc0640639835c577e5f878a069668996582",
+    "retired_manifest_count_after_G1": 9,
+    "archive_tag": "archive/owner-core-cd2d14f"
+  },
+  "not_yet_done": "G1 approval, F1/D2 product implementation, actual changed-code L0/L1 execution, F1 native witness, final candidate review, credential scan, G2, push/merge, RETAIN/handoff/removal and remaining human acceptance."
+}

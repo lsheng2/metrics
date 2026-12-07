@@ -1,3 +1,4 @@
+Deferred; implementation archived at tag archive/owner-core-cd2d14f; not part of main
 # Explicit Hosted Service Ownership
 
 Status: exact policy CP1 approved2026-12-06T14:59 at55dc7f5; policy implemented and independently reviewed.

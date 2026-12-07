@@ -46,3 +46,20 @@ erase an earlier failure, while a genuinely clean modeled exit retains exit zero
 - **WHEN** the existing exit coordinator performs cleanup and final observation
 - **THEN** it preserves the corresponding failed or clean result without terminating
   processes inferred from a shared-machine PID graph
+
+### Requirement: Entry failures expose actionable bounded diagnostics
+On failed native self-observation, refusal SHALL identify the failed API and its
+original Win32 error code. Unsupported non-Windows startup SHALL refuse explicitly
+before acquisition, without a compatibility fallback or application dispatch.
+
+#### Scenario: Report an actionable native observation failure
+- **GIVEN** current-process Job assignment fails with Win32 error 5
+- **WHEN** ordinary entry reports refusal
+- **THEN** stderr identifies `AssignProcessToJobObject` and `winerror=5`
+  and the application is not dispatched
+
+#### Scenario: Refuse unsupported platforms explicitly
+- **GIVEN** a non-Windows platform
+- **WHEN** ordinary serve is requested
+- **THEN** it reports `unsupported_platform` and exits 3 without native acquisition
+  or application dispatch

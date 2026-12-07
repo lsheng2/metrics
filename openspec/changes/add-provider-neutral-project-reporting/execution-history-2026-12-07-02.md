@@ -1,0 +1,30 @@
+# Historical G1 Preparation: 2026-12-07, Volume 2
+
+Historical record only. `tasks.md` remains the sole current execution ledger.
+The following preparation task text is moved verbatim after completion; its original
+checkbox syntax is retained as historical text, not an executable pending list.
+
+## Completed Preparation Text
+
+- [ ] G1.CONTRACT - Amend ordinary startup/exit: no product profile or isolated flags,
+  no product console control; native self-observation failure stays fail-closed.
+  Include explicit unsupported-platform and API/Win32 error diagnostics.
+- [ ] G1.DEPENDENCIES - Classify each D2 module keep/remove using import and fixture
+  chains. Retain shared primitives and `owned_control_session` consumers.
+- [ ] G1.TESTS - List current changed-code selectors, splitting mixed files to nodes;
+  state L0/L1/L2 reason, host/nonhost fixture lane and interpreter for every group.
+- [ ] G1.GOVERNANCE - Record target-origin safety rules, repository runner, no-dotenv,
+  file-backed host SQLite, disabled frame timers, source stability and stop rules.
+- [ ] G1.TIME - Set one total elapsed-time ceiling for implementation plus verification
+  from selected scope and observed durations. Do not extend it automatically.
+- [ ] G1.REVIEW - One read-only review of the consolidated package; existing preparation
+  review remains valid except the isolation requirement replaced by D3.
+
+## Outcome
+
+The consolidated package is ready for owner G1 approval, not implementation or merge
+acceptance. The three findings from the single package review were corrected:
+subprocess fixture classification, four exact historical headers, and explicit
+retirement of all three owner-only manifest calculations.
+The reviewer confirmed closure of those original findings without another package review.
+Current runtime behavior, old evidence and main remain unchanged.

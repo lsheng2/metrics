@@ -40,6 +40,24 @@
         "ai_host/tests/test_exit_cleanup_resource_gates.py::test_clean_final_observation_preserves_normal_exit",
         "ai_host/tests/test_exit_cleanup_resource_gates.py::test_later_empty_observation_cannot_erase_initial_failure"
       ]
+    },
+    {
+      "id": "ORDINARY-SERVE-5",
+      "behavior": "Self-observation refusal identifies the failing API and original Win32 error without activating the application.",
+      "spec": "openspec/changes/add-provider-neutral-project-reporting/specs/ordinary-serve-entry/spec.md",
+      "scenario": "Report an actionable native observation failure",
+      "acceptance_tests": [
+        "ai_host/tests/test_ordinary_serve_entry_proposal.py::test_observation_refusal_reports_api_and_win32_error"
+      ]
+    },
+    {
+      "id": "ORDINARY-SERVE-6",
+      "behavior": "Unsupported non-Windows entry fails explicitly before native acquisition or application dispatch, without a fallback.",
+      "spec": "openspec/changes/add-provider-neutral-project-reporting/specs/ordinary-serve-entry/spec.md",
+      "scenario": "Refuse unsupported platforms explicitly",
+      "acceptance_tests": [
+        "ai_host/tests/test_ordinary_serve_entry_proposal.py::test_non_windows_entry_refuses_explicitly_before_acquisition"
+      ]
     }
   ]
 }

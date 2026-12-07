@@ -1,3 +1,4 @@
+Deferred; implementation archived at tag archive/owner-core-cd2d14f; not part of main
 # Foreground Owner Host Protocol
 
 Status: bounded pure lifetime core approved at CP1 fe30302 and implemented;

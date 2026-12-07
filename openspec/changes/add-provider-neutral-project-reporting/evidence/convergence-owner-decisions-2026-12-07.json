@@ -1,0 +1,77 @@
+{
+  "kind": "owner-directive-and-local-preservation-receipt",
+  "received_at": "2026-12-07T09:18:53.475+08:00",
+  "directive": {
+    "path": "C:\\Users\\lsheng2\\.copilot\\session-state\\b61db720-d372-472f-aafe-8560db8fe177\\files\\executor-directive-2026-12-07.md",
+    "sha256": "5c36b425777aa70563c0198e00ab4162ff554d62a4f0037ab12d7cf9938e5bec",
+    "authority": "User supplied and confirmed D1-D6; G1 implementation package and G2 publication/integration approval remain required."
+  },
+  "baseline": {
+    "integration_head": "b8a21b2c5fb187f528b3327bc50d761d32a3e1f5",
+    "main_and_origin_main": "419d3774be9e024545e0af05d3cb3c62b99c2972",
+    "merge_base": "419d3774be9e024545e0af05d3cb3c62b99c2972",
+    "initial_worktree_clean": true,
+    "other_worktrees_modified": false
+  },
+  "D1": {
+    "bundle": "C:\\Users\\lsheng2\\metrics-git-backup\\metrics-all-20261207T0920-b8a21b2.bundle",
+    "sha256": "1b9061743690e93c2c3262642179e649536ff3c9a8366488e3fcacc7571b2ff1",
+    "verify": "git bundle verify succeeded; complete history",
+    "ref_count": 24,
+    "integration_ref_matches_head": true,
+    "heads_receipt": "C:\\Users\\lsheng2\\metrics-git-backup\\metrics-all-20261207T0920-b8a21b2.bundle.heads.txt",
+    "heads_sha256": "bfaf7a1d942262d94736a1ad077bc35c0e4b477f1a42d93bca19e12c9db10d68",
+    "backup_disk_number": 0,
+    "git_common_directory_disk_number": 1,
+    "outside_all_listed_worktrees": true,
+    "no_reparse_ancestor_found": true,
+    "path_is_not_onedrive": true,
+    "free_space_admission_check": false,
+    "includes_session_artifacts": false,
+    "retention_requirement": "Do not clean referenced session artifacts; preserve them in RETAIN. Refresh bundles after implementation and verification milestones."
+  },
+  "D2": {
+    "local_annotated_tag": "archive/owner-core-cd2d14f",
+    "tag_object": "a7a710dcdb31e5cc95f177e5ba00121362900012",
+    "target": "cd2d14f8155a3b81144f19f3c24cf13de45085dc",
+    "tag_pushed": false,
+    "removal_executed": false,
+    "retained_scaffolding": "ControlSession, its state/console helpers, WorkloadScope/OwnedRoot and shared native/query primitives; keep/remove inventory belongs to G1."
+  },
+  "D3_D4": {
+    "released_interpreter": "D:\\AIGC\\d12-1202\\venv-r2\\Scripts\\python.exe",
+    "observed_python": "3.13.7",
+    "observed_runtime": "0.1.1.dev12",
+    "observed_pytest": "9.2.0",
+    "observed_django": "6.0.7",
+    "observation_limit": "Read-only interpreter/distribution metadata, not a product or native qualification.",
+    "merge_runner": "scripts/validation/run_report_authoring_tests.py",
+    "local_execution": "L0 and retained-target L1 allowed; L2 prohibited. Private console is required for L1 control events.",
+    "F1_witness_executed": false,
+    "private_runtime_substitution_allowed": false
+  },
+  "D5": {
+    "historical_ledger_volume": "../execution-history-2026-12-07-01.md",
+    "verbatim_sha256": "5c5e145d2767c07590aec67181b52d0776b1b1a26345a2ad5f4d45d52b2da1ab",
+    "verbatim_lines": 1200,
+    "current_ledger_lines_at_rewrite": 149,
+    "old_history_volume_changed": false,
+    "new_native_budget_accounting": "Retired for this convergence; historical numbers unchanged.",
+    "new_packet_ready_activation": "Retired; source stability and reproducible provenance remain required.",
+    "time_limit": "One finite steps 3-4 ceiling to be approved in G1; no unilateral extension."
+  },
+  "D6": {
+    "historical_record": "h1-retained-record-review.json",
+    "historical_record_sha256": "c05e56dc8b45d256954bfdc396fbf494e820296452eb78035eb2ab71193dec91",
+    "owner_disposition": "Closed: attribution unknown and accepted.",
+    "technical_pass": false,
+    "no_impact_claim": false,
+    "further_forensics_authorized": false,
+    "checkpoint_2_remaining": "Actual product/user acceptance including manual Ctrl+C; not merely H1 and therefore not closed by this decision."
+  },
+  "not_authorized": [
+    "push including tags", "main merge", "branch/worktree removal",
+    "Windows feature enablement or reboot", "VM or CI provisioning",
+    "real provider/model/data operations", "AIB or shared-runtime modification"
+  ]
+}

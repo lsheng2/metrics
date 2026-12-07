@@ -2,6 +2,71 @@
 
 Status: active BKM.
 
+## Process-Control Safety Classes
+
+Owner decision D1-D6 received on 2026-12-07 defines these safety classes for the
+Windows convergence work. They are independent of reporting's L0-L4 test layers.
+Classify the whole test including setup, fixtures, callbacks and teardown; use
+file-level selectors unless effects differ, then list exact nodes.
+
+| Class | Target provenance and effects | Local execution |
+| --- | --- | --- |
+| L0 | No child process creation or process/console control; synthetic IO stays synthetic. | Allowed |
+| L1 | Creation/control/termination is limited to own-created processes whose original handles or Job remain held. Standard cleanup of an owned Playwright browser is included. | Allowed |
+| L2 | Control targets come from machine-wide discovery, saved PIDs or a PPID graph not rooted in retained own creation; non-owned `taskkill /T`; non-owned `AttachConsole(pid)`; shared-console group-0 broadcast. | Prohibited |
+
+L2 takes precedence: creating no process does not make control of someone else's
+process L0. Console L1 requires an own-created group in an own-created private
+console, as provided by the retained `owned_control_session` fixture. A same-user
+PID or a successful lookup is not ownership. A Job around pytest cannot by itself
+prevent code from targeting processes outside that Job.
+
+Record the selector, reason, affected code, host/nonhost fixture lane and interpreter
+lane for every group. Deferred L2 is not a pass. If L2 covers unchanged code, record
+the baseline gap for post-merge. If it covers changed code, first consider minimal
+retained-handle hardening: open, verify creation time, then act on that same handle.
+If that cannot safely make the operation L1, report the blocker rather than waiting
+silently for an environment or waiving the affected behavior.
+
+## Current Windows Merge Profile
+
+For this owner-approved convergence, select tests from the current candidate diff
+against `419d377`, after approved removals. Historical node counts are not selectors.
+Required evidence is changed-code L0/L1 coverage, ordinary serve/StopFile witness,
+module boundaries, file size, whitespace and isolated Django check.
+
+Use repository `scripts/validation/run_report_authoring_tests.py` for merge test
+evidence. Keep no-dotenv operation, denied external network, explicit selectors,
+host/nonhost separation and host file-backed SQLite. A session-only wrapper is not
+the sole merge runner. Any required additional harness capability belongs in reviewed
+repository validation code. Fatal handlers remain enabled; asynchronous frame timers
+and pytest `faulthandler_timeout` remain disabled.
+
+Release-pinned product checks and the ordinary-entry witness use
+`D:\AIGC\d12-1202\venv-r2\Scripts\python.exe`: CPython 3.13.7 and runtime dev12.
+The private CPython 3.13.10/runtime-dev13 lane below remains limited to its admitted
+qualification scope. Failure on dev12 is not permission to substitute dev13.
+
+The F1 witness is L1 and may run locally without a VM: an independent harness
+contains its own process tree in a kill-on-close Job before launching ordinary
+`python manage.py serve` with a whitelist environment. Use released-dev12, no `-I`,
+no inherited shell environment, a temporary database and unique StopFile. Verify
+absence of `.env` in the archive and all ancestors without reading file contents.
+Require real readiness, normal exit 0, clean reports and no unexpected Job members.
+Timeout cleanup may use only the owned Job and remains a failure, not graceful exit.
+The witness must not use launcher stop, PID lookup, taskkill or console events.
+
+For this work, new native budget debits, administrative freeze/READY/activation packets
+and immutable-candidate preparation are retired. Preserve their historical records.
+Keep reproducible source/command/environment/result provenance and do not modify
+inputs during a run; input stability is not a new administrative approval gate.
+
+G1 sets one finite elapsed-time ceiling for implementation and verification from
+the classified scope and observed durations. Stop at that ceiling without extending
+it. After three unsuccessful repairs of one failure, stop and reconsider the approach;
+this does not authorize blind identical retries. New prerequisites default to
+post-merge unless their omission demonstrably regresses main.
+
 ## Environment Is Part Of The Test Contract
 
 Tests that pass separately are not necessarily safe to combine. Session-scoped

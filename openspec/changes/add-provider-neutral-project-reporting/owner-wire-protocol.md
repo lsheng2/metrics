@@ -1,3 +1,4 @@
+Deferred; implementation archived at tag archive/owner-core-cd2d14f; not part of main
 # Proposed Pure Owner Wire Contract
 
 Status: bounded pure core approved at CP1 fe30302 and implemented; native readiness

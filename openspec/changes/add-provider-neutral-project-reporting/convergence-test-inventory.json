@@ -1,0 +1,332 @@
+{
+  "kind": "G1 static selector inventory, not execution results",
+  "baseline_diff": "419d377..b8a21b2",
+  "candidate_rule": "Reconcile against the post-D2 candidate before execution; removed selectors are not skips or passes.",
+  "runner": "scripts/validation/run_report_authoring_tests.py",
+  "node_id_rule": "Keep canonical pytest node IDs, including forward slashes, for --deselect. They are logical identifiers, not Windows filesystem arguments.",
+  "released_interpreter": "D:\\AIGC\\d12-1202\\venv-r2\\Scripts\\python.exe",
+  "collection_projection": {
+    "source": "b8a21b2 plus current G1 proposal-test additions; before D2 implementation",
+    "python_selected_nodes": 1011,
+    "L0": 709,
+    "L1": 302,
+    "L2_executed": 0,
+    "meaning": "Collected only, not passed. Refresh exact nodes after D2 and harness additions."
+  },
+  "groups": [
+    {
+      "id": "host-pure",
+      "safety": "L0",
+      "fixture_lane": "host",
+      "interpreter_lane": "released-dev12",
+      "reason": "Changed serve, observer, producer, runtime-port and fixture contracts; raw process/kernel effects are modeled.",
+      "selectors": [
+        "ai_host/tests/test_ordinary_serve_entry_proposal.py",
+        "ai_host/tests/test_exit_cleanup_resource_gates.py",
+        "ai_host/tests/test_host_observation_cleanup_proposal.py",
+        "ai_host/tests/test_producer_fence_proposal.py",
+        "ai_host/tests/test_producer_fence_edges.py",
+        "ai_host/tests/test_producer_registry.py",
+        "ai_host/tests/test_serve_producer_wiring_proposal.py",
+        "ai_host/tests/test_serve_producer_edges.py",
+        "ai_host/tests/test_serve_http_error_fence.py",
+        "ai_host/tests/test_maintenance_drain.py",
+        "ai_host/tests/test_maintenance_runtime_join.py",
+        "ai_host/tests/test_native_console_wiring.py",
+        "ai_host/tests/test_owned_capture.py",
+        "ai_host/tests/test_owned_console_host.py",
+        "ai_host/tests/test_owned_console_session.py",
+        "ai_host/tests/test_disconnect_receipt_wiring.py",
+        "ai_host/tests/test_exit_observation_edges.py",
+        "ai_host/tests/test_exit_process_scope.py",
+        "ai_host/tests/test_inventory_probe_entry.py",
+        "ai_host/tests/test_task_run_port.py",
+        "ai_host/tests/test_serve_lifecycle.py",
+        "ai_host/tests/test_qualification_cli_dispatch.py",
+        "ai_host/tests/test_qualification_entry_order.py",
+        "ai_host/tests/test_serve_console_restoration.py::test_nonserve_or_refused_entry_never_changes_console"
+      ],
+      "deselect": [
+        "ai_host/tests/test_serve_lifecycle.py::test_fatal_host_exit_flushes_output_without_waiting_for_non_daemon_threads"
+      ]
+    },
+    {
+      "id": "host-owned-capture",
+      "safety": "L1",
+      "fixture_lane": "host",
+      "interpreter_lane": "released-dev12",
+      "reason": "Only retained own-created capture processes/Jobs; no global PID control.",
+      "selectors": [
+        "ai_host/tests/test_serve_exit_inventory.py",
+        "ai_host/tests/test_serve_lifecycle.py::test_fatal_host_exit_flushes_output_without_waiting_for_non_daemon_threads"
+      ],
+      "deselect": []
+    },
+    {
+      "id": "host-private-console",
+      "safety": "L1",
+      "fixture_lane": "host",
+      "interpreter_lane": "released-dev12",
+      "reason": "owned_control_session creates a private console and ControlSession controls only owned groups and held Job roots.",
+      "harness": "run_owned_job launches the repository runner with LaunchSpec console_role=allocator; do not launch attached pytest directly.",
+      "selectors": [
+        "ai_host/tests/test_serve_process.py::test_real_serve_stops_project_and_runtime_without_leaving_its_listener",
+        "ai_host/tests/test_serve_native_signal.py",
+        "ai_host/tests/test_serve_native_streams.py",
+        "ai_host/tests/test_serve_native_disconnect.py"
+      ],
+      "deselect": []
+    },
+    {
+      "id": "nonhost-pure-product",
+      "safety": "L0",
+      "fixture_lane": "nonhost",
+      "interpreter_lane": "released-dev12",
+      "reason": "Changed Django/service/template contracts with synthetic boundaries; native browser and Git selectors split out.",
+      "selectors": [
+        "project_management/tests/test_report_completion.py",
+        "project_management/tests/test_history_fixture_scratch.py",
+        "project_management/tests/test_report_history_core_review_regressions.py",
+        "project_management/tests/test_report_history_validator_fix2.py",
+        "ui_web/tests/test_project_run_recovery_views.py",
+        "ui_web/tests/test_report_authoring_views.py",
+        "ui_web/tests/test_summary_review_views.py::test_review_get_is_private_owner_bound_read_only_and_requires_csrf_for_adoption",
+        "ui_web/tests/test_summary_review_views.py::test_language_switch_preserves_the_review_page",
+        "ui_web/tests/test_summary_review_views.py::test_run_item_links_to_optional_review_without_adopting_during_status_render",
+        "ui_web/tests/test_browser_launch_bindings.py",
+        "ui_web/tests/test_report_browser_lifecycle.py",
+        "ui_web/tests/test_bug_trend_scope_metadata_views.py::TestBugTrendScopeMetadataViews",
+        "ui_web/tests/test_data_health_views.py::TestDataHealthViews::test_shouldRenderReadOnlySyncAndCalculationHealth",
+        "ui_web/tests/test_data_health_views.py::TestDataHealthViews::test_shouldRenderProviderSyncCacheHealthWithoutSecrets",
+        "ui_web/tests/test_data_health_views.py::TestDataHealthViews::test_shouldRenderRegistryProviderProfileHealthWithoutSyncCursors",
+        "ui_web/tests/test_data_health_views.py::TestDataHealthViews::test_facade_shouldUseRuntimeStatusInsteadOfLegacySidecarProbe",
+        "ui_web/tests/test_data_health_views.py::TestDataHealthViews::test_shouldRenderAiRuntimeStatusWithoutCallingLegacySidecarProbe",
+        "ui_web/tests/test_data_health_views.py::TestDataHealthViews::test_shouldRenderScopeBindingHealthSummaryAndRepairLinks",
+        "ui_web/tests/test_data_health_views.py::TestDataHealthViews::test_shouldRenderScopeBindingAuditHistory"
+      ],
+      "deselect": []
+    },
+    {
+      "id": "nonhost-owned-product",
+      "safety": "L1",
+      "fixture_lane": "nonhost",
+      "interpreter_lane": "released-dev12",
+      "reason": "Synthetic project fixtures use own-created Git, Python or Node processes and their original Popen handles; no live provider/model or foreign PID cleanup.",
+      "selectors": [
+        "provider_sync/tests/test_jql_runtime.py",
+        "project_management/tests/test_summary_recovery_proposal.py",
+        "project_management/tests/test_summary_trust_proposal.py",
+        "project_management/tests/test_summary_legacy_proposal.py",
+        "project_management/tests/test_project_run_attempt_recovery.py",
+        "project_management/tests/test_project_runtime_drain.py",
+        "project_management/tests/test_project_worker_runtime_port.py",
+        "project_management/tests/test_project_cli_process.py",
+        "project_management/tests/test_archive_failure_recovery.py",
+        "project_management/tests/test_archive_read_limits.py",
+        "project_management/tests/test_git_failure_diagnostics.py",
+        "project_management/tests/test_summary_adoption_guards.py",
+        "project_management/tests/test_summary_analysis.py",
+        "project_management/tests/test_summary_delta_journal.py",
+        "project_management/tests/test_summary_observation_budget.py",
+        "project_management/tests/test_summary_observation_native.py",
+        "project_management/tests/test_summary_profile_history.py",
+        "project_management/tests/test_summary_review.py",
+        "project_management/tests/test_summary_source_reads.py",
+        "ui_web/tests/test_summary_review_views.py::test_native_review_post_binds_exact_form_and_replays_without_writes"
+      ],
+      "deselect": []
+    },
+    {
+      "id": "nonhost-owned-browser",
+      "safety": "L1",
+      "fixture_lane": "nonhost",
+      "interpreter_lane": "released-dev12",
+      "reason": "Owned Playwright/browser/loopback fixtures cover changed launch binding, shell, metadata and authoring behavior; browser cleanup uses framework-owned processes.",
+      "selectors": [
+        "ui_web/tests/test_browser_bug_trend_dashboard.py",
+        "ui_web/tests/test_bug_trend_scope_project_picker_views.py",
+        "ui_web/tests/test_dashboard_shell_browser.py",
+        "ui_web/tests/test_bug_trend_scope_metadata_views.py::TestBugTrendScopeMetadataBrowser::test_shouldRefreshLoadedMetadataReferenceThroughHtmxWithoutSavingSemanticFields",
+        "ui_web/tests/test_bug_trend_scope_metadata_views.py::TestBugTrendScopeMetadataBrowser::test_shouldRenderProviderBoundaryMetadataErrorInBrowser",
+        "ui_web/tests/test_data_health_views.py::TestDataHealthViews::test_shouldAdaptDataHealthAdminTablesOnlyOnPhoneSizedScreens",
+        "ui_web/tests/test_report_completion_browser.py::TestReportCompletionBrowser::test_shouldKeepPageGetAndNonTriggerTextLookupFree",
+        "ui_web/tests/test_report_completion_browser.py::TestReportCompletionBrowser::test_shouldKeepMountedHeadingCodeAndLinkLookupFree",
+        "ui_web/tests/test_report_completion_browser.py::TestReportCompletionBrowser::test_shouldKeepStageGetAndTemplateSwitchLookupFree",
+        "ui_web/tests/test_report_completion_browser.py::TestReportCompletionBrowser::test_shouldAnchorCompletionMenuToTokenAndNotRequeryAfterEscapeFocus",
+        "ui_web/tests/test_report_completion_browser.py::TestReportCompletionBrowser::test_shouldIgnoreLateResponseFromPreviousRegionAndApplyCurrentRegionOnly",
+        "ui_web/tests/test_report_completion_browser.py::TestReportCompletionBrowser::test_shouldDestroyCompletionListenersOnAuthoringTeardown"
+      ],
+      "deselect": []
+    },
+    {
+      "id": "retained-primitives",
+      "safety": "L0",
+      "fixture_lane": "nonhost",
+      "interpreter_lane": "released-dev12",
+      "reason": "Retained Job/console/observer capabilities needed by serve fixtures; kernel/process IO is doubled, including native-member classification.",
+      "selectors": [
+        "service_lifecycle_engine/tests/test_owned_scope_behavior.py",
+        "service_lifecycle_engine/tests/test_owned_windows_adapter.py",
+        "service_lifecycle_engine/tests/test_control_session.py",
+        "service_lifecycle_engine/tests/test_control_session_failure_edges.py",
+        "service_lifecycle_engine/tests/test_console_creation_intent.py",
+        "service_lifecycle_engine/tests/test_console_allocator_visibility.py",
+        "service_lifecycle_engine/tests/test_console_interrupt_restore.py",
+        "service_lifecycle_engine/tests/test_owned_console_allocation.py",
+        "service_lifecycle_engine/tests/test_owned_console_failure_edges.py",
+        "service_lifecycle_engine/tests/test_owned_capability_proposal.py",
+        "service_lifecycle_engine/tests/test_owned_fault_paths.py",
+        "service_lifecycle_engine/tests/test_owned_job_observation_proposal.py",
+        "service_lifecycle_engine/tests/test_job_member_decode_proposal.py",
+        "service_lifecycle_engine/tests/test_job_query_adapter.py",
+        "service_lifecycle_engine/tests/test_host_observer_adapter.py",
+        "service_lifecycle_engine/tests/test_noninteractive_creation.py",
+        "service_lifecycle_engine/tests/test_nested_native_fixture.py",
+        "service_lifecycle_engine/tests/test_native_member_classification.py"
+      ],
+      "deselect": []
+    },
+    {
+      "id": "validation-pure",
+      "safety": "L0",
+      "fixture_lane": "nonhost",
+      "interpreter_lane": "released-dev12",
+      "reason": "Retained validation/runner/ownership helpers; process boundaries are mocked. Module-boundary subprocess cases are deselected into their L1 group.",
+      "selectors": [
+        "scripts/tests/test_validation_fixture_source_isolation.py",
+        "scripts/tests/test_pytest_report_reconciliation.py::test_output_identity_rejects_ambiguous_or_mismatched_equals_arguments",
+        "scripts/tests/test_frozen_source_inputs.py",
+        "scripts/tests/test_lifecycle_simulation_support.py",
+        "scripts/tests/test_owned_console_probe.py",
+        "scripts/tests/test_owned_node_actor.py",
+        "scripts/tests/test_owned_packet_direct_interpreter.py",
+        "scripts/tests/test_owned_qualification_budget.py",
+        "scripts/tests/test_owned_qualification_console_role.py",
+        "scripts/tests/test_owned_qualification_job.py",
+        "scripts/tests/test_owned_qualification_packet.py",
+        "scripts/tests/test_owned_ui_launch.py",
+        "scripts/tests/test_owned_workload_wait.py",
+        "scripts/tests/test_retired_ai_paths.py",
+        "scripts/tests/test_check_module_boundaries.py"
+      ],
+      "deselect": [
+        "scripts/tests/test_retired_ai_paths.py::test_cli_failure_is_nonzero_and_cannot_overwrite_a_report",
+        "scripts/tests/test_check_module_boundaries.py::test_cli_requires_a_new_json_output_in_gate_mode_only",
+        "scripts/tests/test_check_module_boundaries.py::test_cli_rejects_malformed_rule_files_without_writing",
+        "scripts/tests/test_check_module_boundaries.py::test_cli_rejects_unknown_base_refs_and_invalid_renames",
+        "scripts/tests/test_check_module_boundaries.py::test_cli_write_baseline_creates_the_first_baseline_then_only_shrinks",
+        "scripts/tests/test_check_module_boundaries.py::test_cli_scans_git_listed_files_but_not_ignored_excluded_or_deleted_ones"
+      ]
+    },
+    {
+      "id": "validation-owned",
+      "safety": "L1",
+      "fixture_lane": "nonhost",
+      "interpreter_lane": "released-dev12",
+      "reason": "Own-created CLI/Git/Node children and temporary repositories only; no process graph or state-PID control.",
+      "selectors": [
+        "scripts/tests/test_report_test_lanes.py",
+        "scripts/tests/test_pytest_report_reconciliation.py",
+        "scripts/tests/test_retired_ai_paths.py::test_cli_failure_is_nonzero_and_cannot_overwrite_a_report",
+        "scripts/tests/test_check_module_boundaries.py::test_cli_requires_a_new_json_output_in_gate_mode_only",
+        "scripts/tests/test_check_module_boundaries.py::test_cli_rejects_malformed_rule_files_without_writing",
+        "scripts/tests/test_check_module_boundaries.py::test_cli_rejects_unknown_base_refs_and_invalid_renames",
+        "scripts/tests/test_check_module_boundaries.py::test_cli_write_baseline_creates_the_first_baseline_then_only_shrinks",
+        "scripts/tests/test_check_module_boundaries.py::test_cli_scans_git_listed_files_but_not_ignored_excluded_or_deleted_ones",
+        "scripts/tests/test_report_read_git.py",
+        "scripts/tests/test_jql_runtime_qualification.py",
+        "scripts/tests/test_aib_joint_dev.py"
+      ],
+      "deselect": [
+        "scripts/tests/test_pytest_report_reconciliation.py::test_output_identity_rejects_ambiguous_or_mismatched_equals_arguments"
+      ]
+    }
+  ],
+  "nonlocal_or_deferred": [
+    {
+      "scope": "Real PID/global-process/AttachConsole/shared-console control in legacy platform_ops, stopping, controlled_stop and engine families",
+      "safety": "L2",
+      "reason": "The four product modules are unchanged from main; no local execution. Pure modeled nodes are not mislabeled as executed native evidence.",
+      "test_families": [
+        "scripts/tests/test_service_lifecycle_platform_ops.py",
+        "scripts/tests/test_service_lifecycle_stopping.py",
+        "scripts/tests/test_service_lifecycle_controlled_stop.py",
+        "scripts/tests/test_service_lifecycle_engine.py",
+        "scripts/tests/test_service_lifecycle_process.py",
+        "scripts/tests/test_service_lifecycle_cli.py",
+        "scripts/tests/test_service_lifecycle_conformance.py",
+        "scripts/tests/test_service_lifecycle_exit_races.py",
+        "scripts/tests/test_service_lifecycle_exit_status.py",
+        "scripts/tests/test_service_lifecycle_port_replan.py",
+        "scripts/tests/test_service_lifecycle_provenance.py",
+        "scripts/tests/test_service_lifecycle_starting_safety.py",
+        "scripts/tests/test_service_lifecycle_state_store.py"
+      ],
+      "selection": "Not selected as full files. Any promotion must classify exact modeled/native nodes and prove changed-code need."
+    },
+    {
+      "scope": "Private runtime installation/migration/performance qualifications",
+      "interpreter_lane": "private-31310-dev13 where historically admitted",
+      "reason": "Not a substitute for released-dev12 product acceptance; no invocation by this merge inventory.",
+      "test_families": [
+        "scripts/tests/test_windows_migration_admission.py",
+        "scripts/tests/test_windows_migration_driver.py",
+        "scripts/tests/test_windows_migration_history.py",
+        "scripts/tests/test_windows_migration_rehearsal.py",
+        "scripts/tests/test_windows_install_smoke.py",
+        "scripts/tests/test_windows_performance_processes.py",
+        "scripts/tests/test_windows_performance_replay_boundaries.py"
+      ]
+    }
+  ],
+  "removed_or_superseded": "D2 owner/wire/profile modules and exclusive tests, host_observation_candidate and its test, six old entry manifests and three owner-only manifests; archive references remain historical.",
+  "merge_compute_done": {
+    "current_entry_manifest": "ordinary-serve-feature-list.json",
+    "excluded_after_D2": [
+      "ownership-entry-feature-list.json",
+      "ownership-entry-bridge-proposal-feature-list.json",
+      "ownership-direct-profile-feature-list.json",
+      "ownership-qualification-entry-feature-list.json",
+      "ownership-host-control-feature-list.json",
+      "ownership-native-proposal-feature-list.json",
+      "owner-wire-feature-list.json",
+      "owner-policy-feature-list.json",
+      "owner-host-lifetime-feature-list.json"
+    ],
+    "archive_tag": "archive/owner-core-cd2d14f",
+    "limit": "These remain historical selectors at the tag, not current candidate passes. This is not whole-parent OpenSpec completion."
+  },
+  "planned_additions_after_G1": [
+    {
+      "selector": "ai_host/tests/test_ordinary_serve_native.py::test_ordinary_serve_stops_cleanly",
+      "safety": "L1",
+      "fixture_lane": "host",
+      "interpreter_lane": "released-dev12",
+      "reason": "New repository F1 harness controls only its retained own Jobs and ordinary serve child; no PID lookup or console event.",
+      "exists_yet": false
+    },
+    {
+      "selector": "scripts/tests/test_ordinary_serve_harness.py",
+      "safety": "L0",
+      "fixture_lane": "nonhost",
+      "interpreter_lane": "released-dev12",
+      "reason": "New harness environment, ownership, timeout and receipt unit guards will use synthetic boundaries.",
+      "exists_yet": false
+    }
+  ],
+  "non_python_checks": [
+    {
+      "command": "npm --prefix ui_web\\frontend run check",
+      "safety": "L1",
+      "reason": "Repository frontend checks for changed disclosure CSS and asset contracts; npm owns its child tool processes, no browser or foreign process control.",
+      "evidence": "Retain command, versions and output; this is a repository non-Python static gate, not a substitute for Python runner evidence."
+    },
+    {
+      "command": "node --test ui_web\\tests\\report_completion_boundaries_test.mjs ui_web\\tests\\report_link_caret_test.mjs",
+      "safety": "L1",
+      "reason": "Repository tests with owned Node test workers, not browser or external process control.",
+      "evidence": "Supplemental changed-test regression, reported separately from Python node counts."
+    }
+  ],
+  "no_implicit_acceptance": "Static selection and collection do not prove any test passed. Unknown or newly introduced effects require classification before local execution."
+}
