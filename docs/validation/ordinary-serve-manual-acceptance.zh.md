@@ -33,7 +33,7 @@ signal handler，也不能按“服务端口不再监听”推断优雅退出。
 [PowerShell 7.6.10 的重定向判定](https://github.com/PowerShell/PowerShell/blob/16ac95d24d87c61a5d8300dae2d0619db06c555c/src/System.Management.Automation/engine/NativeCommandProcessor.cs#L1759-L1852)、
 [停止路径](https://github.com/PowerShell/PowerShell/blob/16ac95d24d87c61a5d8300dae2d0619db06c555c/src/System.Management.Automation/engine/NativeCommandProcessor.cs#L1449-L1473)。
 
-## 本次 v2 结果与剩余确认
+## 本次 v2 结果与人工确认
 
 v2 已由用户执行，Ctrl+C 后返回 `0`。原 `serve.stdout` 实际保存了两条
 PowerShell 命令，而不是日志：复制下一条操作命令会替换剪贴板中的日志。
@@ -43,10 +43,14 @@ PowerShell 命令，而不是日志：复制下一条操作命令会替换剪贴
 两份报告无错误、资源 scope 完整且为空、producers sealed；原退出码文件为
 `0`、无 fallback StopFile，10951 的后续连接被拒绝。恢复证据位于实例的
 `capture-recovery`，原错误文件保留，不补写或覆盖。
-这些是退出技术证据，不代替页面体验或人工签署。
+用户已于 2026-12-07 16:43:46 +08:00 对随后提出的两项验收问题回复“确认”：
+页面／导航／样式正常且体验可接受，一次 Ctrl+C 在 15 秒内返回，无第二次
+中断、强制结束或 fallback。因此，本次普通启动／页面／Ctrl+C 人工验收
+切片通过；不代表整个 Dashboard、AIB、原生 L2 或父级 Checkpoint2 已完成。
+人工确认单独保存在 `capture-recovery\human-confirmation.json`，不改写之前
+标注 pending 的历史技术观察。
 
 **本实例已经使用，不要重新执行下面的启动步骤，也不必再次运行检查器。**
-尚需确认页面／导航／样式正常，以及是否一次 Ctrl+C 在 15 秒内返回。
 下列步骤保留为本次操作说明；未来若要重新尝试，必须先准备新实例并替换路径。
 
 ## 本机实例

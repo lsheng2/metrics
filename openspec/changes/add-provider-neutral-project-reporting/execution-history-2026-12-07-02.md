@@ -212,3 +212,20 @@ as already used. No service restart, automatic signal, output-file overwrite or
 acceptance-rule relaxation occurred. The user has not yet explicitly confirmed
 page/navigation/style or one-press return within 15 seconds; full Checkpoint2 stays
 open, independently of native L2 and parent acceptance. No push was performed.
+
+## 2026-12-07: POST.HUMAN Ordinary-Start Slice Accepted
+
+The two explicit acceptance questions asked whether the page/navigation/style were
+acceptable and whether one Ctrl+C returned within 15 seconds without fallback,
+another interruption or forced exit. The user replied "确认" at
+2026-12-07T16:43:46.304+08:00, message `40140378-e047-4809-ad28-2eec000c8278`.
+This confirms both questions for the ordinary synthetic-start/page/Ctrl+C slice.
+
+- [x] POST.HUMAN - Ordinary-start/page/Ctrl+C slice: technical checks passed and
+  the user confirmed the scoped experience. Do not restart v2 or overwrite failures.
+
+The source reply and interpretation are retained separately in
+`D:\AIGC\m13-1207\checkpoint2-0b4f3b8-v2\capture-recovery\human-confirmation.json`.
+The earlier technical receipt's pending status remains historical, not rewritten.
+This does not approve full Dashboard/AIB or parent Checkpoint2, deferred native L2,
+H4, publishing, runtime changes or automatic restart of parked work.

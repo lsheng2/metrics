@@ -7,16 +7,16 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: The user ran unredirected v2, pressed Ctrl+C and recorded exit 0.
-Its clipboard capture held commands rather than reports. The exact user-pasted
-terminal message passes the unchanged report validator; no StopFile exists and
-10951 refuses connections. Original v1 failure and bad v2 capture remain preserved.
-Next: obtain page/navigation/style confirmation and one-press return within 15 seconds.
-No new launch or capture retry is needed; see the [manual guide](../../../docs/validation/ordinary-serve-manual-acceptance.zh.md).
-Blockers: Exit technical checks passed, but full Checkpoint2 still needs the user's
-experience confirmation; 11 native L2 functions remain deferred.
+Now: The ordinary-start/page/Ctrl+C manual slice is accepted. V2 exited 0 with
+clean recovered reports; the user confirmed both page experience and one-press
+return within 15 seconds at 2026-12-07T16:43:46.304+08:00.
+Original v1 failure and bad v2 capture remain preserved; no rerun is needed.
+Next: await separately scoped follow-up selection, not another Ctrl+C attempt.
+Blockers: 11 native L2 functions, H4 and parked parent acceptance remain open.
+This child acceptance does not close the parent Checkpoint2 or the whole topic.
 No VM/CI/system changes, existing services, real data/provider calls or parent-work restart.
 Evidence: `evidence/manual-ctrlc-capture-recovery-2026-12-07.json`; earlier receipts are unchanged.
+Human confirmation: [dated execution history](execution-history-2026-12-07-02.md).
 
 ## Current Owner Decisions
 
@@ -87,10 +87,6 @@ already describe the approved ordinary serve behavior.
   fakes; run the 11 native functions in `postmerge-lifecycle-selection.json`
   there, never on the shared desktop. Existing modeled proofs are not native coverage.
 - [ ] POST.GIT - Track the pre-existing Git stall independently (H4).
-- [ ] POST.HUMAN - V2 manual Ctrl+C exit0 and recovered reports passed technical
-  checks. Obtain page/navigation/style and one-press return-within-15-seconds
-  confirmation; do not restart v2 or overwrite either failed capture.
-  Technical observation is not the user's full experience signoff.
 - [ ] POST.CONTROL - Consider moving retained ControlSession scaffolding out of the product package.
 - [ ] POST.OWNER - Reconsider long-lived/multi-client ownership only for a demonstrated
   requirement; evaluate OS hosting and native peer identity before a custom wire protocol.
