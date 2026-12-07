@@ -7,18 +7,19 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: fast-convergence route resumed from Dashboard85b81d5 / AIB6738dc8.
-FC2 consumer matrix and all72 requirement inventory are recorded; three focused
-released-dev12 groups passed20 disjoint cases, not whole RA or product acceptance.
-Next: inspect the existing two-day mounted workflow and its complete fixture
-safety/dependencies; run only if an unchanged owned L1 path is established.
+Now: ad9eab6 records the revised route, consumer matrix,72-entry inventory and20
+focused passes. The first mounted packet stopped at fixture setup: harness TEMP
+was inside the checkout, correctly refused by the existing archive-root guard.
+Next: close that failed packet intact; locally re-plan only its environment root
+outside all source repositories before a fresh bounded packet. No product repair,
+assertion change, timeout increase or identical retry is justified.
 Blockers: shared-desktop L2 execution, live providers/models, real-state migration,
 broader human acceptance and publication retain their separate authorization gates.
 Assumptions: retain admitted dev12/de8c007 for Dashboard; do not silently promote
 HEAD or remove parent requirements to manufacture closure. No ordinary-serve rerun.
 Budget: three bounded evidence milestones before the FC4 release/acceptance gate;
 no repeated fixture experiments, historical H4 investigation or blanket test sweep.
-Files: tasks.md, consumer matrix, six evidence records and current reporting guide.
+Files: tasks.md and the failed mounted-packet receipt; prior increment is committed.
 Authority: this remains the sole execution ledger; matrices record facts, not plans.
 
 ## Current Owner Decisions
@@ -111,6 +112,22 @@ binding. Historical test counts are not added to current candidate totals.
   `fast-convergence-recovery-proof.json` under evidence. Original assertions unchanged.
   Remaining: exact mounted/joined dependency and assertion reconciliation;2 external
   and3 scheduler cases stay separately unqualified/deferred.
+  Next packet: unchanged
+  `ui_web/tests/test_report_daily_ui_browser.py::TestReportDailyUiBrowser::test_shouldCarryEditablePersistentReferenceIntoActualNextDay`.
+  Reviewed fixture: temporary history Git/database, source/reference SPI doubles,
+  manual task calls forbidden, owned Playwright Chrome and retained Git Popen.
+  Repository runner inside original owned Job;300-second total plus5-second
+  failure cleanup, pinned Chrome executable, whitelist environment, no frame timer.
+  No legacy launcher/PID/console path; no user browser or shared service control.
+  Evidence root: `.tmp/fast-convergence-20261207-1739/two-day-mounted`;
+  inputs remain fixed during execution. This is not full RA67/week/live acceptance.
+  Result:1 setup failure, no page workflow reached, root exit1 in6.54s; original
+  Job emergency cleanup complete-empty, not normal qualification. All source and
+  Chrome bindings unchanged. [Failure receipt](evidence/fast-convergence-two-day-failure.json).
+  Local re-plan: an outside-checkout temporary root is the missing environment
+  prerequisite, not a product bug. Proposed fresh root
+  `D:\AIGC\m13-1207\fast-ad9eab6-two-day-v2` passes static ancestor/path checks.
+  Finish this failed wave before another dispatch; retain300s/5s and exact node.
 - [ ] FC4 - Select the release/acceptance packet from FC1-FC3 facts. Complete
   authorized safe implementation and consumer checks for retained contracts;
   stop only at a concrete live/data/human or newly required contract decision.

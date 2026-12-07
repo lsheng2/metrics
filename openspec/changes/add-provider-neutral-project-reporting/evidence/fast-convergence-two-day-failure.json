@@ -1,0 +1,48 @@
+{
+  "kind": "failed-mounted-packet-and-environment-disposition",
+  "source_commit": "ad9eab6b0d8ccce1644a4311273bb39bcc43ad31",
+  "status": "FAILED_STOP_NO_RETRY",
+  "selector": "ui_web/tests/test_report_daily_ui_browser.py::TestReportDailyUiBrowser::test_shouldCarryEditablePersistentReferenceIntoActualNextDay",
+  "root": "D:\\AIGC\\scrum_dashboard\\.tmp\\fast-convergence-20261207-1739\\two-day-mounted",
+  "cases": {
+    "failed": 1,
+    "passed": 0,
+    "skipped": 0
+  },
+  "root_exit": 1,
+  "job_seconds": 6.544478299998445,
+  "emergency_cleanup": {
+    "reason": "qualification-failure",
+    "requested": true,
+    "observed_effect": "complete-empty",
+    "cleanup_complete": true,
+    "errors": []
+  },
+  "normal_exit_qualification": false,
+  "source_files_bound": 1345,
+  "inputs_stable": true,
+  "chrome_stable": true,
+  "browser_flow_reached": false,
+  "cause": {
+    "owner": "Session run_fast_two_day.py environment preparation",
+    "chain": "Output directory under repository -> witness_environment TEMP/TMP under that directory -> TemporaryDirectory history archive under checkout -> ensure_configured_archive_root rejects",
+    "guard": "project_management/storage/paths.py:179-180",
+    "classification": "Harness environment violates existing product archive-root contract; not demonstrated product regression"
+  },
+  "artifacts": {
+    "inputs.json": "2d025138d509bd276d12fe49c87886010e27e20dd8d01ac575077c76ea9d26e7",
+    "job.json": "884f2419ece3c3db5f509ad99dbd0ee4461e8cd47992d704edca5bee75e7f293",
+    "post-run.json": "fdeabb890828a660587b3d6e1e86d4480581c9b5dca554a39670cba8479aac6e",
+    "stdout.txt": "d1d5af772babf310086acfd1ffa376c536c591749c5403ad06f780b986518881",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "junit.xml": "8f232889e07928443d6bcecc212ab6e4630d94fb2bcf38b91d310823c2305e7e"
+  },
+  "next_packet_not_executed": {
+    "proposed_root": "D:\\AIGC\\m13-1207\\fast-ad9eab6-two-day-v2",
+    "path_preflight": "Does not exist, outside checkout, no .git ancestor",
+    "required_change": "Use outside-checkout evidence/temp root; retain same selector, product guard, assertions, released runtime and 300s/5s limits",
+    "current_stop": "No more native dispatch in this wave; retain failed packet intact"
+  },
+  "product_or_test_changes": false,
+  "whole_authoring_or_topic_closed": false
+}
