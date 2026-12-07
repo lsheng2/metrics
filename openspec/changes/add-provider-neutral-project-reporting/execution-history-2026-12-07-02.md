@@ -53,3 +53,11 @@ deadline. Current publication/removal authority remains in `tasks.md`.
   the export and each ancestor without reading contents. Run ordinary dev12 serve
   under a self-owned Job harness, with a whitelist environment and no console events.
   Require HTTP readiness, StopFile exit 0, clean reports and no unexpected Job members.
+
+The final review and publication scan also completed. Ten raw scanner findings
+were retained and independently classified as non-credential fixture identifiers;
+both binary catalog versions were separately scanned. No G2 authorization is implied.
+
+- [ ] VERIFY.REVIEW - One read-only final-candidate review; then refresh the verified bundle.
+- [ ] VERIFY.PUBLICATION - Reproducibly scan all new commit content `419d377..candidate`
+  for credentials using redacted local tooling; never expose findings' secret values.

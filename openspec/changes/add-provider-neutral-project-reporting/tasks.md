@@ -10,7 +10,8 @@ Prior records: [original history](execution-history.md) and the
 Now: G1 commit `1056548` approved by owner at 2026-12-07 10:27:55.550 +08:00.
 Implementation clock started at 10:28:23 +08:00; hard deadline is 13:28:23 +08:00.
 The 2026-12-07 D1-D6 directive was received at 09:18:53.475 +08:00 and is the current owner decision.
-Next: finalize the evidence-only candidate and refreshed bundle, then request G2.
+Next: request G2 for the final evidence-only candidate; steps 3-4 validation,
+final review, complete redacted scans and the refreshed bundle have completed.
 Current code `de850bc` has 1,045 unique Python passes, 21 Node passes and a fresh
 ordinary dev12 F1 pass. Final read-only review found no blocker; failed runs remain preserved.
 Blockers: No push, main merge or worktree/branch deletion is authorized before G2.
@@ -43,9 +44,6 @@ The 10,800-second ceiling includes implementation, diagnosis, validation and evi
 
 ## Implementation And Verification After G1
 
-- [ ] VERIFY.REVIEW - One read-only final-candidate review; then refresh the verified bundle.
-- [ ] VERIFY.PUBLICATION - Reproducibly scan all new commit content `419d377..candidate`
-  for credentials using redacted local tooling; never expose findings' secret values.
 
 ## G2: Publication, Integration And Safe Removal
 
