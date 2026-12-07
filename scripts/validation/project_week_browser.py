@@ -266,9 +266,8 @@ def run_week(run_dir, *, lifecycle, stop_after_first=False, resume_after=None, r
                 if stale is not None:
                     saved = recover_stale_tab(stale, ui, prepared['draft_id'], expected)
                 if index == 0:
-                    preview = ui.preview('2026-10-27', 'monday-before-final')
-                    if prepared['draft_id'] not in preview or 'Previous final' in preview:
-                        raise AssertionError('Save advanced the first editorial baseline or lost pending state.')
+                    ui.preview('2026-10-27', 'monday-before-final')
+                    ui.require_initial_pending(prepared['draft_id'])
                 ui.reopen(prepared['draft_id'])
                 page.screenshot(path=str(evidence / f'{name}-reopened.png'), full_page=True)
                 publication_id = ui.finalize(prepared['draft_id'], f'{name}-finalized')

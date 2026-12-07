@@ -7,13 +7,14 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: profile pin repair independently passes8 offline cases and the native run
-accepts all3 summaries, same-day duplicate prepare and Save revision2.
-Full week fails before first Finalize: the old oracle treats the always-present
-Previous final label as a finalized baseline; actual value remains Initial report.
-Next: save the verified profile increment; narrow to semantic oracle review and
-existing timing evidence. Do not retry the whole week or extend its deadline.
-The failed run used285.95s before first Finalize, so remaining budget is unproven.
+Now: profile repair saved as9425c75; native accepted3 summaries and Save revision2.
+Baseline oracle repair passes6 L0 cases and10 independent offline real-DOM cases,
+including wrong/missing/duplicate pending links and nonempty/missing bindings.
+Next: save this scoped increment; diagnose host cost with one bounded read-only
+profile against retained synthetic storage before considering another full week.
+No frozen feature-list tests or product behavior changed. No whole-week retry.
+Prior run used285.95s before first Finalize; runtime tasks used0.410/0.127/0.116s.
+Host capture/analyze/draft phases dominate, but their exact cost cause is unproven.
 Blockers: HSD API reference retrieval is policy-blocked. Full RA67 remains unproven;
 the five failed week packets remain failures, not completed-day evidence.
 Other retained parent/evidence work is still open, not reduced to human-only gates.
@@ -21,11 +22,12 @@ Live/data/publication
 permissions and whole-product human acceptance remain separate.
 Assumptions: retain admitted dev12/de8c007 for Dashboard; do not silently promote
 HEAD or remove parent requirements to manufacture closure. No ordinary-serve rerun.
-Budget: offline predicate/timing diagnosis only; no further native week approved.
-Preserve all failures and review the next bounded experiment before execution.
+Budget: one read-only storage profile,60s total/5s owned cleanup; no application,
+model or provider launch and no modification of retained historical artifacts.
+No further native week approved; preserve all failures and operation deadlines.
 No legacy L2 driver, live execution, runtime promotion or acceptance rewrite.
-Files: tasks.md, project_full_stack_fixture.py, test_project_model_input.py and
-scoped evidence receipt. Harness and operations guide are saved in fe009d3.
+Files: tasks.md, project_week_ui.py, project_week_browser.py,
+test_project_week_baseline.py and scoped evidence receipt.
 Authority: this remains the sole execution ledger; matrices record facts, not plans.
 
 ## Current Owner Decisions

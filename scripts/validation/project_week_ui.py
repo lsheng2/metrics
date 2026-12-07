@@ -109,6 +109,16 @@ class WeekUi:
         self.page.wait_for_url(pending.value.url, wait_until='domcontentloaded')
         return self.page.locator('[data-report-daily-baseline]').inner_text()
 
+    def require_initial_pending(self, draft_id):
+        form = self.page.locator('[data-report-daily-prepare-form]')
+        names = ('baseline_publication_id', 'baseline_manifest_hash', 'baseline_commit')
+        if any(form.locator(f'[name="{name}"]').input_value() for name in names):
+            raise AssertionError('Save advanced the first editorial baseline.')
+        draft_path = urlsplit(f'{self.stage_url}drafts/{draft_id}/').path
+        pending = self.page.locator(f'[data-report-daily-baseline] a[href="{draft_path}"]')
+        if pending.count() != 1:
+            raise AssertionError('Save lost or duplicated the pending draft link.')
+
     def prepare(self, day, label, *, analysis='changed_items', acknowledge_gap=False):
         baseline = self.preview(day, label)
         form = self.page.locator('[data-report-daily-prepare-form]')

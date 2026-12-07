@@ -1,0 +1,69 @@
+{
+  "kind": "initial-pending-preview-semantic-guard",
+  "base_commit": "9425c753504d6d1fd3c08b5c4dc678dd1eb3c1d6",
+  "scope": "Replace a false text-label proxy with actual baseline bindings and the exact pending draft link; unchanged Save-not-Finalize intent.",
+  "source_sha256": {
+    "scripts/validation/project_week_ui.py": "ab134b36d499b7c74b00d7bbc881dde7051e63913b0e495a0a0159506c1e9e79",
+    "scripts/validation/project_week_browser.py": "191527289d6fb3630e4df10931e737d3fe78b8903c26d57114e5744148ded9c5",
+    "scripts/tests/test_project_week_baseline.py": "fea3b0ee0588474eedf5a580ad594d7ea5fa7c4f0c3de8ae86b53a92f51331fc"
+  },
+  "authority": {
+    "producer": "ui_web/templates/projects/reports/daily_preparation.html baseline bindings and pending links",
+    "consumer": "WeekUi.require_initial_pending called after first-day Save preview",
+    "old_failure": "Previous final is an unconditional label, not evidence of an actual finalized baseline.",
+    "new_condition": "All three publication/manifest/commit bindings empty and exactly one pending link at the current project/stage/draft path.",
+    "missing_fields": "Fail closed through strict DOM access, not treated as empty.",
+    "frozen_feature_list_or_product_changed": false
+  },
+  "model_tests": {
+    "selector": "scripts/tests/test_project_week_baseline.py",
+    "red_missing_helper_failures": 6,
+    "red_path": "D:\\AIGC\\m13-1207\\ra67-baseline-guard\\red.xml",
+    "red_sha256": "dcda6d06b435a1550f7e04296b583b24ae365b77448fbc2e568906e3cd2a6a22",
+    "passed": 6,
+    "pytest_seconds": 0.44,
+    "green_path": "D:\\AIGC\\m13-1207\\ra67-baseline-guard\\green.xml",
+    "green_sha256": "b51d740aaefb04664b1da57cc33f5c84985663d4bf4215edda67f8d05d8bf812",
+    "independent_passed": 6,
+    "independent_pytest_seconds": 0.39,
+    "limits": "Playwright seam doubles; distinct from the real DOM check."
+  },
+  "independent_offline_dom": {
+    "review": "D:\\AIGC\\m13-1207\\independent-ra67-baseline-dom-noscreenshot-20261207-2152-d9a4\\final-review.json",
+    "review_sha256": "ef7aee6bf805b0d70a5afd9620cc9e8b0f676d440362b553e92e9ed1f48ed857",
+    "result_sha256": "84353dc15a13d8e607be34e0723380ca29bf5e7f215db4ba35cedc371a4dbfcd",
+    "cases_passed": 10,
+    "cases": [
+      "Original initial/pending accepted with both labels present",
+      "Nonempty publication rejected",
+      "Nonempty manifest rejected",
+      "Nonempty commit rejected",
+      "Missing pending link rejected",
+      "Duplicate pending link rejected",
+      "Wrong pending href rejected",
+      "Missing publication field fails closed",
+      "Missing manifest field fails closed",
+      "Missing commit field fails closed"
+    ],
+    "operation_cap_seconds": 60,
+    "cleanup_cap_seconds": 5,
+    "job_seconds": 6.506,
+    "exit_code": 0,
+    "normal_complete_empty": true,
+    "emergency_cleanup": false,
+    "source_and_original_evidence_unchanged": true,
+    "server_runtime_task_or_full_week_started": false,
+    "network_routes_aborted": true,
+    "six_model_tests_carried_by_unchanged_dependencies_not_rerun": true
+  },
+  "preserved_partial_failure": {
+    "review": "D:\\AIGC\\m13-1207\\independent-ra67-baseline-dom-20261207-2147-b3e6\\final-review.json",
+    "review_sha256": "fc82b715d6abc76a3ab8b0023e1dcd110e67687be09b123aee980455ba9af5ce",
+    "failure": "Unnecessary screenshot inherited 500ms timeout after positive DOM check; negative cases not run.",
+    "cleanup": "Emergency complete-empty, not normal qualification."
+  },
+  "docs_impact": "none: internal harness semantic assertion only; product UI and current operations command unchanged.",
+  "product_state_acceptance": false,
+  "full_ra67_accepted": false,
+  "parent_accepted": false
+}
