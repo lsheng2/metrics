@@ -150,7 +150,8 @@ command/runKey/cutoff/meeting/deadline，只有一次capture/start，恢复走lo
 原PID-based restart/stop driver仍为L2，不能借外层Job在共享桌面运行。
 当前`project_week_owned.py`改用原始创建句柄，已执行完整旅程尝试，但尚未通过。
 `51939b4`的[周三就绪失败](evidence/fast-convergence-week-readiness-failure.json)已定位并修复。
-最新完整周`8bae6c3`通过周一至周三和重启，但[周四Save失败](evidence/fast-convergence-week-save-failure.json)。
+完整周`8bae6c3`通过周一至周三和重启，但[周四Save失败](evidence/fast-convergence-week-save-failure.json)。
 后续Save/恢复写入顺序修复已有[定向浏览器证据](evidence/fast-convergence-recovery-save-ordering.json)，
-不能拼接此前完成日来替代新候选完整周或换周验收。
+`50cde4a`的新周尝试在周一Save200后跳转中断；验证器已补上
+[保存导航同步证据](evidence/fast-convergence-week-navigation.json)。不能拼接此前完成日替代完整周验收。
 以上是具体实现/证明阻断，不是整个产品已验收。

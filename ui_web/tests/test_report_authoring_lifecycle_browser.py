@@ -1,9 +1,11 @@
 import json
+from pathlib import Path
 import re
 import threading
 
 from django.test import override_settings
 
+from scripts.validation.project_week_ui import WeekUi
 from ui_web.tests.project_fixtures import ProjectRouteTestSupport
 from ui_web.tests.report_authoring_browser_support import (
     authored_text_from_fields,
@@ -20,6 +22,24 @@ from ui_web.tests.report_authoring_browser_support import (
                    METRICS_PROJECT_LOCAL_OPERATOR_USERNAME='',
                    WHITENOISE_AUTOREFRESH=True)
 class TestReportAuthoringLifecycleBrowser(ReportAuthoringBrowserTestCase):
+    def test_shouldCompleteWeekSaveNavigationBeforeOpeningNextPage(self):
+        draft = self.create_draft(771)
+        with browser_page(self.editor_url(draft.draft_id)) as page:
+            region = self._blank_note(page, 0)
+            self._type_in_editor(region, page, 'Monday saved note before preview.')
+            page.evaluate('window.__weekSaveDocument = true')
+            ui = WeekUi(page, self.live_server_url, {
+                'catalog': {'project_id': str(self.project.id), 'stage_id': str(self.stage.id)},
+                'routes': {'project_stage_reports':
+                           f'/projects/{self.project.id}/stages/{self.stage.id}/reports/'},
+            }, Path(self.temporary.name) / 'week-save-navigation')
+            saved = ui.save(str(draft.draft_id), 'save')
+            self.assertEqual(2, saved['revision'])
+            self.assertIsNone(page.evaluate('window.__weekSaveDocument'))
+            self.assertEqual('2', page.locator('[data-report-editor]').get_attribute('data-revision'))
+            response = page.goto(ui.stage_url, wait_until='domcontentloaded')
+            self.assertEqual(200, response.status)
+
     def test_shouldDrainCheckpointAndProtectExactSaveBeforeSendingWhileRetainingNewEdits(self):
         draft = self.create_draft(770)
         with browser_page(self.editor_url(draft.draft_id)) as page:

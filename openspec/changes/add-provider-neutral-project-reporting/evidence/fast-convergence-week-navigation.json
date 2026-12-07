@@ -1,0 +1,46 @@
+{
+  "kind": "full-week-save-navigation-boundary",
+  "candidate": "50cde4a5ff8c6659e9af91aef70d1c72dfca1805",
+  "original_failure": {
+    "report": "D:\\AIGC\\m13-1208\\independent-full-week-50cde4a-0259-b38d\\final-review.json",
+    "report_sha256": "6c51617ec8554f0f105f3c22dd08193b5240552b92fc7ffd2e4248d1f9ce8d53",
+    "completed_days": 0,
+    "save_status": 200,
+    "saved_revision": 2,
+    "next_navigation": "Monday pre-Finalize stage-page goto failed with net::ERR_ABORTED",
+    "next_navigation_http_status": "UNKNOWN",
+    "cli_seconds": 261.214,
+    "dispatches": 3,
+    "normal_service_exit_codes": [0, 0],
+    "worker_and_cli_exit": 1,
+    "outer_job": "failed; emergency complete-empty"
+  },
+  "boundary": {
+    "producer": "index.js applies saved revision before awaiting recovery.saved() and calling location.assign.",
+    "consumer": "WeekUi.save previously returned after observing that early revision; preview immediately started a competing goto.",
+    "fix": "Arm navigation observation before Save and await document load before checking revision and returning.",
+    "limit": "Source ordering and focused regression establish the helper gap; the original abort has no recorded competing-navigation trace.",
+    "unchanged": "Product code, Save HTTP200, revision check, original week business assertions and existing navigation deadline."
+  },
+  "l0": {
+    "red_junit": "D:\\AIGC\\m13-1208\\week-navigation-red-c6e9.xml",
+    "red": "2 failed, 6 passed",
+    "green_junit": "D:\\AIGC\\m13-1208\\week-navigation-green-c6e9.xml",
+    "green": "8 passed",
+    "checks": "Observe before dispatch, wait for real navigation rather than early revision, preserve rejected HTTP response evidence."
+  },
+  "mounted": {
+    "report": "D:\\AIGC\\m13-1208\\independent-week-navigation-0313-d7a2\\final-review.json",
+    "report_sha256": "0ccb28e4f37be27d8840f453a819fc14fe1a479ad174379fe1015b30b506f1bb",
+    "junit_sha256": "bdb8769ae8e22170b137280c051366b28e7774e78e49a740721889065188106d",
+    "selector": "ui_web/tests/test_report_authoring_lifecycle_browser.py::TestReportAuthoringLifecycleBrowser::test_shouldCompleteWeekSaveNavigationBeforeOpeningNextPage",
+    "passed": 1,
+    "pytest_seconds": 13.08,
+    "packet_seconds": 20.673,
+    "job": "exit0 normal complete-empty; no emergency cleanup",
+    "inputs_unchanged": 2718,
+    "proof": "Old document token absent, new document revision2, subsequent stage navigation HTTP200.",
+    "independent_review": "SCOPED_PASS; no historical cause or full-week claim."
+  },
+  "complete_week": "NOT_PASSED"
+}

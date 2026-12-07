@@ -149,9 +149,10 @@ class WeekUi:
                 'url': self.page.url}
 
     def save(self, draft_id, label):
-        response = self.post(self.page.locator('[data-report-save-button]'),
-                             f'/projects/{self.project_id}/stages/{self.stage_id}/reports/drafts/{draft_id}/save/',
-                             label, expected=200)
+        with self.page.expect_navigation(wait_until='domcontentloaded', timeout=120000):
+            response = self.post(self.page.locator('[data-report-save-button]'),
+                                 f'/projects/{self.project_id}/stages/{self.stage_id}/reports/drafts/{draft_id}/save/',
+                                 label, expected=200)
         revision = str(response['body']['revision'])
         self.page.wait_for_function("revision => document.querySelector('[data-report-editor]')?.dataset.revision === revision",
                                     arg=revision)

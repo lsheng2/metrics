@@ -989,8 +989,8 @@ L0 models do not qualify native lifecycle or RA67. The historical
 [week packet](../../openspec/changes/add-provider-neutral-project-reporting/week-qualification.md) does not authorize legacy PID controls.
 The fixed `full-week` scenario uses three synthetic Jira records and the installed
 embedded runtime and loopback model, with actual source capture and accepted summaries on the first day.
-Later unchanged captures reuse those summaries. The browser driver performs the
-six meeting dates through the actual templates, editor, Save and Finalize routes.
+Later unchanged captures reuse those summaries. The driver uses real template/editor/Save/Finalize routes for six meeting dates.
+Save waits for document navigation before the next step; an early revision update alone is not completion.
 The week-only fixture supplies bounded `#ALPHA-101` completion through the normal
 report factory, without replacing the view or adding another runtime.
 Dispatch counts read `model/executor-observations.jsonl`.
