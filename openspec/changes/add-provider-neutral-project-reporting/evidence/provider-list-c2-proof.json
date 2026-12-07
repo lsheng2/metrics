@@ -1,0 +1,17 @@
+{
+  "kind": "LISTS-C-2-scoped-qualification",
+  "verdict": "PASS_SCOPED",
+  "baseline": "e6a6c664d5e5289e0ca3abc62795daaeca975271",
+  "report": "D:\\AIGC\\lists-c2-20261208-0715\\run-report.json",
+  "report_sha256": "aaaa9f4ccb99c6ee114795a28064d204d508bc83d9df8908717c874d561dea71",
+  "junit_sha256": "d96c2fb89f8c3986907b4dd1ea455f053f435a4f4b35081b7ca417b679b802c3",
+  "result": "25 unique passed cases; actual nodes, header and stdout agree. C2+C1, immutable catalog, transactions and foundation.",
+  "job": "Normal exit0,complete-empty,10.431 seconds; no emergency cleanup;2560 inputs stable.",
+  "initial_packet": "Strict C2 XPASS,exit1 and successful owned emergency cleanup; not a product RED or normal qualification.",
+  "change": "Only C2 xfail decorator removed. No product or assertion/support/manifest/config change.",
+  "coordinator_review": "Diff confirms marker-only change; raw report/JUnit hashes,25 pass nodes,stdout and normal Job independently checked. No separate-agent rerun claimed.",
+  "behavior": "Exact owner-bound replay after archive/workbook/profile loss avoids source IO and revision/audit changes; conflicting commands and foreign project/owner remain refused.",
+  "gates": "Fetched module1492/62/0 PASS; size/whitespace/strict OpenSpec PASS. compute_done scoped C1/C2 only:2/12,expected exit1.",
+  "docs_impact": "Current reporting guide now distinguishes qualified immutable replay from remaining concurrency/reader/admission qualification.",
+  "remaining": "C3-C5,D,production exposure,real-state actions and parent acceptance."
+}

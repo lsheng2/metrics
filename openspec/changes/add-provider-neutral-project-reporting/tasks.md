@@ -14,8 +14,9 @@ Independent delta review PASS: original RA67 synthetic contract/JOIN continuity 
 FC3 classification delivered via evidence/fast-convergence-current-frontier.json; not72RA/39parent acceptance.
 Now also: owner approved b66dbdb at2026-12-08T06:30:48.575+08:00; LISTS-C1..5 oracle adopted unchanged.
 Both external packets remain failed(parser, then fetch); standalone fetch/module gate recovered without repeating pytest.
-Now C1 is independently signed off:88 unique cases passed; receipt:evidence/provider-list-c1-proof.json.
-Next: commit C1, then verify the frozen C2 replay node before changing any replay implementation.
+Now C1 is committed as e6a6c66:88 unique cases passed; receipt:evidence/provider-list-c1-proof.json.
+Now C2 replay is qualified without product changes; receipt:evidence/provider-list-c2-proof.json.
+Next: verify C3 atomic rollback/convergence against its two frozen nodes.
 Three expiring config-only records register the exact new paths; no dependency/source-edge waiver or baseline expansion.
 Approved C implementation uses isolated synthetic state only; no real migration/provider/model/deployment action.
 SUMMARY entries/tests stay unchanged; C assertions/support are frozen, with only passing-node xfail removal permitted.
@@ -150,8 +151,26 @@ Authority: this is the sole execution ledger; no parent requirement is removed t
   Raw JUnit header149 disagrees with88 unique testcase nodes and stdout88passed;
   count only the verified nodes, preserve discrepancy and leave cause unknown.
   C2-C5 not executed/closed; reader/replay/atomic foundation is not their proof.
-- [ ] C2 / LISTS-C-2: exact owner-bound replay with no current-source IO.
+- [x] C2 / LISTS-C-2: exact owner-bound replay with no current-source IO.
   Depends on C1; verify the frozen C2 node and existing immutable replay checks.
+  Reuse300s/5s original-owned packets and the same isolated nonhost runner.
+  First observe existing behavior; only C2's marker may be removed after strict
+  XPASS. Refresh C1/foundation/transactions as direct consumers; no broad rerun.
+  Result on e6a6c66: initial strict C2 produced actual XPASS; existing product
+  behavior already satisfied the frozen oracle. Removed exactly its xfail
+  decorator from project_management/tests/test_provider_list_approval_proposal.py;
+  no production/assertion/support/manifest/config change or manufactured RED.
+  Final runner selection: C2+C1 two nodes, three nearest immutable catalog nodes,
+  test_project_transactions.py and test_provider_list_foundation.py.
+  Command entry: selected dev12 -I -B -X utf8
+  scripts/validation/run_report_authoring_tests.py; strict xfail, standard JUnit.
+  Final25 unique testcase nodes/25 stdout passed; JUnit header25 agrees.
+  Original Job normal complete-empty in10.431s,2560 inputs stable; no emergency.
+  Initial strict packet remains exit1/XPASS, owned emergency cleanup complete-empty.
+  Fetch separate; module gate PASS1492 files/62 baseline/0 new violations.
+  External packet root:D:/AIGC/lists-c2-20261208-0715; no C3-C5 qualification.
+  Coordinator verified marker-only diff, report/JUnit hashes,25 actual pass nodes
+  and normal Job settlement. No independent-agent rerun claimed or needed for marker-only change.
 - [ ] C3 / LISTS-C-3: transaction failure and independent-connection convergence.
   Depends on C1/C2; verify both C3 nodes, original-command retries and no orphans.
 - [ ] C4 / LISTS-C-4: exact codec, reader integrity and compact catalog binding.

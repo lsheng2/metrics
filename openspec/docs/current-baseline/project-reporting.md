@@ -674,7 +674,7 @@ Worker调用既有采集、分析和草稿服务。无变化来源复用原接�
 ### 固定列表审批基础
 
 `project_management.app.api.provider_lists`提供显式组装的工作簿检查、审批预览、
-确认与已存列表读取接口。当前只验证了C1的投影/完整身份映射及最小持久化基础，
+确认与已存列表读取接口。当前验证了C1基础与C2的owner绑定精确重放，
 没有接入列表上传页面、列表CLI或固定成员采集入口；不能据此投入固定列表日常运行。
 
 审批绑定原始工作簿字节、解析策略、原始行及完整有序身份。离线数字ID不伪造
@@ -685,8 +685,9 @@ HSD在线仍在凭据访问前拒绝，既有解析器和provider校验权威不
 默认B装配位于`container.py`，业务服务通过注入端口使用它；没有增加PM到
 provider实现的反向依赖。列表、Stage、audit和revision使用同一ORM事务，
 metadata/population读取不加载工作簿BLOB。已有存储selection的JSON布局保持不变；
-这不表示所有CLI/HTTP序列化字节都不变。重放、并发、恶意存储和完整运行准入
-仍须各自的C2–C5验收，不能从C1基础推断通过。
+这不表示所有CLI/HTTP序列化字节都不变。已确认命令在项目归档、工作簿或配置丢失后，
+仍可无来源IO地返回原Stage，不新增revision/audit；冲突命令和其他owner/project仍被拒绝。
+并发、恶意存储和完整运行准入仍须各自的C3–C5验收，不能从基础与重放证明推断通过。
 
 `0005_project_frozen_list`只在隔离合成测试库中迁移，未迁移用户数据库。
 精确接口与实施边界见[列表审批契约](../../changes/add-provider-neutral-project-reporting/provider-list-approval.md)。

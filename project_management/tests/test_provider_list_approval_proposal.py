@@ -152,7 +152,6 @@ def test_new_approval_rejects_drift_partial_and_unqualified_inputs(tmp_path, mon
     s.refused('LIST_METADATA_LIMIT', s.preview)
 
 
-@pytest.mark.xfail(reason='add-provider-neutral-project-reporting LISTS-C-2')
 def test_owned_replay_survives_source_loss_and_rejects_conflicts_without_io(tmp_path, monkeypatch):
     from project_management.app.api import provider_lists as proposed
 
