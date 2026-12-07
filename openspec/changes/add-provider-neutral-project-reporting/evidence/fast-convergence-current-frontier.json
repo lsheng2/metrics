@@ -1,0 +1,47 @@
+{
+  "kind": "current-clause-dependency-reconciliation",
+  "report": "D:\\AIGC\\m13-1208\\independent-fc3-frontier-0410-a19d\\frontier-reconciliation-final.json",
+  "report_sha256": "d83c8be9692f06e2d9231087a22dcb3077753324aca1f9ea967d6ba36a974ffa",
+  "reviewer": "Validation Engineer",
+  "verdict": "PASS_WITH_FOLLOWUP; whole parent remains open",
+  "ra_rows": 72,
+  "parent_rows": 39,
+  "hash_checks_matched": 465,
+  "native_runs": 0,
+  "carried_with_owner_dependency_rationale": [
+    "Original16 nonbrowser selectors,19 executed cases",
+    "RA29 new manual draft after AI-unavailability injection",
+    "Pure service real-Git cross-week chain",
+    "Fresh original complete synthetic week"
+  ],
+  "changed_consumers": [
+    "Four mounted AI/manual/reference Save consumers use changed editor recovery coordination.",
+    "RA68 two-process midnight recovery uses changed SummaryJournal; in-process SUMMARY21 does not prove that consumer."
+  ],
+  "fixture_disposition": "Observe actual Save navigation before existing revision/reload/screenshot/teardown checks; preserve HTTP200 and every business assertion.",
+  "consumer_refresh": {
+    "report": "D:\\AIGC\\m13-1208\\independent-save-consumers-0434-b781\\final-review.json",
+    "report_sha256": "29748749b5b2f3c9bf5c6ef5e9cf508d311734a69ce825d7b70356ceeb8e7c9f",
+    "verdict": "PASS_SCOPED; F4 closed for four selected Save consumers",
+    "mounted_cases_passed": 4,
+    "mounted_junit_seconds": 194.273,
+    "mounted_packet_seconds": 201.984,
+    "midnight_cases_passed": 1,
+    "midnight_junit_seconds": 105.115,
+    "midnight_packet_seconds": 112.342,
+    "execution": "Two sequential single-attempt300s/5s packets, each normal exit0 complete-empty; no emergency cleanup.",
+    "stable_source_files": 2538,
+    "stable_runtime_files": 174,
+    "test_change": "Removing only four navigation contexts restores the exact previous module AST; original business assertions preserved.",
+    "limit": "No inactivity negative, whole-parent acceptance or historical abort attribution."
+  },
+  "missing_negative_assertion": "Explicit weekend read-only selection/refresh and no-action midnight interval with unchanged capture/task/draft/publication/head inventories.",
+  "separate_open_gates": [
+    "RA12 authoritative HSD reference contract is policy-blocked.",
+    "RA38/40 Outlook/live qualification and human acceptance.",
+    "RA70-72 deferred scheduler work is not waived.",
+    "Parent immutable-list approval/fixed population, dependencies, attachments, HSD, replan, import, deployment/protection contracts.",
+    "M13 intended-consumer qualification, promotion and real-state migration authority."
+  ],
+  "summary_update": "The review preceded SUMMARY21 completion; fast-convergence-summary-manifest.json now records21pass/7of7, not whole-parent closure."
+}

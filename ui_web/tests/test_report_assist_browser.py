@@ -103,9 +103,10 @@ class TestReportAssistContinuityBrowser(ReportHistoryUiBrowserSupport):
                 region.locator(f'a[href="{href}"]').wait_for()
                 editor.press('Control+A')
                 page.locator('[data-report-command="foreground"][data-color="#aa0000"]').click()
-                with page.expect_response('**/save/') as saved_response:
-                    page.locator('[data-report-save-button]').click()
-                self.assertEqual(200, saved_response.value.status, saved_response.value.text())
+                with page.expect_navigation(wait_until='domcontentloaded'):
+                    with page.expect_response('**/save/') as saved_response:
+                        page.locator('[data-report-save-button]').click()
+                    self.assertEqual(200, saved_response.value.status, saved_response.value.text())
                 page.wait_for_function("document.querySelector('[data-report-editor]')?.dataset.revision === '2'")
                 page.reload(wait_until='domcontentloaded')
                 region = TestReportAssistBrowser.daily_region(self, page, note_id)
@@ -196,9 +197,10 @@ class TestReportAssistContinuityBrowser(ReportHistoryUiBrowserSupport):
                 editor.fill(replacement)
                 editor.press('Control+A')
                 page.locator('[data-report-command="foreground"][data-color="#aa0000"]').click()
-                with page.expect_response('**/save/') as response:
-                    page.locator('[data-report-save-button]').click()
-                self.assertEqual(200, response.value.status, response.value.text())
+                with page.expect_navigation(wait_until='domcontentloaded'):
+                    with page.expect_response('**/save/') as response:
+                        page.locator('[data-report-save-button]').click()
+                    self.assertEqual(200, response.value.status, response.value.text())
                 page.wait_for_function("document.querySelector('[data-report-editor]')?.dataset.revision === '2'")
                 page.reload(wait_until='domcontentloaded')
                 region = TestReportAssistBrowser.daily_region(self, page, note_id)
@@ -294,9 +296,10 @@ class TestReportAssistBrowser(ReportHistoryUiBrowserSupport):
                 self.assertEqual('true', page.locator('[data-report-editor]').get_attribute('data-report-authoring-dirty'))
                 unsaved = self.service.get(self.actor, self.project.id, self.stage.id, draft.draft_id)
                 self.assertEqual(draft.revision, unsaved.revision)
-                with page.expect_response('**/save/') as saved_response:
-                    page.locator('[data-report-save-button]').click()
-                self.assertEqual(200, saved_response.value.status, saved_response.value.text())
+                with page.expect_navigation(wait_until='domcontentloaded'):
+                    with page.expect_response('**/save/') as saved_response:
+                        page.locator('[data-report-save-button]').click()
+                    self.assertEqual(200, saved_response.value.status, saved_response.value.text())
                 page.wait_for_function("document.querySelector('[data-report-editor]')?.dataset.revision === '2'")
                 region = page.locator(f'[data-continuity-current-note-id="{note_id}"]')
                 region.scroll_into_view_if_needed()
@@ -378,9 +381,10 @@ class TestReportAssistBrowser(ReportHistoryUiBrowserSupport):
                 region.locator('.ProseMirror').click()
                 page.keyboard.press('Control+A')
                 page.keyboard.type('Manual note with AI unavailable.')
-                with page.expect_response('**/save/') as saved_response:
-                    page.locator('[data-report-save-button]').click()
-                self.assertEqual(200, saved_response.value.status, saved_response.value.text())
+                with page.expect_navigation(wait_until='domcontentloaded'):
+                    with page.expect_response('**/save/') as saved_response:
+                        page.locator('[data-report-save-button]').click()
+                    self.assertEqual(200, saved_response.value.status, saved_response.value.text())
         saved = self.service.get(self.actor, self.project.id, self.stage.id, draft.draft_id)
         edit = next(item for item in saved.authored_edits if item.target == {'scope': 'daily_note', 'note_id': note_id})
         self.assertEqual('Manual note with AI unavailable.', rich_text_fragment_plain_text(edit.fragment))

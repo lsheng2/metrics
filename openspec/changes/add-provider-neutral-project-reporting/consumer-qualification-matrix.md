@@ -141,6 +141,9 @@ command/runKey/cutoff/meeting/deadline，只有一次capture/start，恢复走lo
 实现阶段第一次packet因协调者文档变动而失败，虽测试通过也未计为正常成功；
 第二次及独立复验输入稳定。父级仍需要FC3逐项对账和保留要求的落实，
 并非“全部自动化完成，只剩人工验收”。
+Save/recovery及journal依赖改变后，四个保存消费者与单个跨午夜恢复节点已
+[分别刷新通过](evidence/fast-convergence-current-frontier.json)，两包均正常排空；
+仍不替代周末只读/午夜无操作的负例或整个父级验收。
 
 [边界与人工创建补证](evidence/fast-convergence-owner-boundary-proof.json)补充了
 16个精确节点的19个参数化case，以及RA29新建/渲染/保存/重开和相邻回归2项。
@@ -156,4 +159,7 @@ command/runKey/cutoff/meeting/deadline，只有一次capture/start，恢复走lo
 后续Save/恢复写入顺序修复已有[定向浏览器证据](evidence/fast-convergence-recovery-save-ordering.json)，
 `50cde4a`的新周尝试在周一Save200后跳转中断；验证器已补上
 [保存导航同步证据](evidence/fast-convergence-week-navigation.json)。这些失败记录保持不变，新成功未拼接旧日。
-以上是具体实现/证明阻断，不是整个产品已验收。
+[冻结摘要验收](evidence/fast-convergence-summary-manifest.json)已刷新为21项通过、
+SUMMARY-1..7计算7/7；不代表RA72/父级39项全部关闭。
+[当前逐条对账](evidence/fast-convergence-current-frontier.json)保留有效owner边界证据，
+仍要求补上周末只读及午夜无操作负例，并分别处理契约、外部资格与人工验收。

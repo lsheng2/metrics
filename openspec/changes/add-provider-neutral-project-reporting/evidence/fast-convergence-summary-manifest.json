@@ -1,0 +1,42 @@
+{
+  "kind": "fresh-frozen-summary-acceptance",
+  "candidate": "4e6a766185df0af0d2318207c6c400b7c3794b50",
+  "report": "D:\\AIGC\\m13-1208\\summary-replacement-4e6a766-8bd2\\report.json",
+  "report_sha256": "8ead35e817126b3d6e319ccf7f683c5abecc9a45ccac632e9cbf0c90ab91cf08",
+  "junit": "D:\\AIGC\\m13-1208\\summary-replacement-4e6a766-8bd2\\junit.xml",
+  "junit_sha256": "1684ad2e8387bda01895f5757e6b9ba783b2f02b6218fbe220ef1da2bb9e502e",
+  "input_manifest_sha256": "3e6ba7676de00db77690dc5ffaca8f63b3b22f83a354ed3a937cbec3336db88a",
+  "result": {
+    "passed": 21,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "xfail": 0,
+    "xpass": 0,
+    "compute_done_exit": 0,
+    "features_done": "SUMMARY-1..7:7/7",
+    "coordinator_recomputed": true
+  },
+  "execution": {
+    "runtime": "released dev12/de8c007; no-dotenv nonhost synthetic fixtures with temporary real Git",
+    "operation_limit_seconds": 2100,
+    "failure_cleanup_limit_seconds": 5,
+    "setup_seconds": 2.433,
+    "call_seconds": 1476.776,
+    "cleanup_seconds": 0.000337,
+    "total_seconds": 1481.068,
+    "job": "normal exit0 complete-empty; no emergency cleanup",
+    "unchanged_bound_files": 2729,
+    "unchanged_runtime_files": 174
+  },
+  "retained_failed_predecessor": {
+    "report": "D:\\AIGC\\m13-1208\\summary-frozen-4e6a766-7ac1\\report.json",
+    "report_sha256": "c36c8ebef8f8097bad572f72f1e6a70488b0d1a66bb200bc1812669efdc37684",
+    "reason": "Unnecessary external timing plugin was imported before pytest registration; assertion-rewrite warning stopped collection.",
+    "executed": 0,
+    "compute_done": "NOT_RUN",
+    "cleanup": "emergency complete-empty",
+    "correction": "Remove observer in a new packet; retain warning policy and unchanged product/tests."
+  },
+  "scope": "Frozen summary recovery/trust manifest only; no RA72/parent39 acceptance or proof of cross-process midnight recovery."
+}

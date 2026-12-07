@@ -10,15 +10,17 @@ Prior records: [original history](execution-history.md) and the
 Now:b5254a1 passed one pristine original six-date week including weekly/next-week/pending-gap in1840.745s.
 All services/worker/Job exited0, normal complete-empty;3 initial model dispatches and0 additional.
 Receipt:evidence/fast-convergence-complete-week.json. Earlier failed packets stay failed; no splicing.
-Next: refresh the frozen SUMMARY-1..7 manifest's21 cases and reconcile current RA72/parent39 dependencies.
-SUMMARY budget:2100s operation/5s failure cleanup, based on1441.65s historical test time; no deadline extension.
-Only one native packet; independent remaining-clause review is read-only and does not change inputs.
+SUMMARY21 passed with strict xfail; compute_done exit0/7of7, normal Job cleanup; old observer failure retained.
+Current RA72/parent39 reconciliation carries unchanged owner proofs, but identifies four changed Save consumers.
+Four Save consumers and RA68 midnight1 refreshed in separate300s/5s packets; both normal complete-empty.
+Independent review closed the synchronization finding, preserving original business assertions and unchanged product code.
+Next: commit this verified increment, then add the missing explicit weekend/read-only/no-action-midnight negative proof.
 No new full-week rerun: inspect dependency evidence and run only genuinely stale/missing discriminating checks.
 Freeze every source/input during native execution; same selected dev12 and no-dotenv nonhost lane.
 Blockers: whole RA67 and FC3/FC4 remain open pending reconciliation; HSD reference retrieval is policy-blocked.
 Retained parent work, M13/consumer qualification and live/data/publication/human gates remain separate.
 Assumptions: admitted dev12/de8c007 only; no promotion, real-data action, L2 or ordinary-serve rerun.
-Files: tasks.md/scoped receipts, consumer matrix and reporting-delivery.md; no product edits in this packet.
+Files: test_report_assist_browser.py, tasks.md/scoped receipts and consumer matrix; no product edits.
 Authority: this is the sole execution ledger; no parent requirement is removed to manufacture closure.
 
 ## Current Owner Decisions
