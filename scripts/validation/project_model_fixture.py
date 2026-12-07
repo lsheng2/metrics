@@ -77,53 +77,18 @@ class ValidationModel:
 
 
 def extract_task_input(request):
-    for candidate in task_input_candidates(request):
-        return candidate
-    raise ValueError('No task input JSON found in model request.')
-
-
-def task_input_candidates(value):
-    if isinstance(value, dict):
-        if 'binding' in value or 'draft' in value:
-            yield value
-            return
-        for item in value.values():
-            yield from task_input_candidates(item)
-    elif isinstance(value, list):
-        for item in value:
-            yield from task_input_candidates(item)
-    elif isinstance(value, str):
-        for candidate in json_object_candidates(value):
-            try:
-                parsed = json.loads(candidate)
-            except (TypeError, ValueError):
-                continue
-            yield from task_input_candidates(parsed)
-
-
-def content_candidates(content):
-    if isinstance(content, str):
-        yield content
-        start, end = content.find('{'), content.rfind('}')
-        if 0 <= start < end:
-            yield content[start:end + 1]
-    elif isinstance(content, list):
-        for item in content:
-            if isinstance(item, dict):
-                yield from content_candidates(item.get('text'))
-
-
-def json_object_candidates(text):
-    yield text
-    decoder = json.JSONDecoder()
-    for index, char in enumerate(text):
-        if char != '{':
+    messages = request.get('messages', ()) if isinstance(request, dict) else ()
+    for message in messages:
+        if not isinstance(message, dict) or message.get('role') != 'user':
             continue
         try:
-            _, end = decoder.raw_decode(text[index:])
-        except ValueError:
+            envelope = json.loads(message.get('content'))
+        except (TypeError, ValueError):
             continue
-        yield text[index:index + end]
+        value = envelope.get('input') if isinstance(envelope, dict) else None
+        if isinstance(value, dict) and ('binding' in value or 'draft' in value):
+            return value
+    raise ValueError('No task input JSON found in model request.')
 
 
 def authoring_output(value):

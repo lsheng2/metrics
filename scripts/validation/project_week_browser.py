@@ -1,20 +1,16 @@
-import argparse
 from datetime import UTC, datetime
 import json
 import os
 from pathlib import Path
 import subprocess
 import sys
-from types import SimpleNamespace
-from urllib.parse import urlsplit
 from uuid import uuid4
 
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from scripts.validation import project_full_stack
-from scripts.validation.project_full_stack_support import base_environment, json_lines, read_json, require_owned_run_dir, write_json
+from scripts.validation.project_full_stack_support import base_environment, digest_file, json_lines, read_json, write_json
 from scripts.validation.project_validation_identity import source_identity
 from scripts.validation.project_week_assertions import text_of, verify_checkpoint, verify_files
 from scripts.validation.project_week_data import WEEK_COLORS, WEEK_DAYS
@@ -22,8 +18,24 @@ from scripts.validation.project_week_ui import WeekUi
 from scripts.validation.project_week_resume import recover_published_days
 
 
+def chrome_launch_options(executable, expected):
+    if not executable or not Path(executable).is_absolute():
+        raise ValueError('An explicit absolute Chrome executable is required.')
+    if (not isinstance(expected, str) or len(expected) != 64
+            or any(char not in '0123456789abcdef' for char in expected)):
+        raise ValueError('An explicit Chrome SHA256 binding is required.')
+    path = Path(executable)
+    try:
+        actual = digest_file(path)
+    except OSError as error:
+        raise ValueError('Bound Chrome executable is unavailable.') from error
+    if actual != expected:
+        raise ValueError('Bound Chrome executable bytes changed.')
+    return {'headless': True, 'executable_path': str(path)}
+
+
 def read_checkpoint(run_dir, draft_id, label, publication_id=None):
-    command = [sys.executable, '-I', str(ROOT / 'scripts/validation/project_week_checkpoint.py'),
+    command = [sys.executable, '-I', '-B', str(ROOT / 'scripts/validation/project_week_checkpoint.py'),
                '--run-dir', str(run_dir), '--draft-id', draft_id, '--label', label]
     if publication_id:
         command += ['--publication-id', publication_id]
@@ -174,16 +186,15 @@ def pending_gap(ui, run_dir):
             'explicit_clear_note_id': cleared['note_id'], 'explicit_clear_hash': cleared['body_hash']}
 
 
-def run_week(run_dir, *, stop_after_first=False, resume_after=None, resume_evidence='week'):
+def run_week(run_dir, *, lifecycle, stop_after_first=False, resume_after=None, resume_evidence='week'):
     from playwright.sync_api import sync_playwright
 
-    manifest = project_full_stack.trusted_manifest(run_dir)
+    manifest = lifecycle.manifest
     if manifest.get('scenario') != 'full-week':
         raise ValueError('Expected full-week scenario.')
     evidence = run_dir / 'evidence' / (f'week-resume-{uuid4()}' if resume_after else 'week')
     evidence.mkdir(exist_ok=False)
-    status = project_full_stack.status_result(run_dir, next_action='stop')
-    base = f'http://127.0.0.1:{status["services"]["project-app"]["port"]}'
+    base = lifecycle.base_url
     source = source_identity()
     write_json(evidence / 'source.json', source)
     result = {'status': 'running', 'started_at': datetime.now(UTC).isoformat(), 'days': [],
@@ -196,8 +207,11 @@ def run_week(run_dir, *, stop_after_first=False, resume_after=None, resume_evide
         )
         if dispatch_count(run_dir) != 3:
             raise AssertionError('Resume requires the same three accepted summary dispatches.')
+    browser_options = chrome_launch_options(
+        os.environ.get('AUTHORING_UI_CHROME_EXECUTABLE'), os.environ.get('AUTHORING_UI_CHROME_SHA256'),
+    )
     with sync_playwright() as engine:
-        browser = engine.chromium.launch(headless=True, channel='chrome')
+        browser = engine.chromium.launch(**browser_options)
         context = browser.new_context(http_credentials=manifest['auth']['alice'],
                                       viewport={'width': 1440, 'height': 1000})
         context.route('**/*', lambda route: route.continue_() if route.request.url.startswith(
@@ -224,7 +238,7 @@ def run_week(run_dir, *, stop_after_first=False, resume_after=None, resume_evide
                 if index < first_index:
                     continue
                 if index == 2:
-                    project_full_stack.restart_app(SimpleNamespace(run_dir=run_dir))
+                    lifecycle.restart_app()
                 name = day.replace('-', '')
                 prepared = ui.prepare(day, name)
                 duplicate = ui.prepare(day, name + '-duplicate')
@@ -313,25 +327,5 @@ def run_week(run_dir, *, stop_after_first=False, resume_after=None, resume_evide
             browser.close()
 
 
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument('--run-dir', type=Path, required=True)
-    parser.add_argument('--first-day-only', action='store_true')
-    parser.add_argument('--resume-after', choices=WEEK_DAYS[:4])
-    parser.add_argument('--resume-evidence', default='week')
-    args = parser.parse_args()
-    run_dir = require_owned_run_dir(args.run_dir)
-    try:
-        if args.first_day_only and args.resume_after:
-            raise ValueError('First-day-only and resume cannot be combined.')
-        result = run_week(run_dir, stop_after_first=args.first_day_only, resume_after=args.resume_after,
-                          resume_evidence=args.resume_evidence)
-        print(json.dumps({'status': result['status'], 'evidence': result['evidence_directory']}))
-    finally:
-        stopped = project_full_stack.stop(SimpleNamespace(run_dir=run_dir))
-        if not stopped['normal']:
-            raise AssertionError('Owned stack did not stop normally.')
-
-
 if __name__ == '__main__':
-    main()
+    raise SystemExit('Use scripts/validation/project_week_owned.py --data-root <outside-checkout-path>.')

@@ -7,22 +7,23 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: FC3 static review maps72 RA/39 parent rows to151 exact assertion nodes.
-The16-node owner-boundary packet passed19 parameterized cases; RA29 fresh manual
-create/render/save/reopen and its adjacent regression passed2 cases. No product fix.
-Next: implement a minimal creator-retained full-week test supervisor; preserve the
-existing week assertions. HSD adapter work waits for its authoritative contract.
-Blockers: HSD API reference retrieval is policy-blocked; existing full-week driver
-uses prohibited shared-desktop L2 restart/stop. Other retained parent/evidence work
-is still open, not waived or reduced to human-only gates. Live/data/publication
+Now: owned supervisor/layout and user.input parser increments verified;42 L0
+cases pass. Independent parser review confirms the installed dev12 producer and
+reruns5 cases; no blocker. Receipt: evidence/fast-convergence-week-harness.json.
+Next: save this scoped increment, then one new synthetic full-week packet under
+unchanged300s operation/5s cleanup caps. First downstream failure stops the packet.
+Blockers: HSD API reference retrieval is policy-blocked. Full RA67 remains unproven;
+the three failed week packets remain failures, not completed-day evidence.
+Other retained parent/evidence work is still open, not reduced to human-only gates.
+Live/data/publication
 permissions and whole-product human acceptance remain separate.
 Assumptions: retain admitted dev12/de8c007 for Dashboard; do not silently promote
 HEAD or remove parent requirements to manufacture closure. No ordinary-serve rerun.
-Budget: owner-boundary andRA29 packets ended with independent delta signoff.
-One safe-supervisor implementation/review increment before a full-week run decision;
-no legacy L2 driver, live execution, runtime promotion or acceptance rewrite.
-Files: tasks.md, consumer matrix, coverage index, review/workflow/M13 receipts,
-assist browser test and two new daily restart test/helper files.
+Budget: one independent supervisor review and, only if approved, one native week run.
+First failure stops that packet; preserve it and diagnose before another decision.
+No legacy L2 driver, live execution, runtime promotion or acceptance rewrite.
+Files: tasks.md, reporting-delivery.md, project_week_owned.py and its model tests,
+project_week_browser.py, project_model_fixture.py and test_project_model_input.py.
 Authority: this remains the sole execution ledger; matrices record facts, not plans.
 
 ## Current Owner Decisions
@@ -241,6 +242,37 @@ binding. Historical test counts are not added to current candidate totals.
   unsafe shared-desktop execution: retain original creation handles through normal
   StopFile/restart, fail on foreign ownership, preserve all existing week assertions,
   and independently review the controller before running any full-week native flow.
+  Implementation Engineer delivered `project_week_owned.py`, minimal week-browser
+  lifecycle injection,29 L0 model tests and current guide changes. No app/runtime or
+  engine edits. It holds original model/old-app/new-app Popen handles, signals unique
+  StopFiles and checks exit0 before restart. Old full-week CLI refuses unsafe use.
+  Its focused tests/Django/module/size/whitespace/OpenSpec gates passed; native
+  readiness/restart/cleanup and300s whole-week feasibility remain unverified.
+  The coordinator authorizes one independent synthetic native attempt only AFTER
+  the reviewer confirms ownership, unchanged oracle and no unresolved blocker.
+  First native attempt: independent review accepted ownership/oracle and reran29
+  model cases; native failed after25.09s before any day checkpoint because isolated
+  LOCALAPPDATA made Playwright channel discovery miss installed Chrome. Model/app
+  StopFiles both exited0, worker exited1 and outer emergency cleanup was complete-empty.
+  Raw record: `D:\AIGC\m13-1207\independent-ra67-owned-20261207-2020-9b2f`.
+  This is a harness environment failure, not a business defect or full-week pass.
+  The implementer added explicit approved executable/SHA binding and actual launch
+  argument positive/negative tests (35 L0 pass), preserving isolation and deadlines.
+  Coordinator permits one new packet only after independent delta review; no
+  restoration of ambient environment, old channel fallback or changed oracle.
+  Second attempt: explicit Chrome launched, but180000ms handshake timed out with
+  the non-default-data-directory warning. No day checkpoints; app/model stopped0,
+  outer failure cleanup empty. Raw: `independent-ra67-chrome-20261207-2028-6c8d`
+  under `D:\AIGC\m13-1207`. A policy warning alone was not assigned as root cause.
+  Exact-version Chromium158 source showed fail-closed handling of unavailable
+  default-directory resolution. Three controlled Win32 probes then established:
+  original layout and nonexistent standard layout return0x80070003; creating owned
+  USERPROFILE/AppData/Local andRoaming givesS_OK. The environment now uses those
+  coherent paths; no policies/security flags/user-profile data were changed.
+  One minimal blank-page Chrome handshake passed4.734s normal complete-empty;
+  policy-signature warning persisted without blocking. This is not a full-week pass.
+  Raw diagnosis: `D:\AIGC\m13-1207\ra67-known-folder-20261207-2037-impl`.
+  Coordinator authorizes one new week attempt only after independent layout review.
 - [ ] FC4 - Select the release/acceptance packet from FC1-FC3 facts. Complete
   authorized safe implementation and consumer checks for retained contracts;
   stop only at a concrete live/data/human or newly required contract decision.

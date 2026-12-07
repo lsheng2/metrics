@@ -984,41 +984,42 @@ The original full-week/cross-week scenario has its own retained qualification re
 
 ## Full Week Qualification
 
-Use the existing owned launcher and the
-[week packet](../../openspec/changes/add-provider-neutral-project-reporting/week-qualification.md).
+The owned entry requires independent delta review and a bounded run decision;
+L0 models do not qualify native lifecycle or RA67. The historical
+[week packet](../../openspec/changes/add-provider-neutral-project-reporting/week-qualification.md) does not authorize legacy PID controls.
 The fixed `full-week` scenario uses three synthetic Jira records and the installed
 embedded runtime and loopback model, with actual source capture and accepted summaries on the first day.
 Later unchanged captures reuse those summaries. The browser driver performs the
 six meeting dates through the actual templates, editor, Save and Finalize routes.
-The dedicated fixture also supplies the bounded reference reader for `#ALPHA-101`
-completion through the normal report factory; it does not create another project
-runtime or replace the completion view. The `single` and general UI scenarios
-do not enable that reader. Dispatch counts read the model fixture's
-`model/executor-observations.jsonl`.
+The week-only fixture supplies bounded `#ALPHA-101` completion through the normal
+report factory, without replacing the view or adding another runtime.
+Dispatch counts read `model/executor-observations.jsonl`.
 
 ```powershell
-& $reportingPython -I scripts/validation/project_full_stack.py prepare --data-root D:\AIGC\scrum_dashboard_validation\mdb2-full-week --scenario full-week
+$reportingPython = 'D:\AIGC\d12-1202\venv-r2\Scripts\python.exe'
+$chrome = 'C:\Program Files\Google\Chrome\Application\chrome.exe'
+$chromeSha = 'b0e30c8a3b531dee8f5688da8dac56c8d3beef311d45ad4f304830f47dfc6ce7'
+& $reportingPython -I -B scripts/validation/project_week_owned.py --data-root D:\AIGC\scrum_dashboard_validation\ra67-owned-week --chrome-executable $chrome --chrome-sha256 $chromeSha
 ```
 
-Use the exact owned `run_dir` returned by `prepare` for `start`, `status` and
-`project_week_browser.py --run-dir`. Do not select a run by directory age or use
-another application's port. The driver stops its owned services in its finalizer
-and retains all artifacts. Initial setup, per-operation deadlines and the service
-lifetime are independent bounds; never extend an existing operation to make it pass.
+The explicit path/hash become `AUTHORING_UI_CHROME_EXECUTABLE`/`AUTHORING_UI_CHROME_SHA256`.
+Bytes are rechecked before launch; missing/mismatched bindings fail, never fall back to channel discovery.
+Fresh UUID runs stay outside checkouts with whitelist/no-dotenv environment and
+existing `USERPROFILE\AppData\Local`/`Roaming` matching `LOCALAPPDATA`/`APPDATA`.
+The retained Job contains prepare/model/ordinary `manage.py serve`/browser/checkpoints.
+Original `Popen`s survive Wednesday restart; unique StopFiles and exit0 precede replacement.
+No saved/discovered-PID authority, port-owner killing or console events.
+One absolute300s budget covers all work; readiness20s(model)/45s(app), stop15s/service.
+Outer-Job failure cleanup is5s and remains failure. No internal `--worker` invocation
+or increased call ceilings; replacement uses the same owned endpoint.
 
-After an interruption or PC restart, inspect the prior run's responses, canonical
-checkpoints and stop receipt before starting anything. A finalized day needs its
-verified publication, not only a screenshot or a successful Save. A failure and
-normal cleanup are separate conclusions. A changed runtime requires a new frozen
-candidate; do not combine its days with an earlier failed candidate or rewrite
-historical request/hash bytes.
-
-For a validator-only failure after publication, `--resume-after` can continue the
-same run before the weekly-view step. It permits only the explicitly named
-validator files to differ, verifies every retained day by reading actual original
-artifacts again, and writes a new evidence directory. Application/shared-fixture
-changes, incomplete checkpoints or a different source commit require a new run.
-Old failures remain part of the evidence even if corrected validation later passes.
+No resume/adopt/legacy-engine fallback exists; the direct `project_week_browser.py`
+CLI refuses execution. After interruption, preserve prior responses, canonical
+checkpoints and request/hash bytes. Never combine days from different candidates.
+The printed run directory retains `evidence/candidate.json` (source/runtime/Python/Chrome
+hashes), invocation/environment digests, raw logs, per-launch normal-exit reports,
+`evidence/owned-week.json` and `evidence/job.json`. Acceptance needs the complete
+original week result **and** normal services/worker/Job exit, not Save/screenshots.
 
 The refresh preparation binding uses the validated content hash; its active slot
 separately binds the full stored intent. Initial saved-capture and replacement

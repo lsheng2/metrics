@@ -1,0 +1,101 @@
+{
+  "kind": "scoped-week-harness-and-model-envelope-repair",
+  "base_commit": "094b932f28fb7273cfe9c08df4768ae095c074e5",
+  "scope": "Owned full-week process transport, explicit Chrome binding, coherent isolated Windows profile and synthetic model input extraction.",
+  "full_ra67_accepted": false,
+  "parent_accepted": false,
+  "docs_impact": "operations",
+  "human_docs": "docs/development/reporting-delivery.md",
+  "runtime": {
+    "version": "0.1.1.dev12",
+    "source_commit": "de8c0079958111dc13cc325ed3c0df5a6955bdbe",
+    "promotion": false,
+    "full_aib_qualification": false
+  },
+  "source_sha256": {
+    "scripts/validation/project_week_owned.py": "c044a63968137befdc7d13e7096f5f61d22388ca4ddc2ab971abf2c6ec5dd42c",
+    "scripts/validation/project_week_browser.py": "5acf3cc8612f2271621afc54943230744e8d7e221c999469d0d14e553d87f228",
+    "scripts/validation/project_model_fixture.py": "b6e5cb9ef1c5a3887b70dd493eb42a80ad894397adc8a9af65dd51acdcdcce76",
+    "scripts/tests/test_project_week_owned.py": "b598be9d51c7475e2ea378730e7ae93233d84d03da14f834a1e7a9bb90ec2067",
+    "scripts/tests/test_project_model_input.py": "a3d3c902b57ca9a56fe7e07da3e8cdd847add177c4014c458d9c5659d839f8a0",
+    "docs/development/reporting-delivery.md": "bd4f025d0a02d097f564e6b8115af318dac33c45764227f573a573c42a4f937b"
+  },
+  "ownership": {
+    "process_control": "Retained creator Popen objects, unique StopFiles; restart only after old app exits zero.",
+    "operation_cap_seconds": 300,
+    "failure_cleanup_cap_seconds": 5,
+    "pid_reconstruction_or_taskkill": false,
+    "policy_registry_or_personal_profile_changes": false,
+    "live_provider_or_model_dispatch": false,
+    "business_oracle_or_exact_vector_matcher_weakened": false
+  },
+  "diagnosis": {
+    "chrome": "SHGetFolderPathW failed with 0x80070003 when isolated AppData folders did not exist. Matching USERPROFILE/AppData/Local and Roaming folders resolved it; original full-week Chrome subsequently launched.",
+    "chrome_probe_root": "D:\\AIGC\\m13-1207\\ra67-known-folder-20261207-2037-impl",
+    "minimal_handshake_seconds": 4.733750599989435,
+    "minimal_handshake_is_full_week": false,
+    "model": "extract_task_input searched all JSON recursively, selecting system output-schema properties containing binding/draft instead of the task. Installed dev12 serializes input/context/history into a user message; consume its input explicitly.",
+    "producer": "Admitted dev12 model-request construction; independently checked against installed artifact.",
+    "consumer": "scripts/validation/project_model_fixture.py::extract_task_input",
+    "removed": "Recursive schema/context search and unused permissive JSON substring helpers.",
+    "unchanged": "project_vector_matching.py, registered vectors, product behavior and original business assertions."
+  },
+  "focused_tests": {
+    "command": "D:\\AIGC\\d12-1202\\venv-r2\\Scripts\\python.exe -I -B scripts\\validation\\run_report_authoring_tests.py scripts\\tests\\test_project_model_input.py scripts\\tests\\test_project_week_owned.py -q --tb=short -p no:cacheprovider -o asyncio_default_fixture_loop_scope=function -o faulthandler_timeout=0 --junitxml=D:\\AIGC\\m13-1207\\ra67-model-input\\green.xml",
+    "model_parser_red": {
+      "failed": 4,
+      "passed": 1,
+      "path": "D:\\AIGC\\m13-1207\\ra67-model-input\\red.xml",
+      "sha256": "64bb22a214011974eb76fd939fc810af79cd86e09bdbc6d17d345013fa565cc7"
+    },
+    "green": {
+      "passed": 42,
+      "failed": 0,
+      "pytest_seconds": 4.28,
+      "path": "D:\\AIGC\\m13-1207\\ra67-model-input\\green.xml",
+      "sha256": "e83d28003e2d6bb8c03d8be8b6f56ce932720cbf8b2ee661739a2b2e65d43867"
+    },
+    "limits": "37 supervisor models plus 5 parser cases; not native full-week coverage."
+  },
+  "independent_parser_review": {
+    "path": "D:\\AIGC\\m13-1207\\independent-ra67-model-input-20261207-2104-d7e2\\final-review.json",
+    "sha256": "59ba83288a25f18084c1f4f44342210c0c3c442d7db7993dd743bd66f6d5610d",
+    "result_sha256": "dd7fa50b0ebc4a74b68713b2f1e8edfc4faaac63d3c5eb4ca900bc78f8ebad16",
+    "verdict": "PASS scoped parser delta",
+    "passed": 5,
+    "pytest_seconds": 0.54,
+    "job_seconds": 3.506,
+    "normal_complete_empty": true,
+    "network_attempts": 0,
+    "native_attempts": 0
+  },
+  "preserved_native_failures": [
+    {
+      "review": "D:\\AIGC\\m13-1207\\independent-ra67-owned-20261207-2020-9b2f\\final-review.json",
+      "sha256": "7ba722d1c36c17bdaffe0eaf735066ad02e79a1b0c689b4179611edf8a68731e",
+      "failed_boundary": "Ambient Chrome channel location",
+      "completed_business_days": 0
+    },
+    {
+      "review": "D:\\AIGC\\m13-1207\\independent-ra67-chrome-20261207-2028-6c8d\\final-review.json",
+      "sha256": "bb8f5c491fcb587c56f834f13d5923ea028110de63c212116b150dd5b7b21831",
+      "failed_boundary": "Isolated Windows known-folder resolution before DevTools handshake",
+      "completed_business_days": 0
+    },
+    {
+      "review": "D:\\AIGC\\m13-1207\\independent-ra67-layout-20261207-2051-b04a\\final-review.json",
+      "sha256": "a18d828ec0c19375ac2f59bef29a9e3b56c66251c3a2dcdf2ce6667d41683d61",
+      "failed_boundary": "First summary HTTP400 after Chrome/templates/series succeeded",
+      "completed_business_days": 0,
+      "native_elapsed_seconds": 150.33580729999812,
+      "model_and_app_stopfile_exit_zero": true
+    }
+  ],
+  "failure_cleanup_boundary": "All three failed weeks needed outer emergency cleanup ending complete-empty; none is a normal full-week PASS.",
+  "unverified": [
+    "Full original RA67 five-day plus next-week journey",
+    "Native Wednesday restart, weekly exports and pending-gap branch",
+    "Live and consumer qualifications",
+    "Retained parent requirements and whole-product human acceptance"
+  ]
+}
