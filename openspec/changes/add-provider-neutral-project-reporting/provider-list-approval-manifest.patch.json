@@ -1,0 +1,78 @@
+{
+  "kind": "proposed-append-only-manifest-patch-not-an-execution-ledger",
+  "target": "openspec/changes/add-provider-neutral-project-reporting/feature_list.json",
+  "base_sha256": "ebb192f3143c6cd92bb46416af87115bb300eff3c7e5712885bfda79986bcc70",
+  "requires": "Scoped human Checkpoint1 covering this patch, contract, scenarios and exact test/support bytes; reject a changed base.",
+  "patch": [
+    {
+      "op": "add",
+      "path": "/features/-",
+      "value": {
+        "id": "LISTS-C-1",
+        "behavior": "Approval binds exact workbook bytes, parser policy, raw-row provenance and complete stable identities; volatile resolution observations do not change its hash and ineligible inputs never persist a subset.",
+        "spec": "openspec/changes/add-provider-neutral-project-reporting/specs/project-reporting/spec.md",
+        "scenario": "List approval binds exact source and complete identity projection",
+        "acceptance_tests": [
+          "project_management/tests/test_provider_list_approval_proposal.py::test_projection_preserves_parser_rows_and_excludes_volatile_resolution",
+          "project_management/tests/test_provider_list_approval_proposal.py::test_new_approval_rejects_drift_partial_and_unqualified_inputs"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/features/-",
+      "value": {
+        "id": "LISTS-C-2",
+        "behavior": "Owned exact replay returns the original Stage without workbook/provider IO or revision/audit changes after archive/source loss; conflicting definitions and foreign projects remain refused.",
+        "spec": "openspec/changes/add-provider-neutral-project-reporting/specs/project-reporting/spec.md",
+        "scenario": "Owned list approval replays without current source access",
+        "acceptance_tests": [
+          "project_management/tests/test_provider_list_approval_proposal.py::test_owned_replay_survives_source_loss_and_rejects_conflicts_without_io"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/features/-",
+      "value": {
+        "id": "LISTS-C-3",
+        "behavior": "List, Stage, audit and project revision commit atomically; storage failure, source drift, archive and limits refuse cleanly, and independent connections converge on one immutable winner.",
+        "spec": "openspec/changes/add-provider-neutral-project-reporting/specs/project-reporting/spec.md",
+        "scenario": "Competing list confirmations preserve one atomic approval",
+        "acceptance_tests": [
+          "project_management/tests/test_provider_list_approval_proposal.py::test_audit_failure_final_metadata_drift_and_limits_leave_no_partial_commit",
+          "project_management/tests/test_provider_list_approval_proposal.py::test_independent_connections_converge_without_orphan_or_extra_revision"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/features/-",
+      "value": {
+        "id": "LISTS-C-4",
+        "behavior": "Actor-bound catalog and readers preserve legacy selection bytes and compact descriptors, retain 500 long identities, and distinguish artifact damage from corrupt approval or Stage linkage.",
+        "spec": "openspec/changes/add-provider-neutral-project-reporting/specs/project-reporting/spec.md",
+        "scenario": "Owned frozen population remains readable without trusting damaged artifacts",
+        "acceptance_tests": [
+          "project_management/tests/test_provider_list_approval_proposal.py::test_catalog_preserves_legacy_bytes_and_bounds_large_population",
+          "project_management/tests/test_provider_list_approval_proposal.py::test_blob_damage_and_self_rehashed_projection_tampering_are_distinct"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/features/-",
+      "value": {
+        "id": "LISTS-C-5",
+        "behavior": "Frozen-list source operations refuse before runtime acquisition or business side effects while owned local archive bootstrap, series policy changes and workspace configuration remain available.",
+        "spec": "openspec/changes/add-provider-neutral-project-reporting/specs/project-reporting/spec.md",
+        "scenario": "List approval does not grant capture or AI capability",
+        "acceptance_tests": [
+          "project_management/tests/test_provider_list_approval_proposal.py::test_cli_preflight_precedes_every_runtime_composition_boundary",
+          "project_management/tests/test_provider_list_approval_proposal.py::test_source_operations_refuse_without_business_or_external_effects",
+          "project_management/tests/test_provider_list_approval_proposal.py::test_local_bootstrap_series_and_workspace_remain_available_without_capture"
+        ]
+      }
+    }
+  ]
+}

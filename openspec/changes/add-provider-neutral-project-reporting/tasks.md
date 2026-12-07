@@ -12,13 +12,15 @@ Inactivity2 passed in213.011s,11 inventories unchanged, normal Job exit0/complet
 First observer failure remains failed; only the test-owned ORM thread boundary was corrected.
 Independent delta review PASS: original RA67 synthetic contract/JOIN continuity supported by composed evidence.
 FC3 classification delivered via evidence/fast-convergence-current-frontier.json; not72RA/39parent acceptance.
-Next: prepare the scoped W3.LISTS.C contract/oracle for acceptance-owner review and human Checkpoint1.
-Only proposed test/contract preparation is authorized now; no list persistence/public API implementation.
+Now also: proposed LISTS-C1..5 oracle has10 intended missing-API XFAILs; business assertions have not executed.
+Both external packets remain failed(parser, then fetch); standalone fetch/module gate recovered without repeating pytest.
+Next: obtain scoped human Checkpoint1 for provider-list-approval.md, five scenarios, ten tests and the unapplied patch.
+Only proposal preparation is authorized; no list persistence/public API implementation or real migration.
 Keep frozen SUMMARY manifest/tests unchanged; C-first/D-separate is a coordinator recommendation, not new human approval.
 Blockers: FC4/parent remain open; HSD authority is policy-blocked, external/human gates are not waived.
 Retained body/import/deploy/protection contracts, scheduler disposition and M13/consumer/data gates remain separate.
 Assumptions: admitted dev12/de8c007 only; no promotion, real-data action, L2 or ordinary-serve rerun.
-Files: test_report_daily_readonly_browser.py, tasks.md/scoped receipts and consumer matrix; no product edits.
+Files: provider_list_approval_proposal_support.py, test_provider_list_approval_proposal.py and scoped proposal/docs.
 Authority: this is the sole execution ledger; no parent requirement is removed to manufacture closure.
 
 ## Current Owner Decisions

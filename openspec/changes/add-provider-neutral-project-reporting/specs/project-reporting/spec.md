@@ -354,3 +354,41 @@ Each donor capability migration SHALL identify its fixed source revision, depend
 - **WHEN** a donor capability such as external dependency capture or attachment body collection has no completed implementation
 - **THEN** the migration plan SHALL list it as new implementation work
 - **AND** SHALL NOT count it as transferred or remove its required acceptance scenarios
+
+### Requirement: List approval binds an immutable owned population
+The proposed W3.LISTS.C contract SHALL preserve exact source provenance, complete
+identity projection, owned replay and atomic persistence. This new requirement
+and its proposed oracle await scoped human Checkpoint1; they are not implemented
+or approved by existing SUMMARY acceptance.
+
+#### Scenario: List approval binds exact source and complete identity projection
+- **GIVEN** an owned active project, enabled synthetic profile and supplied workbook
+- **WHEN** inspection, preview and confirmation use the existing parser and identity resolver
+- **THEN** approval SHALL bind exact bytes, parser policy, raw-row provenance and complete ordered identities
+- **AND** volatile observations SHALL NOT change its hash or allow an ineligible subset
+
+#### Scenario: Owned list approval replays without current source access
+- **GIVEN** a committed approval followed by archive, profile removal or source-file loss
+- **WHEN** its owner repeats the exact command or submits a conflicting definition
+- **THEN** exact replay SHALL return the original Stage without file/provider IO or new revision/audit
+- **AND** conflicts and foreign project access SHALL be refused
+
+#### Scenario: Competing list confirmations preserve one atomic approval
+- **GIVEN** isolated ORM state and independent confirming connections
+- **WHEN** approvals compete or storage, metadata, archive or limits invalidate confirmation
+- **THEN** list, Stage, audit and revision SHALL commit atomically or remain unchanged
+- **AND** equal original-command retries SHALL converge on one immutable winner without orphans
+
+#### Scenario: Owned frozen population remains readable without trusting damaged artifacts
+- **GIVEN** existing Jira/HSD rows and a 500-member approved population
+- **WHEN** readers encounter artifact damage, projection tampering, foreign ownership or Stage relinking
+- **THEN** the catalog SHALL preserve exact existing selection bytes and compact descriptors
+- **AND** metadata/population SHALL omit workbook BLOB reads while approval and Stage binding remain verified
+- **AND** artifact failure SHALL be distinguished from corrupt approval
+
+#### Scenario: List approval does not grant capture or AI capability
+- **GIVEN** an approved frozen Stage with optional owned local archive and report configuration
+- **WHEN** CLI, public source-operation services or HTTP actions request unsupported source work
+- **THEN** admission SHALL refuse before runtime acquisition or business/external effects
+- **AND** authorized source-independent bootstrap, series/policy CAS and workspace configuration SHALL remain available
+- **AND** these local operations SHALL NOT be represented as capture or provider qualification

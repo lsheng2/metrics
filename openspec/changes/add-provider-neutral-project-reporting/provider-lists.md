@@ -3,6 +3,11 @@
 Status: draft under coordinator reconciliation; independent packet signoff is still required.
 Canonical task status remains `tasks.md`. No source code is implemented by this document.
 
+The current C-only approval candidate is [provider-list-approval.md](provider-list-approval.md)
+with ten proposed tests and an unapplied manifest patch. It explicitly refines
+this draft's projection, API and operational exposure; neither is CODE_READY.
+A/B implementation is unchanged. D and online HSD qualification remain separate.
+
 ## 1. Boundary
 
 W3.LISTS adds safe spreadsheet fixed-list selection for Project Stages. It owns
@@ -591,22 +596,14 @@ Required additions include:
 
 ## 16. Focused Commands
 
-Use synthetic provider settings; no ambient defaults:
-
-```powershell
-$python = Join-Path (Get-Location) '.venv/Scripts/python.exe'
-& $python -m pytest project_management/tests/test_provider_lists_parser.py project_management/tests/test_provider_lists_archive.py -q --ds=provider_sync.tests.connection_test_settings
-& $python -m pytest project_management/tests/test_provider_lists_service.py project_management/tests/test_provider_list_resolution.py -q --ds=provider_sync.tests.connection_test_settings
-& $python -m pytest project_management/tests/test_provider_lists_repository.py project_management/tests/test_provider_lists_catalog.py -q --ds=provider_sync.tests.connection_test_settings
-& $python -m pytest project_management/tests/test_project_lists_command.py -q --ds=provider_sync.tests.connection_test_settings
-& $python -m pytest provider_sync/tests/test_provider_request_session.py provider_sync/tests/test_capture_reader.py -q --ds=provider_sync.tests.connection_test_settings
-& $python -m pytest provider_sync/tests/test_provider_access_consumers.py provider_sync/tests/test_provider_capture_gateway.py -q --ds=provider_sync.tests.connection_test_settings
-& $python manage.py makemigrations project_management --check --dry-run --settings=provider_sync.tests.connection_test_settings
-& $python manage.py check --settings=provider_sync.tests.connection_test_settings
-& $python scripts/check_file_size_limits.py --include-untracked
-& $python scripts/check_diff_whitespace.py --include-untracked
-openspec validate add-provider-neutral-project-reporting --strict --no-interactive
-```
+Use the selected interpreter and isolated no-dotenv runner documented in
+`docs/development/reporting-delivery.md`, with explicit nonhost selectors.
+The C proposal uses `project_management/tests/test_provider_list_approval_proposal.py`
+with non-strict xfail; its ten expected failures are not implementation acceptance.
+The old `.venv`/plain-pytest examples and provisional C/D filenames are not current
+execution commands. Native Git/browser work still needs its declared owned packet.
+After scoped approval, use strict xfail and the approved actual manifest, plus
+affected-consumer, isolated Django, module, size and whitespace gates.
 
 ## 17. Remaining Concrete Gaps
 

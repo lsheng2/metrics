@@ -1,0 +1,59 @@
+{
+  "kind": "proposed-oracle-checks-not-feature-qualification",
+  "status": "AWAITING_SCOPED_HUMAN_CHECKPOINT1",
+  "test_sha256": "5b7d702a1f97bc406bdf789d532c0b0a1d6e4d100bd389131344ed77bce640ea",
+  "support_sha256": "8275268ea50d390757406379b07bd9ca466ce32251c00661fca2667f9bb80da5",
+  "unchanged_summary_manifest_sha256": "ebb192f3143c6cd92bb46416af87115bb300eff3c7e5712885bfda79986bcc70",
+  "acceptance_owner_mapping": "D:\\AIGC\\w3-lists-C-acceptance-proposed-patch-20261208.json",
+  "acceptance_owner_mapping_sha256": "8d36fefc5af85392f8e8b5d174e19ea9940544e18899ffe06aac8aafe6af180f",
+  "observed_tests": {
+    "cases": 10,
+    "expected_xfails": 10,
+    "errors_failures_xpasses": 0,
+    "cause": "All ten reach the intended missing project_management.app.api.provider_lists import; behavioral assertions are not reached.",
+    "pytest_exit": 0,
+    "junit": "D:\\AIGC\\lists-c-proposal-20261208-0557\\run\\junit.xml",
+    "junit_sha256": "3d5ca7ec3f6e7f6dbda9f18693f17d0ebc82a278f6058f665973475acb14920f",
+    "outcomes_sha256": "9dcf17f7dbf21ec60ead27c7eee4ee46c46001104f17ddfa350f29032b6da5dc",
+    "limits": "Not transaction/concurrency, runtime, browser, provider or implementation acceptance; no compute_done claim for proposed LISTS groups."
+  },
+  "failed_packets_retained": [
+    {
+      "receipt": "D:\\AIGC\\lists-c-proposal-20261208-0545\\run\\receipt.json",
+      "sha256": "1215b8f5fbb165416faf4ee7abda62237d10f826f31fcae2dde9c19283e5ccf7",
+      "cause": "External terminal-heading parser failed after ten intended XFAILs.",
+      "seconds": 11.357,
+      "worker_exit": 1,
+      "cleanup": "emergency complete-empty"
+    },
+    {
+      "receipt": "D:\\AIGC\\lists-c-proposal-20261208-0557\\run\\receipt.json",
+      "sha256": "eb8496d3ae4b2758253dc5f26a9d8e0f7b2d7b62c5c3183d05982d06768386b1",
+      "cause": "Stable testcase reader succeeded; later GitHub fetch timed out with Git exit128.",
+      "seconds": 38.858,
+      "worker_exit": 1,
+      "cleanup": "emergency complete-empty"
+    }
+  ],
+  "separate_gate_recovery": {
+    "fetch": "Coordinator standalone git fetch origin subsequently exited0; no alternate route or proxy/configuration change.",
+    "module_gate": "D:\\AIGC\\lists-c-proposal-module-20261208-0610.json",
+    "checked_files": 1482,
+    "existing_baseline_violations": 62,
+    "new_violations": 0,
+    "other_observed_gates": "Size3, whitespace, strictOpenSpec and isolated Django check passed in the replacement packet before fetch failed.",
+    "interpretation": "Separately completed non-test gate; neither failed packet is relabeled normal. No successful overall native qualification packet is claimed and no unnecessary third pytest run was performed."
+  },
+  "binding": "Test/support and original SUMMARY bytes unchanged; proposed contract/scenarios/patch are preparation only.",
+  "coherence_review": {
+    "reviewer": "Validation Engineer",
+    "agent_id": "8a8b00f2-8e68-47e3-b705-2f3859da95bf",
+    "verdict": "PASS for PROPOSAL_AWAITING_HUMAN only",
+    "scope": "Five scenario headings, ten selectors, exact append-only mapping, contract/receipt/ledger consistency and retained failure boundaries.",
+    "blocking_findings": [],
+    "execution": "Read-only; no tests, gate reruns, product imports or source re-audit.",
+    "not_granted": "CODE_READY, behavioral qualification, overall normal native qualification or new human approval."
+  },
+  "docs_impact": "Current product behavior unchanged. Proposed API/architecture/CLI obligations are in provider-list-approval.md; implementation requires later reader-doc updates.",
+  "spec_status": "Proposed C contract and oracle; actual feature_list unchanged; human approval and implementation remain open."
+}
