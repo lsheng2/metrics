@@ -304,9 +304,9 @@ def test_outer_runner_uses_one_deadline_and_retained_job(monkeypatch, tmp_path):
     monkeypatch.setattr(job, "run_owned_job", run_job)
     run_dir = subject.run(tmp_path / "outside", chrome_executable=executable, chrome_sha256=expected)
     spec, artifacts, deadline = seen[0]
-    assert deadline == 400. and state["now"] == 109.
+    assert deadline == 2800. and state["now"] == 109.
     assert artifacts == run_dir / "evidence"
-    assert spec.argv[-2:] == ("--deadline", "400.0")
+    assert spec.argv[-2:] == ("--deadline", "2800.0")
     assert spec.argv[1:3] == ("-I", "-B")
     assert spec.console_role == "worker"
     assert Path(dict(spec.environment)["TEMP"]).is_relative_to(run_dir)
@@ -314,7 +314,42 @@ def test_outer_runner_uses_one_deadline_and_retained_job(monkeypatch, tmp_path):
     assert dict(spec.environment)["AUTHORING_UI_CHROME_SHA256"] == expected
     assert not {"PROGRAMFILES", "HOMEDRIVE", "HTTP_PROXY"} & dict(spec.environment).keys()
     receipt = json.loads((artifacts / "invocation.json").read_text())
-    assert receipt["operation_seconds"] == 300 and receipt["failure_cleanup_seconds"] == 5
+    assert receipt["operation_seconds"] == 2700 and receipt["failure_cleanup_seconds"] == 5
+
+
+def test_model_lifetime_uses_remaining_journey_budget_not_a_fresh_budget(monkeypatch, tmp_path):
+    subject, original, state = wired(monkeypatch, tmp_path)
+    owner = subject.OwnedWeek(original.run_dir, deadline=2800.)
+    owner.manifest = original.manifest
+    state["now"] = 650.
+    owner.start()
+    argv = state["launches"][0][0]
+    assert argv[argv.index("--lifetime-seconds") + 1] == "2150"
+    invocation = json.loads((owner.model.launch.directory / "invocation.json").read_text())
+    assert invocation["deadline"] == 2800.
+    owner.stop()
+    assert all(process.waits == [15.] for process in state["handles"])
+
+
+@pytest.mark.parametrize("deadline,accepted", [
+    ("2800", True), ("2801", False), ("100", False), ("nan", False), ("inf", False),
+])
+def test_worker_entry_keeps_the_finite_original_journey_deadline(monkeypatch, tmp_path, deadline, accepted):
+    subject, _, _ = wired(monkeypatch, tmp_path)
+    root = subject.ensure_data_root(tmp_path / "outside")
+    run_dir = subject.create_run_dir(root)
+    subject.initialize_run_dir(run_dir, root)
+    seen = []
+    monkeypatch.setattr(subject, "worker", lambda run, limit: seen.append((run, limit)))
+    monkeypatch.setattr(subject.sys, "argv", ["week", "--worker", str(run_dir), "--deadline", deadline])
+    if accepted:
+        assert subject.main() == 0
+        assert seen == [(run_dir, 2800.)]
+    else:
+        with pytest.raises(SystemExit) as failure:
+            subject.main()
+        assert failure.value.code == 2
+        assert not seen
 
 
 @pytest.mark.parametrize("failure", ["week", "cleanup", "source", "none"])

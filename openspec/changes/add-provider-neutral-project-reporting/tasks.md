@@ -7,13 +7,13 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: narrower lock-local reuse passed32 memory and2 quoted-path real-Git cases.
-Independent2-case rerun passed46.67s/49.245s Job, normal complete-empty. Original
-observation collector/calls are restored; quoted observation rejects and unrelated
-quoted sibling retains its old result. The failed candidate remains recorded in
-evidence/fast-convergence-summary-read-reuse.json; no performance claim follows.
-Next: re-plan the harness-only whole-journey ceiling to2700s for NEW runs, with
-one absolute deadline shared by outer Job/worker/synthetic-model lifetime.
+Now: narrower lock-local reuse committed asd99bc51 after independent delta signoff;
+evidence/fast-convergence-summary-read-reuse.json retains the failed candidate.
+Harness-only2700s re-plan has RED3/GREEN43 L0 models and independent43-case
+rerun/4.309s normal Job. No code/safety/oracle blocker; size-gate provenance
+clarified. evidence/fast-convergence-week-budget.json retains setup/gate failures.
+Next: commit, then one fresh full-week run. One absolute deadline is shared by
+outer Job/worker/synthetic-model lifetime; no source edits during execution.
 Keep readiness20s/45s, service stop15s, failure cleanup5s, browser/product call
 deadlines and every existing week assertion unchanged. No arbitrary CLI override.
 No frozen feature-list tests or product behavior changed.

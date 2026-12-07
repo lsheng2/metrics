@@ -1,0 +1,59 @@
+{
+  "kind": "new-full-week-observation-budget",
+  "base_commit": "d99bc514c2a71c266dba296567f8ef0897d920fa",
+  "scope": "Validation harness only; no product deadline or acceptance-oracle change.",
+  "operation_seconds": 2700,
+  "failure_cleanup_seconds": 5,
+  "rationale": "Measured first-prepare229.509s. Plan8 prepare flows at230s,8 editing/export allowances at80s, plus220s setup/weekly/cleanup. Later-day allowances are estimates, not measured latencies.",
+  "unchanged_limits_seconds": {
+    "model_readiness": 20,
+    "app_readiness": 45,
+    "service_stop": 15,
+    "browser_action": 30,
+    "browser_navigation": 120
+  },
+  "deadline_rules": [
+    "One absolute deadline is allocated before candidate preparation; elapsed setup is not refunded.",
+    "Worker receives the same finite deadline; expired, nonfinite and over-ceiling values are refused.",
+    "Synthetic-model lifetime consumes the remaining whole-journey time, not a renewed budget or the retired300s fixture cap.",
+    "No CLI budget override, old-run resume, saved-PID control or altered business deadline."
+  ],
+  "source_sha256": {
+    "scripts/validation/project_week_owned.py": "e894599903679556c401daa7c4a81d805a54b6199d6dd4dcd3937b49ccbaa2c1",
+    "scripts/tests/test_project_week_owned.py": "61e2d3d3fc1d79163bb1061bac5dd3174c45f796bbeb4dab5ea8f1bc444a65ac"
+  },
+  "red": {
+    "path": "D:\\AIGC\\m13-1207\\week-budget-d99bc51-v2\\red.xml",
+    "sha256": "353bb15e0f1a78a000250bf114a976967e29d2991063846a17db91b3f4ab45d0",
+    "failed": 3,
+    "passed": 40,
+    "cause": "Old outer300s, model300s lifetime and worker300s ceiling contradict the new journey budget."
+  },
+  "green": {
+    "path": "D:\\AIGC\\m13-1207\\week-budget-d99bc51-v2\\green.xml",
+    "sha256": "d605c54b485d3b6e76c2a9fab18b7e5a31101b500fa6ce8fc335151cab0b0276",
+    "passed": 43,
+    "pytest_seconds": 2.48,
+    "safety_class": "L0 model tests; no native app/model/browser"
+  },
+  "command": "D:\\AIGC\\d12-1202\\venv-r2\\Scripts\\python.exe -I -B scripts\\validation\\run_report_authoring_tests.py scripts\\tests\\test_project_week_owned.py -q -p no:cacheprovider -o faulthandler_timeout=0 -o asyncio_default_fixture_loop_scope=function --junitxml=<red-or-green-path> --basetemp=<corresponding-unique-temp>",
+  "preserved_setup_failure": "D:\\AIGC\\m13-1207\\week-budget-d99bc51\\red.xml contains43 setup errors: basetemp parent absent. No test bodies/native execution; corrected environment used a fresh root.",
+  "gates": "Initial code/docs size3 passed; final code/docs/ledger/receipt size5, whitespace and strict OpenSpec passed. Fetched-origin module1479/62 baseline/0 new passed. Initial docs size1204 failed; concise replacement restored1200 without changing the cap.",
+  "docs_impact": "operations",
+  "human_docs": ["docs/development/reporting-delivery.md#full-week-qualification"],
+  "independent_review": {
+    "path": "D:\\AIGC\\m13-1207\\independent-week-budget-20261207-2350-c4d8\\final-review.json",
+    "sha256": "8504361b79f2bde1f5484e7eeaf92ff7fdce767e09fdd0853401823635f6ad11",
+    "verdict": "No code, safety or oracle blocker; size3/size5 provenance clarification applied.",
+    "l0_passed": 43,
+    "pytest_seconds": 1.87,
+    "job_seconds": 4.309,
+    "normal_complete_empty": true,
+    "emergency_cleanup": false,
+    "network_or_test_native_process_attempts": 0,
+    "input_unchanged": true
+  },
+  "native_full_week": "not_run",
+  "performance_qualified": false,
+  "parent_accepted": false
+}

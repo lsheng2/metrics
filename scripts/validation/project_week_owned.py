@@ -24,6 +24,9 @@ from scripts.validation.ordinary_serve_harness import validate_exit_reports
 from scripts.validation.project_validation_identity import source_identity
 
 
+WEEK_OPERATION_SECONDS = 2700
+
+
 def remaining(deadline, ceiling):
     seconds = deadline - monotonic()
     if not math.isfinite(seconds) or seconds <= 0:
@@ -63,7 +66,7 @@ class Child:
 
 class OwnedWeek:
     def __init__(self, run_dir, *, deadline):
-        remaining(deadline, 300)
+        remaining(deadline, WEEK_OPERATION_SECONDS)
         self.run_dir, self.deadline = run_dir, deadline
         self.children = []
         self.model = self.app = None
@@ -80,7 +83,7 @@ class OwnedWeek:
         return f"http://127.0.0.1:{self.app.port}"
 
     def launch(self, service, port):
-        remaining(self.deadline, 300)
+        remaining(self.deadline, WEEK_OPERATION_SECONDS)
         model = service == "scripted-model"
         descriptor = create_launch(self.run_dir, service, connection=model)
         child = Child(descriptor, port, descriptor.directory / "stdout.log")
@@ -92,7 +95,7 @@ class OwnedWeek:
                     "--run-dir", str(self.run_dir), "--fixture", str(self.run_dir / "fixture-vector.json"),
                     "--connection-file", str(descriptor.connection_file),
                     "--exit-file", str(descriptor.exit_file), "--launch-id", descriptor.launch_id,
-                    "--lifetime-seconds", str(math.ceil(remaining(self.deadline, 300)))]
+                    "--lifetime-seconds", str(math.ceil(remaining(self.deadline, WEEK_OPERATION_SECONDS)))]
         else:
             env.update(DJANGO_SETTINGS_MODULE="scripts.validation.project_week_settings",
                        METRICS_PROJECT_FULL_STACK_RUN_DIR=str(self.run_dir),
@@ -106,7 +109,7 @@ class OwnedWeek:
             "environment_digest": environment_digest(env), "deadline": self.deadline,
         })
         with child.stdout.open("xb") as stdout, (descriptor.directory / "stderr.log").open("xb") as stderr:
-            remaining(self.deadline, 300)
+            remaining(self.deadline, WEEK_OPERATION_SECONDS)
             child.process = subprocess.Popen(
                 argv, cwd=ROOT, env=env, stdin=subprocess.DEVNULL, stdout=stdout, stderr=stderr,
                 creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0,
@@ -271,9 +274,9 @@ def worker(run_dir, deadline):
         before = read_json(run_dir / "evidence/candidate.json")
         if candidate_identity(*chrome) != before:
             raise ValueError("Candidate changed before worker start")
-        remaining(deadline, 300)
+        remaining(deadline, WEEK_OPERATION_SECONDS)
         owner.manifest = prepare(run_dir)
-        remaining(deadline, 300)
+        remaining(deadline, WEEK_OPERATION_SECONDS)
         owner.start()
         result = run_week(run_dir, lifecycle=owner)
         if result["status"] != "passed":
@@ -288,7 +291,7 @@ def worker(run_dir, deadline):
     try:
         if candidate_identity(*chrome) != before:
             raise ValueError("Candidate changed during full week")
-        remaining(deadline, 300)
+        remaining(deadline, WEEK_OPERATION_SECONDS)
     except BaseException as error:
         failures.append(error)
     write_json(run_dir / "evidence/owned-week.json",
@@ -304,7 +307,7 @@ def run(data_root, *, chrome_executable, chrome_sha256):
     from service_lifecycle_engine import LaunchSpec, StdioSpec
     from scripts.validation.owned_qualification_job import run_owned_job
 
-    deadline = monotonic() + 300
+    deadline = monotonic() + WEEK_OPERATION_SECONDS
     root = ensure_data_root(data_root)
     run_dir = create_run_dir(root)
     initialize_run_dir(run_dir, root)
@@ -316,7 +319,7 @@ def run(data_root, *, chrome_executable, chrome_sha256):
             "--worker", str(run_dir), "--deadline", str(deadline))
     write_json(run_dir / "evidence/invocation.json", {
         "argv": argv, "environment_keys": sorted(env), "environment_digest": environment_digest(env),
-        "operation_deadline": deadline, "operation_seconds": 300, "failure_cleanup_seconds": 5,
+        "operation_deadline": deadline, "operation_seconds": WEEK_OPERATION_SECONDS, "failure_cleanup_seconds": 5,
     })
     spec = LaunchSpec(argv, ROOT, tuple(env.items()), StdioSpec(
         stdout=run_dir / "logs/worker.stdout", stderr=run_dir / "logs/worker.stderr"))
@@ -336,7 +339,7 @@ def main():
     if args.worker:
         if args.chrome_executable is not None or args.chrome_sha256 is not None:
             parser.error("Worker browser binding comes only from the owned launch environment")
-        if args.deadline is None or not 0 < args.deadline - monotonic() <= 300:
+        if args.deadline is None or not 0 < args.deadline - monotonic() <= WEEK_OPERATION_SECONDS:
             parser.error("Worker requires the original finite operation deadline")
         worker(require_owned_run_dir(args.worker), args.deadline)
     else:

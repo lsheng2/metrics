@@ -1009,7 +1009,7 @@ existing `USERPROFILE\AppData\Local`/`Roaming` matching `LOCALAPPDATA`/`APPDATA`
 The retained Job contains prepare/model/ordinary `manage.py serve`/browser/checkpoints.
 Original `Popen`s survive Wednesday restart; unique StopFiles and exit0 precede replacement.
 No saved/discovered-PID authority, port-owner killing or console events.
-One absolute300s budget covers all work; readiness20s(model)/45s(app), stop15s/service.
+New runs share one absolute2700s journey budget across Job/worker/model, including setup (not a latency SLA); readiness20s(model)/45s(app), stop15s/service.
 Outer-Job failure cleanup is5s and remains failure. No internal `--worker` invocation
 or increased call ceilings; replacement uses the same owned endpoint.
 
