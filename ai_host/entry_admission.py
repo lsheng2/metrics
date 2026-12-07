@@ -23,18 +23,18 @@ _admitted_entry: _AdmittedEntry | None = None
 _admission_lock = RLock()
 
 
-def prepare_console_entry(entry_file: Path) -> HostObservationScope:
+def prepare_host_entry(entry_file: Path) -> HostObservationScope:
     """CLI setup after the direct entry has installed exit capture."""
     try:
         observer = admit_current_entry(entry_file)
     except EntryAdmissionError as exc:
-        print(f"Host entry refused: {exc.code}", file=sys.stderr)
-        raise SystemExit(3) from exc
-    from service_lifecycle_engine import ScopeStateError, enable_console_interrupts
-    try:
-        enable_console_interrupts()
-    except (OSError, ScopeStateError) as exc:
-        print("Host entry refused: console_interrupt_restore_failed", file=sys.stderr)
+        cause = exc.__cause__
+        details = ""
+        if getattr(cause, "_host_api", None):
+            details += f" api={cause._host_api}"
+        if getattr(cause, "winerror", None) is not None:
+            details += f" winerror={cause.winerror}"
+        print(f"Host entry refused: {exc.code}{details}", file=sys.stderr)
         raise SystemExit(3) from exc
     return observer
 

@@ -5,9 +5,10 @@ existing WorkloadScope and OwnedRoot instead of creating another process manager
 Deterministic raw-Win32-IO checks and fresh N1-N6, host67 and nonhost64 have passed
 on the exact private `b1b60f7` candidate. All eight original Jobs completed normally
 with complete-empty membership and no emergency cleanup. Incremental independent
-technical signoff has passed. Historical incident disposition and human Checkpoint2
-remain open. No production
-profile, deployment qualification or historical-risk waiver is implied.
+technical signoff has passed for those bytes. H1 attribution remains unknown and
+was accepted by the owner on 2026-12-07; this is not a no-impact finding.
+Other human product acceptance remains open. No current-candidate or deployment
+qualification is implied by the historical receipts.
 
 ## Managed Launcher Boundary
 
@@ -15,62 +16,28 @@ The current local/E2E/full-stack launchers still use the legacy lifecycle engine
 The private owned-control qualification above does not certify that engine's
 PID-based control paths or provide a background owner service.
 
-The [explicit hosted-owner contract](../../openspec/changes/add-provider-neutral-project-reporting/service-owner-lifetime.md)
-has an implemented in-process policy slice: `OwnerNamespace`,
-`RegisteredWorkloadPlan` and `HostedServiceOwner`. It uses registered StopFile
-plans and retained creation capabilities, not PID-based control. The pure
-`ForegroundHostedServiceHost` and `HostedServiceClient` now compose this policy
-with an injected transport; no concrete Windows pipe adapter or owner process is
-provided by this implementation.
+The unused owner/host/client/wire API has been removed from the merge candidate and
+archived at `archive/owner-core-cd2d14f`. It is not a current deployment contract or
+a prerequisite for ordinary startup. Reconsider long-lived/multi-client hosting
+only for a demonstrated requirement, starting with OS-native hosting.
 
-The deployment contract still requires an owner hosted independently of
-short-lived clients; a missing owner must refuse without auto-starting a daemon.
-Native lifetime, transport and consumer migration remain separate gates.
-Grafana is not a StopFile consumer: private-console readiness and normal graceful
-stop need their own qualification. There is no new owner command to run yet.
-The original `b1b60f7` receipts remain valid for that exact candidate, not for the
-updated package root or an unqualified hosted-owner deployment.
+Ordinary Windows `python manage.py serve` uses the existing cached, read-only
+self-Job observer without a bootstrap profile, isolated flags or console preparation.
+Observation starts at Job assignment, not interpreter birth. Native failures refuse
+startup with API/error diagnostics; unknown exit resources remain failures.
+This does not qualify legacy PID-control launchers or authorize their L2 paths.
 
-### Pure Owner Wire Primitives
-
-`OwnerFrameCodec` frames raw bytes with a four-byte big-endian length and a
-65536-byte body limit. Partial reads retain the original absolute transport
-deadline; oversized input is rejected before body reads and premature EOF raises
-`OwnerProtocolError`. The supplied stream enforces deadlines and writes all bytes
-or raises. This primitive does not open a pipe, authenticate peers or start a host.
-`encode_owner_json` and `decode_owner_json` use sorted compact UTF-8 objects with
-unescaped Unicode. Decode rejects duplicate keys at every depth, nonfinite values,
-malformed UTF-8, non-object roots and noncanonical re-encoding. JSON validity alone
-does not authorize a request or establish peer identity.
-`HostedServiceOwner.peek_next_sequence()` returns a non-reserving `OwnerHostOffer`.
-It never waits for an executing policy operation: lock contention yields
-`owner_busy`; a closed policy yields `owner_closed`. Successful observation reads
-only the existing high-water plus one, without accessing plans or the clock.
-
-### Pure Host And Client Core
-
-The foreground core holds its transport's first-instance lease through owner
-cleanup and binding retirement. Owner cleanup failure remains permanent for that
-host object; later calls cannot erase it. If only retirement failed, close retries
-retirement without repeating successful owner cleanup.
-
-The client authenticates domain-separated HMAC hello/reply envelopes, persists
-canonical request bytes through its caller before attempting send, and returns
-transport-unknown after an uncertain send or reply. Replay sends the original bytes,
-sequence and operation deadline; it never retries or renumbers automatically.
-Persistence exceptions propagate unchanged even if disconnect also fails.
-Once authenticated receipt or reply-delivery facts are established, disconnect
-failure cannot replace them. It emits a separate `owner_connection_cleanup_failed`
-warning with the exception type, not secret/request contents, and does not claim
-that the connection was cleaned up successfully.
-
-These APIs require an injected, deadline-aware transport. Its native local-peer,
-SID, ACL, protected-discovery, handle and cleanup guarantees are not supplied by
-the pure core. Synthetic-stream acceptance does not establish native lifetime,
-concurrent host admission, bootstrap/release edge qualification or consumer cutover.
-Current launchers remain unmigrated; there is still no new owner command to run.
+`ControlSession`, `WorkloadScope` and their native support remain available for
+owned test workloads. `owned_control_session` gives native serve regression tests
+their private console. Only those validation entries explicitly restore console
+interrupt handling. Ordinary StopFile startup does not do so.
 
 ## Qualification Environment Boundaries
+
+The packet/profile material below describes historical qualification mechanisms.
+For current convergence, the [validation lane policy](../../.github/ai-governance/validation-lane-policy.md)
+defines L0/L1/L2, released-dev12 evidence, retained-handle/Job control and the finite
+G1 time ceiling. Historical freeze/READY/budget workflows are not current gates.
 
 A Python-only qualification environment is not automatically suitable for a
 PowerShell child. A shell-enabled profile must pin the selector actually used
@@ -106,7 +73,7 @@ new packet input, not permission to retarget an old receipt or bypass the owned
 controller. Pure replay tests prove import inertness only; a separately admitted
 real multiprocessing witness is still required before claiming native behavior.
 
-## Startup Profile Binding
+## Historical Startup Profile Binding
 
 ### Offline Host Diagnostic Inputs
 
@@ -233,19 +200,16 @@ composition checks can qualify the production entry.
 CTRL_C ignore state, without a PID/handle input. Native failure and interruption
 propagate; it never allocates, attaches, detaches or sends a signal. An active
 controller cannot use this host-side function to cancel its required ignore state.
-The direct `manage.py serve` entry calls it after admission and before Django
-import/dispatch. Failure refuses startup with exit3 and the original cause;
-non-serve commands and refused admission do not change console handling.
+Ordinary `manage.py serve` does not call it. Validation entries using a private
+console call it explicitly after observation; failure preserves the original cause
+and refuses that validation entry.
 
-Production and qualification entries share `ai_host.entry_admission.prepare_console_entry`
-after installing exit capture. The nine existing qualification scripts admit their
-own direct-file path before loading the isolated test environment. The shared
-fixture requires that path explicitly; it does not infer identity from arguments
-or substitute its own file. The conformance CLI dispatches Django directly after
-admission rather than nesting `manage.py`. Qualification profiles must bind the
-exact scripts and audited startup closure; production profiles exclude test entries.
-Passing the pure ordering/dispatch guards does not issue either profile or qualify
-the existing native launchers.
+Product entry uses `ai_host.entry_admission.prepare_host_entry`. Qualification
+scripts use `ai_host.tests.qualification_entry.prepare_qualification_entry` after
+installing exit capture. They pass their actual entry path before loading the
+isolated test environment, then restore their own console handling. The conformance
+CLI dispatches Django directly rather than nesting `manage.py`. No product
+bootstrap profile is required, and pure ordering alone is not native evidence.
 
 The signal, stream and disconnect fixtures now share one session-scoped
 `owned_control_session` in the actual pytest actor. Its acquisition receipt records

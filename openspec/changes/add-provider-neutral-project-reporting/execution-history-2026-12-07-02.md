@@ -28,3 +28,14 @@ subprocess fixture classification, four exact historical headers, and explicit
 retirement of all three owner-only manifest calculations.
 The reviewer confirmed closure of those original findings without another package review.
 Current runtime behavior, old evidence and main remain unchanged.
+
+## Completed F1/D2 Implementation Task Text
+
+Completed after the owner approved G1 at 10:27:55 +08:00. Task text is preserved
+verbatim below; runtime qualification and publication are separate.
+
+- [ ] FIX.ENTRY - Turn strict ordinary-entry regressions green, preserving real startup
+  argument consumers, self-Job observation and exit/resource failure semantics.
+- [ ] FIX.SCOPE - Forward-delete approved unused modules, exports, exclusive helpers/tests;
+  mark retired manifests deferred/superseded with the archive tag and exclude their gates.
+  Preserve all historical evidence; update current reader docs and broken spec references.

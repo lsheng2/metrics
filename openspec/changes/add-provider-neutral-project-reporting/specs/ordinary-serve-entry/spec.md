@@ -13,11 +13,18 @@ console or require a console interrupt-control operation.
 - **THEN** the original business arguments reach Django dispatch unchanged without
   requiring console control or qualification bootstrap inspection
 
+#### Scenario: Preserve ordinary command wiring
+- **GIVEN** an invocation from a different working directory
+- **WHEN** manage resolves its project and dispatches its command
+- **THEN** it uses its own canonical project directory and preserves business arguments
+- **AND** non-serve commands do not acquire host observation
+
 ### Requirement: Observation authority comes from current-process handles
 The observer SHALL observe only its current-process Job and reuse original retained
 query authority. An entry path SHALL NOT grant process authority or require
 re-signing after relocation. Coverage SHALL begin at successful Job assignment,
 not at interpreter birth; this is not proof about pre-entry or unrelated processes.
+A different entry identity SHALL NOT rebind an existing application observer cache.
 
 #### Scenario: Observe the current process without signing its source location
 - **GIVEN** an entry in the working tree or a relocated source location

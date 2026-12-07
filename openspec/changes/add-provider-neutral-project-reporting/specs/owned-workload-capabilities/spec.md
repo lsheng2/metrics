@@ -154,11 +154,12 @@ qualification or erase prior failed delivery.
 - **AND** these raw-IO-doubled witnesses do not qualify native delivery, restore
   host CTRL_C handling, issue a bootstrap policy or expand the native budget
 
-### Requirement: Host interrupt restoration stays self-only and follows admission
+### Requirement: Explicit interrupt restoration stays self-only
 The public `enable_console_interrupts()` function SHALL enable the current
 process's console interrupts only, without PID/handle inputs or external control.
-The admitted serve entry SHALL call it before Django import and producer startup.
-Failure SHALL refuse startup, preserving native cause; no fallback is permitted.
+Ordinary product serve SHALL NOT invoke it implicitly. Qualification entries using
+owned private-console fixtures SHALL prepare their console explicitly in validation
+code. Restoration failure SHALL preserve native cause without a fallback.
 
 #### Scenario: Current-process interrupt restoration
 - **GIVEN** a caller restoring its own inherited CTRL_C ignore state
@@ -166,29 +167,26 @@ Failure SHALL refuse startup, preserving native cause; no fallback is permitted.
 - **THEN** only the self ignore state changes, native failure and interruption
   propagate, and no allocation, attachment, detach or signal send occurs
 
-#### Scenario: Admitted host restores interrupts before application startup
-- **GIVEN** direct isolated serve entry and its original business arguments
-- **WHEN** entry admission succeeds
-- **THEN** self interrupt restoration precedes Django import/dispatch without
-  rewriting arguments; failure exits3 with `console_interrupt_restore_failed`
-  and the original cause, before application startup
-- **AND** non-serve commands and refused entry never restore console handling;
-  actual handler-readiness confirmation remains required before external delivery
+#### Scenario: Qualification entry prepares its owned console
+- **GIVEN** a validation entry using an owned private console
+- **WHEN** its read-only self-observation succeeds
+- **THEN** validation-owned interrupt restoration precedes test-environment loading
+- **AND** failure exits 3 with `console_interrupt_restore_failed` and its original
+  cause; ordinary product startup remains independent of that operation
 
-### Requirement: Qualification entries preserve the production admission boundary
+### Requirement: Qualification entries retain explicit safe setup ordering
 Existing qualification scripts SHALL use their actual direct-file identity and
-the same admission/interrupt-restoration sequence before loading test environments.
-They SHALL NOT enter production through nested runpy, skip admission, create a
-new launcher layer or become production-profile entries.
+capture, observation and explicit validation-only interrupt restoration before
+loading test environments. They SHALL NOT pretend to be ordinary product-start
+witnesses or confer authority through bootstrap profiles.
 
 #### Scenario: Existing qualification entry preserves bootstrap order
-- **GIVEN** an existing direct isolated qualification script and its frozen bytes
+- **GIVEN** an existing qualification script in an owned private console
 - **WHEN** its prelude reaches test-environment setup
-- **THEN** exit capture, exact-entry admission and checked self interrupt restoration
+- **THEN** exit capture, current-process observation and checked self interrupt restoration
   have already happened, with the same refusal code/cause and no fallback
 - **AND** the shared fixture receives the explicit direct entry path, not a
-  guessed sys.argv/helper identity; qualified profiles may list these scripts,
-  production profiles must exclude them, and pure ordering is not native admission
+  guessed sys.argv/helper identity; pure ordering is not native qualification
 
 ### Requirement: Ordinary Windows workload creation is noninteractive
 The Windows adapter SHALL keep ordinary workers headless and separate from the

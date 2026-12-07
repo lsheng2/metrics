@@ -7,13 +7,13 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: D1 backup and archive tag verified; the consolidated G1 package has completed
-its read-only review and original finding corrections. No product implementation yet.
+Now: G1 commit `1056548` approved by owner at 2026-12-07 10:27:55.550 +08:00.
+Implementation clock started at 10:28:23 +08:00; hard deadline is 13:28:23 +08:00.
 The 2026-12-07 D1-D6 directive was received at 09:18:53.475 +08:00 and is the current owner decision.
-Next: obtain one approval of the exact G1 commit, including the 10,800-second total
-implementation/verification ceiling, then execute steps 3-4 without repeated subpackage approvals.
-Blockers: G1 implementation approval is pending. No push, main merge or deletion is authorized.
-Product baseline remains `b8a21b2`; preparation alone has not repaired ordinary serve.
+Next: commit the verified F1/D2 implementation and refresh its bundle, then run
+the remaining approved L0/L1 groups and the actual ordinary-entry witness.
+Blockers: No push, main merge or worktree/branch deletion is authorized before G2.
+Entry-boundary guards now pass; real ordinary startup and StopFile proof are still pending.
 
 ## Current Owner Decisions
 
@@ -37,15 +37,11 @@ Product baseline remains `b8a21b2`; preparation alone has not repaired ordinary 
 
 ## G1: One Contract And Execution Package
 
-- [ ] G1.APPROVAL - Present the exact local commit for one owner approval.
+Checkpoint 1: approved 2026-12-07T10:27:55.550+08:00 (`1056548`), owner "approved".
+The 10,800-second ceiling includes implementation, diagnosis, validation and evidence work.
 
 ## Implementation And Verification After G1
 
-- [ ] FIX.ENTRY - Turn strict ordinary-entry regressions green, preserving real startup
-  argument consumers, self-Job observation and exit/resource failure semantics.
-- [ ] FIX.SCOPE - Forward-delete approved unused modules, exports, exclusive helpers/tests;
-  mark retired manifests deferred/superseded with the archive tag and exclude their gates.
-  Preserve all historical evidence; update current reader docs and broken spec references.
 - [ ] FIX.CHECKS - Pass focused tests, module boundaries, size, whitespace and isolated
   Django check in the appropriate lane; then create and verify a new bundle.
 - [ ] VERIFY.L0-L1 - Run the approved current-diff selectors through the repository runner.

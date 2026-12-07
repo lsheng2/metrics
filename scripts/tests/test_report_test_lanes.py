@@ -40,3 +40,13 @@ def test_deselected_other_lane_does_not_block_host_execution():
     result = run_lane(HOST, REPORTING, '-k', 'publication_boundaries')
     assert result.returncode == 0, result.stdout + result.stderr
     assert 'passed' in result.stdout
+
+
+def test_repository_runner_supports_isolated_django_check():
+    result = subprocess.run(
+        [sys.executable, '-I', '-B', 'scripts/validation/run_report_authoring_tests.py',
+         '--django-check'],
+        cwd=ROOT, capture_output=True, text=True, timeout=90,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert 'System check identified no issues' in result.stdout

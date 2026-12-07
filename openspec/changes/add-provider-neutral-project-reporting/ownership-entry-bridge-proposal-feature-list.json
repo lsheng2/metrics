@@ -1,10 +1,13 @@
 {
+  "status": "superseded",
+  "archive_tag": "archive/owner-core-cd2d14f",
+  "current_merge_gate": false,
   "change": "add-provider-neutral-project-reporting",
   "features": [
     {
       "id": "OWN-ENTRY-ATOMIC",
       "behavior": "The library verifies its current entry request against its fixed deployment policy immediately before a single self-Job admission; caller assertions, late entry, drift and reentry never confer coverage.",
-      "spec": "openspec/specs/host-entry-verifier/spec.md",
+      "spec": "openspec/changes/add-provider-neutral-project-reporting/specs/host-entry-verifier/spec.md",
       "scenario": "Verify and admit the current entry in one public operation",
       "acceptance_tests": [
         "service_lifecycle_engine/tests/test_host_entry_factory_proposal.py::test_policy_location_is_bound_to_library_deployment_not_request_or_cwd",

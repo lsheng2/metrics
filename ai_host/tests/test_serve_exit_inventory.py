@@ -183,10 +183,10 @@ from types import ModuleType
 sys.path.insert(0, sys.argv[1])
 # This is a fresh-process ordering witness, not a bootstrap admission witness.
 admission = ModuleType('ai_host.entry_admission')
-def prepare_console_entry(entry):
+def prepare_host_entry(entry):
     from ai_host.exit_inventory import get_exit_capture
     assert get_exit_capture() is not None
-admission.prepare_console_entry = prepare_console_entry
+admission.prepare_host_entry = prepare_host_entry
 sys.modules['ai_host.entry_admission'] = admission
 class StopBeforeDjango:
     def find_spec(self, fullname, *args):

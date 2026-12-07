@@ -22,6 +22,8 @@
       "reason": "Changed serve, observer, producer, runtime-port and fixture contracts; raw process/kernel effects are modeled.",
       "selectors": [
         "ai_host/tests/test_ordinary_serve_entry_proposal.py",
+        "ai_host/tests/test_windows_entry_admission_contract.py",
+        "ai_host/tests/test_entry_admission_edges.py",
         "ai_host/tests/test_exit_cleanup_resource_gates.py",
         "ai_host/tests/test_host_observation_cleanup_proposal.py",
         "ai_host/tests/test_producer_fence_proposal.py",
@@ -180,6 +182,8 @@
         "service_lifecycle_engine/tests/test_job_member_decode_proposal.py",
         "service_lifecycle_engine/tests/test_job_query_adapter.py",
         "service_lifecycle_engine/tests/test_host_observer_adapter.py",
+        "service_lifecycle_engine/tests/test_host_entry_factory_proposal.py",
+        "service_lifecycle_engine/tests/test_host_entry_policy.py",
         "service_lifecycle_engine/tests/test_noninteractive_creation.py",
         "service_lifecycle_engine/tests/test_nested_native_fixture.py",
         "service_lifecycle_engine/tests/test_native_member_classification.py"
@@ -194,6 +198,7 @@
       "reason": "Retained validation/runner/ownership helpers; process boundaries are mocked. Module-boundary subprocess cases are deselected into their L1 group.",
       "selectors": [
         "scripts/tests/test_validation_fixture_source_isolation.py",
+        "scripts/tests/test_ordinary_serve_harness.py",
         "scripts/tests/test_pytest_report_reconciliation.py::test_output_identity_rejects_ambiguous_or_mismatched_equals_arguments",
         "scripts/tests/test_frozen_source_inputs.py",
         "scripts/tests/test_lifecycle_simulation_support.py",
@@ -303,7 +308,7 @@
       "fixture_lane": "host",
       "interpreter_lane": "released-dev12",
       "reason": "New repository F1 harness controls only its retained own Jobs and ordinary serve child; no PID lookup or console event.",
-      "exists_yet": false
+      "exists_yet": true
     },
     {
       "selector": "scripts/tests/test_ordinary_serve_harness.py",
@@ -311,7 +316,7 @@
       "fixture_lane": "nonhost",
       "interpreter_lane": "released-dev12",
       "reason": "New harness environment, ownership, timeout and receipt unit guards will use synthetic boundaries.",
-      "exists_yet": false
+      "exists_yet": true
     }
   ],
   "non_python_checks": [

@@ -1,4 +1,7 @@
 {
+  "status": "deferred",
+  "archive_tag": "archive/owner-core-cd2d14f",
+  "current_merge_gate": false,
   "change": "add-provider-neutral-project-reporting",
   "features": [
     {

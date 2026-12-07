@@ -10,8 +10,8 @@ def main(*, entry_file: Path, configure=None, prepare=None, diagnose_errors=True
     sys.path.insert(0, str(root))
     from ai_host.exit_inventory import install_exit_capture
     install_exit_capture()
-    from ai_host.entry_admission import prepare_console_entry
-    prepare_console_entry(entry_file)
+    from ai_host.tests.qualification_entry import prepare_qualification_entry
+    prepare_qualification_entry(entry_file)
     scope = runpy.run_path(str(root / 'scripts/validation/run_report_authoring_tests.py'))
     original_settings = scope['test_settings']
     regular_getaddrinfo = scope['guarded_getaddrinfo']

@@ -1,0 +1,34 @@
+{
+  "kind": "step-3-implementation-receipt",
+  "approved_G1": "10565489c8aab94e3c78762c9677a8e182d9af01",
+  "approval_received_at": "2026-12-07T10:27:55.550+08:00",
+  "implementation_started_at": "2026-12-07T10:28:23+08:00",
+  "hard_deadline": "2026-12-07T13:28:23+08:00",
+  "runtime_lane": "released-dev12: Python 3.13.7, ai-base-runtime 0.1.1.dev12",
+  "implementation": {
+    "ordinary_entry": "No profile/bootstrap/isolated flag or product console operation. One-shot read-only self-Job observation remains; native failure exposes API and Win32 error.",
+    "removed": "Nine owner/host/client/wire modules, three bootstrap collector modules, their exclusive tests/helpers and obsolete active spec deltas.",
+    "retained": "ControlSession, WorkloadScope/OwnedRoot, host observer/Job, shared native primitives and validation-owned console preparation.",
+    "historical_manifests": "Six entry and three owner manifests are deferred/superseded and excluded from current merge calculations, bound to archive/owner-core-cd2d14f.",
+    "old_evidence_modified": false,
+    "ordinary_argv_consumers": "README, services.json, Workbench and project_ui_fixture already use ordinary serve; no argv change required."
+  },
+  "focused_evidence": {
+    "directory": "C:\\Users\\lsheng2\\.copilot\\session-state\\1c8c37dc-01d0-4f79-831d-f73c0cacafa8\\files",
+    "host_L0": {"junit": "f1-host-l0-v1.xml", "passed": 226, "failed": 0, "deselected_L1": 2},
+    "retained_primitives_L0": {"junit": "f1-primitives-v1.xml", "passed": 196, "failed": 0},
+    "validation_focused": {"junit": "f1-validation-focused-v1.xml", "passed": 14, "failed": 0, "L0": 8, "L1": 6},
+    "additional_self_job_guards": {"passed": 2, "failed": 0, "safety": "L0", "note": "Synthetic kernel; no native self-Job assignment"},
+    "ordinary_manifest": "6/6 from host L0 evidence; not runtime qualification",
+    "isolated_django_check": "Repository runner --django-check: no issues",
+    "red_green": "G1 ordinary proposal had 6 strict expected failures; all six now pass. Harness module had 8 missing-module failures before implementation. Repository Django-check entry failed with unrecognized option before implementation."
+  },
+  "native_witness": {
+    "repository_harness": "scripts/validation/ordinary_serve_harness.py",
+    "repository_supervisor": "scripts/validation/ordinary_serve_witness.py",
+    "pytest_node": "ai_host/tests/test_ordinary_serve_native.py::test_ordinary_serve_stops_cleanly",
+    "executed": false,
+    "authority": "L1 after candidate export; only held Jobs for cleanup, no console event or PID lookup."
+  },
+  "remaining": "Step 4 current-candidate L0/L1 groups, real F1 witness, final candidate review, credential scan and G2. No push, merge or worktree removal."
+}

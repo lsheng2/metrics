@@ -70,7 +70,6 @@ def wire_manage(monkeypatch, harness, arguments):
     return runpy.run_path(str(ENTRY), run_name="ordinary_entry_proposal")["main"]
 
 
-@pytest.mark.xfail(reason="ORDINARY-SERVE-1 pending amended CP1", strict=True)
 def test_manage_dispatches_without_profile_or_console_control(monkeypatch, ordinary_entry, tmp_path):
     arguments = [str(ENTRY), "serve", "--port", "0",
                  "--stop-file", str(tmp_path / "stop"), "--drain-timeout-seconds", "47"]
@@ -80,7 +79,6 @@ def test_manage_dispatches_without_profile_or_console_control(monkeypatch, ordin
     assert ordinary_entry.kernel.events.count(("assign", 100, -1)) == 1
 
 
-@pytest.mark.xfail(reason="ORDINARY-SERVE-2 pending amended CP1", strict=True)
 @pytest.mark.parametrize("relocated", [False, True], ids=["working-tree", "relocated"])
 def test_observer_needs_no_path_bound_profile_and_is_reused(
         monkeypatch, ordinary_entry, tmp_path, relocated):
@@ -97,7 +95,6 @@ def test_observer_needs_no_path_bound_profile_and_is_reused(
     assert ("close", 100) in ordinary_entry.kernel.events
 
 
-@pytest.mark.xfail(reason="ORDINARY-SERVE-3 pending amended CP1", strict=True)
 def test_observation_failure_still_refuses_before_django_dispatch(monkeypatch, ordinary_entry):
     original = PermissionError("Synthetic self-observation admission denied")
     ordinary_entry.kernel.fault = original
@@ -112,7 +109,6 @@ def test_observation_failure_still_refuses_before_django_dispatch(monkeypatch, o
     assert ("close", 100) in ordinary_entry.kernel.events
 
 
-@pytest.mark.xfail(reason="ORDINARY-SERVE-5 pending amended CP1", strict=True)
 def test_observation_refusal_reports_api_and_win32_error(monkeypatch, ordinary_entry, capsys):
     fault = PermissionError("Synthetic native assignment denial")
     fault.winerror = 5
@@ -127,7 +123,6 @@ def test_observation_refusal_reports_api_and_win32_error(monkeypatch, ordinary_e
     assert "dispatch" not in ordinary_entry.events
 
 
-@pytest.mark.xfail(reason="ORDINARY-SERVE-6 pending amended CP1", strict=True)
 def test_non_windows_entry_refuses_explicitly_before_acquisition(
         monkeypatch, ordinary_entry, capsys):
     verifier = import_module("service_lifecycle_engine._host_entry")

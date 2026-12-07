@@ -1,7 +1,9 @@
 # Ordinary Serve Recovery: Proposed Contract Amendment
 
 Status: revised under owner D1-D6 received on 2026-12-07 at 09:18:53.475 +08:00.
-G1 implementation approval remains pending. This document changes no runtime behavior.
+G1 commit `1056548` was approved at 2026-12-07 10:27:55.550 +08:00.
+The ordinary entry and D2 forward removals are implemented; runtime evidence is
+reported separately and is still required before G2.
 Execution authority remains `tasks.md`. This is not a second task ledger.
 Docs impact after approval: product startup, shutdown, validation and merge guidance.
 
