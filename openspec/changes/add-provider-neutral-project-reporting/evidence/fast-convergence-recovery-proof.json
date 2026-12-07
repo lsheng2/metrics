@@ -1,0 +1,40 @@
+{
+  "kind": "focused-authoring-service-recovery-proof",
+  "source_head": "85b81d5c20c7157fd971e71a9bf3be16683ecca5",
+  "runtime_lane": "released-dev12 / CPython3.13.7",
+  "root": "D:\\AIGC\\scrum_dashboard\\.tmp\\fast-convergence-20261207-1739\\authoring-recovery",
+  "result": {
+    "returncode": 0,
+    "elapsed_seconds": 7.902400499995565,
+    "inputs_stable": true,
+    "cases": 7,
+    "failure": 0,
+    "error": 0,
+    "skipped": 0,
+    "root_reaped": true,
+    "timeout_original_handle_cleanup": false
+  },
+  "artifacts": {
+    "inputs.json": "0192351e07dc7659d1f4acda32c475433617715e028a0fc3756e8d5ad7dc4c29",
+    "result.json": "539735979035c0de45df9dc2ac7fc7cfea55eb28f59ea3ff7bc889f640304a35",
+    "junit.xml": "ba7edae2c84acec039a680cf852987c5128bcb7eb65770328e8ca33c829a0503",
+    "stdout.txt": "49fbbec02143b5222bfe0783a095b38545702bb64c745b592b002aa3e7b907cb",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "established": [
+    "Replay keeps one submit and does not apply the candidate to saved content",
+    "Unknown submit lookup uses exactly original request/key",
+    "Stale draft refuses before task-run calls",
+    "Canceled candidate cannot be applied or saved",
+    "Manual save remains available when authoring profile cannot load",
+    "Absent lookup does not release unknown canceled exposure",
+    "Cancellation is observed until remote exposure settles"
+  ],
+  "not_claimed": [
+    "Real runtime/provider cancellation or admission",
+    "Original-deadline polling after observation-budget exhaustion",
+    "Mounted editor Apply/Save and full RA32/39",
+    "Actual Git publication or cross-day joined workflow",
+    "Whole AIB or parent closure"
+  ]
+}

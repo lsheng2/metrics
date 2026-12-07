@@ -1,0 +1,42 @@
+{
+  "kind": "focused-current-released-lane-proof",
+  "source_head": "85b81d5c20c7157fd971e71a9bf3be16683ecca5",
+  "runtime_lane": "released-dev12 / CPython3.13.7",
+  "root": "D:\\AIGC\\scrum_dashboard\\.tmp\\fast-convergence-20261207-1739\\history-pure",
+  "result": {
+    "returncode": 0,
+    "elapsed_seconds": 3.359750899981009,
+    "inputs_stable": true,
+    "cases": 3,
+    "failure": 0,
+    "error": 0,
+    "skipped": 0,
+    "root_reaped": true,
+    "timeout_original_handle_cleanup": false
+  },
+  "artifacts": {
+    "inputs.json": "73f25ac84c63f06d4fa247d850a5b35361cbfe938847b3367a201c4ec321a358",
+    "result.json": "bf6eb933291f4a3be685275472957d98c5a8cec07ea870a3200d26d9f7e786f1",
+    "junit.xml": "df6444c10053078be8cf91b6d930444d318b842f2f4aad32bd2cd0d02f2a914f",
+    "stdout.txt": "d00f156890ddcff905ab5e066c472168c16a9c3eb663823c900a4997e4df53a9",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "boundaries": {
+    "calendar": "Explicit date-map resolution/year identity and unmapped-date rejection only; not full RA56/57",
+    "row_order": "Existing positions, new-item append and returning-item identity only; not full reorder/UI RA50",
+    "continuity": "Unchanged source reuses prior note without duplication and changed source adds a note; not manual-editor preservation or full RA43/51"
+  },
+  "not_claimed": [
+    "full RA acceptance",
+    "storage/Git publication",
+    "mounted browser",
+    "live provider/model",
+    "whole parent closure"
+  ],
+  "coordinator_static_delta_check": {
+    "original_test_bodies_unchanged": 11,
+    "new_guard": 1,
+    "platform_experiment_absent": true,
+    "independent_review": false
+  }
+}

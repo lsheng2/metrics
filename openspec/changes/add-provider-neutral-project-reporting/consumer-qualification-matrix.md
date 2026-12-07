@@ -1,0 +1,88 @@
+# 消费者与资格边界
+
+核对日期：2026-12-07。源码基线：Dashboard `85b81d5`、AIB `6738dc8`。
+这是当前消费事实与证据边界，不是第二份执行计划；状态只由 [tasks](tasks.md) 管理。
+静态绑定与安装文件检查见 [核对记录](evidence/fast-convergence-inventory.json)。
+
+## 消费矩阵
+
+| 消费路径 | 执行引擎与身份 | 已建立的边界 | 尚未建立的资格 |
+| --- | --- | --- | --- |
+| Dashboard 产品 | `ai_host` 消费 embedded `ai-base-runtime`；manifest 固定 dev12 / `de8c007` | 所列174个安装文件匹配；G1和人工 ordinary serve 各有独立限定证据；`fullAibQualification=false` | 整体真实工作流、长期运行容量和多 App 资格；不消费 HEAD 的 M13 |
+| AIB runtime 源码 | HEAD仍声明 dev12，但 domain schema为v5，包含永久 task key及compaction | 可以静态确认实现变化；私有候选历史证据仍只属于其原资格范围 | 新不可变发布身份、目标消费者接入及迁移资格；不得覆盖已发布dev12 |
+| Sample AppPackage | `apps/sample_agent` 声明 runtime dev5 | 有独立 AppPackage 源码和声明 | 本轮未确认实际安装版本、当前制品或端到端资格 |
+| RCA AppPackage | `apps/report_creator` 声明 runtime dev5 | 同上；不等于同名旧profile | 同上；不能继承Dashboard证明 |
+| Sample/RCA 旧profile | `app-service` / `template_runtime` 自有backend registry | 配置和宿主接线存在；与AppPackage是不同消费链 | 本轮未资格化；不能由同名AppPackage依赖推导实际runtime版本 |
+| SoC 旧profile | `app-service` 挂接SoC routes和四阶段pipeline | 不是只有配置；所查extraction/verification仍明确为Phase 2 stub | 空collateral输入、启发式提取及confidence阈值不证明真实LLM/RAG或独立事实验证 |
+| Dashboard Query 旧profile | `template_runtime`宿主、application SDK/UI入口 | 有测试入口；fake transport只能证明其局部协议/UI行为 | 不等于Dashboard embedded消费，不证明当前runtime任务持久化、恢复或真实模型链 |
+
+`services/app-service/pyproject.toml`没有声明`ai-base-runtime`依赖；
+`app/main.py`接线`AgentRuntimeService`，其使用自己的`AgentBackendRegistry`。
+因此不能把四个profile都列为新runtime的已验证消费者。
+“未确认安装/资格”不是“没有实现”；声明依赖也不是实际部署证据。
+
+## 本轮候选原则
+
+当前Dashboard证明继续使用已准入的dev12/de8c007，不自动升级共享环境。
+资格身份必须同时包含版本、源码SHA、wheel/文件哈希、消费契约与环境。
+版本字符串相同不构成制品等价；追HEAD不是验收指标。
+
+M13永久key/compaction仍是长期运行能力的独立开放项，不因本轮优先收敛而删除。
+需要该能力的发布必须选择独立不可变候选，完成消费者检查，并单列真实state迁移。
+现有私有候选通过过的限定检查，不自动授权推广或实际数据迁移。
+
+SoC的`verified`来自输入confidence阈值，不是独立来源核验。
+在实现独立验证前，只能作为启发式结果解释，不能计入已验证事实或原生AI能力。
+这里不评价AIB之外的SoC仓库，也不推断其他SoC路径都没有实现。
+
+中立后端的演进方向是统一Task/Attempt、事件、产物、权限、审计和恢复契约，
+不是强制统一Web宿主、进程或所有领域pipeline。本轮不新建远程服务或多租户架构，
+也不以公共exports缩面代替消费契约验证。
+
+## 剩余L2的处置
+
+以下全部为当前Windows路径的`NOT_RUN_L2`，不是通过、豁免或删除。
+对应测试文件哈希由`postaccept-lifecycle-selection.json`绑定。
+外层owned Job不能洗白内部PID控制；普通serve的限定验收不包含这些路径。
+
+| 文件（均在`scripts/tests/`） | 函数 | 类别与处置 |
+| --- | --- | --- |
+| `test_service_lifecycle_platform_ops.py` | `test_waitProcessExitShouldReapKilledChildAfterCallerDropsHandle` | test cleanup；原Popen仍在强引用registry，但当前调用PID kill；不重启已回退实验 |
+| 同上 | `test_startProcessShouldLeaveChildRunningWhenLauncherExits` | test cleanup；launcher退出后的child需独立安全控制设计；保留未验证 |
+| `test_service_lifecycle_engine.py` | `test_shouldPersistPreparedThenAbortedWhenDirectStartFails` | engine失败路径；保留隔离资格缺口 |
+| `test_service_lifecycle_process.py` | `test_start_and_stop_service_writes_termination_ledger` | launcher/stop行为；不能只改测试cleanup就称L1 |
+| 同上 | `test_stop_all_recovers_from_pid_file_when_state_is_missing` | 持久PID恢复；不是retained-handle控制 |
+| 同上 | `test_start_service_writes_launch_authority_with_identity_probe` | launcher身份/清理；隔离资格缺口 |
+| 同上 | `test_start_service_emits_aborted_event_when_process_exits_before_readiness` | launcher异常路径；隔离资格缺口 |
+| 同上 | `test_prepare_startup_force_stops_unowned_ports_when_requested` | 显式operator force；`e2e_provider_parity.py`有调用点，不按无消费者删除 |
+| `test_service_lifecycle_exit_status.py` | `test_native_service_exit_is_preserved_in_result_and_termination_record` | native退出/账本；两个参数case仍只计一个函数 |
+
+9个函数分为2个cleanup、6个engine/launcher/stop/error/recovery、1个operator force。
+只在所选发布真的依赖这些行为时安排隔离资格；不以全部清零阻塞ordinary slice。
+H4保持历史剩余风险的接受处置，不标根因技术PASS，不重现旧stall。
+
+## 独立审查边界
+
+外部review覆盖`f252308`及当时变化中的工作树，不自动覆盖`c9cbdcc`。
+本轮请求了一次限定增量审查，但agent端点返回模型不可用，未产生审查结果。
+该项保留为`INDEPENDENT_REVIEW_PENDING`；协调者静态检查不能替代独立签合。
+普通serve的既有人工确认不因此失效，也不扩展到整个父级或AIB。
+
+## 当前有界补证
+
+RA01-RA72已经逐项保留在[要求索引](evidence/authoring-current-coverage.json)；
+[当前测试族索引](evidence/authoring-current-families.json)绑定源码与既有G1结果。
+67项合成要求仍需按断言和依赖核对，RA38/40是外部资格，RA70-72是延期调度。
+测试文件存在、同族用例通过或历史总数，都不等于一个完整RA通过。
+原设计文档中的旧SDK命令不是当前执行入口；以当前validation guide和tasks为准。
+
+本轮只对已检查的L0进程安全路径补了三个独立证明组：
+
+| 证据 | 确切范围 | 不覆盖 |
+| --- | --- | --- |
+| [history3](evidence/fast-convergence-history-proof.json) | 日历映射/缺日期拒绝、稳定行位置、无变化不重复note | 完整跨日人工编辑、Git基线和跨周 |
+| [contract10](evidence/fast-convergence-authoring-proof.json) | authoring独立profile、target/source绑定、伪证据/危险链接拒绝、缺证据不填内容 | 任意模型文本的事实真实性、实际runtime派发 |
+| [recovery7](evidence/fast-convergence-recovery-proof.json) | 原key恢复、不重复submit、未知取消不释放、人工save不依赖AI就绪 | 真实provider取消、观察预算耗尽后的时间语义、mounted Apply/Save |
+
+三个组使用released-dev12/CPython3.13.7、仓库no-dotenv runner和精确选择，
+各有90秒上限，均正常返回，无超时cleanup。没有将它们计为native或真实模型证据。

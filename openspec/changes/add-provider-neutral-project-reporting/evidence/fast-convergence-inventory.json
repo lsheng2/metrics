@@ -1,0 +1,130 @@
+{
+  "kind": "static-consumer-and-lifecycle-inventory",
+  "date": "2026-12-07",
+  "dashboard_head": "85b81d5c20c7157fd971e71a9bf3be16683ecca5",
+  "aib_head": "6738dc8f6c9362f9f610d75fb0f6f3d122fdff9f",
+  "authority": "../tasks.md; this file records facts, not execution state",
+  "dashboard_artifact": {
+    "manifest_sha256": "c9192fa0c7ca19848570309d9d464799c804224e4999a5b6d3994ed8d6c5c74a",
+    "sourceCommit": "de8c0079958111dc13cc325ed3c0df5a6955bdbe",
+    "fullAibQualification": false,
+    "listed_installed_files_checked": 174,
+    "mismatches": [],
+    "limit": "Listed files only; not a new whole-installation or product qualification"
+  },
+  "aib_source_sha256": {
+    "packages/runtime/pyproject.toml": "db4a7f78945f74d4264c34e03b04e9df1ed7a932daa33c84a66c75f27b63a419",
+    "packages/runtime/src/ai_base_runtime/_internal/domain_store.py": "bb7fa6ccaa9a871fd534cfc041343358778aa0f61c17581e5d311d175db4fee0",
+    "packages/runtime/src/ai_base_runtime/_internal/admission/retention.py": "38078c9e9b88db51de307462312e387b3cab5792a912379d4eec599b0063f26e",
+    "apps/sample_agent/pyproject.toml": "68bdfee5a6011bcc4114cfd4dc68e981e41c930507ffea218ccac22db5a5fef7",
+    "apps/report_creator/pyproject.toml": "9954f23d862b241e48689777959c6af675590956f95f92c5dfeee7c00e475768",
+    "apps/sample_agent/src/ai_base_sample_agent/app.py": "7172e90e9a72930ea84377350e192755b042c83ea81ddf796bb09127335309f4",
+    "apps/report_creator/src/ai_base_report_creator/app.py": "967ddc296a24216156bed0d58d4543369b687f8b227efaa20dc047323088c08a",
+    "services/app-service/pyproject.toml": "ff7c66ec481e81a784ceea064bd5c3653b4650add68e7b1aaf61c8d29c8db694",
+    "config/app-profiles.json": "48f4ad36d6a185b94132772ad431493937a66072065a946c4b52ab9a8ff646ef",
+    "services/app-service/app/main.py": "35516bdbe66ca1ec68d2f24c9838a4ce6bdf88dac7310e45683daa5ff1eb2cce",
+    "services/app-service/template_runtime/services/agent_runtime.py": "dc0595f2565f7c0723fb8307eaa7e4a940d012ca9387de6bb63a49cac3a7b239",
+    "services/app-service/template_runtime/services/agent_backends.py": "627ceacf8df91ef2c6013cd5d5edc60a143b58451f26763642930774a05f555c",
+    "services/app-service/app/services/soc/pipeline/orchestrator.py": "bf25d1d92f07b2ff3d66c832872db8aef7f0c7f0ac67b7ead353c25839cf2ed9",
+    "services/app-service/app/services/soc/pipeline/extraction_agent.py": "12a8c0fe34bfe0ccd787bf92425d7910c14f5839397d79a9dd753b4479f12068",
+    "services/app-service/app/services/soc/pipeline/verification_agent.py": "921e37666c79c41e564de59379ac18231184833294bb966f2abd4106035300d6",
+    "apps/desktop/e2e/dashboard-query-agent-route.spec.ts": "60c6ae96072c454a80fb70149502f55f88c6b82640fdd50a61e242dbb3c33c40"
+  },
+  "declared_packages_not_installed_identity": {
+    "packages/runtime/pyproject.toml": {
+      "name": "ai-base-runtime",
+      "version": "0.1.1.dev12",
+      "dependencies": [
+        "pydantic-ai-slim[openai]>=2.68.0,<3",
+        "pydantic>=2.14.3,<3",
+        "openai>=3.46,<4",
+        "httpx>=0.28,<1",
+        "fastapi>=0.162.2,<1",
+        "starlette>=1.10.0,<2",
+        "anyio>=4.16,<5",
+        "jsonschema>=4.26,<5",
+        "portalocker>=4.4,<5",
+        "opentelemetry-api>=1.45,<2"
+      ]
+    },
+    "apps/sample_agent/pyproject.toml": {
+      "name": "ai-base-sample-agent",
+      "version": "0.1.1.dev1",
+      "dependencies": [
+        "ai-base-runtime==0.1.1.dev5"
+      ]
+    },
+    "apps/report_creator/pyproject.toml": {
+      "name": "ai-base-report-creator",
+      "version": "0.1.1.dev1",
+      "dependencies": [
+        "ai-base-runtime==0.1.1.dev5"
+      ]
+    },
+    "services/app-service/pyproject.toml": {
+      "name": "report-creator-agent-app-service",
+      "version": "0.1.0",
+      "dependencies": [
+        "openpyxl>=3.1,<4",
+        "fastapi>=0.162.2,<1",
+        "github-copilot-sdk==1.0.29",
+        "httpx>=0.28,<1",
+        "jsonschema>=4.23,<5",
+        "logfire[fastapi,httpx]>=5.5,<6",
+        "markdown>=3.11.3,<4",
+        "nh3>=0.3.7,<1",
+        "openai>=3.46,<4",
+        "opentelemetry-api>=1.45.2,<2",
+        "portalocker>=4.4.2,<5",
+        "pydantic-ai>=2.66,<3",
+        "pydantic>=2.14.3,<3",
+        "pydantic-settings>=2.16.2,<3",
+        "pypdf>=7,<8",
+        "Pillow>=13,<14",
+        "python-docx>=1.2,<2",
+        "python-dotenv>=1.2.4,<2",
+        "python-multipart>=0.0.33,<1",
+        "sse-starlette>=3.7,<4",
+        "uvicorn[standard]>=0.54,<1"
+      ]
+    }
+  },
+  "lifecycle": {
+    "selection_sha256": "2ad9f5f0cdae67d08e4c9ca762edd9f7dcb7ff75069b74279a26c2c42d109066",
+    "function_counts": {
+      "L0": 111,
+      "L1": 6,
+      "L2": 9
+    },
+    "remaining_native_status": "NOT_RUN_L2",
+    "remaining_selectors": [
+      "scripts/tests/test_service_lifecycle_platform_ops.py::test_waitProcessExitShouldReapKilledChildAfterCallerDropsHandle",
+      "scripts/tests/test_service_lifecycle_platform_ops.py::test_startProcessShouldLeaveChildRunningWhenLauncherExits",
+      "scripts/tests/test_service_lifecycle_engine.py::test_shouldPersistPreparedThenAbortedWhenDirectStartFails",
+      "scripts/tests/test_service_lifecycle_process.py::test_start_and_stop_service_writes_termination_ledger",
+      "scripts/tests/test_service_lifecycle_process.py::test_stop_all_recovers_from_pid_file_when_state_is_missing",
+      "scripts/tests/test_service_lifecycle_process.py::test_start_service_writes_launch_authority_with_identity_probe",
+      "scripts/tests/test_service_lifecycle_process.py::test_start_service_emits_aborted_event_when_process_exits_before_readiness",
+      "scripts/tests/test_service_lifecycle_process.py::test_prepare_startup_force_stops_unowned_ports_when_requested",
+      "scripts/tests/test_service_lifecycle_exit_status.py::test_native_service_exit_is_preserved_in_result_and_termination_record"
+    ],
+    "carried_native_green": {
+      "cases": 7,
+      "inputs_match_current": true,
+      "normal_complete_empty": true,
+      "artifacts": {
+        "inputs.json": "3b72e3292c67c25fd66e10677362f5efc8402d07aed366e949e43b4c8ace8c37",
+        "junit.xml": "b5905cf3214e297b8e9b2694a6781af4b340ff3197c1208c8153cf1c31678b69",
+        "job.json": "cae5c8a1df1457d22aa8000aae0a030e24e14480180bcf6f304ab9d7bae264ce"
+      },
+      "limit": "Existing result inspected; no new native execution"
+    },
+    "independent_review": {
+      "attempt": "Architect Planner Reviewer, bounded c9cbdcc delta, synchronous",
+      "result": "UNAVAILABLE",
+      "error": "400 model \"gpt-6-astra\" is not accessible via the /chat/completions endpoint",
+      "signoff": false
+    }
+  },
+  "product_or_frozen_tests_changed": false
+}

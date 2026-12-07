@@ -1,0 +1,40 @@
+{
+  "kind": "focused-authoring-contract-proof",
+  "source_head": "85b81d5c20c7157fd971e71a9bf3be16683ecca5",
+  "runtime_lane": "released-dev12 / CPython3.13.7",
+  "root": "D:\\AIGC\\scrum_dashboard\\.tmp\\fast-convergence-20261207-1739\\authoring-contract",
+  "result": {
+    "returncode": 0,
+    "elapsed_seconds": 3.477455000014743,
+    "inputs_stable": true,
+    "cases": 10,
+    "failure": 0,
+    "error": 0,
+    "skipped": 0,
+    "root_reaped": true,
+    "timeout_original_handle_cleanup": false
+  },
+  "artifacts": {
+    "inputs.json": "cea1ee29c8fa9faa3e373da824468b6d4539ed4d2438e35120223758ea0b6494",
+    "result.json": "b6fe25e5ed611f848e0caa7828b7281a784c53be4ab3c237e71f89f058b0d31f",
+    "junit.xml": "21fd1f7858e3375036296aab51c7fbb2b69b997dac0cf3bf6f43801c87cd1f36",
+    "stdout.txt": "7e345cca733a53f0c08142f1e7fec21eb489edc8a477bd0274395738b4c34b16",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "established": [
+    "Separate authoring profile; wrong profile and unknown target refused",
+    "Targets exclude protected source/status fields and historical daily notes",
+    "Input binds current draft, template, source and fragment identity",
+    "Invented evidence, forged reference metadata, unsafe link and unsupported quote refused",
+    "insufficient_evidence cannot include a filled fragment",
+    "Finalized and oversized authoring requests refused"
+  ],
+  "not_claimed": [
+    "Factual truth of arbitrary model prose",
+    "Manual workflow while runtime unavailable",
+    "Runtime dispatch/cancel/recovery",
+    "Mounted Apply/Save or publication",
+    "Complete RA29-31 acceptance",
+    "Whole AIB or parent closure"
+  ]
+}

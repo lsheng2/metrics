@@ -16,6 +16,12 @@ Chiplet不是生产代码中的固定项目。用户可以创建任意命名项�
 报告读取与按钮延迟已通过本机限定性能门槛，完整provider覆盖和正式运行仍未完成。
 内部合成能力不等于真实来源或真实模型已经上线。
 
+Dashboard当前消费的是manifest固定的embedded runtime，而不是AIB仓库HEAD。
+Sample/RCA AppPackage与旧SoC/Query profile属于不同执行链，不能互相继承资格。
+当前制品身份、多应用能力缺口和剩余native路径边界见
+[消费者资格矩阵](../../changes/add-provider-neutral-project-reporting/consumer-qualification-matrix.md)；
+该矩阵不表示完整产品或父级验收已经通过。
+
 当前摘要 profile 为 `metrics.project_summary@3`：必须完整读取主工单的字段、评论和历史，
 且快照一致。附件与关联工单正文不在本 profile 的读取范围；仅当已保留元数据与
 `BODY_NOT_REQUESTED` 状态及数量一致时，才允许继续分析。不可用、权限丢失、数量不符

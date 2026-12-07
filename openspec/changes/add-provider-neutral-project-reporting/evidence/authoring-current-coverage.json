@@ -1,0 +1,676 @@
+{
+  "kind": "all-72-requirement-disposition-not-pass-matrix",
+  "authority": "../tasks.md; original acceptance requirements remain unchanged",
+  "source": "85b81d5c20c7157fd971e71a9bf3be16683ecca5",
+  "group_paths": {
+    "content": [
+      "project_management/tests/test_report_authoring_content.py",
+      "project_management/tests/test_report_authoring_migration.py"
+    ],
+    "packet": [
+      "project_management/tests/test_report_authoring_packet_validation.py",
+      "project_management/tests/test_report_authoring_migration.py"
+    ],
+    "editor": [
+      "ui_web/tests/test_report_authoring_edit_runtime_browser.py"
+    ],
+    "no-query": [
+      "ui_web/tests/report_completion_boundaries_test.mjs"
+    ],
+    "completion-ui": [
+      "ui_web/tests/test_report_completion_browser.py"
+    ],
+    "completion-service": [
+      "project_management/tests/test_report_completion.py",
+      "project_management/tests/test_report_membership.py",
+      "project_management/tests/test_report_completion_admission.py",
+      "provider_sync/tests/test_reference_lookup.py"
+    ],
+    "references": [
+      "project_management/tests/test_report_authoring_references.py"
+    ],
+    "templates": [
+      "project_management/tests/test_report_template_library.py",
+      "project_management/tests/test_report_template_compilation.py",
+      "project_management/tests/test_report_template_rendering.py",
+      "ui_web/tests/test_report_template_browser.py"
+    ],
+    "assist": [
+      "project_management/tests/test_report_ai_task.py",
+      "project_management/tests/test_report_assist_contract.py",
+      "project_management/tests/test_report_assist_service.py",
+      "project_management/tests/test_report_assist_recovery.py",
+      "ui_web/tests/test_report_assist_views.py",
+      "ui_web/tests/test_report_assist_browser.py"
+    ],
+    "editor-lifecycle": [
+      "ui_web/tests/test_report_authoring_views.py",
+      "ui_web/tests/test_report_authoring_lifecycle_browser.py",
+      "ui_web/tests/test_report_daily_http_contracts.py"
+    ],
+    "exports": [
+      "project_management/tests/test_report_exports.py",
+      "project_management/tests/test_report_export_service.py",
+      "ui_web/tests/test_report_export_browser.py"
+    ],
+    "joined-authoring": [
+      "ui_web/tests/test_report_authoring_browser.py"
+    ],
+    "history-pure": [
+      "project_management/tests/test_report_history_core.py",
+      "project_management/tests/test_report_history_core_review_regressions.py",
+      "project_management/tests/test_report_history_composer_fix2.py",
+      "project_management/tests/test_report_history_metadata_fix3.py"
+    ],
+    "history-storage": [
+      "project_management/tests/test_report_history_persistence_chain.py",
+      "project_management/tests/test_report_history_save.py",
+      "project_management/tests/test_report_history_seed.py",
+      "project_management/tests/test_report_history_recovery.py",
+      "project_management/tests/test_report_history_period.py"
+    ],
+    "daily": [
+      "project_management/tests/test_report_preparation.py",
+      "project_management/tests/test_report_preparation_store.py",
+      "ui_web/tests/test_report_daily_ui_views.py"
+    ],
+    "daily-recovery": [
+      "project_management/tests/test_daily_worker_backend.py",
+      "project_management/tests/test_daily_worker_recovery.py",
+      "project_management/tests/test_daily_reprepare_backend.py",
+      "project_management/tests/test_daily_preparation_terminal.py"
+    ],
+    "history-refusal": [
+      "project_management/tests/test_report_history_validator_fix2.py",
+      "project_management/tests/test_report_preparation_read_shapes.py"
+    ],
+    "joined-continuity": [
+      "ui_web/tests/test_report_daily_ui_browser.py",
+      "ui_web/tests/test_report_assist_browser.py"
+    ]
+  },
+  "family_evidence": "authoring-current-families.json",
+  "bounded_supplements_not_whole_case_acceptance": [
+    "fast-convergence-history-proof.json",
+    "fast-convergence-authoring-proof.json",
+    "fast-convergence-recovery-proof.json"
+  ],
+  "requirements": [
+    {
+      "id": "RA01",
+      "requirement": "旧 `**x**/<script>` 只按字面展示；读旧revision零写入且hash不变",
+      "candidate_groups": [
+        "content"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA02",
+      "requirement": "iframe/style/jsURL/额外字段拒绝；合法中文/长word保留",
+      "candidate_groups": [
+        "content"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA03",
+      "requirement": "修改status、coverage、owner_confirmed或伪造slot拒绝；原snapshot不变",
+      "candidate_groups": [
+        "content"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA04",
+      "requirement": "相同command lost-response仅一revision；不同payload409；旧expected revision不覆盖",
+      "candidate_groups": [
+        "content"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA05",
+      "requirement": "断在Git提交前后，resume仍同6文件/hash/commit，模板库修改不能重渲染",
+      "candidate_groups": [
+        "packet"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA06",
+      "requirement": "启用新renderer后旧edition原字节仍相同；坏version/新文件名拒绝",
+      "candidate_groups": [
+        "content"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA07",
+      "requirement": "#ID生成三项，上下/Enter仅替换token，去#、链接/title/@owner、单undo",
+      "candidate_groups": [
+        "editor"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA08",
+      "requirement": "裸ID、URL、hotkey、按钮不存在或不发补全请求；页面GET/模板切换0query",
+      "candidate_groups": [
+        "no-query"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA09",
+      "requirement": "`# 标题`、`##`、code、link、只读block不查；记录首批支持的空白边界",
+      "candidate_groups": [
+        "editor",
+        "no-query"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA10",
+      "requirement": "IME Enter不接受；loading/error Enter不提交外层form；Esc保持正文",
+      "candidate_groups": [
+        "completion-ui"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA11",
+      "requirement": "先A后B、selection变化、销毁重建、切草稿后A迟到，0错误插入",
+      "candidate_groups": [
+        "completion-ui"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA12",
+      "requirement": "Jira scope/profile与HSD profile(None scope)路由同API，不接受caller endpoint",
+      "candidate_groups": [
+        "completion-service"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA13",
+      "requirement": "Jira Stage输入纯数字被拒；不尝试HSD或另一凭据",
+      "candidate_groups": [
+        "completion-service"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA14",
+      "requirement": "完整成员缺ID，显示“范围外或编号有误”，禁止任何单票GET，未知全站存在性",
+      "candidate_groups": [
+        "completion-service"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA15",
+      "requirement": "typed proof缺失/unknown返回scope_unverified；不能用rows缺失证明outside；summary pending的已知成员仍可查",
+      "candidate_groups": [
+        "completion-service"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA16",
+      "requirement": "上游404/不可披露403统一item_unavailable，不返回旧title/owner",
+      "candidate_groups": [
+        "completion-service"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA17",
+      "requirement": "owner、credential origin或principal变化先拒绝；不关TLS/不换PAT",
+      "candidate_groups": [
+        "completion-service"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA18",
+      "requirement": "unassigned/unknown区分，row1/2可用，row3禁用，无@None；title缺失只允许有效row1",
+      "candidate_groups": [
+        "completion-service"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA19",
+      "requirement": "10s/30次边界、Retry-After、超响应界限，0自动重试/模型调用",
+      "candidate_groups": [
+        "completion-service"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA20",
+      "requirement": "伪签名、foreign target、过期/改变fragment不能作为真实源值；人工转换明确标注",
+      "candidate_groups": [
+        "references"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA21",
+      "requirement": "空白/复制内置创建，不读工单；不同owner查不到；结构/文字由用户编辑",
+      "candidate_groups": [
+        "templates"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA22",
+      "requirement": "v2保存后旧draft仍绑定v1；同command replay，stale/template hash409",
+      "candidate_groups": [
+        "templates"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA23",
+      "requirement": "库可保留未就绪版本；v2缺/重复matrix不可ready/prepare，旧v1不能作为连续性回退；漏pending/action/元数据必须拒绝",
+      "candidate_groups": [
+        "templates"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA24",
+      "requirement": "slot UUID稳定；`{{code}}`/Django tags只是文字；未知data source不执行",
+      "candidate_groups": [
+        "templates"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA25",
+      "requirement": "revision/command/head/usage任一失败全回滚；归档仍计限额，无硬删除",
+      "candidate_groups": [
+        "templates"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA26",
+      "requirement": "只允许双owner结构复制；归档前use可按原command恢复，归档后的新command不能选择，stage锁内不回写DB",
+      "candidate_groups": [
+        "templates"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA27",
+      "requirement": "template library不可用/更名/新head不改变旧draft；新unknown renderer明确拒绝",
+      "candidate_groups": [
+        "templates"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA28",
+      "requirement": "改顺序/固定文字后source_hash、summary refs不变；0模型调用",
+      "candidate_groups": [
+        "templates"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA29",
+      "requirement": "运行时不可用或profile未声明，人工create/edit/save可用；普通render 0次AI调用",
+      "candidate_groups": [
+        "assist"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA30",
+      "requirement": "错误runStore/scope/profile/hash、未知target、扩大context、恶意URL输出拒绝",
+      "candidate_groups": [
+        "assist"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA31",
+      "requirement": "模型缺证据结果不编内容；可保存草稿，required slot未填禁止finalize",
+      "candidate_groups": [
+        "assist"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA32",
+      "requirement": "接受到dirty不advance summary/Git；期间新revision使候选stale且原文保留",
+      "candidate_groups": [
+        "assist"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA33",
+      "requirement": "无auth/foreign/CSRF、POST unknown keys拒绝；错误返回输入仍在，安全en/zh",
+      "candidate_groups": [
+        "editor-lifecycle"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA34",
+      "requirement": "未保存修改/AI待接受不允许假报成功；精确revision内容和hash一致",
+      "candidate_groups": [
+        "editor-lifecycle"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA35",
+      "requirement": "link/title/owner、table、列表与来源时间/模板ID均保留；Excel公式字串不执行",
+      "candidate_groups": [
+        "exports"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA36",
+      "requirement": "桌面创建模板->建draft->真实组件编辑/#fake ticket->save/reload->copy/download->临时Git定稿",
+      "candidate_groups": [
+        "joined-authoring"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA37",
+      "requirement": "三候选、disabled/错误、底部翻转、长中文字、键盘focus，无文字重叠遮操作",
+      "candidate_groups": [
+        "completion-ui"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA38",
+      "requirement": "实际Windows Outlook空草稿粘贴HTML/plain，无recipient/Send；版本和表格链接实测",
+      "candidate_groups": [],
+      "status": "EXTERNAL_QUALIFICATION_NOT_RUN"
+    },
+    {
+      "id": "RA39",
+      "requirement": "submit断线仅查原key，cancel先持久化；未知不重派/不退款，迟到输出不自动应用",
+      "candidate_groups": [
+        "assist"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA40",
+      "requirement": "单独授权后验证Jira/HSD real auth/ID/title/assignee，未运行或不合格不得标pass",
+      "candidate_groups": [],
+      "status": "EXTERNAL_QUALIFICATION_NOT_RUN"
+    },
+    {
+      "id": "RA41",
+      "requirement": "红字/高亮/粗体仅改格式也产生revision；保存重开精确RGB和canonical内容不丢",
+      "candidate_groups": [
+        "content"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA42",
+      "requirement": "#补全后的带格式链接、相邻文字、撤销与重开保持；禁止Markdown桥梁静默删paint",
+      "candidate_groups": [
+        "editor"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA43",
+      "requirement": "AI原文被删除/改写后定稿，day2/day3继承最终fragment而非原候选",
+      "candidate_groups": [
+        "history-pure",
+        "history-storage",
+        "joined-continuity"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA44",
+      "requirement": "断线/存储拒绝不显示Saved，不推进基线；dirty离开有提示，重开仅承诺已确认保存",
+      "candidate_groups": [
+        "editor-lifecycle"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA45",
+      "requirement": "仅颜色修改也使旧AI候选stale；原人工片段仍在",
+      "candidate_groups": [
+        "assist",
+        "joined-continuity"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA46",
+      "requirement": "v1字面、v2paint与context独立reader；未知版本拒绝，旧下载不重渲染",
+      "candidate_groups": [
+        "content"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA47",
+      "requirement": "source In Analysis而AI写fixed仍显示In Analysis；同样覆盖HSD不同状态值，无健康分桶映射",
+      "candidate_groups": [
+        "history-pure"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA48",
+      "requirement": "旧note无状态只显示日期；当前不可用明确unavailable，不能复用旧状态冒充当前",
+      "candidate_groups": [
+        "history-pure"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA49",
+      "requirement": "同PR/owner三票三行，各自状态/AR/源refs；无串票",
+      "candidate_groups": [
+        "history-pure"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA50",
+      "requirement": "状态/updated变动不挪行，新票组尾、显式reorder新修订、移出重返保留身份位置",
+      "candidate_groups": [
+        "history-pure"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA51",
+      "requirement": "day1/day2/day3顺序、去重、无未来；缺日不生成假的无变化，notes只存一次",
+      "candidate_groups": [
+        "history-pure"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA52",
+      "requirement": "capture/AI接受/Save不推进editorial；只有正式daily确认推进，weekly_view不抢head",
+      "candidate_groups": [
+        "history-storage",
+        "daily",
+        "joined-continuity"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA53",
+      "requirement": "默认pending；明确skip记录draft IDs但不删除；初始无基线明确initial",
+      "candidate_groups": [
+        "daily"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA54",
+      "requirement": "原日期/来源状态/颜色/链接不变，本周新行追加；不复制整张旧周表",
+      "candidate_groups": [
+        "history-storage"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA55",
+      "requirement": "周二AR在周五note后仍带入，done不作为open；建议/常驻备注保留且无重复通知",
+      "candidate_groups": [
+        "history-storage"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA56",
+      "requirement": "实际周三或更早baseline保留原日期，无周五/前周假记录；year+calendar区分同周号",
+      "candidate_groups": [
+        "history-pure"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA57",
+      "requirement": "未映射日历/外stage/foreign owner拒绝；series显式create/get/save-CAS才可选，GET不默认创建，换周不换scope",
+      "candidate_groups": [
+        "history-pure",
+        "history-refusal"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA58",
+      "requirement": "GET/切周/刷新仅返回已有资料；0capture/AI/draft/commit",
+      "candidate_groups": [
+        "daily"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA59",
+      "requirement": "同command不同payload拒绝；不同command同meeting返回existing/effective selection及差异，不假报新选项已应用，I/O前持久占位",
+      "candidate_groups": [
+        "daily"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA60",
+      "requirement": "终态reprepare核对draft/operation revision，source候选需显式合并；active或stale拒绝，无自动覆盖/清原稿",
+      "candidate_groups": [
+        "daily-recovery"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA61",
+      "requirement": "Base不就绪仍可人工填，source明确；0模型/意外采集，未合格changed_items不能回退",
+      "candidate_groups": [
+        "daily"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA62",
+      "requirement": "changed_items仍按原增量/有效摘要复用；历史拼接/模板改动0模型，必要模型输入含用户上下文但非源事实",
+      "candidate_groups": [
+        "daily-recovery"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA63",
+      "requirement": "两窗口baseline CAS，weekly/旧日correction不抢当前head；后续定稿不反写",
+      "candidate_groups": [
+        "history-storage",
+        "joined-continuity"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA64",
+      "requirement": "Git前后中断、指针丢失，核验原continuity hash/六文件，一次提交，无新source/AI",
+      "candidate_groups": [
+        "history-storage"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA65",
+      "requirement": "旧fragment/hash/权限/reader缺口或超限拒绝，不能空历史/删paint/截AR继续",
+      "candidate_groups": [
+        "history-refusal"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA66",
+      "requirement": "HTML/JSON保真，Markdown/plain与Excel限制明确；任何有损导出不能回写fragment",
+      "candidate_groups": [
+        "exports"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA67",
+      "requirement": "真实组件AI候选->人工删改/颜色/#->Save/reopen->Finalize->次日/新周，截图+DOM/canonical核对",
+      "candidate_groups": [
+        "joined-continuity"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA68",
+      "requirement": "restart后复用原command/runKey/cutoff/meeting，跨午夜不改日期、不双发",
+      "candidate_groups": [
+        "daily-recovery"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA69",
+      "requirement": "新模板色板/组序变化不覆盖旧RGB/旧归档，用户显式新顺序仅后续生效",
+      "candidate_groups": [
+        "history-pure"
+      ],
+      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "id": "RA70",
+      "requirement": "W7：默认disabled/缺资格拒绝，普通GET和部署检查不启用任务",
+      "candidate_groups": [],
+      "status": "DEFERRED_W7_NOT_IMPLEMENTATION_OR_ACCEPTANCE_CREDIT"
+    },
+    {
+      "id": "RA71",
+      "requirement": "W7：按钮/定时/重复DST同日仅一准备，选项不同返回原值+冲突提示；scheduler不reprepare/finalize",
+      "candidate_groups": [],
+      "status": "DEFERRED_W7_NOT_IMPLEMENTATION_OR_ACCEPTANCE_CREDIT"
+    },
+    {
+      "id": "RA72",
+      "requirement": "W7：停机/休眠/DST缺口记missed，不补造日报，迟到作业保留原日期和预算",
+      "candidate_groups": [],
+      "status": "DEFERRED_W7_NOT_IMPLEMENTATION_OR_ACCEPTANCE_CREDIT"
+    }
+  ],
+  "conclusion": "67 retained synthetic requirements require exact assertion/current evidence assessment; 2 external and 3 deferred remain separate",
+  "whole_authoring_pass": false
+}

@@ -7,17 +7,19 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: PAUSED by owner at2026-12-07T17:21+08:00 for returned external review.
-Verified increment is committed atc9cbdcc; no push. H4 and39 parent rows are mapped.
-Next: receive and assess external findings read-only; implementation resumes only
-after owner direction. The RA01-RA72 follow-up stopped at document/JUnit reads;
-no new mapping, product edits, test dispatch or acceptance came from that follow-up.
-Bound: native dispatch stopped at17:10+08:00 after a new platform-fixture failure.
-That entire file experiment was rolled back; no retry or extra native credit.
-Blockers:9 L2 functions remain unqualified; independent review and broader human/live
-acceptance remain separate. Push, system changes and real-data/model actions are not inferred.
-Evidence: `evidence/postaccept-convergence-2026-12-07.json` and
-`evidence/parent-applicability-2026-12-07.json`; this remains the sole ledger.
+Now: fast-convergence route resumed from Dashboard85b81d5 / AIB6738dc8.
+FC2 consumer matrix and all72 requirement inventory are recorded; three focused
+released-dev12 groups passed20 disjoint cases, not whole RA or product acceptance.
+Next: inspect the existing two-day mounted workflow and its complete fixture
+safety/dependencies; run only if an unchanged owned L1 path is established.
+Blockers: shared-desktop L2 execution, live providers/models, real-state migration,
+broader human acceptance and publication retain their separate authorization gates.
+Assumptions: retain admitted dev12/de8c007 for Dashboard; do not silently promote
+HEAD or remove parent requirements to manufacture closure. No ordinary-serve rerun.
+Budget: three bounded evidence milestones before the FC4 release/acceptance gate;
+no repeated fixture experiments, historical H4 investigation or blanket test sweep.
+Files: tasks.md, consumer matrix, six evidence records and current reporting guide.
+Authority: this remains the sole execution ledger; matrices record facts, not plans.
 
 ## Current Owner Decisions
 
@@ -62,6 +64,68 @@ Evidence: `evidence/postaccept-convergence-2026-12-07.json` and
   Preserve original assertions and deadlines when changing test-only cleanup from
   PID control to an already-retained creator handle. Such witnesses prove only their
   named native behavior, not unsafe legacy stop paths or whole-product acceptance.
+- Fast convergence (owner, 2026-12-07T17:39:37.307+08:00): accept the external-review
+  disposition and resume. Finish the lifecycle delta, distinguish consumer engines
+  and immutable artifacts, then verify actual retained user promises. L2-zero,
+  all-consumers-on-HEAD, public-export reduction and another process architecture
+  are not closure prerequisites. Approval changes execution order, not frozen
+  acceptance tests, real-data authority or the parent product scope.
+
+## Fast Convergence Milestones
+
+The ordinary serve startup/page/one-Ctrl+C slice retains scoped human acceptance.
+The failed platform fixture experiment remains rolled back and is not resumed.
+Existing unaffected evidence may be carried only with explicit source/dependency
+binding. Historical test counts are not added to current candidate totals.
+
+- [ ] FC1 - Incremental review of c9cbdcc against f252308, with current evidence
+  hashes and a disposition for each of the nine remaining L2 functions. Keep
+  NOT_RUN for native L2; do not change production stop paths to clear a metric.
+  Verify: read-only delta review, exact selector/hash reconciliation and retained
+  seven-case receipt check. Exit: no unresolved delta blocker; gaps remain explicit.
+  Current: coordinator checks preserve11 original test bodies, confirm platform
+  rollback and all9 L2 dispositions. Independent reviewer invocation failed with
+  model-endpoint400; no review result or self-signoff is inferred.
+- [x] FC2 - Consumer/capability/artifact matrix for Dashboard, runtime HEAD,
+  Sample/RCA AppPackages and legacy SoC/Query profiles. Distinguish declared,
+  installed and qualified identities; record SoC stub/trust limitations.
+  Verify: static source and manifest hashes, package declarations and engine wiring.
+  Exit: each consumer has an actual path, evidence boundary and explicit missing
+  qualification. This does not promote M13 or qualify an application by inspection.
+  Result: [matrix](consumer-qualification-matrix.md) and
+  [source bindings](evidence/fast-convergence-inventory.json);174 listed installed
+  files match, declarations and legacy/new execution chains remain distinguished.
+- [ ] FC3 - Bind RA01-RA72 to current implementation and evidence; use the existing
+  39-row parent map rather than reimplementing completed children. Select only
+  missing, applicable, safe synthetic proofs with the repository runner and exact
+  nodes; separate host/nonhost and released/private runtime lanes.
+  Verify: complete unique RA mapping, existing-node checks, evidence dependency
+  checks, then focused tests only where justified. Exit: implemented-but-unproven,
+  missing implementation, deferred and external-only requirements are distinct.
+  Inventory: [72 requirements](evidence/authoring-current-coverage.json) and
+  [current families](evidence/authoring-current-families.json). All mapped files
+  exist; family existence/46 overlapping G1 cases are not72 acceptance results.
+  Current bounded proofs: history3, authoring contract10, recovery7, all L0 for
+  process control with synthetic local IO and no native/provider/model dispatch.
+  Receipts: `fast-convergence-history-proof.json`, `fast-convergence-authoring-proof.json`,
+  `fast-convergence-recovery-proof.json` under evidence. Original assertions unchanged.
+  Remaining: exact mounted/joined dependency and assertion reconciliation;2 external
+  and3 scheduler cases stay separately unqualified/deferred.
+- [ ] FC4 - Select the release/acceptance packet from FC1-FC3 facts. Complete
+  authorized safe implementation and consumer checks for retained contracts;
+  stop only at a concrete live/data/human or newly required contract decision.
+  M13 promotion requires a distinct immutable artifact and consumer/migration
+  qualification, never overwriting dev12. No full-parent archive while retained
+  requirements or required independent/human acceptance are open.
+
+FC1-FC3 evidence changes use strict OpenSpec validation, size and whitespace gates.
+Behavior changes additionally use their focused tests and module/Django gates.
+Do not rerun product/browser suites merely because the plan or matrix changed.
+First resumed increment: strict OpenSpec, size9, whitespace and module boundaries
+(1472 files;62 existing baseline entries) passed. Static receipt inspection first
+failed because the shell-side checker decoded UTF-8 JSON with Windows cp1252;
+JSON byte decoding corrected that inspection only. No test or evidence was altered,
+and the subsequent hash/72-ID/9-selector/20-case check passed.
 
 ## G1: One Contract And Execution Package
 

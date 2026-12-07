@@ -1,0 +1,408 @@
+{
+  "kind": "static-maintained-family-and-existing-result-index",
+  "source": "85b81d5c20c7157fd971e71a9bf3be16683ecca5",
+  "mapping_source": "../report-authoring-validation.md",
+  "mapping_source_sha256": "69cc970f34b7b14695259f39f006ebbeb83f49b3ac4d52c23d85506d5be62679",
+  "existing_reports": {
+    "nonhost-pure-product": {
+      "path": "D:\\AIGC\\m13-1207\\convergence-b4435d1\\nonhost-pure-product-v2.xml",
+      "sha256": "d1ef03b14829bb66eb0c3e10747689b6524a567ad62fd41484745f1bc0718235"
+    },
+    "nonhost-owned-product": {
+      "path": "D:\\AIGC\\m13-1207\\convergence-de850bc\\nonhost-owned-product.xml",
+      "sha256": "92758289d16a09f03e84454178360dd08903263f0133d0e2b02e33dc058c748a"
+    },
+    "nonhost-owned-browser": {
+      "path": "D:\\AIGC\\m13-1207\\convergence-de850bc\\nonhost-owned-browser.xml",
+      "sha256": "e51f0e596671b5ae82a2552df947b02489517524018653d53cc66a7ea298ac54"
+    }
+  },
+  "families": {
+    "project_management/tests/test_report_authoring_content.py": {
+      "exists": true,
+      "sha256": "6d30ed715029cb99d68b110d45485095d31d93cd6968cba43c4ead5739ef071c",
+      "ast_test_definitions": 7,
+      "g1_observed_cases": {},
+      "limit": "Family/node existence and report occurrence only, not full RA assertion or dependency proof"
+    },
+    "project_management/tests/test_report_authoring_migration.py": {
+      "exists": true,
+      "sha256": "b58610641c8f403be3c01e76609a7f97b539457d57d4bb9adbb012e5b429cfaf",
+      "ast_test_definitions": 8,
+      "g1_observed_cases": {},
+      "limit": "Family/node existence and report occurrence only, not full RA assertion or dependency proof"
+    },
+    "project_management/tests/test_report_authoring_packet_validation.py": {
+      "exists": true,
+      "sha256": "ee845f316f4982c0fc836c2f3d6e5fac1ca9d1ee5a825bbb350085ee8e4ace84",
+      "ast_test_definitions": 2,
+      "g1_observed_cases": {},
+      "limit": "Family/node existence and report occurrence only, not full RA assertion or dependency proof"
+    },
+    "ui_web/tests/test_report_authoring_edit_runtime_browser.py": {
+      "exists": true,
+      "sha256": "2619439f0d1768d290f76d37c13c0edc69233ebad84dbef814c9102b23950baa",
+      "ast_test_definitions": 5,
+      "g1_observed_cases": {},
+      "limit": "Family/node existence and report occurrence only, not full RA assertion or dependency proof"
+    },
+    "ui_web/tests/report_completion_boundaries_test.mjs": {
+      "exists": true,
+      "sha256": "62287debfc7b50720c8876cb763803837729a106b882ddc03b5a33709045142d",
+      "ast_test_definitions": 0,
+      "g1_observed_cases": {},
+      "limit": "Family/node existence and report occurrence only, not full RA assertion or dependency proof"
+    },
+    "ui_web/tests/test_report_completion_browser.py": {
+      "exists": true,
+      "sha256": "bc69627813ef5dde28817b406c2bd4ac53ea82db291c397407ece31ceaadf052",
+      "ast_test_definitions": 13,
+      "g1_observed_cases": {
+        "ui_web.tests.test_report_completion_browser.TestReportCompletionBrowser::test_shouldKeepPageGetAndNonTriggerTextLookupFree": "nonhost-owned-browser",
+        "ui_web.tests.test_report_completion_browser.TestReportCompletionBrowser::test_shouldKeepMountedHeadingCodeAndLinkLookupFree": "nonhost-owned-browser",
+        "ui_web.tests.test_report_completion_browser.TestReportCompletionBrowser::test_shouldKeepStageGetAndTemplateSwitchLookupFree": "nonhost-owned-browser",
+        "ui_web.tests.test_report_completion_browser.TestReportCompletionBrowser::test_shouldAnchorCompletionMenuToTokenAndNotRequeryAfterEscapeFocus": "nonhost-owned-browser",
+        "ui_web.tests.test_report_completion_browser.TestReportCompletionBrowser::test_shouldIgnoreLateResponseFromPreviousRegionAndApplyCurrentRegionOnly": "nonhost-owned-browser",
+        "ui_web.tests.test_report_completion_browser.TestReportCompletionBrowser::test_shouldDestroyCompletionListenersOnAuthoringTeardown": "nonhost-owned-browser"
+      },
+      "limit": "Family/node existence and report occurrence only, not full RA assertion or dependency proof"
+    },
+    "project_management/tests/test_report_completion.py": {
+      "exists": true,
+      "sha256": "0b30c3304ba893f151846509659f4f2384b6d52c71cd10580cd7496ba6672658",
+      "ast_test_definitions": 10,
+      "g1_observed_cases": {
+        "project_management.tests.test_report_completion::test_shouldAuthorizeCurrentContinuityNoteButRejectHistoricalNoteBeforeProvider": "nonhost-pure-product",
+        "project_management.tests.test_report_completion::test_shouldRejectWeeklyViewCompletionBeforeProvider": "nonhost-pure-product",
+        "project_management.tests.test_report_completion::test_shouldReturnThreeSignedOptionsAndDisableOwnerWhenUnassigned": "nonhost-pure-product",
+        "project_management.tests.test_report_completion::test_shouldUseQualifiedJiraReaderThroughCompletionServiceWithSyntheticTransport": "nonhost-pure-product",
+        "project_management.tests.test_report_completion::test_shouldHideUnavailableReferenceAfterEarlierSuccessfulLookup[403]": "nonhost-pure-product",
+        "project_management.tests.test_report_completion::test_shouldHideUnavailableReferenceAfterEarlierSuccessfulLookup[404]": "nonhost-pure-product",
+        "project_management.tests.test_report_completion::test_shouldFailScopeAndQualificationBeforeProviderOrBudget": "nonhost-pure-product",
+        "project_management.tests.test_report_completion::test_shouldUseStageProviderNoFallbackAndShareRollingAdmission": "nonhost-pure-product",
+        "project_management.tests.test_report_completion::test_shouldRejectFinalizedDraftBeforeProviderRead": "nonhost-pure-product",
+        "project_management.tests.test_report_completion::test_shouldRecheckLifecycleAfterProviderReadBeforeIssuingOptions": "nonhost-pure-product",
+        "project_management.tests.test_report_completion::test_shouldMapProviderErrorsPreciselyWithDefaultRetryAfter": "nonhost-pure-product"
+      },
+      "limit": "Family/node existence and report occurrence only, not full RA assertion or dependency proof"
+    },
+    "project_management/tests/test_report_membership.py": {
+      "exists": true,
+      "sha256": "8c1e2244da616db1676080d7de4ada8f169345aa2d40cef2a14236cd1d8f806b",
+      "ast_test_definitions": 5,
+      "g1_observed_cases": {},
+      "limit": "Family/node existence and report occurrence only, not full RA assertion or dependency proof"
+    },
+    "project_management/tests/test_report_completion_admission.py": {
+      "exists": true,
+      "sha256": "7ee26eebd985fbf6441a1b11968a71b1dbc77545abadd30783f6ea74b35c78e0",
+      "ast_test_definitions": 4,
+      "g1_observed_cases": {},
+      "limit": "Family/node existence and report occurrence only, not full RA assertion or dependency proof"
+    },
+    "provider_sync/tests/test_reference_lookup.py": {
+      "exists": true,
+      "sha256": "b16d846d60c5a595f69387d67249b6af68d03c510c00416d7d097e429619e2e5",
+      "ast_test_definitions": 5,
+      "g1_observed_cases": {},
+      "limit": "Family/node existence and report occurrence only, not full RA assertion or dependency proof"
+    },
+    "project_management/tests/test_report_authoring_references.py": {
+      "exists": true,
+      "sha256": "ae66cfec6427dd8c81a296c0200e762ea1890bee199bf7423275544631fe5c1d",
+      "ast_test_definitions": 5,
+      "g1_observed_cases": {},
+      "limit": "Family/node existence and report occurrence only, not full RA assertion or dependency proof"
+    },
+    "project_management/tests/test_report_template_library.py": {
+      "exists": true,
+      "sha256": "7a677c4c9696d31ebac2409ecd650f125d44064c3866235942fd633a1a12f58b",
+      "ast_test_definitions": 16,
+      "g1_observed_cases": {},
+      "limit": "Family/node existence and report occurrence only, not full RA assertion or dependency proof"
+    },
+    "project_management/tests/test_report_template_compilation.py": {
+      "exists": true,
+      "sha256": "9542bba7a50cda7b027a5be6c7f0b54d881367000d31a9b234c3151d7d298210",
+      "ast_test_definitions": 5,
+      "g1_observed_cases": {},
+      "limit": "Family/node existence and report occurrence only, not full RA assertion or dependency proof"
+    },
+    "project_management/tests/test_report_template_rendering.py": {
+      "exists": true,
+      "sha256": "3f7c96e417204279b70ec95374e2ceec8aee1004222efaab3c8a23e5eee62ad7",
+      "ast_test_definitions": 5,
+      "g1_observed_cases": {},
+      "limit": "Family/node existence and report occurrence only, not full RA assertion or dependency proof"
+    },
+    "ui_web/tests/test_report_template_browser.py": {
+      "exists": true,
+      "sha256": "12bb5c24cd62d1a83253299197c77a0024ba38e7cfc61dc4e08dea026e5950a5",
+      "ast_test_definitions": 6,
+      "g1_observed_cases": {},
+      "limit": "Family/node existence and report occurrence only, not full RA assertion or dependency proof"
+    },
+    "project_management/tests/test_report_ai_task.py": {
+      "exists": true,
+      "sha256": "3d3eda392be22e828bbdd3c1090af298248001cfac96287770f8c8d97fc5a36d",
+      "ast_test_definitions": 1,
+      "g1_observed_cases": {},
+      "limit": "Family/node existence and report occurrence only, not full RA assertion or dependency proof"
+    },
+    "project_management/tests/test_report_assist_contract.py": {
+      "exists": true,
+      "sha256": "7b2f17fd40ed530b44e20aa6841d07408e52589de7924f45163f9fb0528c309e",
+      "ast_test_definitions": 5,
+      "g1_observed_cases": {},
+      "limit": "Family/node existence and report occurrence only, not full RA assertion or dependency proof"
+    },
+    "project_management/tests/test_report_assist_service.py": {
+      "exists": true,
+      "sha256": "f7051d889a71d2fbde712fb12ca68668c94b1d3595b9dec1913353b27e89541e",
+      "ast_test_definitions": 7,
+      "g1_observed_cases": {},
+      "limit": "Family/node existence and report occurrence only, not full RA assertion or dependency proof"
+    },
+    "project_management/tests/test_report_assist_recovery.py": {
+      "exists": true,
+      "sha256": "2d74eea05d31d5cbb43b0b371cf6c21c1a7934ebdd59ba06528d3e7df1a6716e",
+      "ast_test_definitions": 11,
+      "g1_observed_cases": {},
+      "limit": "Family/node existence and report occurrence only, not full RA assertion or dependency proof"
+    },
+    "ui_web/tests/test_report_assist_views.py": {
+      "exists": true,
+      "sha256": "d3929d74907d72fc4d3c172690412d84ea0a7ffd797ecc2b3761b48aeb2b0164",
+      "ast_test_definitions": 1,
+      "g1_observed_cases": {},
+      "limit": "Family/node existence and report occurrence only, not full RA assertion or dependency proof"
+    },
+    "ui_web/tests/test_report_assist_browser.py": {
+      "exists": true,
+      "sha256": "8351b3450c5c8fb072814bf25d05565213f8c1fa97c712ef7cac2b6115db58eb",
+      "ast_test_definitions": 8,
+      "g1_observed_cases": {},
+      "limit": "Family/node existence and report occurrence only, not full RA assertion or dependency proof"
+    },
+    "ui_web/tests/test_report_authoring_views.py": {
+      "exists": true,
+      "sha256": "e3a748d395adf9d8b5a3adcf57b3c4027a12582e003fb7bdc6e9db9cfad63dcb",
+      "ast_test_definitions": 8,
+      "g1_observed_cases": {
+        "ui_web.tests.test_report_authoring_views.TestReportAuthoringViews::test_authored_save_does_not_preload_draft_before_locked_service": "nonhost-pure-product",
+        "ui_web.tests.test_report_authoring_views.TestReportAuthoringViews::test_shouldCreateBrowserDraftWithAuthoredSchema2AndRenderWysiwygRegions": "nonhost-pure-product",
+        "ui_web.tests.test_report_authoring_views.TestReportAuthoringViews::test_shouldKeepExistingActionNarrativeOverrideWhenSavingUnrelatedReportNote": "nonhost-pure-product",
+        "ui_web.tests.test_report_authoring_views.TestReportAuthoringViews::test_shouldProtectAuthoredWritesWithCsrfAndKeepChineseLabels": "nonhost-pure-product",
+        "ui_web.tests.test_report_authoring_views.TestReportAuthoringViews::test_shouldRejectStaleMalformedOversizedAndForgedSchema2PayloadsWithoutDroppingPostedText": "nonhost-pure-product",
+        "ui_web.tests.test_report_authoring_views.TestReportAuthoringViews::test_shouldRenderDraftTemplateChoicesWithoutReferenceLookup": "nonhost-pure-product",
+        "ui_web.tests.test_report_authoring_views.TestReportAuthoringViews::test_shouldSafelyBootstrapFragmentContainingScriptEndText": "nonhost-pure-product",
+        "ui_web.tests.test_report_authoring_views.TestReportAuthoringViews::test_shouldSaveRichAuthoredPayloadWithHashCasAndRenderPersistedPaint": "nonhost-pure-product"
+      },
+      "limit": "Family/node existence and report occurrence only, not full RA assertion or dependency proof"
+    },
+    "ui_web/tests/test_report_authoring_lifecycle_browser.py": {
+      "exists": true,
+      "sha256": "d9addc2aa159f2bee4f0dc186a4205ad30c6d5758c8aa4d02942de0b4ed3c1ac",
+      "ast_test_definitions": 5,
+      "g1_observed_cases": {},
+      "limit": "Family/node existence and report occurrence only, not full RA assertion or dependency proof"
+    },
+    "ui_web/tests/test_report_daily_http_contracts.py": {
+      "exists": true,
+      "sha256": "ec6b24b17fe655a58355293973d2bccb56c021d8ab38978c656a27501396b140",
+      "ast_test_definitions": 3,
+      "g1_observed_cases": {},
+      "limit": "Family/node existence and report occurrence only, not full RA assertion or dependency proof"
+    },
+    "project_management/tests/test_report_exports.py": {
+      "exists": true,
+      "sha256": "d6bed942c9d8a5ff94110ebe828de1c16d2d144225ccf5d3898fb95a44cc67e4",
+      "ast_test_definitions": 11,
+      "g1_observed_cases": {},
+      "limit": "Family/node existence and report occurrence only, not full RA assertion or dependency proof"
+    },
+    "project_management/tests/test_report_export_service.py": {
+      "exists": true,
+      "sha256": "029130f58a2130351e50511c0da534cec38b1f522235ffc5b773d8e6505cc8fa",
+      "ast_test_definitions": 1,
+      "g1_observed_cases": {},
+      "limit": "Family/node existence and report occurrence only, not full RA assertion or dependency proof"
+    },
+    "ui_web/tests/test_report_export_browser.py": {
+      "exists": true,
+      "sha256": "a803948e2180176ee75b59472acf0a8d806f6d6ba66f26230a0fba396b2c5319",
+      "ast_test_definitions": 2,
+      "g1_observed_cases": {},
+      "limit": "Family/node existence and report occurrence only, not full RA assertion or dependency proof"
+    },
+    "ui_web/tests/test_report_authoring_browser.py": {
+      "exists": true,
+      "sha256": "193a300b015880e1addf7edcbeae90f8e378f73b9f688da9c5dc172e35f2aeb6",
+      "ast_test_definitions": 2,
+      "g1_observed_cases": {},
+      "limit": "Family/node existence and report occurrence only, not full RA assertion or dependency proof"
+    },
+    "project_management/tests/test_report_history_core.py": {
+      "exists": true,
+      "sha256": "ff6c6ac89624bdfeebe3161e4b89c55351530760a444b21411197ad6e0060fee",
+      "ast_test_definitions": 6,
+      "g1_observed_cases": {},
+      "limit": "Family/node existence and report occurrence only, not full RA assertion or dependency proof"
+    },
+    "project_management/tests/test_report_history_core_review_regressions.py": {
+      "exists": true,
+      "sha256": "5219683d0cb37a0b6fdcbd76d7c0521968b5da6e3de978a8d61fe4a930afd71c",
+      "ast_test_definitions": 7,
+      "g1_observed_cases": {
+        "project_management.tests.test_report_history_core_review_regressions.TestReportHistoryCoreReviewSeed::test_should_prepare_initial_seed_without_baseline_and_refuse_standalone_baseline": "nonhost-pure-product",
+        "project_management.tests.test_report_history_core_review_regressions.TestReportHistoryCoreReviewSeed::test_should_prepare_with_old_policy_hash_after_later_policy_save": "nonhost-pure-product",
+        "project_management.tests.test_report_history_core_review_regressions::test_should_reject_bad_or_ambiguous_calendar_maps": "nonhost-pure-product",
+        "project_management.tests.test_report_history_core_review_regressions::test_should_materialize_late_summary_without_treating_same_source_as_changed": "nonhost-pure-product",
+        "project_management.tests.test_report_history_core_review_regressions::test_should_keep_colored_deleted_human_note_and_reject_corrupt_context": "nonhost-pure-product",
+        "project_management.tests.test_report_history_core_review_regressions::test_should_link_notes_to_actions_and_not_recreate_resolved_repeated_actions": "nonhost-pure-product",
+        "project_management.tests.test_report_history_core_review_regressions::test_should_roll_new_week_to_last_note_and_unresolved_actions_only": "nonhost-pure-product"
+      },
+      "limit": "Family/node existence and report occurrence only, not full RA assertion or dependency proof"
+    },
+    "project_management/tests/test_report_history_composer_fix2.py": {
+      "exists": true,
+      "sha256": "ff2d3d5413782dae0e381a8e2af5aac0143725975f2d2b9610e5fcf4bf7b7bd0",
+      "ast_test_definitions": 4,
+      "g1_observed_cases": {},
+      "limit": "Family/node existence and report occurrence only, not full RA assertion or dependency proof"
+    },
+    "project_management/tests/test_report_history_metadata_fix3.py": {
+      "exists": true,
+      "sha256": "572926fc8a8e83338f84dbf4c24b6cb9ff9339256342bbf65e1a649adf12122b",
+      "ast_test_definitions": 2,
+      "g1_observed_cases": {},
+      "limit": "Family/node existence and report occurrence only, not full RA assertion or dependency proof"
+    },
+    "project_management/tests/test_report_history_persistence_chain.py": {
+      "exists": true,
+      "sha256": "39fe28bd5a25afaf7caa1ffa6094f7bad39aad916d23f1f326adcaa62f4a3ab6",
+      "ast_test_definitions": 2,
+      "g1_observed_cases": {},
+      "limit": "Family/node existence and report occurrence only, not full RA assertion or dependency proof"
+    },
+    "project_management/tests/test_report_history_save.py": {
+      "exists": true,
+      "sha256": "d583914ffaf56d5a6b31aa513ba02d7c8c7dbccc769d3b6ac189dbeace2ef48b",
+      "ast_test_definitions": 6,
+      "g1_observed_cases": {},
+      "limit": "Family/node existence and report occurrence only, not full RA assertion or dependency proof"
+    },
+    "project_management/tests/test_report_history_seed.py": {
+      "exists": true,
+      "sha256": "b45cba1970f2d5d6d8cce4e225cfece69de5eb63f76555a37655edaba70e5c8a",
+      "ast_test_definitions": 1,
+      "g1_observed_cases": {},
+      "limit": "Family/node existence and report occurrence only, not full RA assertion or dependency proof"
+    },
+    "project_management/tests/test_report_history_recovery.py": {
+      "exists": true,
+      "sha256": "c4bca9fca15d5aac79493a2e5c91425ed66c9fc26e5d0fdb310dfd0cfa4f6f71",
+      "ast_test_definitions": 6,
+      "g1_observed_cases": {},
+      "limit": "Family/node existence and report occurrence only, not full RA assertion or dependency proof"
+    },
+    "project_management/tests/test_report_history_period.py": {
+      "exists": true,
+      "sha256": "dea2d74e06ef6fd5c4d34de94fe178e1858e694fd6a16fb2272eb83fe418bcad",
+      "ast_test_definitions": 14,
+      "g1_observed_cases": {},
+      "limit": "Family/node existence and report occurrence only, not full RA assertion or dependency proof"
+    },
+    "project_management/tests/test_report_preparation.py": {
+      "exists": true,
+      "sha256": "d48a0b1c0639790bf6cd540d826aa32955254e5bda966210f498d347ec040e9f",
+      "ast_test_definitions": 12,
+      "g1_observed_cases": {},
+      "limit": "Family/node existence and report occurrence only, not full RA assertion or dependency proof"
+    },
+    "project_management/tests/test_report_preparation_store.py": {
+      "exists": true,
+      "sha256": "48d7f14437207ec882a84884ae883aec59fd177c91d2d3f2041b51833205ed1a",
+      "ast_test_definitions": 11,
+      "g1_observed_cases": {},
+      "limit": "Family/node existence and report occurrence only, not full RA assertion or dependency proof"
+    },
+    "ui_web/tests/test_report_daily_ui_views.py": {
+      "exists": true,
+      "sha256": "5b5a8bbc9a3eb28834a306221920062cc4df2ce494aac921d322d7329d411e40",
+      "ast_test_definitions": 10,
+      "g1_observed_cases": {},
+      "limit": "Family/node existence and report occurrence only, not full RA assertion or dependency proof"
+    },
+    "project_management/tests/test_daily_worker_backend.py": {
+      "exists": true,
+      "sha256": "012aff892e7fea1707a778a4f8f8ad29749f0096773d134587d75eb7c79e3c05",
+      "ast_test_definitions": 10,
+      "g1_observed_cases": {},
+      "limit": "Family/node existence and report occurrence only, not full RA assertion or dependency proof"
+    },
+    "project_management/tests/test_daily_worker_recovery.py": {
+      "exists": true,
+      "sha256": "c7375b3ebfdff31f31d834437a3d0650db4716379a10d4ad96465215a597919c",
+      "ast_test_definitions": 3,
+      "g1_observed_cases": {},
+      "limit": "Family/node existence and report occurrence only, not full RA assertion or dependency proof"
+    },
+    "project_management/tests/test_daily_reprepare_backend.py": {
+      "exists": true,
+      "sha256": "76c0e85b15c006a2ffaddbf4cdccab7c0c6acf7811d13d6908fe2aa6de21ea6f",
+      "ast_test_definitions": 5,
+      "g1_observed_cases": {},
+      "limit": "Family/node existence and report occurrence only, not full RA assertion or dependency proof"
+    },
+    "project_management/tests/test_daily_preparation_terminal.py": {
+      "exists": true,
+      "sha256": "457e7a9573d83b7d5cfe79b38f94d777c44ba42de146169aaa2419307ffb526d",
+      "ast_test_definitions": 3,
+      "g1_observed_cases": {},
+      "limit": "Family/node existence and report occurrence only, not full RA assertion or dependency proof"
+    },
+    "project_management/tests/test_report_history_validator_fix2.py": {
+      "exists": true,
+      "sha256": "bfe25d6b6322a79590541b8744e1fdd66ccb84c210f65084157b10a149c4407a",
+      "ast_test_definitions": 2,
+      "g1_observed_cases": {
+        "project_management.tests.test_report_history_validator_fix2.TestPreparedSeedValidationFix2::test_should_reject_existing_seed_with_context_meeting_mismatch_or_unknown_keys": "nonhost-pure-product",
+        "project_management.tests.test_report_history_validator_fix2::test_should_reject_bad_nested_context_records[row_unknown-<lambda>]": "nonhost-pure-product",
+        "project_management.tests.test_report_history_validator_fix2::test_should_reject_bad_nested_context_records[row_bad_visibility-<lambda>]": "nonhost-pure-product",
+        "project_management.tests.test_report_history_validator_fix2::test_should_reject_bad_nested_context_records[weekly_dangling_action-<lambda>]": "nonhost-pure-product",
+        "project_management.tests.test_report_history_validator_fix2::test_should_reject_bad_nested_context_records[weekly_period_dict-<lambda>]": "nonhost-pure-product",
+        "project_management.tests.test_report_history_validator_fix2::test_should_reject_bad_nested_context_records[note_dangling_action-<lambda>]": "nonhost-pure-product",
+        "project_management.tests.test_report_history_validator_fix2::test_should_reject_bad_nested_context_records[action_bad_basis-<lambda>]": "nonhost-pure-product",
+        "project_management.tests.test_report_history_validator_fix2::test_should_reject_bad_nested_context_records[action_bad_state-<lambda>]": "nonhost-pure-product",
+        "project_management.tests.test_report_history_validator_fix2::test_should_reject_bad_nested_context_records[observation_bad_state-<lambda>]": "nonhost-pure-product",
+        "project_management.tests.test_report_history_validator_fix2::test_should_reject_bad_nested_context_records[summary_bad_hash-<lambda>]": "nonhost-pure-product",
+        "project_management.tests.test_report_history_validator_fix2::test_should_reject_bad_nested_context_records[bad_publication_ref-<lambda>]": "nonhost-pure-product",
+        "project_management.tests.test_report_history_validator_fix2::test_should_reject_bad_nested_context_records[selected_daily_publications-<lambda>]": "nonhost-pure-product",
+        "project_management.tests.test_report_history_validator_fix2::test_should_reject_bad_nested_context_records[persistent_unknown-<lambda>]": "nonhost-pure-product",
+        "project_management.tests.test_report_history_validator_fix2::test_should_reject_bad_nested_context_records[bad_meeting_type-<lambda>]": "nonhost-pure-product"
+      },
+      "limit": "Family/node existence and report occurrence only, not full RA assertion or dependency proof"
+    },
+    "project_management/tests/test_report_preparation_read_shapes.py": {
+      "exists": true,
+      "sha256": "d080fe379b63f05d0dd435154de566e7ab8e4b5153977e54aee7319e7726654d",
+      "ast_test_definitions": 3,
+      "g1_observed_cases": {},
+      "limit": "Family/node existence and report occurrence only, not full RA assertion or dependency proof"
+    },
+    "ui_web/tests/test_report_daily_ui_browser.py": {
+      "exists": true,
+      "sha256": "66f66c1a4a7e1b1b239fdaff37b8df9e8570f401e15110f1f9badc90f649737e",
+      "ast_test_definitions": 4,
+      "g1_observed_cases": {},
+      "limit": "Family/node existence and report occurrence only, not full RA assertion or dependency proof"
+    }
+  },
+  "limits": [
+    "No collection/import/test execution; AST existence is not acceptance",
+    "A testcase occurring in G1 does not prove every RA attached to its family",
+    "Historical SDK/private-runtime receipts do not automatically qualify released dev12",
+    "Safety classification must include fixtures before executing any selected node"
+  ]
+}
