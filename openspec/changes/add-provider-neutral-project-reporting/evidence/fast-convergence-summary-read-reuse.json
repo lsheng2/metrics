@@ -1,0 +1,57 @@
+{
+  "kind": "lock-local-summary-journal-read-reuse",
+  "base_commit": "88e44ba5c4e7a780d17732e4ef0e0c4b21bdf3b7",
+  "implementation": {
+    "path": "D:\\AIGC\\m13-1207\\summary-read-reuse-quotes-20261207-2324-d8e4\\report.json",
+    "sha256": "1c9e8407cade5fe9d871529ff2014e9d68f174df98872ce65d8c91a24dcb6fb4",
+    "memory_passed": 32,
+    "memory_pytest_seconds": 22.02,
+    "targeted_git_passed": 2,
+    "targeted_git_pytest_seconds": 52.70,
+    "bound_inputs": 2746
+  },
+  "independent_review": {
+    "path": "D:\\AIGC\\m13-1207\\independent-summary-quotes-20261207-2341-f6c2\\final-review.json",
+    "sha256": "b3fa9a7a61d1cefb516aae4dc83cf8516854fd98c9032a8f9bba07d1e5ab6d14",
+    "verdict": "PASS for this delta only",
+    "fresh_git_passed": 2,
+    "pytest_seconds": 46.67,
+    "job_seconds": 49.245,
+    "normal_complete_empty": true,
+    "emergency_cleanup": false,
+    "network_attempts": 0,
+    "source_unchanged": true,
+    "cross_vendor": false
+  },
+  "preserved_blocker": {
+    "review": "D:\\AIGC\\m13-1207\\independent-summary-read-reuse-20261207-2319-a7f3\\final-review.json",
+    "sha256": "9c1338efe5dcacee0d2d3f033a46749a71ea7db92867e586d8c28d453c8895dd",
+    "finding": "Parent-prefix filtering discarded Git-quoted observation names that the original direct collector rejected.",
+    "actual_git_red": "1 failed, 1 passed; old collector rejected but candidate claim returned false.",
+    "correction": "Restore original observation collector and calls; no quoting parser, broad fallback or storage change.",
+    "green": "Quoted observation rejected as ANALYSIS_INVALID; quoted unrelated sibling still returns false; neither grows HEAD."
+  },
+  "source_sha256": {
+    "project_management/services/summary_journal.py": "53bdabe58bef5fb661b571387a45cb5ef2c0816a7582286860d6e119b1b4d36c",
+    "project_management/services/summary_journal_reads.py": "48171d729c095f84c73d24873a6811fcc70b9f9a7ed11fad56964bbe64a6b2a1",
+    "project_management/tests/test_summary_journal_read_reuse.py": "59692d52e6f0e5dbdcc202235e23f6ca19157ce05672520e65e61cf1ade8b71f"
+  },
+  "read_counts": {
+    "units": ["directory_listings", "intent_reads", "appends"],
+    "claim": {"before": [3, 2, 1], "after": [2, 1, 1]},
+    "cancel": {"before": [4, 3, 1], "after": [3, 2, 1]},
+    "observation": {"before": [3, 1, 1], "after": [2, 1, 1]},
+    "settlement": {"before": [6, 1, 1], "after": [4, 1, 1]}
+  },
+  "preserved_contract": [
+    "Four canonical event hashes, paths, fingerprints, ordering and returned state.",
+    "Per-operation permission, identity, deadline and cancellation checks.",
+    "Append boundaries, quota, CAS, recovery and materialized-checkout protection.",
+    "Fresh post-append reads; no cross-lock or cross-call cache."
+  ],
+  "carried_evidence": "The original five real-Git regressions remain prior evidence with dependency rationale in the implementation report; they were not rerun or added to current fresh counts.",
+  "docs_impact": "none: internal redundant-read removal; public behavior, configuration and operator commands unchanged.",
+  "performance_qualified": false,
+  "full_ra67_accepted": false,
+  "parent_accepted": false
+}

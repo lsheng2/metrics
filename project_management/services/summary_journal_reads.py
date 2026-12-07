@@ -64,6 +64,9 @@ class SummaryJournalReads:
             return chain, tuple(snapshots)
 
     def _analysis_attempt(self, repository, attempt_id):
+        return self._analysis_attempt_material(repository, attempt_id)[0]
+
+    def _analysis_attempt_material(self, repository, attempt_id, *, reuse_paths=False):
         validate_uuid(attempt_id)
         path = f'analysis_attempts/{attempt_id}/intent.json'
         envelope = self._analysis_envelope(repository, path, 'intent')
@@ -89,22 +92,24 @@ class SummaryJournalReads:
                     or attempt.request.output_schema_sha256 != attempt.output_schema_hash
                     or sha256_bytes(attempt.prepared.input_content.encode()) != attempt.prepared.input_hash):
                 raise ValueError
-            if self._analysis_cancel_requested(repository, attempt_id, envelope):
+            # Only locked write preparation reuses this call-local, pre-append listing.
+            paths = tuple(repository.list_files(f'analysis_attempts/{attempt_id}')) if reuse_paths else None
+            if self._analysis_cancel_requested(repository, attempt_id, envelope, paths=paths):
                 attempt = replace(attempt, cancel_requested=True)
             dispatch_path = f'analysis_attempts/{attempt_id}/dispatch.json'
-            if dispatch_path in repository.list_files(f'analysis_attempts/{attempt_id}'):
+            if dispatch_path in (repository.list_files(f'analysis_attempts/{attempt_id}') if paths is None else paths):
                 dispatch = self._analysis_envelope(repository, dispatch_path, 'dispatch')
                 if (dispatch['attempt_id'] != attempt_id
                         or dispatch['payload']['intent_hash'] != content_hash(envelope)):
                     raise ValueError
                 attempt = replace(attempt, dispatched=True)
-            return attempt
+            return attempt, envelope, paths
         except (KeyError, ValueError, TypeError, AttributeError):
             raise AnalysisError('ANALYSIS_INVALID') from None
 
-    def _analysis_cancel_requested(self, repository, attempt_id, intent):
+    def _analysis_cancel_requested(self, repository, attempt_id, intent, *, paths=None):
         path = f'analysis_attempts/{attempt_id}/cancel.json'
-        if path not in repository.list_files(f'analysis_attempts/{attempt_id}'):
+        if path not in (repository.list_files(f'analysis_attempts/{attempt_id}') if paths is None else paths):
             return False
         cancel = self._analysis_envelope(repository, path, 'cancel')
         try:

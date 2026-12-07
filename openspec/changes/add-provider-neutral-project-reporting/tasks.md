@@ -7,17 +7,21 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: one first-prepare diagnostic completes normally in269.421s,3summaries.
-Worker821 Git calls take175.933s of219.075s.2764 inputs unchanged; previous
-authoring/startup failures remain retained. Architecture review selects limited
-lock-local attempt/intent/listing reuse, not removal of identity or durable writes.
-Next: TDD that one module-local wave in summary_journal[_reads].py and a new
-test_summary_journal_read_reuse.py. Preserve public interfaces, frozen tests,
-per-operation checks, exact event bytes/order and fresh reads after append.
-No frozen feature-list tests or product behavior changed. No whole-week retry.
+Now: narrower lock-local reuse passed32 memory and2 quoted-path real-Git cases.
+Independent2-case rerun passed46.67s/49.245s Job, normal complete-empty. Original
+observation collector/calls are restored; quoted observation rejects and unrelated
+quoted sibling retains its old result. The failed candidate remains recorded in
+evidence/fast-convergence-summary-read-reuse.json; no performance claim follows.
+Next: re-plan the harness-only whole-journey ceiling to2700s for NEW runs, with
+one absolute deadline shared by outer Job/worker/synthetic-model lifetime.
+Keep readiness20s/45s, service stop15s, failure cleanup5s, browser/product call
+deadlines and every existing week assertion unchanged. No arbitrary CLI override.
+No frozen feature-list tests or product behavior changed.
 Prior run used285.95s before first Finalize; runtime tasks used0.410/0.127/0.116s.
-Measured Git fan-out dominates; safe reduction and whole-week viability are not
-yet demonstrated. The selected small wave is not promised to solve the full gap.
+Measured Git fan-out dominates:821 worker calls/175.933s of219.075s. This limited
+wave is not a full-week performance solution. The full-week appendix has no300s
+product SLA; any new journey budget needs a separate measured re-plan, not an
+extension of a running/failed packet or weakened assertions.
 Blockers: HSD API reference retrieval is policy-blocked. Full RA67 remains unproven;
 the five failed week packets remain failures, not completed-day evidence.
 Other retained parent/evidence work is still open, not reduced to human-only gates.
@@ -25,13 +29,18 @@ Live/data/publication
 permissions and whole-product human acceptance remain separate.
 Assumptions: retain admitted dev12/de8c007 for Dashboard; do not silently promote
 HEAD or remove parent requirements to manufacture closure. No ordinary-serve rerun.
-Budget: one implementation wave with focused memory proofs and named retained
-regressions. Replan on failure or wider contract need. No broad suite or native
-first-prepare/full-week rerun yet; independently review benefit/risk before it.
+Budget: one harness-only wave, focused deterministic deadline tests, independent
+delta review, then at most one fresh full-week run with2700s operation/5s cleanup.
+Rationale:8 prepare flows (6 main dates+2 gap) at230s first-prepare reference,
+8 editing/export allowances of80s, plus220s setup/weekly/cleanup allowance.
+These are conservative planning allowances, not measured later-day durations or
+a latency SLA. Source/code/runtime/old packet deadlines remain immutable.
+Do not repeat first-prepare profiling solely to measure this small read saving.
+First execution failure stops the new packet; retain evidence and re-plan.
 No legacy L2 driver, live execution, runtime promotion or acceptance rewrite.
-Files: tasks.md, scoped evidence, services/summary_journal.py,
-services/summary_journal_reads.py and tests/test_summary_journal_read_reuse.py
-under project_management. No other product files or existing frozen tests.
+Files: tasks.md/scoped evidence; next wave owns only
+scripts/validation/project_week_owned.py, scripts/tests/test_project_week_owned.py
+and docs/development/reporting-delivery.md. No product or frozen-oracle edits.
 Authority: this remains the sole execution ledger; matrices record facts, not plans.
 
 ## Current Owner Decisions

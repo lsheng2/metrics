@@ -74,7 +74,7 @@ class SummaryJournal(SummaryAdoptions, SummaryJournalReads):
 
     def claim_analysis_dispatch(self, actor, project_id, stage_id, attempt_id, *, cancel_requested=None):
         with self._analysis_repository(actor, project_id, stage_id) as repository:
-            attempt = self._analysis_attempt(repository, attempt_id)
+            attempt, intent, _ = self._analysis_attempt_material(repository, attempt_id, reuse_paths=True)
             if attempt.cancel_requested:
                 raise AnalysisError('ANALYSIS_CANCELED')
             self._cancel_if_requested(cancel_requested)
@@ -86,7 +86,6 @@ class SummaryJournal(SummaryAdoptions, SummaryJournalReads):
             chain, _ = self._analysis_source(repository, attempt.source_key)
             if chain[-1].capture_id != attempt.prepared.target_capture_id:
                 raise AnalysisError('ANALYSIS_SOURCE_CHANGED')
-            intent = self._analysis_envelope(repository, f'analysis_attempts/{attempt_id}/intent.json', 'intent')
             payload = {'intent_hash': content_hash(intent), 'claimed_at': datetime.now(UTC).isoformat()}
             self._append_analysis(repository, attempt_id, 'dispatch', payload,
                                   f'analysis_attempts/{attempt_id}/dispatch.json')
@@ -94,10 +93,9 @@ class SummaryJournal(SummaryAdoptions, SummaryJournalReads):
 
     def request_analysis_cancel(self, actor, project_id, stage_id, attempt_id):
         with self._analysis_repository(actor, project_id, stage_id, observation=True) as repository:
-            attempt = self._analysis_attempt(repository, attempt_id)
+            attempt, intent, _ = self._analysis_attempt_material(repository, attempt_id, reuse_paths=True)
             if attempt.cancel_requested:
                 return attempt
-            intent = self._analysis_envelope(repository, f'analysis_attempts/{attempt_id}/intent.json', 'intent')
             payload = {'intent_hash': content_hash(intent), 'requested_at': datetime.now(UTC).isoformat()}
             self._append_analysis(repository, attempt_id, 'cancel', payload,
                                   f'analysis_attempts/{attempt_id}/cancel.json')
@@ -105,7 +103,7 @@ class SummaryJournal(SummaryAdoptions, SummaryJournalReads):
 
     def record_analysis_observation(self, actor, project_id, stage_id, attempt_id, observation, *, cancellation=False):
         with self._analysis_repository(actor, project_id, stage_id, observation=True) as repository:
-            attempt = self._analysis_attempt(repository, attempt_id)
+            attempt, _, _ = self._analysis_attempt_material(repository, attempt_id, reuse_paths=True)
             if not attempt.dispatched:
                 raise AnalysisError('ANALYSIS_INVALID')
             paths = self._analysis_observation_paths(repository, attempt_id)
@@ -125,7 +123,7 @@ class SummaryJournal(SummaryAdoptions, SummaryJournalReads):
 
     def _record_analysis_settlement(self, actor, project_id, stage_id, attempt_id, observation, contract):
         with self._analysis_repository(actor, project_id, stage_id, observation=True) as repository:
-            attempt = self._analysis_attempt(repository, attempt_id)
+            attempt, _, paths = self._analysis_attempt_material(repository, attempt_id, reuse_paths=True)
             if not attempt.dispatched or len(self._analysis_observation_paths(repository, attempt_id)) not in {16, 17}:
                 raise AnalysisError('ANALYSIS_INVALID')
             try:
@@ -148,7 +146,7 @@ class SummaryJournal(SummaryAdoptions, SummaryJournalReads):
                     if recorded.run_id != snapshot.run_id:
                         raise AnalysisError('ANALYSIS_RESULT_INVALID')
             path = f'analysis_attempts/{attempt_id}/settlement.json'
-            if path in repository.list_files(f'analysis_attempts/{attempt_id}'):
+            if path in paths:
                 existing = self._analysis_envelope(repository, path, 'settlement')
                 if existing['attempt_id'] != attempt_id or canonical_bytes(existing['payload']) != canonical_bytes(data):
                     raise AnalysisError('ANALYSIS_RESULT_INVALID')
