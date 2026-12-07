@@ -36,6 +36,8 @@ HOST_EXIT_CALLBACKS = (
     # portalocker's hook suppresses release errors; require an already empty
     # owned resource set instead of using it to hide an owner-close failure.
     ('portalocker.utils', '_release_locks_at_exit', 'portalocker.utils', 'empty_lock_registry'),
+    ('openpyxl.worksheet._writer', '_openpyxl_shutdown', 'openpyxl.worksheet._writer',
+     'empty_openpyxl_temp_registry'),
     ('certifi.core', 'exit_cacert_ctx', 'certifi.core', 'required'),
 )
 HOST_EXIT_FINALIZERS = (

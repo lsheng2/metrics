@@ -53,7 +53,7 @@ def build_inventory_probe(artifacts):
         with payload.open('x', encoding='utf-8') as output:
             output.write(body)
         return run_owned_capture(
-            (sys.executable, '-I', str(ROOT / 'ai_host/tests/exit_inventory_entry.py'),
+            (sys.executable, '-I', '-B', str(ROOT / 'ai_host/tests/exit_inventory_entry.py'),
              str(ROOT), *map(str, args), mode, str(payload)),
             cwd=ROOT, artifacts=artifacts / 'capture', timeout=12,
             environment=tuple((key, value) for key, value in os.environ.items()
@@ -334,3 +334,156 @@ print('stop-observed-without-frame-scan')
     assert result.returncode == 0, result.stdout + result.stderr
     assert 'stream_stop_finished' in result.stdout
     assert 'stop-observed-without-frame-scan' in result.stdout
+
+
+def test_saved_openpyxl_workbook_needs_no_callback_on_ordinary_exit(tmp_path, probe):
+    result = probe("""
+import json
+from io import BytesIO
+from pathlib import Path
+from zipfile import ZipFile
+from django.conf import settings
+settings.configure(
+    INSTALLED_APPS=['django.contrib.auth', 'django.contrib.contenttypes', 'project_management'],
+    DATABASES={'default': {'ENGINE': 'django.db.backends.sqlite3',
+                           'NAME': str(Path(sys.argv[2]) / 'catalog.sqlite3')}},
+)
+import django
+django.setup()
+from django.db import connection
+with connection.cursor() as cursor:
+    cursor.execute('SELECT 1')
+    assert cursor.fetchone() == (1,)
+from ai_host.exit_inventory import get_exit_capture
+from ai_host.management.commands.serve import Command
+from openpyxl import Workbook
+from openpyxl.worksheet import _writer
+created = []
+original_create = _writer.create_temporary_file
+def observe_create(*args, **kwargs):
+    path = original_create(*args, **kwargs)
+    assert path in _writer.ALL_TEMP_FILES and Path(path).is_file()
+    created.append(path)
+    return path
+book = Workbook()
+book.active.append(['synthetic workbook', 7])
+try:
+    _writer.create_temporary_file = observe_create
+    with BytesIO() as output:
+        book.save(output)
+        with ZipFile(output) as package:
+            assert b'synthetic workbook' in package.read('xl/worksheets/sheet1.xml')
+finally:
+    _writer.create_temporary_file = original_create
+    book.close()
+assert created and all(not Path(path).exists() for path in created)
+assert type(_writer.ALL_TEMP_FILES) is list and _writer.ALL_TEMP_FILES == []
+origins = [row[3] for row in get_exit_capture().callbacks if row[0] is _writer._openpyxl_shutdown]
+assert origins == ['openpyxl.worksheet._writer']
+print(json.dumps({'event': 'workbook_temp_lifecycle', 'created_and_removed': len(created),
+                  'registry_empty': True, 'callback_origins': origins}), flush=True)
+Command()._exit(0)
+""", tmp_path, mode='command-exit')
+    assert result.returncode == 0, result.stdout + result.stderr
+    rows = [json.loads(line) for line in result.stdout.splitlines() if line.startswith('{')]
+    witness = next(row for row in rows if row.get('event') == 'workbook_temp_lifecycle')
+    assert witness['created_and_removed'] >= 1 and witness['registry_empty']
+    inventory = next(row for row in rows if row.get('event') == 'serve_exit_inventory')
+    assert inventory['errors'] == []
+    assert next(row for row in inventory['atexit']
+                if row['callback'] == 'openpyxl.worksheet._writer._openpyxl_shutdown') == {
+                    'callback': 'openpyxl.worksheet._writer._openpyxl_shutdown',
+                    'registrant': 'openpyxl.worksheet._writer', 'cleanup': 'not_required_empty',
+                }
+    cleanup = next(row for row in rows if row.get('event') == 'serve_exit_cleanup')
+    assert cleanup['errors'] == []
+
+
+@pytest.mark.parametrize('registry', ['live', 'stale', 'missing', 'none', 'tuple', 'dict', 'falsey-list'])
+def test_openpyxl_registry_refusal_never_touches_registered_paths(registry, tmp_path, probe):
+    result = probe("""
+import json
+from pathlib import Path
+from openpyxl.worksheet import _writer
+from ai_host.exit_inventory import collect_exit_inventory as inspect
+kind = sys.argv[2]
+path = Path(sys.argv[3]) / 'owned-synthetic.txt'
+original = _writer.ALL_TEMP_FILES
+assert type(original) is list and original == []
+class FalseyList(list):
+    def __bool__(self):
+        return False
+try:
+    if kind != 'stale':
+        path.write_bytes(b'synthetic-must-remain')
+    if kind in {'live', 'stale'}:
+        _writer.ALL_TEMP_FILES = [str(path)]
+    elif kind == 'missing':
+        del _writer.ALL_TEMP_FILES
+    else:
+        _writer.ALL_TEMP_FILES = {'none': None, 'tuple': (), 'dict': {},
+                                  'falsey-list': FalseyList([str(path)])}[kind]
+    inventory = inspect()
+    assert all(callback is not _writer._openpyxl_shutdown for _, callback in inventory._callbacks)
+    inventory.cleanup_callbacks()
+    inventory.cleanup_finalizers()
+    assert path.exists() == (kind != 'stale')
+    if kind != 'stale':
+        assert path.read_bytes() == b'synthetic-must-remain'
+    print(json.dumps({'report': inventory.report, 'errors': inventory.errors,
+                      'registered_path_untouched': True, 'callback_scheduled': False}))
+finally:
+    _writer.ALL_TEMP_FILES = original
+    path.unlink(missing_ok=True)
+""", registry, tmp_path)
+    assert result.returncode == 0, result.stdout + result.stderr
+    data = json.loads(result.stdout)
+    assert data['registered_path_untouched'] and not data['callback_scheduled']
+    assert not tuple(tmp_path.iterdir())
+    nonempty = registry in {'live', 'stale'}
+    assert data['errors'] == ['openpyxl_temp_files_remaining' if nonempty else 'invalid_openpyxl_temp_registry']
+    assert next(row for row in data['report']['atexit']
+                if row['callback'] == 'openpyxl.worksheet._writer._openpyxl_shutdown')['cleanup'] == (
+                    'blocked_by_temp_files' if nonempty else 'invalid_temp_registry')
+
+
+@pytest.mark.parametrize('registration', ['impostor', 'origin', 'args', 'kwargs'])
+def test_openpyxl_callback_still_requires_exact_identity_origin_and_no_arguments(registration, probe):
+    result = probe("""
+import atexit, json
+from openpyxl.worksheet import _writer
+from ai_host.exit_inventory import collect_exit_inventory as inspect
+calls = []
+extra = _writer._openpyxl_shutdown
+kind = sys.argv[2]
+assert type(_writer.ALL_TEMP_FILES) is list and _writer.ALL_TEMP_FILES == []
+try:
+    if kind == 'impostor':
+        def extra():
+            calls.append(True)
+        extra.__module__ = 'openpyxl.worksheet._writer'
+        extra.__qualname__ = '_openpyxl_shutdown'
+        exec('atexit.register(extra)', {'__name__': _writer.__name__, 'atexit': atexit, 'extra': extra})
+    elif kind == 'origin':
+        atexit.register(extra)
+    elif kind == 'args':
+        exec('atexit.register(_openpyxl_shutdown, 1)', vars(_writer))
+    else:
+        exec('atexit.register(_openpyxl_shutdown, unexpected=True)', vars(_writer))
+    inventory = inspect()
+    assert all(callback is not extra for _, callback in inventory._callbacks)
+    inventory.cleanup_callbacks()
+    inventory.cleanup_finalizers()
+    assert calls == []
+    print(json.dumps({'report': inventory.report, 'errors': inventory.errors}))
+finally:
+    atexit.unregister(extra)
+""", registration)
+    assert result.returncode == 0, result.stdout + result.stderr
+    data = json.loads(result.stdout)
+    assert data['errors'] == ['unknown_atexit_callback']
+    rows = [row for row in data['report']['atexit']
+            if row['callback'] == 'openpyxl.worksheet._writer._openpyxl_shutdown']
+    assert len(rows) == 2
+    assert rows[0]['cleanup'] == 'not_required_empty'
+    assert rows[1]['cleanup'] == 'unknown'

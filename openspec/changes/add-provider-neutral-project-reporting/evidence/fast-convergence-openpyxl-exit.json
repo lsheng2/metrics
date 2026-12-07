@@ -1,0 +1,45 @@
+{
+  "kind": "exact-empty-openpyxl-exit-resource-rule",
+  "base_commit": "1fb1da91440632a1aa652c66318399e4637dfcae",
+  "implementation": {
+    "path": "D:\\AIGC\\m13-1207\\openpyxl-exit-20261208-0015-6d3a\\report.json",
+    "sha256": "9388fe57764215be809e59fa1f23c8f8dc5372655c359155b66e0bb7eda82345",
+    "red": "Actual workbook created and removed one tempfile; empty registry; ordinary _exit(0) returned3 for unknown callback.",
+    "green_passed": 24,
+    "pytest_seconds": 20.70,
+    "django_check": "0 issues",
+    "bound_inputs_each": 2905
+  },
+  "independent_review": {
+    "path": "D:\\AIGC\\m13-1207\\independent-openpyxl-exit-alias-20261208-0033-e2b6\\final-review.json",
+    "sha256": "3142d8ba0604c1013ac572a58fcb2fc61dd8e4b881e4535fc21ee16ff252c2c4",
+    "verdict": "PASS for this delta",
+    "fresh_host_only_passed": 24,
+    "pytest_seconds": 21.99,
+    "outer_job": "normal complete-empty, no emergency cleanup",
+    "inner_probes": "24 completed without abort; expected negative exit1/3 retained.",
+    "source_dependency_and_prior_packet_hashes": "unchanged"
+  },
+  "preserved_review_failure": {
+    "path": "D:\\AIGC\\m13-1207\\independent-openpyxl-exit-20261208-0029-a9c5\\final-review.json",
+    "sha256": "3a2367e34b5b80ce597ebbae9e3981c2205392bd9de1e2f9340216a402ddc4f5",
+    "cause": "Reviewer counted pytest current symlink and its target twice.",
+    "tests": "NOT_RUN",
+    "correction": "New packet verifies in-root unique receipt targets and separately records aliases; no old artifact or test outcome changed."
+  },
+  "source_sha256": {
+    "ai_host/settings.py": "72b90f40a2532caada7704859d12983552f6d0d8ed50ca54d0b0d6446afb2341",
+    "ai_host/exit_inventory.py": "916bf0c2c7dc10cce9b9c8980e05c39c5944f13612cf16151580a66c0a252df0",
+    "ai_host/tests/test_serve_exit_inventory.py": "6d7e31d179c6ba3662571536af53532c0060dc9efc5fc72f71a0afd081e8d4a2"
+  },
+  "rule": "Exact callback object/origin with no args/kwargs; only empty built-in ALL_TEMP_FILES list is not_required_empty. Callback is never queued.",
+  "negative_contract": "Nonempty including stale paths, missing/malformed/falsey subclass registry, impostor, foreign origin and arguments remain refused. No registered path traversal/stat/deletion.",
+  "safety": "Original creator-held probes retain12s/3s; outer proofs300s/5s. No provider/model/browser execution; runner external-network guard and reviewed local-only child code, not universal OS network audit.",
+  "docs_impact": "operations",
+  "human_docs": ["docs/development/reporting-delivery.md#ordinary-host-entry-recovery"],
+  "historical_failed_app_registry": "unknown; not reconstructed from the later passing probe",
+  "wednesday_restart_qualified": false,
+  "full_ra67_accepted": false,
+  "performance_qualified": false,
+  "parent_accepted": false
+}

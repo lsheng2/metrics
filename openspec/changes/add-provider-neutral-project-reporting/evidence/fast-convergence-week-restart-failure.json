@@ -1,0 +1,30 @@
+{
+  "kind": "original-full-week-wednesday-stop-failure",
+  "source_commit": "1fb1da91440632a1aa652c66318399e4637dfcae",
+  "report": "D:\\AIGC\\m13-1207\\independent-full-week-1fb1da9-20261207-2356-b7e4\\final-review.json",
+  "sha256": "7717a01971918f17a4fc3d93b184bac9ca5c0ef1a96759cc9035e90c90468d40",
+  "native_attempts": 1,
+  "operation_cap_seconds": 2700,
+  "failure_cleanup_cap_seconds": 5,
+  "cli_seconds": 505.227,
+  "completed_dates": ["2026-10-26", "2026-10-27"],
+  "scoped_results": "Original duplicate-prepare, Save/reopen/Finalize, canonical publication and export assertions passed for these two dates only.",
+  "summary_dispatches": 3,
+  "failure": "Wednesday restart: original app exits nonzero with unknown_atexit_callback for openpyxl.worksheet._writer._openpyxl_shutdown.",
+  "replacement_app_created": false,
+  "model_exit_code": 0,
+  "outer_job": "emergency complete-empty, not normal qualification",
+  "source_runtime_chrome_stable": true,
+  "not_reached": ["Wednesday journey", "stale409", "weekly", "next-week seed", "pending-gap"],
+  "root_cause_investigation": {
+    "producer": "project_management/reporting/report_exports.py -> export_excel.py -> openpyxl3.1.5",
+    "registration": "openpyxl/worksheet/_writer.py registers _openpyxl_shutdown at import.",
+    "resource_contract": "WorksheetWriter.cleanup removes each successful writer's tempfile and registry entry. The atexit callback otherwise deletes paths still in ALL_TEMP_FILES.",
+    "consumer": "ai_host/settings.py HOST_EXIT_CALLBACKS and exit_inventory.py have no matching rule.",
+    "selected_repair": "Recognize only the exact callback/origin with an actual empty registry; never invoke its unverified path-deletion cleanup. Nonempty/missing/malformed registry stays a failure.",
+    "verification": "Pending focused real-library/native exit tests and independent delta review."
+  },
+  "full_ra67_accepted": false,
+  "performance_qualified": false,
+  "parent_accepted": false
+}

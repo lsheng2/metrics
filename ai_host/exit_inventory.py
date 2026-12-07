@@ -97,6 +97,17 @@ def _callback_rows(entries, rules, errors, category, *, resources_clear, cleanup
             row['cleanup'] = 'blocked_by_live_locks' if held else 'not_required_empty'
             if held:
                 errors.append('unreleased_file_lock')
+        elif action == 'empty_openpyxl_temp_registry':
+            # Export owns deletion; never traverse unverified paths during exit.
+            registry = getattr(sys.modules['openpyxl.worksheet._writer'], 'ALL_TEMP_FILES', None)
+            if type(registry) is not list:
+                row['cleanup'] = 'invalid_temp_registry'
+                errors.append('invalid_openpyxl_temp_registry')
+            elif registry:
+                row['cleanup'] = 'blocked_by_temp_files'
+                errors.append('openpyxl_temp_files_remaining')
+            else:
+                row['cleanup'] = 'not_required_empty'
         elif action == 'required':
             if not resources_clear:
                 row['cleanup'] = 'blocked_by_live_resources'

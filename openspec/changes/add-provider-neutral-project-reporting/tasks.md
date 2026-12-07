@@ -7,13 +7,19 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: narrower lock-local reuse committed asd99bc51 after independent delta signoff;
-evidence/fast-convergence-summary-read-reuse.json retains the failed candidate.
-Harness-only2700s re-plan has RED3/GREEN43 L0 models and independent43-case
-rerun/4.309s normal Job. No code/safety/oracle blocker; size-gate provenance
-clarified. evidence/fast-convergence-week-budget.json retains setup/gate failures.
-Next: commit, then one fresh full-week run. One absolute deadline is shared by
-outer Job/worker/synthetic-model lifetime; no source edits during execution.
+Now: new2700s full-week at1fb1da9 passed Monday/Tuesday, then failed Wednesday
+normal restart: openpyxl's registered shutdown callback is unknown.505.227s,
+not timeout; model exit0, outer emergency complete-empty, no replacement app.
+evidence/fast-convergence-week-restart-failure.json retains the exact failure.
+Candidate repair recognizes only the exact openpyxl callback/origin with an empty
+actual tempfile list; nonempty/missing/malformed remains fail-closed. Real workbook
+export/command-exit RED reproduced exit3; focused GREEN24 and isolated check passed.
+Independent24-node host-only rerun passed21.99s; outer Job normal complete-empty,
+inner probes no abort. Reviewer alias-count preflight failure remains NOT_RUN in
+evidence/fast-convergence-openpyxl-exit.json; no code/safety blocker remains.
+Next: commit, then one NEW full-week at2700s/5s with the original complete oracle;
+no source edits during execution, no resume and stop at first execution failure.
+No unverified path deletion or claim about the dead app's registry.
 Keep readiness20s/45s, service stop15s, failure cleanup5s, browser/product call
 deadlines and every existing week assertion unchanged. No arbitrary CLI override.
 No frozen feature-list tests or product behavior changed.
@@ -29,8 +35,8 @@ Live/data/publication
 permissions and whole-product human acceptance remain separate.
 Assumptions: retain admitted dev12/de8c007 for Dashboard; do not silently promote
 HEAD or remove parent requirements to manufacture closure. No ordinary-serve rerun.
-Budget: one harness-only wave, focused deterministic deadline tests, independent
-delta review, then at most one fresh full-week run with2700s operation/5s cleanup.
+Budget: focused ai_host proof and independent review completed; authorize one new
+full-week after the scoped commit,2700s operation/5s cleanup with no resume.
 Rationale:8 prepare flows (6 main dates+2 gap) at230s first-prepare reference,
 8 editing/export allowances of80s, plus220s setup/weekly/cleanup allowance.
 These are conservative planning allowances, not measured later-day durations or
@@ -38,9 +44,9 @@ a latency SLA. Source/code/runtime/old packet deadlines remain immutable.
 Do not repeat first-prepare profiling solely to measure this small read saving.
 First execution failure stops the new packet; retain evidence and re-plan.
 No legacy L2 driver, live execution, runtime promotion or acceptance rewrite.
-Files: tasks.md/scoped evidence; next wave owns only
-scripts/validation/project_week_owned.py, scripts/tests/test_project_week_owned.py
-and docs/development/reporting-delivery.md. No product or frozen-oracle edits.
+Files: tasks.md/scoped evidence, ai_host/settings.py, ai_host/exit_inventory.py,
+ai_host/tests/test_serve_exit_inventory.py and the current reporting delivery guide.
+No export semantics, frozen tests, dependency pin or runtime artifact changes.
 Authority: this remains the sole execution ledger; matrices record facts, not plans.
 
 ## Current Owner Decisions
