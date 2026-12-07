@@ -7,11 +7,13 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: profile repair saved as9425c75; native accepted3 summaries and Save revision2.
-Baseline oracle repair passes6 L0 cases and10 independent offline real-DOM cases,
-including wrong/missing/duplicate pending links and nonempty/missing bindings.
-Next: save this scoped increment; diagnose host cost with one bounded read-only
-profile against retained synthetic storage before considering another full week.
+Now: baseline semantic repair saved asbc8ddd9 (6 L0/10 offline real-DOM cases).
+One read-only storage probe exits normally in2.433s with2847 inputs unchanged.
+verify_identity/head/read_bootstrap each cost about0.23s; full workflow call count
+is unknown, so this is not yet a performance root-cause finding.
+Next: one synthetic first-prepare profiling packet,300s/5s, using existing owned
+lifecycle and isolated data. Record Git call counts/times and worker phase profile,
+then stop normally after draft_ready; no Save/Finalize or full-week attempt.
 No frozen feature-list tests or product behavior changed. No whole-week retry.
 Prior run used285.95s before first Finalize; runtime tasks used0.410/0.127/0.116s.
 Host capture/analyze/draft phases dominate, but their exact cost cause is unproven.
@@ -22,12 +24,14 @@ Live/data/publication
 permissions and whole-product human acceptance remain separate.
 Assumptions: retain admitted dev12/de8c007 for Dashboard; do not silently promote
 HEAD or remove parent requirements to manufacture closure. No ordinary-serve rerun.
-Budget: one read-only storage profile,60s total/5s owned cleanup; no application,
-model or provider launch and no modification of retained historical artifacts.
-No further native week approved; preserve all failures and operation deadlines.
+Budget: one first-prepare diagnostic at300s/5s, synthetic provider/model only.
+Instrumentation stays external, aggregates categories/times without payloads,
+does not bypass guards or alter original calls, and preserves historical artifacts.
+No retry or full-week launch; failure stops the packet. No product optimization
+until actual hot-path attribution establishes the responsible owner.
 No legacy L2 driver, live execution, runtime promotion or acceptance rewrite.
-Files: tasks.md, project_week_ui.py, project_week_browser.py,
-test_project_week_baseline.py and scoped evidence receipt.
+Files: tasks.md and evidence/fast-convergence-storage-probe.json; profiling
+wrappers/results remain outside the checkout. No production edits in this packet.
 Authority: this remains the sole execution ledger; matrices record facts, not plans.
 
 ## Current Owner Decisions

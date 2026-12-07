@@ -1,0 +1,37 @@
+{
+  "kind": "read-only-retained-synthetic-storage-profile",
+  "source_commit": "bc8ddd93bc6ba4b8ef57f9d880346f110ec8506b",
+  "root": "D:\\AIGC\\m13-1207\\ra67-storage-profile-20261207",
+  "sha256": {
+    "probe.py": "94ee05292a4115624d52bda7a6cb43ade88111bfe05054d548b9146101547935",
+    "output/profile.json": "95963f12d43f5ae39cb5e500af4dc64d3082216528f6e95166792976b0524674",
+    "output/job.json": "f809feada583bceb842c7a84dccd78ffa10dfe257a4d2802fd53ab518d9302f9",
+    "output/integrity.json": "194fe13537353a6cf3fb69a3525a8a9a880f5521d140a2d0e417a734067b0ac9"
+  },
+  "execution": {
+    "operation_cap_seconds": 60,
+    "failure_cleanup_cap_seconds": 5,
+    "job_seconds": 2.4332289999583736,
+    "normal_complete_empty": true,
+    "emergency_cleanup": false,
+    "bound_files": 2847,
+    "changed_source_or_historical_files": 0,
+    "application_provider_model_or_week_launch": false
+  },
+  "wall_seconds": {
+    "repository_verify_identity": 0.22871250001480803,
+    "repository_head": 0.23267739999573678,
+    "repository_read_bootstrap": 0.23202649998711422
+  },
+  "interpretation": {
+    "git_invocations": 3,
+    "scope": "Existing GitRunner and CaptureArchiveRepository, isolated environment, retained synthetic archive, original creator handles under private Job.",
+    "measured": "These three small reads each took approximately 0.23s; source/configuration checks were retained.",
+    "not_measured": "Git call counts and attribution inside actual capture/analyze/draft workflow.",
+    "caution": "Profiler cumulative entries overlap; do not sum them as elapsed time or infer the full 285.95s cause from this micro-probe.",
+    "next_question": "Does repeated Git process work dominate one actual synthetic preparation, or is another owner responsible?"
+  },
+  "docs_impact": "none: external diagnostic only; no product behavior or operator command changes.",
+  "full_ra67_accepted": false,
+  "parent_accepted": false
+}
