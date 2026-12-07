@@ -1,0 +1,58 @@
+{
+  "kind": "independent-static-acceptance-reconciliation",
+  "reviewer": "Validation Engineer",
+  "artifact": "D:\\AIGC\\m13-1207\\independent-ra67-ra68-20261207-1924-7f4a\\fc3-static-final\\fc3-reconciliation.json",
+  "sha256": "9461084404aa2dc92445d61ac54afa994b0afed8c66efe82b594b1fbe377d83c",
+  "counts": {
+    "ra": 72,
+    "parent_rows": 39,
+    "ra_whole_pass": 0,
+    "classification": {
+      "implemented-needs-evidence": 45,
+      "partial-assertion-coverage": 19,
+      "partial-implementation": 1,
+      "external-qualification-required": 2,
+      "scoped-proof-current-not-whole-ra": 2,
+      "deferred-not-implemented-or-accepted": 3
+    }
+  },
+  "source_files_checked_against_current_bytes": 46,
+  "exact_nodes": 151,
+  "whole_topic_verdict": "NEEDS_FIX",
+  "interpretation": {
+    "implemented-needs-evidence": "Actual inspected assertions support a subset; no current full-clause proof. Does not assert every product clause implemented.",
+    "partial-assertion-coverage": "Named missing counterexample/observation in reviewed tests, not proof no test exists elsewhere or of a product defect.",
+    "unreviewed": "Explicitly unresolved within this time box; no inferred pass, waiver or missing implementation.",
+    "source_lines": "1-based inclusive, AST-resolved exact Python test definitions; parameterized node base selects its declared variants; decorators in source-assertion-index.json.",
+    "evidence_refs": "Catalog refs support only matched executed assertions. Shared ref on an RA does not qualify every node or clause.",
+    "fixtures": "DraftArchive uses fake Git; pure service/Node lexical proof does not qualify mounted UI, runtime or real publication. No name/existence-only coverage credit."
+  },
+  "remaining_focus": [
+    "RA12: Jira reference reader does not establish a default HSD reference path",
+    "RA29: precreated draft save does not establish new draft creation while AI is unavailable",
+    "RA67: current supplement does not cover original five-day/full-week appendix",
+    "RA38/40 external qualification; RA70-72 deferred, not waived",
+    "Parent product/contract/import/deployment findings remain separate from authoring supplements"
+  ],
+  "next_nonbrowser_bundle": [
+    "project_management/tests/test_report_authoring_content.py::test_should_reject_forged_targets_unsafe_fragments_receipts_and_stale_cas",
+    "project_management/tests/test_report_authoring_content.py::test_should_replay_same_save_command_and_reject_same_command_with_different_payload",
+    "project_management/tests/test_report_authoring_content.py::test_should_keep_colored_link_and_bold_note_when_saved_reopened_rendered_and_published",
+    "project_management/tests/test_report_authoring_content.py::test_should_treat_paint_only_change_as_new_revision",
+    "project_management/tests/test_report_authoring_migration.py::test_should_keep_schema1_legacy_publication_contract_and_literal_text_downloads",
+    "project_management/tests/test_report_authoring_migration.py::test_should_upgrade_existing_schema1_draft_on_first_authored_save_without_rewriting_old_revision_bytes",
+    "project_management/tests/test_report_authoring_migration.py::test_should_publish_schema2_exact_packet_resume_and_download_original_bytes",
+    "project_management/tests/test_report_authoring_packet_validation.py::test_should_reject_schema2_packet_when_selected_history_hash_differs_from_manifest_hash_directly",
+    "project_management/tests/test_report_authoring_references.py::test_shouldSaveReferenceReceiptAfterUserEditsTitlePaintAndPublicationKeepsSourceFacts",
+    "project_management/tests/test_report_authoring_references.py::test_shouldRejectChangedReferenceKeyHrefDuplicateUnknownAndExpiredReceipts",
+    "project_management/tests/test_report_template_library.py::TestReportTemplateLibrary::test_should_create_draft_then_ready_revision_and_preserve_revision_one",
+    "project_management/tests/test_report_template_library.py::TestReportTemplateLibrary::test_should_reject_changed_replay_and_stale_revision_or_hash",
+    "project_management/tests/test_report_template_library.py::TestReportTemplateLibrary::test_should_rollback_all_template_rows_when_audit_fails_before_commit",
+    "project_management/tests/test_report_template_library.py::TestReportTemplateLibrary::test_should_use_archive_and_replay_frozen_snapshot_without_dynamic_latest",
+    "project_management/tests/test_report_template_compilation.py::test_should_require_matrix_for_schema2_readiness_but_keep_valid_matrix_structural_ready",
+    "project_management/tests/test_report_template_compilation.py::test_should_reject_unknown_fields_sources_and_non_json_template_values"
+  ],
+  "bundle_status": "NOT_RUN",
+  "scope": "Source assertion review, not test execution or product acceptance; original raw report retains all72 RA and39 parent rows",
+  "docs_impact": "none: evidence attribution only; no product behavior changed"
+}

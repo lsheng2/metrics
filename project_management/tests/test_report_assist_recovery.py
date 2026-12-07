@@ -4,6 +4,8 @@ from uuid import uuid4
 import pytest
 
 from project_management.app.api import report_factories
+from project_management.app.api.reports import AuthoringTemplateSelection
+from project_management import runtime
 from project_management.app.domain.report_assists import MAX_OBSERVATIONS
 from project_management.app.domain.report_authoring import AuthoredEditRequest
 from project_management.app.domain.report_authoring_fragments import plain_text_fragment
@@ -12,6 +14,7 @@ from project_management.app.domain.summary_contracts import AnalysisError
 from project_management.app.domain.task_runs import TaskRunCancellation, TaskRunError
 from project_management.storage.report_assists import ReportAssistStore
 from project_management.tests.test_report_assist_service import assist_environment, submit
+from project_management.tests.report_draft_fixtures import DraftArchive, StaticSourceReader, draft_selection
 
 
 def test_shouldBuildAndSaveManualReportWhenAuthoringProfileCannotLoad(assist_environment, monkeypatch):
@@ -32,6 +35,40 @@ def test_shouldBuildAndSaveManualReportWhenAuthoringProfileCannotLoad(assist_env
         report_factories.build_report_assist_service(draft_service=manual)
     assert unavailable.value.code == 'REPORT_AI_UNAVAILABLE'
     assert env.requests == []
+
+
+def test_shouldCreateRenderAndSaveManualDraftWithoutConsultingAi(tmp_path, monkeypatch):
+    archive = DraftArchive(tmp_path)
+    source = StaticSourceReader(rule_hash=archive.stage.definition_hash)
+
+    def unavailable_profile():
+        raise AnalysisError('ANALYSIS_CONTRACT_INVALID')
+
+    def unexpected_runtime_access():
+        pytest.fail('Manual creation, rendering and saving must not consult runtime readiness')
+
+    monkeypatch.setattr(report_factories, '_authoring_contract', unavailable_profile)
+    monkeypatch.setattr(runtime, 'get_project_runtime', unexpected_runtime_access)
+    monkeypatch.setattr(report_factories, 'ReportSourceReader', lambda *args: source)
+    manual = report_factories.build_report_service(project_api=object(), archive=archive, contract=object())
+    draft = manual.create_authored(
+        archive.actor, archive.project.id, archive.stage.id,
+        command_id=str(uuid4()), selection=draft_selection(),
+        template=AuthoringTemplateSelection('builtin', 'daily-standup', '2'),
+    )
+    args = (archive.actor, archive.project.id, archive.stage.id, draft.draft_id)
+    assert manual.get(*args).revision == 1
+    manual.render(*args, revision=1)
+    saved = manual.save_authored(
+        *args, command_id=str(uuid4()), expected_revision=1,
+        expected_revision_hash=draft.revision_hash,
+        edits=(AuthoredEditRequest(str(uuid4()), 'note', {'scope': 'report'},
+                                  plain_text_fragment('Manual work without AI.')),),
+    )
+    reopened = manual.get(*args)
+    assert reopened.revision == saved.revision == 2
+    assert reopened.authored_edits[0].fragment == plain_text_fragment('Manual work without AI.')
+    assert 'Manual work without AI.' in manual.render(*args, revision=2).html_fragment
 
 
 @pytest.mark.parametrize('case', ('invalid_result', 'stale', 'rejected'))

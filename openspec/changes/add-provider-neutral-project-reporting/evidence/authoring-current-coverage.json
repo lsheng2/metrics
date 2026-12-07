@@ -98,7 +98,9 @@
     "fast-convergence-assist-nextweek-proof.json",
     "fast-convergence-joined43-proof.json",
     "fast-convergence-joined67-proof.json",
-    "fast-convergence-independent-workflow-proof.json"
+    "fast-convergence-independent-workflow-proof.json",
+    "fast-convergence-assertion-review.json",
+    "fast-convergence-owner-boundary-proof.json"
   ],
   "requirements": [
     {
@@ -332,7 +334,9 @@
       "candidate_groups": [
         "assist"
       ],
-      "status": "ASSERTION_AND_CURRENT_DEPENDENCY_RECONCILIATION_REQUIRED"
+      "status": "SCOPED_MANUAL_CREATE_RENDER_SAVE_PROOF",
+      "evidence": "fast-convergence-owner-boundary-proof.json",
+      "limit": "Unavailability guards installed before fresh creation; real factory/service/renderer with synthetic source/archive, not full HTTP creation or native Git"
     },
     {
       "id": "RA30",

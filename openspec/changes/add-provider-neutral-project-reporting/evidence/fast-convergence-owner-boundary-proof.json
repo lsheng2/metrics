@@ -1,0 +1,193 @@
+{
+  "kind": "fc3-owner-boundary-and-manual-create-supplements",
+  "source_base": "304e499",
+  "status": "PASS_SCOPED_ONLY",
+  "whole_topic_accepted": false,
+  "runtime": {
+    "lane": "released-dev12 / CPython3.13.7",
+    "manifest_package_files_verified_now": 174,
+    "manifest_sha256": "c9192fa0c7ca19848570309d9d464799c804224e4999a5b6d3994ed8d6c5c74a"
+  },
+  "packets": [
+    {
+      "root": "D:\\AIGC\\m13-1207\\fast-304e499-owner-boundaries-v2",
+      "selectors": [
+        "project_management\\tests\\test_report_authoring_content.py::test_should_reject_forged_targets_unsafe_fragments_receipts_and_stale_cas",
+        "project_management\\tests\\test_report_authoring_content.py::test_should_replay_same_save_command_and_reject_same_command_with_different_payload",
+        "project_management\\tests\\test_report_authoring_content.py::test_should_keep_colored_link_and_bold_note_when_saved_reopened_rendered_and_published",
+        "project_management\\tests\\test_report_authoring_content.py::test_should_treat_paint_only_change_as_new_revision",
+        "project_management\\tests\\test_report_authoring_migration.py::test_should_keep_schema1_legacy_publication_contract_and_literal_text_downloads",
+        "project_management\\tests\\test_report_authoring_migration.py::test_should_upgrade_existing_schema1_draft_on_first_authored_save_without_rewriting_old_revision_bytes",
+        "project_management\\tests\\test_report_authoring_migration.py::test_should_publish_schema2_exact_packet_resume_and_download_original_bytes",
+        "project_management\\tests\\test_report_authoring_packet_validation.py::test_should_reject_schema2_packet_when_selected_history_hash_differs_from_manifest_hash_directly",
+        "project_management\\tests\\test_report_authoring_references.py::test_shouldSaveReferenceReceiptAfterUserEditsTitlePaintAndPublicationKeepsSourceFacts",
+        "project_management\\tests\\test_report_authoring_references.py::test_shouldRejectChangedReferenceKeyHrefDuplicateUnknownAndExpiredReceipts",
+        "project_management\\tests\\test_report_template_library.py::TestReportTemplateLibrary::test_should_create_draft_then_ready_revision_and_preserve_revision_one",
+        "project_management\\tests\\test_report_template_library.py::TestReportTemplateLibrary::test_should_reject_changed_replay_and_stale_revision_or_hash",
+        "project_management\\tests\\test_report_template_library.py::TestReportTemplateLibrary::test_should_rollback_all_template_rows_when_audit_fails_before_commit",
+        "project_management\\tests\\test_report_template_library.py::TestReportTemplateLibrary::test_should_use_archive_and_replay_frozen_snapshot_without_dynamic_latest",
+        "project_management\\tests\\test_report_template_compilation.py::test_should_require_matrix_for_schema2_readiness_but_keep_valid_matrix_structural_ready",
+        "project_management\\tests\\test_report_template_compilation.py::test_should_reject_unknown_fields_sources_and_non_json_template_values"
+      ],
+      "cases": [
+        {
+          "classname": "project_management.tests.test_report_template_library.TestReportTemplateLibrary",
+          "name": "test_should_create_draft_then_ready_revision_and_preserve_revision_one"
+        },
+        {
+          "classname": "project_management.tests.test_report_template_library.TestReportTemplateLibrary",
+          "name": "test_should_reject_changed_replay_and_stale_revision_or_hash"
+        },
+        {
+          "classname": "project_management.tests.test_report_template_library.TestReportTemplateLibrary",
+          "name": "test_should_rollback_all_template_rows_when_audit_fails_before_commit"
+        },
+        {
+          "classname": "project_management.tests.test_report_template_library.TestReportTemplateLibrary",
+          "name": "test_should_use_archive_and_replay_frozen_snapshot_without_dynamic_latest"
+        },
+        {
+          "classname": "project_management.tests.test_report_authoring_content",
+          "name": "test_should_reject_forged_targets_unsafe_fragments_receipts_and_stale_cas"
+        },
+        {
+          "classname": "project_management.tests.test_report_authoring_content",
+          "name": "test_should_replay_same_save_command_and_reject_same_command_with_different_payload"
+        },
+        {
+          "classname": "project_management.tests.test_report_authoring_content",
+          "name": "test_should_keep_colored_link_and_bold_note_when_saved_reopened_rendered_and_published"
+        },
+        {
+          "classname": "project_management.tests.test_report_authoring_content",
+          "name": "test_should_treat_paint_only_change_as_new_revision"
+        },
+        {
+          "classname": "project_management.tests.test_report_authoring_migration",
+          "name": "test_should_keep_schema1_legacy_publication_contract_and_literal_text_downloads"
+        },
+        {
+          "classname": "project_management.tests.test_report_authoring_migration",
+          "name": "test_should_upgrade_existing_schema1_draft_on_first_authored_save_without_rewriting_old_revision_bytes"
+        },
+        {
+          "classname": "project_management.tests.test_report_authoring_migration",
+          "name": "test_should_publish_schema2_exact_packet_resume_and_download_original_bytes"
+        },
+        {
+          "classname": "project_management.tests.test_report_authoring_packet_validation",
+          "name": "test_should_reject_schema2_packet_when_selected_history_hash_differs_from_manifest_hash_directly"
+        },
+        {
+          "classname": "project_management.tests.test_report_authoring_references",
+          "name": "test_shouldSaveReferenceReceiptAfterUserEditsTitlePaintAndPublicationKeepsSourceFacts"
+        },
+        {
+          "classname": "project_management.tests.test_report_authoring_references",
+          "name": "test_shouldRejectChangedReferenceKeyHrefDuplicateUnknownAndExpiredReceipts"
+        },
+        {
+          "classname": "project_management.tests.test_report_template_compilation",
+          "name": "test_should_require_matrix_for_schema2_readiness_but_keep_valid_matrix_structural_ready"
+        },
+        {
+          "classname": "project_management.tests.test_report_template_compilation",
+          "name": "test_should_reject_unknown_fields_sources_and_non_json_template_values[bad_document0]"
+        },
+        {
+          "classname": "project_management.tests.test_report_template_compilation",
+          "name": "test_should_reject_unknown_fields_sources_and_non_json_template_values[bad_document1]"
+        },
+        {
+          "classname": "project_management.tests.test_report_template_compilation",
+          "name": "test_should_reject_unknown_fields_sources_and_non_json_template_values[bad_document2]"
+        },
+        {
+          "classname": "project_management.tests.test_report_template_compilation",
+          "name": "test_should_reject_unknown_fields_sources_and_non_json_template_values[bad_document3]"
+        }
+      ],
+      "job_seconds": 12.716586599999573,
+      "normal_complete_empty": true,
+      "network_attempts": [],
+      "inputs_stable_during_run": true,
+      "later_changed_inputs": [
+        "project_management/tests/test_report_assist_recovery.py"
+      ],
+      "carry_reason": "Only a new standalone RA29 test was added after the16-node run; no selected owner/fixture, product or runner changed",
+      "artifacts": {
+        "inputs.json": "d05558dd565be478c9531a5f68acffea812c961a81829ce0463f3596557eabfa",
+        "result.json": "ec0bd5421be7959f465a77fe7d8995321a1e376eb4378def9cb99a236315421e",
+        "job.json": "0fb89b6baf87863f7b3074d51b627a4ee67fc5fbc538f00848b68ac6fc24c5d9",
+        "junit.xml": "f6274adbcd273d149e104342eaeba10b05696e2a7a7a1bf55fc0bdf1a5cdad2d",
+        "network.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "stdout.txt": "04db7785550cc59cb428ac3dbef18a9d7f4eee7f67bbc4b54c85e55b3eb41f76",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "prior_failure": {
+        "root": "D:\\AIGC\\m13-1207\\fast-304e499-owner-boundaries",
+        "reason": "Relative test paths were resolved under the outside-checkout cwd; pytest exited4 before tests. Fresh packet uses absolute nodes only.",
+        "job_sha256": "8908ae6499594ef0d261cd951bffa80dfc040114d68972889e113eb46d23f152",
+        "stdout_sha256": "e8bd871d41871e8493f78da914e115f17b90a7e8005fd2af5305d0484f005413",
+        "stderr_sha256": "9173baf29a58f48068080deaf6c895285744003588791a6331c96fcf226a9295",
+        "passed": false,
+        "cleanup_complete": true
+      }
+    },
+    {
+      "root": "D:\\AIGC\\m13-1207\\fast-304e499-ra29-manual-v2",
+      "selectors": [
+        "project_management\\tests\\test_report_assist_recovery.py::test_shouldCreateRenderAndSaveManualDraftWithoutConsultingAi",
+        "project_management\\tests\\test_report_assist_recovery.py::test_shouldBuildAndSaveManualReportWhenAuthoringProfileCannotLoad"
+      ],
+      "cases": [
+        {
+          "classname": "project_management.tests.test_report_assist_recovery",
+          "name": "test_shouldCreateRenderAndSaveManualDraftWithoutConsultingAi"
+        },
+        {
+          "classname": "project_management.tests.test_report_assist_recovery",
+          "name": "test_shouldBuildAndSaveManualReportWhenAuthoringProfileCannotLoad"
+        }
+      ],
+      "job_seconds": 4.271627400012221,
+      "normal_complete_empty": true,
+      "network_attempts": [],
+      "inputs_stable_during_run": true,
+      "later_changed_inputs": [],
+      "carry_reason": "All executing source bindings still match",
+      "artifacts": {
+        "inputs.json": "21ff98ebcb2762b90aa499c446ec74e43b32ad5095e768754e1d5b168eaf735f",
+        "result.json": "271d8bf93c863846cbcfd51b8816b219b04d55ef2f8cbd77d0aac38da6b75161",
+        "job.json": "9714607addb141b46807da4082b9d211f3733628babb567505a5298dbb1242f8",
+        "junit.xml": "8fdb94c1f1e1a68f5f1e95cd99bb4658f96523564f1032320a21f5e7e8ce5ccc",
+        "network.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "stdout.txt": "e3aead85393c5500b99df3cf71b72d6fc8fce2b736e3b1573152b6a2bb8f40bc",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "prior_failure": {
+        "root": "D:\\AIGC\\m13-1207\\fast-304e499-ra29-manual",
+        "reason": "The new test used nonexistent RenderedReport.html after create/save/reopen succeeded. Corrected the new assertion to the existing html_fragment API; no production change.",
+        "job_sha256": "21df38375bc6638bd546d31c2652658aa9578b0ff88a047b14adc2538a5124ac",
+        "stdout_sha256": "49a00d9adcea9b18fda45a349188ec8589240563239aa606b075a2e6862d165a",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "passed": false,
+        "cleanup_complete": true
+      }
+    }
+  ],
+  "ra29": {
+    "established": "With missing authoring profile and fail-on-runtime-access installed before construction, a fresh draft is created, rendered, saved, reopened and rendered again through the real factory/draft service/renderer",
+    "limits": "Fake source and archive boundaries; not real provider, native Git or full HTTP/browser creation. Existing profile-unavailable save regression also passed."
+  },
+  "ra12": {
+    "status": "BLOCKED_AUTHORITATIVE_HSD_REFERENCE_CONTRACT",
+    "authority": "docs/development/provider-source-authority.md",
+    "reason": "The declared Intel HSD-ES API source was denied by web-fetch private-address policy; no alternate retrieval, credential read or speculative adapter implementation attempted"
+  },
+  "ra67": {
+    "status": "FULL_WEEK_NOT_RUN",
+    "reason": "Existing project_week_browser restart/stop delegate to PID-based project_full_stack lifecycle (L2); shared desktop prohibition remains. Prior RA67 supplement is not the full-week appendix."
+  },
+  "docs_impact": "none: supplemental proof only; no production behavior or frozen acceptance changed"
+}

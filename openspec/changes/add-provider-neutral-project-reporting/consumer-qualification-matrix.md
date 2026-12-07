@@ -76,7 +76,8 @@ H4保持历史剩余风险的接受处置，不标根因技术PASS，不重现�
 
 RA01-RA72已经逐项保留在[要求索引](evidence/authoring-current-coverage.json)；
 [当前测试族索引](evidence/authoring-current-families.json)绑定源码与既有G1结果。
-67项合成要求仍需按断言和依赖核对，RA38/40是外部资格，RA70-72是延期调度。
+全部要求现有[独立断言对账](evidence/fast-convergence-assertion-review.json)，
+其中实现、精确证据和未验证子句分开记录；RA38/40是外部资格，RA70-72是延期调度。
 测试文件存在、同族用例通过或历史总数，都不等于一个完整RA通过。
 原设计文档中的旧SDK命令不是当前执行入口；以当前validation guide和tasks为准。
 
@@ -140,3 +141,11 @@ command/runKey/cutoff/meeting/deadline，只有一次capture/start，恢复走lo
 实现阶段第一次packet因协调者文档变动而失败，虽测试通过也未计为正常成功；
 第二次及独立复验输入稳定。父级仍需要FC3逐项对账和保留要求的落实，
 并非“全部自动化完成，只剩人工验收”。
+
+[边界与人工创建补证](evidence/fast-convergence-owner-boundary-proof.json)补充了
+16个精确节点的19个参数化case，以及RA29新建/渲染/保存/重开和相邻回归2项。
+它们只覆盖实际断言：RA29使用合成source/archive，不推广为完整HTTP或native Git。
+当前HSD单票引用缺乏默认适配路径，其官方API参考被工具的内网地址策略拒绝；
+没有绕过该限制或猜测接口。RA12不据此降级或删除。
+原RA67的五日/换周完整旅程仍未执行；现有driver的PID-based restart/stop为L2，
+不能借外层Job在共享桌面运行。以上是具体实现/证明阻断，不是整个产品已验收。

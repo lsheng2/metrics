@@ -7,17 +7,20 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: FC1 static delta review accepted; RA67 joined AI/human/reference/day/week
-and RA68 two-process recovery independently rerun and passed with synthetic SPIs.
-M13 differences fully attributed to four CRLF/LF files, not behavioral changes.
-Next: Validation Engineer completes static FC3 assertion/evidence reconciliation
-for all72 RA and39 parent rows; select only the resulting concrete missing proof.
-Blockers: shared-desktop L2 execution, live providers/models, real-state migration,
-broader human acceptance and publication retain their separate authorization gates.
+Now: FC3 static review maps72 RA/39 parent rows to151 exact assertion nodes.
+The16-node owner-boundary packet passed19 parameterized cases; RA29 fresh manual
+create/render/save/reopen and its adjacent regression passed2 cases. No product fix.
+Next: implement a minimal creator-retained full-week test supervisor; preserve the
+existing week assertions. HSD adapter work waits for its authoritative contract.
+Blockers: HSD API reference retrieval is policy-blocked; existing full-week driver
+uses prohibited shared-desktop L2 restart/stop. Other retained parent/evidence work
+is still open, not waived or reduced to human-only gates. Live/data/publication
+permissions and whole-product human acceptance remain separate.
 Assumptions: retain admitted dev12/de8c007 for Dashboard; do not silently promote
 HEAD or remove parent requirements to manufacture closure. No ordinary-serve rerun.
-Budget: two supplements complete; static FC3 reassessment before another run.
-Retain300s/5s native packet envelopes and never reuse failed output directories.
+Budget: owner-boundary andRA29 packets ended with independent delta signoff.
+One safe-supervisor implementation/review increment before a full-week run decision;
+no legacy L2 driver, live execution, runtime promotion or acceptance rewrite.
 Files: tasks.md, consumer matrix, coverage index, review/workflow/M13 receipts,
 assist browser test and two new daily restart test/helper files.
 Authority: this remains the sole execution ledger; matrices record facts, not plans.
@@ -209,6 +212,35 @@ binding. Historical test counts are not added to current candidate totals.
   The reviewer found no blocking defect in these supplements but explicitly kept
   parent verdict NEEDS_FIX for remaining acceptance/retained-contract gaps.
   Follow-up source assessment maps all72/39 rows without launching another suite.
+  [Completed assertion review](evidence/fast-convergence-assertion-review.json):
+  45 implemented-needs-evidence,19 partial assertions,1 partial implementation,
+  2 scoped proofs,2 external and3 deferred. None is automatically whole-RA PASS.
+  RA12 default HSD reference path is not established by Jira-only tests; RA29's
+  unavailable-AI test creates its draft before the failure injection. Original
+  RA67 appendix still requires a complete five-day/next-week flow, not only the
+  successful joined supplement. Fix/prove these exact gaps without weakening scope.
+  [Owner-boundary andRA29 proof](evidence/fast-convergence-owner-boundary-proof.json):
+  19 cases/12.72s Job and2 cases/4.27s Job, both normal complete-empty, no network,
+  no production changes;174 admitted runtime files match their manifest. Original
+  failed packets remain: relative selectors under outside cwd exited4 before tests;
+  newRA29 assertion initially named nonexistent RenderedReport.html. Fresh packets
+  fixed only absolute selectors/the new assertion's existing html_fragment field.
+  RA29 creates after AI-unavailability injection; fake source/archive still bound it
+  to service behavior rather than new native Git or full HTTP/browser qualification.
+  HSD reference authority fetch was explicitly denied for private-address policy.
+  No alternate retrieval or invented HSD API was attempted. RA12 stays blocked.
+  Full-week browser's legacy PID-based stop/restart remains L2; do not execute it
+  under an outer Job and call it safe. A retained-handle harness or isolated host
+  must be selected and verified separately before the mandatory full-week proof.
+  [RA29 independent delta review](evidence/fast-convergence-manual-create-review.json)
+  found no scoped blocker, preserved11 original ASTs and reran the2 exact cases:
+  1.42s pytest/3.606s Job, normal complete-empty,2515 stable inputs/no network.
+  The earlier static report stays a historical pre-supplement snapshot, not an
+  instruction to rerun these now-proven cases. Parent remains NOT CLOSED.
+  Coordinator selects the safe-supervisor route forRA67 rather than requesting
+  unsafe shared-desktop execution: retain original creation handles through normal
+  StopFile/restart, fail on foreign ownership, preserve all existing week assertions,
+  and independently review the controller before running any full-week native flow.
 - [ ] FC4 - Select the release/acceptance packet from FC1-FC3 facts. Complete
   authorized safe implementation and consumer checks for retained contracts;
   stop only at a concrete live/data/human or newly required contract decision.
