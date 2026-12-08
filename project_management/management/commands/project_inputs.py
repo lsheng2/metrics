@@ -1,0 +1,86 @@
+from dataclasses import asdict
+import json
+
+from django.core.management.base import BaseCommand, CommandError, CommandParser
+
+from project_management.app.api import ProjectActor, ProjectError
+from project_management.app.api.capture_archive import ArchiveError
+from project_management.app.api.supplemental_inputs import (
+    LinkedItemGrantRequest, build_supplemental_input_service,
+)
+
+
+def _error(code, message):
+    return CommandError(json.dumps({
+        'schema_version': 1, 'result': None, 'error': {'code': code, 'message': message},
+    }), returncode=1)
+
+
+def _syntax_error(message):
+    error = ProjectError('INVALID_SELECTION')
+    raise _error(error.code, error.message) from None
+
+
+class _Parser(CommandParser):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **{**kwargs, 'allow_abbrev': False})
+
+    def error(self, message):
+        _syntax_error(message)
+
+
+class Command(BaseCommand):
+    help = 'Grant an observed linked stable item, or revoke its durable authority.'
+
+    def __init__(self, *args, supplemental_service=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.supplemental_service = supplemental_service
+
+    def create_parser(self, *args, **kwargs):
+        parser = super().create_parser(*args, **kwargs)
+        parser.allow_abbrev = False
+        parser.error = _syntax_error
+        return parser
+
+    def add_arguments(self, parser):
+        commands = parser.add_subparsers(dest='operation', required=True, parser_class=_Parser)
+        for name in ('grant-linked-item', 'revoke'):
+            command = commands.add_parser(name)
+            for flag in ('project-id', 'request-id'):
+                command.add_argument('--' + flag, required=True)
+            command.add_argument('--expected-project-revision', required=True, type=int)
+            if name == 'grant-linked-item':
+                for flag in ('stage-id', 'evidence-capture-id', 'parent-id', 'target-id'):
+                    command.add_argument('--' + flag, required=True)
+            else:
+                command.add_argument('--grant-id', required=True)
+                command.add_argument('--expected-revision', required=True, type=int)
+
+    def handle(self, *args, **options):
+        try:
+            service = self.supplemental_service
+            if service is None:
+                service = build_supplemental_input_service()
+            actor = ProjectActor('local_operator')
+            shared = dict(expected_project_revision=options['expected_project_revision'])
+            if options['operation'] == 'grant-linked-item':
+                result = service.grant_linked_item(
+                    actor, options['project_id'], options['stage_id'],
+                    LinkedItemGrantRequest(
+                        options['request_id'], options['evidence_capture_id'],
+                        options['parent_id'], options['target_id'],
+                    ), **shared,
+                )
+            else:
+                result = service.revoke(
+                    actor, options['project_id'], options['grant_id'],
+                    request_id=options['request_id'], expected_revision=options['expected_revision'],
+                    **shared,
+                )
+        except (ProjectError, ArchiveError) as error:
+            raise _error(error.code, error.message) from None
+        except (OSError, ValueError, TypeError, OverflowError):
+            _syntax_error(None)
+        self.stdout.write(json.dumps({
+            'schema_version': 1, 'result': asdict(result), 'error': None,
+        }))

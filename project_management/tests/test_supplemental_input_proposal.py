@@ -23,7 +23,6 @@ from provider_sync.app.api.access_contracts import AccessError, CaptureLimits
 pytestmark = pytest.mark.django_db(transaction=True)
 
 
-@pytest.mark.xfail(reason='INPUT-E-1 EXP-1 owned durable grant and trusted host are not implemented')
 def test_owned_cli_grant_replay_cas_and_revocation_lineage(source):
     from project_management.app.api.supplemental_inputs import SupplementalInputService
     from project_management.management.commands.project_inputs import Command
@@ -274,7 +273,6 @@ def test_source_drift_never_spends_grant_on_another_source(source, drift):
 
 
 @pytest.mark.parametrize('target', ['*', 'https://foreign.test/body', '301'])
-@pytest.mark.xfail(reason='INPUT-E-6 EXP-7 only captured stable link identities may be granted')
 def test_grant_rejects_wildcards_urls_and_unobserved_targets_without_io(source, target):
     from project_management.app.api.supplemental_inputs import LinkedItemGrantRequest, SupplementalInputService
 
@@ -290,7 +288,6 @@ def test_grant_rejects_wildcards_urls_and_unobserved_targets_without_io(source, 
     assert (s.inventory(), len(s.credentials), len(s.transport.requests)) == before
 
 
-@pytest.mark.xfail(reason='INPUT-E-6 EXP-8 HSD must remain unqualified before credentials')
 def test_hsd_grant_denied_without_credentials_or_fabricated_provider_contract(source):
     from project_management.app.api.supplemental_inputs import LinkedItemGrantRequest, SupplementalInputService
 

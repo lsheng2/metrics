@@ -57,6 +57,7 @@
         "project_management/app/api/factories.py",
         "project_management/app/api/spreadsheet.py",
         "project_management/app/api/provider_lists.py",
+        "project_management/app/api/supplemental_inputs.py",
         "project_management/management/**", "project_management/migrations/**",
         "project_management/services/__init__.py"
       ],
@@ -68,6 +69,7 @@
         "project_management/app/api/factories.py",
         "project_management/app/api/spreadsheet.py",
         "project_management/app/api/provider_lists.py",
+        "project_management/app/api/supplemental_inputs.py",
         "project_management/management/**", "project_management/migrations/**",
         "project_management/services/__init__.py"
       ]
@@ -103,6 +105,7 @@
         "project_management/app/api/capture_archive.py", "project_management/app/api/project_capture.py",
         "project_management/services/capture*.py", "project_management/services/archive_*.py",
         "project_management/services/provider_list_input.py",
+        "project_management/services/input_grants.py",
         "project_management/services/source_resolution.py", "project_management/storage/archive_read_*.py"
       ],
       "tests": [],

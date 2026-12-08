@@ -6,6 +6,7 @@ from project_management.app.api.capture_archive import ArchiveError, ArchiveLimi
 from project_management.out.capture_archive import LocalArchiveRepositoryFactory
 from project_management.out.dashboard_scope_catalog import DashboardScopeCatalog
 from project_management.services.provider_list_input import ProjectListInputService
+from project_management.services.input_grants import SupplementalInputService
 from provider_sync.app.api.access_contracts import AccessError, validate_request_context
 from provider_sync.app.api.list_identity import ProviderListIdentityResolver
 
@@ -57,3 +58,10 @@ def archive_config_from_settings(source):
 def build_capture_archive_service(config=None, project_api=None):
     return CaptureArchiveService(project_api or build_project_api(), LocalArchiveRepositoryFactory(),
                                  config or archive_config_from_settings(settings))
+
+
+def build_supplemental_input_service():
+    project_api = build_project_api()
+    return SupplementalInputService(
+        project_api, build_capture_archive_service(project_api=project_api),
+    )

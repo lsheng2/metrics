@@ -36,6 +36,10 @@ Git 作者由 `METRICS_PROJECT_ARCHIVE_AUTHOR_NAME` 和
 
 ## 一致性与读取
 
+补充 linked-item 的[持久授权 API 与本机命令](supplemental-input-grants.md)
+只记录授权、撤销及历史，不扩展归档成员或模型输入。依赖正文采集和专用证据读取
+尚未接线；普通 `read_snapshot` 的范围不变。
+
 原始字节按SHA256存储；Git commit保存采集清单、快照和引用，工作树只用于人工查看。
 提交使用独立index、commit-tree和原HEAD的ref比较。提交候选持久保存，重试不重新生成另一份
 业务结果；Git提交、采集回执和工作树状态分别记录。

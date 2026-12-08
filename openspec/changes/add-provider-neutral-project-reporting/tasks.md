@@ -7,22 +7,50 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: INPUT-E checkpoint approved at3a18174; execute the bounded grant/capture implementation.
-Next: E.I1 owner persistence, trusted CLI and target admission (E1/E6); then E.I2 capture/archive (E2/E3), E.I3 revocation/source/budgets (E4/E5).
+Now: E.I1 PM owner/CLI implemented, strict E1/E6 green; parent committing the scoped increment, not whole-topic closure.
+Next: E.I2 capture/archive (E2/E3); E.I3 revocation/source/budgets (E4/E5), then one independent delta review.
 Blockers: no local implementation blocker; release/live/migration/human gates remain separate.
 D.I1-I3 locally accepted at73047e0: browser3, QA20, ego20, independent review; retained D24 proof, no whole-topic pass.
 E baseline:22 expected failures (17 fresh/5 reused), summary1 PASS, prior684 tests unchanged; not product acceptance.
 Manifest appends only approved E1-E6; C1-C4/D/SUMMARY/support remain frozen. Final selected candidate needs bound SUMMARY proof.
-CLI composition receipt expires2026-12-15; remove only after authorized origin integration.
+CLI plus three exact approved E ownership/API receipts expire2026-12-15; remove after authorized origin integration.
 Published origin remains2c276372; D stays local. No archive, real-call or activation claim.
 Assumptions: admitted dev12/de8c007, synthetic nonhost, original Job300s/cleanup5s.
-Files: approved INPUT-E PM owner/host, provider/archive seams, focused tests/docs and this frontier.
+Files: PM input_grants DTO/service/repository/models/migration, supplemental facade/container/CLI, tests/docs/map/frontier.
 Prior owned Jobs/ego cleanup and E failed attempts remain recorded in their original receipts.
 Untracked user review feedback preserved; AIB2570cab remains clean and unchanged.
 Authority: no unconditional closure date, automatic human acceptance or parent scope removal.
 
 ## Current Owner Decisions
 
+- E.I1 implementation receipt2026-12-08 (parent owns commit):
+  durable grant/revoke/history/current authority, atomic audit-CAS and immutable
+  request digest; exact observed stable-link admission; default real CLI/revoke.
+  No provider_sync product edit, dependency transport/read, AI body eligibility,
+  real provider/model/credentials, user DB migration, commit/stage/push.
+  Evidence root `D:\AIGC\input-e-implementation-20261208`; each test leaf retains
+  command.json/stdout.log/stderr.log/junit.xml/job.json (pre-pytest failures lack JUnit).
+  Strict `E1-strict`:1 PASS, JUnit23.997s/Job27.920s;
+  `E1-E6-strict`:4 PASS,91.066s/94.035s; both normal exit0/complete-empty.
+  `E1-owner-verified`:13 PASS,33.341s/36.787s, includes audit rollback,
+  key conflict, intervening project CAS, current authority, real default CLI
+  grant/revoke and isolated Django check/migration state. `E1-affected`:46 PASS,
+  parent parsed46 JUnit cases/7.181s,Job10.673s; catalog/transaction/list/CLI, no ai_host.
+  Frozen3a18174 oracle delta deletes only E1/E6's three xfail lines (five nodes);
+  both supplemental support/provider oracle, manifest and D/C/SUMMARY untouched.
+  Direct RED `E1-red-configured`1 fail and `E1-E6-red-configured`4 fail:
+  missing facade. Preserve earlier asyncio-scope pre-pytest failures, new-owner
+  missing imports, bad migration parent, display-key identity bug and CLI fixture
+  archive-author mismatch in their distinct leaves; emergency cleanup is not normal.
+  compute_done with strict E1/E6 JUnit:2/23 DONE; others missing/NOT_RUN in this
+  packet, not regressions or whole acceptance. Current human grant guide linked
+  from capture-archives; transport/read explicitly unshipped.
+  Fresh-fetch `E1-boundary-final.json`:1518 checked/62 unchanged violations,
+  three registration-only blockers (input_grants service owner, supplemental
+  facade owner/public). Parent adds only dated exact approved registration receipts;
+  Final size17/whitespace/strict OpenSpec PASS; tasks1199/1200, new Python<=400.
+  no baseline/private-import relaxation; expiry2026-12-15 is not extended. One E delta review follows E.I3.
+  E.I2/E.I3 and review/closure remain parent-owned follow-up.
 - Checkpoint 1: approved 2026-12-08T20:26:04.886+08:00
   (`3a18174feb5faa8a5dedc7b70163d156f1f74242`): user requested continuation
   after the exact INPUT-E contract/oracle handback. Freeze its22 nodes/support;
@@ -37,45 +65,17 @@ Authority: no unconditional closure date, automatic human acceptance or parent s
   runtime. Preparation is actionable, not blocked on another broad review.
   Freeze the concrete new business oracle for its checkpoint; no active manifest,
   old profile/request bytes, real provider/model, publication or migration change.
-- D.I3 scoped technical acceptance,2026-12-08: exact decision/evidence in40da68a;
-  reviewer d80aec6c found no blocker. Post-D replan replaces automatic continuation;
-  no publication, real-call, migration or human acceptance was inferred.
-- Resume approved2026-12-08T16:44:38.878+08:00: complete same D.I2 as one green
-  integrated local commit, reuse parent D6 evidence, retire only approved C5
-  functions after replacement qualification, update affected current docs/tests.
-  I3 browser and single independent delta review remain parent-owned; no push.
-- D6 technical oracle amendment approved2026-12-08T16:36:11.630+08:00 ("批准").
-  Only test_qualified_capture_preserves_local_series_and_original_attempt_cancellation:
-  retain2s/1s callback and all original authority/budget checks for both outcomes;
-  canceled needs a settled canceled snapshot, pending needs durable cancel intent
-  plus exact runtime_call_timeout/run identity. One same-attempt recover uses its
-  separate existing observation budget, not an extension of the original call or
-  task deadline; no second start or new wall-clock settlement guarantee.
-  Exact definition SHA256, UTF-8/LF from def through final comment plus one newline:
-  `0a8030f1bdcf094e36ee1a4d289cb5ffe25a77e5b0291800a42977d64baab49b`.
-  Parent subsequently qualified the exact amended body with --runxfail:
-  d6-approved-cancellation5 PASS; marker removed only afterward in D.I2.
-  d6-first and defadc0c disposition stay historical, not relabelled PASS.
-  Supersedes only their pending-approval stop; no product/support/manifest change,
-  C5 retirement, commit/push, real provider/model/migration or final acceptance.
-- D6 read-only disposition by original acceptance owner defadc0c,2026-12-08:
-  the frozen2s settlement expectation is unsupported for real durable storage;
-  cancel_requested/runtime_call_timeout correctly preserves the original budget.
-  A narrow oracle amendment requires explicit approval, which is unavailable.
-  Keep D6 body/timeout/cancellation code unchanged and unqualified; retain all C5
-  functions. Parent authorized only the two coupled source-authority regressions
-  below while this approval is pending; no commit/push, UI/browser or D6 retry.
-- CLI composition classification,2026-12-08T15:45:21.081+08:00: parent approves
-  only project_management/management/commands/project_lists.py as an application
-  composition entry: it consumes the d7dc419 CaptureLimits/ProviderRequestContext
-  seam and composes the real public list service/default registry/resolver.
-  This replaces the earlier first-packet prohibition on configuration edits.
-  Register only that roles.composition path and its exact LISTS-D-1
-  config_relaxed transition receipt,expires_on2026-12-15. Baseline stays62;
-  helper/domain/other command checks and top-level allows stay unchanged.
-  This is a new bounded registration,not revival/extension of the16 F2 waivers.
-  Remove the receipt only after actual authorized origin integration; no push
-  authorized now. Reuse unchanged final29/Django evidence; rerun metadata gates.
+- Completed D.I2/I3 resume and review decisions: exact history in c66a539 tasks;
+  reviewer d80aec6c and scoped acceptance40da68a imply no publication/live/human gate.
+- Finished D6 decision history: exact amendment, function digest, original
+  defadc0c refusal and d6-approved-cancellation5 receipt are preserved in
+  `c66a539:openspec/changes/add-provider-neutral-project-reporting/tasks.md`;
+  implementation73047e0 and scoped acceptance40da68a remain authoritative.
+- Completed LISTS-D-1 CLI composition classification2026-12-08T15:45:21.081+08:00:
+  exact approved seam,29/Django evidence and bounded registration rationale remain
+  in `c66a539:openspec/changes/add-provider-neutral-project-reporting/tasks.md`.
+  Only project_lists.py has its transition receipt,expires2026-12-15; baseline62,
+  other roles/allows unchanged. Remove only after authorized origin integration.
 - Checkpoint 1: approved 2026-12-08T15:13:50.338+08:00
   (`d7dc419e9782ec562a497888e4e10ffdbb645a46`), owner "授权" for the two
   explicitly pending gates. D scope: six groups/24 nodes, exact manifest

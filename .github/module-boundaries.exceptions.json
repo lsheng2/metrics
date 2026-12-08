@@ -6,5 +6,29 @@
     "wp": "LISTS-D-1",
     "reason": "Human-approved d7dc419 trusted CLI composition; parent classified this exact command as an application composition entry on 2026-12-08. Remove after authorized origin integration.",
     "expires_on": "2026-12-15"
+  },
+  {
+    "path": ".github/module-boundaries.json",
+    "rule": "config_relaxed",
+    "target": "files:project_management.capture:project_management/services/input_grants.py",
+    "wp": "INPUT-E-1",
+    "reason": "Exact owner registration approved by INPUT-E checkpoint 3a18174/c66a539 on 2026-12-08; no import permission or violation baseline expansion. Remove after authorized origin integration.",
+    "expires_on": "2026-12-15"
+  },
+  {
+    "path": ".github/module-boundaries.json",
+    "rule": "config_relaxed",
+    "target": "files:project_management.root:project_management/app/api/supplemental_inputs.py",
+    "wp": "INPUT-E-1",
+    "reason": "Exact supplemental public facade ownership approved by INPUT-E checkpoint 3a18174/c66a539 on 2026-12-08; follows the existing root facade pattern. Remove after authorized origin integration.",
+    "expires_on": "2026-12-15"
+  },
+  {
+    "path": ".github/module-boundaries.json",
+    "rule": "config_relaxed",
+    "target": "public:project_management.root:project_management/app/api/supplemental_inputs.py",
+    "wp": "INPUT-E-1",
+    "reason": "Exact public contract approved by INPUT-E checkpoint 3a18174/c66a539 on 2026-12-08; no wildcard API or private-import exemption. Remove after authorized origin integration.",
+    "expires_on": "2026-12-15"
   }
 ]
