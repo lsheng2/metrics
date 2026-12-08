@@ -8,13 +8,13 @@ Prior records: [original history](execution-history.md) and the
 ## Now / Next / Blockers
 
 Now: MIG-11 b886229 approved2026-12-08T22:59:37+08:00; exact33-node oracle frozen and guarded23->26 append applied.
-Next: integrate completed D/E/proposal commits, retire their transition receipts, then implement F.I1 owned history-import workflow.
+Next: implement F.I1 owned history-import workflow, then F.I2/F.I3 under the approved three-increment budget.
 Blockers: none for planned implementation/integration; missing external inputs and actual human observations cannot be fabricated.
 D.I1-I3 locally accepted at73047e0: browser3, QA20, ego20, independent review; retained D24 proof, no whole-topic pass.
 E1-E6 total22 nodes qualified across bounded packets; only approved xfail markers removed, no oracle/support changes.
 Manifest appends approved IMPORT-F-1/F-2/F-3 only; prior23 features/oracles remain frozen. Final candidate needs bound SUMMARY proof.
-CLI plus five exact approved E ownership/API receipts expire2026-12-15; remove after authorized origin integration.
-Published origin remains2c276372; D stays local. No archive, real-call or activation claim.
+All six D/E transition receipts retired after verified origin integration6557652; baseline62 and module permissions unchanged.
+Published origin includes D/E/proposal/checkpoint6557652. No archive, real-call or runtime activation claim.
 Assumptions: admitted dev12/de8c007, synthetic nonhost, original Job300s/cleanup5s.
 Files: history-import approval/append/source inventory; six new PM test/support/helper files; original tasks only. No product edits.
 Prior owned Jobs/ego cleanup and E failed attempts remain recorded in their original receipts.
@@ -23,6 +23,11 @@ Authority: user delegates remaining decisions/execution within existing plan thr
 
 ## Current Owner Decisions
 
+- Integration2026-12-08: explicit continuing authorization used to push completed
+  D/E/proposal/checkpoint; ls-remote verified6557652162b3a81236f3eb9aa6f65beed027f1df.
+  Remove only its six transition receipts; no expiry extension/import allow expansion.
+  Before push:1528 files/62 baseline violations/gate PASS, exact approved append and
+  frozen oracle checks PASS. Product proof reused; no redundant D/E suite.
 - Checkpoint 1: approved2026-12-08T22:59:37.698+08:00 (`b8862291faa8e6f52680950d4e0c4e04538e286b`).
   Owner: "如果是按照之前计划，你无需每次申请授权。现在授权你everything until topic closure".
   Approves exact MIG-11 contract/oracle/append and I1-I3; delegates subsequent decisions
