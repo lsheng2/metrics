@@ -1,0 +1,392 @@
+# INPUT-G: authorized retained supplemental summary input
+
+Status: proposed, preparation only, 2026-12-09. Owner: PM acceptance owner.
+R2: new use permission, public contract and cross-boundary evidence acceptance.
+Attachment to the existing change; `tasks.md` is the only execution state.
+The parent's continuing technical delegation applies; no additional user stop.
+No product/profile activation or active-manifest edit is authorized by this artifact.
+
+## Decision and limits
+
+E grants collection and local retained reads, **not model use**. This is explicit in
+`supplemental-input-approval.md`, current `supplemental-input-grants.md`, and
+`app/domain/input_grants.py`. F historical custody grants neither collection nor AI use.
+Chosen narrow proposal: a second, explicit, revocable **use consent** on an active E
+grant, authorizing one-hop retained facts/comments/history for `metrics.project_summary@4`
+and its exact definition digest, with the selected configured runtime's provider/model.
+Use consent also permits current owner summary review and transient report-source reads.
+It does not permit report-authoring AI, persistent editorial copies, publication or export.
+No old grant is upgraded. Capture and use revisions remain distinct; revoking either
+blocks new use. Revoking only use does not remove E's local collection/read permission.
+
+Alternatives: (a) silently reinterpret E custody as model consent: rejected;
+(b) explicitly add consent to an existing E grant: selected by parent technical review;
+(c) recipient endpoint/tenant-specific consent: requires an additional qualified runtime
+recipient identity contract and is **unsupported here**. Current `TaskRunAdmissionMetadata`
+exposes provider/model/runtime version, not endpoint/tenant/store identity. Provider/model
+labels are not an endpoint allowlist. Consent here explicitly targets the locally configured
+embedded summary runtime on this installation, not an arbitrary remote endpoint. Never
+present it as endpoint-scoped consent. Endpoint/tenant scope remains unsupported, not an
+implicit follow-on implementation requirement or another user approval checkpoint.
+
+No live ACL claim: E capture verifies actual principal/current relation through its selected
+lease; local prepare/dispatch/read recheck current owner, local source eligibility, retained
+latest complete capture, principal binding, E revision and use consent. A historic capture
+alone is not a new live permission check. Live provider/model qualification remains an
+external gate; changed/unresolved local source or principal cannot dispatch.
+
+## Exact API and wire decision
+
+Extend `project_management.app.api.supplemental_inputs`, retaining all E signatures:
+
+```python
+@dataclass(frozen=True, slots=True)
+class SummaryUseGrantRequest:
+    request_id: str
+    grant_id: str
+    expected_grant_revision: int
+    profile_revision: str
+    profile_definition_sha256: str
+    model_provider: str
+    model_name: str
+
+@dataclass(frozen=True, slots=True)
+class SummaryUseSelection:
+    use_id: str
+    expected_revision: int
+    capture_id: str
+
+# Methods on the existing SupplementalInputService:
+grant_summary_use(actor, project_id, stage_id, request, *, expected_project_revision)
+revoke_summary_use(actor, project_id, use_id, *, request_id,
+                   expected_revision, expected_project_revision)
+```
+
+Return `SummaryUseGrant`: frozen/slotted `use_id`, `revision`, `state` (active/revoked),
+`grant_id`, `grant_revision`, `project_id`, `stage_id`, `owner_subject`,
+`profile_revision`, `profile_definition_sha256`, `model_provider`, `model_name`,
+`request_id`, `previous_revision_hash`, `revision_hash`. Source scope is derived by
+joining the E grant, never supplied by the caller. Request model fields describe the
+owner's permitted destination selection; they are not evidence of configured runtime identity.
+Compare them to `TaskRunPort.admission_metadata()` before preparation and dispatch, and
+to returned `TaskDispatch` before acceptance. Missing/different metadata denies.
+One consent per grant/profile/destination; no renewal or reactivation in this increment.
+Same-key/different-request rejects; exact owner-gated replay returns current state.
+Use current+append-only rows in PM's existing database/repository seam, Project CAS and
+atomic `input_summary_use_granted` / `input_summary_use_revoked` audit. No new store.
+E revoke need not rewrite old use records: every eligibility check joins current E state.
+Trusted local entry is the existing command host described below; no new UI or HTTP route.
+
+`SummaryAnalysisService(..., supplemental_inputs=None)` gains the optional trusted
+composition keyword. `prepare(..., supplemental_uses=())` takes zero or one
+`SummaryUseSelection`; its capture must be the current parent target capture and contain
+the exact E supplemental record. Missing authority denies nonempty selection.
+No caller text, URL, boolean authorization, grant callback or provider client.
+Propagate selection/authority through archive prepare/claim/accept/rebuild at existing
+PM seams; do not implement a wrapper that only protects preparation.
+Existing request/attempt DTOs remain: exact input bytes bind selection through input hash.
+No selection uses v4 with `supplemental: []`, never an implicit lookup of all grants.
+
+New `ProjectError` codes in the E owner: `INPUT_MODEL_USE_REQUIRED`,
+`INPUT_MODEL_USE_REVOKED`, `INPUT_MODEL_USE_SCOPE_MISMATCH`,
+`INPUT_MODEL_USE_REVISION_CONFLICT`. Existing E/source/owner errors remain exact.
+Malformed profile is `ANALYSIS_CONTRACT_INVALID`; unresolved/mismatched citation is
+`ANALYSIS_EVIDENCE_INVALID`; stale selection is `ANALYSIS_SOURCE_CHANGED` or the existing
+`INPUT_DEPENDENCY_INCOMPLETE`. No catch-all success, empty summary, or permission boolean.
+
+The exact proposed profile is the deterministic RFC6902-style operations in
+`review-fixtures/supplemental-ai/summary-profile-v4.patch.json`, applied to the
+canonical @3 definition SHA256 `328c72f3e47dbf647e792d680c0d088c353d6e5fdf050f0d275e1aa0e5814fd6`.
+`supplemental_ai_schema_support.proposal_profile` materializes it for offline tests.
+This is a proposal fixture, not another runtime loader. Implement by adding one immutable
+v4 profile and selecting it explicitly; preserve v3 bytes for existing receipts/history,
+not as a fallback that can consume supplemental text. Report-authoring@1 stays unchanged.
+`ai_host/package.py` already delivers app-owned `TaskProfile` schemas generically.
+dev12 remains the candidate. Generic construction proves shape only, not host registration,
+dispatch or retained-store admission; the separate qualification selector below is required.
+No whole AIB upgrade or new SDK engine follows from a profile version.
+
+v4 retains the real `fixture_version/binding/baseline/required_parts/coverage/delta/evidence`
+shape; it is **not** donor native `tickets` input. Add required `supplemental` array, max1.
+Each entry binds E/use IDs, revisions and hashes, capture, parent, full target source key,
+snapshot digest and model selection. Full `SnapshotInput` canonical hash is diagnostic
+integrity plus binding, not permission. Each supplemental evidence value is the exact
+retained facts/comment/history object, with its normal pointer and value hash; ref syntax:
+`supplemental:<grant_id>:<capture_id>:fields|comment:<id>|history:<id>`.
+The three primary kinds stay unchanged. Bind each prefix to exactly one manifest entry.
+Current and archived primary ref syntax remains; old supplemental captures are not admitted.
+Total input/output byte limits stay65536, evidence count64 shared with primary, no truncation.
+Metadata is data, never permission or instructions; linked target status is not parent status.
+No dependencies/attachments-body evidence kinds and no recursive expansion.
+
+## Authority matrix and smallest discriminating checks
+
+| Owner / producer | Changed authority | Consumer and check |
+| --- | --- | --- |
+| E `services/input_grants.py`, `out/input_grants.py`, PM ORM | Explicit use scope and current revisions | G1 positive consent/revoke, zero model calls without consent; I1 audit/CAS/replay owner tests |
+| Existing `ProjectCaptureService`, `DependencyArchive`, `read_dependency` | No E authority change; qualified evidence producer | p01 genuine one-hop capture; E22 retained unchanged, no rerun |
+| `summary_journal.prepare_analysis`, `summary_input`, `summary_delta` | v4 bounded selection and complete data pack | G2 actual input then real acceptance; G6 foreign/stale refusal |
+| `summary_validation`, `task_contracts` | Namespace membership, exact response binding | G3 positive then syntax-valid wrong parent/capture/target/hash, duplicate and all4 citation arrays |
+| `summary_analysis.advance`, `claim_analysis_dispatch`, `accept_analysis` | Current authority fences | G4 before-dispatch/source-revoke/during-result; unknown original-key observation |
+| `summary_material.verified_accepted_material`, `_trusted_analysis_baseline` | Current eligibility vs historical integrity | G5 no-work denial; I3 adopted/delta/empty-selection sibling checks |
+| `summary_journal_reads` review/trust/attempt, `summary_adoption` | Reads/adoption do not resurrect authority | G5 review/trust/public attempt denial; I3 adopt/replay boundary checks |
+| `report_sources._accepted_material`, `read_from_repository`, `_row` | Current report source is not merely pinned Git bytes | G5 revoked row has no summary/text/evidence; primary status preserved |
+| `report_drafts`, `report_authoring_drafts`, `report_linked_revisions`, preparations | No persistent propagation under summary-only consent | G7 `create` rejects before mutation; I3 common admission and sibling negative tests required |
+| `report_assists` / `build_assist_input`, exports, publication reads and period views | No secondary AI/export permission | Deny supplemental-derived admission; no such artifacts may be created. Future support requires explicit scope and read/revoke tests, not a silent non-goal bypass |
+| `project_inputs`, `project_run`, default container and local task-port factory | Explicit selection and operator authority enter the same summary journal | G8 command discovery/default composition; only external port substituted |
+| `ai_host/package.py`, local runtime, installed dev12 store | Current profile registration and exact retained-key semantics | Separate same-store @3→@4 installed-host selector; pending, no runtime claim from L0 |
+
+Falsifiable hypothesis: an active exact E+use pair admits real retained text, while
+revocation or unresolved binding prevents dispatch/acceptance/current reads even with
+valid JSON and hashes. Deny-all is refuted by G2; hash-only by G3/G6; custody-as-permission
+by G1; stale accepted reuse by G5. G6's intent-tamper case also exercises the existing
+attempt-ID/input-hash defense; it alone is not proof against a fully forged archive.
+Existing D source/reuse and E archive integrity tests remain discriminating within their
+old scope. Existing metadata-only summary tests and schema-only PASS cannot qualify G.
+
+## Observable acceptance examples
+
+### Requirement: Supplemental summary use has independent current authority
+
+The system SHALL require explicit current use consent in addition to the E collection
+grant, and SHALL bind exact source, profile and selected configured runtime identity.
+
+#### Scenario: Collection permission is not model permission
+- **GIVEN** an owner has a complete E-captured linked item but no summary-use consent
+- **WHEN** INPUT-G-1 selects it for summary, then grants and revokes explicit use
+- **THEN** no-consent/revoked selection makes zero model calls; use-only revocation preserves E local reads.
+
+#### Scenario: Authorized retained text reaches a real summary candidate
+- **GIVEN** a real parent101/linked201 capture and active exact E/use consent
+- **WHEN** INPUT-G-2 prepares and accepts a scripted external-boundary response
+- **THEN** v4 contains exact linked text and bound refs,201 stays outside membership, and trust is system_validated, not human_adopted.
+
+### Requirement: All evidence and lifecycle consumers enforce the same scope
+
+The system SHALL reject unresolved, foreign, stale or revoked supplemental authority
+at dispatch, acceptance, reuse and current read boundaries, not only during preparation.
+
+#### Scenario: Syntax-valid citations still require resolved membership
+- **GIVEN** a valid producer-derived v4 projection and response
+- **WHEN** INPUT-G-3 changes a binding, hash, duplicate or one of four citation arrays
+- **THEN** the valid positive is accepted by the pure validator and every unresolved negative is rejected.
+
+#### Scenario: Revocation has honest dispatch and acceptance fences
+- **GIVEN** a prepared authorized request with its original key and deadline
+- **WHEN** INPUT-G-4 revokes before dispatch, during result, or after an unknown dispatch
+- **THEN** pre-fence revocation prevents start, later revocation prevents acceptance, and unknown stays observation-only without a new POST or cancellation proof.
+
+#### Scenario: Previously accepted bytes do not remain current permission
+- **GIVEN** a genuinely accepted supplemental candidate, then revoked use
+- **WHEN** INPUT-G-5 invokes reuse, review, trust, public attempt or report-source reads
+- **THEN** authority-bearing reads deny and report rows contain no revoked summary or evidence while preserving captured primary facts.
+
+#### Scenario: Foreign stale and rehashed input cannot acquire authority
+- **GIVEN** the real E/archive target rather than a fabricated accepted record
+- **WHEN** INPUT-G-6 uses another owner, an old capture, or altered rehashed intent text
+- **THEN** the owning boundary refuses before model dispatch.
+
+#### Scenario: Summary consent is not editorial or secondary-model consent
+- **GIVEN** a valid currently readable supplemental summary
+- **WHEN** INPUT-G-7 creates a persistent report draft under only that consent
+- **THEN** REPORT_SUPPLEMENTAL_USE_UNSUPPORTED is returned before mutation; no later export or authoring model can inherit those bytes through that path.
+
+#### Scenario: Trusted local commands use the same durable summary workflow
+- **GIVEN** the real E capture and the configured trusted local command host
+- **WHEN** INPUT-G-8 grants explicit use, starts and observes one selected summary, then revokes use
+- **THEN** actual command discovery/default composition yields one durable attempt and one POST, observes the same key/deadline, and refuses revoked content without creating a report draft.
+
+## Existing host entry and exact command decision
+
+Extend `project_inputs` with `grant-summary-use` accepting the request fields above as
+kebab-case flags plus `--project-id`, `--stage-id`, `--expected-project-revision`;
+`revoke-summary-use` accepts `--project-id`, `--use-id`, `--request-id`,
+`--expected-revision`, `--expected-project-revision`. Retain schema1 JSON `{result,error}`,
+trusted `ProjectActor('local_operator')`, strict parsing and default public service factory.
+
+Extend `project_run` with `summary-start` and `summary-observe`; common required flags:
+`--project-id`, `--stage-id`, `--execute-local`, `--wait-seconds` (positive, at most60).
+Start additionally requires `--expected-stage-hash`, `--capture-id`, `--stable-id`,
+`--deadline-at` (absolute, current task ceiling), and exactly one of
+`--without-supplemental` or `--use-id` paired with `--use-revision`. Derive the full source
+key from the retained capture/stage, not caller URL or ambient grants. Observe requires
+only `--attempt-id` beyond common flags: no replacement capture/use/key/deadline.
+Success result is exactly `{attempt_id,state,summary_id,deadline_at}`; normalize the
+persisted deadline consistently. No input/response bodies in command output.
+Current revoked reads return the same typed JSON permission error as the public service.
+
+Both branches use default archive/current-use composition and `SummaryAnalysisService`,
+not an injected business service or a new queue. Reuse/extract the bounded polling rule
+in `ProjectRunWorker._advance_attempt`: original attempt deadline and monotonic operation
+budget, queued/running only, observation-only after claim. No `ProjectRunWorker.execute`
+or daily preparation: those continue into report drafting, outside summary-only consent.
+The existing `open_local_task_run_port` owns startup/stop and closes before return.
+CLI exit does NOT promise continuing background execution or cancellation of unknown work.
+If the ordinary `serve` host owns that same store, return existing `RUN_BUSY`: the
+process-global runtime registry is not IPC. The supported entry is a maintenance/local
+execution window after the ordinary host has drained/stopped, then restart that host.
+Do not silently start a second state root. Resident-host IPC/UI is a future separate need,
+not invented in this increment. G8 substitutes only the registered external task-port
+factory; commands, owner checks, container, journal, archive and acceptance remain real.
+Implementation-owned `project_management/tests/test_summary_use_cli.py` must additionally
+reject omitted/multiple selections and wrong paired revisions, and exercise explicit
+`--without-supplemental` through this same composition. The one frozen host node selects
+one use; empty-selection builder guards alone do not prove command parser behavior.
+
+## Profile migration and exact consumer impact
+
+Current `load_task_profiles()` feeds only current profiles to import-time `METRICS_APP`.
+Select immutable v4 for all NEW preparation, including `supplemental:[]`; keep exact v3
+available to the business loader for historical reads/replays, not new dispatch fallback.
+Do not add `supplemental:[]` when reconstructing v3 bytes. An adopted v3 baseline is not
+relabeled v4: omit its narrative for a new v4 preparation, rebuild retained primary
+evidence under existing bounds, preserve accepted revision and human-adoption history.
+If the retained chain cannot fit, return the existing explicit limit error, not truncation.
+Already claimed attempts retain original request/key/deadline and observation semantics.
+An old unclaimed v3 intent cannot become a fresh v3 POST after promotion; deny it without
+changing its bytes/key, and use explicit fresh v4 preparation only when lifecycle permits.
+
+`summary_journal.accept_analysis` currently validates supplied current contract BEFORE
+accepted replay lookup. Change that order for existing accepted records: use their exact
+persisted contract, still checking original request/result/owner. Frozen SUMMARY-7 passes
+the current scenario contract for historic replay; fixing this producer/consumer seam,
+not pinning its shared scenario to v3, is the selected migration. `summary_material` already
+selects exact persisted contracts; preserve that behavior and all immutable legacy bytes.
+
+| Exact affected selectors / setup owner | Required impact; no edits in preparation |
+| --- | --- |
+| Frozen `test_summary_recovery_proposal.py`, `test_summary_trust_proposal.py` (SUMMARY1–6) | Dynamic `SummaryScenario`/`ManualRunEnvironment` use new default4; preserve assertions and upstream fixtures |
+| `test_summary_legacy_proposal.py::test_prechange_two_revision_history_remains_readable_and_replayable`; `::test_prechange_automatic_baselines_are_not_retroactively_human_adopted` (SUMMARY7) | Exact historic replay first; subsequent preparation4. No frozen SETUP amendment identified |
+| `test_provider_list_capture_proposal.py::test_partial_worker_stops_before_analysis_but_valid_accepted_item_reuses` and D report-services fixture consumers | Dynamic current contract and output copied from input; v4 empty-selection producers, no D fixture rewrite |
+| E `test_supplemental_input_proposal.py` explicit @3 builder callers and E22 | Remain historic metadata-only; no edit/rerun. Unmarked `test_current_summary_profile_still_excludes_and_rejects_supplemental_bodies` names a stale “current” proxy; its explicit3 assertion remains historical only |
+| F `history_import_proposal_support.seed_current_summary`, `test_history_import_proposal.py` current-summary cases | Genuine current prepare/accept becomes4; donor/native/legacy receipt and all F100 paths unchanged |
+| `test_ai_profiles.py::test_profiles_are_metrics_owned_versioned_data_without_sdk_wire_pack`; `::test_profile_revisions_use_new_exact_business_identity` | Unfrozen current-version/schema literals3 must intentionally move to4 |
+| `test_typed_task_contracts.py::test_contract_validates_new_owned_records_without_http_sdk_pack`; `::test_v2_request_preparation_admits_metadata_without_optional_body_evidence` | Unfrozen current-version3 assertions/instruction expectations migrate, not broad fixture replacement |
+| `test_summary_delta.py::TestSummaryDelta::test_shouldBuildCumulativeInputAcrossRetainedBodyNotRequestedMetadata` | Unfrozen default-derived input assertion moves3→4; explicit historic `test_summary_input.py` remains3 |
+| `test_summary_profile_history.py::test_trust_reader_selects_persisted_contract_after_current_profile_upgrade` | SETUP-only unfrozen synthetic “next4” must become next5/derived-next, preserving exact-history assertions |
+| `test_embedded_run_factories.py::test_runtime_factory_composes_real_services_with_the_supplied_task_port`; `test_ai_profiles.py::test_metrics_package_registers_the_owned_profiles`; `ai_host/tests/test_local_runtime.py::test_registered_local_port_uses_installed_runtime_and_releases_owned_thread_and_state` | Generic prior assertions are insufficient for selected4; the new installed-host selector below closes that gap |
+| `daily_restart_process_support`, `test_daily_preparation_terminal.py`, `test_daily_reprepare_backend.py`, `ui_web` readonly/daily/meeting fixtures | Dynamic empty-selection producers; focused consumer checks at implementation, no browser claim from preparation |
+
+Original26 manifest rows are unchanged. No unavoidable frozen SETUP-only edit identified;
+if implementation reveals one, report the exact setup mismatch to the acceptance owner,
+never silently patch an old oracle. New migration guards cover immutable3 bytes, real
+initial/delta builders at default4 and the original replay helper under current4.
+
+### Admitted dev12 store and required qualification
+
+Source inspection is of the selected installed dev12, not donor code or a new SDK:
+`_internal/domain_store.py::_validate_layout` requires `(1, domain_version=4, app_id)`;
+`domain_services.py` binds `runtime.apps[0].app_id`. The store does NOT bind the whole
+profile catalogue digest. With `APP_ID='metrics'` and this admitted wheel unchanged,
+adding/selecting profile4 does not itself change store schema admission. Keep the same
+state path, App ID and immutable v3 definition. Never reset/rebind SQL or rename a key
+to make an incompatible retained request appear new.
+
+Exact keys still bind request/profile structural fingerprints
+(`task_runs/service.py::_start_locked`, `task_runs/records.py`). Changing semantics on
+the same key gives `idempotency_conflict`. A retained exact request can be observed when
+its old profile is no longer declared. `admission/task_recovery.py::_restore_request`
+cannot requeue an undispatched v3 request without its declared profile; recovery marks
+it interrupted/indeterminate. This is NOT transparent queued-work migration.
+
+Safe promotion contract: use the existing maintenance admission pause; require public
+`operations.outstanding_work()` empty for task/chat IDs, admissions, cleanup AND exposed
+run IDs, then verified persistent-state flush/complete stop. Retain existing backup/
+maintenance receipts and restart same store/App with the new immutable current profile.
+An unresolved exposure/queued task blocks this maintenance contract; timeout is not
+evidence to resolve exposure. A structural store mismatch remains `storage_invalid`,
+requiring diagnosis, not a new store/key. Rollback likewise requires drain/stop and exact
+preserved definitions; no promise that old code can accept new v4 business records.
+
+Required separate implementation qualification selector:
+`ai_host/tests/test_supplemental_ai_profile_upgrade_proposal.py::test_same_store_upgrade_dispatches_default_v4_and_observes_original_v3`.
+It seeds one genuine typed v3 task through the installed public runtime, drains/stops,
+reopens the SAME store with actual current `METRICS_APP`/`MetricsHost`, reads the original
+key/result without a POST, rejects a changed-profile reuse of that key, dispatches one
+independent valid v4 task and verifies delivered output schema, result and clean stop.
+Only the existing scripted loopback model boundary is synthetic; no real model, SQL
+injection, new SDK testkit, full native suite or AIB upgrade. The initial assert4 runs
+before any endpoint/runtime startup, so preparation only records expected failure.
+This is a qualification selector, not G9. Host lane/file-backed DB must run separately.
+Budget after implementation: one owned Job ≤300s, cleanup5s; expected20–60s, not measured.
+
+## Fence, reuse and unknown semantics
+
+Serialize E/use revocation with the existing Project authority transaction and dispatch
+claim (consistent lock ordering with archive). The durable claim is the linearization
+point: revoke committed before it => no start; claim wins => one bounded start may still
+send bytes even if revocation commits before the network exchange completes. State this
+window honestly. No DB transaction across a model call; no retroactive provider recall.
+Recheck at acceptance under authority/CAS; late success remains an execution fact, not
+accepted content. No accepted revision or human/editorial baseline advances on denial.
+An unknown submitted request is observed by original key/deadline; timeout is not cancel
+acknowledgement. Internal recovery may access its immutable request for lookup only;
+ordinary `read_analysis_attempt` must not expose revoked supplemental text.
+
+Revalidate all input dependencies, not just cited ones. A missing result remains pending;
+unresolved execution remains unknown; revoked authority is explicitly denied/masked.
+Report pending code is `summary_authority_revoked`; malformed archive is an integrity error,
+not an empty/complete row. No latest-primary-hash shortcut: consent set/revision, target
+capture, snapshot/profile/model identity also participate in reuse eligibility.
+An empty selection cannot launder the old accepted candidate into baseline text.
+Do not feed a revoked adopted baseline into delta preparation. Preserve immutable receipts;
+deny current eligibility, do not patch history or pretend revoked records never existed.
+System validation is not F7 human adoption; adoption itself must check current authority.
+
+## Budget, non-goals and validation handoff
+
+At most3 implementation increments under the existing parent:
+1. G1/G3: use-consent DTO/repository/CAS/audit and pure v4 validator/profile. Owner tests:
+   new `test_summary_use_grants.py` and `test_supplemental_summary_validation.py`.
+2. G2/G4/G6/G8: exact retained builder, same runtime selection, dispatch/acceptance fences,
+   existing command entry and v3→v4 replay/default/maintenance qualification above.
+   Add focused tests in new `test_supplemental_summary_fences.py`; no old oracle edits.
+3. G5/G7: material/reuse/delta/adoption/report admission/read siblings and human-doc updates.
+   New `test_supplemental_summary_consumers.py` must cover the table's unqualified siblings,
+   including empty-selection reuse, supplemental-only change, model mismatch, replay after
+   revoke and common draft/authoring/linked/preparation admission. Stop/replan rather than
+   extending scope or claiming those cases from the frozen subset.
+
+Preparation gate profile: **governance**, scoped contract/oracle preparation only.
+First focused check: owned runner selecting `test_supplemental_ai_schema_proposal.py`.
+Then explicit collection and non-strict xfail execution of dedicated business/consumer/scope
+proposal files. Xfails are NOT acceptance; G3 currently raises `AnalysisError`
+`ANALYSIS_EVIDENCE_INVALID` at the positive namespace; service oracles stop at the missing
+public DTO import, before captures. These are known authoring exceptions, not collection errors.
+Producer p01 ran before freezing and validates genuine nonempty v3 input/output/business
+candidate, not a native empty-ticket accepted fixture. The checked-in specimen equals its
+canonical bytes with one terminal newline; v4 consent IDs in the L0 projection are explicitly
+synthetic shape examples, never fake durable authority or accepted summaries.
+
+Use only selected `D:\AIGC\d12-1202\venv-r2\Scripts\python.exe -I -B`
+`scripts/validation/run_owned_report_tests.py --python <same> --artifacts <unique-leaf>`
+`--timeout 300 -- <explicit-selector> -q --tb=short -p no:cacheprovider`
+`-o asyncio_default_fixture_loop_scope=function --junitxml=<leaf>/junit.xml`.
+Original Job300s/cleanup5s; isolated no-dotenv nonhost lane. L0 schema checks estimate
+5-15s/Job; real E setup p01 measured49.388s Job. Future L1 consumers estimate60-180s
+each, **one storage node per packet** until measured. Never batch repeated captures over
+300s, extend caps, use donor runtime, real provider/model access, network or L2 during
+preparation. The future isolated host qualification alone permits owned scripted loopback.
+Retain raw command/stdout/stderr/Job/JUnit under
+`D:\AIGC\supplemental-ai-proposal-20261209`. p02 wrong JSON pointer and p05 frozen
+mapping/list equality were proposal-authoring errors, repaired before freeze; their
+root1/emergency-complete-empty receipts remain, not normal successes.
+
+Required preparation closure: nonzero scoped size/whitespace with `--include-untracked`,
+strict `openspec validate add-provider-neutral-project-reporting --strict`, hash-bound
+inactive append preserving all26 active rows and original E22/F100 files. No new boundary
+exception/relaxation. Implementation additionally needs focused strict G nodes, producer/
+consumer negatives above, isolated Django check and fetched boundary gate (baseline62
+must not grow). No broad205/D/E/F, full local/release, browser or live-runtime claim here.
+
+W3.ATTACHMENTS is separately retained: exact provider-supplied byte API, redirect/origin,
+content-type, byte/request/deadline limits, interruption and revoke proof remain required.
+Binary bodies, HSD/newprovider qualification, recursion, frontend/SDK engine, real models,
+all-app upgrades, second runtime/store and historical receipt rewrites are non-goals.
+Persisted editorial/export/secondary-AI support is intentionally denied, not silently
+authorized; expanding it triggers explicit scope and downstream revocation qualification.
+Current docs remain truthful because nothing is activated. On implementation update
+`openspec/docs/current-baseline/supplemental-input-grants.md`, capture/summary/reporting
+guides and profile reference together. Spec status proposed; docs impact architecture,
+api/reference/user/operations/migration on implementation, including the maintenance-only
+CLI entry and same-store profile promotion contract; current docs unchanged; no supersession yet.

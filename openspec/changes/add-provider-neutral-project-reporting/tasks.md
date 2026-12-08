@@ -7,41 +7,44 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: F.I1-I3 source-valid technical scope integrated at f7948db; original review/P1 follow-up signed off.
-Next: execute post-F bounded body/profile contract preparation, not another import validation wave.
+Now: F integrated; G contract/oracle and operator/profile migration checks prepared and reviewed.
+Next: commit/freeze G proposal, activate its scoped append, then implement three bounded increments.
 Blockers: parent body/profile, protection, intended AIB consumers and external/human gates remain open.
-Manifest26/oracle assertions unchanged; source fixture identity amendment below. SUMMARY final binding remains open.
+Active26/oracle assertions unchanged; G feature append remains inactive. SUMMARY final binding remains open.
 D/E completed receipts and all parent requirements retained; baseline62/allow edges unchanged.
 Assumptions: admitted dev12/de8c007, synthetic nonhost, original Job300s/cleanup5s; no real providers/models/data migration.
-Files: approved PM historical API/domain/private reader/ORM/migration/container/CLI/storage namespace; focused tests/docs; original tasks.
+Files: new G contract/spec/fixtures/proposal tests and original tasks; qualified F product remains unchanged.
 All eleven F registration receipts retired after verified origin integration; baseline62/allow edges unchanged.
 Untracked user feedback excluded from integration; AIB unchanged. Human acceptance is not inferred.
 Authority: continuing approval2026-12-08T22:59:37.698+08:00 remains limited to the existing plan.
 
 ## Current Owner Decisions
 
-- Whole-F reviewer b1efd327: one P1, confirmed against donor run_analysis._decision/index_acceptance._input.
-  Existing33 green nodes used invalid empty-ticket accepted summaries; retain raw proof, not source-valid qualification.
-- P1 acceptance-owner setup amendment under continuing authority: add_result now serializes
-  AnalysisInput.document with batch_id and one baseline delta/previous_summary/evidence ticket.
-  Only payload assignment/local import changed in frozen support;33 oracle bodies stay frozen.
-  Source-support raw SHA256=8124eef2e4230ca6d27d5cfd3bcd391dc9f408a06992f14527796813267c9c55;
-  reversing that amendment reproduces the prior e7601254 identity. Three new focused support/test files
-  retain seven additional donor blob identities; original89-entry inventory is unchanged.
-  R\p1-fixture-01 original setup2FAIL;02 fixture/schema9PASS, Job5.504s normal-empty;
-  03 real reader1FAIL at batch_id rejection, Job17.411s emergency-empty. Product remains unfixed.
-  Existing reviewer checks only this finding's fixture authenticity before product repair;
-  no new broad review, user checkpoint, full205 run or donor runtime execution.
-  Phase A reviewer b1efd327 confirmed source authenticity; R\p1-review-a1 independently9PASS,
-  Job4.695s root0/normal/complete-empty/no emergency. Product repair delegated to original implementer.
-  P1 product delta accepts genuine singleton-baseline input and reconstructs source-bound delta/evidence;
-  no empty-ticket fallback or current adoption. native_result raw SHA256
-  328a772d7d1dd790d3c50d741706c2983c18ecee647fc8d337137a3233889f36.
-  R\p1-fix-01 real reader positive/four semantic negatives5PASS, Job72.151s;
-  02 additional mutations/source/original-byte checks26PASS, Job92.870s; both normal-empty.
-  Four frozen inputs/oracle/manifest unchanged. Current human docs updated.
-  Phase B reviewer closed P1; R\p1-review-b1 independently3PASS, Job45.988s normal-empty.
-  No further finding-specific selectors required. Final33/affected-owner refresh runs once on frozen inputs.
+- G preparation under continuing delegation: E collection/local-read custody is not model consent.
+  Choose explicit summary-only use consent to the configured installation plus exact profile/provider/model;
+  do not claim unsupported endpoint/tenant-specific consent. Durable dispatch claim is the revocation fence,
+  not provider recall. Report/editorial/export permission and binary attachments remain separate.
+  Before freezing, require one supported operator entry and exact v3-history/v4-new-dispatch consumer checks;
+  no API-only dead end, automatic all-grant lookup or new runtime. Original author refines the proposal.
+- G refinement accepted: existing project_inputs plus summary-only project_run provide operator transport;
+  maintenance/local runtime context, not a second report worker. Old v3 bytes/replay remain immutable;
+  new empty-selection preparation uses v4, not a dispatch fallback or relabelled adopted narrative.
+  Admitted dev12 store binds schema/App ID, not profile catalogue digest. Promotion still requires
+  pause, empty outstanding/exposure, verified flush/stop and same-store restart; no reset/rekey workaround.
+  G1-G8 propose19 business nodes plus a separate mandatory installed-runtime same-store upgrade witness.
+  At most3 increments: consent/pure validator; source/dispatch/acceptance; readers/operator/migration consumers.
+  Proposal source and evidence: `D:\AIGC\supplemental-ai-proposal-20261209\revision-receipt.json`,
+  SHA2566ae01f0f1eacd7718c045d9f847417d6fe36d79c40647758fb794dcbc0370203.
+  Parent verified15 artifact hashes and both raw receipt sets. p08=15PASS/16XFAIL,61.674s;
+  r11-final-new=1PASS/3XFAIL,6.468s; separate r02-host=1XFAIL,7.622s; all normal-empty.
+  Collection35nonhost+1host is not acceptance. Missing DTO/default-profile guards explain pending nodes.
+  Original26/E22/F100 preserved; no product, runtime activation or current human-doc behavior change.
+- Completed F implementation/review/fixture amendments and original failure receipts:
+  `f7948db:openspec/changes/add-provider-neutral-project-reporting/tasks.md`.
+  R=`D:\AIGC\history-import-implementation-20261209`. P1 closed by original reviewer b1efd327;
+  invalid empty-ticket33 evidence remains historical only. No synthetic compatibility restored.
+  Final19-product aggregate c16be244483143cfe636f7b10a881484f7667baf18d5b4fd4724f277275eb908.
+  F origin integration/eleven receipt retirements:69fa369; baseline62 unchanged.
 - [x] Final source-valid F: R\p1-q01..33 exact frozen33; p1-o01..10 affected owners12.
   All45 unique nodes/43 Jobs root0/normal/complete-empty, no failure/retry/emergency.
   R\p1-wave-results.json binds selectors/commands/Job/JUnit; p1-wave-acceptance.xml contains only new33.
@@ -84,49 +87,11 @@ Authority: continuing approval2026-12-08T22:59:37.698+08:00 remains limited to t
   Exact runner: `D:\AIGC\d12-1202\venv-r2\Scripts\python.exe -I -B scripts/validation/run_owned_report_tests.py`
   `--python <same> --artifacts R\<packet> --timeout 300 -- <selectors> -q --tb=short -p no:cacheprovider`
   `-o asyncio_default_fixture_loop_scope=function -o xfail_strict=true --junitxml=R\<packet>\junit.xml`.
-- Prior-fixture F2 strict20: f2-30..39 drift/selection,60+41..45 segments,46..49 barriers.
-  f2-51/52 owner visibility/root replacement;59 refreshed F1;54 semantics32;55 owner22;
-  58 adds3, union59 owner checks. Raw commands/times remain in those immutable packets.
-  Old compute_done F2 DONE/exit1 was scoped old-fixture evidence only. Do not reuse it as final33.
-  Isolated schema/Django check in55 is fixture-independent; model/migration/settings paths unchanged.
-- Prior F2 failures remain under R: red01, semantic-red04, drift-stage07,22,24,57
-  are repaired product counterexamples;21 is test collection;09 is synthetic path length,
-  corrected with short11, not a product/budget change. Raw Jobs preserve emergency-empty versus normal.
-  --runxfail06..20 precede marker removal; no native RCA/no-stall claim or erased failure.
-- Prior-fixture module R\f2-module-61.json PASS1550/62; native_jira exact private
-  registration receipt12/15 only, no public/allow-edge/baseline/wildcard expansion.
-- [x] F.I3 correction/qualification: f3-01 native positive1PASS/wrong-schema-hash1FAIL;02 all8 native
-  semantic cases PASS after removing fallback and correcting unfrozen fault hashes;03 frozen owned workflow PASS.
-  f3-04 real acceptance-race RED: stale caller copied/published after first persisted deadline,
-  then retained validation refused. Fix clamps reader deadline to winning ORM command before copying.
-  05/06 deadline race, first expiry, exhausted retry and mid-copy expiry PASS without renewal.
-  11/12 actual threaded duplicate/different-key ORM/Git CAS PASS, one committed import/current baseline unchanged.
-  13 real cursor two-page/size/scope/last/head checks PASS;16 default CLI real composition/profile refusal +quota2PASS.
-  Test-only failures retained:07 JUnit1PASS but root1/unclosed worker SQLite handles (fixed owned cleanup);
-  9 both SQLite upgrades busy (allow original-key recovery, never imply success);14 wrong fixture archive author.
-  Failed packets root1/emergency complete-empty; corrected packets normal-empty. No production warning suppression.
-  Final strict33: f-01..27,28r,29..33, exact manifest order, one300s Job each; each JUnit1PASS,
-  root0/normal/complete-empty/no emergency verified. F1=4, F2=20, F3=9; no skips/runxfail.
-  Prior-fixture node mapping: manifest order, exact selectors retained in each packet command.json/JUnit.
-  f-28 retained FAIL in unchanged-current assertion: archive read-view10s expired, not Job300s timeout;
-  one identical bounded recheck28r PASS, no code/budget change or asserted native RCA.
-  compute_done with those33 XMLs: IMPORT-F-1/2/3 DONE; exit1/3of26 because other23 evidence not supplied.
-  Fresh focused union32: f3-02(8),05/06/11/12/13(1 each),16(2),18(1),19(1),20(15).
-  18 proves committed source-less replay after expiry preserves receipt/budget;19 refreshes real hidden/shared bytes;
-  20 refreshes later-HEAD4 +unsupported-reference10 +isolated Django/schema1 on corrected fixture.
-  Prior f2-25 pure document14 and52 physical-root replacement are conditional supporting evidence only:
-  parser inputs/logic and root identity checks unchanged; not counted among fresh32. Prior20/59 not promoted.
-  Final fetched module `R\f-module-21.json` PASS1553/62; source inventory89 blob IDs rechecked at fixed SHA.
-  Final size23/whitespace/strictOpenSpec PASS; docs now state actual offline recovery and pending independent review.
-  Existing I2/I3 budget only; no broad205/D/E or real providers/models/data migration, stage/commit/push.
-- Manifest unchanged Git blob424f2bb56cb377a1a503bf8bf14e50bf69d40b28; working raw SHA256
-  f057c243c0b8685db6477df55be7f4d9bd53ef22d1224a19afdd204d7dc795ab.
-  Existing CRLF is preserved. Oracle AST against b886229 removes only10 xfail decorators (F1=3,F2=4,F3=3);
-  source support has the precise identity correction above; other support unchanged. Active26/baseline62 retained.
-  Final oracle Git-LF SHA256: proposal43250ac68c83eff4fd9625174d125ef764bb7e92a09116029ed8353c94288f80;
-  resilience0438d152165f7132709ad69a9d68c799576f7ef34277e4ab87a2929f2f270f79.
-  Final19-product raw-byte identity: SHA256 of compact sorted-key JSON mapping approved production POSIX paths
-  to raw SHA256 =76927461462833579d56874953187374d08571be07226c0cda925f8dd1334df8; unchanged throughout final33.
+- F2/F3 prior fixture results, corrected deadline race, cursor/concurrency/visibility cases,
+  original failures and source/oracle identities remain in f7948db and their raw R packets.
+  They do not replace the final source-valid45 above. No native RCA/no-stall claim.
+  Pre-G active26 raw SHA256=f057c243c0b8685db6477df55be7f4d9bd53ef22d1224a19afdd204d7dc795ab;
+  F oracle AST differs from b886229 only by removal of10 xfail decorators.
 - Integration6557652 verified remote; six D/E receipts retired, baseline62 unchanged.
   Exact push/gate/approval history: `1b15aa6:openspec/changes/add-provider-neutral-project-reporting/tasks.md`.
 - Checkpoint 1: approved2026-12-08T22:59:37.698+08:00 (`b8862291faa8e6f52680950d4e0c4e04538e286b`).
@@ -858,7 +823,7 @@ owner authority covers planned decisions, not invented evidence or human outcome
 | Order / kind | Exact next boundary | Exit and limit |
 | --- | --- | --- |
 | 1 / next bounded preparation | W3.ATTACHMENTS/W5.INPUT: binary-body custody and authorized supplemental evidence through the versioned AI profile. E already provides linked-item grants/capture; F does not grant model access. | Inspect the existing grant/capture/input/acceptance seam and provider authority; author one bounded executable contract before implementation. Preserve ungranted zero-read, revocation, redirects/limits, partial results and no unauthorized model evidence. Stop preparation at a concrete unsupported provider contract, not another generic approval. No credentials/live calls or automatic profile promotion. |
-| 2 / prove gap before changing code | W7.DEPLOY/PROTECTION: synthetic restore, install identity/rollback and bounded backup/retention. F's owned historical import is complete only for its documented source subset. | Map exact unmatched clauses to current APIs/tests; implement only a demonstrated gap under a bounded packet. Reuse existing storage/migration, not a second archive. Unsupported import formats are not silently admitted; real migration/remotes/activation keep their explicit boundaries. |
+| 2 / prove gap before changing code | W7.DEPLOY/PROTECTION: synthetic restore, install identity/rollback and bounded backup/retention. F's owned historical import is complete only for its documented source subset. | Reuse `scripts/validation/windows_migration_rehearsal.py:51-90` copy/restore and before/after inventory checks; these do not by themselves qualify product backup/retention. Map exact unmatched clauses, not a second archive. Unsupported import formats are not silently admitted; real migration/remotes/activation keep their explicit boundaries. |
 | 3 / immutable consumer qualification | Intended AIB Sample/RCA, SoC, Dashboard Query and M13; Dashboard candidate stays dev12/de8c007. | Select and record each consumed artifact/engine before its focused check. Keep source/wheel/install/promotion separate. SoC verified semantics remain unresolved; profile presence or another consumer's PASS cannot qualify it. No blanket all-App upgrade or dev12 overwrite. |
 | 4 / evidence-only where still valid | Remaining W3-W7 existing-core assertions and SUMMARY1-7. | Reuse bound week/Save/RA68/ordinary-serve and existing consumer receipts at their actual layers. Refresh only a missing or invalidated assertion; final complete manifest is run once on the selected immutable candidate. No full205 rerun for this plan or fake-as-live substitution. |
 | 5 / external and human | HSD reference/RA12, actual provider/model/Outlook, named installation and Checkpoint2. | Existing private-reference denial remains a blocker, not a reason to try another access route. Require the permitted reference/environment and actual owner outcome. Automation cannot manufacture human acceptance or an unconditional closure date. |

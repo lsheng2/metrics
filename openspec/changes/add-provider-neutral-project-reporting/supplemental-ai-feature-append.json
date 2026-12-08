@@ -1,0 +1,83 @@
+{
+  "change": "add-provider-neutral-project-reporting",
+  "status": "proposal-only-not-active",
+  "base_raw_sha256": "f057c243c0b8685db6477df55be7f4d9bd53ef22d1224a19afdd204d7dc795ab",
+  "base_feature_count": 26,
+  "operations": [
+    {"op": "add", "path": "/features/-", "value": {
+      "id": "INPUT-G-1",
+      "behavior": "Collection custody never grants model use; explicit summary-use consent is independently revocable.",
+      "spec": "openspec/specs/supplemental-summary-input/spec.md",
+      "scenario": "Collection permission is not model permission",
+      "acceptance_tests": ["project_management.tests.test_supplemental_ai_consumers_proposal::test_collection_grant_alone_denies_model_input_and_explicit_use_is_revocable"]
+    }},
+    {"op": "add", "path": "/features/-", "value": {
+      "id": "INPUT-G-2",
+      "behavior": "Exact authorized E-retained text reaches the versioned summary request and real acceptance without population expansion or human adoption.",
+      "spec": "openspec/specs/supplemental-summary-input/spec.md",
+      "scenario": "Authorized retained text reaches a real summary candidate",
+      "acceptance_tests": [
+        "project_management.tests.test_supplemental_ai_consumers_proposal::test_authorized_retained_text_reaches_request_and_real_acceptance_not_membership",
+        "project_management.tests.test_supplemental_ai_migration_proposal::test_default_v4_initial_and_delta_build_empty_selection_without_v3_fallback",
+        "project_management.tests.test_supplemental_ai_migration_proposal::test_default_v4_replays_immutable_v3_history_without_rewriting_it"
+      ]
+    }},
+    {"op": "add", "path": "/features/-", "value": {
+      "id": "INPUT-G-3",
+      "behavior": "Valid supplemental citations resolve uniquely; syntax-valid foreign or unresolved bindings fail business acceptance.",
+      "spec": "openspec/specs/supplemental-summary-input/spec.md",
+      "scenario": "Syntax-valid citations still require resolved membership",
+      "acceptance_tests": ["project_management.tests.test_supplemental_ai_business_proposal::test_supplemental_identity_and_all_citation_consumers_are_closed"]
+    }},
+    {"op": "add", "path": "/features/-", "value": {
+      "id": "INPUT-G-4",
+      "behavior": "Revocation fences dispatch and acceptance; an unknown dispatch remains original-key observation without recall or cancellation claims.",
+      "spec": "openspec/specs/supplemental-summary-input/spec.md",
+      "scenario": "Revocation has honest dispatch and acceptance fences",
+      "acceptance_tests": [
+        "project_management.tests.test_supplemental_ai_consumers_proposal::test_revocation_fences_dispatch_and_acceptance_without_claiming_recall[before-dispatch]",
+        "project_management.tests.test_supplemental_ai_consumers_proposal::test_revocation_fences_dispatch_and_acceptance_without_claiming_recall[during-result]",
+        "project_management.tests.test_supplemental_ai_consumers_proposal::test_revocation_fences_dispatch_and_acceptance_without_claiming_recall[source-revoked]",
+        "project_management.tests.test_supplemental_ai_consumers_proposal::test_unknown_after_dispatch_stays_original_key_observation_not_cancellation_proof"
+      ]
+    }},
+    {"op": "add", "path": "/features/-", "value": {
+      "id": "INPUT-G-5",
+      "behavior": "Previously accepted supplemental content cannot bypass current authority at reuse, review, trust, attempt or report-source reads.",
+      "spec": "openspec/specs/supplemental-summary-input/spec.md",
+      "scenario": "Previously accepted bytes do not remain current permission",
+      "acceptance_tests": [
+        "project_management.tests.test_supplemental_ai_consumers_proposal::test_previously_accepted_supplement_cannot_be_reused_or_read_after_revocation[prepare]",
+        "project_management.tests.test_supplemental_ai_consumers_proposal::test_previously_accepted_supplement_cannot_be_reused_or_read_after_revocation[review]",
+        "project_management.tests.test_supplemental_ai_consumers_proposal::test_previously_accepted_supplement_cannot_be_reused_or_read_after_revocation[report]",
+        "project_management.tests.test_supplemental_ai_consumers_proposal::test_previously_accepted_supplement_cannot_be_reused_or_read_after_revocation[trust]",
+        "project_management.tests.test_supplemental_ai_consumers_proposal::test_previously_accepted_supplement_cannot_be_reused_or_read_after_revocation[attempt]"
+      ]
+    }},
+    {"op": "add", "path": "/features/-", "value": {
+      "id": "INPUT-G-6",
+      "behavior": "Foreign-owner, stale-capture and rehashed unretained input are rejected before dispatch.",
+      "spec": "openspec/specs/supplemental-summary-input/spec.md",
+      "scenario": "Foreign stale and rehashed input cannot acquire authority",
+      "acceptance_tests": [
+        "project_management.tests.test_supplemental_ai_consumers_proposal::test_foreign_stale_and_rehashed_but_unretained_evidence_are_not_authority[foreign-owner]",
+        "project_management.tests.test_supplemental_ai_consumers_proposal::test_foreign_stale_and_rehashed_but_unretained_evidence_are_not_authority[stale-capture]",
+        "project_management.tests.test_supplemental_ai_consumers_proposal::test_foreign_stale_and_rehashed_but_unretained_evidence_are_not_authority[forged-text]"
+      ]
+    }},
+    {"op": "add", "path": "/features/-", "value": {
+      "id": "INPUT-G-7",
+      "behavior": "Summary-only consent does not admit persistent editorial/export copies or secondary AI use.",
+      "spec": "openspec/specs/supplemental-summary-input/spec.md",
+      "scenario": "Summary consent is not editorial or secondary-model consent",
+      "acceptance_tests": ["project_management.tests.test_supplemental_ai_scope_proposal::test_summary_consent_does_not_authorize_persistent_editorial_or_export_copy"]
+    }},
+    {"op": "add", "path": "/features/-", "value": {
+      "id": "INPUT-G-8",
+      "behavior": "Trusted local commands use the same durable summary workflow with explicit use selection and revocation.",
+      "spec": "openspec/specs/supplemental-summary-input/spec.md",
+      "scenario": "Trusted local commands use the same durable summary workflow",
+      "acceptance_tests": ["project_management.tests.test_supplemental_ai_host_proposal::test_default_commands_grant_start_observe_and_revoke_the_same_summary"]
+    }}
+  ]
+}
