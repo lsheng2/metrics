@@ -7,14 +7,14 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: F.I1-I3 source-valid technical scope complete; original review and P1 follow-up signed off.
-Next: commit/integrate F, retire exact receipts, then bounded post-F remaining-scope replan.
+Now: F.I1-I3 source-valid technical scope integrated at f7948db; original review/P1 follow-up signed off.
+Next: execute post-F bounded body/profile contract preparation, not another import validation wave.
 Blockers: parent body/profile, protection, intended AIB consumers and external/human gates remain open.
 Manifest26/oracle assertions unchanged; source fixture identity amendment below. SUMMARY final binding remains open.
 D/E completed receipts and all parent requirements retained; baseline62/allow edges unchanged.
 Assumptions: admitted dev12/de8c007, synthetic nonhost, original Job300s/cleanup5s; no real providers/models/data migration.
 Files: approved PM historical API/domain/private reader/ORM/migration/container/CLI/storage namespace; focused tests/docs; original tasks.
-Eleven exact config_relaxed registrations expire2026-12-15; retire only after authorized origin integration.
+All eleven F registration receipts retired after verified origin integration; baseline62/allow edges unchanged.
 Untracked user feedback excluded from integration; AIB unchanged. Human acceptance is not inferred.
 Authority: continuing approval2026-12-08T22:59:37.698+08:00 remains limited to the existing plan.
 
@@ -605,7 +605,7 @@ D, attachments, historical import, M13 and all-App upgrades are not prerequisite
 for evaluating this narrow candidate; they remain requirements for their own
 promised scope and cannot disappear from whole-topic closure.
 
-### Remaining Work By Kind
+### Remaining Work By Kind (Post-C Historical)
 
 | Kind | Retained scope | Smallest next disposition / exit |
 | --- | --- | --- |
@@ -847,18 +847,18 @@ status. D implementation stays local until separately authorized for publication
 No product test is rerun merely for this checkpoint/manifest/status change;
 the24 proposal failures and unchanged prior proof keep their recorded scopes.
 
-### Post-D Budget Replan: Bounded Remaining Path
+### Post-F Budget Replan: Bounded Remaining Path
 
-The three approved D increments are spent and locally technically accepted.
-This section is the required replan, not an additional D milestone or permission
-to redefine a frozen business oracle. It supersedes the proposal-time D ordering
-above. The retained requirements stay open; historical checkboxes are not reasons
-to reimplement working code.
+The three F increments and their single review repair are complete at f7948db;
+origin/main was verified at f7948dbf200f585a82562c44b4436c96ff5a35d3.
+This is the required finite replan, not another import increment or broader donor parity.
+D/E/F scopes are implemented; retained parent clauses remain open. Continuing
+owner authority covers planned decisions, not invented evidence or human outcomes.
 
 | Order / kind | Exact next boundary | Exit and limit |
 | --- | --- | --- |
-| 1 / contract then implementation | W3.DEPENDENCIES/ATTACHMENTS: explicit owner/source grants, revocation, denied/partial coverage and one bounded read budget. Current jira_capture._metadata_coverage reports BODY_NOT_REQUESTED; D did not add body access. | One executable acceptance proposal for the existing capture/archive seam before product work. Cover ungranted zero-read, exact authorized item/body, revoked grant, foreign/redirected source, budget/partial preservation and no unauthorized model evidence. A new business contract/oracle needs its own approval; no credential or live call during preparation. |
-| 2 / prove gap before changing code | W3.REPLAN/W4.IMPORT and W7.DEPLOY/PROTECTION: source-closed original bytes/hash/idempotence/offline reads and synthetic restore, install identity/rollback. | Map only the exact unmatched clauses to current APIs/tests. Implement a demonstrated gap under a bounded approved packet, not a second archive or broad historical migration. Real data, backups/remotes and activation remain separately gated. |
+| 1 / next bounded preparation | W3.ATTACHMENTS/W5.INPUT: binary-body custody and authorized supplemental evidence through the versioned AI profile. E already provides linked-item grants/capture; F does not grant model access. | Inspect the existing grant/capture/input/acceptance seam and provider authority; author one bounded executable contract before implementation. Preserve ungranted zero-read, revocation, redirects/limits, partial results and no unauthorized model evidence. Stop preparation at a concrete unsupported provider contract, not another generic approval. No credentials/live calls or automatic profile promotion. |
+| 2 / prove gap before changing code | W7.DEPLOY/PROTECTION: synthetic restore, install identity/rollback and bounded backup/retention. F's owned historical import is complete only for its documented source subset. | Map exact unmatched clauses to current APIs/tests; implement only a demonstrated gap under a bounded packet. Reuse existing storage/migration, not a second archive. Unsupported import formats are not silently admitted; real migration/remotes/activation keep their explicit boundaries. |
 | 3 / immutable consumer qualification | Intended AIB Sample/RCA, SoC, Dashboard Query and M13; Dashboard candidate stays dev12/de8c007. | Select and record each consumed artifact/engine before its focused check. Keep source/wheel/install/promotion separate. SoC verified semantics remain unresolved; profile presence or another consumer's PASS cannot qualify it. No blanket all-App upgrade or dev12 overwrite. |
 | 4 / evidence-only where still valid | Remaining W3-W7 existing-core assertions and SUMMARY1-7. | Reuse bound week/Save/RA68/ordinary-serve and existing consumer receipts at their actual layers. Refresh only a missing or invalidated assertion; final complete manifest is run once on the selected immutable candidate. No full205 rerun for this plan or fake-as-live substitution. |
 | 5 / external and human | HSD reference/RA12, actual provider/model/Outlook, named installation and Checkpoint2. | Existing private-reference denial remains a blocker, not a reason to try another access route. Require the permitted reference/environment and actual owner outcome. Automation cannot manufacture human acceptance or an unconditional closure date. |
@@ -871,10 +871,9 @@ NOT_RUN unless needed by a selected consumer and explicitly isolated. Optional
 chat/scheduler and ownership redesign retain their recorded disposition; no
 silent scope deletion to claim overall closure.
 
-Publication is an independent integration action: D is local after this receipt.
-The one CLI composition transition receipt must be removed after actual authorized
-origin integration, before its first failing gate on2026-12-16. Do not extend the
-expiry or publish merely to clear it. Previously retired F2 exceptions stay retired.
+Publication is an independent integration action: D/E/F are now on origin/main.
+The eleven F registration receipts can retire against that actual remote baseline;
+none is extended. Previously retired C/D/E receipts stay retired.
 No product or environment change in this replan; current human docs need no update.
 
 ### Timing And External Dependencies
@@ -884,8 +883,8 @@ are withdrawn. There is no bounded estimate for D/bodies/import/protection from
 which that whole-topic date follows. The dates in the immutable prior frontier
 receipt are historical planning statements, not current execution authority.
 The old F2 Dec10/Dec11 failures are historical: all16 waivers were removed and
-published through2c276372. The only current transition cutoff is the exact CLI
-composition registration receipt expiring2026-12-15, not a revived F2 waiver.
+published through2c276372. D/E and F registration receipts retired after their
+actual origin integration; no transition cutoff is a reason to revive or extend them.
 Prepare the dynamic-source candidate now; do not delay it to a guessed date.
 Give an engineering window only after the selected scope/oracle and work estimate
 exist. External reference, live/Outlook and human availability remain undated and
