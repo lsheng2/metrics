@@ -10,21 +10,30 @@ Prior records: [original history](execution-history.md) and the
 Now: all three D increments are locally technically accepted at product candidate73047e0.
 I3: browser3 PASS, QA20/20, ego20 views inspected; independent delta review no blocker.
 Original D24-node dependency-bound evidence retained; no new whole-topic pass count.
-Next: execute Post-D Budget Replan below; no automatic fourth implementation increment.
-Blockers: next body/grant business contract and oracle checkpoint; distinct release/live/human gates.
+Next: human checkpoint of [INPUT-E proposal/oracle](supplemental-input-approval.md), then its three bounded implementation increments.
+E authoring qualified: parent verified22 expected-failure nodes (17 fresh/5 reused), summary1 PASS and unchanged684 prior tests; not product acceptance.
+Blockers: E business checkpoint pending, not a local preparation blocker; distinct release/live/human gates remain.
 Only three approved whole C5 functions retired; C1-C4/SUMMARY/support unchanged.
 Manifest17 unchanged; compute_done10/17 in D packets is not closure or SUMMARY regression.
 Source-bound SUMMARY refresh is reserved for the final selected candidate, not docs edits.
 CLI composition receipt expires2026-12-15; remove only after authorized origin integration.
 Published origin remains2c276372; D stays local. No archive, real-call or activation claim.
 Assumptions: admitted dev12/de8c007, synthetic nonhost, original Job300s/cleanup5s.
-Files: only this ledger in I3; no product, oracle, runner, style or architecture changes.
-All owned preview/test Jobs exited normally and emptied; ego TaskSpace5 finished.
+Files: INPUT-E approval/append patch, its two proposal test files, new proposal-only support and this frontier.
+Prior D preview/test Jobs exited normally; E attempt/cleanup outcomes are in its proposal receipt; ego TaskSpace5 finished.
 Untracked user review feedback preserved; AIB2570cab remains clean and unchanged.
 Authority: no unconditional closure date, automatic human acceptance or parent scope removal.
 
 ## Current Owner Decisions
 
+- Resume authorized2026-12-08T17:47:17.225+08:00: continue the bounded local
+  body/dependency contract and executable acceptance proposal after D. Existing
+  grants were not found: SourceDependencyDefinition means JQL filter expansion,
+  not permission for linked-item or attachment bodies. Reuse existing source
+  identities, capture budgets/raw archive and owner/CAS patterns; no duplicate
+  runtime. Preparation is actionable, not blocked on another broad review.
+  Freeze the concrete new business oracle for its checkpoint; no active manifest,
+  old profile/request bytes, real provider/model, publication or migration change.
 - D third-increment disposition,2026-12-08: parent accepts scoped local technical
   completion after current-candidate browser/visual proof and independent reviewer
   d80aec6c found no blocker. This consumes the three-increment D budget; the finite

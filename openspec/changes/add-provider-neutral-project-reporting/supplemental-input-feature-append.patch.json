@@ -1,0 +1,101 @@
+[
+  {
+    "op": "test",
+    "path": "/change",
+    "value": "add-provider-neutral-project-reporting"
+  },
+  {
+    "op": "add",
+    "path": "/features/-",
+    "value": {
+      "id": "INPUT-E-1",
+      "behavior": "Owner-bound linked-item grants have durable CAS/revocation lineage and a trusted local host; replay cannot reactivate them.",
+      "spec": "openspec/changes/add-provider-neutral-project-reporting/supplemental-input-approval.md",
+      "scenario": "EXP-1 owned durable grant and revocation",
+      "acceptance_tests": [
+        "project_management/tests/test_supplemental_input_proposal.py::test_owned_cli_grant_replay_cas_and_revocation_lineage"
+      ]
+    }
+  },
+  {
+    "op": "add",
+    "path": "/features/-",
+    "value": {
+      "id": "INPUT-E-2",
+      "behavior": "Composition-owned authority guards the direct provider boundary; grant preflight failures do zero provider IO, and removed current relations do zero target IO.",
+      "spec": "openspec/changes/add-provider-neutral-project-reporting/supplemental-input-approval.md",
+      "scenario": "EXP-2 exact current grant, EXP-9 injected authority and EXP-10 current relation",
+      "acceptance_tests": [
+        "project_management/tests/test_supplemental_input_proposal.py::test_denied_dependency_does_zero_provider_io[missing-INPUT_GRANT_REQUIRED]",
+        "project_management/tests/test_supplemental_input_proposal.py::test_denied_dependency_does_zero_provider_io[target-INPUT_GRANT_SCOPE_MISMATCH]",
+        "project_management/tests/test_supplemental_input_proposal.py::test_denied_dependency_does_zero_provider_io[parent-INPUT_GRANT_SCOPE_MISMATCH]",
+        "project_management/tests/test_supplemental_input_proposal.py::test_denied_dependency_does_zero_provider_io[stage-INPUT_GRANT_SCOPE_MISMATCH]",
+        "project_management/tests/test_supplemental_input_proposal.py::test_denied_dependency_does_zero_provider_io[project-INPUT_GRANT_SCOPE_MISMATCH]",
+        "project_management/tests/test_supplemental_input_proposal.py::test_denied_dependency_does_zero_provider_io[revision-INPUT_GRANT_REVISION_CONFLICT]",
+        "project_management/tests/test_supplemental_input_proposal.py::test_denied_dependency_does_zero_provider_io[revoked-INPUT_GRANT_REVOKED]",
+        "project_management/tests/test_supplemental_provider_authority_proposal.py::test_direct_provider_refuses_unconfigured_authority_or_missing_grant[unconfigured]",
+        "project_management/tests/test_supplemental_provider_authority_proposal.py::test_direct_provider_refuses_unconfigured_authority_or_missing_grant[missing-grant]",
+        "project_management/tests/test_supplemental_provider_authority_proposal.py::test_removed_current_parent_link_denies_target_despite_active_historical_grant"
+      ]
+    }
+  },
+  {
+    "op": "add",
+    "path": "/features/-",
+    "value": {
+      "id": "INPUT-E-3",
+      "behavior": "Single-hop linked-item capture retains exact raw bytes and bound evidence without expanding membership or recursively reading links.",
+      "spec": "openspec/changes/add-provider-neutral-project-reporting/supplemental-input-approval.md",
+      "scenario": "EXP-3 exact bounded dependency capture",
+      "acceptance_tests": [
+        "project_management/tests/test_supplemental_input_proposal.py::test_granted_dependency_retains_exact_bytes_without_population_expansion"
+      ]
+    }
+  },
+  {
+    "op": "add",
+    "path": "/features/-",
+    "value": {
+      "id": "INPUT-E-4",
+      "behavior": "In-flight revocation leaves an honest partial capture and denies retained dependency evidence and later reads.",
+      "spec": "openspec/changes/add-provider-neutral-project-reporting/supplemental-input-approval.md",
+      "scenario": "EXP-4 revocation remains current authority",
+      "acceptance_tests": [
+        "project_management/tests/test_supplemental_input_proposal.py::test_inflight_revocation_denies_old_evidence_and_never_completes"
+      ]
+    }
+  },
+  {
+    "op": "add",
+    "path": "/features/-",
+    "value": {
+      "id": "INPUT-E-5",
+      "behavior": "Dependency reads spend the original capture budgets and cannot use grants after source authority changes.",
+      "spec": "openspec/changes/add-provider-neutral-project-reporting/supplemental-input-approval.md",
+      "scenario": "EXP-5 original budgets and EXP-6 current source",
+      "acceptance_tests": [
+        "project_management/tests/test_supplemental_input_proposal.py::test_dependency_consumes_original_session_budget[requests]",
+        "project_management/tests/test_supplemental_input_proposal.py::test_dependency_consumes_original_session_budget[bytes]",
+        "project_management/tests/test_supplemental_input_proposal.py::test_source_drift_never_spends_grant_on_another_source[principal]",
+        "project_management/tests/test_supplemental_input_proposal.py::test_source_drift_never_spends_grant_on_another_source[endpoint]",
+        "project_management/tests/test_supplemental_input_proposal.py::test_source_drift_never_spends_grant_on_another_source[profile-disabled]"
+      ]
+    }
+  },
+  {
+    "op": "add",
+    "path": "/features/-",
+    "value": {
+      "id": "INPUT-E-6",
+      "behavior": "Only observed stable linked targets are grantable; HSD remains denied before credentials until separately qualified.",
+      "spec": "openspec/changes/add-provider-neutral-project-reporting/supplemental-input-approval.md",
+      "scenario": "EXP-7 strict target and EXP-8 HSD qualification",
+      "acceptance_tests": [
+        "project_management/tests/test_supplemental_input_proposal.py::test_grant_rejects_wildcards_urls_and_unobserved_targets_without_io[*]",
+        "project_management/tests/test_supplemental_input_proposal.py::test_grant_rejects_wildcards_urls_and_unobserved_targets_without_io[https://foreign.test/body]",
+        "project_management/tests/test_supplemental_input_proposal.py::test_grant_rejects_wildcards_urls_and_unobserved_targets_without_io[301]",
+        "project_management/tests/test_supplemental_input_proposal.py::test_hsd_grant_denied_without_credentials_or_fabricated_provider_contract"
+      ]
+    }
+  }
+]
