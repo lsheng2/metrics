@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "path": ".github/module-boundaries.json",
+    "rule": "config_relaxed",
+    "target": "composition:project_management/management/commands/project_lists.py",
+    "wp": "LISTS-D-1",
+    "reason": "Human-approved d7dc419 trusted CLI composition; parent classified this exact command as an application composition entry on 2026-12-08. Remove after authorized origin integration.",
+    "expires_on": "2026-12-15"
+  }
+]

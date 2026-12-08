@@ -7,21 +7,34 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: bounded Dashboard publication completed and verified at origin/main2c276372ce300564949bb1a4176124b68a3c1917.
-C5 retains approved technical closure after reviewer withdrew F1 blocker; F1 stays conditional.
-F2 closed within its integration scope: all16 obsolete exceptions removed after actual integration,zero active waivers.
-D checkpoint approved at d7dc419; exact successor manifest applied,17 features; D24 still expected XFAIL.
-Next: increment1 trusted project_lists CLI,then owned replay,under unchanged D oracle and three-increment budget.
-Published code excludes d7dc419 and all D implementation; no further publication inferred.
-Dynamic product keeps admitted dev12/de8c007; code publication is not live/human acceptance.
-Blockers: remaining D/parent implementation and external/human gates,not a missing D technical approval.
-F3 SoC verified semantics remain unfixed; no independent-verification qualification claimed.
-Assumptions: no real provider/model/data action,L2,ordinary-serve rerun or immutable artifact promotion.
-Files: merged exception cleanup,approved manifest/status and this sole ledger; test bodies unchanged.
+Now: D.I1a/b complete in this local first-increment commit; D1/D2 four nodes green.
+Retained final29 PASS includes16 regressions and9 unchanged consumers; no skipped/XPASS.
+Fresh fetched module gate1502 files/62 baseline/0 problems qualifies exact CLI composition.
+Next: D.I2, fixed lease/population D3 -> binding/budget D5 -> archive/reuse D4; not started.
+Blockers: none for this CLI increment; D capture,review and parent/external gates remain.
+One new LISTS-D-1 composition transition receipt expires2026-12-15; remove only after
+actual authorized origin integration. The16 removed F2 waivers remain retired.
+Publication remains bounded at origin/main2c276372; this local commit is not pushed.
+D manifest17 unchanged; only the four passing CLI xfail decorators were removed.
+C5/F1/F2 dispositions remain unchanged; F3 and external/human/parent gates remain open.
+Assumptions: dev12/de8c007, no real provider/model/data action,L2 or runtime activation.
+Files: command,private helper,focused tests,CLI docs,four oracle markers,exact composition
+registration/receipt and this ledger; user review feedback remains untouched/unstaged.
 Authority: Dec18 calendar target withdrawn; no unconditional whole-topic close date and no parent scope deletion.
 
 ## Current Owner Decisions
 
+- CLI composition classification,2026-12-08T15:45:21.081+08:00: parent approves
+  only project_management/management/commands/project_lists.py as an application
+  composition entry: it consumes the d7dc419 CaptureLimits/ProviderRequestContext
+  seam and composes the real public list service/default registry/resolver.
+  This replaces the earlier first-packet prohibition on configuration edits.
+  Register only that roles.composition path and its exact LISTS-D-1
+  config_relaxed transition receipt,expires_on2026-12-15. Baseline stays62;
+  helper/domain/other command checks and top-level allows stay unchanged.
+  This is a new bounded registration,not revival/extension of the16 F2 waivers.
+  Remove the receipt only after actual authorized origin integration; no push
+  authorized now. Reuse unchanged final29/Django evidence; rerun metadata gates.
 - Checkpoint 1: approved 2026-12-08T15:13:50.338+08:00
   (`d7dc419e9782ec562a497888e4e10ffdbb645a46`), owner "授权" for the two
   explicitly pending gates. D scope: six groups/24 nodes, exact manifest
@@ -692,16 +705,56 @@ Publication and external/human acceptance remain distinct.
 The15:13 checkpoint activates this bounded sequence, not another planning gate.
 One production writer; no parallel native jobs or input edits during a run.
 
-- [ ] D.I1a / LISTS-D-1: implement trusted project_lists inspect/preview/confirm
+- [x] D.I1a / LISTS-D-1: implement trusted project_lists inspect/preview/confirm
   via the existing public service, safe local-byte callback, safe JSON errors
   and lowering-only limits. Own the command and narrowly required PM helpers,
   focused implementation tests and current CLI/user docs. Verify the three D1
   frozen nodes plus exact path-race/nonpositive-limit negatives; use original
   Job300s/cleanup5s, no-dotenv nonhost/dev12. Remove only passing xfail markers.
-- [ ] D.I1b / LISTS-D-2: qualify exact CLI replay before file/profile/deadline IO
+- [x] D.I1b / LISTS-D-2: qualify exact CLI replay before file/profile/deadline IO
   with the fourth frozen CLI node. Keep original Stage/list/revision/audit and
   confirm-byte authority; no compatibility branch or new replay journal.
   This is the second substep of the same first increment, not a fourth increment.
+  I1 execution receipt,2026-12-08: code and four frozen assertions qualified
+  locally; the initial packet stopped at the module gate described below.
+  Evidence root `D:/AIGC/lists-d-cli-20261208/`: smoke1 PASS;
+  negatives-red14 failures at missing command in test bodies before production;
+  d1-first14 PASS/3 failures exposed Windows lstat/fstat ctime disagreement;
+  cross-SPI comparison now uses birthtime, while retained-fd change time is
+  checked before/after reading. d1-verified17 PASS; d2-verified1 PASS.
+  volume-red1 FAIL/1 PASS demonstrated missing mapped-network-drive rejection;
+  the private file loader now also checks Windows drive metadata.
+  cli-final29 PASS in6.72s pytest/9.777s Job: D1 three,D2 one,16 file/limit
+  regressions,8 foundation and1 unchanged C2 consumer. Each leaf retains
+  command.json,stdout.log,stderr.log,junit.xml,job.json. Green Jobs normal
+  complete-empty; failed Jobs exit1 with original-Job complete-empty cleanup.
+  All test inputs stayed unchanged during each300s/cleanup5s no-dotenv nonhost
+  selected-interpreter run; no real source/model/Git archive/console action.
+  compute_done on cli-final JUnit exits1: D1,D2 and the selected C2 consumer
+  available (3/17); other manifest IDs NOT_RUN in this packet,not regressed.
+  Isolated run_report_authoring_tests.py --django-check:0 issues,exit0.
+  boundary-first.json after fetch records exactly one new not_allowed edge:
+  project_management/management/commands/project_lists.py:17 ->
+  provider_sync/app/api/access_contracts.py. That failed packet changed no
+  rule/exception/baseline; its evidence remains immutable.
+  Initial size gate checked6 files,whitespace and strict OpenSpec PASS.
+  Frozen full-module AST differs only by the four xfail deletions; manifest,
+  both support files,C oracle and initial governance inputs matched HEAD.
+  cli-final JUnit SHA256:
+  1b773a9fc799ee10c6a647e11a74233364f2c30b1880ce5db27f3e6e2650e3fe.
+  The15:45 parent classification resolved the composition blocker without
+  changing product/tests or weakening the approved signature. Exact command
+  registration only; helper and all5 other management Python files remain
+  outside composition. No blanket allow,DTO re-export or violation waiver.
+  Fresh fetched boundary-composition-20261208-1545.json:1502 files,62 violations,
+  all baselined,0 problems. Config differs only by that composition path;
+  the one exact config_relaxed receipt expires2026-12-15,removable only after
+  authorized origin integration. Baseline Git blob039476fa56b46f43c4c9f55fba90861c755e717e
+  is unchanged; a raw git/working-byte probe first noticed existing CRLF,then
+  canonical Git blob comparison verified no baseline edit.
+  Reuse final29 and isolated Django check: only governance/docs changed since
+  those results. No product rerun or push. Final8-file size/whitespace and strict
+  OpenSpec gate precede the single bounded first-increment commit.
 - [ ] D.I2: implement fixed lease/population/binding and archive/reuse in the
   approved order D3 -> D5 -> D4, with separately identified owner checks.
   Preserve worker partial stop, immutable principal and shared budget.

@@ -675,7 +675,8 @@ Worker调用既有采集、分析和草稿服务。无变化来源复用原接�
 
 `project_management.app.api.provider_lists`提供显式组装的工作簿检查、审批预览、
 确认与已存列表读取接口。当前验证了C1–C5基础、owner绑定重放、原子并发、reader完整性与操作准入，
-没有接入列表上传页面、列表CLI或固定成员采集入口；不能据此投入固定列表日常运行。
+没有接入列表上传页面或固定成员采集入口；不能据此投入固定列表日常运行。
+已实现下述本机CLI；它是显式应用装配入口，文件helper仍受普通模块依赖检查。
 
 审批绑定原始工作簿字节、解析策略、原始行及完整有序身份。离线数字ID不伪造
 已验证principal或显示key；Jira key通过既有B resolver解析。应用还核对B回执的
@@ -714,7 +715,34 @@ saved-capture/manual请求仍返回`REPORT_SOURCE_CHANGED`，不会伪造采集�
 
 C5技术闭环已有后端、HTTP/CSRF/owner、实际JS与浏览器渲染证据及独立增量复审。
 浏览器预览是实际响应快照，不是live提交证明；真实provider/model、用户数据库迁移、
-固定列表CLI/采集和全产品人工验收均未因此完成。
+固定列表采集和全产品人工验收均未因此完成。
+
+#### 本机列表CLI
+
+`project_lists`固定使用受信任的`local_operator`身份，复用公共列表服务，
+不接受actor、descriptor、URL或token参数。输入只接受普通本地文件；
+拒绝UNC、设备、Windows网络映射盘、reparse叶子及祖先、超限文件和
+检查/打开/读取间的对象替换或变更。文件字节上限为512KiB。
+
+```powershell
+& $python manage.py project_lists inspect --project-id $ProjectId --profile-id $ProfileId --file $Workbook
+& $python manage.py project_lists preview --project-id $ProjectId --profile-id $ProfileId --file $Workbook --sheet Scope --column B --first-row 2
+& $python manage.py project_lists confirm-stage --project-id $ProjectId --profile-id $ProfileId --file $Workbook --sheet Scope --column B --first-row 2 --key release --name Release --source-sha256 $SourceHash --approval-hash $ApprovalHash
+```
+
+确认使用preview返回的source和approval hash；修改文件或解析选择后须重新preview。
+Jira key需要显式`--online-resolve --deadline-at <UTC ISO8601>`；
+离线数字ID不读取凭据。在线解析沿用一个provider预算/session。
+`--max-requests`、`--max-download-bytes`、`--max-response-bytes`、
+`--max-items`只能降低受信任构造参数的限制，零、负数或提高限制均拒绝。
+默认分别为256、256MiB、16MiB、500；items同时约束成员和解析器条目数，
+既有100 details限制不变。降低items会进入审批投影，preview与新确认应一致。
+
+精确确认重放先由服务核对owner及原定义，不读取当前文件或配置；
+项目归档、文件/配置丢失、已过期在线deadline不会阻止重放，
+但命令语法仍须有效。重放返回原Stage，不新增列表、revision或audit。
+输出为`schema_version:1`的result/error JSON；错误不回显路径、凭据或provider原文。
+本机确认不是来源访问、固定成员采集、模型调用或日常运行的授权。
 
 `0005_project_frozen_list`只在隔离合成测试库中迁移，未迁移用户数据库。
 精确接口与实施边界见[列表审批契约](../../changes/add-provider-neutral-project-reporting/provider-list-approval.md)。

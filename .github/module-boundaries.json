@@ -11,6 +11,7 @@
       "metrics/urls.py", "metrics/settings/**",
       "ai_host/__init__.py", "ai_host/apps.py", "ai_host/management/__init__.py",
       "ai_host/management/commands/__init__.py",
+      "project_management/management/commands/project_lists.py",
       "scripts/**", "manage.py"
     ]
   },

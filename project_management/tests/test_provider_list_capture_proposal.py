@@ -25,7 +25,6 @@ from provider_sync.app.api.access_contracts import CaptureLimits
 pytestmark = pytest.mark.django_db(transaction=True)
 
 
-@pytest.mark.xfail(strict=False, reason='LISTS-D-1 project_lists command not implemented')
 def test_trusted_cli_matches_public_inspect_preview_and_confirmation(tmp_path, monkeypatch):
     s = CaptureScenario(tmp_path, monkeypatch)
     instance = command(s)
@@ -53,7 +52,6 @@ def test_trusted_cli_matches_public_inspect_preview_and_confirmation(tmp_path, m
     assert err.getvalue() == ''
 
 
-@pytest.mark.xfail(strict=False, reason='LISTS-D-1 project_lists command not implemented')
 def test_cli_refuses_unsafe_paths_authority_flags_and_raised_limits_without_io(tmp_path, monkeypatch):
     s = CaptureScenario(tmp_path, monkeypatch)
     configured = CaptureLimits(max_requests=7, max_download_bytes=8192, max_response_bytes=4096, max_members=2)
@@ -96,7 +94,6 @@ def test_cli_refuses_unsafe_paths_authority_flags_and_raised_limits_without_io(t
         refused(['inspect', *base_args(s)])
 
 
-@pytest.mark.xfail(strict=False, reason='LISTS-D-1 project_lists command not implemented')
 def test_cli_lower_limits_reach_real_online_resolver_not_a_separate_budget(tmp_path, monkeypatch):
     s = CaptureScenario(tmp_path, monkeypatch)
     instance = command(s)
@@ -130,7 +127,6 @@ def test_cli_lower_limits_reach_real_online_resolver_not_a_separate_budget(tmp_p
     assert_closed(s)
 
 
-@pytest.mark.xfail(strict=False, reason='LISTS-D-2 project_lists command not implemented')
 def test_cli_exact_replay_precedes_file_profile_and_online_admission(tmp_path, monkeypatch):
     s = CaptureScenario(tmp_path, monkeypatch)
     preview = s.preview()
