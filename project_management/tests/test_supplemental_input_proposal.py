@@ -91,7 +91,6 @@ def test_owned_cli_grant_replay_cas_and_revocation_lineage(source):
     ('revision', 'INPUT_GRANT_REVISION_CONFLICT'),
     ('revoked', 'INPUT_GRANT_REVOKED'),
 ])
-@pytest.mark.xfail(reason='INPUT-E-2 EXP-2 ungranted dependency consumer admission is not implemented')
 def test_denied_dependency_does_zero_provider_io(source, case, code):
     from project_management.app.api.supplemental_inputs import (
         DependencyRead, LinkedItemGrantRequest, SupplementalInputService,
@@ -122,7 +121,6 @@ def test_denied_dependency_does_zero_provider_io(source, case, code):
     assert (s.inventory(), len(s.credentials), len(s.transport.requests)) == before
 
 
-@pytest.mark.xfail(reason='INPUT-E-3 EXP-3 single-hop dependency archival is not implemented')
 def test_granted_dependency_retains_exact_bytes_without_population_expansion(source):
     from project_management.app.api.supplemental_inputs import (
         DependencyRead, LinkedItemGrantRequest, SupplementalInputService,

@@ -18,6 +18,8 @@ class InputGrantError(ProjectError):
             'INPUT_GRANT_REVOKED': 'Input grant has been revoked.',
             'INPUT_GRANT_TARGET_INVALID': 'Target is not an observed linked stable item.',
             'INPUT_PART_UNQUALIFIED': 'Supplemental input is not qualified for this provider.',
+            'INPUT_DEPENDENCY_INCOMPLETE': 'Supplemental evidence is incomplete.',
+            'INPUT_GRANT_RELATION_CHANGED': 'The current parent no longer links to this target.',
         }
         self.code, self.message = code, messages[code]
         Exception.__init__(self, self.message)

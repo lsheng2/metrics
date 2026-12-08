@@ -4,31 +4,56 @@ from bug_metrics.app.api.provider_connections import ConnectionError
 from project_management.app.domain.capture_values import content_hash
 from project_management.app.domain.captures import ArchiveError, CaptureIntent, MembershipInput, PartCoverage
 from project_management.app.domain.contracts import ProjectError
-from provider_sync.app.api.access import ArchivePageSink
+from project_management.services.dependency_capture import DependencyCapture
+from project_management.services.input_grants import SupplementalInputService
+from provider_sync.app.api.access import ArchivePageSink, ProviderAccessService
 from provider_sync.app.api.access_contracts import AccessError, validate_context
 
 
 class ProjectCaptureService:
-    def __init__(self, project_api, provider_access, archive, clock=None, *, required_parts=('facts', 'comments', 'history')):
+    def __init__(self, project_api, provider_access, archive, clock=None, *,
+                 required_parts=('facts', 'comments', 'history'), supplemental_inputs=None):
         self.project_api = project_api
         self.provider_access = provider_access
         self.archive = archive
         self.clock = clock or (lambda: datetime.now(UTC))
         self.required_parts = required_parts
+        self.supplemental_inputs = supplemental_inputs
 
-    def capture(self, context, *, cancel_requested=None):
+    @classmethod
+    def _with_supplemental_inputs(cls, project_api, selected, archive):
+        authority = SupplementalInputService(project_api, archive)
+        access = ProviderAccessService(
+            project_api, selected.connection_resolver, selected.adapter_registry, archive,
+            clock=selected.clock, reader_factory=selected.reader_factory,
+            profile_registry=selected.profile_registry, grant_authority=authority,
+        )
+        return cls(project_api, access, archive, supplemental_inputs=authority)
+
+    def capture(self, context, *, cancel_requested=None, dependency_reads=()):
         validate_context(context)
         self.project_api.get_project(context.actor, context.project_id)
         if context.deadline_at <= self.clock():
             raise AccessError('CAPTURE_DEADLINE_EXPIRED')
+        dependencies = (DependencyCapture(self.supplemental_inputs, context, dependency_reads)
+                        if dependency_reads else None)
         with self.provider_access.open_capture(context, online=True, cancel_requested=cancel_requested) as lease:
+            if dependencies:
+                dependencies.recheck(lease.source_identity)
             self.archive.bind_source_resolution(context.actor, context.project_id, context.stage_id, lease.resolved_scope)
+            input_value = {'context': context, 'resolution': lease.resolved_scope, 'required_parts': self.required_parts}
+            if dependencies:
+                input_value['dependency_reads'] = dependencies.reads
             intent = CaptureIntent(
                 context.project_id, context.stage_id, context.capture_id, context.request_id, lease.source_identity,
-                content_hash({'context': context, 'resolution': lease.resolved_scope, 'required_parts': self.required_parts}),
+                content_hash(input_value),
                 self.required_parts, context.deadline_at,
             )
-            self.archive.prepare(context.actor, intent)
+            if dependencies:
+                self.archive.prepare(context.actor, intent, dependency_input=input_value)
+                self.archive.prepare_dependencies(context.actor, intent, input_value, dependencies.grants)
+            else:
+                self.archive.prepare(context.actor, intent)
             membership = MembershipInput((), PartCoverage('partial', None, 0, None, 'CAPTURE_NOT_STARTED'), ())
             failure = None
             try:
@@ -43,8 +68,16 @@ class ProjectCaptureService:
                     failure = failure or 'PROVIDER_PAGE_INVALID'
                 else:
                     failure = self._capture_details(context, intent, lease, observed)
+                    if failure is None and dependencies:
+                        failure = dependencies.capture(self.provider_access, self.archive, intent, lease, observed)
                     if failure is None:
                         lease.verify_final()
+                    if failure is None and dependencies:
+                        with self.supplemental_inputs._authority_boundary(context.actor, context.project_id):
+                            dependencies.recheck(lease.source_identity)
+                            result = self.archive.finalize(context.actor, intent, membership, complete=True)
+                            dependencies.recheck(lease.source_identity)
+                            return result
             except (AccessError, ConnectionError, ProjectError, ArchiveError) as error:
                 failure = error.code
             if failure is not None:

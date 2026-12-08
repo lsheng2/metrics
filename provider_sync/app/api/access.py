@@ -1,9 +1,11 @@
 from dataclasses import asdict
 from datetime import UTC, datetime
+from weakref import WeakSet
 
 from bug_metrics.app.api.provider_connections import ConnectionError, source_endpoint_matches
 from project_management.app.api import ProjectError, supports_capture_query_kind
 from project_management.app.api.capture_archive import SourceChainKey
+from project_management.app.api.supplemental_inputs import InputGrantAuthority
 from provider_sync.app.api.access_contracts import AccessError, AccessStatus, FrozenScopeStatus, PublicProfile, validate_context
 from provider_sync.out.capture_reader import BoundCaptureReader
 from provider_sync.services.capture_lease import ProviderCaptureLease
@@ -14,7 +16,8 @@ from provider_sync.app.spi.capture import ArchivePageSink
 
 class ProviderAccessService:
     def __init__(self, project_api, connection_resolver, adapter_registry, archive, *, clock=None,
-                 reader_factory=BoundCaptureReader, profile_registry=None):
+                 reader_factory=BoundCaptureReader, profile_registry=None,
+                 grant_authority: InputGrantAuthority | None = None):
         self.project_api = project_api
         self.connection_resolver = connection_resolver
         self.adapter_registry = adapter_registry
@@ -22,6 +25,8 @@ class ProviderAccessService:
         self.clock = clock or (lambda: datetime.now(UTC))
         self.reader_factory = reader_factory
         self.profile_registry = profile_registry
+        self.grant_authority = grant_authority
+        self._leases = WeakSet()
 
     def profiles(self, *, provider_id=None):
         if self.profile_registry is None:
@@ -82,8 +87,10 @@ class ProviderAccessService:
             resolution = fixed.resolve(principal) if fixed else adapter.resolve(stage.descriptor, principal, session)
             if known is not None and known != resolution:
                 raise ProjectError('SOURCE_CHANGED')
-            return ProviderCaptureLease(context, stage, connection, adapter, session, principal, resolution,
-                                        fixed=fixed)
+            lease = ProviderCaptureLease(context, stage, connection, adapter, session, principal, resolution,
+                                         fixed=fixed)
+            self._leases.add(lease)
+            return lease
         except BaseException:
             session.close()
             raise
@@ -97,6 +104,31 @@ class ProviderAccessService:
 
     def capture_item(self, lease, marker):
         return lease.capture_item(marker)
+
+    def capture_dependency(self, lease, *, grant_id, expected_revision, parent_marker, target_stable_id):
+        if lease not in self._leases:
+            raise AccessError('INVALID_ARGUMENTS')
+        lease._require_open()
+        if self.grant_authority is None:
+            raise AccessError('CAPABILITY_UNAVAILABLE')
+        context, source = lease.context, lease.source_identity
+        parent_key = SourceChainKey(
+            source.provider_id, source.endpoint_id, parent_marker.identity.stable_id,
+            source.principal_id, source.rule_hash,
+        )
+
+        def recheck():
+            self.grant_authority.require_current_dependency(
+                context.actor, context.project_id, context.stage_id, grant_id=grant_id,
+                expected_revision=expected_revision, parent_source_key=parent_key,
+                target_stable_id=target_stable_id,
+            )
+
+        # Check authority before relation/usage so missing authority never spends a request.
+        recheck()
+        lease._require_dependency_parent(parent_marker, target_stable_id)
+        lease.session._dependency_guards.append(recheck)
+        return lease._capture_dependency(target_stable_id)
 
     def read_item(self, actor, project_id, stage_id, capture_id, source_key):
         self._stage(actor, project_id, stage_id)

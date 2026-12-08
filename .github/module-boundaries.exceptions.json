@@ -30,5 +30,21 @@
     "wp": "INPUT-E-1",
     "reason": "Exact public contract approved by INPUT-E checkpoint 3a18174/c66a539 on 2026-12-08; no wildcard API or private-import exemption. Remove after authorized origin integration.",
     "expires_on": "2026-12-15"
+  },
+  {
+    "path": ".github/module-boundaries.json",
+    "rule": "config_relaxed",
+    "target": "files:project_management.capture:project_management/services/dependency_capture.py",
+    "wp": "INPUT-E-2",
+    "reason": "Exact approved single-hop capture owner under checkpoint 3a18174/c66a539 on 2026-12-08; existing group edges and baseline unchanged. Remove after authorized origin integration.",
+    "expires_on": "2026-12-15"
+  },
+  {
+    "path": ".github/module-boundaries.json",
+    "rule": "config_relaxed",
+    "target": "files:project_management.capture:project_management/services/dependency_archive.py",
+    "wp": "INPUT-E-3",
+    "reason": "Exact approved supplemental archive concern under checkpoint 3a18174/c66a539 on 2026-12-08; existing store/group edges and baseline unchanged. Remove after authorized origin integration.",
+    "expires_on": "2026-12-15"
   }
 ]

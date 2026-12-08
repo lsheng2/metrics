@@ -1,6 +1,9 @@
 from dataclasses import asdict, replace
+from collections.abc import Mapping
+from copy import deepcopy
 
 from project_management.app.api.capture_archive import CaptureSourceIdentity
+from project_management.app.api.supplemental_inputs import InputGrantError
 from provider_sync.app.api.access_contracts import AccessError
 from provider_sync.app.spi.capture import ArchivePageSink
 from provider_sync.services.capture_session import fingerprint
@@ -28,6 +31,8 @@ class ProviderCaptureLease:
         self._attached = False
         self._detail_attempts = 0
         self._captured = set()
+        self._observations = {}
+        self._dependencies = set()
         self._final = False
 
     @property
@@ -79,7 +84,38 @@ class ProviderCaptureLease:
             raise AccessError('CAPTURE_DETAILS_PENDING')
         self._detail_attempts += 1
         self._captured.add(marker.identity.stable_id)
-        return self.adapter.capture(marker, self.stage.descriptor, self.principal, self.session)
+        result = self.adapter.capture(marker, self.stage.descriptor, self.principal, self.session)
+        self._observations[marker.identity.stable_id] = deepcopy(result)
+        return result
+
+    def _require_dependency_parent(self, marker, target):
+        self._require_open()
+        if not self._attached or self._final:
+            raise AccessError('CAPTURE_SINK_CONFLICT')
+        if self.membership is None or marker not in self.membership.members:
+            raise AccessError('INVALID_ARGUMENTS')
+        result = self._observations.get(marker.identity.stable_id)
+        snapshot = result.snapshot if result else None
+        if snapshot is None or not snapshot.consistent or result.failures:
+            raise InputGrantError('INPUT_DEPENDENCY_INCOMPLETE')
+        if not any(
+            isinstance(link, Mapping) and isinstance(link.get(direction), Mapping)
+            and link[direction].get('id') == target
+            for link in snapshot.dependencies_by_id.values()
+            for direction in ('inwardIssue', 'outwardIssue')
+        ):
+            raise InputGrantError('INPUT_GRANT_RELATION_CHANGED')
+
+    def _capture_dependency(self, target):
+        if target in self._dependencies:
+            raise AccessError('CAPTURE_PAGE_CONFLICT')
+        if self._detail_attempts >= self.context.limits.max_details:
+            raise AccessError('CAPTURE_DETAILS_PENDING')
+        if self.principal.provider_id != 'jira':
+            raise AccessError('PART_CONTRACT_UNQUALIFIED')
+        self._detail_attempts += 1
+        self._dependencies.add(target)
+        return self.adapter.capture_dependency(target, self.stage.descriptor, self.principal, self.session)
 
     def verify_final(self):
         self._require_open()

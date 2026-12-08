@@ -7,64 +7,60 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: E.I1 PM owner/CLI implemented, strict E1/E6 green; parent committing the scoped increment, not whole-topic closure.
-Next: E.I2 capture/archive (E2/E3); E.I3 revocation/source/budgets (E4/E5), then one independent delta review.
+Now: E.I2 implemented, strict11 PASS; parent integrates the scoped increment. E.I1 committed62d6796; no whole-topic closure.
+Next: E.I3 E4/E5 formal qualification and one independent delta review.
 Blockers: no local implementation blocker; release/live/migration/human gates remain separate.
 D.I1-I3 locally accepted at73047e0: browser3, QA20, ego20, independent review; retained D24 proof, no whole-topic pass.
-E baseline:22 expected failures (17 fresh/5 reused), summary1 PASS, prior684 tests unchanged; not product acceptance.
+E4/E5's six nodes remain marked/unrun; their original-session/recheck safety seams are implemented, not qualified here.
 Manifest appends only approved E1-E6; C1-C4/D/SUMMARY/support remain frozen. Final selected candidate needs bound SUMMARY proof.
-CLI plus three exact approved E ownership/API receipts expire2026-12-15; remove after authorized origin integration.
+CLI plus five exact approved E ownership/API receipts expire2026-12-15; remove after authorized origin integration.
 Published origin remains2c276372; D stays local. No archive, real-call or activation claim.
 Assumptions: admitted dev12/de8c007, synthetic nonhost, original Job300s/cleanup5s.
-Files: PM input_grants DTO/service/repository/models/migration, supplemental facade/container/CLI, tests/docs/map/frontier.
+Files: PM capture/dependency archive/grant reads/storage admission/factories; provider access/lease/session/Jira; tests/docs/map/frontier.
 Prior owned Jobs/ego cleanup and E failed attempts remain recorded in their original receipts.
 Untracked user review feedback preserved; AIB2570cab remains clean and unchanged.
 Authority: no unconditional closure date, automatic human acceptance or parent scope removal.
 
 ## Current Owner Decisions
 
-- E.I1 implementation receipt2026-12-08 (parent owns commit):
-  durable grant/revoke/history/current authority, atomic audit-CAS and immutable
-  request digest; exact observed stable-link admission; default real CLI/revoke.
-  No provider_sync product edit, dependency transport/read, AI body eligibility,
-  real provider/model/credentials, user DB migration, commit/stage/push.
-  Evidence root `D:\AIGC\input-e-implementation-20261208`; each test leaf retains
-  command.json/stdout.log/stderr.log/junit.xml/job.json (pre-pytest failures lack JUnit).
-  Strict `E1-strict`:1 PASS, JUnit23.997s/Job27.920s;
-  `E1-E6-strict`:4 PASS,91.066s/94.035s; both normal exit0/complete-empty.
-  `E1-owner-verified`:13 PASS,33.341s/36.787s, includes audit rollback,
-  key conflict, intervening project CAS, current authority, real default CLI
-  grant/revoke and isolated Django check/migration state. `E1-affected`:46 PASS,
-  parent parsed46 JUnit cases/7.181s,Job10.673s; catalog/transaction/list/CLI, no ai_host.
-  Frozen3a18174 oracle delta deletes only E1/E6's three xfail lines (five nodes);
-  both supplemental support/provider oracle, manifest and D/C/SUMMARY untouched.
-  Direct RED `E1-red-configured`1 fail and `E1-E6-red-configured`4 fail:
-  missing facade. Preserve earlier asyncio-scope pre-pytest failures, new-owner
-  missing imports, bad migration parent, display-key identity bug and CLI fixture
-  archive-author mismatch in their distinct leaves; emergency cleanup is not normal.
-  compute_done with strict E1/E6 JUnit:2/23 DONE; others missing/NOT_RUN in this
-  packet, not regressions or whole acceptance. Current human grant guide linked
-  from capture-archives; transport/read explicitly unshipped.
-  Fresh-fetch `E1-boundary-final.json`:1518 checked/62 unchanged violations,
-  three registration-only blockers (input_grants service owner, supplemental
-  facade owner/public). Parent adds only dated exact approved registration receipts;
-  Final size17/whitespace/strict OpenSpec PASS; tasks1199/1200, new Python<=400.
-  no baseline/private-import relaxation; expiry2026-12-15 is not extended. One E delta review follows E.I3.
-  E.I2/E.I3 and review/closure remain parent-owned follow-up.
+- [x] E.I2 implementation2026-12-08, based on62d6796; parent owns integration, no commit/stage/push here.
+  Exact selection preflight, injected real authority/owned lease/current parent, one-hop original-session
+  Jira capture, role-separated existing archive and current-authority reads; no summary/profile expansion.
+  Source/budget/revocation rechecks and final project authority lock are present; E4/E5 remain unrun/marked.
+  Evidence root `D:\AIGC\input-e-implementation-20261208`; every leaf keeps exact `command.json`,
+  `junit.xml`, `job.json`, stdout/stderr. Selected dev12 Python `-I -B`, owned no-dotenv runner,
+  explicit selectors, original Job300s/cleanup5s. No full205/default pytest, extra agents or real calls.
+  Strict `E2-strict-preflight-a`:3 PASS/JUnit73.378s/Job83.004s; `E2-strict-preflight-b`:3/73.315s/82.750s;
+  `E2-strict-final-pair`:2/83.612s/87.215s; `E2-strict-provider`:3/97.348s/100.409s.
+  These four reports cover all11 E2/E3 nodes; compute_done reports E2/E3 DONE,2/23 overall (other ids NOT_RUN).
+  `E2-E3-strict-positive`:2 PASS/73.765s/77.055s includes real initial/delta metadata-only nonregression.
+  `E2-owners-final`:10 PASS/23.684s/26.684s; `E2-read-owner-verified`:1/67.230s/70.617s.
+  Owner proof covers foreign lease/grants, enumeration-not-relation, missing/tampered intent/role,
+  source resolution, normal source-chain exclusion, real factory wiring and isolated Django check.
+  Affected `E2-affected-{provider,summary,capture-a,archive-a,archive-recovery,archive-admission}`:
+  parent-authenticated31/13/3/3/3/6 PASS (59, correcting handback159); every Job exit0/normal/complete-empty.
+  `E2-affected-factories`:8 PASS/JUnit2.242s/Job4.994s, same normal-empty receipt; no runtime activation.
+  RED kept: `E2-red-preflight`1 and `E2-red-provider-archive`3 (missing constructor capability);
+  `E2-owner-red`2 (missing intent/factory); `E2-read-owner-red`1 (source-resolution guard).
+  `E2-provider-first-edit` is a distinct import-export collection error. Failed Jobs retain emergency cleanup,
+  not normal success; all later fixes have separate leaves. Frozen oracle delta from62d6796 deletes only4 E2/E3 xfails.
+  Fresh-fetch `E2-boundary-final.json`:1522 files/62 unchanged violations; only exact registration keys
+  `files:project_management.capture:project_management/services/dependency_archive.py` and
+  `files:project_management.capture:project_management/services/dependency_capture.py`: parent adds only exact approved receipts.
+  Strict OpenSpec, size24 (including preserved user file), whitespace PASS; tasks condensed using exact history commits.
+- E.I1 completed at62d6796: strict E1/E6 five PASS, owner13/affected46; original commands, timings,
+  RED/cleanup distinctions and config receipts are preserved exactly in
+  `62d6796:openspec/changes/add-provider-neutral-project-reporting/tasks.md`.
+  Reuse unchanged grant persistence/CLI and frozen E1/E6 proof; do not rerun it for E.I2.
 - Checkpoint 1: approved 2026-12-08T20:26:04.886+08:00
   (`3a18174feb5faa8a5dedc7b70163d156f1f74242`): user requested continuation
   after the exact INPUT-E contract/oracle handback. Freeze its22 nodes/support;
   apply only its six-feature append and execute the three-increment budget.
   Technical continuation is not real provider/model, publication, production
   migration or final human acceptance authorization.
-- Resume authorized2026-12-08T17:47:17.225+08:00: continue the bounded local
-  body/dependency contract and executable acceptance proposal after D. Existing
-  grants were not found: SourceDependencyDefinition means JQL filter expansion,
-  not permission for linked-item or attachment bodies. Reuse existing source
-  identities, capture budgets/raw archive and owner/CAS patterns; no duplicate
-  runtime. Preparation is actionable, not blocked on another broad review.
-  Freeze the concrete new business oracle for its checkpoint; no active manifest,
-  old profile/request bytes, real provider/model, publication or migration change.
+- E preparation authorized2026-12-08T17:47:17.225+08:00 completed at3a18174;
+  exact discovery/non-goals are retained in `c66a539:openspec/changes/add-provider-neutral-project-reporting/tasks.md`.
+  SourceDependencyDefinition remains JQL resolution, not permission; no attachment/profile/real-call expansion.
 - Completed D.I2/I3 resume and review decisions: exact history in c66a539 tasks;
   reviewer d80aec6c and scoped acceptance40da68a imply no publication/live/human gate.
 - Finished D6 decision history: exact amendment, function digest, original
@@ -83,17 +79,12 @@ Authority: no unconditional closure date, automatic human acceptance or parent s
   increments, then replan. Partial worker stop/reuse-only semantics and pure
   kind-capability separation remain frozen. This is implementation authority,
   not D feature qualification, publication, real calls, migration or acceptance.
-- Bounded publication approved2026-12-08T15:13:50+08:00. Publish Dashboard only
-  through f57c180, verify origin, then remove the3 integrated C1 exceptions and
-  publish only that cleanup/ledger delta. First push verified exact remote SHA
-  f57c180b1d65ccfbd13866b2144313f13901ad3e. Use an isolated f57c180 worktree so
-  the local D proposal and later implementation are not published accidentally.
-  No AIB/data-Git/runtime activation, real call, migration or human acceptance.
-  Empty exceptions do not erase the existing62 violation baseline or parent work.
-  Second push verified2c276372ce300564949bb1a4176124b68a3c1917, containing
-  only exceptions/ledger cleanup over f57c180; d7dc419 is not its ancestor.
-  Zero-exception gate passed1496 files/62 baseline/0 problems; size2,
-  whitespace and strict OpenSpec passed. No product suite rerun or activation.
+- Bounded publication2026-12-08T15:13:50+08:00 finished: verified remote
+  f57c180b1d65ccfbd13866b2144313f13901ad3e then2c276372ce300564949bb1a4176124b68a3c1917.
+  Exact isolated-worktree/cleanup/gate receipts remain in
+  `c66a539:openspec/changes/add-provider-neutral-project-reporting/tasks.md`.
+  Only C1 registration cleanup was published; d7dc419 is not its ancestor.
+  Baseline62 unchanged; no AIB/data-Git/runtime activation, real call, migration or human acceptance.
 - Resume,2026-12-08T14:20:05+08:00: owner forwards reviewer withdrawal of the
   F1 current-P2/must-fix classification and requests execution to topic closure
   on the refined path. This supersedes the F1 blocker in the unchanged original

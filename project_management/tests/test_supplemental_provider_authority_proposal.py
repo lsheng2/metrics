@@ -16,7 +16,6 @@ pytestmark = pytest.mark.django_db(transaction=True)
 
 
 @pytest.mark.parametrize('case', ['unconfigured', 'missing-grant'])
-@pytest.mark.xfail(reason='INPUT-E-2 EXP-9 provider-owned grant authority is not implemented')
 def test_direct_provider_refuses_unconfigured_authority_or_missing_grant(source, case):
     from project_management.app.api.supplemental_inputs import LinkedItemGrantRequest, SupplementalInputService
 
@@ -51,7 +50,6 @@ def test_direct_provider_refuses_unconfigured_authority_or_missing_grant(source,
     assert_closed(s)
 
 
-@pytest.mark.xfail(reason='INPUT-E-2 EXP-10 current parent relation admission is not implemented')
 def test_removed_current_parent_link_denies_target_despite_active_historical_grant(source):
     from project_management.app.api.supplemental_inputs import (
         DependencyRead, LinkedItemGrantRequest, SupplementalInputService,

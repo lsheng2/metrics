@@ -1,6 +1,6 @@
 # Supplemental linked-item grants
 
-## Shipped boundary
+## Current implementation boundary
 
 Project Management owns durable permission for **one observed Jira stable item
 linked from one captured parent**, scoped to the project, stage, owner and captured
@@ -8,10 +8,12 @@ source identity. A link is not permission by itself. Wildcards, URLs, display ke
 attachment IDs and unobserved targets are rejected. HSD supplemental grants remain
 unqualified and are rejected before credential or provider access.
 
-This capability records authority only. It does **not** capture dependencies,
-download attachment bodies, expand stage membership, expose a supplemental evidence
-read API, or admit any body into `metrics.project_summary@3`. Provider/archive
-dependency transport and future model-profile eligibility remain separate work.
+Explicit `dependency_reads` can capture one hop through the existing selected Jira
+lease and retain local supplemental evidence. The target is not a stage member or
+normal source-chain entry. Default captures still retain link metadata only.
+Attachment bodies, recursive targets, new HTTP/UI routes and body admission into
+`metrics.project_summary@3` are not supported. Local implementation is not release,
+live-provider qualification or permission to activate an existing user instance.
 
 ## Public owner API
 
@@ -25,16 +27,18 @@ Import from `project_management.app.api.supplemental_inputs`:
 - `revoke(actor, project_id, grant_id, request_id=..., expected_revision=...,
   expected_project_revision=...)` returns the revoked revision.
 - `history(actor, project_id, grant_id)` returns immutable revisions in order.
+- `read_dependency(actor, project_id, stage_id, capture_id, grant_id=...,
+  expected_revision=...)` returns `DependencyEvidence` only for complete,
+  intent-bound supplemental evidence under current authority.
 - `require_current_dependency(actor, project_id, stage_id, grant_id=...,
   expected_revision=..., parent_source_key=..., target_stable_id=...)` implements
   `InputGrantAuthority`: success returns `None`; denial raises `ProjectError`.
 
 The current-authority method checks the exact source key, current owner, revision,
 stage and current profile/endpoint eligibility without selecting credentials.
-It does not prove live provider permission or today's parent relation. Future
-capture consumers must verify those through their own retained provider lease.
-`DependencyRead` and `DependencyEvidence` are value contracts for that next slice,
-not an implemented transport or evidence-read service.
+It does not prove live provider permission or today's parent relation. Capture
+verifies those through its retained provider lease and consistent current parent
+snapshot; historical grant provenance alone cannot authorize a removed link.
 
 Source fields are derived from the owned retained capture, never caller URLs or
 principals. Current authority and append-only revision records share the Project
@@ -45,6 +49,46 @@ The same project/request key with different payload or expected revisions raises
 authority, including revoked state; replay creates no audit or revision.
 There is no renewal/regrant operation. A new request cannot reactivate a revoked
 parent/target relation.
+
+## Explicit capture and retained reads
+
+`ProjectCaptureService(..., supplemental_inputs=authority).capture(context,
+dependency_reads=(DependencyRead(grant_id, revision, parent_id, target_id),))`
+preflights the exact selection before credentials, provider requests or archive
+mutation. The existing PM capture/run factories inject the same real authority
+into PM and `ProviderAccessService(..., grant_authority=authority)`.
+Unconfigured provider authority denies with `CAPABILITY_UNAVAILABLE`; configured
+authority rejects a missing grant with `INPUT_GRANT_REQUIRED`.
+
+`capture_dependency(lease, grant_id=..., expected_revision=...,
+parent_marker=..., target_stable_id=...)` accepts only that service's own retained
+lease. It derives source identity from the verified selected connection, not a
+caller principal, URL or authorization callback. The current same-lease parent
+must still contain the exact link. No target request is made when it does not;
+the main snapshot remains retained and the capture is partial.
+
+The existing session, connection, page sink, request/detail/byte limits and original
+deadline cover dependency transport too. Authority is checked before each
+dependency/final-verification request and after responses; denied response bytes
+are diagnostic only. Finalization and evidence reads hold the project's authority
+transaction boundary and recheck the revision/source. A revoked grant denies
+reads of earlier complete evidence as well. Offline reads verify current local
+source resolution/profile eligibility, not live upstream permission.
+
+The existing archive stores `captures/<capture_id>/supplemental.json`, with an
+explicit supplemental role, exact input selection/intent hash, grant revision/hash,
+parent source hash, target identity, snapshot coverage and original raw page refs.
+Admission binds the selection before capture. Missing/tampered intent or role
+cannot silently become an ordinary capture. No supplemental snapshot is inserted
+into `CaptureManifest.snapshots`, membership or source-chain enumeration.
+Raw bytes remain in the existing object store and are available through the
+existing audit `read_page` boundary; audit access is not AI/export eligibility.
+Partial captures cannot be read as supplemental evidence.
+
+Without `dependency_reads`, input hashes, archive schema-1 bytes, required parts
+and summary behavior are unchanged. Existing manifests/objects are not rewritten.
+Both current initial and delta summary inputs remain metadata-only; a separately
+approved profile and consumer qualification are required before using these bodies.
 
 ## Trusted local command
 
@@ -75,9 +119,13 @@ an existing user database or activation of real provider/model access.
 
 ## Evidence and remaining work
 
-Focused implementation tests are `project_management/tests/test_input_grants.py`
-and `test_input_grant_schema.py`; frozen E1/E6 acceptance is in
-`test_supplemental_input_proposal.py`. Current outcome and any release/gate blocker
+Focused implementation tests are `project_management/tests/test_input_grants.py`,
+`test_input_grant_schema.py`, `test_dependency_capture_owners.py` and
+`test_dependency_archive_reads.py`. Frozen E1/E6 and E2/E3 acceptance is in
+`test_supplemental_input_proposal.py` and `test_supplemental_provider_authority_proposal.py`.
+E4/E5 formal revocation/race/source/budget qualification remains the third increment;
+its safety seams are implemented, not bypassed pending those tests.
+Current outcome and any release/gate blocker
 belong to the [sole task frontier](../../changes/add-provider-neutral-project-reporting/tasks.md).
 The [approved contract](../../changes/add-provider-neutral-project-reporting/supplemental-input-approval.md)
-records future capture/read requirements, not additional shipped capabilities.
+records the approved contract and remaining qualification/non-goals.

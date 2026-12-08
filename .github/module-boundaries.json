@@ -106,6 +106,8 @@
         "project_management/services/capture*.py", "project_management/services/archive_*.py",
         "project_management/services/provider_list_input.py",
         "project_management/services/input_grants.py",
+        "project_management/services/dependency_capture.py",
+        "project_management/services/dependency_archive.py",
         "project_management/services/source_resolution.py", "project_management/storage/archive_read_*.py"
       ],
       "tests": [],

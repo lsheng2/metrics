@@ -1,4 +1,5 @@
 from datetime import UTC, datetime
+from dataclasses import replace
 from email.utils import parsedate_to_datetime
 import hashlib
 import json
@@ -85,8 +86,7 @@ class ProviderReadSession:
         if self._closed:
             raise AccessError('CAPTURE_CLOSED')
         remaining = self.remaining_seconds()
-        if self.authorize:
-            self.authorize()
+        self._authorize_request()
         limits = self.context.limits
         if self._requests >= limits.max_requests:
             raise AccessError('CAPTURE_REQUEST_LIMIT')
@@ -132,6 +132,10 @@ class ProviderReadSession:
     def _retain_response(self, page):
         return None
 
+    def _authorize_request(self):
+        if self.authorize:
+            self.authorize()
+
     def _http_error(self, status):
         if type(status) is not int or status < 100 or status > 599:
             return 'PROVIDER_RESPONSE_INVALID'
@@ -156,6 +160,7 @@ class CaptureSession(ProviderReadSession):
         self._sink = None
         self._held = []
         self._page_ids = {}
+        self._dependency_guards = []
 
     @property
     def page_ids(self):
@@ -182,6 +187,20 @@ class CaptureSession(ProviderReadSession):
         super().close()
 
     def _retain_response(self, page):
+        try:
+            if self._dependency_guards:
+                self._authorize_request()
+        except Exception as error:
+            self._retain_page(replace(page, partial=True, error_code=getattr(error, 'code', 'SOURCE_CHANGED')))
+            raise
+        self._retain_page(page)
+
+    def _authorize_request(self):
+        super()._authorize_request()
+        for guard in self._dependency_guards:
+            guard()
+
+    def _retain_page(self, page):
         if self._sink is None:
             if sum(len(held.body) for held in self._held) + len(page.body) > self.context.limits.max_response_bytes:
                 raise AccessError('CAPTURE_RESPONSE_LIMIT')

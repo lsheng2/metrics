@@ -34,6 +34,7 @@ from project_management.storage.staging import PendingCaptureStore, active_captu
 from project_management.services.archive_reads import ArchiveReads
 from project_management.services.capture_admission import CaptureAdmission
 from project_management.services.archive_material import ArchiveMaterial
+from project_management.services.dependency_archive import DependencyArchive
 from project_management.services.report_archive import ReportArchiveRepositoryAccess
 from project_management.services.report_archive_reads import ReportArchiveReads
 from project_management.services.report_membership import read_report_membership
@@ -43,7 +44,7 @@ from project_management.services.summary_journal import SummaryJournal
 from project_management.app.domain.capture_validation import (
     item_key, text, validate_limits, validate_membership, validate_page, validate_snapshot,
 )
-class CaptureArchiveService(CaptureAdmission, ProjectOperationArchive, ArchiveReads, ReportArchiveRepositoryAccess, ReportArchiveReads, ArchiveMaterial, SourceResolutionArchive, SummaryJournal):
+class CaptureArchiveService(CaptureAdmission, ProjectOperationArchive, ArchiveReads, ReportArchiveRepositoryAccess, ReportArchiveReads, ArchiveMaterial, DependencyArchive, SourceResolutionArchive, SummaryJournal):
     def __init__(self, project_api, repository_factory, config):
         self.project_api = project_api
         self.repository_factory = repository_factory
@@ -69,8 +70,11 @@ class CaptureArchiveService(CaptureAdmission, ProjectOperationArchive, ArchiveRe
                 head_commit=head,
             )
 
-    def prepare(self, actor, intent: CaptureIntent) -> PreparedCapture:
+    def prepare(self, actor, intent: CaptureIntent, *, dependency_input=None) -> PreparedCapture:
         project, stage = self._validate_intent_for_write(actor, intent)
+        dependency_hash = content_hash(dependency_input) if dependency_input is not None else None
+        if dependency_hash is not None and dependency_hash != intent.original_input_hash:
+            raise ArchiveError('ARCHIVE_CAPTURE_CONFLICT')
         intent_hash = content_hash(intent)
         self._validate_root_before_lock()
         with self._locks(project, stage):
@@ -78,7 +82,8 @@ class CaptureArchiveService(CaptureAdmission, ProjectOperationArchive, ArchiveRe
             repository.initialize()
             pending = self._pending(intent)
             if (pending.root / 'receipt.json').exists():
-                if pending.read_intent()[1] != intent:
+                if (pending.read_intent()[1] != intent
+                        or decode_json(read_bytes(pending.root, 'intent.json')).get('dependency_input_hash') != dependency_hash):
                     raise ArchiveError('ARCHIVE_CAPTURE_CONFLICT')
                 return PreparedCapture(intent.capture_id, intent_hash, 'replayed')
             active = pending.runtime_root / active_capture_path(pending.runtime_root)
@@ -91,7 +96,7 @@ class CaptureArchiveService(CaptureAdmission, ProjectOperationArchive, ArchiveRe
                 self.config.limits,
                 GrowthEstimate(len(canonical_bytes(intent)) + 2 * 1024**2 + 8192, 16),
             )
-            state = self._prepare_intent(pending, intent, intent_hash)
+            state = self._prepare_intent(pending, intent, intent_hash, dependency_hash)
             self._write_active(pending.runtime_root, intent.capture_id, intent_hash)
             write_reservation(pending.root, self.config.limits, 'reserved', len(pending.pages()), 1024 * 1024, 4)
             return PreparedCapture(intent.capture_id, intent_hash, state)
@@ -214,6 +219,7 @@ class CaptureArchiveService(CaptureAdmission, ProjectOperationArchive, ArchiveRe
             for snapshot, reference in snapshots:
                 self._validate_snapshot_pages(pending, snapshot)
                 files[reference.git_path] = canonical_bytes(snapshot)
+            files.update(self._dependency_files(pending, intent, membership, snapshots, complete))
             objects = ObjectStore(repository.objects, self.config.limits.max_object_bytes)
             for page in pages:
                 objects.read(page)
@@ -273,15 +279,17 @@ class CaptureArchiveService(CaptureAdmission, ProjectOperationArchive, ArchiveRe
             )
         return self.finalize(actor, intent, membership, complete=False, failure_code=failure_code)
 
-    def _prepare_intent(self, pending: PendingCaptureStore, intent: CaptureIntent, intent_hash: str) -> str:
+    def _prepare_intent(self, pending: PendingCaptureStore, intent: CaptureIntent, intent_hash: str,
+                        dependency_hash=None) -> str:
         try:
             existing_hash, existing = pending.read_intent()
         except ArchiveError as error:
             if error.code != 'ARCHIVE_RAW_PAGE_MISSING':
                 raise
-            pending.write_intent(intent, intent_hash, self.config.limits)
+            pending.write_intent(intent, intent_hash, self.config.limits, dependency_input_hash=dependency_hash)
             return 'prepared'
-        if existing_hash != intent_hash or existing != intent:
+        if (existing_hash != intent_hash or existing != intent
+                or decode_json(read_bytes(pending.root, 'intent.json')).get('dependency_input_hash') != dependency_hash):
             raise ArchiveError('ARCHIVE_CAPTURE_CONFLICT')
         return 'replayed'
 

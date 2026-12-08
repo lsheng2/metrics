@@ -1,6 +1,9 @@
 from collections.abc import Mapping
+from contextlib import contextmanager
 from uuid import uuid4
 import re
+from django.db import transaction
+from django.db.models import F
 
 from bug_metrics.app.api.provider_connections import (
     ConnectionError, create_provider_connection_resolver,
@@ -10,8 +13,9 @@ from project_management.app.domain.capture_values import content_hash
 from project_management.app.domain.captures import SourceChainKey
 from project_management.app.domain.contracts import ProjectError
 from project_management.app.domain.input_grants import (
-    InputGrant, InputGrantError, LinkedItemGrantRequest,
+    DependencyEvidence, InputGrant, InputGrantError, LinkedItemGrantRequest,
 )
+from project_management.models import Project
 from project_management.out.input_grants import OrmInputGrantRepository
 
 
@@ -128,6 +132,45 @@ class SupplementalInputService:
 
     def history(self, actor, project_id, grant_id):
         return self.repository.history(actor, project_id, grant_id)
+
+    @contextmanager
+    def _authority_boundary(self, actor, project_id):
+        # A no-change write takes the same project row lock as grant/revoke CAS,
+        # including SQLite, where select_for_update alone does not serialize writes.
+        with transaction.atomic():
+            project = self.repository.owned(actor, project_id)
+            if not Project.objects.filter(pk=project.pk, owner_subject=actor.subject).update(revision=F('revision')):
+                raise ProjectError('PROJECT_NOT_FOUND')
+            yield
+
+    def read_dependency(self, actor, project_id, stage_id, capture_id, *, grant_id, expected_revision):
+        with self._authority_boundary(actor, project_id):
+            grant = self.repository.current(actor, project_id, grant_id)
+            key = SourceChainKey(grant.provider_id, grant.endpoint_id, grant.parent_stable_id,
+                                 grant.principal_id, grant.stage_definition_hash)
+            self.require_current_dependency(
+                actor, project_id, stage_id, grant_id=grant_id, expected_revision=expected_revision,
+                parent_source_key=key, target_stable_id=grant.target_stable_id,
+            )
+            self._require_retained_resolution(actor, project_id, stage_id, grant)
+            snapshot = self.archive.read_dependency_snapshot(actor, project_id, stage_id, capture_id, grant)
+            self.require_current_dependency(
+                actor, project_id, stage_id, grant_id=grant_id, expected_revision=expected_revision,
+                parent_source_key=key, target_stable_id=grant.target_stable_id,
+            )
+            self._require_retained_resolution(actor, project_id, stage_id, grant)
+            return DependencyEvidence(
+                grant.grant_id, grant.revision,
+                SourceChainKey(grant.provider_id, grant.endpoint_id, grant.target_stable_id,
+                               grant.principal_id, grant.stage_definition_hash), snapshot,
+            )
+
+    def _require_retained_resolution(self, actor, project_id, stage_id, grant):
+        source = self.archive.read_source_resolution(actor, project_id, stage_id)
+        if source is None or (
+            source.provider_id, source.endpoint_id, source.principal_id, source.original_rule_hash
+        ) != (grant.provider_id, grant.endpoint_id, grant.principal_id, grant.stage_definition_hash):
+            raise ProjectError('SOURCE_CHANGED')
 
     def require_current_dependency(self, actor, project_id, stage_id, *, grant_id,
                                    expected_revision, parent_source_key, target_stable_id):

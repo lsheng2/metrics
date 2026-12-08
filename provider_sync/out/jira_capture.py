@@ -1,6 +1,6 @@
 from datetime import UTC, datetime
 
-from project_management.app.api.capture_archive import CaptureCoverage, PartCoverage, SnapshotInput
+from project_management.app.api.capture_archive import CaptureCoverage, PartCoverage, SnapshotInput, WorkItemIdentity
 from provider_sync.app.api.access_contracts import AccessError, ItemObservation, ProviderPrincipal
 from provider_sync.out.jira_consistency import consistent_responses
 from provider_sync.out.jira_fixed_population import enumerate_fixed
@@ -65,6 +65,11 @@ class JiraCaptureAdapter:
 
     def enumerate_fixed(self, descriptor, principal, session, population):
         return enumerate_fixed(descriptor, principal, session, population)
+
+    def capture_dependency(self, stable_id, descriptor, principal, session):
+        identity = WorkItemIdentity('jira', principal.endpoint_id, identifier(stable_id), stable_id)
+        before = self._detail(f'/rest/api/2/issue/{identity.stable_id}', identity, principal, session)
+        return self.capture(marker(before, principal), descriptor, principal, session)
 
     def capture(self, source_marker, descriptor, principal, session):
         identity = source_marker.identity

@@ -7,7 +7,7 @@ def build_project_capture_service():
     access = create_provider_access_service()
     if access.archive is None:
         raise ArchiveError('ARCHIVE_ROOT_UNCONFIGURED')
-    return ProjectCaptureService(access.project_api, access, access.archive)
+    return ProjectCaptureService._with_supplemental_inputs(access.project_api, access, access.archive)
 
 
 __all__ = ['ProjectCaptureService', 'build_project_capture_service']

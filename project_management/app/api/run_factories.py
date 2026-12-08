@@ -37,7 +37,7 @@ def build_project_runtime(*, task_runs, principal_resolver):
     archive = build_capture_archive_service(project_api=project_api)
     contract = load_task_contract('metrics.project_summary')
     draft_service = build_report_service(project_api=project_api, archive=archive, contract=contract)
-    capture = ProjectCaptureService(project_api, create_provider_access_service(), archive)
+    capture = ProjectCaptureService._with_supplemental_inputs(project_api, create_provider_access_service(), archive)
     analysis = SummaryAnalysisService(archive, contract, task_runs)
     service = ProjectRunService(
         project_api, archive, capture, analysis, draft_service, principal_resolver,

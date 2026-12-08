@@ -36,9 +36,13 @@ Git 作者由 `METRICS_PROJECT_ARCHIVE_AUTHOR_NAME` 和
 
 ## 一致性与读取
 
-补充 linked-item 的[持久授权 API 与本机命令](supplemental-input-grants.md)
-只记录授权、撤销及历史，不扩展归档成员或模型输入。依赖正文采集和专用证据读取
-尚未接线；普通 `read_snapshot` 的范围不变。
+补充 linked-item 的[授权、显式采集及证据读取](supplemental-input-grants.md)
+使用同一归档中的 `captures/<capture_id>/supplemental.json`，绑定原始选择意图、
+grant revision/hash、当前父快照和目标原文页。它不进入主 snapshots、成员或来源链；
+普通 `read_snapshot` 不能成为补充证据的替代读取路径。
+`SupplementalInputService.read_dependency` 检查当前授权和来源；partial capture 不可读作证据。
+未请求依赖的默认 schema-1 清单、required parts 和摘要输入不变，历史对象无需迁移。
+撤销/并发/额度的 E4/E5 正式资格仍待下一增量，不代表模型或导出消费者已获得正文资格。
 
 原始字节按SHA256存储；Git commit保存采集清单、快照和引用，工作树只用于人工查看。
 提交使用独立index、commit-tree和原HEAD的ref比较。提交候选持久保存，重试不重新生成另一份
