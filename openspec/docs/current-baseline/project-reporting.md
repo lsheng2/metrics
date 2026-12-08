@@ -674,7 +674,7 @@ Worker调用既有采集、分析和草稿服务。无变化来源复用原接�
 ### 固定列表审批基础
 
 `project_management.app.api.provider_lists`提供显式组装的工作簿检查、审批预览、
-确认与已存列表读取接口。当前验证了C1–C4基础、owner绑定重放、原子并发与reader完整性，
+确认与已存列表读取接口。当前验证了C1–C5基础、owner绑定重放、原子并发、reader完整性与操作准入，
 没有接入列表上传页面、列表CLI或固定成员采集入口；不能据此投入固定列表日常运行。
 
 审批绑定原始工作簿字节、解析策略、原始行及完整有序身份。离线数字ID不伪造
@@ -705,8 +705,16 @@ exchange预留与运行时调用前拒绝不支持来源；取消结算与已存
 archive初始化、series/policy配置和历史读取仍可用；没有可用capture时，
 saved-capture/manual请求仍返回`REPORT_SOURCE_CHANGED`，不会伪造采集结果。
 
-上述后端边界已有分批消费者验证和独立源码复审；工作台控件、错误回显与浏览器资格尚未完成。
-因此C5整体仍未验收，不能把后端拒绝机制当成完整的固定列表用户流程。
+工作台从已验证owner的Stage取得`source_capture_supported`、`refresh_supported`、
+`ai_supported`，与运行时是否就绪分开显示。固定列表仍能配置series/policy和查看已保存报告；
+采集、refresh和AI不可用时展示中英文原因，并禁用对应选项与提交按钮。
+错误回显和重新准备草稿沿用同一能力事实；页面加载与htmx替换后，
+旧提交中已选中的不支持选项也不会重新启用。动态来源保留原有refresh与AI选择行为。
+普通表单经CSRF解析后复用`request.POST`，避免重读multipart流；64KiB请求限制仍保留。
+
+C5技术闭环已有后端、HTTP/CSRF/owner、实际JS与浏览器渲染证据及独立增量复审。
+浏览器预览是实际响应快照，不是live提交证明；真实provider/model、用户数据库迁移、
+固定列表CLI/采集和全产品人工验收均未因此完成。
 
 `0005_project_frozen_list`只在隔离合成测试库中迁移，未迁移用户数据库。
 精确接口与实施边界见[列表审批契约](../../changes/add-provider-neutral-project-reporting/provider-list-approval.md)。

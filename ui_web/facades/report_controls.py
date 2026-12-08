@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 
+from project_management.app.api import supports_capture_query_kind
 from project_management.app.api.capture_archive import ArchiveError
 from project_management.app.api.reports import ReportError
 from ui_web.facades.report_templates import ready_continuity_template_choices
@@ -13,6 +14,14 @@ class SubmittedCapture:
 
 
 class ProjectReportControlsMixin:
+    def source_context(self, stage):
+        supported = supports_capture_query_kind(stage.descriptor.query_kind)
+        return {
+            'source_capture_supported': supported,
+            'refresh_supported': supported,
+            'ai_supported': supported,
+        }
+
     def authored_command_form(self, actor, project_id, stage_id, data):
         self._project_stage(actor, project_id, stage_id)
         return ReportAuthoredSaveForm(data)
@@ -42,4 +51,5 @@ class ProjectReportControlsMixin:
         return {
             'detail': detail, 'stage': stage, 'captures': captures,
             'series_page': series, 'series_template_choices': templates,
+            **self.source_context(stage),
         }

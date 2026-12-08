@@ -7,27 +7,17 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: original six-date week, SUMMARY21/7of7, four Save consumers and RA68 retain their scoped proofs.
-Inactivity2 passed in213.011s,11 inventories unchanged, normal Job exit0/complete-empty; no product changes.
-First observer failure remains failed; only the test-owned ORM thread boundary was corrected.
-Independent delta review PASS: original RA67 synthetic contract/JOIN continuity supported by composed evidence.
-FC3 classification delivered via evidence/fast-convergence-current-frontier.json; not72RA/39parent acceptance.
-Now also: owner approved b66dbdb at2026-12-08T06:30:48.575+08:00; LISTS-C1..5 oracle adopted unchanged.
-Both external packets remain failed(parser, then fetch); standalone fetch/module gate recovered without repeating pytest.
-Now C1 is committed as e6a6c66:88 unique cases passed; receipt:evidence/provider-list-c1-proof.json.
-Now C2 replay is qualified without product changes; receipt:evidence/provider-list-c2-proof.json.
-Now C3 atomic/concurrent qualification passed after scoped test cleanup; receipt:evidence/provider-list-c3-proof.json.
-Now C4 owned catalog/reader is independently signed off; receipt:evidence/provider-list-c4-proof.json.
-Now C5 backend is qualified with scoped independent review; receipt:evidence/provider-list-c5-backend-proof.json.
-Next: C5 workspace/UI packet and whole-group acceptance; current is not capture-supported.
-Three expiring config-only records register the exact new paths; no dependency/source-edge waiver or baseline expansion.
-Approved C implementation uses isolated synthetic state only; no real migration/provider/model/deployment action.
-SUMMARY stays unchanged; C remains frozen except markers and the recorded C3 cleanup/C5 constructor amendments.
-Blockers: FC4/parent remain open; HSD authority is policy-blocked, external/human gates are not waived.
-Retained body/import/deploy/protection contracts, scheduler disposition and M13/consumer/data gates remain separate.
-Assumptions: admitted dev12/de8c007 only; no promotion, real-data action, L2 or ordinary-serve rerun.
-Files: exact PM producer/consumer ownership is refined before each C milestone; D and external gates stay separate.
-Authority: this is the sole execution ledger; no parent requirement is removed to manufacture closure.
+Now: C1-C5 technically qualified; C5 backend committed ec896e7, UI scoped proof in provider-list-c5-ui-proof.json.
+UI55 unique including C10; composed manifest12/12 reuses unchanged SUMMARY21, not whole-parent acceptance.
+Independent UI delta has no blocker; coordinator verified raw evidence and Chrome images; ego mobile capture failed.
+Original week/RA67, four Save consumers, RA68 and inactivity proofs retain their exact prior scopes.
+Next: mandatory five-group-budget replan before any D or further implementation; no automatic budget extension.
+Blockers: FC4/parent retained implementation/contract gaps and external/human gates remain open.
+HSD reference authority is policy-blocked; M13 intended-consumer/promotion/real-state gates remain separate.
+Assumptions: admitted dev12/de8c007 only; no real provider/model/data action, L2 or ordinary-serve rerun.
+Frozen C retains only marker removals plus recorded C3 cleanup/C5 constructor exceptions; SUMMARY unchanged.
+Files: UI facades/response/templates/JS/locale/tests, C marker, current reporting/recipe docs and scoped receipts.
+Authority: one ledger; C's approval is not D approval or Checkpoint2. No parent promise silently removed.
 
 ## Current Owner Decisions
 
@@ -275,7 +265,7 @@ Authority: this is the sole execution ledger; no parent requirement is removed t
   Delta Django/module1492/62 baseline/0 new passed; C5 plan preserved,not executed.
   Evidence:D:/AIGC/lists-c4-fix-20261208-0754/run-report.json and .md.
   Current list status is not capture permission; C5 credential guards remain open.
-- [ ] C5 / LISTS-C-5: operation-specific admission and retained local configuration.
+- [x] C5 / LISTS-C-5: operation-specific admission and retained local configuration.
   Depends on C1/C4; split PM, provider_sync and UI consumer subpackets before coding.
   Serial owner split, not parallel writers or new acceptance criteria:
   Backend execution owns PM app/domain/{validation,captures,summary_contracts,
@@ -360,8 +350,49 @@ Authority: this is the sole execution ledger; no parent requirement is removed t
   choices after a bound refresh/changed_items error. Local series controls stay usable.
   The same JS initializes reprepare forms: preparation.html must receive the
   owned-Stage facts too, preserving supported dynamic-source reprepare behavior.
-  Then frozen workspace node, HTTP/CSRF/owner checks, actual browser including
-  light/dark/390px and bound-error behavior, npm check and touched-route QA.
+  UI writer may add focused ui_web/tests/test_provider_list_workspace.py
+  and test_provider_list_workspace_browser.py; update only directly dependent
+  daily/query/run test fixtures if the required context contract needs them.
+  New visible copy owns locale/zh_Hans/LC_MESSAGES/django.po and compiled .mo.
+  Parent retains current-doc truth-sync and final ego-browser visual review.
+  Native UI/HTTP/browser/QA groups stay sequential300s/5s; size each from measured
+  costs, keep source frozen per group, and preserve existing frontend/.qa evidence.
+  Backend205-node proof is not repeated for UI-only edits without changed dependencies.
+  Owner directive2026-12-08 09:49: converge one complete visible UI slice with
+  capability/bound-error/dynamic-source/browser/QA proof; no style or architecture
+  expansion,no backend205 rerun absent dependency change. Preserve300s/5s ownership.
+  UI technical closure targets Dec8 without deadline extension or guarantee.
+  Deliver stopped reusable preview recipe for parent's ego review,then one focused
+  delta review/local commit and mandatory five-group replan; no automatic D/live work.
+  UI RED exposed existing CSRF multipart stream reread in daily_request_data;
+  refine UI owner to ui_web/report_daily_responses.py, consumed by daily create/
+  reprepare and meeting skip. Preserve64KiB admission; qualify those consumers.
+  First browser launch failed because isolated USERPROFILE lacked AppData shell
+  directories; test-owned Chrome environment will follow existing owned_ui_launch
+  layout,without runner/policy/deadline changes. Failed packet remains retained.
+  UI implemented owned-Stage facts in full/control contexts; daily and reprepare
+  retain dynamic selected-value behavior but hard-disable unsupported capture/AI.
+  Frozen workspace strict XPASS preceded its sole marker removal; C3 cleanup and
+  C5 constructor exception remain byte-unchanged. All10 C nodes pass normally.
+  Focused UI/consumer/design union55 pass; Chrome actual bound-error/htmx/dynamic
+  reprepare checks pass. Isolated Django and manifest static collection pass.
+  Read-only real-response preview QA:20 checks,light/dark1440/390,zero failures;
+  original QA retained,server/browser stopped normally. Parent owns ego review.
+  Evidence/preview recipe:D:/AIGC/lists-c5-ui-20261208-0948/run-report.json and README.md.
+  Final npm/i18n/assets/interface/OpenSpec/size/whitespace gates pass; fetched module
+  graph1496 files,62existing/0new. Composed compute_done12/12 uses freshC10 plus
+  unchanged qualifiedSUMMARY21; it is not visual or whole-program closure.
+  Final disposition2026-12-08 supersedes the pending statements above:
+  independent cd6be56b UI review found no blocking delta; coordinator verified197
+  artifact/13 source hashes,55 raw unique cases,C10 and9 normal/5 failed Job outcomes.
+  Coordinator viewed10 original Chrome screenshots across all five routes,
+  light/dark and desktop/390px,plus the independent ego desktop image.
+  Ego390px screenshot failed twice with PageUnresponsiveError; stopped without
+  a third retry,using verified Chrome rendering evidence rather than claiming ego PASS.
+  Parent read-only preview StopFile exited0 normally at160.003s,complete-empty;
+  TaskSpace3 finished with keep:[],no owned server/browser left running.
+  Current reporting guide and frontend recipe12.1 now describe the shipped behavior.
+  Final receipt:evidence/provider-list-c5-ui-proof.json; whole C technical group done.
   No list-upload UI, D capture or live activation is authorized by this split.
   Verify three C5 nodes, each owner regression set and required rendered UI gates.
 
@@ -625,7 +656,7 @@ unchecked summary. Historical source/runtime evidence is not blanket current acc
 
 - [ ] W3.N1 - Provider-neutral capture with honest provider coverage.
 - [ ] W3.LISTS - Safe spreadsheet/frozen-list selection and ID resolution.
-- [ ] W3.LISTS.C - Immutable approval/replay/storage and bound catalog integration.
+- [x] W3.LISTS.C - Immutable approval/replay/storage and bound catalog integration; C1-C5 technical proof above, not parent human acceptance.
 - [ ] W3.LISTS.D - Trusted CLI and fixed-population capture workflow.
 - [ ] W3.DEPENDENCIES - External-dependency grants and source chains.
 - [ ] W3.ATTACHMENTS - Authorized attachment body capture.

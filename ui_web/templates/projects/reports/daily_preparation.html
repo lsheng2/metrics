@@ -11,6 +11,11 @@
         </div>
     </header>
     <div class="card-content">
+        {% if not refresh_supported %}
+            <div class="message is-info" role="status"><div class="message-body">
+                <p>{% trans "Capture and AI are unavailable for this source. Local configuration and saved reports remain available." %}</p>
+            </div></div>
+        {% endif %}
         {% if daily_error %}
             <div class="message is-danger" role="alert" data-daily-error="{{ daily_error_code }}"><div class="message-body">{{ daily_error }}</div></div>
         {% endif %}
@@ -78,7 +83,7 @@
             </div></div>
         {% endif %}
 
-        <form method="post" action="{% url 'ui_web:report_preparation_create' detail.project.id stage.id %}" class="dashboard-edit-form" data-report-daily-prepare-form data-runtime-ready="{{ daily_runtime_ready|yesno:'true,false' }}" data-analysis-ready="{{ daily_analysis_ready|yesno:'true,false' }}">
+        <form method="post" action="{% url 'ui_web:report_preparation_create' detail.project.id stage.id %}" class="dashboard-edit-form" data-report-daily-prepare-form data-runtime-ready="{{ daily_runtime_ready|yesno:'true,false' }}" data-analysis-ready="{{ daily_analysis_ready|yesno:'true,false' }}" data-refresh-supported="{{ refresh_supported|yesno:'true,false' }}" data-ai-supported="{{ ai_supported|yesno:'true,false' }}">
             {% csrf_token %}
             {{ daily_prepare_form.command_id }}
             {{ daily_prepare_form.expected_series_policy_hash }}
@@ -95,7 +100,7 @@
                     <label class="label" for="{{ daily_prepare_form.source_mode.id_for_label }}">{{ daily_prepare_form.source_mode.label }}</label>
                     <div class="select is-fullwidth"><select id="{{ daily_prepare_form.source_mode.id_for_label }}" name="{{ daily_prepare_form.source_mode.html_name }}">
                         {% for value, label in daily_prepare_form.fields.source_mode.choices %}
-                            <option value="{{ value }}" {% if daily_prepare_form.source_mode.value == value %}selected{% endif %}{% if value == 'refresh' and not daily_runtime_ready %} disabled{% endif %}>{{ label }}</option>
+                            <option value="{{ value }}" {% if daily_prepare_form.source_mode.value == value %}selected{% endif %}{% if value == 'refresh' and not refresh_supported or value == 'refresh' and not daily_runtime_ready %} disabled{% endif %}>{{ label }}</option>
                         {% endfor %}
                     </select></div>
                 </div>
@@ -111,12 +116,14 @@
                     <label class="label" for="{{ daily_prepare_form.analysis_mode.id_for_label }}">{{ daily_prepare_form.analysis_mode.label }}</label>
                     <div class="select is-fullwidth"><select id="{{ daily_prepare_form.analysis_mode.id_for_label }}" name="{{ daily_prepare_form.analysis_mode.html_name }}">
                         {% for value, label in daily_prepare_form.fields.analysis_mode.choices %}
-                            <option value="{{ value }}" {% if daily_prepare_form.analysis_mode.value == value %}selected{% endif %}>{{ label }}</option>
+                            <option value="{{ value }}" {% if daily_prepare_form.analysis_mode.value == value %}selected{% endif %}{% if value == 'changed_items' and not ai_supported %} disabled{% endif %}>{{ label }}</option>
                         {% endfor %}
                     </select></div>
                 </div>
                 <div class="dashboard-action-group">
-                    <button class="button is-primary" type="submit" data-report-daily-generate{% if not daily_prepare_form.expected_series_policy_hash.value or daily_preview.meeting_skipped %} disabled aria-disabled="true"{% endif %}>
+                    <button class="button is-primary" type="submit" data-report-daily-generate
+                            data-preparation-blocked="{% if not daily_prepare_form.expected_series_policy_hash.value or daily_preview.meeting_skipped %}true{% else %}false{% endif %}"
+                            {% if not daily_prepare_form.expected_series_policy_hash.value or daily_preview.meeting_skipped or not refresh_supported and daily_prepare_form.source_mode.value == 'refresh' or not ai_supported and daily_prepare_form.analysis_mode.value == 'changed_items' %}disabled aria-disabled="true"{% endif %}>
                         <span class="icon is-small"><i class="iconoir-plus" aria-hidden="true"></i></span>
                         <span>{% trans "Generate today's draft" %}</span>
                     </button>

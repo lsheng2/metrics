@@ -855,8 +855,13 @@ Selectors live in `pages/project-reports.css`; form-grid alignment and in-table 
   table cells (`.input.is-small`, `.select.is-small`, buttons) share the 1.72rem dense height. Paired form cards sit in
   `.project-reports-grid` (`minmax(min(100%, 34rem), 1fr)`); checkbox groups are `fieldset.project-reports-checks` with
   a `legend.label`.
-- The daily preparation partial renders from `detail`, `stage` and `daily_result` alone (the history page reuses it) and
-  keeps every `data-report-daily-*` hook. The baseline is a muted `div.project-reports-baseline` holding
+- The daily preparation partial keeps every `data-report-daily-*` hook. Full pages, history/error partials and
+  reprepare contexts carry owned-Stage `source_capture_supported`, `refresh_supported` and `ai_supported`
+  alongside `detail`, `stage` and `daily_result`; runtime readiness is a separate fact.
+  Unsupported source choices remain disabled even when retained as a submitted value, on initial load and
+  `htmx:afterSwap`. Explain the restriction in both languages without disabling local configuration or saved reads.
+  Dynamic-source reprepare forms carry the same capability attributes as daily forms; missing attributes must not
+  accidentally disable a supported source. The baseline is a muted `div.project-reports-baseline` holding
   `dl.description-list.is-2.project-reports-facts`; the result is `div.message {{ state|status_tone }}` with the summary,
   ids, unapplied choices and a `.buttons` row.
 - Disabled runtimes still render their card with a neutral "Runtime disabled" or "Refresh disabled" tag; the run submit

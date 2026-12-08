@@ -454,7 +454,6 @@ def test_source_operations_refuse_without_business_or_external_effects(tmp_path,
         assert report.external.calls == []
 
 
-@pytest.mark.xfail(reason='add-provider-neutral-project-reporting LISTS-C-5')
 def test_local_bootstrap_series_and_workspace_remain_available_without_capture(tmp_path, monkeypatch):
     from project_management.app.api import provider_lists as proposed, reports, supports_capture_query_kind
     from project_management.tests.provider_list_approval_proposal_support import check_workspace

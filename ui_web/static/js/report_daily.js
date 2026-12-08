@@ -11,6 +11,8 @@
 
         function updateModes(explicitChange) {
             const refreshing = source.value === 'refresh';
+            const refreshSupported = form.dataset.refreshSupported === 'true';
+            const aiSupported = form.dataset.aiSupported === 'true';
             if (explicitChange && refreshing) capture.value = '';
             if (explicitChange && !refreshing) analysis.value = 'manual_only';
             capture.disabled = refreshing && !capture.value;
@@ -18,12 +20,21 @@
             const refreshOption = source.querySelector('option[value="refresh"]');
             const analysisOption = analysis.querySelector('option[value="changed_items"]');
             if (refreshOption) {
-                refreshOption.disabled = form.dataset.runtimeReady !== 'true' && !refreshing;
+                refreshOption.disabled = !refreshSupported
+                    || (form.dataset.runtimeReady !== 'true' && !refreshing);
             }
             if (analysisOption) {
-                analysisOption.disabled = (!refreshing || form.dataset.analysisReady !== 'true')
-                    && analysis.value !== 'changed_items';
+                analysisOption.disabled = !aiSupported
+                    || ((!refreshing || form.dataset.analysisReady !== 'true')
+                        && analysis.value !== 'changed_items');
             }
+            const unsupportedSelection = (refreshing && !refreshSupported)
+                || (analysis.value === 'changed_items' && !aiSupported);
+            form.querySelectorAll('button[type="submit"]').forEach(button => {
+                button.disabled = unsupportedSelection || button.dataset.preparationBlocked === 'true'
+                    || form.dataset.dailyBusy === 'true';
+                button.setAttribute('aria-disabled', String(button.disabled));
+            });
         }
 
         source.addEventListener('change', () => updateModes(true));

@@ -3,6 +3,11 @@
 Status: APPROVED FOR IMPLEMENTATION at scoped Checkpoint1,2026-12-08T06:30:48.575+08:00,
 for `b66dbdb2638b3fa424ffb2f7da83865aa0215b9d`. This is not feature qualification.
 `tasks.md` remains the only ledger.
+Implementation update,2026-12-08: C1-C5 are technically qualified; see
+[C5 closure receipt](evidence/provider-list-c5-ui-proof.json) and the current
+[reporting guide](../../docs/current-baseline/project-reporting.md#固定列表审批基础).
+The approval-time results below are historical. The five-group budget is spent;
+this is not D, real-state activation, Checkpoint2 or parent closure.
 This narrows the C portion of `provider-lists.md`; A/B remain unchanged and D
 remains separate. The exact proposed tests and append-only manifest patch are
 the approved C oracle, not replacements for the existing SUMMARY oracle.

@@ -2319,3 +2319,6 @@ msgstr "建议负责人"
 
 msgid "Owner unknown"
 msgstr "负责人未知"
+
+msgid "Capture and AI are unavailable for this source. Local configuration and saved reports remain available."
+msgstr "此数据源暂不支持采集和 AI。本地配置与已保存的报告仍可使用。"

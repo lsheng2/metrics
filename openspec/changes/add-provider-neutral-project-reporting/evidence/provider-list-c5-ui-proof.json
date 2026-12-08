@@ -1,0 +1,48 @@
+{
+  "kind": "LISTS-C-5-UI-and-five-group-technical-closure",
+  "verdict": "PASS_SCOPED; parent remains open",
+  "baseline": "ec896e7755084120689d49dbb7b65ae6a98a3fa8",
+  "report": "D:\\AIGC\\lists-c5-ui-20261208-0948\\run-report.json",
+  "report_sha256": "723d9d27611e4d4d3e5440508a4febfaa26565f3c58e232569eeb395a1aa5d5f",
+  "behavior": "Owned-Stage source capabilities reach full, error and reprepare contexts independently of runtime readiness. Unsupported selections stay disabled after load/htmx swap; dynamic refresh/AI and local configuration remain available.",
+  "coupled_fix": "CSRF multipart POST reuses parsed request.POST rather than rereading the consumed stream. The64KiB request bound and JSON actual-length check remain.",
+  "validation": {
+    "unique_cases": 55,
+    "frozen_c_cases": 10,
+    "normal_jobs": 9,
+    "preserved_failed_jobs": 5,
+    "failed_cleanup": "Emergency complete-empty/error-free; never counted as normal or passing.",
+    "bounds": "300-second operation and5-second failed cleanup; original creator-owned Job, sequential synthetic-only execution.",
+    "coordinator_verification": "197 artifact hashes,13 current source hashes,9 reused SUMMARY JUnit hashes, raw55-node union,10 C nodes and every normal/failed cleanup classification verified before documentation edits.",
+    "compute_done": "12/12 from fresh C10 plus dependency-qualified unchanged SUMMARY21, not a new whole-parent oracle.",
+    "backend_reuse": "Backend205 remains bound to provider-list-c5-backend-proof.json; UI files do not change its PM/provider owners or fixtures. No backend rerun and no55+205 cumulative claim.",
+    "gates": "Isolated Django/manifest collection, npm check, i18n/assets/design/interface checks and fetched module1496 files/62baseline/0new passed. Final documentation gates run before commit."
+  },
+  "oracle": {
+    "proposal_sha256": "af87abef2424a6b943dfc6a9cde32cdcb1565bb386904a52f0668e699c0c5873",
+    "support_sha256": "c9821808e249884251d67a19137fb7fa3295ce263e69ebca6f2fa5471a3152e4",
+    "manifest_sha256": "af14fdbdf48321f6ab558b8b89abdadbcfc2d829782966a177712a15780875f6",
+    "delta": "Only the last workspace xfail marker removed against ec896e7, after strict XPASS. Prior recorded C3 SQLite cleanup and C5 constructor-binding exceptions retained; business assertions unchanged."
+  },
+  "independent_review": {
+    "reviewer": "Architect Planner Reviewer cd6be56b-d443-4b3f-9b9f-a1ec42ca0bfc",
+    "verdict": "No blocking C5 UI delta",
+    "scope": "Owned capability propagation, bound JS refusal, dynamic positive, bilingual explanation, CSRF/64KiB fix and exact evidence scope.",
+    "method": "Read-only source/test/report review; no reviewer native rerun."
+  },
+  "visual": {
+    "qa_report": "D:\\AIGC\\lists-c5-ui-20261208-0948\\frontend\\.qa\\browser\\report.json",
+    "qa_sha256": "380483fa054a956c66f27cf5738c6166cd620259967dd5e623649e7521d7bd72",
+    "automated_checks": "20/20: five routes, light/dark,1440x900/390x844; no recorded problems, axe violations or horizontal overflow.",
+    "coordinator_image_review": "Directly viewed10 original Chrome screenshots: each of the five routes in light/dark and desktop/390px combinations; inspected bilingual explanation, bound refusal, local controls, dynamic run and reprepare. No blocking C5 visual delta.",
+    "preview_boundary": "Byte-identical actual Django responses served read-only. Original409/400 are mapped to200 only for visual preview; POST405. HTTP/CSRF and actual JS behavior are independently tested.",
+    "ego": "Independent desktop frozen-workspace snapshot and screenshot viewed. Two390px capture attempts failed with PageUnresponsiveError/main-frame navigation; preserved as tool failures, not20-route ego success. No third retry or product change. Complete visual decision uses the verified Chrome screenshots above.",
+    "ego_image": "D:\\AIGC\\lists-c5-ui-20261208-0948\\parent-visual-01\\ego-desktop.png",
+    "ego_image_sha256": "0248d3be0f32bfe7638206c7550ec5ced041303ee4c0df5982e72f0a5445772b",
+    "preview_receipt": "D:\\AIGC\\lists-c5-ui-20261208-0948\\parent-visual-01\\receipt.json",
+    "preview_receipt_sha256": "0605b07f44f88dda70f7ca1933da0bf48fc812349d391f6d11788315332ef8f7",
+    "cleanup": "StopFile ended parent preview normally at160.003 seconds, exit0/complete-empty/no emergency/no input drift. TaskSpace3 finished with keep:[]; no user pages changed."
+  },
+  "docs_impact": "User/API and UI recipe: current reporting guide and frontend-design-recipes12.1 updated. Approval document receives an implementation-status pointer, not changed acceptance criteria.",
+  "remaining": "Mandatory five-group replan in tasks.md; D, dependencies/grants/bodies, source-closed import, deployment/protection, HSD authority, M13 intended consumers/promotion and live/human gates remain distinct. No push, archive, real migration or activation."
+}

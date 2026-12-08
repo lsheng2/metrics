@@ -12,6 +12,11 @@
     </header>
     {% if run.run_form %}
         <div class="card-content">
+            {% if not source_capture_supported %}
+                <div class="message is-info" role="status"><div class="message-body">
+                    <p>{% trans "Capture and AI are unavailable for this source. Local configuration and saved reports remain available." %}</p>
+                </div></div>
+            {% endif %}
             <form method="post" action="{% url 'ui_web:project_run_submit' detail.project.id stage.id %}" class="dashboard-edit-form">
                 {% csrf_token %}
                 {{ run.run_form.command_id }}
@@ -31,7 +36,7 @@
                         <input class="input" id="{{ run.run_form.timezone.id_for_label }}" name="{{ run.run_form.timezone.html_name }}" value="{{ run.run_form.timezone.value|default:'Asia/Shanghai' }}">
                     </div>
                     <div class="dashboard-action-group">
-                        <button class="button is-primary" type="submit"{% if not run.runtime_ready %} disabled aria-disabled="true"{% endif %}>
+                        <button class="button is-primary" type="submit"{% if not run.runtime_ready or not source_capture_supported %} disabled aria-disabled="true"{% endif %}>
                             <span class="icon is-small"><i class="iconoir-play-solid" aria-hidden="true"></i></span>
                             <span>{% trans "Run stage report" %}</span>
                         </button>

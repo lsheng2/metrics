@@ -137,6 +137,7 @@ class ProjectReportFacade(ProjectReportControlsMixin, ProjectReportMeetingsFacad
             'archive_stage_status': archive_stage_status,
             'can_create_draft': not unavailable and not archive_absent and bool(captures),
             'source_state': self._source_state(unavailable, archive_absent, captures),
+            **self.source_context(stage),
             **self.daily_context(captures, series, continuity_templates),
         }
 

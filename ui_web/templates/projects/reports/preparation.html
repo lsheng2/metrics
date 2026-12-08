@@ -60,13 +60,25 @@
                 <h3 class="card-header-title" id="report-reprepare-title">{% trans "Reprepare draft" %}</h3>
             </header>
             <div class="card-content">
-                <form method="post" action="{% url 'ui_web:report_preparation_reprepare' detail.project.id stage.id daily_result.preparation_id %}" class="dashboard-edit-form" data-report-reprepare-form data-runtime-ready="{{ daily_runtime_ready|yesno:'true,false' }}" data-analysis-ready="{{ daily_analysis_ready|yesno:'true,false' }}">
+                {% if not refresh_supported %}
+                    <div class="message is-info" role="status"><div class="message-body">
+                        <p>{% trans "Capture and AI are unavailable for this source. Local configuration and saved reports remain available." %}</p>
+                    </div></div>
+                {% endif %}
+                <form method="post" action="{% url 'ui_web:report_preparation_reprepare' detail.project.id stage.id daily_result.preparation_id %}" class="dashboard-edit-form" data-report-reprepare-form data-runtime-ready="{{ daily_runtime_ready|yesno:'true,false' }}" data-analysis-ready="{{ daily_analysis_ready|yesno:'true,false' }}" data-refresh-supported="{{ refresh_supported|yesno:'true,false' }}" data-ai-supported="{{ ai_supported|yesno:'true,false' }}">
                     {% csrf_token %}
                     {% for field in daily_reprepare_form.hidden_fields %}{{ field }}{% endfor %}
                     {% include "partials/form_error_summary.html" with form=daily_reprepare_form %}
                     <div class="dashboard-form-grid">
                         <div class="dashboard-form-field"><label class="label" for="{{ daily_reprepare_form.template_choice.id_for_label }}">{% trans "Matrix template revision" %}</label><div class="select is-fullwidth">{{ daily_reprepare_form.template_choice }}</div></div>
-                        <div class="dashboard-form-field"><label class="label" for="{{ daily_reprepare_form.source_mode.id_for_label }}">{% trans "Source mode" %}</label><div class="select is-fullwidth">{{ daily_reprepare_form.source_mode }}</div></div>
+                        <div class="dashboard-form-field">
+                            <label class="label" for="{{ daily_reprepare_form.source_mode.id_for_label }}">{% trans "Source mode" %}</label>
+                            <div class="select is-fullwidth"><select id="{{ daily_reprepare_form.source_mode.id_for_label }}" name="source_mode">
+                                {% for value, label in daily_reprepare_form.fields.source_mode.choices %}
+                                    <option value="{{ value }}"{% if daily_reprepare_form.source_mode.value == value %} selected{% endif %}{% if value == 'refresh' and not refresh_supported %} disabled{% endif %}>{{ label }}</option>
+                                {% endfor %}
+                            </select></div>
+                        </div>
                         <div class="dashboard-form-field">
                             <label class="label" for="{{ daily_reprepare_form.capture_id.id_for_label }}">{% trans "Saved capture" %}</label>
                             <div class="select is-fullwidth"><select id="{{ daily_reprepare_form.capture_id.id_for_label }}" name="capture_id">
@@ -74,9 +86,17 @@
                                 {% for capture in captures %}<option value="{{ capture.capture_id }}"{% if daily_reprepare_form.capture_id.value == capture.capture_id %} selected{% endif %}>{{ capture.label }}</option>{% endfor %}
                             </select></div>
                         </div>
-                        <div class="dashboard-form-field"><label class="label" for="{{ daily_reprepare_form.analysis_mode.id_for_label }}">{% trans "Analysis mode" %}</label><div class="select is-fullwidth">{{ daily_reprepare_form.analysis_mode }}</div></div>
+                        <div class="dashboard-form-field">
+                            <label class="label" for="{{ daily_reprepare_form.analysis_mode.id_for_label }}">{% trans "Analysis mode" %}</label>
+                            <div class="select is-fullwidth"><select id="{{ daily_reprepare_form.analysis_mode.id_for_label }}" name="analysis_mode">
+                                {% for value, label in daily_reprepare_form.fields.analysis_mode.choices %}
+                                    <option value="{{ value }}"{% if daily_reprepare_form.analysis_mode.value == value %} selected{% endif %}{% if value == 'changed_items' and not ai_supported %} disabled{% endif %}>{{ label }}</option>
+                                {% endfor %}
+                            </select></div>
+                        </div>
                         <div class="dashboard-action-group">
-                            <button type="submit" class="button is-warning" data-report-reprepare>
+                            <button type="submit" class="button is-warning" data-report-reprepare data-preparation-blocked="false"
+                                    {% if not refresh_supported and daily_reprepare_form.source_mode.value == 'refresh' or not ai_supported and daily_reprepare_form.analysis_mode.value == 'changed_items' %}disabled aria-disabled="true"{% endif %}>
                                 <span class="icon is-small"><i class="iconoir-refresh-double" aria-hidden="true"></i></span>
                                 <span>{% trans "Reprepare draft" %}</span>
                             </button>

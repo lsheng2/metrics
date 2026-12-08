@@ -12,10 +12,17 @@ from ui_web.report_authoring_responses import report_status
 
 
 def daily_request_data(request):
-    if len(request.body) > 65536:
+    try:
+        content_length = int(request.META.get('CONTENT_LENGTH') or 0)
+    except (TypeError, ValueError):
+        raise report_api.ReportError('REPORT_INVALID') from None
+    if content_length > 65536:
         raise report_api.ReportError('REPORT_LIMIT')
     if request.content_type != 'application/json':
+        # CSRF has already consumed multipart POST; do not reread its stream.
         return request.POST
+    if len(request.body) > 65536:
+        raise report_api.ReportError('REPORT_LIMIT')
     try:
         payload = json.loads(request.body, object_pairs_hook=reject_duplicate_json_keys)
         if not isinstance(payload, dict):
@@ -33,7 +40,8 @@ def daily_request_data(request):
 
 def daily_status(error):
     if error.code in {'REPORT_BASELINE_PENDING', 'REPORT_BASELINE_CONFLICT',
-                      'REPORT_PREPARATION_COMMAND_CONFLICT', 'RUN_BUSY', 'RUN_REVISION_CONFLICT'}:
+                      'REPORT_PREPARATION_COMMAND_CONFLICT', 'REPORT_SOURCE_UNSUPPORTED',
+                      'RUN_BUSY', 'RUN_REVISION_CONFLICT'}:
         return 409
     if error.code in {'RUN_UNAVAILABLE', 'REPORT_AI_UNAVAILABLE',
                       'REPORT_HISTORY_UNAVAILABLE', 'REPORT_CALENDAR_UNAVAILABLE'}:
@@ -56,6 +64,7 @@ def daily_error_message(error):
         'REPORT_MEETING_REVISION_CONFLICT': _('The meeting calendar changed. Refresh it before submitting again.'),
         'RUN_UNAVAILABLE': _('Refresh runtime is unavailable. Saved-capture manual preparation is still available.'),
         'REPORT_AI_UNAVAILABLE': _('AI analysis is unavailable. Manual preparation is still available.'),
+        'REPORT_SOURCE_UNSUPPORTED': _('Capture and AI are unavailable for this source. Local configuration and saved reports remain available.'),
         'REPORT_INVALID': _('Report request is invalid.'),
         'REPORT_NOT_FOUND': _('Report is not available.'),
         'REPORT_LIMIT': _('Report is over the configured limit.'),

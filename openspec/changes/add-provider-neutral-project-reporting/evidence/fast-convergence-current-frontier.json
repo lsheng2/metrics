@@ -46,14 +46,14 @@
     "RA58": "Adds exact two-period readonly/clock negative evidence, not all GET/auth/error paths.",
     "RA68": "Retain separately refreshed cross-process midnight evidence, not replaced by inactivity or SUMMARY.",
     "W6.HTML.R/W6.AUTHOR.R/W6.AUTHOR.REPLAN": "Original week/inactivity evidence gap closed; wider parent acceptance remains bounded.",
-    "W3.LISTS.C": "C1-C4 qualified; C5 backend operation admission qualified in provider-list-c5-backend-proof.json. C5 workspace/UI remains open; current source status is not capture support or D qualification.",
+    "W3.LISTS.C": "C1-C5 technically qualified; backend proof plus provider-list-c5-ui-proof.json cover operation admission, visible capability/error/dynamic behavior and browser rendering. Ten C nodes pass;12/12 manifest uses unchanged SUMMARY evidence. Five-group budget spent; this is not D/capture support, Checkpoint2 or parent qualification.",
     "FC3": "72RA/39parent classification delivered; other unreviewed, missing, deferred and external classifications remain unchanged. Not FC4/product acceptance."
   },
   "separate_open_gates": [
     "RA12 authoritative HSD reference contract is policy-blocked.",
     "RA38/40 Outlook/live qualification and human acceptance.",
     "RA70-72 deferred scheduler work is not waived.",
-    "Parent immutable-list approval/fixed population, dependencies, attachments, HSD, replan, import, deployment/protection contracts.",
+    "Parent fixed-population CLI/capture, dependencies, attachments, HSD, replan, import, deployment/protection contracts; immutable approval/catalog C is now technically qualified.",
     "M13 intended-consumer qualification, promotion and real-state migration authority."
   ],
   "summary_update": "The review preceded SUMMARY21 completion; fast-convergence-summary-manifest.json now records21pass/7of7, not whole-parent closure."
