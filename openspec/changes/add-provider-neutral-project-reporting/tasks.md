@@ -7,26 +7,32 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: C1-C5 technically qualified; backend ec896e7 and UI f8ba135 committed; provider-list-c5-ui-proof.json binds evidence.
-UI55 unique including C10; composed manifest12/12 reuses unchanged SUMMARY21, not whole-parent acceptance.
-Independent UI delta has no blocker; coordinator verified raw evidence and Chrome images; ego mobile capture failed.
-Original week/RA67, four Save consumers, RA68 and inactivity proofs retain their exact prior scopes.
-Next: D-only acceptance/consumer contract for a new Checkpoint1, following the finite replan below; no product execution yet.
-Blockers: FC4/parent retained implementation/contract gaps and external/human gates remain open.
-HSD reference authority is policy-blocked; M13 intended-consumer/promotion/real-state gates remain separate.
-Assumptions: admitted dev12/de8c007 only; no real provider/model/data action, L2 or ordinary-serve rerun.
-Frozen C retains only marker removals plus recorded C3 cleanup/C5 constructor exceptions; SUMMARY unchanged.
-Files: this ledger and current-frontier receipt; C implementation is committed and unchanged.
-Authority: one ledger; C's approval is not D approval or Checkpoint2. No parent promise silently removed.
+Now: external F1-F3 reviewed at33fb6c7/Dashboard and2570cab/AIB; disposition and limits below.
+F1 guard ordering confirmed, but a supported producer of its unsupported historical attempt is not established.
+No Stage mutation, invented history, product fix or new test result; existing scoped C/SUMMARY/UI proof retained.
+F2 accepted:12 exceptions first fail Dec10,another4 Dec11; dates/baseline remain unchanged.
+F3 accepted:SoC confidence-based verified is not independent verification; no SoC qualification claimed.
+Next: existing Jira dynamic-source candidate/integration readiness first; D-only oracle preparation second.
+Prepared candidate:33fb6c7 with admitted dev12/de8c007; PREPARED_NOT_ACCEPTED,not published or activated.
+Blockers: actual integration/publication authority,external/human gates and retained parent contract work.
+D scope/oracle succession needs one real checkpoint; technical preparation does not need repeated generic approval.
+Assumptions: no real provider/model/data action,L2,ordinary-serve rerun or immutable artifact promotion.
+Files: only this tasks.md; external feedback is preserved unmodified and unstaged.
+Authority: Dec18 calendar target withdrawn; no unconditional whole-topic close date and no parent scope deletion.
 
 ## Current Owner Decisions
 
+- External feedback execution,2026-12-08 11:53: owner requests F1 reachability
+  and contract verification before a narrow fix; reasoned rebuttal is allowed.
+  Review F2/F3 and follow the shortest existing-authority path, reusing unaffected
+  evidence and updating only this ledger. No new real-data/model/publication scope.
+  The prior Dec18 target is withdrawn: it had no bounded work estimate.
 - Five-group replan,2026-12-08: C1-C5 budget is exhausted and its technical
   result is committed as f8ba135. The owner's09:49 directive is fulfilled by
   the finite reconciliation below, not another broad suite or an automatic
   D implementation. Reuse unchanged evidence; preserve every retained parent
-  requirement and external authority boundary. The Dec18 whole-topic date
-  below is conditional and low-confidence, not a completion promise.
+  requirement and external authority boundary. Its subsequent Dec18 target is
+  withdrawn by the external-feedback disposition, not silently moved to another day.
 - C5 validation re-plan,2026-12-08: coordinator inspected the original SUMMARY
   receipt before authorizing any further native work. Historical JUnit at
   D:/AIGC/m13-1208/summary-replacement-4e6a766-8bd2/junit.xml records the four
@@ -415,6 +421,99 @@ current-frontier deltas, the consumer matrix and C1-C5 receipts. No new reposito
 audit or native run was required. FC3's historical missing-C finding is superseded;
 its other unreviewed clauses are neither new defects nor passes.
 
+### External F1-F3 Disposition,2026-12-08
+
+Source: review-feedback-2026-12-08-dashboard-aib.md, unchanged. This is the
+coordinator's bounded source/contract review, not another independent signoff.
+No application imports, native tests, credentials or user database inspection.
+
+**F1: conditional control-flow finding accepted; current reachable-product
+classification not established. No speculative fix.**
+
+- summary_analysis.py:recover/advance check source capability before inspecting
+  stored cancellation. Given a valid unsupported-source dispatched attempt, the
+  reported refusal follows. The cancellation-retention contract is not disputed.
+- The missing premise is a supported producer of that record. Before C1,
+  app/domain/validation.py:validate_descriptor admitted only Jira jql or HSD
+  saved_query; both remain in supports_capture_query_kind. Verified against the
+  actual e6a6c66 parent, not inferred from current tests.
+- out/orm_repository.py:add_stage rejects definition changes; _stage verifies
+  stored descriptor/hash. app/domain/service.py:get_project changes source_status
+  only, never the stored query_kind. Archival, missing scope or registry drift
+  therefore cannot turn a dispatched jql/saved_query Stage into frozen_work_items.
+- Current submit, capture and prepare refuse frozen/unknown sources before
+  dispatch. Even before C5, the production JiraScopeResolver.resolve rejected
+  non-jql; ProviderAccessService.open_capture resolves before returning a lease,
+  and ProjectRunWorker.execute requires a complete capture before _analyze.
+  C1-C4 added immutable lists/catalog, not a production fixed-list capture producer.
+- The exposed low-level archive/summary APIs had fewer guards before ec896e7.
+  Therefore this review does NOT prove that arbitrary custom producers, manually
+  written state or future imports can never supply the condition. It establishes
+  no supported application producer in the inspected current/pre-C5 path, and
+  makes no assertion about actual user databases or all historical deployments.
+- A fake provider that newly supports frozen capture, a patched predicate or a
+  rewritten Stage would introduce the disputed premise, not prove current product
+  reachability. None was used. If an authentic supported producer/immutable input
+  is supplied, reopen this exact branch, reproduce without editing its identity,
+  and route cancellation under original contract/key/budget while retaining ordinary
+  unsupported recovery refusal. D/import/capability withdrawal must explicitly
+  carry this recovery case when their contract makes it reachable.
+- Reused control evidence: lists-c5-prepared-20261208-0840/pm-run/junit.xml has
+  six passing attempt-recovery cases, including both cancel-write-repair outcomes,
+  owner/revision/membership, absent lookup/original budget and undispatched refusal.
+  This file/its service inputs are unchanged. These six are not a reproduction
+  of the unsupported-source crossing; no new pass or full-consumer claim is made.
+
+**F2 accepted: integration is an earlier gate, not a runtime defect.**
+
+- .github/module-boundaries.exceptions.json has12 SUMMARY entries expiring
+  2026-12-09 and4 C1/OWN entries expiring2026-12-10.
+  check_module_boundaries.py:143-152 uses today <= expires_on for validity:
+  the first failure dates are Dec10 and Dec11 respectively, not the expiry dates.
+- Current local origin/main is0b4f3b880128bbcaacd68d385850f9898f7d45df;
+  HEAD33fb6c7 is36 commits ahead. No fetch was performed for this read-only
+  disposition, so this is not an assertion about the live remote.
+- Put the explicit integration decision before D product execution. When
+  publication is authorized, fetch/reconcile origin, run the current boundary
+  gate, integrate the approved candidate, then remove only transition exceptions
+  made unnecessary by that actual base. Do not pre-delete them against an old
+  base, extend dates, broaden a baseline or treat old G2's scoped approval as
+  permission to publish the36 later commits. Until authorized, integration stays
+  pending; a passed Dec8 gate cannot be carried across the expiry boundary.
+
+**F3 accepted: existing SoC semantics remain misleading, not fixed here.**
+
+- AIB orchestrator.py passes empty collateral to extraction/verification.
+  verification_agent.py marks ports >=0.9 and parameters >=0.85 as verified
+  using their original extraction citation; its prompt does not create an
+  independent evidence lookup, and token usage is0.
+- The selected Dashboard candidate does not promise SoC independent verification
+  or inherit SoC/AppPackage/profile qualification. The legacy field is only a
+  heuristic result and must not enter trusted fact acceptance.
+- This is an explicit capability exclusion for the narrow candidate, not a fix
+  to the still-existing SoC response or removal of the whole-topic finding.
+  A promised SoC entry needs a separately bounded semantic correction at the
+  producer and its consumers, or actual independent evidence. No RAG platform,
+  API rename, blanket App upgrade or AIB product edit is introduced in this packet.
+
+### Existing Dynamic-Source Candidate
+
+Candidate33fb6c70961b0d3ee8e6aa6dbf2e4dd637eab7dd, product delta through f8ba135;
+admitted ai-base-runtime0.1.1.dev12/source de8c007, wheel SHA256
+c90b1a7d6332ebbb701ae7fe9fd03d574983596d14abbe9f8de3c34c7d3639b9.
+Status PREPARED_NOT_ACCEPTED: selected identity and evidence scope, not a new
+packaged release, installation, live run or human acceptance.
+
+Its narrow user journey is existing Jira dynamic source -> report preparation ->
+editing/Save/reopen -> explicit Finalize -> next-day/week continuity.
+Retain original week/Save/RA68/inactivity evidence and the C5 changed-consumer
+checks under their existing composition limits; no new whole-week execution claim.
+Remaining actual provider/model, Outlook and human checks require named
+environments/targets and their own valid authority. No service starts here.
+D, attachments, historical import, M13 and all-App upgrades are not prerequisites
+for evaluating this narrow candidate; they remain requirements for their own
+promised scope and cannot disappear from whole-topic closure.
+
 ### Remaining Work By Kind
 
 | Kind | Retained scope | Smallest next disposition / exit |
@@ -430,42 +529,80 @@ its other unreviewed clauses are neither new defects nor passes.
 
 ### Execution Order And Stop Conditions
 
-1. Freeze only the next D contract and its producer/consumer acceptance mapping.
-   At the same boundary, select the finite release scope for bodies/import/protection
-   and intended AIB consumers; do not launch implementation for all of them at once.
+1. Dispose F1 by reachability/contract evidence above; fix only if its valid producer
+   is established. Prepare the existing dynamic-source candidate and the near-term
+   F2 integration decision now, without waiting for D or broader new capabilities.
+2. Prepare the D-only contract and its producer/consumer acceptance mapping.
+   Keep bodies/import/protection and intended AIB consumers separate rather than
+   requiring all their decisions before the existing dynamic-source candidate.
    Proposed next budget is three D increments: trusted CLI, fixed-population capture,
    then joined UI/affected-consumer qualification and one delta review. This is a
-   proposal requiring the new checkpoint, not a self-approved extension of C.
-2. Resolve remaining existing-core claims by evidence reuse alongside the relevant
-   implementation increment. A newly demonstrated gap becomes one named item with
-   an owner and exit condition, not another full audit. Stop and replan after the
-   proposed three increments, an exhausted bound or two equivalent failures.
-3. Qualify one immutable intended-consumer candidate only when needed by the chosen
-   release. Keep source validation, wheel validation, consumer integration, promotion
-   and real-state migration distinct. No second runtime/daemon or new frontend.
-4. Freeze the final candidate and run only invalidated/missing required selectors,
-   then one integration delta review and actual live/human gates. Archive only after
-   retained requirements and Checkpoint2 are satisfied; no unchecked requirement
-   is relabelled deferred just to meet a date.
+   proposal requiring one scope/oracle succession checkpoint; drafting and exact
+   safe preparation can continue under current authority without generic reapproval.
+3. Deliver retained authorized-body promises through existing capture/archive
+   boundaries: ungranted zero-read, revocation, redirects/limits and partial data
+   must be explicit before model evidence changes. Stop at missing provider authority;
+   do not turn BODY_NOT_REQUESTED into a completion claim.
+4. Locate the exact historical-import/data-protection gap, then implement only the
+   source-closed bytes/hash/idempotence/offline-read and synthetic restore delta.
+   Reuse the existing archive/migration scaffold; no real data or remote mutation.
+5. Qualify only intended AIB consumers with their immutable candidate identities;
+   keep source/wheel/integration/promotion/migration separate. Freeze the selected
+   user candidate, refresh only invalidated/missing selectors, perform one integration
+   delta review and the authorized external/human gates. Archive only after retained
+   requirements and Checkpoint2; no second runtime/daemon or new frontend.
+
+Resolve exact existing-core evidence gaps inside these packages, not as another
+full audit. Stop and replan after the three D increments, an exhausted bound or
+two equivalent failures. No unchecked requirement is relabelled deferred to meet
+a date; conditional scope exclusions apply only to their named candidate.
 
 Existing300s operation/5s failed cleanup and original creator ownership remain
 unchanged. Plan dates do not extend native deadlines. Passed product tests are not
 repeated for documentation edits; no new review is needed for unchanged backend code.
 
-### Dates, Confidence And Dependencies
+### D Technical Draft: Scope/Oracle Succession, Not Implementation
 
-| Date (2026, local) | Deliverable / condition |
+Reuse provider-lists.md sections10-14 as design input and the approved C API as
+the producer; its older C projection is superseded by provider-list-approval.md.
+No new ledger, manifest entry, frozen-test edit or product file is created here.
+
+| Draft acceptance example | Producer / affected consumers and decisive negative |
 | --- | --- |
-| Dec8 | C5 backend/UI technical commits and this finite replan: completed. No whole-topic closure claim. |
-| Dec9 target | D checkpoint-ready contract and finite remaining-scope/candidate decisions; re-estimate only demonstrated implementation gaps, not all39 rows as missing. No D code before approval. |
-| Dec10 dependency cutoff | Authorized HSD reference and exact live/Outlook/human acceptance environments/windows available; real-state/promotion authority decided separately. Without these, no credible fixed whole-topic close date exists. |
-| Dec10-16 conditional engineering window | Approved D and retained missing contracts, changed-consumer proof and intended AIB qualification. This window is a low-confidence planning allocation, not measured completion time. If the Dec9 contract cannot fit, report a revised scope-based date once; do not hide the overrun in more evidence work. |
-| Dec17-18 conditional closure window | Immutable candidate, final independent integration review, actual authorized external/human acceptance, then truth-sync/archive. Whole-topic target: Dec18 only if prior gates are met. |
+| D1 trusted local CLI inspect/preview/confirm | project_lists command consumes the existing public provider_lists service. Actor comes from trusted host identity, not --actor. Refuse UNC/device/reparse paths and raised limits; never echo secrets/local paths. |
+| D2 exact owned replay | CLI must ask the owned service for replay before workbook/network work. Missing source file, archived project or unavailable configuration cannot turn exact replay into a new approval. Preserve C's immutable Stage/list/audit identity. |
+| D3 fixed population, including500 long IDs | Provider lease consumes owner-bound metadata/population, not caller-supplied descriptor members or live JQL expansion. Proposed fixed_population/missing_members must exactly partition approved identities with observed markers, without fake facts/timestamps or duplicates. |
+| D4 missing/partial current data | Membership still represents every approved identity; missing or unreadable items remain pending, never deleted/closed or stage-complete. Preserve valid per-item snapshots/reuse. Current worker stops before analysis on partial capture: any promised per-item analysis needs an explicit worker consumer change, not just DTO fields. |
+| D5 original binding and budget | Recheck population/hash, profile/endpoint and verified principal on completion; offline numeric approval obtains its first verified binding through existing source resolution. Drift refuses completion, all lookups share the original lease budget, no credential fallback. |
+| D6 capability and recovery succession | Qualify intended frozen capture before replacing C5's phase-specific refusal; keep unknown/unqualified providers refused, owner checks and jql behavior intact. If D/import admits then withdraws a capability with pending attempts, add the F1 original-key cancellation case using a legitimate producer. HSD authority remains blocked, not inferred from Jira. |
 
-The unconditional whole-topic closure date remains unavailable while authority,
-acceptance and unbounded retained contract work are unresolved. Dec18 is a target,
-not a claim that those gates can be completed autonomously. A missed external
-cutoff keeps the topic OPEN/BLOCKED; it never converts missing work into PASS.
+Owned changes are refined before coding: PM CLI/public contracts/archive conversion,
+provider lease/adapter and only directly affected PM worker/UI consumers. No upload
+UI, new runtime, real migration or live provider/model dispatch. Next technical
+preparation is acceptance-owner executable mapping of D1-D6 and an exact C5
+succession diff for the one human checkpoint. This draft is not that frozen oracle
+and does not authorize weakening it. Bodies, source-closed import/data protection
+and selected AIB consumers follow as independent bounded packages, not hidden D scope.
+
+### Timing And External Dependencies
+
+The Dec18 target and the invented Dec9/Dec10 prerequisite calendar in33fb6c7
+are withdrawn. There is no bounded estimate for D/bodies/import/protection from
+which that whole-topic date follows. The dates in the immutable prior frontier
+receipt are historical planning statements, not current execution authority.
+Current real timing facts are the F2 gate failures on Dec10/Dec11.
+Prepare the dynamic-source candidate now; do not delay it to a guessed date.
+Give an engineering window only after the selected scope/oracle and work estimate
+exist. External reference, live/Outlook and human availability remain undated and
+cannot be replaced by synthetic results or another autonomous completion claim.
+
+Review-packet verification: size checked2 paths (including the untouched external
+feedback), whitespace/diff and strict OpenSpec pass. The local-reference boundary
+gate passes over1496 files with62 reported baseline/exception-governed violations;
+this is not a fetched-remote integration qualification or a post-expiry pass.
+Docs impact: none to shipped behavior; only this ledger's assessment/proposed
+sequence changes. Product code, frozen oracle and original receipts remain unchanged.
+No product/browser rerun, new accepted feature, whole-topic closure or archive.
 
 ## Fast Convergence Milestones
 
