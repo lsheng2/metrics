@@ -7,24 +7,30 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: D.I2 integrated local increment verified; D3-D6 all20 nodes qualified.
-Final strict packets73 PASS; parent amended D6+4 deterministic controls5 PASS reused.
-Untouched D1/D2 four-node qualification reused from7e721fa, not counted as fresh tests.
-Next: parent I3 runs updated workspace browser selectors and one independent delta review.
-Blockers: none for this increment; I3/browser/review and retained parent scope remain open.
-Exactly3 approved whole C5 functions retired after D6 qualification; C1-C4/support intact.
-D manifest17 unchanged; D differences only qualified markers and exact approved D6 amendment.
-compute_done exits1 at10/17: C1-C4,D1-D6 available; SUMMARY1-7 NOT_RUN, not regressed.
-Current guide/canonical delta spec synchronized; candidate HTTP HTML retained for parent.
-Sole CLI transition receipt expires2026-12-15;16 old F2 waivers remain retired.
-No push; publication remains bounded at2c276372. No topic closure/archive/live authorization.
-Assumptions: dev12/de8c007, synthetic nonhost, original Job300s/cleanup5s; no live/L2 work.
-Files: provider/PM capture and tests,UI implementation expectations,current guide/spec,
-approved D6 contract and this ledger; unrelated AIB feedback untouched/unstaged.
-Authority: Dec18 calendar target withdrawn; no unconditional whole-topic close date and no parent scope deletion.
+Now: all three D increments are locally technically accepted at product candidate73047e0.
+I3: browser3 PASS, QA20/20, ego20 views inspected; independent delta review no blocker.
+Original D24-node dependency-bound evidence retained; no new whole-topic pass count.
+Next: execute Post-D Budget Replan below; no automatic fourth implementation increment.
+Blockers: next body/grant business contract and oracle checkpoint; distinct release/live/human gates.
+Only three approved whole C5 functions retired; C1-C4/SUMMARY/support unchanged.
+Manifest17 unchanged; compute_done10/17 in D packets is not closure or SUMMARY regression.
+Source-bound SUMMARY refresh is reserved for the final selected candidate, not docs edits.
+CLI composition receipt expires2026-12-15; remove only after authorized origin integration.
+Published origin remains2c276372; D stays local. No archive, real-call or activation claim.
+Assumptions: admitted dev12/de8c007, synthetic nonhost, original Job300s/cleanup5s.
+Files: only this ledger in I3; no product, oracle, runner, style or architecture changes.
+All owned preview/test Jobs exited normally and emptied; ego TaskSpace5 finished.
+Untracked user review feedback preserved; AIB2570cab remains clean and unchanged.
+Authority: no unconditional closure date, automatic human acceptance or parent scope removal.
 
 ## Current Owner Decisions
 
+- D third-increment disposition,2026-12-08: parent accepts scoped local technical
+  completion after current-candidate browser/visual proof and independent reviewer
+  d80aec6c found no blocker. This consumes the three-increment D budget; the finite
+  Post-D Budget Replan below replaces automatic continuation. No additional
+  implementation, frozen business-oracle succession, publication, real-call,
+  migration or human acceptance is inferred from this review.
 - Resume approved2026-12-08T16:44:38.878+08:00: complete same D.I2 as one green
   integrated local commit, reuse parent D6 evidence, retire only approved C5
   functions after replacement qualification, update affected current docs/tests.
@@ -600,7 +606,7 @@ promised scope and cannot disappear from whole-topic closure.
 
 | Kind | Retained scope | Smallest next disposition / exit |
 | --- | --- | --- |
-| Implement a defined missing workflow | W3.LISTS.D: trusted list CLI and fixed-population capture | Approved D.I1/I2 implemented and synthetically qualified; approved C5 succession applied. Remaining I3 browser and one delta review, not a new proposal/checkpoint. |
+| Locally implemented and technically accepted | W3.LISTS.D: trusted list CLI and fixed-population capture | D.I1-I3 completed at product candidate73047e0, including current browser/visual proof and independent delta review. Publication and parent human acceptance remain separate; do not schedule another D implementation or broad suite. |
 | Contract plus implementation, not evidence-only | W3.DEPENDENCIES/ATTACHMENTS: grants and authorized linked-item/attachment bodies | Reuse existing capture/archive ports; define denied/revoked/partial coverage and limits before bodies can enter evidence. Current BODY_NOT_REQUESTED is honest exclusion, not completion. |
 | Contract plus implementation/proof unresolved | W3.REPLAN/W4.IMPORT; W7.DEPLOY/PROTECTION | Isolate source-closed import/original bytes, install/identity/rollback, backup/retention. Demonstrate the exact missing clause before coding; synthetic proof is allowed only under its approved packet. Real migration/remotes/activation remain separate. |
 | Existing core; exact evidence gaps or unreviewed wider clauses | W3.N1/R; W4.N1/INDEX/DELTA/EVIDENCE/R; W5.INPUT/APP/MIGRATE/CLIENT/ACCEPT/R; W6 rendering/publication; W7 manual run | Reuse the current bound proof and inspect only named unmatched assertions. Run a selector only for a demonstrably missing/invalidated claim. No automatic full205, full-week or full-family rerun; an unreviewed clause is not assumed implemented or absent. |
@@ -643,88 +649,17 @@ Existing300s operation/5s failed cleanup and original creator ownership remain
 unchanged. Plan dates do not extend native deadlines. Passed product tests are not
 repeated for documentation edits; no new review is needed for unchanged backend code.
 
-### D Technical Draft: Scope/Oracle Succession, Not Implementation
+### D Proposal Provenance
 
-Reuse provider-lists.md sections10-14 as design input and the approved C API as
-the producer; its older C projection is superseded by provider-list-approval.md.
-No new ledger, manifest entry, frozen-test edit or product file is created here.
-
-| Draft acceptance example | Producer / affected consumers and decisive negative |
-| --- | --- |
-| D1 trusted local CLI inspect/preview/confirm | project_lists command consumes the existing public provider_lists service. Actor comes from trusted host identity, not --actor. Refuse UNC/device/reparse paths and raised limits; never echo secrets/local paths. |
-| D2 exact owned replay | CLI must ask the owned service for replay before workbook/network work. Missing source file, archived project or unavailable configuration cannot turn exact replay into a new approval. Preserve C's immutable Stage/list/audit identity. |
-| D3 fixed population, including500 long IDs | Provider lease consumes owner-bound metadata/population, not caller-supplied descriptor members or live JQL expansion. Proposed fixed_population/missing_members must exactly partition approved identities with observed markers, without fake facts/timestamps or duplicates. |
-| D4 missing/partial current data | Membership still represents every approved identity; missing or unreadable items remain pending, never deleted/closed or stage-complete. Preserve valid per-item snapshots/reuse. Current worker stops before analysis on partial capture: any promised per-item analysis needs an explicit worker consumer change, not just DTO fields. |
-| D5 original binding and budget | Recheck population/hash, profile/endpoint and verified principal on completion; offline numeric approval obtains its first verified binding through existing source resolution. Drift refuses completion, all lookups share the original lease budget, no credential fallback. |
-| D6 capability and recovery succession | Qualify intended frozen capture before replacing C5's phase-specific refusal; keep unknown/unqualified providers refused, owner checks and jql behavior intact. If D/import admits then withdraws a capability with pending attempts, add the F1 original-key cancellation case using a legitimate producer. HSD authority remains blocked, not inferred from Jira. |
-
-Owned changes are refined before coding: PM CLI/public contracts/archive conversion,
-provider lease/adapter and only directly affected PM worker/UI consumers. No upload
-UI, new runtime, real migration or live provider/model dispatch. Next technical
-preparation is acceptance-owner executable mapping of D1-D6 and an exact C5
-succession diff for the one human checkpoint. This draft is not that frozen oracle
-and does not authorize weakening it. Bodies, source-closed import/data protection
-and selected AIB consumers follow as independent bounded packages, not hidden D scope.
-
-### D Executable Proposal Handoff,2026-12-08
-
-Proposal-time evidence at d7dc419 (approval status superseded by15:13 above):
-provider-list-capture-approval.md, its manifest patch, six appended D scenarios,
-test_provider_list_capture_proposal.py, provider_list_capture_proposal_support.py
-and provider_sync/tests/test_frozen_capture_proposal.py.
-Validation Engineer authored the oracle; parent reviewed its interfaces and
-actual baseline failures. No D product implementation or approval had occurred.
-
-The proposed succession replaces LISTS-C-5 with LISTS-D-6 and appends D1-D5,
-yielding17 active features after approval; the then12-entry manifest was
-byte-identical (SHA256 af14fdbdf48321f6ab558b8b89abdadbcfc2d829782966a177712a15780875f6).
-Seven SUMMARY and C1-C4 entries/bodies remain unchanged. The same checkpoint
-must authorize later retirement of the three whole phase-specific C5 test
-functions when the replacement oracle qualifies; no present skips/deletions or
-partial assertion edits. Historical C5 bytes/proof remain at88a849e.
-
-Two concrete design boundaries are part of that approval: partial capture still
-stops the worker; only verified unchanged-item reuse may bypass the summary
-whole-capture-complete guard, never new partial-source analysis. Kind-derived
-workspace facts remain necessary capability, not provider permission. Parent
-rejected the first D6 draft's attempt to reuse C's False-frozen-kind HTTP helper
-for HSD; the corrected D6 qualifies frozen-Jira/local/owner/CSRF/JQL behavior,
-while HSD and missing adapters are refused at the real provider admission owner.
-No provider-wide display gate or F1 compatibility branch is introduced.
-
-Parent native evidence root: D:/AIGC/lists-d-proposal-20261208-1420.
-- cli-first failed before collection: missing pytest asyncio fixture-loop scope,
-  exit3,2.491s; original-Job emergency cleanup proved complete-empty. Preserved,
-  not a test result. Set the existing function-scope command option; no code repair.
-- cli-first-env1: one expected XFAIL,6.008s normal-empty; no feature pass.
-- oracle-baseline:24 expected XFAIL,12.878s normal-empty. --xfail-tb confirmed
-  four missing-command failures and20 current capability-guard failures, including
-  the two exact error-code assertions; no fixture/constructor failure was hidden.
-- d6-kind-facts: only the revised D6 node rerun, expected capability refusal,
-  7.217s normal-empty. Other23 nodes/support unchanged by acceptance-owner hash
-  comparison; parent inspected the changed HTTP body and verified handback hashes.
-  Current proposal mapping is exactly23 retained +1 revised =24, not26 or a pass
-  count. The superseded D6 baseline and duplicate first node are not added.
-
-oracle-baseline JUnit SHA256:
-94a3b998d6eebe144176a7f9353df6d5234c0f04454a3af8ba2b7eed4ca3ec9b.
-d6-kind-facts JUnit SHA256:
-1f8a7d12625c1dc2bbb263875eb3d849d97bdfbba0529e6411c974939b65c0e0.
-Corresponding job hashes:
-8030fd11aae29febac19d82c831e431d2fd74b118a8645a94f453cf953459bde,
-c788e434d3a1c86b02bca45a4c12d3ec82482052bb815328cc1ca5f6c07fae9c.
-All successful jobs used unchanged selected CPython3.13.7/dev12, no-dotenv
-repository runner, synthetic nonhost state, explicit nodes, original300s/5s
-Job bounds and no frame timer. No test input was edited while a job ran.
-The approved C/SUMMARY manifests/tests/support and product files remain unchanged;
-old205/55/week/ordinary-serve suites were not rerun. Current docs need no behavior
-update until D implementation; the proposal names the later CLI/API/user-doc scope.
-
-Human checkpoint input is six groups: trusted CLI, exact replay, fixed population,
-partial/reuse semantics, binding/budget and C5 capability succession;24 exact node
-IDs are in the patch. Three-increment budget and all non-goals remain as specified.
-Checkpoint1 was pending at proposal handoff and is now recorded above.
-Publication and external/human acceptance remain distinct.
+The completed proposal-only draft/handoff is retained verbatim in this file at
+73047e0; its executable oracle originated at d7dc419. Current authority is
+provider-list-capture-approval.md and the15:13/16:36 checkpoints above, not that
+superseded draft. No additional history file or second ledger is introduced.
+Raw proposal packets remain `D:/AIGC/lists-d-proposal-20261208-1420`:
+cli-first exit3 before collection; cli-first-env1 one XFAIL; oracle-baseline24
+XFAIL; d6-kind-facts one revised XFAIL. These are historical failures/expected
+failures, never feature passes. Their commands, hashes and cleanup records remain
+in the original artifacts and Git record; no evidence was overwritten or rerun.
 
 ### Approved D Execution Increments
 
@@ -864,7 +799,7 @@ One production writer; no parallel native jobs or input edits during a run.
   make no new archive/model effects. Strict dispatch/accept source checks unchanged.
   All normal Jobs complete-empty; d3-volume-d5-red and both authority RED Jobs
   retain exit1/emergency complete-empty within original5s. All operations300s.
-- [ ] D.I3: parent-owned updated UI/browser qualification and one delta review.
+- [x] D.I3: parent-owned updated UI/browser qualification and one delta review.
   D6 original cancellation/local configuration/HTTP kind facts/provider refusals
   and JQL consumers already qualified in D.I2; approved C5 retirement is applied.
   Run ui_web/tests/test_provider_list_workspace_browser.py, retain real rendered
@@ -872,11 +807,72 @@ One production writer; no parallel native jobs or input edits during a run.
   C/SUMMARY/whole-topic suites; preserve C1-C4/SUMMARY bodies and original budgets.
   Replan after this third increment, retaining body/import/protection/App/live
   requirements rather than declaring parent completion.
+  Parent receipt,2026-12-08, product candidate73047e0:
+  `D:/AIGC/lists-d-ui-20261208/browser-controls`: all3 exact browser selectors
+  PASS35.68s pytest/39.048s Job, no skips/errors; actual report_daily.js load/swap,
+  supported frozen bound error and unchanged dynamic/reprepare/manual controls.
+  Parent authenticated all four final D.I2 JUnits (44/5/2/22) and normal Job
+  outcomes without rerunning them; D6 exact approved definition hash matched,
+  other D oracle ASTs changed only by xfail deletion, manifest/support unchanged.
+  `npm-check`: token/vendor/Milkdown/stylelint PASS;152 contrast pairs,0 failures.
+  `browser-qa` and `frontend/.qa/browser/report.json`:20/20 current-candidate
+  checks over5 routes,light/dark,1440x900/390x844; no reported overflow,console,
+  same-origin request or serious/critical accessibility failure.
+  `preview-data/manifest.json` binds original real Django response bytes/status:
+  frozen/en/zh and dynamic200; bound-error/reprepare400. Read-only visual preview
+  serves snapshots200 and rejects POST405; it is not end-to-end submission proof.
+  ego-lite2.2.1 TaskSpace5 captured all20 route/theme/width combinations without
+  screenshot retry; parent inspected every image plus full-page Chrome evidence.
+  Forms/error messages remain readable, controls stack at390 and current choices
+  remain visible; no candidate-specific visual blocker or styling change.
+  Browser-extension overlay in ego is not app UI or product acceptance evidence.
+  Own space finished with keep[], preview StopFile exit0 in80.502s, normal-empty.
+  All I3 owned Jobs use300s/cleanup5s, normal complete-empty, stable bound inputs.
+  Independent Architect Planner Reviewer d80aec6c reviewed d7dc419..73047e0:
+  no reachable scoped blocker, no concrete invalidation of carried evidence.
+  Its own `independent-review` packet:24 PASS,5.041s JUnit/8.114s Job,
+  root exit0,normal complete-empty,no emergency cleanup; parent verified raw files.
+  Review is independent-agent, not cross-vendor, and not whole-topic acceptance.
+  Pre-review size29 PASS over d7dc419 delta; whitespace and git diff --check PASS;
+  fetched boundary-pre-review.json1506 files/62 baseline/0 problems. An initial
+  unsupported whitespace --base argument was corrected, not a product failure.
+  Current human behavior docs remain correct from D.I2; I3 docs impact:none,
+  evidence/status only. No product tests rerun for this ledger update.
 
 Current-doc updates accompany each implemented behavior, not proposal-only
 status. D implementation stays local until separately authorized for publication.
 No product test is rerun merely for this checkpoint/manifest/status change;
 the24 proposal failures and unchanged prior proof keep their recorded scopes.
+
+### Post-D Budget Replan: Bounded Remaining Path
+
+The three approved D increments are spent and locally technically accepted.
+This section is the required replan, not an additional D milestone or permission
+to redefine a frozen business oracle. It supersedes the proposal-time D ordering
+above. The retained requirements stay open; historical checkboxes are not reasons
+to reimplement working code.
+
+| Order / kind | Exact next boundary | Exit and limit |
+| --- | --- | --- |
+| 1 / contract then implementation | W3.DEPENDENCIES/ATTACHMENTS: explicit owner/source grants, revocation, denied/partial coverage and one bounded read budget. Current jira_capture._metadata_coverage reports BODY_NOT_REQUESTED; D did not add body access. | One executable acceptance proposal for the existing capture/archive seam before product work. Cover ungranted zero-read, exact authorized item/body, revoked grant, foreign/redirected source, budget/partial preservation and no unauthorized model evidence. A new business contract/oracle needs its own approval; no credential or live call during preparation. |
+| 2 / prove gap before changing code | W3.REPLAN/W4.IMPORT and W7.DEPLOY/PROTECTION: source-closed original bytes/hash/idempotence/offline reads and synthetic restore, install identity/rollback. | Map only the exact unmatched clauses to current APIs/tests. Implement a demonstrated gap under a bounded approved packet, not a second archive or broad historical migration. Real data, backups/remotes and activation remain separately gated. |
+| 3 / immutable consumer qualification | Intended AIB Sample/RCA, SoC, Dashboard Query and M13; Dashboard candidate stays dev12/de8c007. | Select and record each consumed artifact/engine before its focused check. Keep source/wheel/install/promotion separate. SoC verified semantics remain unresolved; profile presence or another consumer's PASS cannot qualify it. No blanket all-App upgrade or dev12 overwrite. |
+| 4 / evidence-only where still valid | Remaining W3-W7 existing-core assertions and SUMMARY1-7. | Reuse bound week/Save/RA68/ordinary-serve and existing consumer receipts at their actual layers. Refresh only a missing or invalidated assertion; final complete manifest is run once on the selected immutable candidate. No full205 rerun for this plan or fake-as-live substitution. |
+| 5 / external and human | HSD reference/RA12, actual provider/model/Outlook, named installation and Checkpoint2. | Existing private-reference denial remains a blocker, not a reason to try another access route. Require the permitted reference/environment and actual owner outcome. Automation cannot manufacture human acceptance or an unconditional closure date. |
+
+Each next implementation packet must name its acceptance IDs, owner, direct
+consumers, original execution bounds and stop condition before starting. Finish
+or return the packet after one implementation/verification/review increment;
+replan rather than appending unrelated verification work. Native L2 remains
+NOT_RUN unless needed by a selected consumer and explicitly isolated. Optional
+chat/scheduler and ownership redesign retain their recorded disposition; no
+silent scope deletion to claim overall closure.
+
+Publication is an independent integration action: D is local after this receipt.
+The one CLI composition transition receipt must be removed after actual authorized
+origin integration, before its first failing gate on2026-12-16. Do not extend the
+expiry or publish merely to clear it. Previously retired F2 exceptions stay retired.
+No product or environment change in this replan; current human docs need no update.
 
 ### Timing And External Dependencies
 
@@ -1156,7 +1152,7 @@ unchecked summary. Historical source/runtime evidence is not blanket current acc
 - [ ] W3.N1 - Provider-neutral capture with honest provider coverage.
 - [ ] W3.LISTS - Safe spreadsheet/frozen-list selection and ID resolution.
 - [x] W3.LISTS.C - Immutable approval/replay/storage and bound catalog integration; C1-C5 technical proof above, not parent human acceptance.
-- [ ] W3.LISTS.D - Trusted CLI and fixed-population capture workflow.
+- [x] W3.LISTS.D - Trusted CLI and fixed-population capture workflow; D.I1-I3 scoped local technical acceptance, not publication or parent human acceptance.
 - [ ] W3.DEPENDENCIES - External-dependency grants and source chains.
 - [ ] W3.ATTACHMENTS - Authorized attachment body capture.
 - [ ] W3.HSD - HSD-specific identity/query/coverage qualification.
