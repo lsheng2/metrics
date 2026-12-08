@@ -155,7 +155,6 @@ def test_cli_exact_replay_precedes_file_profile_and_online_admission(tmp_path, m
     assert s.inventory() == before and s.transport.requests == []
 
 
-@pytest.mark.xfail(strict=False, reason='LISTS-D-4 frozen capture currently refused')
 @pytest.mark.parametrize('pending', ['missing', 'denied', 'detail-budget'])
 def test_partial_capture_retains_full_membership_and_valid_item_snapshot(tmp_path, monkeypatch, pending):
     s = CaptureScenario(tmp_path, monkeypatch)
@@ -179,7 +178,6 @@ def test_partial_capture_retains_full_membership_and_valid_item_snapshot(tmp_pat
     assert_closed(s)
 
 
-@pytest.mark.xfail(strict=False, reason='LISTS-D-4 frozen capture and partial item reuse not implemented')
 def test_partial_worker_stops_before_analysis_but_valid_accepted_item_reuses(tmp_path, monkeypatch):
     from project_management.app.api.project_runs import ProjectRunWorker, RunRequest
     from project_management.app.api.reports import TemplateSelection
@@ -225,7 +223,6 @@ def test_partial_worker_stops_before_analysis_but_valid_accepted_item_reuses(tmp
     assert files(s.archive_root) == before and port.calls == before_calls
 
 
-@pytest.mark.xfail(strict=False, reason='LISTS-D-5 frozen capture currently refused')
 def test_offline_approval_binds_first_verified_source_and_rejects_next_principal(tmp_path, monkeypatch):
     s = CaptureScenario(tmp_path, monkeypatch)
     stage = s.approve()
@@ -248,9 +245,10 @@ def test_offline_approval_binds_first_verified_source_and_rejects_next_principal
     assert_closed(s)
 
 
-@pytest.mark.xfail(strict=False, reason='LISTS-D-6 frozen capture currently refused')
 def test_qualified_capture_preserves_local_series_and_original_attempt_cancellation(tmp_path, monkeypatch):
     from project_management.app.api import supports_capture_query_kind
+    from project_management.app.domain.task_run_codec import snapshot_from_record
+    from project_management.app.domain.task_run_observations import execution_is_settled
 
     s = CaptureScenario(tmp_path, monkeypatch)
     stage = s.approve()
@@ -276,23 +274,73 @@ def test_qualified_capture_preserves_local_series_and_original_attempt_cancellat
     step = analysis.advance(*args, prepared.attempt.attempt_id, principal=s.principal_value())
     assert step.state == 'running'
     original = report.archive.read_analysis_attempt(*args, prepared.attempt.attempt_id)
+    prior_observations = report.archive.read_analysis_observations(*args, original.attempt_id)
+    original_snapshot = snapshot_from_record(prior_observations[-1]['snapshot'])
+    assert original_snapshot.status == 'running'
+    original_call_start = len(port.calls)
     canceled = analysis.cancel(*args, original.attempt_id, principal=original.principal,
                                timeout_seconds=2, observation_budget=lambda: 1.0)
-    assert canceled.state == 'canceled'
-    retained = report.archive.read_analysis_attempt(*args, original.attempt_id)
-    assert retained.request == original.request and retained.principal == original.principal
-    assert retained.profile_definition_hash == original.profile_definition_hash
-    assert sum(method == 'start' for method, *_ in port.calls) == 1
-    for method, principal, request, _, timeout in port.calls:
-        assert principal == original.principal
-        if request is not None:
-            assert request == original.request
+    original_call_slice = tuple(port.calls[original_call_start:])
+    assert canceled.run_id == original_snapshot.run_id
+
+    def assert_original_authority():
+        retained = report.archive.read_analysis_attempt(*args, original.attempt_id)
+        assert retained.attempt_id == original.attempt_id
+        assert retained.request == original.request and retained.principal == original.principal
+        assert retained.profile_definition_hash == original.profile_definition_hash
+        assert retained.output_schema_hash == original.output_schema_hash
+        assert retained.request.client_run_key == original.request.client_run_key
+        assert retained.request.deadline_at == original.request.deadline_at
+        assert retained.cancel_requested is True
+        assert sum(method == 'start' for method, *_ in port.calls) == 1
+        for method, principal, request, run_id, _ in port.calls:
+            assert principal == original.principal
+            if request is not None:
+                assert request == original.request
+            if method in {'cancel', 'get'}:
+                assert run_id == original_snapshot.run_id
+
+    def assert_cancellation_observation(result, previous):
+        assert_original_authority()
+        assert result.attempt_id == original.attempt_id
+        assert result.state in {'canceled', 'cancel_requested'}
+        observations = report.archive.read_analysis_observations(*args, original.attempt_id)
+        assert observations[:len(previous)] == previous
+        latest = observations[-1]
+        observed = snapshot_from_record(latest['snapshot'])
+        report.summary_contract.validate_snapshot(original.request, observed)
+        assert observed.run_id == original_snapshot.run_id
+        if result.state == 'canceled':
+            assert result.error_code is None
+            assert observed.status == 'canceled' and execution_is_settled(observed)
+        else:
+            assert result.error_code == 'runtime_call_timeout'
+            assert latest['state'] == 'cancel_requested'
+            assert latest['code'] == 'runtime_call_timeout' and latest['retry'] == 'observe'
+            assert latest['run_id'] == original_snapshot.run_id
+            assert not execution_is_settled(observed)
+        return observations
+
+    after_cancel = assert_cancellation_observation(canceled, prior_observations)
+    for method, _, _, _, timeout in original_call_slice:
         if method in {'cancel', 'get'}:
             assert 0 < timeout <= 1.0
+    # A separate existing recovery observation, not replenishment of the expired
+    # 2s call or its 1s cap. recover reloads the original persisted task contract;
+    # advance uses its normal 30s observation window and <=10s cancellation cap.
+    recovery_call_start = len(port.calls)
+    recovered = analysis.recover(*args, original.attempt_id, principal=original.principal)
+    assert_cancellation_observation(recovered, after_cancel)
+    for method, _, _, _, timeout in port.calls[recovery_call_start:]:
+        assert method in {'cancel', 'get'}
+        assert 0 < timeout <= 10.0
+    assert tuple(port.calls[original_call_start:recovery_call_start]) == original_call_slice
+    # Pending remains pending: no assertion of eventual settlement in a wall-time
+    # bound. Deterministic same-deadline/ack-vs-observed-state oracles live in
+    # test_summary_analysis.py; this node retains the real durable recovery chain.
     # No kind mutation/withdrawal: this is ordinary cancellation of a legitimate D producer.
 
 
-@pytest.mark.xfail(strict=False, reason='LISTS-D-6 frozen capture currently refused')
 def test_qualified_frozen_workspace_preserves_local_authority_and_jql_controls(tmp_path, monkeypatch):
     from types import SimpleNamespace
     from django.test import Client, override_settings

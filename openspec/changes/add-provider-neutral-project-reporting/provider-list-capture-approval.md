@@ -8,6 +8,31 @@ reopens the withdrawn current F1 blocker. It requests **one explicit human
 scope/oracle succession checkpoint**, covering this contract, patch, scenarios
 and exact test/support bytes. Approval cannot be inferred from XFAIL or review.
 
+## Approved D6 Cancellation Oracle Correction
+
+Human approval2026-12-08T16:36:11.630+08:00 ("批准") authorizes only the
+same-node amendment to
+`test_qualified_capture_preserves_local_series_and_original_attempt_cancellation`.
+It preserves the original2s timeout,1s callback cap and every original
+request/principal/profile/key/budget check, including when cancellation is pending.
+Terminal success requires a validated, settled canceled snapshot. Pending requires
+exact runtime_call_timeout, persisted cancel intent and matching durable timeout
+observation/run identity; it is never counted as terminal cancellation.
+One same-attempt `recover()` uses its separate existing observation budget
+(advance's normal30s window, cancellation cap at most10s), not a renewed original
+call or task deadline. Both outcomes retain original authority and history;
+no second start or wall-clock settlement guarantee is added. Existing deterministic
+same-deadline and acknowledgement-versus-observed-snapshot cancellation tests in
+`test_summary_analysis.py` remain complementary, not replaced or rerun here.
+The d6-first failure and acceptance-owner disposition remain historical failures.
+At amendment authoring only the existing D6 body changed and its XFAIL remained.
+Subsequent parent qualification and implementation-time marker removal/approved
+C5 succession are recorded solely in `tasks.md`, not inferred from this approval.
+Definition SHA256 (UTF-8, LF, from `def` through final comment, one final newline):
+`0a8030f1bdcf094e36ee1a4d289cb5ffe25a77e5b0291800a42977d64baab49b`.
+This technical oracle approval is not D qualification, C5 retirement, publication,
+live/model/data/migration authority or human final acceptance.
+
 ## Outcome, Non-goals And Budget
 
 An existing owner uses trusted local `project_lists` inspect/preview/confirm-stage,

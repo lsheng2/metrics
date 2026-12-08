@@ -8,6 +8,7 @@ from provider_sync.app.api.access_contracts import AccessError, AccessStatus, Fr
 from provider_sync.out.capture_reader import BoundCaptureReader
 from provider_sync.services.capture_lease import ProviderCaptureLease
 from provider_sync.services.capture_session import CaptureSession, fingerprint
+from provider_sync.services.frozen_capture import FrozenCaptureScope
 from provider_sync.app.spi.capture import ArchivePageSink
 
 
@@ -57,10 +58,16 @@ class ProviderAccessService:
         adapter = self.adapter_registry.get(stage.descriptor.provider_id)
         if adapter is None:
             raise AccessError('PART_CONTRACT_UNQUALIFIED')
+        fixed = None
+        if stage.descriptor.query_kind == 'frozen_work_items':
+            fixed = FrozenCaptureScope(
+                context, stage, self.connection_resolver, self.project_api.catalog.registry_loader,
+            )
         known = self.archive.read_source_resolution(context.actor, context.project_id, context.stage_id) if self.archive else None
         info = self.connection_resolver.describe_profile(stage.descriptor.profile_id,
                                                         expected_provider_id=stage.descriptor.provider_id)
-        if not source_endpoint_matches(info, stage.descriptor.endpoint):
+        if (not source_endpoint_matches(info, stage.descriptor.endpoint)
+                or (fixed is not None and info.endpoint != fixed.endpoint)):
             raise AccessError('PROVIDER_ENDPOINT_INVALID')
         connection = self.connection_resolver.resolve_profile(stage.descriptor.profile_id,
                                                              expected_provider_id=stage.descriptor.provider_id)
@@ -68,14 +75,15 @@ class ProviderAccessService:
             raise AccessError('PROVIDER_ENDPOINT_INVALID')
         reader = connection.open_capture_reader(self.reader_factory)
         session = CaptureSession(context, reader, timeout_seconds=info.endpoint.timeout_seconds,
-                                 authorize=lambda: self._authorize_capture(context, cancel_requested),
+                                 authorize=lambda: self._authorize_capture(context, cancel_requested, stage, fixed),
                                  clock=self.clock)
         try:
             principal = adapter.verify(connection, session)
-            resolution = adapter.resolve(stage.descriptor, principal, session)
+            resolution = fixed.resolve(principal) if fixed else adapter.resolve(stage.descriptor, principal, session)
             if known is not None and known != resolution:
                 raise ProjectError('SOURCE_CHANGED')
-            return ProviderCaptureLease(context, stage, connection, adapter, session, principal, resolution)
+            return ProviderCaptureLease(context, stage, connection, adapter, session, principal, resolution,
+                                        fixed=fixed)
         except BaseException:
             session.close()
             raise
@@ -121,9 +129,14 @@ class ProviderAccessService:
             raise ProjectError('SOURCE_UNAVAILABLE' if stage.source_status == 'unavailable' else 'SOURCE_CHANGED')
         return project, stage
 
-    def _authorize_capture(self, context, cancel_requested):
+    def _authorize_capture(self, context, cancel_requested, stage, fixed):
         self._cancel_if_requested(cancel_requested)
-        return self._writable_stage(context)
+        current = self._writable_stage(context)
+        if fixed is not None:
+            if current[1].definition_hash != stage.definition_hash:
+                raise ProjectError('SOURCE_CHANGED')
+            fixed.check_profile()
+        return current
 
     def _cancel_if_requested(self, cancel_requested):
         if cancel_requested is not None and cancel_requested():

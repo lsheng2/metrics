@@ -41,7 +41,9 @@ class SummaryJournal(SummaryAdoptions, SummaryJournalReads):
             definition_sha256=contract.definition_hash, output_schema_sha256=contract.output_schema_hash,
         )
         with self._analysis_repository(actor, project_id, stage_id) as repository:
-            chain, snapshots = self._analysis_source(repository, source_key)
+            chain, snapshots, source_complete = self._analysis_source_state(
+                repository, source_key, allow_partial_reuse=True,
+            )
             material = verified_accepted_material(self, repository, source_key, contract, chain, snapshots)
             accepted = material[-1].summary if material else None
             if accepted is not None:
@@ -50,6 +52,8 @@ class SummaryJournal(SummaryAdoptions, SummaryJournalReads):
                     start = next(index for index, row in enumerate(chain) if row.capture_id == accepted.target_capture_id)
                     if all(complete_source(snapshot) for snapshot in snapshots[start:]):
                         return AnalysisPreparation('no_work', accepted=accepted)
+            if not source_complete:
+                raise AnalysisError('ANALYSIS_SOURCE_INCOMPLETE')
             baseline = self._trusted_analysis_baseline(repository, source_key, material)
             prepared = build_analysis_input(project_id, repository.stage, source_key, chain, snapshots,
                                             contract.profile_ref, baseline,

@@ -6,7 +6,7 @@ from project_management.tests.provider_list_approval_proposal_support import Sce
 
 
 @pytest.mark.parametrize('kind,expected', [
-    ('jql', True), ('saved_query', True), ('frozen_work_items', False), ('unknown', False), (None, False),
+    ('jql', True), ('saved_query', True), ('frozen_work_items', True), ('unknown', False), (None, False),
 ])
 def test_capture_predicate_is_allowlist_not_metadata_status(kind, expected):
     assert supports_capture_query_kind(kind) is expected

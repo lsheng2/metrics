@@ -60,31 +60,31 @@ def rendered_page(root, html):
             context.close()
 
 
-def assert_unsupported(form):
+def assert_supported(form):
     assert form.locator('[name="source_mode"]').input_value() == 'refresh'
     assert form.locator('[name="analysis_mode"]').input_value() == 'changed_items'
-    assert form.locator('option[value="refresh"]').is_disabled()
-    assert form.locator('option[value="changed_items"]').is_disabled()
-    assert form.locator('button[type="submit"]').is_disabled()
+    assert not form.locator('option[value="refresh"]').is_disabled()
+    assert not form.locator('option[value="changed_items"]').is_disabled()
+    assert not form.locator('button[type="submit"]').is_disabled()
 
 
-def test_bound_error_cannot_reenable_unsupported_selection_on_load_or_swap(tmp_path, monkeypatch):
+def test_bound_error_keeps_supported_selection_on_load_or_swap(tmp_path, monkeypatch):
     with workspace_case(tmp_path, monkeypatch) as case:
         response = bound_error(case)
         html = response.content.decode()
     (tmp_path / 'bound-error.html').write_text(html, encoding='utf-8')
     with rendered_page(tmp_path, html) as page:
         form = page.locator('[data-report-daily-prepare-form]')
-        assert_unsupported(form)
+        assert_supported(form)
         page.evaluate("""() => {
             const form = document.querySelector('[data-report-daily-prepare-form]');
             const replacement = form.cloneNode(true);
             delete replacement.dataset.dailyControlsReady;
-            replacement.querySelectorAll('option, button').forEach(node => node.disabled = false);
+            replacement.querySelectorAll('option, button').forEach(node => node.disabled = true);
             form.replaceWith(replacement);
             document.body.dispatchEvent(new CustomEvent('htmx:afterSwap', {bubbles: true}));
         }""")
-        assert_unsupported(page.locator('[data-report-daily-prepare-form]'))
+        assert_supported(page.locator('[data-report-daily-prepare-form]'))
         page.screenshot(path=str(tmp_path / 'bound-error-controls.png'), full_page=True)
 
 

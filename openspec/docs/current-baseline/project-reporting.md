@@ -671,12 +671,12 @@ Worker调用既有采集、分析和草稿服务。无变化来源复用原接�
 
 ## 当前模块
 
-### 固定列表审批基础
+### 固定列表审批与采集
 
 `project_management.app.api.provider_lists`提供显式组装的工作簿检查、审批预览、
-确认与已存列表读取接口。当前验证了C1–C5基础、owner绑定重放、原子并发、reader完整性与操作准入，
-没有接入列表上传页面或固定成员采集入口；不能据此投入固定列表日常运行。
-已实现下述本机CLI；它是显式应用装配入口，文件helper仍受普通模块依赖检查。
+确认与已存列表读取接口。固定列表通过下述本机CLI审批，再使用既有provider lease与archive采集；
+没有列表上传页面、新后台任务或独立采集运行时。CLI是显式应用装配入口，
+文件helper仍受普通模块依赖检查。合成验证不授予真实provider/model或生产数据操作权限。
 
 审批绑定原始工作簿字节、解析策略、原始行及完整有序身份。离线数字ID不伪造
 已验证principal或显示key；Jira key通过既有B resolver解析。应用还核对B回执的
@@ -695,27 +695,48 @@ metadata，不使用调用方提供的hash或当前registry代替已批准内容
 approval/population hash与count，可承载500个长ID而不把成员列表塞进query。
 工作簿BLOB损坏只阻止原文件取回；approval超限、重算hash的篡改或Stage关联损坏会被拒绝，
 项目详情仅将该Stage标记为`unavailable`，健康Stage仍可读取。
-`current`只表示列表完整，不代表支持采集。
+`current`只表示列表完整，不代表provider已获准访问。
 
 来源能力由公共纯函数`project_management.app.api.supports_capture_query_kind`判断：
-`jql`、`saved_query`支持现有采集，`frozen_work_items`和未知类型不支持。
-CLI在取得或组装运行时前检查；provider在owned Stage准入后、凭据与adapter效果前拒绝。
-运行提交/恢复、refresh、采集写入、summary、completion和assist提交采用各操作自己的准入，
-不以共享写入入口一刀切禁用本地功能。已有assist的普通观察也在principal解析、
-exchange预留与运行时调用前拒绝不支持来源；取消结算与已存终态/候选的本地读取保留。
+`jql`、`saved_query`、`frozen_work_items`为支持的kind，未知类型不支持。
+kind支持是必要条件，不是provider资格或权限。固定Jira使用既有per-ID GET和实际
+LIGHT_FIELDS记录，不进行search/JQL扩展。HSD或缺少adapter在凭据前返回
+`PART_CONTRACT_UNQUALIFIED`，不会用虚假的False工作台能力替代实际准入。
+原owner reader提供完整population并验证Stage/项目/hash关联，不接受调用方成员列表。
+同一provider/endpoint/stable-ID只出现于真实marker或显式missing之一；显示key不是身份权威。
+403/404可记录missing，其他错误保留原拒绝；ID错误或缺少updated为`PROVIDER_RECORD_INVALID`。
+离线审批的principal=None保持不可变；首次已验证采集使用既有`source_resolution/first.json`
+绑定，后续principal/source不一致在归档写入前拒绝。配置检查沿用原resolver及owner registry-loader，
+不切换到全局默认配置或其他凭据。完成时重读metadata/profile并在同一session、deadline和预算内
+重复principal与全部轻量marker；漂移、missing/denied或耗尽预算均不能完成。
+
+coverage complete/count N表示完整批准population，而非所有当前数据完整。
+缺失或详情额度不足以`CAPTURE_DETAILS_PENDING`封存partial，保留完整membership、
+有效快照和原始失败证据，不伪造删除/关闭/缺失快照。worker仍在partial receipt处停止：
+`RUN_CAPTURE_UNCERTAIN`，无model dispatch或draft-ready。仅固定列表的
+`CAPTURE_DETAILS_PENDING`允许当前完整一致且未变化的item在验证原accepted material后返回
+`no_work`；缺失item不能借用旧快照，变化/无baseline的item不能新分析，最终绑定失败
+（例如`SOURCE_UNSTABLE`、`PRINCIPAL_CHANGED`）不能借此复用。dispatch/accept仍要求完整来源。
+
+运行提交/恢复、refresh、summary、completion和assist保留各操作自己的准入，
+不以共享写入入口一刀切禁用本地功能。普通取消保留原attempt/request/principal/profile/key：
+原调用预算耗尽时持久化`cancel_requested`与timeout观察，不等于已取消。
+只有观察到settled canceled快照才报告canceled；后续同attempt恢复使用独立观察预算，
+不会续期原调用或task deadline，也不会再次start。
 archive初始化、series/policy配置和历史读取仍可用；没有可用capture时，
 saved-capture/manual请求仍返回`REPORT_SOURCE_CHANGED`，不会伪造采集结果。
 
 工作台从已验证owner的Stage取得`source_capture_supported`、`refresh_supported`、
-`ai_supported`，与运行时是否就绪分开显示。固定列表仍能配置series/policy和查看已保存报告；
-采集、refresh和AI不可用时展示中英文原因，并禁用对应选项与提交按钮。
-错误回显和重新准备草稿沿用同一能力事实；页面加载与htmx替换后，
-旧提交中已选中的不支持选项也不会重新启用。动态来源保留原有refresh与AI选择行为。
+`ai_supported`，与运行时是否就绪分开显示。固定列表三个kind事实为True，
+不区分provider资格；实际操作仍受owner、CSRF、运行时及provider准入约束。
+表单错误回显保留能力事实和已选source/analysis值，不将输入错误变成来源不支持。
+动态/JQL来源保留原有refresh与AI选择行为。
 普通表单经CSRF解析后复用`request.POST`，避免重读multipart流；64KiB请求限制仍保留。
 
-C5技术闭环已有后端、HTTP/CSRF/owner、实际JS与浏览器渲染证据及独立增量复审。
-浏览器预览是实际响应快照，不是live提交证明；真实provider/model、用户数据库迁移、
-固定列表采集和全产品人工验收均未因此完成。
+旧C5“所有固定列表拒绝”的阶段合同已由2026-12-08批准的D继承替代，
+只退休批准表中三个完整测试函数；C1–C4/shared support/SUMMARY保持不变。
+旧C5浏览器证据不代表新候选资格。本轮后端与合成HTTP已验证；新候选I3浏览器和单次
+独立delta review仍待完成。真实provider/model、用户数据库迁移及全产品人工验收仍单独授权。
 
 #### 本机列表CLI
 

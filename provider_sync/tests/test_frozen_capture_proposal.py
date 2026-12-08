@@ -16,7 +16,6 @@ from provider_sync.app.api.access_contracts import AccessError, CaptureLimits
 pytestmark = pytest.mark.django_db(transaction=True)
 
 
-@pytest.mark.xfail(strict=False, reason='LISTS-D-3 frozen lease currently refused')
 def test_fixed_population_500_long_ids_uses_real_markers_and_exact_missing_partition(tmp_path, monkeypatch):
     s = CaptureScenario(tmp_path, monkeypatch)
     ids = tuple(str(10**63 + index) for index in range(500))
@@ -54,7 +53,6 @@ def test_fixed_population_500_long_ids_uses_real_markers_and_exact_missing_parti
     assert_closed(s)
 
 
-@pytest.mark.xfail(strict=False, reason='LISTS-D-3 frozen lease currently refused')
 @pytest.mark.parametrize('damage', ['wrong-id', 'missing-updated'])
 def test_per_id_metadata_cannot_fabricate_or_substitute_a_member(tmp_path, monkeypatch, damage):
     s = CaptureScenario(tmp_path, monkeypatch)
@@ -78,7 +76,6 @@ def test_per_id_metadata_cannot_fabricate_or_substitute_a_member(tmp_path, monke
     assert_closed(s)
 
 
-@pytest.mark.xfail(strict=False, reason='LISTS-D-5 frozen lease currently refused')
 def test_final_verification_reloads_owned_metadata_principal_and_all_markers(tmp_path, monkeypatch):
     s = CaptureScenario(tmp_path, monkeypatch)
     stage = s.approve()
@@ -98,7 +95,6 @@ def test_final_verification_reloads_owned_metadata_principal_and_all_markers(tmp
     assert_closed(s)
 
 
-@pytest.mark.xfail(strict=False, reason='LISTS-D-5 frozen lease currently refused')
 @pytest.mark.parametrize('drift', ['marker', 'principal', 'endpoint', 'profile-disabled', 'missing', 'denied'])
 def test_final_drift_never_completes_original_lease(tmp_path, monkeypatch, drift):
     s = CaptureScenario(tmp_path, monkeypatch)
@@ -133,7 +129,6 @@ def test_final_drift_never_completes_original_lease(tmp_path, monkeypatch, drift
     assert_closed(s)
 
 
-@pytest.mark.xfail(strict=False, reason='LISTS-D-5 frozen lease currently refused')
 def test_final_checks_spend_original_request_budget_without_reset(tmp_path, monkeypatch):
     s = CaptureScenario(tmp_path, monkeypatch)
     stage = s.approve()
@@ -148,7 +143,6 @@ def test_final_checks_spend_original_request_budget_without_reset(tmp_path, monk
     assert_closed(s)
 
 
-@pytest.mark.xfail(strict=False, reason='LISTS-D-5 frozen lease currently refused')
 def test_online_approval_principal_cannot_be_rebound_on_first_capture(tmp_path, monkeypatch):
     s = CaptureScenario(tmp_path, monkeypatch)
     stage = s.approve(online=True)
@@ -162,7 +156,6 @@ def test_online_approval_principal_cannot_be_rebound_on_first_capture(tmp_path, 
     assert_closed(s)
 
 
-@pytest.mark.xfail(strict=False, reason='LISTS-D-6 C5 kind refusal precedes real provider qualification')
 def test_unqualified_provider_and_foreign_owner_refuse_before_credentials(tmp_path, monkeypatch):
     s = CaptureScenario(tmp_path, monkeypatch)
     jira = s.approve()

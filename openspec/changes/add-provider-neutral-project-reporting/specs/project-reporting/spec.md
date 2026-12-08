@@ -358,8 +358,9 @@ Each donor capability migration SHALL identify its fixed source revision, depend
 ### Requirement: List approval binds an immutable owned population
 The W3.LISTS.C contract SHALL preserve exact source provenance, complete
 identity projection, owned replay and atomic persistence. This new requirement
-and its oracle were approved at scoped Checkpoint1 for b66dbdb; implementation
-is not implied, and existing SUMMARY acceptance does not qualify C.
+and its oracle were approved at scoped Checkpoint1 for b66dbdb. C1-C4 are
+implemented; the old C5 blanket fixed-kind refusal is superseded by approved D
+succession below. Existing SUMMARY acceptance does not qualify these list flows.
 
 #### Scenario: List approval binds exact source and complete identity projection
 - **GIVEN** an owned active project, enabled synthetic profile and supplied workbook
@@ -386,18 +387,20 @@ is not implied, and existing SUMMARY acceptance does not qualify C.
 - **AND** metadata/population SHALL omit workbook BLOB reads while approval and Stage binding remain verified
 - **AND** artifact failure SHALL be distinguished from corrupt approval
 
-#### Scenario: List approval does not grant capture or AI capability
+#### Scenario: List approval does not grant provider access or AI permission
 - **GIVEN** an approved frozen Stage with optional owned local archive and report configuration
 - **WHEN** CLI, public source-operation services or HTTP actions request unsupported source work
 - **THEN** admission SHALL refuse before runtime acquisition or business/external effects
 - **AND** authorized source-independent bootstrap, series/policy CAS and workspace configuration SHALL remain available
 - **AND** these local operations SHALL NOT be represented as capture or provider qualification
 
-### Requirement: Proposed fixed-list capture preserves approval and current-read authority
+### Requirement: Fixed-list capture preserves approval and current-read authority
 The W3.LISTS.D contract in provider-list-capture-approval.md SHALL govern the
-proposed succession of C5 only after one explicit human scope/oracle checkpoint.
-These D scenarios are proposed, not current product claims or permission to
-weaken the frozen C oracle. The existing C1-C4 and SUMMARY contracts remain intact.
+succession of C5 approved2026-12-08T15:13:50.338+08:00, with the narrow cancellation
+oracle correction approved2026-12-08T16:36:11.630+08:00. CLI and fixed capture
+are implemented and synthetically qualified; I3 browser and final delta review
+remain open. Only the three approved entire C5 functions are retired.
+The existing C1-C4 and SUMMARY contracts remain intact; this is not live or whole-topic acceptance.
 
 #### Scenario: Trusted local list CLI preserves public service authority
 - **GIVEN** an owned project and a trusted local command with configured limits
@@ -426,6 +429,7 @@ weaken the frozen C oracle. The existing C1-C4 and SUMMARY contracts remain inta
 - **AND** the worker SHALL stop before analysis or draft completion
 - **AND** a valid current unchanged item SHALL retain verified accepted-baseline reuse without granting current access to a missing item
 - **AND** partial capture SHALL NOT authorize new analysis beyond that unchanged-item reuse
+- **AND** only CAPTURE_DETAILS_PENDING partial captures MAY permit that reuse; failed final source/principal binding SHALL NOT
 
 #### Scenario: Frozen capture completion retains original binding and budget
 - **GIVEN** an online-bound approval or an offline numeric approval with no verified principal yet
@@ -442,3 +446,4 @@ weaken the frozen C oracle. The existing C1-C4 and SUMMARY contracts remain inta
 - **AND** local series and policy HTTP operations SHALL retain foreign-owner refusal and CSRF protection
 - **AND** local archive, series and configuration SHALL remain available without implying provider authority
 - **AND** ordinary JQL behavior and cancellation identity, contract, key and budget SHALL remain unchanged
+- **AND** exhausted cancellation observation budget SHALL retain durable cancel_requested uncertainty, not claim terminal cancellation; same-attempt recovery SHALL NOT renew the original task deadline or start another run

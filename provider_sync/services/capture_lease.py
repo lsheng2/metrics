@@ -14,7 +14,7 @@ def same_members(left, right):
 
 
 class ProviderCaptureLease:
-    def __init__(self, context, stage, connection, adapter, session, principal, resolved_scope):
+    def __init__(self, context, stage, connection, adapter, session, principal, resolved_scope, *, fixed=None):
         self.context = context
         self.stage = stage
         self.connection = connection
@@ -22,6 +22,7 @@ class ProviderCaptureLease:
         self.session = session
         self.principal = principal
         self.resolved_scope = resolved_scope
+        self.fixed = fixed
         self.membership = None
         self._closed = False
         self._attached = False
@@ -52,8 +53,15 @@ class ProviderCaptureLease:
         self._require_open()
         if self.membership is not None:
             raise AccessError('CAPTURE_PAGE_CONFLICT')
-        self.membership = self.adapter.enumerate(self.stage.descriptor, self.principal, self.session)
+        self.membership = self._enumerate()
         return self.membership
+
+    def _enumerate(self):
+        if self.fixed is not None:
+            return self.adapter.enumerate_fixed(
+                self.stage.descriptor, self.principal, self.session, self.fixed.identities,
+            )
+        return self.adapter.enumerate(self.stage.descriptor, self.principal, self.session)
 
     def capture_item(self, marker):
         self._require_open()
@@ -77,17 +85,26 @@ class ProviderCaptureLease:
         self._require_open()
         if self.membership is None or self.membership.coverage.state != 'complete':
             raise AccessError('SOURCE_UNSTABLE')
-        observed = self.adapter.enumerate(self.stage.descriptor, self.principal, self.session)
-        if observed.coverage.state != 'complete' or not same_members(self.membership, observed):
+        if self.fixed is not None:
+            self.fixed.recheck()
+            self._verify_principal()
+        observed = self._enumerate()
+        if (observed.coverage.state != 'complete' or observed.missing_members
+                or self.membership.missing_members or not same_members(self.membership, observed)):
             raise AccessError('SOURCE_UNSTABLE')
-        definition = self.adapter.resolve(self.stage.descriptor, self.principal, self.session)
+        definition = (self.fixed.resolve(self.principal) if self.fixed
+                      else self.adapter.resolve(self.stage.descriptor, self.principal, self.session))
         if fingerprint(asdict(definition)) != fingerprint(asdict(self.resolved_scope)):
             raise AccessError('SOURCE_CHANGED')
+        if self.fixed is None:
+            self._verify_principal()
+        self._final = True
+
+    def _verify_principal(self):
         principal = self.adapter.verify(self.connection, self.session)
         if (principal.provider_id, principal.endpoint_id, principal.principal_id) != (
                 self.principal.provider_id, self.principal.endpoint_id, self.principal.principal_id):
             raise AccessError('PRINCIPAL_CHANGED')
-        self._final = True
 
     def close(self):
         if not self._closed:

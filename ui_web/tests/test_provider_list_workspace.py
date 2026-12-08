@@ -51,26 +51,27 @@ def workspace_case(root, monkeypatch, *, dynamic=False):
 def bound_error(case):
     url = reverse('ui_web:report_preparation_create', kwargs=case.ids)
     before = case.scenario.inventory()
-    response = case.client.post(url, case.data, **case.headers)
-    assert response.status_code == 409
-    assert response.context['daily_error_code'] == 'REPORT_SOURCE_UNSUPPORTED'
+    response = case.client.post(url, {**case.data, 'meeting_date': 'not-a-date'}, **case.headers)
+    assert response.status_code == 400
+    assert response.context['daily_error_code'] == 'REPORT_INVALID'
+    assert 'meeting_date' in response.context['daily_prepare_form'].errors
     assert case.scenario.inventory() == before
     assert case.report.external.calls == []
     return response
 
 
-def test_unsupported_bound_error_preserves_owned_facts_and_csrf(tmp_path, monkeypatch):
+def test_supported_bound_error_preserves_owned_facts_and_csrf(tmp_path, monkeypatch):
     with workspace_case(tmp_path, monkeypatch) as case:
         (tmp_path / 'workspace-frozen.html').write_bytes(case.response.content)
         response = bound_error(case)
         (tmp_path / 'workspace-bound-error.html').write_bytes(response.content)
-        assert tuple(response.context[name] for name in FACTS) == (False, False, False)
+        assert tuple(response.context[name] for name in FACTS) == (True, True, True)
         assert response.context['daily_runtime_ready'] is True
         assert response.context['daily_prepare_form']['source_mode'].value() == 'refresh'
         assert response.context['daily_prepare_form']['analysis_mode'].value() == 'changed_items'
         body = response.content.decode()
-        assert 'data-refresh-supported="false"' in body
-        assert 'data-ai-supported="false"' in body
+        assert 'data-refresh-supported="true"' in body
+        assert 'data-ai-supported="true"' in body
         url = reverse('ui_web:report_preparation_create', kwargs=case.ids)
         assert case.client.post(url, case.data, HTTP_AUTHORIZATION=case.headers['HTTP_AUTHORIZATION']).status_code == 403
         assert case.client.post(url, case.data, **{
@@ -79,7 +80,8 @@ def test_unsupported_bound_error_preserves_owned_facts_and_csrf(tmp_path, monkey
         case.client.cookies['django_language'] = 'zh-hans'
         translated = case.client.get(reverse('ui_web:project_stage_reports', kwargs=case.ids), **case.headers)
         assert translated.status_code == 200
-        assert '此数据源暂不支持采集和 AI' in translated.content.decode()
+        assert tuple(translated.context[name] for name in FACTS) == (True, True, True)
+        assert '此数据源暂不支持采集和 AI' not in translated.content.decode()
         (tmp_path / 'workspace-frozen-zh.html').write_bytes(translated.content)
 
 

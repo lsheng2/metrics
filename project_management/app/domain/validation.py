@@ -11,7 +11,7 @@ PROFILE_KEY = re.compile(r'[a-z0-9][a-z0-9._-]{0,159}')
 
 
 def supports_capture_query_kind(query_kind):
-    return query_kind in ('jql', 'saved_query')
+    return query_kind in ('jql', 'saved_query', 'frozen_work_items')
 
 
 def bounded_text(value, maximum, code, allow_newlines=False):

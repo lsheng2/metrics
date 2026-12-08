@@ -3,6 +3,7 @@ from datetime import UTC, datetime
 from project_management.app.api.capture_archive import CaptureCoverage, PartCoverage, SnapshotInput
 from provider_sync.app.api.access_contracts import AccessError, ItemObservation, ProviderPrincipal
 from provider_sync.out.jira_consistency import consistent_responses
+from provider_sync.out.jira_fixed_population import enumerate_fixed
 from provider_sync.out.jira_pages import identifier, read_pages, record_map
 from provider_sync.out.jira_scope import JiraScopeResolver, marker
 from provider_sync.out.jql import JqlParser
@@ -61,6 +62,9 @@ class JiraCaptureAdapter:
 
     def enumerate(self, descriptor, principal, session):
         return JiraScopeResolver(self.parser).enumerate(descriptor, principal, session)
+
+    def enumerate_fixed(self, descriptor, principal, session, population):
+        return enumerate_fixed(descriptor, principal, session, population)
 
     def capture(self, source_marker, descriptor, principal, session):
         identity = source_marker.identity

@@ -34,7 +34,9 @@ class ProjectCaptureService:
             try:
                 lease.attach_archive_sink(ArchivePageSink(intent, lambda page: self.archive.append_page(context.actor, intent, page)))
                 observed = lease.enumerate()
-                membership = MembershipInput(tuple(row.identity for row in observed.members),
+                population = (observed.fixed_population if observed.fixed_population is not None
+                              else tuple(row.identity for row in observed.members))
+                membership = MembershipInput(population,
                                              observed.coverage, observed.raw_page_ids)
                 failure = observed.coverage.reason_code if observed.coverage.state != 'complete' else None
                 if observed.coverage.state != 'complete':
@@ -53,7 +55,8 @@ class ProjectCaptureService:
             return self.archive.finalize(context.actor, intent, membership, complete=True)
 
     def _capture_details(self, context, intent, lease, membership):
-        failure = 'CAPTURE_DETAILS_PENDING' if len(membership.members) > context.limits.max_details else None
+        failure = ('CAPTURE_DETAILS_PENDING'
+                   if membership.missing_members or len(membership.members) > context.limits.max_details else None)
         for marker in membership.members[:context.limits.max_details]:
             result = lease.capture_item(marker)
             if result.snapshot is not None:

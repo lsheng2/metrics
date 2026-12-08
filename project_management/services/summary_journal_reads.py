@@ -38,6 +38,10 @@ class SummaryJournalReads:
         return value
 
     def _analysis_source(self, repository, source_key):
+        chain, snapshots, _ = self._analysis_source_state(repository, source_key)
+        return chain, snapshots
+
+    def _analysis_source_state(self, repository, source_key, *, allow_partial_reuse=False):
         with repository.open_read_view() as view:
             head = view.head()
             manifests = self._manifests(view, head)
@@ -47,7 +51,12 @@ class SummaryJournalReads:
             chain = tuple(self._source_chain_from_manifests(manifests, source_key))
             if len(chain) > MAX_CHAIN:
                 raise AnalysisError('ANALYSIS_CHAIN_LIMIT')
-            if (not chain or not current.complete or current.membership.coverage.state != 'complete'
+            reusable_partial = (
+                allow_partial_reuse and view.stage.descriptor.query_kind == 'frozen_work_items'
+                and current.failure_code == 'CAPTURE_DETAILS_PENDING'
+            )
+            if (not chain or (not current.complete and not reusable_partial)
+                    or current.membership.coverage.state != 'complete'
                     or current.intent.capture_id != chain[-1].capture_id
                     or source_key.rule_hash != view.stage.definition_hash
                     or not any(self._source_key(current.intent, member) == source_key for member in current.membership.items)):
@@ -61,7 +70,7 @@ class SummaryJournalReads:
                 snapshots.append(snapshot)
             if not complete_source(snapshots[-1]):
                 raise AnalysisError('ANALYSIS_SOURCE_INCOMPLETE')
-            return chain, tuple(snapshots)
+            return chain, tuple(snapshots), current.complete
 
     def _analysis_attempt(self, repository, attempt_id):
         return self._analysis_attempt_material(repository, attempt_id)[0]

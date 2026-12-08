@@ -160,12 +160,20 @@ class WorkItemMarker:
 
 
 @dataclass(frozen=True, slots=True)
+class MissingMember:
+    identity: WorkItemIdentity
+    reason_code: str
+
+
+@dataclass(frozen=True, slots=True)
 class MembershipObservation:
     members: tuple[WorkItemMarker, ...]
     coverage: PartCoverage
     raw_page_ids: tuple[str, ...]
     definition_hash: str
     usage: RequestUsage
+    fixed_population: tuple[WorkItemIdentity, ...] | None = None
+    missing_members: tuple[MissingMember, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)

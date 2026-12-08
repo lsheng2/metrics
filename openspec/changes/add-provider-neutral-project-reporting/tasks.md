@@ -7,23 +7,49 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: D.I1a/b complete in this local first-increment commit; D1/D2 four nodes green.
-Retained final29 PASS includes16 regressions and9 unchanged consumers; no skipped/XPASS.
-Fresh fetched module gate1502 files/62 baseline/0 problems qualifies exact CLI composition.
-Next: D.I2, fixed lease/population D3 -> binding/budget D5 -> archive/reuse D4; not started.
-Blockers: none for this CLI increment; D capture,review and parent/external gates remain.
-One new LISTS-D-1 composition transition receipt expires2026-12-15; remove only after
-actual authorized origin integration. The16 removed F2 waivers remain retired.
-Publication remains bounded at origin/main2c276372; this local commit is not pushed.
-D manifest17 unchanged; only the four passing CLI xfail decorators were removed.
-C5/F1/F2 dispositions remain unchanged; F3 and external/human/parent gates remain open.
-Assumptions: dev12/de8c007, no real provider/model/data action,L2 or runtime activation.
-Files: command,private helper,focused tests,CLI docs,four oracle markers,exact composition
-registration/receipt and this ledger; user review feedback remains untouched/unstaged.
+Now: D.I2 integrated local increment verified; D3-D6 all20 nodes qualified.
+Final strict packets73 PASS; parent amended D6+4 deterministic controls5 PASS reused.
+Untouched D1/D2 four-node qualification reused from7e721fa, not counted as fresh tests.
+Next: parent I3 runs updated workspace browser selectors and one independent delta review.
+Blockers: none for this increment; I3/browser/review and retained parent scope remain open.
+Exactly3 approved whole C5 functions retired after D6 qualification; C1-C4/support intact.
+D manifest17 unchanged; D differences only qualified markers and exact approved D6 amendment.
+compute_done exits1 at10/17: C1-C4,D1-D6 available; SUMMARY1-7 NOT_RUN, not regressed.
+Current guide/canonical delta spec synchronized; candidate HTTP HTML retained for parent.
+Sole CLI transition receipt expires2026-12-15;16 old F2 waivers remain retired.
+No push; publication remains bounded at2c276372. No topic closure/archive/live authorization.
+Assumptions: dev12/de8c007, synthetic nonhost, original Job300s/cleanup5s; no live/L2 work.
+Files: provider/PM capture and tests,UI implementation expectations,current guide/spec,
+approved D6 contract and this ledger; unrelated AIB feedback untouched/unstaged.
 Authority: Dec18 calendar target withdrawn; no unconditional whole-topic close date and no parent scope deletion.
 
 ## Current Owner Decisions
 
+- Resume approved2026-12-08T16:44:38.878+08:00: complete same D.I2 as one green
+  integrated local commit, reuse parent D6 evidence, retire only approved C5
+  functions after replacement qualification, update affected current docs/tests.
+  I3 browser and single independent delta review remain parent-owned; no push.
+- D6 technical oracle amendment approved2026-12-08T16:36:11.630+08:00 ("批准").
+  Only test_qualified_capture_preserves_local_series_and_original_attempt_cancellation:
+  retain2s/1s callback and all original authority/budget checks for both outcomes;
+  canceled needs a settled canceled snapshot, pending needs durable cancel intent
+  plus exact runtime_call_timeout/run identity. One same-attempt recover uses its
+  separate existing observation budget, not an extension of the original call or
+  task deadline; no second start or new wall-clock settlement guarantee.
+  Exact definition SHA256, UTF-8/LF from def through final comment plus one newline:
+  `0a8030f1bdcf094e36ee1a4d289cb5ffe25a77e5b0291800a42977d64baab49b`.
+  Parent subsequently qualified the exact amended body with --runxfail:
+  d6-approved-cancellation5 PASS; marker removed only afterward in D.I2.
+  d6-first and defadc0c disposition stay historical, not relabelled PASS.
+  Supersedes only their pending-approval stop; no product/support/manifest change,
+  C5 retirement, commit/push, real provider/model/migration or final acceptance.
+- D6 read-only disposition by original acceptance owner defadc0c,2026-12-08:
+  the frozen2s settlement expectation is unsupported for real durable storage;
+  cancel_requested/runtime_call_timeout correctly preserves the original budget.
+  A narrow oracle amendment requires explicit approval, which is unavailable.
+  Keep D6 body/timeout/cancellation code unchanged and unqualified; retain all C5
+  functions. Parent authorized only the two coupled source-authority regressions
+  below while this approval is pending; no commit/push, UI/browser or D6 retry.
 - CLI composition classification,2026-12-08T15:45:21.081+08:00: parent approves
   only project_management/management/commands/project_lists.py as an application
   composition entry: it consumes the d7dc419 CaptureLimits/ProviderRequestContext
@@ -574,7 +600,7 @@ promised scope and cannot disappear from whole-topic closure.
 
 | Kind | Retained scope | Smallest next disposition / exit |
 | --- | --- | --- |
-| Implement a defined missing workflow | W3.LISTS.D: trusted list CLI and fixed-population capture | Freeze D-only examples at a new Checkpoint1; deliver one CLI-to-owned-capture vertical slice, then only its changed PM/provider/UI consumers. C5's current refusal remains until D qualification; do not silently rewrite the C oracle. |
+| Implement a defined missing workflow | W3.LISTS.D: trusted list CLI and fixed-population capture | Approved D.I1/I2 implemented and synthetically qualified; approved C5 succession applied. Remaining I3 browser and one delta review, not a new proposal/checkpoint. |
 | Contract plus implementation, not evidence-only | W3.DEPENDENCIES/ATTACHMENTS: grants and authorized linked-item/attachment bodies | Reuse existing capture/archive ports; define denied/revoked/partial coverage and limits before bodies can enter evidence. Current BODY_NOT_REQUESTED is honest exclusion, not completion. |
 | Contract plus implementation/proof unresolved | W3.REPLAN/W4.IMPORT; W7.DEPLOY/PROTECTION | Isolate source-closed import/original bytes, install/identity/rollback, backup/retention. Demonstrate the exact missing clause before coding; synthetic proof is allowed only under its approved packet. Real migration/remotes/activation remain separate. |
 | Existing core; exact evidence gaps or unreviewed wider clauses | W3.N1/R; W4.N1/INDEX/DELTA/EVIDENCE/R; W5.INPUT/APP/MIGRATE/CLIENT/ACCEPT/R; W6 rendering/publication; W7 manual run | Reuse the current bound proof and inspect only named unmatched assertions. Run a selector only for a demonstrably missing/invalidated claim. No automatic full205, full-week or full-family rerun; an unreviewed clause is not assumed implemented or absent. |
@@ -755,15 +781,95 @@ One production writer; no parallel native jobs or input edits during a run.
   Reuse final29 and isolated Django check: only governance/docs changed since
   those results. No product rerun or push. Final8-file size/whitespace and strict
   OpenSpec gate precede the single bounded first-increment commit.
-- [ ] D.I2: implement fixed lease/population/binding and archive/reuse in the
+- [x] D.I2: implement fixed lease/population/binding and archive/reuse in the
   approved order D3 -> D5 -> D4, with separately identified owner checks.
   Preserve worker partial stop, immutable principal and shared budget.
   Stage capability succession atomically with its affected consumers; do not
   publish an intermediate false capability or retire C5 before D6 qualifies.
-- [ ] D.I3 / LISTS-D-6: qualify original cancellation, local configuration,
-  HTTP kind facts and actual provider refusals, then affected UI/browser/JQL
-  consumers and one delta review. Retire only the three approved whole C5
-  functions when their successor qualifies; preserve C1-C4/SUMMARY bodies.
+  Final integrated receipt,2026-12-08:
+  final-provider44 PASS (13 D producer nodes,8 authority negatives,9 gateway,
+  14 JQL adapter regressions),70.35s pytest/74.192s Job.
+  final-pm-capture5 PASS (3 partial,1 first binding,1 D6 HTTP),
+  153.33s pytest/156.399s Job. final-pm-reuse2 PASS (D4 worker/reuse and
+  unchanged complete-source batch reader),127.35s pytest/130.459s Job.
+  final-consumers22 PASS (7 C1-C4,6 admission,4 HTTP/form,5 dynamic capture),
+  129.93s pytest/132.872s Job. These four fresh strict packets total73 PASS,
+  no skips/XPASS. Every Job normal complete-empty, original300s/cleanup5s.
+  Parent d6-approved-cancellation5 PASS,93.01s pytest/96.277s Job, reused:
+  exact amended D6 plus4 deterministic cancel/budget nodes with --runxfail,
+  not XFAIL/XPASS. Product cancellation and its dependencies unchanged since;
+  removing the marker and retiring unrelated C5 functions requires no rerun.
+  Original d6-first failure remains evidence; the explicit16:36 oracle correction
+  removed an unsupported2s storage-settlement assumption, not a product fix.
+  authority-reuse-green3 PASS also retained: same product/test bytes for failed
+  final binding refusal and permitted missing-other-item reuse. This is carried
+  evidence, not added to the73 fresh count.
+  D1/D2 four-node evidence from cli-final29 at7e721fa remains valid: command,
+  list input/resolution, file helper and dependencies unchanged; no CLI rerun.
+  Scoped compute_done uses four final JUnits, parent D6 and cli-final:
+  exit1,10/17,C1-C4/D1-D6 available; SUMMARY1-7 NOT_RUN, not failures.
+  Thus19 D nodes are fresh in this packet plus1 parent-proven amended D6;
+  with4 unchanged CLI nodes all24 D nodes have dependency-bound evidence.
+  Only after these checks, retired the exact3 entire C5 functions:
+  test_cli_preflight_precedes_every_runtime_composition_boundary,
+  test_source_operations_refuse_without_business_or_external_effects,
+  test_local_bootstrap_series_and_workspace_remain_available_without_capture.
+  Historical bytes remain at7e721fa (and88a849e/C approval b66dbdb); no copy ledger.
+  SHA256 of UTF-8/LF def through final AST statement plus newline, respectively:
+  d615dab5dec6fdcc0fb947cd71dd4e88a21c98dc3c5babc19dce656c0dc3709c,
+  e088f9795ee8a22fda37bad8eaa503b885471f649ed4652f65e8833a4b1fc33b,
+  bc078a144dfae6f9c3b048f80bc5c786d781f2a8671d20ac333e4fc87b3748d0.
+  Full-module AST comparisons confirm only this retirement, xfail deletions
+  and the separately hash-verified approved D6 body. C1-C4/shared support,
+  SUMMARY files, manifest, cancellation code and all governance config unchanged.
+  Fetched module gate boundary-final.json:1506 files/62 baseline/0 problems;
+  isolated no-dotenv --django-check:0 issues. Size23 paths and strict OpenSpec
+  pass; first whitespace check found retirement trailing blanks, removed before
+  final gate. No new boundary exception or baseline change.
+  Docs impact:user/API/reference; current-baseline/project-reporting.md and
+  specs/project-reporting/spec.md now explain fixed capture, narrow partial reuse,
+  kind-vs-provider admission and pending-vs-canceled. Historical proposals retained.
+  Current HTTP HTML exports under final-consumers/pytest/:
+  test_supported_bound_error_pre0/workspace-frozen.html,workspace-frozen-zh.html,
+  workspace-bound-error.html; test_dynamic_workspace_keeps_c0/workspace-dynamic.html.
+  Browser file updated coherently but NOT_RUN. Parent I3 selectors are all3 nodes
+  in ui_web/tests/test_provider_list_workspace_browser.py: supported bound error
+  on load/swap, dynamic refresh/analysis and dynamic reprepare/manual controls.
+  Earlier attempts below are superseded, never relabelled PASS. All raw evidence
+  remains under `D:/AIGC/lists-d-capture-20261208/` (command/JUnit/logs/Job).
+  smoke15 PASS; d3-first2 XPASS; d3-volume-d5-red4 PASS/3 FAIL/1 XFAIL:
+  two intended fresh-profile REDs, plus implementation PartCoverage.reason_code
+  omission (not oracle damage). d3-volume-verified1 PASS/1 XPASS after fixing it.
+  d5-first9 PASS/10 XPASS/1 XFAIL exposed nullable offline display versus existing
+  archive identity contract. Stable-ID display fallback fixed it without changing
+  approval or public DTO; observed Jira keys remain actual provider values.
+  d5-archive-d4-red2 XPASS/3 XFAIL exposed full-membership/worker propagation gaps.
+  d4-first4 XPASS/170.59s established partial worker stop and narrow reuse.
+  d6-first1 HTTP XPASS/1 cancellation XFAIL: original test lines278-280 expected
+  canceled under2s/1s callback; actual cancel_requested. Retained observation
+  00000002.json records runtime_call_timeout, running snapshot,retry=observe,
+  no acknowledgement. summary_analysis.py:187-202 budgets local journal work;
+  guard193-194 correctly refused exhaustion. No blind rerun/product cancel fix.
+  Earlier conservative compute_done was2/17,D5/D6 pending,others NOT_RUN.
+  No C5 retirement occurred while blocked; original bytes remain at7e721fa.
+  authority-composition-red1 FAIL: unrelated default registry incorrectly caused
+  SOURCE_UNAVAILABLE. Original resolver plus PM catalog.registry_loader now owns
+  fresh records/settings/credential authority; no public constructor expansion,
+  fallback resolver/session or new config. authority-composition-green16 PASS/4.43s.
+  authority-reuse-red2 FAIL (DID NOT RAISE AnalysisError): actual final marker/
+  principal drift produced partial SOURCE_UNSTABLE/PRINCIPAL_CHANGED yet reused.
+  Reuse now allow-lists CAPTURE_DETAILS_PENDING and retains current snapshot,
+  complete membership/source key and verified accepted-material checks.
+  authority-reuse-green3 PASS/212.71s; both refusals and missing-other-item reuse
+  make no new archive/model effects. Strict dispatch/accept source checks unchanged.
+  All normal Jobs complete-empty; d3-volume-d5-red and both authority RED Jobs
+  retain exit1/emergency complete-empty within original5s. All operations300s.
+- [ ] D.I3: parent-owned updated UI/browser qualification and one delta review.
+  D6 original cancellation/local configuration/HTTP kind facts/provider refusals
+  and JQL consumers already qualified in D.I2; approved C5 retirement is applied.
+  Run ui_web/tests/test_provider_list_workspace_browser.py, retain real rendered
+  page/theme/mobile QA and single independent delta review. No repeat of unrelated
+  C/SUMMARY/whole-topic suites; preserve C1-C4/SUMMARY bodies and original budgets.
   Replan after this third increment, retaining body/import/protection/App/live
   requirements rather than declaring parent completion.
 
@@ -778,7 +884,9 @@ The Dec18 target and the invented Dec9/Dec10 prerequisite calendar in33fb6c7
 are withdrawn. There is no bounded estimate for D/bodies/import/protection from
 which that whole-topic date follows. The dates in the immutable prior frontier
 receipt are historical planning statements, not current execution authority.
-Current real timing facts are the F2 gate failures on Dec10/Dec11.
+The old F2 Dec10/Dec11 failures are historical: all16 waivers were removed and
+published through2c276372. The only current transition cutoff is the exact CLI
+composition registration receipt expiring2026-12-15, not a revived F2 waiver.
 Prepare the dynamic-source candidate now; do not delay it to a guessed date.
 Give an engineering window only after the selected scope/oracle and work estimate
 exist. External reference, live/Outlook and human availability remain undated and
