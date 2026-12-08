@@ -7,21 +7,29 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: external F1-F3 reviewed at33fb6c7/Dashboard and2570cab/AIB; disposition and limits below.
-F1 guard ordering confirmed, but a supported producer of its unsupported historical attempt is not established.
-No Stage mutation, invented history, product fix or new test result; existing scoped C/SUMMARY/UI proof retained.
-F2 accepted:12 exceptions first fail Dec10,another4 Dec11; dates/baseline remain unchanged.
+Now: owner resumes execution at2026-12-08 14:20; reviewer withdraws F1's current-P2/blocking classification.
+F1 remains a conditional risk; C5 is technically closed only within its approved scope, not whole-topic acceptance.
+F2 fresh fetch confirms13 transitional rules already integrated; remove those unused exceptions only.
+Remaining3 C1 exceptions retain Dec10 expiry/Dec11 first failure; integration authority remains required.
 F3 accepted:SoC confidence-based verified is not independent verification; no SoC qualification claimed.
-Next: existing Jira dynamic-source candidate/integration readiness first; D-only oracle preparation second.
+Next: commit validated F2 cleanup, then finalize executable D oracle/capability-succession proposal.
 Prepared candidate:33fb6c7 with admitted dev12/de8c007; PREPARED_NOT_ACCEPTED,not published or activated.
 Blockers: actual integration/publication authority,external/human gates and retained parent contract work.
 D scope/oracle succession needs one real checkpoint; technical preparation does not need repeated generic approval.
 Assumptions: no real provider/model/data action,L2,ordinary-serve rerun or immutable artifact promotion.
-Files: only this tasks.md; external feedback is preserved unmodified and unstaged.
+Files: this ledger and expired-transition cleanup; acceptance owner drafts D proposal/test files separately.
 Authority: Dec18 calendar target withdrawn; no unconditional whole-topic close date and no parent scope deletion.
 
 ## Current Owner Decisions
 
+- Resume,2026-12-08T14:20:05+08:00: owner forwards reviewer withdrawal of the
+  F1 current-P2/must-fix classification and requests execution to topic closure
+  on the refined path. This supersedes the F1 blocker in the unchanged original
+  review document. C5 keeps approved scoped technical closure; F1 reopens only
+  for a legitimate producer/artifact or capability succession establishing it.
+  F2 remains an integration constraint, F3 remains an unfixed SoC semantic issue.
+  No forced F1 fix or broad rerun; preserve publication, real-call, migration and
+  human gates. D's executable proposal is preparation for its one real checkpoint.
 - External feedback execution,2026-12-08 11:53: owner requests F1 reachability
   and contract verification before a narrow fix; reasoned rebuttal is allowed.
   Review F2/F3 and follow the shortest existing-authority path, reusing unaffected
@@ -480,6 +488,23 @@ classification not established. No speculative fix.**
   base, extend dates, broaden a baseline or treat old G2's scoped approval as
   permission to publish the36 later commits. Until authorized, integration stays
   pending; a passed Dec8 gate cannot be carried across the expiry boundary.
+
+Follow-up after the14:20 resume: a fresh noninteractive `git fetch origin`
+confirms origin/main0b4f3b880128bbcaacd68d385850f9898f7d45df, an ancestor
+of88a849e with0 remote-only/37 local-only commits. Its module-boundaries config
+already contains the SUMMARY ownership/edge changes and the OWN edge. The exact
+config diff to HEAD has only the3 C1 file/public registrations.
+Therefore the13 older exceptions are genuinely post-integration debt and can
+be removed now without publishing the37 later commits, extending dates or
+loosening rules/baseline. The remaining3 C1 exceptions must stay until their
+actual integration; their first failing date is Dec11. The16-entry/Dec10
+failure statement above describes the pre-cleanup state, not the new frontier.
+No product behavior or current runtime evidence changes through this cleanup.
+Validation: the fetched-base boundary gate passes1499 files/62 baselined
+violations/0 problems. JSON comparison proves the3 retained exception objects
+equal the original first3 entries, including their original dates. Module
+rules and violation baseline are byte-unchanged; no product suite is warranted
+for removing these already-obsolete waivers.
 
 **F3 accepted: existing SoC semantics remain misleading, not fixed here.**
 
