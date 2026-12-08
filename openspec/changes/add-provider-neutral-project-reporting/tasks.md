@@ -7,25 +7,28 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: all three D increments are locally technically accepted at product candidate73047e0.
-I3: browser3 PASS, QA20/20, ego20 views inspected; independent delta review no blocker.
-Original D24-node dependency-bound evidence retained; no new whole-topic pass count.
-Next: human checkpoint of [INPUT-E proposal/oracle](supplemental-input-approval.md), then its three bounded implementation increments.
-E authoring qualified: parent verified22 expected-failure nodes (17 fresh/5 reused), summary1 PASS and unchanged684 prior tests; not product acceptance.
-Blockers: E business checkpoint pending, not a local preparation blocker; distinct release/live/human gates remain.
-Only three approved whole C5 functions retired; C1-C4/SUMMARY/support unchanged.
-Manifest17 unchanged; compute_done10/17 in D packets is not closure or SUMMARY regression.
-Source-bound SUMMARY refresh is reserved for the final selected candidate, not docs edits.
+Now: INPUT-E checkpoint approved at3a18174; execute the bounded grant/capture implementation.
+Next: E.I1 owner persistence, trusted CLI and target admission (E1/E6); then E.I2 capture/archive (E2/E3), E.I3 revocation/source/budgets (E4/E5).
+Blockers: no local implementation blocker; release/live/migration/human gates remain separate.
+D.I1-I3 locally accepted at73047e0: browser3, QA20, ego20, independent review; retained D24 proof, no whole-topic pass.
+E baseline:22 expected failures (17 fresh/5 reused), summary1 PASS, prior684 tests unchanged; not product acceptance.
+Manifest appends only approved E1-E6; C1-C4/D/SUMMARY/support remain frozen. Final selected candidate needs bound SUMMARY proof.
 CLI composition receipt expires2026-12-15; remove only after authorized origin integration.
 Published origin remains2c276372; D stays local. No archive, real-call or activation claim.
 Assumptions: admitted dev12/de8c007, synthetic nonhost, original Job300s/cleanup5s.
-Files: INPUT-E approval/append patch, its two proposal test files, new proposal-only support and this frontier.
-Prior D preview/test Jobs exited normally; E attempt/cleanup outcomes are in its proposal receipt; ego TaskSpace5 finished.
+Files: approved INPUT-E PM owner/host, provider/archive seams, focused tests/docs and this frontier.
+Prior owned Jobs/ego cleanup and E failed attempts remain recorded in their original receipts.
 Untracked user review feedback preserved; AIB2570cab remains clean and unchanged.
 Authority: no unconditional closure date, automatic human acceptance or parent scope removal.
 
 ## Current Owner Decisions
 
+- Checkpoint 1: approved 2026-12-08T20:26:04.886+08:00
+  (`3a18174feb5faa8a5dedc7b70163d156f1f74242`): user requested continuation
+  after the exact INPUT-E contract/oracle handback. Freeze its22 nodes/support;
+  apply only its six-feature append and execute the three-increment budget.
+  Technical continuation is not real provider/model, publication, production
+  migration or final human acceptance authorization.
 - Resume authorized2026-12-08T17:47:17.225+08:00: continue the bounded local
   body/dependency contract and executable acceptance proposal after D. Existing
   grants were not found: SourceDependencyDefinition means JQL filter expansion,
@@ -34,12 +37,9 @@ Authority: no unconditional closure date, automatic human acceptance or parent s
   runtime. Preparation is actionable, not blocked on another broad review.
   Freeze the concrete new business oracle for its checkpoint; no active manifest,
   old profile/request bytes, real provider/model, publication or migration change.
-- D third-increment disposition,2026-12-08: parent accepts scoped local technical
-  completion after current-candidate browser/visual proof and independent reviewer
-  d80aec6c found no blocker. This consumes the three-increment D budget; the finite
-  Post-D Budget Replan below replaces automatic continuation. No additional
-  implementation, frozen business-oracle succession, publication, real-call,
-  migration or human acceptance is inferred from this review.
+- D.I3 scoped technical acceptance,2026-12-08: exact decision/evidence in40da68a;
+  reviewer d80aec6c found no blocker. Post-D replan replaces automatic continuation;
+  no publication, real-call, migration or human acceptance was inferred.
 - Resume approved2026-12-08T16:44:38.878+08:00: complete same D.I2 as one green
   integrated local commit, reuse parent D6 evidence, retire only approved C5
   functions after replacement qualification, update affected current docs/tests.

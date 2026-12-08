@@ -1,7 +1,7 @@
 # Supplemental input: INPUT-E approval packet
 
-Status: **proposed, unapproved, no product implementation**. Acceptance authoring only,
-2026-12-08, against `40da68a` plus the parent's 17:47 continuation instruction.
+Status: **approved for implementation**, checkpoint2026-12-08T20:26:04.886+08:00
+at `3a18174`; see `tasks.md`. The authoring receipts below remain historical, not product acceptance.
 R2 triggers: durable permission, public API, cross-module capture and revocation.
 This is a contract attachment to the existing change, not another execution ledger.
 `tasks.md` remains the sole frontier. No active manifest or frozen oracle succession occurs here.
