@@ -165,7 +165,6 @@ def test_granted_dependency_retains_exact_bytes_without_population_expansion(sou
     assert_closed(s)
 
 
-@pytest.mark.xfail(reason='INPUT-E-4 EXP-4 current revocation at read and final acceptance is not implemented')
 def test_inflight_revocation_denies_old_evidence_and_never_completes(source):
     from project_management.app.api.supplemental_inputs import (
         DependencyRead, LinkedItemGrantRequest, SupplementalInputService,
@@ -211,7 +210,6 @@ def test_inflight_revocation_denies_old_evidence_and_never_completes(source):
 
 
 @pytest.mark.parametrize('limit', ['requests', 'bytes'])
-@pytest.mark.xfail(reason='INPUT-E-5 EXP-5 dependencies do not yet share the original capture budget')
 def test_dependency_consumes_original_session_budget(source, limit):
     from project_management.app.api.supplemental_inputs import (
         DependencyRead, LinkedItemGrantRequest, SupplementalInputService,
@@ -247,7 +245,6 @@ def test_dependency_consumes_original_session_budget(source, limit):
 
 
 @pytest.mark.parametrize('drift', ['principal', 'endpoint', 'profile-disabled'])
-@pytest.mark.xfail(reason='INPUT-E-5 EXP-6 dependency grant source rechecks are not implemented')
 def test_source_drift_never_spends_grant_on_another_source(source, drift):
     from project_management.app.api.supplemental_inputs import (
         DependencyRead, LinkedItemGrantRequest, SupplementalInputService,

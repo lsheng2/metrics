@@ -121,3 +121,42 @@ def test_default_capture_factory_shares_real_authority(owned, settings):
     assert capture.provider_access.grant_authority is capture.supplemental_inputs
     assert capture.archive is capture.supplemental_inputs.archive
     assert capture.project_api is capture.supplemental_inputs.project_api
+
+
+def test_main_member_dependency_overlap_finishes_partial_and_allows_next_capture(source):
+    from project_management.app.api.supplemental_inputs import LinkedItemGrantRequest, SupplementalInputService
+    from project_management.tests.provider_list_approval_proposal_support import uid
+    from project_management.tests.provider_list_capture_proposal_support import assert_closed
+    from project_management.tests.supplemental_input_proposal_support import capture, revision
+
+    s = source
+    s.stage = s.approve(ids=('101', '201'), key='overlapping-population')
+    s.issues[0]['fields']['issuelinks'] = [{
+        'id': '2001', 'type': {'id': '1', 'name': 'Relates'},
+        'outwardIssue': {'id': '201', 'key': 'ALPHA-201'},
+    }]
+    original = s.pipeline_value.capture.capture(s.capture_context(s.stage))
+    assert original.complete
+    authority = SupplementalInputService(s.api, s.pipeline_value.archive)
+    grant = authority.grant_linked_item(
+        s.actor, s.project.id, s.stage.id,
+        LinkedItemGrantRequest(uid(), original.capture_id, '101', '201'),
+        expected_project_revision=revision(s),
+    )
+    before = len(s.transport.requests)
+    result = capture(s, authority, DependencyRead(grant.grant_id, 1, '101', '201'))
+    assert not result.complete and result.failure_code == 'INPUT_GRANT_SCOPE_MISMATCH'
+    assert {row.identity.stable_id for row in result.snapshots} == {'101', '201'}
+    details = [
+        row for row in s.transport.requests[before:]
+        if row[1].endswith('/issue/201') and row[2].get('fields') == '*all'
+    ]
+    # Only the main member's before/after consistency reads, no supplemental pass.
+    assert len(details) == 2
+    with pytest.raises(ProjectError) as denied:
+        authority.read_dependency(s.actor, s.project.id, s.stage.id, result.capture_id,
+                                  grant_id=grant.grant_id, expected_revision=1)
+    assert denied.value.code == 'INPUT_DEPENDENCY_INCOMPLETE'
+    next_capture = s.pipeline_value.capture.capture(s.capture_context(s.stage))
+    assert next_capture.complete and next_capture.capture_id != result.capture_id
+    assert_closed(s)

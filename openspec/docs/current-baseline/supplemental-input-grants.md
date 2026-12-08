@@ -66,6 +66,9 @@ lease. It derives source identity from the verified selected connection, not a
 caller principal, URL or authorization callback. The current same-lease parent
 must still contain the exact link. No target request is made when it does not;
 the main snapshot remains retained and the capture is partial.
+An item already in the current main population cannot also take a supplemental
+role. That selection returns partial `INPUT_GRANT_SCOPE_MISMATCH` before extra
+target reads, preserves the main snapshots and permits the next capture.
 
 The existing session, connection, page sink, request/detail/byte limits and original
 deadline cover dependency transport too. Authority is checked before each
@@ -121,10 +124,11 @@ an existing user database or activation of real provider/model access.
 
 Focused implementation tests are `project_management/tests/test_input_grants.py`,
 `test_input_grant_schema.py`, `test_dependency_capture_owners.py` and
-`test_dependency_archive_reads.py`. Frozen E1/E6 and E2/E3 acceptance is in
+`test_dependency_archive_reads.py`. Frozen E1-E6 acceptance is in
 `test_supplemental_input_proposal.py` and `test_supplemental_provider_authority_proposal.py`.
-E4/E5 formal revocation/race/source/budget qualification remains the third increment;
-its safety seams are implemented, not bypassed pending those tests.
+The third increment qualifies in-flight revocation, original request/byte budgets
+and source drift against the unchanged oracle. This is local synthetic qualification,
+not independent live-provider validation or eligibility for a supplemental AI profile.
 Current outcome and any release/gate blocker
 belong to the [sole task frontier](../../changes/add-provider-neutral-project-reporting/tasks.md).
 The [approved contract](../../changes/add-provider-neutral-project-reporting/supplemental-input-approval.md)

@@ -94,6 +94,11 @@ class ProviderCaptureLease:
             raise AccessError('CAPTURE_SINK_CONFLICT')
         if self.membership is None or marker not in self.membership.members:
             raise AccessError('INVALID_ARGUMENTS')
+        population = self.membership.fixed_population or tuple(
+            row.identity for row in self.membership.members
+        )
+        if any(identity.stable_id == target for identity in population):
+            raise InputGrantError('INPUT_GRANT_SCOPE_MISMATCH')
         result = self._observations.get(marker.identity.stable_id)
         snapshot = result.snapshot if result else None
         if snapshot is None or not snapshot.consistent or result.failures:

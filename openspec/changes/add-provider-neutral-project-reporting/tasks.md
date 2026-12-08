@@ -7,11 +7,11 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: E.I2 implemented, strict11 PASS; parent integrates the scoped increment. E.I1 committed62d6796; no whole-topic closure.
-Next: E.I3 E4/E5 formal qualification and one independent delta review.
+Now: E.I1/E.I2 committed62d6796/eb80a69; E.I3 qualified and independent overlap finding closed; scoped E technical completion only.
+Next: post-E source-closed MIG-11 contract/oracle preparation against the fixed donor; no automatic import/product activation.
 Blockers: no local implementation blocker; release/live/migration/human gates remain separate.
 D.I1-I3 locally accepted at73047e0: browser3, QA20, ego20, independent review; retained D24 proof, no whole-topic pass.
-E4/E5's six nodes remain marked/unrun; their original-session/recheck safety seams are implemented, not qualified here.
+E1-E6 total22 nodes qualified across bounded packets; only approved xfail markers removed, no oracle/support changes.
 Manifest appends only approved E1-E6; C1-C4/D/SUMMARY/support remain frozen. Final selected candidate needs bound SUMMARY proof.
 CLI plus five exact approved E ownership/API receipts expire2026-12-15; remove after authorized origin integration.
 Published origin remains2c276372; D stays local. No archive, real-call or activation claim.
@@ -23,31 +23,32 @@ Authority: no unconditional closure date, automatic human acceptance or parent s
 
 ## Current Owner Decisions
 
-- [x] E.I2 implementation2026-12-08, based on62d6796; parent owns integration, no commit/stage/push here.
-  Exact selection preflight, injected real authority/owned lease/current parent, one-hop original-session
-  Jira capture, role-separated existing archive and current-authority reads; no summary/profile expansion.
-  Source/budget/revocation rechecks and final project authority lock are present; E4/E5 remain unrun/marked.
-  Evidence root `D:\AIGC\input-e-implementation-20261208`; every leaf keeps exact `command.json`,
-  `junit.xml`, `job.json`, stdout/stderr. Selected dev12 Python `-I -B`, owned no-dotenv runner,
-  explicit selectors, original Job300s/cleanup5s. No full205/default pytest, extra agents or real calls.
-  Strict `E2-strict-preflight-a`:3 PASS/JUnit73.378s/Job83.004s; `E2-strict-preflight-b`:3/73.315s/82.750s;
-  `E2-strict-final-pair`:2/83.612s/87.215s; `E2-strict-provider`:3/97.348s/100.409s.
-  These four reports cover all11 E2/E3 nodes; compute_done reports E2/E3 DONE,2/23 overall (other ids NOT_RUN).
-  `E2-E3-strict-positive`:2 PASS/73.765s/77.055s includes real initial/delta metadata-only nonregression.
-  `E2-owners-final`:10 PASS/23.684s/26.684s; `E2-read-owner-verified`:1/67.230s/70.617s.
-  Owner proof covers foreign lease/grants, enumeration-not-relation, missing/tampered intent/role,
-  source resolution, normal source-chain exclusion, real factory wiring and isolated Django check.
-  Affected `E2-affected-{provider,summary,capture-a,archive-a,archive-recovery,archive-admission}`:
-  parent-authenticated31/13/3/3/3/6 PASS (59, correcting handback159); every Job exit0/normal/complete-empty.
-  `E2-affected-factories`:8 PASS/JUnit2.242s/Job4.994s, same normal-empty receipt; no runtime activation.
-  RED kept: `E2-red-preflight`1 and `E2-red-provider-archive`3 (missing constructor capability);
-  `E2-owner-red`2 (missing intent/factory); `E2-read-owner-red`1 (source-resolution guard).
-  `E2-provider-first-edit` is a distinct import-export collection error. Failed Jobs retain emergency cleanup,
-  not normal success; all later fixes have separate leaves. Frozen oracle delta from62d6796 deletes only4 E2/E3 xfails.
-  Fresh-fetch `E2-boundary-final.json`:1522 files/62 unchanged violations; only exact registration keys
-  `files:project_management.capture:project_management/services/dependency_archive.py` and
-  `files:project_management.capture:project_management/services/dependency_capture.py`: parent adds only exact approved receipts.
-  Strict OpenSpec, size24 (including preserved user file), whitespace PASS; tasks condensed using exact history commits.
+- [x] E.I3 qualification2026-12-08: E2 product bytes unchanged; six E4/E5 nodes
+  passed first with --runxfail, then strict after only their three marker removals.
+  Evidence root unchanged: `E3-{revocation,budgets,source}-strict` respectively
+  1/2/3 PASS; JUnit74.131/90.167/75.434s, Job77.312/93.234/78.579s.
+  All six normal root0/complete-empty; qualification-first receipts stay separate.
+  Scope is local grant/capture/read; attachment/profile/import/AIB/live/human remain open.
+  Independent reviewer b1a2c60a reran3 real owner/archive nodes (normal65.082s);
+  found one reachable main-member/dependency overlap that poisoned partial finalization.
+  `E3-overlap-red` reproduced ARCHIVE_MANIFEST_INVALID. Provider lease now refuses
+  the role overlap before extra IO/staging; archive role checks remain unchanged.
+  New regression proves partial main snapshots, no extra target pass, no supplemental
+  read and a successful next capture. `E3-overlap-final`2 PASS/Job140.679s;
+  `E3-overlap-provider`3 PASS/92.523s; both normal-empty. Original E3-overlap-green
+  remains1FAIL/1PASS: new test expected1 instead of the adapter's existing2 detail reads.
+  Both failed attempts used emergency-empty cleanup, not normal qualification.
+  Reviewer finding-only follow-up closes P2 without another broad review.
+  Guard-only repair refreshes positive/provider consumers; unchanged DB/grant/session/
+  budget/revocation assertions retain their bound proof. Frozen oracle/support untouched.
+- [x] E.I2 completed at eb80a69: exact commands, RED/cleanup, timings, registration
+  decisions and corrected59+8 affected-case counts are in that commit's tasks.md.
+- Post-E finite replan: the three implementation increments are consumed. Next is
+  one MIG-11 source-closed import contract/oracle proposal, not another E feature.
+  Fixed donor3d06b7a is available from the documented local bundle in
+  `D:\AIGC\input-f-source-20261208.git`; no donor runtime or historical user data read.
+  Body-to-AI/profile, binary attachments, product protection, named AIB consumers,
+  HSD reference/live and human gates remain retained; none is silently marked done.
 - E.I1 completed at62d6796: strict E1/E6 five PASS, owner13/affected46; original commands, timings,
   RED/cleanup distinctions and config receipts are preserved exactly in
   `62d6796:openspec/changes/add-provider-neutral-project-reporting/tasks.md`.
