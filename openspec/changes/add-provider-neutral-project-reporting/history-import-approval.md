@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: accepted
 owner: project_management
 created: 2026-12-08
 docs_impact: none
@@ -9,9 +9,9 @@ implemented_by: []
 
 # MIG-11 / W4.IMPORT: history-only import approval
 
-**Human checkpoint required.** This is one contract attachment, not another ledger.
-`tasks.md` remains execution authority. No product implementation, manifest activation,
-publication, real migration, donor execution or human acceptance is authorized here.
+**Approved 2026-12-08T22:59:37+08:00 against b886229.** This is one contract
+attachment, not another ledger. `tasks.md` records the approval and continuing
+authority for the existing plan. Execution permission is not evidence of acceptance.
 R2 triggers: public API, durable history, cross-repository provenance and recovery.
 `docs_impact:none`: proposal/tests only; current human docs must not advertise this API.
 
@@ -270,7 +270,7 @@ and human acceptance. It is not whole reporting/W7/release closure.
 
 ## Manifest succession, validation and checkpoint
 
-`history-import-feature-append.json` is a separate RFC6902 array; **do not apply now**.
+`history-import-feature-append.json` is the approved RFC6902 append, applied at checkpoint.
 Before applying, human/tool must compare raw `feature_list.json` bytes:
 SHA-256 `327b4a199535d32f8d0170a5962406267f331934b60aa9139c7da4afc0b5ccb5`,
 exactly23 features, last `INPUT-E-6`. No newline/BOM/canonical normalization before
@@ -310,8 +310,7 @@ with report selection/publication triggers that additional real-storage regressi
 Host default wiring still needs I3 proof.
 No browser, live provider, real donor history, real migration, Grafana or release gates ran.
 
-Human decisions needed: approve exact F1-F3 oracle/support bytes and raw-hash guarded
-append; approve custody-only source binding/current Jira frozen-target restriction;
-approve proposed DTO/error/CLI/persistence/replay semantics and three-increment budget.
-Then apply only the approved append, freeze this oracle, execute I1-I3. Until then:
-**proposal-only, not product PASS and not authorization to migrate data.**
+The owner approved exact F1-F3 oracle/support, raw-hash guarded append, custody-only
+source binding/current Jira frozen-target restriction, DTO/error/CLI/persistence/replay
+semantics and three-increment budget. Oracle is frozen at b886229; execute I1-I3.
+This approval is not product PASS, an executed real migration or final human acceptance.

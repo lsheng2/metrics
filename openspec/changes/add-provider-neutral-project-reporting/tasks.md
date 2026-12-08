@@ -7,28 +7,33 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: E closed locally at c5975d1; MIG-11/W4.IMPORT contract +33-node oracle proposal verified for local commit, not approved.
-Next: human checkpoint on history-import-approval.md, its exact oracle/support and guarded23->26 feature append; then I1-I3.
-Blockers: new business oracle requires human approval, not another generic reviewer; release/live/migration gates remain separate.
+Now: MIG-11 b886229 approved2026-12-08T22:59:37+08:00; exact33-node oracle frozen and guarded23->26 append applied.
+Next: integrate completed D/E/proposal commits, retire their transition receipts, then implement F.I1 owned history-import workflow.
+Blockers: none for planned implementation/integration; missing external inputs and actual human observations cannot be fabricated.
 D.I1-I3 locally accepted at73047e0: browser3, QA20, ego20, independent review; retained D24 proof, no whole-topic pass.
 E1-E6 total22 nodes qualified across bounded packets; only approved xfail markers removed, no oracle/support changes.
-Manifest appends only approved E1-E6; C1-C4/D/SUMMARY/support remain frozen. Final selected candidate needs bound SUMMARY proof.
+Manifest appends approved IMPORT-F-1/F-2/F-3 only; prior23 features/oracles remain frozen. Final candidate needs bound SUMMARY proof.
 CLI plus five exact approved E ownership/API receipts expire2026-12-15; remove after authorized origin integration.
 Published origin remains2c276372; D stays local. No archive, real-call or activation claim.
 Assumptions: admitted dev12/de8c007, synthetic nonhost, original Job300s/cleanup5s.
 Files: history-import approval/append/source inventory; six new PM test/support/helper files; original tasks only. No product edits.
 Prior owned Jobs/ego cleanup and E failed attempts remain recorded in their original receipts.
 Untracked user review feedback preserved; AIB2570cab remains clean and unchanged.
-Authority: no unconditional closure date, automatic human acceptance or parent scope removal.
+Authority: user delegates remaining decisions/execution within existing plan through topic closure; no fabricated human acceptance or scope removal.
 
 ## Current Owner Decisions
 
-- MIG-11 proposal2026-12-08 (not approved): `history-import-approval.md` contains10
+- Checkpoint 1: approved2026-12-08T22:59:37.698+08:00 (`b8862291faa8e6f52680950d4e0c4e04538e286b`).
+  Owner: "如果是按照之前计划，你无需每次申请授权。现在授权你everything until topic closure".
+  Approves exact MIG-11 contract/oracle/append and I1-I3; delegates subsequent decisions
+  and planned execution/integration without repeated packet approvals. No invented inputs,
+  unsafe shared-process operations or automatic human acceptance; report actual evidence.
+- MIG-11 proposal2026-12-08 (approved above): `history-import-approval.md` contains10
   GWT examples, exact DTO/API/CLI/current-data separation, allowed owners and I1-I3.
   Separate `history-import-feature-append.json` proposes F1/F2/F3,33 exact nodes.
-  Active23-feature raw SHA256 remains
+  Pre-append23-feature raw SHA256 verified
   `327b4a199535d32f8d0170a5962406267f331934b60aa9139c7da4afc0b5ccb5`.
-  Active manifest/approved oracle/profile/boundaries unchanged; proposal-only local commit, no push/product code.
+  Active manifest adds only the three approved rows; oracle/profile/boundaries unchanged at checkpoint.
   `evidence/history-import-source-closure.json` binds89 real Git blob SHA1s:
   fixed3d06b7a4a25434ee2fa133c9b4bef5f9c7c1366d,48 selected +41 explicit boundaries.
   Source-only read; no donor execution/.local/snapshot/real history; synthetic fixture retains prefix/segments/raw materials/old summary/source loss.
@@ -42,48 +47,12 @@ Authority: no unconditional closure date, automatic human acceptance or parent s
   zero executed/Job4.679s; both normal-empty. Exact invocation in approval attachment.
   Prior receipts retained;33 oracle assertions unchanged; accepted-baseline not rerun.
   Parent staged gate removed one source-support EOF blank line only (Git LF/AST verified); no behavior or oracle amendment.
-- F validation evidence root: `D:\AIGC\history-import-proposal-20261208`.
-  Every pytest leaf uses selected Python `D:\AIGC\d12-1202\venv-r2\Scripts\python.exe`,
-  `-I -B`, isolated no-dotenv runner, original owned Job300s/cleanup5s, no donor runtime.
-  `command.json` preserves exact child argv; `stdout.log`, `stderr.log`, `junit.xml`,
-  `job.json` remain at each unique leaf (initial plugin failure produced no JUnit).
-  Final accepted baseline includes a real nonempty current accepted summary/review;
-  real PM API/ORM/frozen-list/provider-adapter/Git, only external HTTP/task SPI scripted.
-  Existing `test_capture_archive_orm.py` owner/read non-regression also passes.
-  | Leaf | Outcome | JUnit / whole Job seconds | Cleanup |
-  | --- | --- | --- | --- |
-  | accepted-baseline |2 PASS, shared fixture + existing ORM/archive|72.635 /75.840|normal root0 complete-empty|
-  | proposal-final |3 PASS schema/blob-map checks;33 XFAIL API absent|35.077 /38.263|normal root0 complete-empty|
-  | oracle-sealed |33 XFAIL after explicit every-file hash/size and all capture-time assertions|7.402 /10.779|normal root0 complete-empty|
-  | final-origin-red |33 intentional failures with --runxfail; all first history_import imports|7.064 /11.014|emergency complete-empty, not normal qualification|
-  | future-initial |pytest-asyncio unset-loop warning became configuration error|no JUnit /2.800|root3 emergency-empty|
-  | fixture-baseline |2 PASS +2 schema FAIL: missing statusCategory|58.182 /61.426|root1 emergency-empty|
-  | fixture-schema |2 FAIL: qualification wrapper retained batch root instead of candidate-only schema|15.601 /18.612|root1 emergency-empty|
-  | artifact-check |1 FAIL: transcribed paths.py blob hash extra character|12.505 /15.719|root1 emergency-empty|
-  Corrected only new fixture/qualification/artifact bytes; all failed receipts remain.
-  Intermediate normal proofs remain: future-admission20XFAIL5.596/8.872;
-  fixture-schema-final2PASS15.471/18.412; artifact-final1PASS17.721/20.792;
-  future-complete33XFAIL7.134/10.600; target-baseline-final2PASS45.887/48.977.
-  Earlier future-origin-red33 expected ImportErrors7.698/10.913 is emergency-empty.
-  JUnit skipped entries omit traceback; --runxfail JUnit explicitly verifies every
-  absent-capability origin, not fixture/schema/setup failures. No xfail is acceptance.
-  Segment negative fixture was strengthened before final proof: corrupt original
-  owning capture bytes with consistent manifest hashes, not an irrelevant later commit.
-  Final seal strengthened assertions behind absent API; unchanged setup retains accepted-baseline/proposal-final static proof.
-  Original raw commands (historical authoring selectors superseded; unique leaves must not be overwritten):
-  `$py='D:\AIGC\d12-1202\venv-r2\Scripts\python.exe'; $e='D:\AIGC\history-import-proposal-20261208'`
-  `$runner='scripts\validation\run_owned_report_tests.py'; $q='project_management/tests/test_history_import_fixture_qualification.py'`
-  `$p='project_management/tests/test_history_import_proposal.py'; $r='project_management/tests/test_history_import_resilience_proposal.py'`
-  `& $py -I -B $runner --python $py --artifacts "$e\accepted-baseline" --timeout 300 -- "${q}::test_shared_target_fixture_has_real_current_capture_and_no_import" project_management/tests/test_capture_archive_orm.py -q --tb=short -p no:cacheprovider -o asyncio_default_fixture_loop_scope=function --junitxml="$e\accepted-baseline\junit.xml"`
-  `& $py -I -B $runner --python $py --artifacts "$e\proposal-final" --timeout 300 -- $p $r "${q}::test_native_fixture_matches_frozen_source_schemas_and_hashes" "${q}::test_source_blob_inventory_and_manifest_append_are_exact" -q --tb=short -rx -p no:cacheprovider -o xfail_strict=true -o asyncio_default_fixture_loop_scope=function --junitxml="$e\proposal-final\junit.xml"`
-  `& $py -I -B $runner --python $py --artifacts "$e\final-origin-red" --timeout 300 -- $p $r --runxfail -q --tb=short -p no:cacheprovider -o asyncio_default_fixture_loop_scope=function --junitxml="$e\final-origin-red\junit.xml"`
-  `& $py -I -B $runner --python $py --artifacts "$e\oracle-sealed" --timeout 300 -- $p $r -q --tb=short -rx -p no:cacheprovider -o xfail_strict=true -o asyncio_default_fixture_loop_scope=function --junitxml="$e\oracle-sealed\junit.xml"`
-  Gates: selected `-I -B scripts/check_file_size_limits.py --include-untracked`
-  (10 files incl preserved untracked feedback), `check_diff_whitespace.py --include-untracked`,
-  and `openspec validate add-provider-neutral-project-reporting --strict` PASS.
-  No Django wiring/product change, so no Django/boundary/browser/live/release claim.
-  No D/E/SUMMARY/full205 rerun or third review. Human exact-oracle/append checkpoint
-  is next; current-data custody choices and I1-I3 budget need approval. W4 stays open.
+- F proposal evidence: `D:\AIGC\history-import-proposal-20261208`; exact commands,
+  all original failure/normal cleanup distinctions and timings remain in
+  `b886229:openspec/changes/add-provider-neutral-project-reporting/tasks.md`.
+  accepted-baseline2 PASS, authoring-separated3 PASS, oracle-sealed33 XFAIL;
+  final-origin-red33 intentional absent-API failures, not feature acceptance.
+  No product bytes changed for checkpoint; reuse these bound proofs, no broad rerun.
 - [x] E.I3 completed at c5975d1: six E4/E5 nodes strict; independent b1a2c60a
   overlap finding closed with provider admission refusal and real recovery proof.
   Exact commands, timings, RED/fixture-error attempts and normal/emergency cleanup:
