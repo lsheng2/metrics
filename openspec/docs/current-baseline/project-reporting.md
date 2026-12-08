@@ -16,6 +16,12 @@ Chiplet不是生产代码中的固定项目。用户可以创建任意命名项�
 报告读取与按钮延迟已通过本机限定性能门槛，完整provider覆盖和正式运行仍未完成。
 内部合成能力不等于真实来源或真实模型已经上线。
 
+已实现本机 owned historical import 的 preview/apply/list/get/item/read-file 流程；
+导入只写独立 `history_imports` 历史命名空间，英文与中文旧摘要均保持
+`historical_only`，不改当前采集、accepted summary 或报告。配置、CLI、当前支持格式
+及尚待 F.I2/F.I3 资格验证的拒绝/恢复边界见
+[历史导入操作说明](../../../docs/development/project-history-import.md)。
+
 Dashboard当前消费的是manifest固定的embedded runtime，而不是AIB仓库HEAD。
 Sample/RCA AppPackage与旧SoC/Query profile属于不同执行链，不能互相继承资格。
 当前制品身份、多应用能力缺口和剩余native路径边界见

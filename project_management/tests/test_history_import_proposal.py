@@ -18,7 +18,6 @@ from project_management.tests.provider_list_approval_proposal_support import uid
 pytestmark = pytest.mark.django_db
 
 
-@pytest.mark.xfail(reason='IMPORT-F-1 EXP-1 future history import API')
 def test_owned_preview_apply_list_item_and_exact_originals(target):
     from project_management.app.api import history_import as api
 
@@ -42,7 +41,6 @@ def test_owned_preview_apply_list_item_and_exact_originals(target):
     unchanged(s)
 
 
-@pytest.mark.xfail(reason='IMPORT-F-1 EXP-2 future historical language separation')
 @pytest.mark.parametrize('language', ['en', 'zh-CN'])
 def test_historical_language_never_adopts_current_summary(target, language):
     from project_management.app.api import history_import as api
@@ -153,7 +151,6 @@ def test_all_retained_consumers_recheck_owner(target, operation):
     unchanged(s)
 
 
-@pytest.mark.xfail(reason='IMPORT-F-1 EXP-7 future trusted CLI composition')
 def test_cli_preview_apply_and_query_use_real_service(target):
     from project_management.app.api import history_import as api
     from project_management.management.commands.project_history import Command

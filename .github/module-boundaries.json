@@ -103,6 +103,15 @@
     "project_management.capture": {
       "files": [
         "project_management/app/api/capture_archive.py", "project_management/app/api/project_capture.py",
+        "project_management/app/api/history_import.py",
+        "project_management/history_import/__init__.py",
+        "project_management/history_import/authority.py",
+        "project_management/history_import/native.py",
+        "project_management/history_import/native_capture.py",
+        "project_management/history_import/native_result.py",
+        "project_management/history_import/retained.py",
+        "project_management/history_import/service.py",
+        "project_management/history_import/source_io.py",
         "project_management/services/capture*.py", "project_management/services/archive_*.py",
         "project_management/services/provider_list_input.py",
         "project_management/services/input_grants.py",
@@ -115,7 +124,8 @@
         "project_management.runs.values", "project_management.storage", "project_management.values",
         "project_management.out"
       ],
-      "public": ["project_management/app/api/capture_archive.py", "project_management/app/api/project_capture.py"]
+      "public": ["project_management/app/api/capture_archive.py", "project_management/app/api/project_capture.py",
+                 "project_management/app/api/history_import.py"]
     },
     "project_management.runs": {
       "files": [

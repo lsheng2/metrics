@@ -1,1 +1,62 @@
-[]
+[
+  {
+    "path": ".github/module-boundaries.json", "rule": "config_relaxed",
+    "target": "files:project_management.capture:project_management/app/api/history_import.py",
+    "wp": "MIG-11 F.I1", "reason": "2026-12-08 approved owned historical API registration; no allow-edge expansion.",
+    "expires_on": "2026-12-15"
+  },
+  {
+    "path": ".github/module-boundaries.json", "rule": "config_relaxed",
+    "target": "public:project_management.capture:project_management/app/api/history_import.py",
+    "wp": "MIG-11 F.I1", "reason": "2026-12-08 approved sole public historical API; no other public path.",
+    "expires_on": "2026-12-15"
+  },
+  {
+    "path": ".github/module-boundaries.json", "rule": "config_relaxed",
+    "target": "files:project_management.capture:project_management/history_import/__init__.py",
+    "wp": "MIG-11 F.I1", "reason": "2026-12-08 approved private PM import package identity.",
+    "expires_on": "2026-12-15"
+  },
+  {
+    "path": ".github/module-boundaries.json", "rule": "config_relaxed",
+    "target": "files:project_management.capture:project_management/history_import/authority.py",
+    "wp": "MIG-11 F.I1", "reason": "2026-12-08 approved current target admission under existing capture owner.",
+    "expires_on": "2026-12-15"
+  },
+  {
+    "path": ".github/module-boundaries.json", "rule": "config_relaxed",
+    "target": "files:project_management.capture:project_management/history_import/native.py",
+    "wp": "MIG-11 F.I1", "reason": "2026-12-08 approved native inventory orchestration, not a public adapter.",
+    "expires_on": "2026-12-15"
+  },
+  {
+    "path": ".github/module-boundaries.json", "rule": "config_relaxed",
+    "target": "files:project_management.capture:project_management/history_import/native_capture.py",
+    "wp": "MIG-11 F.I1", "reason": "2026-12-08 approved private plain capture validation; unsupported variants refuse.",
+    "expires_on": "2026-12-15"
+  },
+  {
+    "path": ".github/module-boundaries.json", "rule": "config_relaxed",
+    "target": "files:project_management.capture:project_management/history_import/native_result.py",
+    "wp": "MIG-11 F.I1", "reason": "2026-12-08 approved historical summary/result closure, no adoption authority.",
+    "expires_on": "2026-12-15"
+  },
+  {
+    "path": ".github/module-boundaries.json", "rule": "config_relaxed",
+    "target": "files:project_management.capture:project_management/history_import/retained.py",
+    "wp": "MIG-11 F.I1", "reason": "2026-12-08 approved committed-manifest historical reads in existing archive.",
+    "expires_on": "2026-12-15"
+  },
+  {
+    "path": ".github/module-boundaries.json", "rule": "config_relaxed",
+    "target": "files:project_management.capture:project_management/history_import/service.py",
+    "wp": "MIG-11 F.I1", "reason": "2026-12-08 approved owned plan/command/CAS workflow; no second scheduler.",
+    "expires_on": "2026-12-15"
+  },
+  {
+    "path": ".github/module-boundaries.json", "rule": "config_relaxed",
+    "target": "files:project_management.capture:project_management/history_import/source_io.py",
+    "wp": "MIG-11 F.I1", "reason": "2026-12-08 approved explicit read-only custody adapter; no environment discovery.",
+    "expires_on": "2026-12-15"
+  }
+]

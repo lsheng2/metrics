@@ -65,3 +65,18 @@ def build_supplemental_input_service():
     return SupplementalInputService(
         project_api, build_capture_archive_service(project_api=project_api),
     )
+
+
+def build_history_import_service():
+    from bug_metrics.app.api.provider_profile_registry import ProjectProviderProfileRegistry
+    from project_management.app.api.history_import import HistoryImportService, HistorySourceBinding
+
+    project_api = build_project_api()
+    # Explicit trusted custody only; never discover old workspaces from the environment.
+    bindings = tuple(HistorySourceBinding(
+        row['source_id'], Path(row['root']), row['source_workspace_id'],
+    ) for row in getattr(settings, 'METRICS_PROJECT_HISTORY_SOURCES', ()))
+    return HistoryImportService(
+        project_api, build_capture_archive_service(project_api=project_api),
+        source_bindings=bindings, profile_registry=ProjectProviderProfileRegistry.load_default(),
+    )

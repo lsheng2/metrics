@@ -59,3 +59,4 @@ from project_management.models_report_series import (
 )
 from project_management.models_provider_lists import ProjectFrozenList
 from project_management.models_input_grants import ProjectInputGrant, ProjectInputGrantRevision
+from project_management.models_history_import import ProjectHistoryImportPlan, ProjectHistoryImportCommand
