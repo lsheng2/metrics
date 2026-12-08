@@ -7,21 +7,28 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: owner resumes execution at2026-12-08 14:20; reviewer withdraws F1's current-P2/blocking classification.
+Now: owner authorized bounded publication at2026-12-08 15:13; f57c180 verified on origin/main.
 F1 remains a conditional risk; C5 is technically closed only within its approved scope, not whole-topic acceptance.
-F2 fresh fetch confirms13 transitional rules already integrated; remove those unused exceptions only.
-Remaining3 C1 exceptions retain Dec10 expiry/Dec11 first failure; integration authority remains required.
+F2: all16 transitions now integrated; remaining3 C1 exceptions removed after actual origin admission.
+No expiry extended, rule widened or baseline relaxed; the exception list is empty.
 F3 accepted:SoC confidence-based verified is not independent verification; no SoC qualification claimed.
-Next: commit validated F2 cleanup, then finalize executable D oracle/capability-succession proposal.
-Prepared candidate:33fb6c7 with admitted dev12/de8c007; PREPARED_NOT_ACCEPTED,not published or activated.
-Blockers: actual integration/publication authority,external/human gates and retained parent contract work.
-D scope/oracle succession needs one real checkpoint; technical preparation does not need repeated generic approval.
+Next: verify/publish this two-file cleanup; D proposal/implementation stays outside this publication.
+Dynamic product code published through f57c180 with admitted dev12/de8c007; not activated or human accepted.
+Blockers: external/human gates and retained parent contract work; code publication is not activation.
+D progression is recorded separately on the unpublished local continuation, not inferred from this cleanup.
 Assumptions: no real provider/model/data action,L2,ordinary-serve rerun or immutable artifact promotion.
-Files: this ledger and expired-transition cleanup; acceptance owner drafts D proposal/test files separately.
+Files: this ledger and remaining3 exception removals, based only on f57c180.
 Authority: Dec18 calendar target withdrawn; no unconditional whole-topic close date and no parent scope deletion.
 
 ## Current Owner Decisions
 
+- Bounded publication approved2026-12-08T15:13:50+08:00. Publish Dashboard only
+  through f57c180, verify origin, then remove the3 integrated C1 exceptions and
+  publish only that cleanup/ledger delta. First push verified exact remote SHA
+  f57c180b1d65ccfbd13866b2144313f13901ad3e. Use an isolated f57c180 worktree so
+  the local D proposal and later implementation are not published accidentally.
+  No AIB/data-Git/runtime activation, real call, migration or human acceptance.
+  Empty exceptions do not erase the existing62 violation baseline or parent work.
 - Resume,2026-12-08T14:20:05+08:00: owner forwards reviewer withdrawal of the
   F1 current-P2/must-fix classification and requests execution to topic closure
   on the refined path. This supersedes the F1 blocker in the unchanged original
