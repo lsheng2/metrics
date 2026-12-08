@@ -7,44 +7,92 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: E.I1/E.I2 committed62d6796/eb80a69; E.I3 qualified and independent overlap finding closed; scoped E technical completion only.
-Next: post-E source-closed MIG-11 contract/oracle preparation against the fixed donor; no automatic import/product activation.
-Blockers: no local implementation blocker; release/live/migration/human gates remain separate.
+Now: E closed locally at c5975d1; MIG-11/W4.IMPORT contract +33-node oracle proposal verified for local commit, not approved.
+Next: human checkpoint on history-import-approval.md, its exact oracle/support and guarded23->26 feature append; then I1-I3.
+Blockers: new business oracle requires human approval, not another generic reviewer; release/live/migration gates remain separate.
 D.I1-I3 locally accepted at73047e0: browser3, QA20, ego20, independent review; retained D24 proof, no whole-topic pass.
 E1-E6 total22 nodes qualified across bounded packets; only approved xfail markers removed, no oracle/support changes.
 Manifest appends only approved E1-E6; C1-C4/D/SUMMARY/support remain frozen. Final selected candidate needs bound SUMMARY proof.
 CLI plus five exact approved E ownership/API receipts expire2026-12-15; remove after authorized origin integration.
 Published origin remains2c276372; D stays local. No archive, real-call or activation claim.
 Assumptions: admitted dev12/de8c007, synthetic nonhost, original Job300s/cleanup5s.
-Files: PM capture/dependency archive/grant reads/storage admission/factories; provider access/lease/session/Jira; tests/docs/map/frontier.
+Files: history-import approval/append/source inventory; six new PM test/support/helper files; original tasks only. No product edits.
 Prior owned Jobs/ego cleanup and E failed attempts remain recorded in their original receipts.
 Untracked user review feedback preserved; AIB2570cab remains clean and unchanged.
 Authority: no unconditional closure date, automatic human acceptance or parent scope removal.
 
 ## Current Owner Decisions
 
-- [x] E.I3 qualification2026-12-08: E2 product bytes unchanged; six E4/E5 nodes
-  passed first with --runxfail, then strict after only their three marker removals.
-  Evidence root unchanged: `E3-{revocation,budgets,source}-strict` respectively
-  1/2/3 PASS; JUnit74.131/90.167/75.434s, Job77.312/93.234/78.579s.
-  All six normal root0/complete-empty; qualification-first receipts stay separate.
-  Scope is local grant/capture/read; attachment/profile/import/AIB/live/human remain open.
-  Independent reviewer b1a2c60a reran3 real owner/archive nodes (normal65.082s);
-  found one reachable main-member/dependency overlap that poisoned partial finalization.
-  `E3-overlap-red` reproduced ARCHIVE_MANIFEST_INVALID. Provider lease now refuses
-  the role overlap before extra IO/staging; archive role checks remain unchanged.
-  New regression proves partial main snapshots, no extra target pass, no supplemental
-  read and a successful next capture. `E3-overlap-final`2 PASS/Job140.679s;
-  `E3-overlap-provider`3 PASS/92.523s; both normal-empty. Original E3-overlap-green
-  remains1FAIL/1PASS: new test expected1 instead of the adapter's existing2 detail reads.
-  Both failed attempts used emergency-empty cleanup, not normal qualification.
-  Reviewer finding-only follow-up closes P2 without another broad review.
-  Guard-only repair refreshes positive/provider consumers; unchanged DB/grant/session/
-  budget/revocation assertions retain their bound proof. Frozen oracle/support untouched.
+- MIG-11 proposal2026-12-08 (not approved): `history-import-approval.md` contains10
+  GWT examples, exact DTO/API/CLI/current-data separation, allowed owners and I1-I3.
+  Separate `history-import-feature-append.json` proposes F1/F2/F3,33 exact nodes.
+  Active23-feature raw SHA256 remains
+  `327b4a199535d32f8d0170a5962406267f331934b60aa9139c7da4afc0b5ccb5`.
+  Active manifest/approved oracle/profile/boundaries unchanged; proposal-only local commit, no push/product code.
+  `evidence/history-import-source-closure.json` binds89 real Git blob SHA1s:
+  fixed3d06b7a4a25434ee2fa133c9b4bef5f9c7c1366d,48 selected +41 explicit boundaries.
+  Source-only read; no donor execution/.local/snapshot/real history; synthetic fixture retains prefix/segments/raw materials/old summary/source loss.
+  Semantic delta/comparison/supersession/input-segment/visibility obligations remain
+  explicit I2/I3 requirements, not claimed parity. No principal mapping or adoption.
+  docs_impact:none: proposal only; current human docs intentionally unchanged.
+- F authoring separation (parent correction): `history_import_authoring_qualification.py`
+  is explicitly invoked proposal-only; normal test file retains only real target regression.
+  No normal donor dependency or post-append23/hash gate; raw approval guard stays exact.
+  `authoring-separated`:3 PASS/JUnit28.654s/Job31.728s; `regression-discovery`:1 collected,
+  zero executed/Job4.679s; both normal-empty. Exact invocation in approval attachment.
+  Prior receipts retained;33 oracle assertions unchanged; accepted-baseline not rerun.
+  Parent staged gate removed one source-support EOF blank line only (Git LF/AST verified); no behavior or oracle amendment.
+- F validation evidence root: `D:\AIGC\history-import-proposal-20261208`.
+  Every pytest leaf uses selected Python `D:\AIGC\d12-1202\venv-r2\Scripts\python.exe`,
+  `-I -B`, isolated no-dotenv runner, original owned Job300s/cleanup5s, no donor runtime.
+  `command.json` preserves exact child argv; `stdout.log`, `stderr.log`, `junit.xml`,
+  `job.json` remain at each unique leaf (initial plugin failure produced no JUnit).
+  Final accepted baseline includes a real nonempty current accepted summary/review;
+  real PM API/ORM/frozen-list/provider-adapter/Git, only external HTTP/task SPI scripted.
+  Existing `test_capture_archive_orm.py` owner/read non-regression also passes.
+  | Leaf | Outcome | JUnit / whole Job seconds | Cleanup |
+  | --- | --- | --- | --- |
+  | accepted-baseline |2 PASS, shared fixture + existing ORM/archive|72.635 /75.840|normal root0 complete-empty|
+  | proposal-final |3 PASS schema/blob-map checks;33 XFAIL API absent|35.077 /38.263|normal root0 complete-empty|
+  | oracle-sealed |33 XFAIL after explicit every-file hash/size and all capture-time assertions|7.402 /10.779|normal root0 complete-empty|
+  | final-origin-red |33 intentional failures with --runxfail; all first history_import imports|7.064 /11.014|emergency complete-empty, not normal qualification|
+  | future-initial |pytest-asyncio unset-loop warning became configuration error|no JUnit /2.800|root3 emergency-empty|
+  | fixture-baseline |2 PASS +2 schema FAIL: missing statusCategory|58.182 /61.426|root1 emergency-empty|
+  | fixture-schema |2 FAIL: qualification wrapper retained batch root instead of candidate-only schema|15.601 /18.612|root1 emergency-empty|
+  | artifact-check |1 FAIL: transcribed paths.py blob hash extra character|12.505 /15.719|root1 emergency-empty|
+  Corrected only new fixture/qualification/artifact bytes; all failed receipts remain.
+  Intermediate normal proofs remain: future-admission20XFAIL5.596/8.872;
+  fixture-schema-final2PASS15.471/18.412; artifact-final1PASS17.721/20.792;
+  future-complete33XFAIL7.134/10.600; target-baseline-final2PASS45.887/48.977.
+  Earlier future-origin-red33 expected ImportErrors7.698/10.913 is emergency-empty.
+  JUnit skipped entries omit traceback; --runxfail JUnit explicitly verifies every
+  absent-capability origin, not fixture/schema/setup failures. No xfail is acceptance.
+  Segment negative fixture was strengthened before final proof: corrupt original
+  owning capture bytes with consistent manifest hashes, not an irrelevant later commit.
+  Final seal strengthened assertions behind absent API; unchanged setup retains accepted-baseline/proposal-final static proof.
+  Original raw commands (historical authoring selectors superseded; unique leaves must not be overwritten):
+  `$py='D:\AIGC\d12-1202\venv-r2\Scripts\python.exe'; $e='D:\AIGC\history-import-proposal-20261208'`
+  `$runner='scripts\validation\run_owned_report_tests.py'; $q='project_management/tests/test_history_import_fixture_qualification.py'`
+  `$p='project_management/tests/test_history_import_proposal.py'; $r='project_management/tests/test_history_import_resilience_proposal.py'`
+  `& $py -I -B $runner --python $py --artifacts "$e\accepted-baseline" --timeout 300 -- "${q}::test_shared_target_fixture_has_real_current_capture_and_no_import" project_management/tests/test_capture_archive_orm.py -q --tb=short -p no:cacheprovider -o asyncio_default_fixture_loop_scope=function --junitxml="$e\accepted-baseline\junit.xml"`
+  `& $py -I -B $runner --python $py --artifacts "$e\proposal-final" --timeout 300 -- $p $r "${q}::test_native_fixture_matches_frozen_source_schemas_and_hashes" "${q}::test_source_blob_inventory_and_manifest_append_are_exact" -q --tb=short -rx -p no:cacheprovider -o xfail_strict=true -o asyncio_default_fixture_loop_scope=function --junitxml="$e\proposal-final\junit.xml"`
+  `& $py -I -B $runner --python $py --artifacts "$e\final-origin-red" --timeout 300 -- $p $r --runxfail -q --tb=short -p no:cacheprovider -o asyncio_default_fixture_loop_scope=function --junitxml="$e\final-origin-red\junit.xml"`
+  `& $py -I -B $runner --python $py --artifacts "$e\oracle-sealed" --timeout 300 -- $p $r -q --tb=short -rx -p no:cacheprovider -o xfail_strict=true -o asyncio_default_fixture_loop_scope=function --junitxml="$e\oracle-sealed\junit.xml"`
+  Gates: selected `-I -B scripts/check_file_size_limits.py --include-untracked`
+  (10 files incl preserved untracked feedback), `check_diff_whitespace.py --include-untracked`,
+  and `openspec validate add-provider-neutral-project-reporting --strict` PASS.
+  No Django wiring/product change, so no Django/boundary/browser/live/release claim.
+  No D/E/SUMMARY/full205 rerun or third review. Human exact-oracle/append checkpoint
+  is next; current-data custody choices and I1-I3 budget need approval. W4 stays open.
+- [x] E.I3 completed at c5975d1: six E4/E5 nodes strict; independent b1a2c60a
+  overlap finding closed with provider admission refusal and real recovery proof.
+  Exact commands, timings, RED/fixture-error attempts and normal/emergency cleanup:
+  `c5975d1:openspec/changes/add-provider-neutral-project-reporting/tasks.md`.
+  Frozen oracle/support unchanged. This is scoped E completion, not import/live/human closure.
 - [x] E.I2 completed at eb80a69: exact commands, RED/cleanup, timings, registration
   decisions and corrected59+8 affected-case counts are in that commit's tasks.md.
 - Post-E finite replan: the three implementation increments are consumed. Next is
-  one MIG-11 source-closed import contract/oracle proposal, not another E feature.
+  one MIG-11 source-closed import contract/oracle proposal, now authored below, not another E feature.
   Fixed donor3d06b7a is available from the documented local bundle in
   `D:\AIGC\input-f-source-20261208.git`; no donor runtime or historical user data read.
   Body-to-AI/profile, binary attachments, product protection, named AIB consumers,
@@ -105,38 +153,11 @@ Authority: no unconditional closure date, automatic human acceptance or parent s
   D implementation. Reuse unchanged evidence; preserve every retained parent
   requirement and external authority boundary. Its subsequent Dec18 target is
   withdrawn by the external-feedback disposition, not silently moved to another day.
-- C5 validation re-plan,2026-12-08: coordinator inspected the original SUMMARY
-  receipt before authorizing any further native work. Historical JUnit at
-  D:/AIGC/m13-1208/summary-replacement-4e6a766-8bd2/junit.xml records the four
-  settlement parameters at105.048/106.339/105.275/117.071s,433.733s combined.
-  That original21-node run used2100s and completed in1476.776s; placing its
-  four settlement parameters in300s was an execution-planning defect.
-  Current failed shard started08:25:11; two progress dots and the third
-  synthetic directory created08:28:40 are consistent with that baseline.
-  Neither partial progress nor this diagnosis qualifies a test or proves
-  absence of a product defect. Both failed packets remain failed.
-  Review the backend delta first; then select fresh sequential shards using
-  recorded node times, targeting at most220s expected work per300s operation.
-  Retain original5s cleanup, original creator Job, isolated nonhost/dev12 lane,
-  unchanged assertions, disabled frame timers and stable inputs. No larger
-  deadline, parallel native workload or equivalent four-parameter retry.
-  Keep the83 completed unique nodes; run missing directly affected consumers,
-  isolated check and exact SUMMARY nodes in bounded shards, not another full
-  broad suite. Any single-node overrun requires new diagnosis, not retry.
-  This changes execution grouping only; UI, C5 acceptance and topic closure
-  remain pending. Current human behavior docs are unchanged by this re-plan.
-- C5 support amendment,2026-12-08: acceptance owner8a8b00f2 approved one constructor
-  binding repair under delegated technical authority, not a business-oracle change.
-  In source_calls, bind the same TaskPrincipal values explicitly to subject,
-  runtime_subject,display_name,anonymous; its current DTO is keyword-only.
-  Support before:8275268ea50d390757406379b07bd9ca466ce32251c00661fca2667f9bb80da5.
-  Proposed after:c9821808e249884251d67a19137fb7fa3295ce263e69ebca6f2fa5471a3152e4.
-  Full-file AST outside that exact Call is identical; callee and all four value
-  expressions are preserved, only positional-to-keyword binding changes.
-  Oracle/assertions/markers,manifest,product and runner remain unchanged.
-  Support bytes explicitly change; prior unchanged-support claims remain historical.
-  Bounded static audit found no other source_calls DTO-constructor mismatch.
-  Prior CLI RED is genuine; prior source-operations failure is fixture-only.
+- Completed C5 validation replan/support amendment (8a8b00f2,2026-12-08):
+  exact historical433.733s settlement cost,300s failed-shard diagnosis, commands,
+  before/after support hashes and keyword-only TaskPrincipal AST proof remain in
+  `c5975d1:openspec/changes/add-provider-neutral-project-reporting/tasks.md`.
+  No deadline extension or oracle relaxation; f8ba135 technical completion remains scoped.
 - Checkpoint 1: approved 2026-12-08T06:30:48.575+08:00
   (`b66dbdb2638b3fa424ffb2f7da83865aa0215b9d`), owner "批准".
   Scope: provider-list-approval.md, five scenarios, ten tests/support and exact
@@ -148,22 +169,10 @@ Authority: no unconditional closure date, automatic human acceptance or parent s
   the reviewed three exact patterns under LISTS-C-1 until2026-12-10, removing
   them after origin integration. No allow rule, source-edge exception or baseline
   is widened; this corrects the earlier assumption that registration needs no record.
-- C3 infrastructure amendment,2026-12-08: under the owner's delegated subsequent
-  technical-decision authority, acceptance owner8a8b00f2 accepts only the worker
-  native-connection cleanup below. This is an explicit frozen-byte exception,
-  not amended business acceptance or a new human checkpoint.
-  Oracle before:d0f253b8763032d45c1869df70321a6d52d021b21493ff6c259c4e76ca97677d.
-  Proposed after:30e4a6c566878b5745a1c2cecb8ee384551c246e538b5e7172cb7cd7ef869d6a.
-  Replace only compete()'s finalbody `connections.close_all()` with:
-  `native_connection = connection.connection`; `try: if native_connection is not None:
-  native_connection.close()`; `finally: connections.close_all()`.
-  Whole-module AST outside this exact finalbody is identical; source CRLF preserved.
-  Assertions, barrier, connection identity, service/exception/retry logic, markers,
-  support, manifest, product, runner and warning policy remain unchanged.
-  Main-thread connection remains open; close only the existing worker-local handle.
-  Both failed packets remain failed; require clean pytest exit and normal owned Job.
-  Initial L0 byte calculation assumed LF and refused before any write; corrected
-  CRLF-preserving calculation established the exact proposed hash and AST equality.
+- Completed C3 infrastructure amendment (8a8b00f2,2026-12-08): worker-only native
+  connection cleanup, exact frozen-byte exception/hashes/CRLF AST proof and failed
+  attempts remain in `c5975d1:openspec/changes/add-provider-neutral-project-reporting/tasks.md`.
+  No assertion/main-thread/runtime authority changed; not a new business approval.
 
 - Source: `executor-directive-2026-12-07.md`, SHA256
   `5c36b425777aa70563c0198e00ab4162ff554d62a4f0037ab12d7cf9938e5bec`.

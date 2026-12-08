@@ -1,0 +1,81 @@
+[
+  {
+    "op": "test",
+    "path": "/change",
+    "value": "add-provider-neutral-project-reporting"
+  },
+  {
+    "op": "test",
+    "path": "/features/22/id",
+    "value": "INPUT-E-6"
+  },
+  {
+    "op": "add",
+    "path": "/features/-",
+    "value": {
+      "id": "IMPORT-F-1",
+      "behavior": "Owned preview, apply and trusted CLI preserve native history without current-data adoption.",
+      "spec": "openspec/changes/add-provider-neutral-project-reporting/history-import-approval.md",
+      "scenario": "EXP-1 owned workflow; EXP-2 historical language; EXP-7 trusted CLI",
+      "acceptance_tests": [
+        "project_management/tests/test_history_import_proposal.py::test_owned_preview_apply_list_item_and_exact_originals",
+        "project_management/tests/test_history_import_proposal.py::test_historical_language_never_adopts_current_summary[en]",
+        "project_management/tests/test_history_import_proposal.py::test_historical_language_never_adopts_current_summary[zh-CN]",
+        "project_management/tests/test_history_import_proposal.py::test_cli_preview_apply_and_query_use_real_service"
+      ]
+    }
+  },
+  {
+    "op": "add",
+    "path": "/features/-",
+    "value": {
+      "id": "IMPORT-F-2",
+      "behavior": "Exact source closure, segmented material and visibility are verified; authority drift and corruption cannot publish.",
+      "spec": "openspec/changes/add-provider-neutral-project-reporting/history-import-approval.md",
+      "scenario": "EXP-3 drift; EXP-4 selection; EXP-8 closure; EXP-10 barriers",
+      "acceptance_tests": [
+        "project_management/tests/test_history_import_proposal.py::test_apply_refuses_drift_without_current_mutation[owner]",
+        "project_management/tests/test_history_import_proposal.py::test_apply_refuses_drift_without_current_mutation[stage]",
+        "project_management/tests/test_history_import_proposal.py::test_apply_refuses_drift_without_current_mutation[source-head]",
+        "project_management/tests/test_history_import_proposal.py::test_apply_refuses_drift_without_current_mutation[profile]",
+        "project_management/tests/test_history_import_proposal.py::test_apply_refuses_drift_without_current_mutation[plan-hash]",
+        "project_management/tests/test_history_import_proposal.py::test_apply_refuses_drift_without_current_mutation[project-revision]",
+        "project_management/tests/test_history_import_proposal.py::test_rejects_unbound_source_selection[wildcard]",
+        "project_management/tests/test_history_import_proposal.py::test_rejects_unbound_source_selection[path]",
+        "project_management/tests/test_history_import_proposal.py::test_rejects_unbound_source_selection[workspace]",
+        "project_management/tests/test_history_import_proposal.py::test_rejects_unbound_source_selection[unknown-capture]",
+        "project_management/tests/test_history_import_resilience_proposal.py::test_segment_closure_is_logical_and_physical_not_just_manifest_hashes[valid]",
+        "project_management/tests/test_history_import_resilience_proposal.py::test_segment_closure_is_logical_and_physical_not_just_manifest_hashes[missing]",
+        "project_management/tests/test_history_import_resilience_proposal.py::test_segment_closure_is_logical_and_physical_not_just_manifest_hashes[self]",
+        "project_management/tests/test_history_import_resilience_proposal.py::test_segment_closure_is_logical_and_physical_not_just_manifest_hashes[order]",
+        "project_management/tests/test_history_import_resilience_proposal.py::test_segment_closure_is_logical_and_physical_not_just_manifest_hashes[foreign]",
+        "project_management/tests/test_history_import_resilience_proposal.py::test_segment_closure_is_logical_and_physical_not_just_manifest_hashes[artifact]",
+        "project_management/tests/test_history_import_resilience_proposal.py::test_barriers_do_not_turn_retained_bytes_into_current_evidence[source-later-head]",
+        "project_management/tests/test_history_import_resilience_proposal.py::test_barriers_do_not_turn_retained_bytes_into_current_evidence[target-definition]",
+        "project_management/tests/test_history_import_resilience_proposal.py::test_barriers_do_not_turn_retained_bytes_into_current_evidence[target-rollback]",
+        "project_management/tests/test_history_import_resilience_proposal.py::test_barriers_do_not_turn_retained_bytes_into_current_evidence[target-object-loss]"
+      ]
+    }
+  },
+  {
+    "op": "add",
+    "path": "/features/-",
+    "value": {
+      "id": "IMPORT-F-3",
+      "behavior": "Target-only offline reads, owner-gated retries and failed-write recovery preserve one committed historical import.",
+      "spec": "openspec/changes/add-provider-neutral-project-reporting/history-import-approval.md",
+      "scenario": "EXP-5 source loss; EXP-6 query authorization; EXP-9 interrupted apply",
+      "acceptance_tests": [
+        "project_management/tests/test_history_import_proposal.py::test_fresh_service_reads_and_retries_after_actual_source_loss",
+        "project_management/tests/test_history_import_proposal.py::test_all_retained_consumers_recheck_owner[list]",
+        "project_management/tests/test_history_import_proposal.py::test_all_retained_consumers_recheck_owner[get]",
+        "project_management/tests/test_history_import_proposal.py::test_all_retained_consumers_recheck_owner[item]",
+        "project_management/tests/test_history_import_proposal.py::test_all_retained_consumers_recheck_owner[read_file]",
+        "project_management/tests/test_history_import_proposal.py::test_all_retained_consumers_recheck_owner[retry]",
+        "project_management/tests/test_history_import_resilience_proposal.py::test_partial_archive_failure_and_lost_response_replay[object-copy]",
+        "project_management/tests/test_history_import_resilience_proposal.py::test_partial_archive_failure_and_lost_response_replay[before-commit]",
+        "project_management/tests/test_history_import_resilience_proposal.py::test_partial_archive_failure_and_lost_response_replay[after-commit]"
+      ]
+    }
+  }
+]
