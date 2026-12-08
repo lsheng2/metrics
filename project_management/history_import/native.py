@@ -3,11 +3,33 @@
 from project_management.app.domain.captures import ArchiveError
 from project_management.app.domain.history_import import HistoricalFile, HistoryImportError
 from project_management.app.domain.history_import_values import (
-    content_hash, decode_json, require, sha256_bytes, validate_selection,
+    content_hash, decode_json, identifier, require, sha256_bytes, shape, timestamp, validate_selection,
 )
 from .native_capture import capture, validate_scope
 from .native_result import result
 from .source_io import NativeSourceIO
+
+
+def validate_workspace(value):
+    shape(value, 'schema_version workspace_id program_id stage_id jira_instance_id source membership_mode '
+          'locked_definition frozen_issue_ids approved_principal_id resolver_version rule_hash '
+          'approved_actor_id approved_at')
+    require(type(value['schema_version']) is int and value['schema_version'] == 1)
+    identifier(value['workspace_id'])
+    for key in ('program_id', 'stage_id', 'jira_instance_id', 'approved_principal_id',
+                'resolver_version', 'approved_actor_id'):
+        require(type(value[key]) is str and bool(value[key]))
+    timestamp(value['approved_at'])
+    # Other source DTO variants require their own semantic admission, not merely
+    # a self-consistent metadata hash. This adapter does not resolve source JQL.
+    shape(value['source'], 'kind jql')
+    require(value['source']['kind'] == 'jql' and type(value['source']['jql']) is str
+            and bool(value['source']['jql']))
+    require(value['membership_mode'] == 'dynamic' and value['frozen_issue_ids'] == [])
+    shape(value['locked_definition'], 'effective_jql filters')
+    require(type(value['locked_definition']['effective_jql']) is str
+            and bool(value['locked_definition']['effective_jql'])
+            and value['locked_definition']['filters'] == {})
 
 
 class NativeHistoryReader:
@@ -17,6 +39,7 @@ class NativeHistoryReader:
         self.files, self.raw = {}, {}
         self.readable, self.summaries = [], []
         self.snapshots, self.last_sources = {}, {}
+        self.retaining = True
 
     def inspect(self):
         try:
@@ -29,21 +52,27 @@ class NativeHistoryReader:
         require(self.binding.source_id == self.selection.source_id)
         self.io = NativeSourceIO(self.binding, deadline=self.deadline, max_bytes=self.max_bytes)
         self.contract = decode_json(self.io.blob(self.io.head, 'workspace.lock.json'))
-        require(self.contract['schema_version'] == 1)
+        validate_workspace(self.contract)
         require(self.contract['workspace_id'] == self.binding.source_workspace_id)
         identity = {k: v for k, v in self.contract.items()
-                    if k not in ('rule_hash', 'approved_actor_id', 'approved_at')}
-        require(content_hash(identity) == self.contract['rule_hash'])
+                    if k not in ('schema_version', 'rule_hash', 'approved_actor_id', 'approved_at')}
+        require(self.contract['rule_hash'] == content_hash(identity))
         ancestors = self.io.run(['rev-list', '--max-count=4097', self.selection.source_commit]).decode().splitlines()
         require(len(ancestors) <= 4096, 'IMPORT_LIMIT')
         self.io.run(['merge-base', '--is-ancestor', self.selection.source_commit, self.io.head])
         rows = self.io.checkpoints()
         captures, previous, runs = [], None, set()
+        seen_members, departed = set(), set()
         for commit, path, value in rows:
             require(path == f"runs/{value['run_id']}/" + path.rsplit('/', 1)[-1])
             if not path.endswith('/capture.json'):
                 continue
-            validate_scope(value, self.contract)
+            members = validate_scope(value, self.contract)
+            # Do not trust a source's optional reentry claim: derive it from the
+            # complete HEAD history. Rebuilding projections is not supported.
+            require(not (members & departed))
+            departed.update(seen_members - members)
+            seen_members.update(members)
             require(value['run_id'] not in runs and value['previous_capture_commit'] == previous)
             runs.add(value['run_id'])
             previous = commit
@@ -59,8 +88,13 @@ class NativeHistoryReader:
             require(decode_json(raw)['workspace_id'] == self.binding.source_workspace_id)
             self.add(raw, self.selection.source_commit, path, role='manifest')
         captured = {}
-        for commit, path, manifest in prefix:
-            captured[commit] = (manifest, capture(self, commit, path, manifest))
+        prefix_commits = {c for c, _, _ in prefix}
+        for commit, path, manifest in captures:
+            self.retaining = commit in prefix_commits
+            sources = capture(self, commit, path, manifest)
+            if self.retaining:
+                captured[commit] = (manifest, sources)
+        self.retaining = True
         result_runs = set()
         for commit, path, manifest in rows:
             if not path.endswith('/result.json') or commit not in ancestors:
@@ -89,6 +123,8 @@ class NativeHistoryReader:
 
     def add(self, raw, commit, path, *, role='provenance_only', issues=(),
             content_type='application/json', replace=False):
+        if not self.retaining:
+            return
         kind = 'git_blob' if commit else 'artifact'
         digest = sha256_bytes(raw)
         key = (kind, commit or '', path)

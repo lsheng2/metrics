@@ -13,7 +13,6 @@ from project_management.tests.provider_list_approval_proposal_support import uid
 pytestmark = pytest.mark.django_db
 
 
-@pytest.mark.xfail(reason='IMPORT-F-2 EXP-8 future segmented closure validation')
 @pytest.mark.parametrize('mutation', ['valid', 'missing', 'self', 'order', 'foreign', 'artifact'])
 def test_segment_closure_is_logical_and_physical_not_just_manifest_hashes(target, mutation):
     from project_management.app.api import history_import as api
@@ -36,7 +35,6 @@ def test_segment_closure_is_logical_and_physical_not_just_manifest_hashes(target
         assert authoritative(s) == s.before
 
 
-@pytest.mark.xfail(reason='IMPORT-F-3 EXP-9 future atomic archive publication and reconciliation')
 @pytest.mark.parametrize('fault', ['object-copy', 'before-commit', 'after-commit'])
 def test_partial_archive_failure_and_lost_response_replay(target, monkeypatch, fault):
     from project_management.app.api import history_import as api
@@ -100,7 +98,6 @@ def test_partial_archive_failure_and_lost_response_replay(target, monkeypatch, f
     assert authoritative(s) == s.before and s.transport.requests == s.provider_before
 
 
-@pytest.mark.xfail(reason='IMPORT-F-2 EXP-10 future source and target visibility barriers')
 @pytest.mark.parametrize('barrier', ['source-later-head', 'target-definition', 'target-rollback', 'target-object-loss'])
 def test_barriers_do_not_turn_retained_bytes_into_current_evidence(target, barrier):
     from project_management.app.api import history_import as api

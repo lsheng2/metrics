@@ -1,6 +1,12 @@
 [
   {
     "path": ".github/module-boundaries.json", "rule": "config_relaxed",
+    "target": "files:project_management.capture:project_management/history_import/native_jira.py",
+    "wp": "MIG-11 F.I2", "reason": "2026-12-09 approved private native segmented document verifier under existing PM capture owner; no public API or allow-edge change.",
+    "expires_on": "2026-12-15"
+  },
+  {
+    "path": ".github/module-boundaries.json", "rule": "config_relaxed",
     "target": "files:project_management.capture:project_management/app/api/history_import.py",
     "wp": "MIG-11 F.I1", "reason": "2026-12-08 approved owned historical API registration; no allow-edge expansion.",
     "expires_on": "2026-12-15"

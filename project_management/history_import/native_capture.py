@@ -5,6 +5,7 @@ import re
 from project_management.app.domain.history_import_values import (
     content_hash, decode_json, identifier, require, sha256_bytes, shape, timestamp,
 )
+from .native_jira import JiraDocuments, principal
 
 
 def material(reader, commit, manifest, kind):
@@ -13,6 +14,8 @@ def material(reader, commit, manifest, kind):
         'capture': (
             r'raw/issues/[0-9]+/(?:snapshot|fields)\.json',
             r'source-identities/[0-9]+/[1-9][0-9]*-[A-Za-z0-9][A-Za-z0-9_-]{0,127}\.json',
+            rf'runs/{run}/jira-evidence/[1-9][0-9]*\.json',
+            rf'runs/{run}/jira-evidence/segments/[1-9][0-9]*/[0-9]+\.json',
         ),
         'result': (
             rf'runs/{run}/analysis/[0-9]+\.json',
@@ -59,15 +62,16 @@ def validate_scope(manifest, contract):
 def capture(reader, commit, path, manifest):
     ids = validate_scope(manifest, reader.contract)
     files = material(reader, commit, manifest, 'capture')
+    documents = JiraDocuments(files, manifest['run_id'], reader.contract)
     reader.add(reader.io.blob(commit, path), commit, path, role='manifest')
-    visible = ids & reader.visible
+    visible = ids & reader.visible if reader.retaining else set()
     snapshots = {}
     for issue, ref in manifest['sources'].items():
         shape(ref, 'capture_id source_hash source_ref archive_commit')
         require(ref['archive_commit'] is None)
         source_path = f'raw/issues/{issue}/snapshot.json'
         require(ref['source_ref'] == source_path and source_path in files)
-        snapshot = decode_json(files[source_path])
+        snapshot = documents.snapshot(files[source_path])
         shape(snapshot, 'schema_version workspace_id rule_hash principal_id issue_id issue_key capture_id '
               'capture_sequence previous_capture_id fetched_at search_updated detail_updated consistent_read '
               'raw_fields comments field_history attachments coverage source_hash')
@@ -88,6 +92,13 @@ def capture(reader, commit, path, manifest):
         require(not snapshot['field_history'] and not snapshot['attachments'])
         for component in ('fields', 'comments', 'history'):
             require(snapshot['coverage'][component]['state'] == 'complete')
+        require(snapshot['coverage']['attachments']['state'] in ('complete', 'not_requested'))
+        for component, count in (('comments', len(snapshot['comments'])), ('history', 0), ('attachments', 0)):
+            coverage = snapshot['coverage'][component]
+            shape(coverage, 'state expected_count observed_count reason')
+            for name in ('expected_count', 'observed_count'):
+                require(coverage[name] is None or type(coverage[name]) is int and coverage[name] == count)
+                require(coverage['state'] != 'complete' or coverage[name] == count)
         comments = snapshot['comments']
         require(type(comments) is list)
         require(len({c['id'] for c in comments}) == len(comments))
@@ -96,13 +107,16 @@ def capture(reader, commit, path, manifest):
             shape(comment, 'id body author_id update_author_id created updated visibility raw')
             require(all(comment[k] == comment['raw'][k] for k in ('id', 'body', 'created', 'updated')))
             for key, raw_key in (('author_id', 'author'), ('update_author_id', 'updateAuthor')):
-                author = comment['raw'].get(raw_key)
-                expected = author.get('accountId') or author.get('key') or author.get('name') if author else None
-                require(comment[key] == expected)
+                require(comment[key] == principal(comment['raw'].get(raw_key)))
             require(comment['visibility'] == comment['raw'].get('visibility'))
         require(snapshot['source_hash'] == content_hash({k: snapshot[k] for k in (
             'issue_id', 'issue_key', 'detail_updated', 'raw_fields', 'comments', 'field_history', 'attachments',
         )}))
+        if previous:
+            old_comments = {c['id']: c for c in previous['comments']}
+            new_comments = {c['id']: c for c in comments}
+            require(set(old_comments) <= set(new_comments))
+            require(all(old_comments[key]['visibility'] == new_comments[key]['visibility'] for key in old_comments))
         marker_path = f"source-identities/{issue}/{snapshot['capture_sequence']}-{snapshot['capture_id']}.json"
         require(marker_path in files)
         marker = decode_json(files[marker_path])
@@ -123,7 +137,12 @@ def capture(reader, commit, path, manifest):
             })
     for name, raw in files.items():
         match = re.match(r'(?:raw/issues/|source-identities/)([0-9]+)/', name)
+        if name.startswith(f"runs/{manifest['run_id']}/jira-evidence/"):
+            # A response may contain other items. Treat raw pages/parts as shared.
+            reader.add(raw, commit, name, issues=tuple(sorted(ids)))
+            continue
         require(match is not None and match[1] in ids)
         role = 'evidence' if match[1] in visible else 'provenance_only'
         reader.add(raw, commit, name, role=role, issues=(match[1],))
+    documents.complete()
     return snapshots

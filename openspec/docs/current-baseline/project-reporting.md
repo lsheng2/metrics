@@ -18,8 +18,11 @@ Chiplet不是生产代码中的固定项目。用户可以创建任意命名项�
 
 已实现本机 owned historical import 的 preview/apply/list/get/item/read-file 流程；
 导入只写独立 `history_imports` 历史命名空间，英文与中文旧摘要均保持
-`historical_only`，不改当前采集、accepted summary 或报告。配置、CLI、当前支持格式
-及尚待 F.I2/F.I3 资格验证的拒绝/恢复边界见
+`historical_only`，不改当前采集、accepted summary 或报告。
+支持受限 segmented Jira 原始闭包，并拒绝隐藏/混合 item 字节越权与未验证的传递引用；
+原生格式的合成来源已通过33项流程/恢复与12项source-bound owner资格，包含 singleton
+baseline ticket、delta/source 与 evidence 绑定；原独立复核及P1复核已关闭。
+这不代表真实迁移或完整旧格式兼容，旧 empty-ticket 证据仅留作历史。配置及恢复边界见
 [历史导入操作说明](../../../docs/development/project-history-import.md)。
 
 Dashboard当前消费的是manifest固定的embedded runtime，而不是AIB仓库HEAD。

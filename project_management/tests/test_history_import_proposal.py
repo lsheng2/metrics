@@ -57,7 +57,6 @@ def test_historical_language_never_adopts_current_summary(target, language):
     unchanged(s)
 
 
-@pytest.mark.xfail(reason='IMPORT-F-2 EXP-3 future apply authority')
 @pytest.mark.parametrize('drift', ['owner', 'stage', 'source-head', 'profile', 'plan-hash', 'project-revision'])
 def test_apply_refuses_drift_without_current_mutation(target, drift):
     from project_management.app.api import history_import as api
@@ -87,7 +86,6 @@ def test_apply_refuses_drift_without_current_mutation(target, drift):
     assert s.transport.requests == s.provider_before
 
 
-@pytest.mark.xfail(reason='IMPORT-F-2 EXP-4 future selection admission')
 @pytest.mark.parametrize('bad', ['wildcard', 'path', 'workspace', 'unknown-capture'])
 def test_rejects_unbound_source_selection(target, bad):
     from project_management.app.api import history_import as api
@@ -103,7 +101,6 @@ def test_rejects_unbound_source_selection(target, bad):
     unchanged(s)
 
 
-@pytest.mark.xfail(reason='IMPORT-F-3 EXP-5 future target-only offline reads')
 def test_fresh_service_reads_and_retries_after_actual_source_loss(target):
     from project_management.app.api import history_import as api
 
@@ -127,7 +124,6 @@ def test_fresh_service_reads_and_retries_after_actual_source_loss(target):
         apply(s, fresh, plan, request_id=key, plan_hash='f' * 64)
 
 
-@pytest.mark.xfail(reason='IMPORT-F-3 EXP-6 future owner-gated query family')
 @pytest.mark.parametrize('operation', ['list', 'get', 'item', 'read_file', 'retry'])
 def test_all_retained_consumers_recheck_owner(target, operation):
     from project_management.app.api import history_import as api

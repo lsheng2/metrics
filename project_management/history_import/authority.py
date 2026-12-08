@@ -8,8 +8,13 @@ from project_management.app.domain.history_import_values import content_hash, re
 from project_management.out.provider_lists import ProjectFrozenListReader
 
 
-def owned(service, actor, project_id, stage_id):
-    detail = service.project_api.get_project(actor, project_id)
+def owned(service, actor, project_id, stage_id, *, code='IMPORT_SOURCE_UNAUTHORIZED'):
+    try:
+        detail = service.project_api.get_project(actor, project_id)
+    except (ValueError, KeyError, TypeError):
+        # The existing repository checks ownership before decoding stored stages.
+        # Invalid stored target definitions are drift, not malformed donor data.
+        raise HistoryImportError(code) from None
     stage = next((s for s in detail.stages if s.id == str(stage_id)), None)
     if stage is None:
         raise ProjectError('PROJECT_NOT_FOUND')
@@ -17,7 +22,7 @@ def owned(service, actor, project_id, stage_id):
 
 
 def current(service, actor, project_id, stage_id, *, writing=False, code='IMPORT_SOURCE_UNAUTHORIZED'):
-    project, stage = owned(service, actor, project_id, stage_id)
+    project, stage = owned(service, actor, project_id, stage_id, code=code)
     try:
         require(not writing or not project.archived, code)
         require(stage.source_status == 'current' and stage.descriptor.provider_id == 'jira'

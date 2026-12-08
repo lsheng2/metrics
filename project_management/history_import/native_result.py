@@ -1,11 +1,72 @@
 """Historical decisions are verified provenance, never PM summary acceptance."""
 
-from project_management.app.domain.history_import_values import decode_json, require, shape, timestamp
+from project_management.app.domain.history_import_values import (
+    canonical_bytes, content_hash, decode_json, identifier, require, shape, timestamp,
+)
 from .native_capture import material
 
 
+def baseline_ticket(model_input, source):
+    """Verify the native first-capture singleton, not a general delta engine."""
+    shape(model_input, 'schema_version batch_id workspace_id output_language analysis_policy_hash tickets')
+    require(type(model_input['schema_version']) is int and model_input['schema_version'] == 1)
+    identifier(model_input['batch_id'])
+    require(model_input['workspace_id'] == source['workspace_id'])
+    tickets = model_input['tickets']
+    require(type(tickets) is list and len(tickets) == 1)
+    ticket = tickets[0]
+    shape(ticket, 'delta previous_summary evidence')
+    require(ticket['previous_summary'] is None)
+    # A later first summary needs the full multi-capture observation engine.
+    # Do not silently project that input down to its final source.
+    require(source['previous_capture_id'] is None and type(source['capture_sequence']) is int
+            and source['capture_sequence'] == 1 and source['consistent_read'] is True)
+    require(not source['field_history'] and not source['attachments'])
+    require(all(source['coverage'][name]['state'] == 'complete' for name in ('fields', 'comments', 'history')))
+    require(type(source['raw_fields']) is dict)
+    identity = {key: source[key] for key in ('workspace_id', 'rule_hash', 'principal_id', 'issue_id')}
+    observations = []
+    for name, value in sorted(source['raw_fields'].items()):
+        pointer = '/raw_fields/' + name.replace('~', '~0').replace('/', '~1')
+        observations.append((pointer, 'field', name, value,
+                             'dependency_changed' if name == 'issuelinks' else 'field_changed'))
+    for name in ('issue_key', 'detail_updated'):
+        observations.append(('/' + name, 'field', name, source[name], 'field_changed'))
+    for position, comment in enumerate(source['comments']):
+        require(type(comment['id']) is str)
+        observations.append((f'/comments/{position}', 'comment', comment['id'], comment, 'comment_added'))
+    changes, resolved = [], []
+    for pointer, kind, source_id, value, change_kind in observations:
+        reference = {**identity, 'capture_id': source['capture_id'], 'kind': kind,
+                     'source_id': source_id, 'json_pointer': pointer, 'source_hash': source['source_hash']}
+        change_id = content_hash({
+            'capture_id': source['capture_id'], 'kind': change_kind, 'source_id': source_id,
+            'before': None, 'after': reference,
+        })
+        changes.append({
+            'change_id': change_id, 'capture_sequence': source['capture_sequence'], 'kind': change_kind,
+            'source_id': source_id, 'before_ref': None, 'after_ref': reference, 'before': None,
+            'after': value, 'observed_at': source['fetched_at'], 'source_complete': True,
+        })
+        resolved.append({'reference': reference, 'value': value})
+    expected = {
+        **identity, 'base_summary_id': None, 'base_capture_id': None,
+        'target_capture_id': source['capture_id'], 'changes': changes,
+        'current_facts': {key: source[key] for key in ('issue_key', 'detail_updated', 'raw_fields')},
+        'context_refs': [], 'coverage': source['coverage'], 'source_versions': [{
+            key: source[key] for key in ('capture_id', 'capture_sequence', 'source_hash', 'consistent_read', 'coverage')
+        }], 'mode': 'baseline', 'warnings': [], 'projection_anchor_capture_id': None,
+    }
+    # Canonical comparison preserves JSON types (True is not the integer 1).
+    # Every supplied ref/value is matched to a closed source, including scalars
+    # and comments; outer input/result hashes cannot substitute for this proof.
+    require(canonical_bytes(ticket['delta']) == canonical_bytes(expected))
+    require(canonical_bytes(ticket['evidence']) == canonical_bytes(resolved))
+    return {canonical_bytes(row['reference']) for row in resolved}
+
+
 def accepted(reader, commit, manifest, files, capture_sources):
-    seen = set()
+    seen, used = set(), set()
     for decision in manifest['acceptance_decisions']:
         shape(decision, 'issue_id summary_id target_capture_id base_summary_id analysis_policy_hash input_hash '
               'generated_at projection_anchor_capture_id decision summary_ref expected_summary_id mode '
@@ -36,24 +97,19 @@ def accepted(reader, commit, manifest, files, capture_sources):
         policy_path = f"policies/{body['analysis_policy_hash']}.json"
         input_path = f"objects/model-inputs/{body['input_hash']}.json"
         require(policy_path in files and input_path in files)
+        used.update((path, policy_path, input_path))
         policy, model_input = decode_json(files[policy_path]), decode_json(files[input_path])
-        shape(model_input, 'schema_version workspace_id output_language analysis_policy_hash tickets')
+        shape(policy, 'schema_version output_language prompt_version')
+        require(policy['schema_version'] == 1 and type(policy['prompt_version']) is str)
+        references = baseline_ticket(model_input, source)
         require(policy['output_language'] == body['content_language'] == model_input['output_language'])
         require(model_input['analysis_policy_hash'] == body['analysis_policy_hash'])
         require(model_input['workspace_id'] == reader.contract['workspace_id'])
-        require(not model_input['tickets'])
         evidence = body['evidence']
         require(type(evidence) is list and evidence)
         require(not body['next_actions'] and not body['blockers'])
         for row in evidence:
-            shape(row, 'workspace_id rule_hash principal_id issue_id capture_id kind source_id json_pointer source_hash')
-            origin = reader.snapshots.get((issue, row['capture_id']))
-            require(origin is not None and origin['capture_sequence'] <= source['capture_sequence'])
-            for name in ('workspace_id', 'rule_hash', 'principal_id', 'issue_id', 'source_hash'):
-                require(row[name] == origin[name])
-            # Other native evidence kinds require their semantic resolvers in F2.
-            require(row['kind'] == 'field' and row['json_pointer'] == '/raw_fields/' + row['source_id'])
-            require(row['source_id'] in origin['raw_fields'])
+            require(canonical_bytes(row) in references)
         if issue in reader.visible:
             reader.add(files[path], commit, path, role='summary', issues=(issue,), replace=True)
             reader.summaries.append({
@@ -61,6 +117,7 @@ def accepted(reader, commit, manifest, files, capture_sources):
                 'summary_id': body['summary_id'], 'capture_id': source['capture_id'],
                 'content_language': body['content_language'], 'generated_at': body['generated_at'],
             })
+    require(set(files) == used)
 
 
 def result(reader, commit, path, manifest, captures):
@@ -88,4 +145,4 @@ def result(reader, commit, path, manifest, captures):
     for artifact in manifest['artifacts']:
         shape(artifact, 'artifact_id sha256 size_bytes content_type relative_path')
         reader.add(reader.io.artifact(artifact), None, artifact['relative_path'],
-                   content_type=artifact['content_type'])
+                   content_type=artifact['content_type'], issues=tuple(sorted(capture_sources)))

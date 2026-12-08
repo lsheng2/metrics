@@ -25,6 +25,10 @@ capture times, raw byte hashes and source commit/path provenance are retained.
 List/get/item/read-file recheck the owner and current target binding. They verify the
 committed manifest and copied objects; they never fetch missing originals or repair
 history from the source. A source-hidden item is not exposed as historical evidence.
+Raw report/model-input/response files shared by several items are readable only when
+all their item owners are visible. Unattributed files conservatively belong to the
+whole import; `provenance_only` is never an access grant. The item file list uses the
+same rule as read-file, rather than advertising inaccessible mixed-item bytes.
 Archived projects remain readable by their owner but cannot accept new imports.
 
 ## Trusted local command
@@ -63,26 +67,75 @@ source metadata and paths; item includes safe file IDs for read-file. Read-file 
 the requested **original bytes as base64**, which may contain historical sensitive
 material: treat the output as owned audit data, not a sanitized report.
 
-## Current supported format and remaining qualification
+## Recovery and original budgets
 
-F.I1 supports the plain complete chronological capture prefix, source markers, exact
-snapshot/fields bytes, baseline English/zh-CN historical summaries, raw empty-ticket
-model inputs and policy, accepted-decision/report references within the same result,
+After a committed import, a fresh service can read and replay from verified target
+copies even when the source is gone or the original plan/command has expired. Replay
+returns the original receipt; it does not extend the acceptance time or deadline.
+Owner and current target binding checks still apply to every read and retry.
+
+An interrupted object copy or precommit write cannot publish a partial import.
+A lost postcommit response reconciles against the committed manifest, not a second
+publication. Concurrent requests use the winning command's original budget and
+archive CAS; transient storage contention may require retry with the original key.
+An uncommitted expired command cannot acquire a new budget by retrying.
+
+## Current supported format and qualification boundary
+
+The reader supports the plain complete chronological capture prefix, source markers, exact
+snapshot/fields bytes, baseline English/zh-CN historical summaries, original singleton
+baseline model inputs and policy, accepted-decision/report references within the same result,
 and report artifacts. A selected later capture includes all earlier captures. Native
 hashes are checked against original bytes, never fabricated by reserializing originals.
-Comment projections must match their raw records.
+Comment projections match their raw records using native key/accountId/name precedence.
+Native workspace DTO support is restricted to dynamic JQL metadata with an empty filter
+map; other source/membership definitions or additional reference fields refuse. This
+is a source-format restriction, not permission to query that JQL.
+Native workspace identity hashes exclude the schema tag. A schema-tagged hash is
+invalid; test setup does not define an additional source format.
 
-Unsupported native formats fail closed. Segmented Jira/model inputs, nonempty
-history/attachment projections, populated model-input ticket references, delta,
-comparison, source-header/supersession, partial captures, reentry and linked-result or
-non-baseline summary closure require the F.I2 semantic verification work. This is not
-full donor-format parity. Binary attachments and new provider destinations are not
-implicitly admitted.
+Model input retains the native `AnalysisInput.document()` shape, including `batch_id`.
+Each accepted summary requires exactly one matching ticket for that issue's first
+complete capture, with `previous_summary=None`. The reader independently reconstructs
+its baseline changes, native change IDs/order, current facts, coverage and source
+version from the closed source. Every input evidence reference and value must match
+the resulting field/scalar/comment observations; summary evidence must belong to
+that verified set. Matching enclosing hashes alone do not establish these bindings.
+Empty, duplicate, foreign or extra tickets are not a compatibility format.
 
-The immutable command/committed-manifest structure supports target-only reconciliation,
-but F.I3 fault-injection, source-loss, concurrency, deadline and recovery qualification
-remains separate. Do not equate F.I1 workflow evidence with F2/F3 completion, real
-provider/model qualification, human acceptance or permission to migrate user data.
+`jira-snapshot-refs-v1` can reconstruct snapshots from same-run detail/comment response
+envelopes, including `jira-json-segments-v1`. Every referenced part must be in the owning
+manifest, in exact contiguous order, with the expected base64 bytes, length and SHA-256.
+Envelope origin, instance, principal, capture binding, payload hash and logical source
+hash are checked independently. Unused parts refuse. Original descriptors, envelopes
+and parts are copied unchanged; item reads reconstruct only from target-owned copies.
+
+The full source HEAD capture history is validated even for an old selection. Later
+absence hides old item bytes. Reentry, removed comments, changed comment visibility
+or access-loss coverage refuse the import: this workflow does not rebuild projection
+anchors. Complete collection counts must match retained records.
+
+Unsupported native forms **refuse the entire import before publication**:
+
+| Family | Current boundary |
+| --- | --- |
+| Response payloads | `jira-response-payload-v1`, search-response projections and nonempty history/attachment references are not admitted. |
+| Model input / policy | Segmented, multi-ticket, multi-capture baseline and nonbaseline inputs refuse, as do previous summaries or mismatched delta/evidence. Policy support is the closed `schema_version`/`output_language`/`prompt_version` form; additional policy references and unconsumed result materials refuse. |
+| Capture lineage | Source headers, deltas, comparison proofs, supersession/archive-commit references, partial/pending/denial and reentry formats refuse. |
+| Result lineage | Linked reports (including cycles or wrong-run/capture links), cross-result summaries, non-baseline decisions and projection anchors refuse. Only verified same-result references are admitted. |
+
+This intentionally limited parser is not full donor-format parity. A source which
+uses an unsupported form needs a separately qualified verifier, not stripped references
+or fabricated native hashes. Binary attachments and new provider destinations are not
+implicitly admitted. Bound source-root replacement during copying refuses publication;
+unreachable already-copied content-addressed objects can remain.
+
+Source-valid synthetic qualification covers the approved 33 workflow/closure/recovery
+nodes and 12 source-bound owner checks, using genuine singleton baseline inputs.
+The original independent review and its P1 finding follow-up are closed. Earlier
+empty-ticket fixture results remain historical evidence only. This qualification is
+not full donor parity, real provider/model qualification, human acceptance or permission
+to migrate user data.
 The [approved contract](../../openspec/changes/add-provider-neutral-project-reporting/history-import-approval.md)
 records rationale; the [original task ledger](../../openspec/changes/add-provider-neutral-project-reporting/tasks.md)
 records current evidence and remaining obligations.

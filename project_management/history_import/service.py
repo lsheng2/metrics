@@ -22,8 +22,9 @@ def boundary(write=False):
     def decorate(method):
         @wraps(method)
         def guarded(self, actor, project_id, stage_id, *args, **kwargs):
-            owned(self, actor, project_id, stage_id)
             try:
+                owned(self, actor, project_id, stage_id,
+                      code='IMPORT_PLAN_CHANGED' if write else 'IMPORT_SOURCE_UNAUTHORIZED')
                 return method(self, actor, project_id, stage_id, *args, **kwargs)
             except ArchiveError as error:
                 code = ('IMPORT_STORAGE_UNAVAILABLE' if write and error.code in {
@@ -128,6 +129,9 @@ class HistoryImportService:
         import_id = content_hash(['pm-history-import-v1', str(project_id), str(stage_id), request_id, plan.plan_hash])
         if command is None:
             command = self.repository.accept(actor, plan, request_id, command_hash, import_id, now, deadline)
+        # A concurrent same-key acceptance may have won after our initial read.
+        # Its persisted deadline, not this caller's later budget, owns copying.
+        reader.io.deadline = min(reader.io.deadline, command.deadline_at)
         return self._publish(actor, plan, custody, command, reader, target)
 
     def _match(self, plan, target):

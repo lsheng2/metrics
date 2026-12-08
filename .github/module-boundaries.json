@@ -108,6 +108,7 @@
         "project_management/history_import/authority.py",
         "project_management/history_import/native.py",
         "project_management/history_import/native_capture.py",
+        "project_management/history_import/native_jira.py",
         "project_management/history_import/native_result.py",
         "project_management/history_import/retained.py",
         "project_management/history_import/service.py",

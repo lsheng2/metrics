@@ -124,7 +124,8 @@ class NativeSource:
                         locked_definition={'effective_jql': 'project = SYN', 'filters': {}},
                         frozen_issue_ids=[], approved_principal_id='old-principal',
                         resolver_version='test-v1')
-        self.contract = dict(**identity, rule_hash=digest(canonical(identity)),
+        rule_identity = {key: value for key, value in identity.items() if key != 'schema_version'}
+        self.contract = dict(**identity, rule_hash=digest(canonical(rule_identity)),
                              approved_actor_id='old-owner', approved_at=TIME)
         self.material = {}
         self.commit({
@@ -194,10 +195,11 @@ class NativeSource:
         self.captures.append(self.commit({**files, f'runs/{run}/capture.json': canonical(manifest)}))
 
     def add_result(self, language):
+        from project_management.tests.history_import_baseline_support import baseline_input
+
         source = self.sources[0]
         policy = canonical(dict(schema_version=1, output_language=language, prompt_version='synthetic'))
-        payload = canonical(dict(schema_version=1, workspace_id='synthetic', output_language=language,
-                                 analysis_policy_hash=digest(policy), tickets=[]))
+        payload = canonical(baseline_input(source, digest(policy), language))
         path = 'runs/run-1/analysis/101.json'
         summary = dict(issue_id='101', summary_id='old-summary', target_capture_id='capture-1',
             base_summary_id=None, analysis_policy_hash=digest(policy), input_hash=digest(payload),

@@ -11,6 +11,7 @@ from project_management.app.domain.history_import_values import (
 )
 from project_management.storage.objects import ObjectStore
 from .authority import current
+from .native_jira import JiraDocuments
 
 
 def manifest_path(import_id):
@@ -70,13 +71,26 @@ def item(service, actor, project_id, stage_id, import_id, item_id):
     visible = {r['issue_id'] for r in plan.readable_sources}
     require(item_id in visible, 'IMPORT_SOURCE_UNAUTHORIZED')
     lookup = {(f.source_commit, f.source_path): objects[f.file_id] for f in plan.files}
+    contract = decode_json(lookup[plan.source.source_commit, 'workspace.lock.json'])
+    def source_snapshot(row):
+        raw = lookup[row['source_commit'], row['source_ref']]
+        value = decode_json(raw)
+        if value.get('storage_format') is None:
+            return value
+        files = {path: data for (commit, path), data in lookup.items() if commit == row['source_commit']}
+        return JiraDocuments(files, value['run_id'], contract).snapshot(raw)
+
     sources = tuple(HistoricalSource(r['source_commit'], r['source_ref'],
-                                    decode_json(lookup[r['source_commit'], r['source_ref']]))
+                                    source_snapshot(r))
                     for r in plan.readable_sources if r['issue_id'] == item_id)
     summaries = tuple(HistoricalSummary(r['source_result_commit'], r['source_path'],
                                         decode_json(lookup[r['source_result_commit'], r['source_path']]))
                       for r in plan.summaries if r['issue_id'] == item_id)
-    files = tuple(f for f in plan.files if not f.issue_ids or item_id in f.issue_ids)
+    # Custody and provenance roles never grant visibility. Unattributed material
+    # conservatively belongs to the whole imported population.
+    files = tuple(f for f in plan.files
+                  if item_id in (f.issue_ids or plan.issue_ids)
+                  and set(f.issue_ids or plan.issue_ids) <= visible)
     return HistoricalItem(str(project_id), str(stage_id), import_id, item_id, 'historical_only',
                           value['source_workspace_id'], plan.source.source_commit, receipt.imported_at,
                           sources, summaries, files)
@@ -87,7 +101,7 @@ def read_file(service, actor, project_id, stage_id, import_id, file_id):
     file = next((f for f in plan.files if f.file_id == file_id), None)
     require(file is not None, 'IMPORT_NOT_FOUND')
     visible = {r['issue_id'] for r in plan.readable_sources}
-    require(not file.issue_ids or set(file.issue_ids) <= visible, 'IMPORT_SOURCE_UNAUTHORIZED')
+    require(set(file.issue_ids or plan.issue_ids) <= visible, 'IMPORT_SOURCE_UNAUTHORIZED')
     return objects[file_id]
 
 
