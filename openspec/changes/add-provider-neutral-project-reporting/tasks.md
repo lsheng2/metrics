@@ -7,10 +7,10 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: F integrated; G contract/oracle and operator/profile migration checks prepared and reviewed.
-Next: commit/freeze G proposal, activate its scoped append, then implement three bounded increments.
+Now: G proposal frozen at4a404d7; continuing delegation approves exact G1-G8 append and bounded execution.
+Next: G.I1 explicit use-consent storage/CAS and pure v4 validation, then its direct producer/consumer checks.
 Blockers: parent body/profile, protection, intended AIB consumers and external/human gates remain open.
-Active26/oracle assertions unchanged; G feature append remains inactive. SUMMARY final binding remains open.
+Active34 adds only approved G1-G8; original26/oracle assertions unchanged. SUMMARY final binding remains open.
 D/E completed receipts and all parent requirements retained; baseline62/allow edges unchanged.
 Assumptions: admitted dev12/de8c007, synthetic nonhost, original Job300s/cleanup5s; no real providers/models/data migration.
 Files: new G contract/spec/fixtures/proposal tests and original tasks; qualified F product remains unchanged.
@@ -20,6 +20,13 @@ Authority: continuing approval2026-12-08T22:59:37.698+08:00 remains limited to t
 
 ## Current Owner Decisions
 
+- Checkpoint 1: approved under continuing owner authority2026-12-08T22:59:37.698+08:00
+  against G proposal4a404d70beedec5d8da7f1006d1e3408e14412e1; exact eight-row append,19 business nodes,
+  mandatory separate installed-runtime qualifier and three implementation increments are accepted.
+  This is delegated technical execution, not a new human acceptance or live/data activation.
+- [ ] G.I1 - Explicit use-consent DTO/repository/CAS/audit and pure immutable v4 profile/validator.
+- [ ] G.I2 - Real retained input, v4 empty-selection/v3-history behavior, dispatch/acceptance fences.
+- [ ] G.I3 - Revocation-aware read/reuse/adoption/report siblings, operator entry and same-store qualifier.
 - G preparation under continuing delegation: E collection/local-read custody is not model consent.
   Choose explicit summary-only use consent to the configured installation plus exact profile/provider/model;
   do not claim unsupported endpoint/tenant-specific consent. Durable dispatch claim is the revocation fence,
