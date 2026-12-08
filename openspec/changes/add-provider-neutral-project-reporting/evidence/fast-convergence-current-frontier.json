@@ -56,5 +56,14 @@
     "Parent fixed-population CLI/capture, dependencies, attachments, HSD, replan, import, deployment/protection contracts; immutable approval/catalog C is now technically qualified.",
     "M13 intended-consumer qualification, promotion and real-state migration authority."
   ],
-  "summary_update": "The review preceded SUMMARY21 completion; fast-convergence-summary-manifest.json now records21pass/7of7, not whole-parent closure."
+  "summary_update": "The review preceded SUMMARY21 completion; fast-convergence-summary-manifest.json now records21pass/7of7, not whole-parent closure.",
+  "post_c_budget_replan": {
+    "date": "2026-12-08",
+    "implemented": "C1-C5 complete at f8ba1358efa238878315f778870fcbf22000f1e2; backend ec896e7. This supersedes historical missing-C only.",
+    "authority": "../tasks.md#post-c-budget-replan-fastest-credible-closure",
+    "method": "Reuse existing FC3 and current deltas; no new broad audit/tests or cumulative historical-count claim.",
+    "next": "New D-only checkpoint with a proposed three-increment budget; not authorized execution or an extension of C.",
+    "whole_topic_target": "2026-12-18, low-confidence and conditional on Dec9 finite contracts/candidate decisions and Dec10 external prerequisites; no unconditional closure date or automatic archive.",
+    "scope": "Implementation gaps, existing-core evidence/unreviewed clauses, artifact/consumer qualification, external/human gates and retained optional work stay distinct."
+  }
 }

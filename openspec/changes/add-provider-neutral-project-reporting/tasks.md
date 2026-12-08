@@ -7,20 +7,26 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: C1-C5 technically qualified; C5 backend committed ec896e7, UI scoped proof in provider-list-c5-ui-proof.json.
+Now: C1-C5 technically qualified; backend ec896e7 and UI f8ba135 committed; provider-list-c5-ui-proof.json binds evidence.
 UI55 unique including C10; composed manifest12/12 reuses unchanged SUMMARY21, not whole-parent acceptance.
 Independent UI delta has no blocker; coordinator verified raw evidence and Chrome images; ego mobile capture failed.
 Original week/RA67, four Save consumers, RA68 and inactivity proofs retain their exact prior scopes.
-Next: mandatory five-group-budget replan before any D or further implementation; no automatic budget extension.
+Next: D-only acceptance/consumer contract for a new Checkpoint1, following the finite replan below; no product execution yet.
 Blockers: FC4/parent retained implementation/contract gaps and external/human gates remain open.
 HSD reference authority is policy-blocked; M13 intended-consumer/promotion/real-state gates remain separate.
 Assumptions: admitted dev12/de8c007 only; no real provider/model/data action, L2 or ordinary-serve rerun.
 Frozen C retains only marker removals plus recorded C3 cleanup/C5 constructor exceptions; SUMMARY unchanged.
-Files: UI facades/response/templates/JS/locale/tests, C marker, current reporting/recipe docs and scoped receipts.
+Files: this ledger and current-frontier receipt; C implementation is committed and unchanged.
 Authority: one ledger; C's approval is not D approval or Checkpoint2. No parent promise silently removed.
 
 ## Current Owner Decisions
 
+- Five-group replan,2026-12-08: C1-C5 budget is exhausted and its technical
+  result is committed as f8ba135. The owner's09:49 directive is fulfilled by
+  the finite reconciliation below, not another broad suite or an automatic
+  D implementation. Reuse unchanged evidence; preserve every retained parent
+  requirement and external authority boundary. The Dec18 whole-topic date
+  below is conditional and low-confidence, not a completion promise.
 - C5 validation re-plan,2026-12-08: coordinator inspected the original SUMMARY
   receipt before authorizing any further native work. Historical JUnit at
   D:/AIGC/m13-1208/summary-replacement-4e6a766-8bd2/junit.xml records the four
@@ -400,6 +406,66 @@ All use the approved ten frozen nodes/support, not rewritten assertions.
 Native packets retain explicit original ownership/bounds and synthetic-only state.
 Five-group budget ends in independent scoped review and re-plan, not automatic
 parent closure. Record each verified commit in this ledger; no second plan.
+
+## Post-C Budget Replan: Fastest Credible Closure
+
+Recorded2026-12-08 after f8ba135. This replaces the open-ended execution sequence,
+not the retained requirements. Source: existing FC3's72RA/39parent classification,
+current-frontier deltas, the consumer matrix and C1-C5 receipts. No new repository-wide
+audit or native run was required. FC3's historical missing-C finding is superseded;
+its other unreviewed clauses are neither new defects nor passes.
+
+### Remaining Work By Kind
+
+| Kind | Retained scope | Smallest next disposition / exit |
+| --- | --- | --- |
+| Implement a defined missing workflow | W3.LISTS.D: trusted list CLI and fixed-population capture | Freeze D-only examples at a new Checkpoint1; deliver one CLI-to-owned-capture vertical slice, then only its changed PM/provider/UI consumers. C5's current refusal remains until D qualification; do not silently rewrite the C oracle. |
+| Contract plus implementation, not evidence-only | W3.DEPENDENCIES/ATTACHMENTS: grants and authorized linked-item/attachment bodies | Reuse existing capture/archive ports; define denied/revoked/partial coverage and limits before bodies can enter evidence. Current BODY_NOT_REQUESTED is honest exclusion, not completion. |
+| Contract plus implementation/proof unresolved | W3.REPLAN/W4.IMPORT; W7.DEPLOY/PROTECTION | Isolate source-closed import/original bytes, install/identity/rollback, backup/retention. Demonstrate the exact missing clause before coding; synthetic proof is allowed only under its approved packet. Real migration/remotes/activation remain separate. |
+| Existing core; exact evidence gaps or unreviewed wider clauses | W3.N1/R; W4.N1/INDEX/DELTA/EVIDENCE/R; W5.INPUT/APP/MIGRATE/CLIENT/ACCEPT/R; W6 rendering/publication; W7 manual run | Reuse the current bound proof and inspect only named unmatched assertions. Run a selector only for a demonstrably missing/invalidated claim. No automatic full205, full-week or full-family rerun; an unreviewed clause is not assumed implemented or absent. |
+| Independent artifact/consumer qualification | M13 and AIB Sample/RCA, SoC, Dashboard Query | Select exact intended consumer and immutable candidate identity first. Dashboard stays admitted dev12/de8c007; never overwrite dev12. Sample/RCA dev5 declarations are not installed proof. Legacy profiles use another engine; SoC stubs/confidence are not independent verification. Qualify or explicitly decide release applicability per consumer, not all-apps-on-HEAD. |
+| External authority or human outcome | RA12 HSD reference; RA38/40 Outlook/live; real provider/model/data; Checkpoint2 | Require authorized reference/environment and actual named acceptance. No policy workaround, invented HSD API, synthetic-as-live claim or automated human signoff. Code safe to prepare is distinct from permission to activate it. |
+| Explicit optional/deferred scope, still retained | W5.CHAT; W7.SCHEDULE/RA70-72; POST.CONTROL/OWNER | Do not put architecture cleanup before the user workflow. Scheduler/DST/missed work is not implemented by manual midnight. Any release exclusion needs explicit scope disposition; retained requirements do not disappear. |
+| Conditional environment proof, not a universal blocker | Remaining9 native L2 functions | Keep NOT_RUN_L2. Qualify in isolation only if the selected release consumes them; no shared-desktop PID/console run, no L2-zero prerequisite or ordinary Ctrl+C repeat. |
+
+### Execution Order And Stop Conditions
+
+1. Freeze only the next D contract and its producer/consumer acceptance mapping.
+   At the same boundary, select the finite release scope for bodies/import/protection
+   and intended AIB consumers; do not launch implementation for all of them at once.
+   Proposed next budget is three D increments: trusted CLI, fixed-population capture,
+   then joined UI/affected-consumer qualification and one delta review. This is a
+   proposal requiring the new checkpoint, not a self-approved extension of C.
+2. Resolve remaining existing-core claims by evidence reuse alongside the relevant
+   implementation increment. A newly demonstrated gap becomes one named item with
+   an owner and exit condition, not another full audit. Stop and replan after the
+   proposed three increments, an exhausted bound or two equivalent failures.
+3. Qualify one immutable intended-consumer candidate only when needed by the chosen
+   release. Keep source validation, wheel validation, consumer integration, promotion
+   and real-state migration distinct. No second runtime/daemon or new frontend.
+4. Freeze the final candidate and run only invalidated/missing required selectors,
+   then one integration delta review and actual live/human gates. Archive only after
+   retained requirements and Checkpoint2 are satisfied; no unchecked requirement
+   is relabelled deferred just to meet a date.
+
+Existing300s operation/5s failed cleanup and original creator ownership remain
+unchanged. Plan dates do not extend native deadlines. Passed product tests are not
+repeated for documentation edits; no new review is needed for unchanged backend code.
+
+### Dates, Confidence And Dependencies
+
+| Date (2026, local) | Deliverable / condition |
+| --- | --- |
+| Dec8 | C5 backend/UI technical commits and this finite replan: completed. No whole-topic closure claim. |
+| Dec9 target | D checkpoint-ready contract and finite remaining-scope/candidate decisions; re-estimate only demonstrated implementation gaps, not all39 rows as missing. No D code before approval. |
+| Dec10 dependency cutoff | Authorized HSD reference and exact live/Outlook/human acceptance environments/windows available; real-state/promotion authority decided separately. Without these, no credible fixed whole-topic close date exists. |
+| Dec10-16 conditional engineering window | Approved D and retained missing contracts, changed-consumer proof and intended AIB qualification. This window is a low-confidence planning allocation, not measured completion time. If the Dec9 contract cannot fit, report a revised scope-based date once; do not hide the overrun in more evidence work. |
+| Dec17-18 conditional closure window | Immutable candidate, final independent integration review, actual authorized external/human acceptance, then truth-sync/archive. Whole-topic target: Dec18 only if prior gates are met. |
+
+The unconditional whole-topic closure date remains unavailable while authority,
+acceptance and unbounded retained contract work are unresolved. Dec18 is a target,
+not a claim that those gates can be completed autonomously. A missed external
+cutoff keeps the topic OPEN/BLOCKED; it never converts missing work into PASS.
 
 ## Fast Convergence Milestones
 
