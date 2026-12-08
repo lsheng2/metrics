@@ -41,7 +41,7 @@ class TestSummaryAdmissionPersistence(SummaryScenario, unittest.TestCase):
     def test_summary_rejection_and_uncertainty_survive_reconstruction(self):
         for code, retry, rejected in CASES:
             attempt = self.attempt()
-            archive = MemoryJournal(attempt)
+            archive = MemoryJournal(attempt, self.project, self.stage)
 
             def refuse(*args):
                 raise TaskRunError(code, retry=retry, runtime_code=code)
@@ -53,7 +53,7 @@ class TestSummaryAdmissionPersistence(SummaryScenario, unittest.TestCase):
                 principal=attempt.principal,
             )
             assert step.state == ('rejected' if rejected else 'unknown')
-            reloaded = MemoryJournal(archive.attempt)
+            reloaded = MemoryJournal(archive.attempt, self.project, self.stage)
             reloaded.observations = decode_json(canonical_bytes(archive.observations))
             rebuilt = SummaryAnalysisService(reloaded, self.contract, port)
             assert attempt_blocks_new_input(

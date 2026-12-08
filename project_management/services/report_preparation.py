@@ -8,6 +8,7 @@ from project_management.app.domain.report_authoring_hashes import (
     pinned_template_use_hash,
 )
 from project_management.app.domain.report_contracts import ReportError, ReportSelection
+from project_management.app.domain.validation import supports_capture_query_kind
 from project_management.app.domain.report_continuity import PublicationRef
 from project_management.app.domain.report_draft_values import validate_uuid_text
 from project_management.app.domain.report_templates import UserTemplateSelection
@@ -57,6 +58,7 @@ class ReportPreparationService:
     def prepare(self, actor, project_id, stage_id, *, command_id, series_id, meeting_date,
                 expected_series_policy_hash, expected_baseline_ref, template_selection,
                 source_mode, capture_id, analysis_mode, acknowledge_gap_draft_ids):
+        self._require_source_mode(actor, project_id, stage_id, source_mode, analysis_mode)
         request = self._request(
             command_id, series_id, meeting_date, expected_series_policy_hash,
             expected_baseline_ref, template_selection, source_mode, capture_id,
@@ -96,6 +98,7 @@ class ReportPreparationService:
                   expected_operation_revision, expected_draft_revision,
                   expected_draft_revision_hash, expected_baseline_ref, template_selection,
                   source_mode, capture_id, analysis_mode):
+        self._require_source_mode(actor, project_id, stage_id, source_mode, analysis_mode)
         return reprepare(
             self, actor, project_id, stage_id,
             command_id=command_id,
@@ -109,6 +112,12 @@ class ReportPreparationService:
             capture_id=capture_id,
             analysis_mode=analysis_mode,
         )
+
+    def _require_source_mode(self, actor, project_id, stage_id, source_mode, analysis_mode):
+        if source_mode == 'refresh' or analysis_mode == 'changed_items':
+            _, stage = self.archive._stage_for_read(actor, project_id, stage_id)
+            if not supports_capture_query_kind(stage.descriptor.query_kind):
+                raise ReportError('REPORT_SOURCE_UNSUPPORTED')
 
     def _compose_or_result(self, actor, project_id, stage_id, stored, disposition, request):
         if stored['source_mode'] == 'refresh':

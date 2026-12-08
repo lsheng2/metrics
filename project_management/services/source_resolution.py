@@ -66,6 +66,7 @@ class SourceResolutionArchive:
 
     def bind_source_resolution(self, actor, project_id, stage_id, definition):
         project, stage = self._stage_for_write(actor, project_id, stage_id)
+        self._require_capture_source(stage)
         validate_resolution(definition, stage)
         self._validate_root_before_lock()
         with self._locks(project, stage):

@@ -305,7 +305,10 @@ def source_calls(scenario, stage, report):
                      expected_draft_revision=None, expected_draft_revision_hash=None,
                      expected_baseline_ref=None, template_selection=report.template,
                      source_mode='refresh', capture_id=None, analysis_mode='manual_only')
-    principal = TaskPrincipal(actor.subject, 'synthetic-runtime', 'Synthetic', False)
+    principal = TaskPrincipal(
+        subject=actor.subject, runtime_subject='synthetic-runtime',
+        display_name='Synthetic', anonymous=False,
+    )
     analysis = SummaryAnalysisService(report.archive, report.summary_contract, report.external)
     key = SourceChainKey('jira', endpoint, '101', 'principal-1', stage.definition_hash)
     assist = ReportAssistService(

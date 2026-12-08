@@ -7,17 +7,25 @@ from unittest.mock import patch
 from project_management.app.api.summary_analysis import SummaryAnalysisService
 from project_management.app.domain.capture_values import canonical_bytes, decode_json
 from project_management.app.domain.captures import ArchiveError
+from project_management.app.domain.contracts import ProjectError
 from project_management.app.domain.summary_contracts import AcceptedSummary, AnalysisError, AnalysisPreparation
 from project_management.app.domain.task_runs import TaskRunCancellation, TaskRunError
 from project_management.tests.summary_fixtures import SummaryScenario
 
 
 class MemoryJournal:
-    def __init__(self, attempt):
+    def __init__(self, attempt, project, stage):
         self.attempt = attempt
+        self.project, self.stage = project, stage
         self.observations = []
         self.accepted = None
         self.claim_failure = False
+
+    def _stage_for_read(self, actor, project_id, stage_id):
+        if (actor.subject != self.attempt.principal.subject
+                or project_id != self.project.id or stage_id != self.stage.id):
+            raise ProjectError('PROJECT_NOT_FOUND')
+        return self.project, self.stage
 
     def prepare_analysis(self, *args, **kwargs):
         return AnalysisPreparation('ready', self.attempt)
@@ -93,7 +101,7 @@ class RecordingPort:
 class TestSummaryAnalysis(SummaryScenario, unittest.TestCase):
     def service(self, handler):
         self.value = self.attempt()
-        self.journal = MemoryJournal(self.value)
+        self.journal = MemoryJournal(self.value, self.project, self.stage)
         self.port = RecordingPort(handler)
         return SummaryAnalysisService(self.journal, self.contract, self.port)
 

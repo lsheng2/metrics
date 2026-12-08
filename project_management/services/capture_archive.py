@@ -5,7 +5,6 @@ from project_management.app.domain.capture_values import (
     content_hash,
     decode_json,
     decode_snapshot,
-    intent_from_mapping,
     manifest_from_bytes,
     membership_from_mapping,
     sha256_bytes,
@@ -30,9 +29,10 @@ from project_management.app.domain.contracts import ProjectError
 from project_management.storage.admission import GrowthEstimate, admit, finalize_growth, page_growth, write_reservation
 from project_management.storage.locks import CombinedLocks
 from project_management.storage.objects import ObjectStore
-from project_management.storage.paths import ensure_configured_archive_root, read_bytes, validate_uuid, write_bytes
+from project_management.storage.paths import ensure_configured_archive_root, read_bytes, write_bytes
 from project_management.storage.staging import PendingCaptureStore, active_capture_path, active_payload
 from project_management.services.archive_reads import ArchiveReads
+from project_management.services.capture_admission import CaptureAdmission
 from project_management.services.archive_material import ArchiveMaterial
 from project_management.services.report_archive import ReportArchiveRepositoryAccess
 from project_management.services.report_archive_reads import ReportArchiveReads
@@ -43,7 +43,7 @@ from project_management.services.summary_journal import SummaryJournal
 from project_management.app.domain.capture_validation import (
     item_key, text, validate_limits, validate_membership, validate_page, validate_snapshot,
 )
-class CaptureArchiveService(ProjectOperationArchive, ArchiveReads, ReportArchiveRepositoryAccess, ReportArchiveReads, ArchiveMaterial, SourceResolutionArchive, SummaryJournal):
+class CaptureArchiveService(CaptureAdmission, ProjectOperationArchive, ArchiveReads, ReportArchiveRepositoryAccess, ReportArchiveReads, ArchiveMaterial, SourceResolutionArchive, SummaryJournal):
     def __init__(self, project_api, repository_factory, config):
         self.project_api = project_api
         self.repository_factory = repository_factory
@@ -246,6 +246,7 @@ class CaptureArchiveService(ProjectOperationArchive, ArchiveReads, ReportArchive
 
     def finalize_partial(self, actor, project_id, stage_id, capture_id, *, failure_code, membership=None) -> CaptureReceipt:
         project, stage = self._stage_for_read(actor, project_id, stage_id)
+        self._require_capture_source(stage)
         if membership is not None:
             validate_membership(membership_from_mapping(decode_json(canonical_bytes(membership))))
         self._validate_root_before_lock()
@@ -271,53 +272,6 @@ class CaptureArchiveService(ProjectOperationArchive, ArchiveReads, ReportArchive
                 tuple(page.page_id for page in pages),
             )
         return self.finalize(actor, intent, membership, complete=False, failure_code=failure_code)
-
-    def _stage_for_write(self, actor, project_id, stage_id):
-        project, stage = self._stage_for_read(actor, project_id, stage_id)
-        if project.archived:
-            raise ProjectError('PROJECT_ARCHIVED')
-        if stage.source_status != 'current':
-            raise ProjectError('SOURCE_CHANGED')
-        return project, stage
-
-    def _stage_for_read(self, actor, project_id, stage_id):
-        validate_uuid(project_id)
-        validate_uuid(stage_id)
-        detail = self.project_api.get_project(actor, project_id)
-        for stage in detail.stages:
-            if stage.id == stage_id:
-                return detail.project, stage
-        raise ProjectError('PROJECT_NOT_FOUND')
-
-    def _validate_intent_for_write(self, actor, intent: CaptureIntent):
-        project, stage = self._validate_intent_owner(actor, intent)
-        if project.archived:
-            raise ProjectError('PROJECT_ARCHIVED')
-        if stage.source_status != 'current':
-            raise ProjectError('SOURCE_CHANGED')
-        return project, stage
-
-    def _validate_intent_owner(self, actor, intent: CaptureIntent):
-        intent_from_mapping(decode_json(canonical_bytes(intent)))
-        validate_uuid(intent.project_id)
-        validate_uuid(intent.stage_id)
-        validate_uuid(intent.capture_id)
-        validate_uuid(intent.request_id)
-        project, stage = self._stage_for_read(actor, intent.project_id, intent.stage_id)
-        descriptor = stage.descriptor
-        if (
-            intent.source.provider_id != descriptor.provider_id
-            or intent.source.endpoint_url != descriptor.endpoint
-            or intent.source.rule_hash != stage.definition_hash
-            or not intent.source.principal_id
-            or not intent.source.endpoint_id
-        ):
-            raise ArchiveError('ARCHIVE_IDENTITY_MISMATCH')
-        return project, stage
-
-    def _validate_deadline(self, intent: CaptureIntent) -> None:
-        if datetime.now(UTC) > intent.deadline_at.astimezone(UTC):
-            raise ArchiveError('ARCHIVE_DEADLINE_EXPIRED')
 
     def _prepare_intent(self, pending: PendingCaptureStore, intent: CaptureIntent, intent_hash: str) -> str:
         try:

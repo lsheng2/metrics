@@ -4,6 +4,7 @@ from project_management.app.domain.capture_values import canonical_bytes
 from project_management.app.domain.captures import ArchiveError
 from project_management.app.domain.report_assists import MAX_OBSERVATIONS, AssistStatus, available_targets, build_assist_input
 from project_management.app.domain.report_contracts import ReportError
+from project_management.app.domain.validation import supports_capture_query_kind
 from project_management.app.domain.summary_contracts import AnalysisError
 from project_management.app.domain.task_run_observations import execution_is_settled, submit_was_rejected
 from project_management.app.domain.task_runs import TaskPrincipal, TaskRunCancellation, TaskRunError
@@ -34,6 +35,9 @@ class ReportAssistService:
 
     def submit(self, actor, project_id, stage_id, draft_id, *, command_id, expected_revision,
                expected_revision_hash, target_ids, instruction):
+        _, stage = self.archive._stage_for_read(actor, project_id, stage_id)
+        if not supports_capture_query_kind(stage.descriptor.query_kind):
+            raise ReportError('REPORT_SOURCE_UNSUPPORTED')
         draft_id, command_id = self.drafts._uuid(draft_id), self.drafts._uuid(command_id)
         assist_id = assist_id_for(draft_id, command_id)
         args = (actor, project_id, stage_id, draft_id, assist_id)
@@ -79,6 +83,10 @@ class ReportAssistService:
             if status.state in {'candidate_ready', 'insufficient_evidence', 'failed', 'canceled', 'prepared'}:
                 return status
         operation = 'settle_cancel' if status.state == 'cancel_requested' else 'observe'
+        if operation == 'observe':
+            _, stage = self.archive._stage_for_read(actor, project_id, stage_id)
+            if not supports_capture_query_kind(stage.descriptor.query_kind):
+                raise ReportError('REPORT_SOURCE_UNSUPPORTED')
         return self._exchange(args, intent, operation)
 
     def candidate(self, actor, project_id, stage_id, draft_id, assist_id):

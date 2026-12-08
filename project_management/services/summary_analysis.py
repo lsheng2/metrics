@@ -8,6 +8,7 @@ from project_management.app.domain.summary_contracts import AnalysisCancellation
 from project_management.app.domain.task_run_codec import cancellation_from_record, snapshot_from_record
 from project_management.app.domain.task_run_observations import execution_is_settled, submit_was_rejected
 from project_management.app.domain.task_runs import TaskPrincipal, TaskRunError
+from project_management.app.domain.validation import supports_capture_query_kind
 from project_management.services.summary_journal_reads import validate_principal
 
 
@@ -19,6 +20,7 @@ class SummaryAnalysisService:
         self.clock = clock or (lambda: datetime.now(UTC))
 
     def recover(self, actor, project_id, stage_id, attempt_id, *, principal):
+        self._require_capture_source(actor, project_id, stage_id)
         validate_principal(principal, actor.subject)
         attempt = self.archive.read_analysis_attempt(actor, project_id, stage_id, attempt_id)
         if attempt.principal != principal:
@@ -33,11 +35,17 @@ class SummaryAnalysisService:
         return recovery.advance(actor, project_id, stage_id, attempt_id, principal=principal)
 
     def prepare(self, actor, project_id, stage_id, source_key, *, principal, deadline_at, cancel_requested=None):
+        self._require_capture_source(actor, project_id, stage_id)
         validate_principal(principal, actor.subject)
         return self.archive.prepare_analysis(
             actor, project_id, stage_id, source_key, self.contract, principal, deadline_at,
             cancel_requested=cancel_requested,
         )
+
+    def _require_capture_source(self, actor, project_id, stage_id):
+        _, stage = self.archive._stage_for_read(actor, project_id, stage_id)
+        if not supports_capture_query_kind(stage.descriptor.query_kind):
+            raise AnalysisError('ANALYSIS_SOURCE_UNSUPPORTED')
 
     def _attempt(self, arguments, principal):
         validate_principal(principal, arguments[0].subject)
@@ -88,6 +96,7 @@ class SummaryAnalysisService:
 
     def advance(self, actor, project_id, stage_id, attempt_id, *, principal, cancel_requested=None,
                 observation_budget=None):
+        self._require_capture_source(actor, project_id, stage_id)
         if observation_budget is None:
             observation_deadline = time.monotonic() + 30
             observation_budget = lambda: observation_deadline - time.monotonic()

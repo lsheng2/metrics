@@ -694,7 +694,19 @@ metadata，不使用调用方提供的hash或当前registry代替已批准内容
 approval/population hash与count，可承载500个长ID而不把成员列表塞进query。
 工作簿BLOB损坏只阻止原文件取回；approval超限、重算hash的篡改或Stage关联损坏会被拒绝，
 项目详情仅将该Stage标记为`unavailable`，健康Stage仍可读取。
-`current`只表示列表完整，不代表支持采集。完整运行准入仍须C5验收。
+`current`只表示列表完整，不代表支持采集。
+
+来源能力由公共纯函数`project_management.app.api.supports_capture_query_kind`判断：
+`jql`、`saved_query`支持现有采集，`frozen_work_items`和未知类型不支持。
+CLI在取得或组装运行时前检查；provider在owned Stage准入后、凭据与adapter效果前拒绝。
+运行提交/恢复、refresh、采集写入、summary、completion和assist提交采用各操作自己的准入，
+不以共享写入入口一刀切禁用本地功能。已有assist的普通观察也在principal解析、
+exchange预留与运行时调用前拒绝不支持来源；取消结算与已存终态/候选的本地读取保留。
+archive初始化、series/policy配置和历史读取仍可用；没有可用capture时，
+saved-capture/manual请求仍返回`REPORT_SOURCE_CHANGED`，不会伪造采集结果。
+
+上述后端边界已有分批消费者验证和独立源码复审；工作台控件、错误回显与浏览器资格尚未完成。
+因此C5整体仍未验收，不能把后端拒绝机制当成完整的固定列表用户流程。
 
 `0005_project_frozen_list`只在隔离合成测试库中迁移，未迁移用户数据库。
 精确接口与实施边界见[列表审批契约](../../changes/add-provider-neutral-project-reporting/provider-list-approval.md)。

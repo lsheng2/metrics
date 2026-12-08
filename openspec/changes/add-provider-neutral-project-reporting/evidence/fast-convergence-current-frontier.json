@@ -46,7 +46,7 @@
     "RA58": "Adds exact two-period readonly/clock negative evidence, not all GET/auth/error paths.",
     "RA68": "Retain separately refreshed cross-process midnight evidence, not replaced by inactivity or SUMMARY.",
     "W6.HTML.R/W6.AUTHOR.R/W6.AUTHOR.REPLAN": "Original week/inactivity evidence gap closed; wider parent acceptance remains bounded.",
-    "W3.LISTS.C": "C1-C4 qualified; see the four provider-list-cN-proof.json receipts. C5 operation/UI admission remains open; current source status is not capture support or D qualification.",
+    "W3.LISTS.C": "C1-C4 qualified; C5 backend operation admission qualified in provider-list-c5-backend-proof.json. C5 workspace/UI remains open; current source status is not capture support or D qualification.",
     "FC3": "72RA/39parent classification delivered; other unreviewed, missing, deferred and external classifications remain unchanged. Not FC4/product acceptance."
   },
   "separate_open_gates": [

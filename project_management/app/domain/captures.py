@@ -5,6 +5,7 @@ from typing import Literal, Mapping
 
 
 ARCHIVE_ERROR_MESSAGES = {
+    'ARCHIVE_SOURCE_UNSUPPORTED': 'This source does not support capture operations.',
     'ARCHIVE_ROOT_UNCONFIGURED': 'Archive storage is not configured.',
     'ARCHIVE_CONFIG_INVALID': 'Archive storage configuration is invalid.',
     'ARCHIVE_BUSY': 'Archive storage is busy. Retry the same request later.',

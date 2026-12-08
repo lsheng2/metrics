@@ -18,10 +18,11 @@ Now C1 is committed as e6a6c66:88 unique cases passed; receipt:evidence/provider
 Now C2 replay is qualified without product changes; receipt:evidence/provider-list-c2-proof.json.
 Now C3 atomic/concurrent qualification passed after scoped test cleanup; receipt:evidence/provider-list-c3-proof.json.
 Now C4 owned catalog/reader is independently signed off; receipt:evidence/provider-list-c4-proof.json.
-Next: C5 backend predicate/provider/PM admission packet, then UI packet; current is not capture-supported.
+Now C5 backend is qualified with scoped independent review; receipt:evidence/provider-list-c5-backend-proof.json.
+Next: C5 workspace/UI packet and whole-group acceptance; current is not capture-supported.
 Three expiring config-only records register the exact new paths; no dependency/source-edge waiver or baseline expansion.
 Approved C implementation uses isolated synthetic state only; no real migration/provider/model/deployment action.
-SUMMARY stays unchanged; C remains frozen except passing-node markers and the recorded C3 worker-cleanup amendment.
+SUMMARY stays unchanged; C remains frozen except markers and the recorded C3 cleanup/C5 constructor amendments.
 Blockers: FC4/parent remain open; HSD authority is policy-blocked, external/human gates are not waived.
 Retained body/import/deploy/protection contracts, scheduler disposition and M13/consumer/data gates remain separate.
 Assumptions: admitted dev12/de8c007 only; no promotion, real-data action, L2 or ordinary-serve rerun.
@@ -30,6 +31,38 @@ Authority: this is the sole execution ledger; no parent requirement is removed t
 
 ## Current Owner Decisions
 
+- C5 validation re-plan,2026-12-08: coordinator inspected the original SUMMARY
+  receipt before authorizing any further native work. Historical JUnit at
+  D:/AIGC/m13-1208/summary-replacement-4e6a766-8bd2/junit.xml records the four
+  settlement parameters at105.048/106.339/105.275/117.071s,433.733s combined.
+  That original21-node run used2100s and completed in1476.776s; placing its
+  four settlement parameters in300s was an execution-planning defect.
+  Current failed shard started08:25:11; two progress dots and the third
+  synthetic directory created08:28:40 are consistent with that baseline.
+  Neither partial progress nor this diagnosis qualifies a test or proves
+  absence of a product defect. Both failed packets remain failed.
+  Review the backend delta first; then select fresh sequential shards using
+  recorded node times, targeting at most220s expected work per300s operation.
+  Retain original5s cleanup, original creator Job, isolated nonhost/dev12 lane,
+  unchanged assertions, disabled frame timers and stable inputs. No larger
+  deadline, parallel native workload or equivalent four-parameter retry.
+  Keep the83 completed unique nodes; run missing directly affected consumers,
+  isolated check and exact SUMMARY nodes in bounded shards, not another full
+  broad suite. Any single-node overrun requires new diagnosis, not retry.
+  This changes execution grouping only; UI, C5 acceptance and topic closure
+  remain pending. Current human behavior docs are unchanged by this re-plan.
+- C5 support amendment,2026-12-08: acceptance owner8a8b00f2 approved one constructor
+  binding repair under delegated technical authority, not a business-oracle change.
+  In source_calls, bind the same TaskPrincipal values explicitly to subject,
+  runtime_subject,display_name,anonymous; its current DTO is keyword-only.
+  Support before:8275268ea50d390757406379b07bd9ca466ce32251c00661fca2667f9bb80da5.
+  Proposed after:c9821808e249884251d67a19137fb7fa3295ce263e69ebca6f2fa5471a3152e4.
+  Full-file AST outside that exact Call is identical; callee and all four value
+  expressions are preserved, only positional-to-keyword binding changes.
+  Oracle/assertions/markers,manifest,product and runner remain unchanged.
+  Support bytes explicitly change; prior unchanged-support claims remain historical.
+  Bounded static audit found no other source_calls DTO-constructor mismatch.
+  Prior CLI RED is genuine; prior source-operations failure is fixture-only.
 - Checkpoint 1: approved 2026-12-08T06:30:48.575+08:00
   (`b66dbdb2638b3fa424ffb2f7da83865aa0215b9d`), owner "批准".
   Scope: provider-list-approval.md, five scenarios, ten tests/support and exact
@@ -245,6 +278,70 @@ Authority: this is the sole execution ledger; no parent requirement is removed t
 - [ ] C5 / LISTS-C-5: operation-specific admission and retained local configuration.
   Depends on C1/C4; split PM, provider_sync and UI consumer subpackets before coding.
   Serial owner split, not parallel writers or new acceptance criteria:
+  Backend execution owns PM app/domain/{validation,captures,summary_contracts,
+  report_contracts}.py,app/api/__init__.py,management/commands/project_run.py;
+  services/{project_runs,report_preparation,capture_archive,source_resolution,
+  summary_analysis,report_assists,report_completion}.py and private
+  services/capture_admission.py for existing archive intent/admission extraction.
+  Provider subpacket owns only provider_sync/app/api/access.py; no UI writes.
+  Test-fake ownership will be refined from actual admission consumers before edits;
+  frozen backend nodes only, third C5 workspace node remains pending.
+  Exact nonfrozen test owners:tests/test_project_cli_runtime_port.py;
+  tests/test_summary_analysis.py MemoryJournal and its direct consumers
+  tests/{test_analysis_cancellation,test_dev12_admission,test_summary_observation_budget}.py.
+  New tests/test_provider_list_admission.py qualifies predicate/local manual bounds.
+  Historical pre-edit blocker:exact --runxfail packet had2 failures.
+  CLI reaches get_project_runtime before admission; source-operations cannot enter
+  its call table because frozen support:308 constructs kw-only TaskPrincipal
+  positionally. Requires acceptance-owner frozen-byte correction,not DTO fallback.
+  That packet preceded product/helper/marker edits; parent then authorized the
+  support constructor-only amendment recorded in Current Owner Decisions.
+  Original300s/5s Job exit1,emergency complete-empty/error-free in7.087s;
+  2563 stable inputs. Evidence:D:/AIGC/lists-c5-backend-20261208-0803.
+  Resume source --runxfail reached real owner RED; CLI and both backend nodes then
+  strict XPASS before removal of exactly their2 markers. No other oracle edits.
+  Predicate/operation guards and coherent capture_admission extraction implemented.
+  Completed packets:38 backend/provider/CLI/archive,43 summary fake consumers and
+  2 frozen worker-deadline nodes passed; all83 unique,normal Job complete-empty.
+  Combined64-node SUMMARY packet timed out at300s; narrowing historical settlement
+  to4 parameters also reached300s. Both retained,emergency complete-empty/error-free;
+  no JUnit/no credited passes from either timeout,2565 inputs unchanged throughout.
+  Stopped without an equivalent retry; coordinator subsequently identified
+  overpacked execution groups from original JUnit, as recorded above.
+  Remaining SUMMARY and run/report consumers,
+  isolated Django check and independent backend signoff remain unqualified.
+  Evidence:D:/AIGC/lists-c5-backend-resume-20261208-0810/run-report.json.
+  Third workspace marker/UI packet and whole C5 acceptance remain open.
+  Follow-up timing re-plan is recorded in Current Owner Decisions; prior timeouts
+  remain failures, not product hangs. Prepared measured shards are not executed.
+  Reviewer cd6be56b assist-continuation delta owns only services/report_assists.py
+  and nonfrozen tests/test_report_assist_recovery.py; no fixture/oracle amendment.
+  Ordinary stored unknown/observing continuation now refuses before principal,
+  exchange reservation or runtime IO; owner refusal,settle_cancel and local reads remain.
+  RED:4 failed/4 control passes,11.334s emergency complete-empty; first32 green retained.
+  Corrected new regression's noncanonical frozen_list input to frozen_work_items;
+  final32 unique assist consumers passed,30.012s normal complete-empty.
+  All native packets retained2565 stable inputs; no assertions weakened.
+  Evidence:D:/AIGC/lists-c5-assist-fix-cd6be56b/run-report.json.
+  Independent delta review cd6be56b accepted the four-line fix; original P1 closed.
+  Coordinator verified raw final32 JUnit/normal Job and exact source diff; this
+  is scoped assist evidence, not full backend signoff or canonical-input RED.
+  Approved next execution:19 missing SUMMARY nodes in8 sequential shards and
+  71 PM consumers in6, then isolated Django check. Exact selectors and original
+  timing/source pins:D:/AIGC/lists-c5-prepared-20261208-0840/preparation.py.
+  Estimated test work2276.390s plus startup/cleanup; largest shard213.250s.
+  Each keeps300s/5s original creator Job; no input edits while any shard runs.
+  Stop at the first failure/drift; do not retry, extend bounds or start UI.
+  Prior83 and final32 remain dependency-qualified separately; do not repeat them.
+  All remaining14 shards and check were NOT_RUN at authorization. C5 stays unchecked.
+  Authorized missing coverage now settled:19 SUMMARY/8 shards+71 PM/6 shards passed;
+  isolated Django check passed separately. All15 original300s/5s Jobs normal
+  complete-empty,2567 stable inputs; aggregate Job elapsed2210.134s,max214.870s.
+  Actual unique union205=90 newly qualified+83 dependency-reused+32 canonical assist;
+  no timeout/RED/duplicate counts credited. New JUnit headers agree with90 actual nodes.
+  Evidence:D:/AIGC/lists-c5-prepared-20261208-0840/run-report.json.
+  Prior failures remain preserved; no production/test/fixture/oracle edits in this
+  execution packet. Workspace/UI,whole C5 acceptance and parent truth-sync remain open.
   PM predicate/API and CLI: app/domain/validation.py, app/api/__init__.py,
   management/commands/project_run.py; preflight before every runtime lookup/composition.
   Provider: provider_sync/app/api/access.py; reject unsupported query kinds after
@@ -257,10 +354,12 @@ Authority: this is the sole execution ledger; no parent requirement is removed t
   First backend packet verifies frozen CLI/source-operations nodes plus affected
   provider/PM consumers; workspace node remains pending, so C5 stays unchecked.
   UI packet: ui_web facades project_reports/report_controls/report_daily, views
-  report_daily, stage_run/daily_preparation templates and report_daily.js.
+  report_daily, stage_run/daily_preparation/preparation templates and report_daily.js.
   Derive top-level capability facts from owned Stage, separate runtime readiness.
   Carry facts through partial/error contexts; JS must not re-enable unsupported
   choices after a bound refresh/changed_items error. Local series controls stay usable.
+  The same JS initializes reprepare forms: preparation.html must receive the
+  owned-Stage facts too, preserving supported dynamic-source reprepare behavior.
   Then frozen workspace node, HTTP/CSRF/owner checks, actual browser including
   light/dark/390px and bound-error behavior, npm check and touched-route QA.
   No list-upload UI, D capture or live activation is authorized by this split.

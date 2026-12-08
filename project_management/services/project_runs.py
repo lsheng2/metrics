@@ -5,6 +5,7 @@ import uuid
 from project_management.app.domain.capture_values import content_hash
 from project_management.app.domain.captures import ArchiveError
 from project_management.app.domain.contracts import ProjectActor, ProjectError
+from project_management.app.domain.validation import supports_capture_query_kind
 from project_management.app.domain.report_contracts import ReportError, ReportSelection
 from project_management.app.domain.run_contracts import ItemRunResult, RunError, RunOperation, RunPolicy
 from project_management.app.domain.task_runs import (
@@ -53,6 +54,7 @@ class ProjectRunService:
 
     def submit(self, actor, project_id, stage_id, request):
         try:
+            self._require_capture_source(actor, project_id, stage_id)
             request = validate_request(request)
             if getattr(request, 'target', None) is None:
                 template = normalize_template(self.draft_service.renderer, request.template)
@@ -155,6 +157,7 @@ class ProjectRunService:
         return updated
 
     def resume(self, actor, project_id, stage_id, operation_id_value, *, expected_revision):
+        self._require_capture_source(actor, project_id, stage_id)
         operation = self.get(actor, project_id, stage_id, operation_id_value)
         if operation.state in TERMINAL_STATES:
             return operation
@@ -290,6 +293,17 @@ class ProjectRunService:
             )
         except (ArchiveError, ProjectError) as error:
             raise self._run_error(error, missing_as_not_found=not write) from None
+
+    def _require_capture_source(self, actor, project_id, stage_id):
+        try:
+            detail = self.project_api.get_project(actor, project_id)
+        except ProjectError as error:
+            raise self._run_error(error, missing_as_not_found=True) from None
+        stage = next((stage for stage in detail.stages if stage.id == stage_id), None)
+        if stage is None:
+            raise RunError('RUN_NOT_FOUND')
+        if not supports_capture_query_kind(stage.descriptor.query_kind):
+            raise RunError('RUN_UNAVAILABLE')
 
     def _writable_stage(self, actor, project_id, stage_id):
         detail = self.project_api.get_project(actor, project_id)

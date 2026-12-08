@@ -371,7 +371,6 @@ def test_blob_damage_and_self_rehashed_projection_tampering_are_distinct(tmp_pat
     s.refused('FROZEN_LIST_INVALID', lambda: s.reader_api.metadata(s.actor, s.project.id, frozen_id))
 
 
-@pytest.mark.xfail(reason='add-provider-neutral-project-reporting LISTS-C-5')
 def test_cli_preflight_precedes_every_runtime_composition_boundary(tmp_path, monkeypatch):
     from project_management.app.api import provider_lists as proposed
     from project_management.management.commands import project_run
@@ -435,7 +434,6 @@ class SimpleRuntime:
         self.run_service = service
 
 
-@pytest.mark.xfail(reason='add-provider-neutral-project-reporting LISTS-C-5')
 def test_source_operations_refuse_without_business_or_external_effects(tmp_path, monkeypatch):
     from project_management.app.api import provider_lists as proposed
 

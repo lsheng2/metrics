@@ -2,7 +2,7 @@ from dataclasses import asdict
 from datetime import UTC, datetime
 
 from bug_metrics.app.api.provider_connections import ConnectionError, source_endpoint_matches
-from project_management.app.api import ProjectError
+from project_management.app.api import ProjectError, supports_capture_query_kind
 from project_management.app.api.capture_archive import SourceChainKey
 from provider_sync.app.api.access_contracts import AccessError, AccessStatus, FrozenScopeStatus, PublicProfile, validate_context
 from provider_sync.out.capture_reader import BoundCaptureReader
@@ -113,6 +113,8 @@ class ProviderAccessService:
 
     def _writable_stage(self, context):
         project, stage = self._stage(context.actor, context.project_id, context.stage_id)
+        if not supports_capture_query_kind(stage.descriptor.query_kind):
+            raise AccessError('CAPABILITY_UNAVAILABLE')
         if project.archived:
             raise ProjectError('PROJECT_ARCHIVED')
         if stage.source_status != 'current':

@@ -6,6 +6,7 @@ from project_management.app.domain.task_runs import TaskPrincipal, TaskRunReques
 
 
 MESSAGES = {
+    'ANALYSIS_SOURCE_UNSUPPORTED': 'This source does not support analysis operations.',
     'ANALYSIS_INVALID': 'Analysis arguments or stored data are invalid.',
     'ANALYSIS_SOURCE_INCOMPLETE': 'The source is not complete and consistent.',
     'ANALYSIS_SOURCE_CHANGED': 'The analysis source has changed.',

@@ -75,7 +75,7 @@ def scenario(method, **port_options):
     fixture = SummaryScenario()
     fixture.setUp()
     attempt = fixture.attempt()
-    journal = MemoryJournal(replace(attempt, dispatched=method != 'start'))
+    journal = MemoryJournal(replace(attempt, dispatched=method != 'start'), fixture.project, fixture.stage)
     snapshot, result = fixture.responses(attempt)
     if method not in {'start', 'lookup'}:
         journal.record_analysis_observation({'snapshot': snapshot})

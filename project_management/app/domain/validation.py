@@ -10,6 +10,10 @@ KEY = re.compile(r'[a-z0-9][a-z0-9_-]{0,63}')
 PROFILE_KEY = re.compile(r'[a-z0-9][a-z0-9._-]{0,159}')
 
 
+def supports_capture_query_kind(query_kind):
+    return query_kind in ('jql', 'saved_query')
+
+
 def bounded_text(value, maximum, code, allow_newlines=False):
     if not isinstance(value, str) or not value.strip() or len(value) > maximum:
         raise ProjectError(code)

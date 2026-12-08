@@ -10,6 +10,7 @@ from project_management.app.domain.report_assists import MAX_OBSERVATIONS
 from project_management.app.domain.report_authoring import AuthoredEditRequest
 from project_management.app.domain.report_authoring_fragments import plain_text_fragment
 from project_management.app.domain.report_contracts import ReportError
+from project_management.app.domain.contracts import ProjectError
 from project_management.app.domain.summary_contracts import AnalysisError
 from project_management.app.domain.task_runs import TaskRunCancellation, TaskRunError
 from project_management.storage.report_assists import ReportAssistStore
@@ -237,3 +238,114 @@ def test_shouldReturnStructuredErrorForMalformedStoredStateTypes(assist_environm
         with pytest.raises(ReportError) as invalid:
             store.exchange_count(assist_id)
         assert invalid.value.code == 'REPORT_ARTIFACT_INVALID'
+
+
+def unsupported_assist_stage(env, query_kind):
+    env.archive.stage = replace(
+        env.archive.stage, descriptor=replace(env.archive.stage.descriptor, query_kind=query_kind),
+    )
+    env.archive.repository.stage = env.archive.stage
+
+
+def assist_storage_bytes(env):
+    return {path.relative_to(env.archive.root).as_posix(): path.read_bytes()
+            for path in env.archive.root.rglob('*') if path.is_file()}
+
+
+def record_principal_calls(env):
+    calls = []
+    resolver = env.service.principal_resolver
+
+    def resolve(actor):
+        calls.append(actor)
+        return resolver(actor)
+
+    env.service.principal_resolver = resolve
+    return calls
+
+
+@pytest.mark.parametrize('query_kind', ('frozen_work_items', 'unknown'))
+@pytest.mark.parametrize('state', ('unknown', 'observing'))
+def test_unsupported_stored_assist_observation_refuses_before_effects(assist_environment, query_kind, state):
+    env = assist_environment
+    if state == 'unknown':
+        env.state['drop_submit'] = True
+    else:
+        def result_unavailable(method, snapshot, result):
+            if method == 'result':
+                raise TaskRunError('admission_paused', retry='observe')
+            return snapshot
+        env.state['response_hook'] = result_unavailable
+    started = submit(env)
+    assert started.state == state
+    env.state.pop('response_hook', None)
+    unsupported_assist_stage(env, query_kind)
+    args = (env.archive.actor, env.archive.project.id, env.archive.stage.id, env.draft.draft_id, started.assist_id)
+    principal_calls = record_principal_calls(env)
+    env.requests.clear()
+    before = assist_storage_bytes(env)
+    exchanges = ReportAssistStore(env.archive.repository).exchange_count(started.assist_id)
+
+    with pytest.raises(ProjectError) as foreign:
+        env.service.observe(replace(env.archive.actor, subject='foreign-owner'), *args[1:])
+    assert foreign.value.code == 'PROJECT_NOT_FOUND'
+    assert principal_calls == env.requests == []
+    assert assist_storage_bytes(env) == before
+    with pytest.raises(ReportError) as refused:
+        env.service.observe(*args)
+
+    assert refused.value.code == 'REPORT_SOURCE_UNSUPPORTED'
+    assert principal_calls == env.requests == []
+    assert ReportAssistStore(env.archive.repository).exchange_count(started.assist_id) == exchanges
+    assert assist_storage_bytes(env) == before
+
+
+@pytest.mark.parametrize('query_kind', ('frozen_work_items', 'unknown'))
+def test_unsupported_stored_assist_cancel_can_settle_through_observe(assist_environment, query_kind):
+    env = assist_environment
+    env.state['drop_submit'] = True
+    started = submit(env)
+    unsupported_assist_stage(env, query_kind)
+    args = (env.archive.actor, env.archive.project.id, env.archive.stage.id, env.draft.draft_id, started.assist_id)
+    original_intent = ReportAssistStore(env.archive.repository).read(started.assist_id, 'intent')
+
+    def uncertain_cancel(method, snapshot, result):
+        if method == 'cancel':
+            return TaskRunCancellation(run_id=snapshot.run_id, canceled=True)
+        return replace(snapshot, status='indeterminate', dispatch=replace(snapshot.dispatch, uncertainty='unknown'))
+
+    env.state['response_hook'] = uncertain_cancel
+    requested = env.service.cancel(*args, command_id=str(uuid4()))
+    assert requested.state == 'cancel_requested'
+    env.state.pop('response_hook')
+    assert env.service.observe(*args).state == 'canceled'
+    assert [method for method, _ in env.requests] == ['start', 'lookup', 'cancel', 'get', 'get']
+    assert ReportAssistStore(env.archive.repository).read(started.assist_id, 'intent') == original_intent
+    principal_calls = record_principal_calls(env)
+    env.requests.clear()
+    before = assist_storage_bytes(env)
+    assert env.service.observe(*args).state == 'canceled'
+    assert env.service.describe(*args[:4])['latest'].state == 'canceled'
+    with pytest.raises(ReportError) as canceled:
+        env.service.candidate(*args)
+    assert canceled.value.code == 'REPORT_AI_CANCELED'
+    assert principal_calls == env.requests == []
+    assert assist_storage_bytes(env) == before
+
+
+@pytest.mark.parametrize('query_kind', ('frozen_work_items', 'unknown'))
+def test_unsupported_stored_assist_candidate_and_status_remain_local(assist_environment, query_kind):
+    env = assist_environment
+    ready = submit(env)
+    args = (env.archive.actor, env.archive.project.id, env.archive.stage.id, env.draft.draft_id, ready.assist_id)
+    expected = env.service.candidate(*args)
+    unsupported_assist_stage(env, query_kind)
+    principal_calls = record_principal_calls(env)
+    env.requests.clear()
+    before = assist_storage_bytes(env)
+
+    assert env.service.observe(*args).state == 'candidate_ready'
+    assert env.service.candidate(*args) == expected
+    assert env.service.describe(*args[:4])['latest'].state == 'candidate_ready'
+    assert principal_calls == env.requests == []
+    assert assist_storage_bytes(env) == before

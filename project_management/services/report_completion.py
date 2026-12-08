@@ -12,6 +12,7 @@ from project_management.app.domain.report_authoring_fragments import plain_text_
 from project_management.app.domain.report_continuity_edits import validate_continuity_authored_edits
 from project_management.app.domain.captures import ArchiveError
 from project_management.app.domain.contracts import ProjectError
+from project_management.app.domain.validation import supports_capture_query_kind
 from project_management.app.domain.report_contracts import ReportError, ReportSelection
 from project_management.app.domain.report_edits import original_target_text, text_hash, validate_edit_targets
 from project_management.app.domain.report_presentation import ReportEdit
@@ -36,6 +37,9 @@ class ReportCompletionService:
 
     def suggest(self, actor, project_id, stage_id, draft_id, request):
         try:
+            _, stage = self.draft_service.archive._stage_for_read(actor, project_id, stage_id)
+            if not supports_capture_query_kind(stage.descriptor.query_kind):
+                return self._error(request, None, 'COMPLETION_PROVIDER_UNQUALIFIED')
             with self.draft_service.archive._report_repository(actor, project_id, stage_id, write=True) as repository:
                 stage = repository.stage
                 draft = self.draft_service._store(repository).read_draft(draft_id)

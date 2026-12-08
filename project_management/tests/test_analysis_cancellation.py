@@ -27,8 +27,8 @@ from project_management.tests.test_summary_analysis import MemoryJournal, Record
 
 
 class CancellationMemoryJournal(MemoryJournal):
-    def __init__(self, attempt):
-        super().__init__(attempt)
+    def __init__(self, attempt, project, stage):
+        super().__init__(attempt, project, stage)
         self.cancel_requests = 0
         self.dispatch_claims = 0
         self.cancel_on_claim = False
@@ -111,7 +111,7 @@ class WritableMemoryRepository(MemoryRepository):
 class TestAnalysisCancellation(SummaryScenario, unittest.TestCase):
     def service(self, handler):
         self.value = self.attempt()
-        self.journal = CancellationMemoryJournal(self.value)
+        self.journal = CancellationMemoryJournal(self.value, self.project, self.stage)
         self.port = RecordingPort(handler)
         return SummaryAnalysisService(self.journal, self.contract, self.port)
 

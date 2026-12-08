@@ -1,0 +1,23 @@
+{
+  "kind": "LISTS-C-5-backend-scoped-implementation-and-review",
+  "verdict": "PASS_BACKEND_ONLY",
+  "baseline": "fd4cbef9d0e4e1eac01214ada91738b999ceaeb1",
+  "initial_report": "D:\\AIGC\\lists-c5-backend-resume-20261208-0810\\run-report.json",
+  "initial_report_sha256": "800d5b573332e6b38df6a913f65948f7f51631107380beedbc1367ff146428ef",
+  "assist_fix_report": "D:\\AIGC\\lists-c5-assist-fix-cd6be56b\\run-report.json",
+  "assist_fix_report_sha256": "4e8f2ab75f3bdd2a9402da9a5f25e545fa30e77d5b062c27d557b22fed22dfb2",
+  "consumer_report": "D:\\AIGC\\lists-c5-prepared-20261208-0840\\run-report.json",
+  "consumer_report_sha256": "0f6f57b4430621f0493530ab2c6ad7c06bd9dd07d97a4a8e6ce7917247a51ba7",
+  "behavior": "Public pure query-kind predicate; CLI refusal before runtime composition, provider refusal before credentials, operation-specific PM admission. Local configuration, reads and stored cancellation remain available.",
+  "review_fix": "Ordinary stored assist continuation refuses before principal/runtime/reservation effects; cancellation settlement and terminal local reads remain supported.",
+  "validation": "83 retained direct cases plus32 canonical assist cases plus90 new cases form205 actual unique nodes with zero overlap. New coverage is19 frozen SUMMARY and71 PM consumers; separate isolated Django check passes.",
+  "reuse": "Earlier83 do not execute the later changed ordinary assist-observe branch. Its32 cases match current source. No shared fixture changed; the consumer report binds exact inputs and dependency rationale.",
+  "job": "All15 new Jobs normal complete-empty, maximum214.870 seconds, total Job durations2210.134 seconds; unchanged300-second operation and5-second failure cleanup per shard.",
+  "coordinator_verification": "Checked104 new artifact hashes, all15 normal Job verdicts, raw90-case JUnit,205-case set union and25 pending source hashes before documentation-only updates.",
+  "retained_failures": "Original RED/strict-XPASS and both overpacked300-second timeouts remain failed. Four historical settlement parameters previously totaled433.733 seconds; grouping changed, not deadlines or assertions. Noncanonical assist RED remains distinct from final canonical GREEN.",
+  "oracle": "Two backend C5 xfail markers removed after strict XPASS. Recorded support TaskPrincipal keyword-binding exception and prior C3 native SQLite cleanup retained; assertions/manifest unchanged. Workspace marker remains.",
+  "independent_review": "Architect Planner Reviewer cd6be56b-d443-4b3f-9b9f-a1ec42ca0bfc found and accepted the assist-continuation fix. Source/evidence review only, no reviewer native rerun.",
+  "gates": "Django, size, whitespace, strict OpenSpec and fetched module1494/62 baseline/0 new passed. Scoped compute_done coversSUMMARY1-7; exit1 remains for unsupplied C1-C4 and pending C5 workspace.",
+  "docs_impact": "Current reporting guide documents operation-specific admission and retained local/cancellation behavior, distinguishing qualified backend from pending UI.",
+  "remaining": "C5 workspace/UI/browser qualification and whole-group acceptance; D, real data/provider/model/deployment and parent acceptance remain separate."
+}

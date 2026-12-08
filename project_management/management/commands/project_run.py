@@ -7,7 +7,8 @@ import uuid
 from django.core.management.base import BaseCommand, CommandError
 from django.core.serializers.json import DjangoJSONEncoder
 
-from project_management.app.api import ProjectActor, ProjectError
+from project_management.app.api import ProjectActor, ProjectError, supports_capture_query_kind
+from project_management.app.api.factories import build_project_api
 from project_management.app.api.project_runs import (
     ProjectRunWorker,
     RunError,
@@ -106,6 +107,7 @@ class Command(BaseCommand):
                                      cls=DjangoJSONEncoder))
 
     def _run_command(self, actor, options, contexts):
+        self._source_preflight(actor, options)
         runtime = get_project_runtime()
         daily_local = options['operation'] in {'prepare', 'reprepare'} and options.get('execute_local')
         if runtime is not None and daily_local:
@@ -122,6 +124,22 @@ class Command(BaseCommand):
         if daily_local and runtime is not None and service.notifier is None:
             service.notifier = lambda *args: None
         return self._execute(service, runtime, actor, options)
+
+    def _source_preflight(self, actor, options):
+        operation = options['operation']
+        source_operation = operation in {'start', 'resume'} or (
+            operation in {'prepare', 'reprepare'} and (
+                options.get('source_mode') == 'refresh' or options.get('analysis_mode') == 'changed_items'))
+        if not source_operation:
+            return
+        detail = build_project_api().get_project(actor, options['project_id'])
+        stage = next((stage for stage in detail.stages if stage.id == options['stage_id']), None)
+        if stage is None:
+            raise ProjectError('PROJECT_NOT_FOUND')
+        if not supports_capture_query_kind(stage.descriptor.query_kind):
+            if operation in {'start', 'resume'}:
+                raise RunError('RUN_UNAVAILABLE')
+            raise ReportError('REPORT_SOURCE_UNSUPPORTED')
 
     def _exit_after_cleanup_failure(self):
         os._exit(3)

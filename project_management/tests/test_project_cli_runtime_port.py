@@ -6,11 +6,20 @@ from types import SimpleNamespace
 import pytest
 
 from project_management.management.commands import project_run
+from project_management.tests.capture_archive_fixtures import CaptureArchiveScenario, ProjectApiStub
 
 
 @dataclass
 class Result:
     state: str
+
+
+def dynamic_stage_options(monkeypatch):
+    scenario = CaptureArchiveScenario()
+    scenario.setUp()
+    api = ProjectApiStub(scenario.project, scenario.stage, owner_subject='local_operator')
+    monkeypatch.setattr(project_run, 'build_project_api', lambda: api)
+    return {'project_id': scenario.project.id, 'stage_id': scenario.stage.id}
 
 
 def test_execute_local_owns_a_port_context_and_injects_it_into_the_real_factory_boundary(monkeypatch):
@@ -37,7 +46,7 @@ def test_execute_local_owns_a_port_context_and_injects_it_into_the_real_factory_
     monkeypatch.setattr(project_run, 'build_project_runtime', build)
     command = project_run.Command(stdout=StringIO())
     monkeypatch.setattr(command, '_execute', lambda *args: Result('draft_ready'))
-    command.handle(operation='start', execute_local=True)
+    command.handle(operation='start', execute_local=True, **dynamic_stage_options(monkeypatch))
     assert events == ['enter', 'build', 'exit']
     assert '"draft_ready"' in command.stdout._out.getvalue()
 
@@ -64,5 +73,5 @@ def test_local_runtime_cleanup_failure_reports_json_before_forced_exit(monkeypat
 
     monkeypatch.setattr(command, '_exit_after_cleanup_failure', exit_failed)
     with pytest.raises(SystemExit) as error:
-        command.handle(operation='start', execute_local=True)
+        command.handle(operation='start', execute_local=True, **dynamic_stage_options(monkeypatch))
     assert error.value.code == 3
