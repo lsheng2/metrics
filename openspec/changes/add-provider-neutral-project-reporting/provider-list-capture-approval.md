@@ -1,6 +1,8 @@
 # W3.LISTS.D Proposed Scope And Oracle Succession
 
-Status: PROPOSED, NOT APPROVED; drafted against product HEAD `88a849e`.
+Status: APPROVED FOR IMPLEMENTATION at Checkpoint1,2026-12-08T15:13:50.338+08:00,
+for `d7dc419e9782ec562a497888e4e10ffdbb645a46`; not feature qualification.
+Drafted against product HEAD `88a849e`; approval-time proposal text below is retained.
 `tasks.md` is the only execution ledger. This packet neither implements D nor
 reopens the withdrawn current F1 blocker. It requests **one explicit human
 scope/oracle succession checkpoint**, covering this contract, patch, scenarios

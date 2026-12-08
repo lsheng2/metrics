@@ -7,28 +7,39 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: F2 cleanup committed f57c180;13 already-integrated waivers removed,3 C1 waivers/dates unchanged.
+Now: bounded Dashboard publication completed and verified at origin/main2c276372ce300564949bb1a4176124b68a3c1917.
 C5 retains approved technical closure after reviewer withdrew F1 blocker; F1 stays conditional.
-D proposal has6 acceptance groups/24 current nodes: expected XFAIL,not implemented or approved.
-Parent corrected D6's kind-capability/provider-qualification conflation before freezing the proposal.
-Next: one human D scope/oracle succession checkpoint; separately authorize the bounded Dashboard publication.
-User unavailable at publication prompt; no grant received and no push performed.
-Prepared dynamic product candidate remains unchanged with admitted dev12/de8c007; not live/human accepted.
-Blockers: D checkpoint,publication,external/human gates and retained parent implementation scope.
-Remaining3 C1 exceptions first fail Dec11; no expiry extension or baseline relaxation.
+F2 closed within its integration scope: all16 obsolete exceptions removed after actual integration,zero active waivers.
+D checkpoint approved at d7dc419; exact successor manifest applied,17 features; D24 still expected XFAIL.
+Next: increment1 trusted project_lists CLI,then owned replay,under unchanged D oracle and three-increment budget.
+Published code excludes d7dc419 and all D implementation; no further publication inferred.
+Dynamic product keeps admitted dev12/de8c007; code publication is not live/human acceptance.
+Blockers: remaining D/parent implementation and external/human gates,not a missing D technical approval.
 F3 SoC verified semantics remain unfixed; no independent-verification qualification claimed.
 Assumptions: no real provider/model/data action,L2,ordinary-serve rerun or immutable artifact promotion.
-Files: D contract/patch/scenarios,three new test/support files and this sole ledger; old oracle untouched.
+Files: merged exception cleanup,approved manifest/status and this sole ledger; test bodies unchanged.
 Authority: Dec18 calendar target withdrawn; no unconditional whole-topic close date and no parent scope deletion.
 
 ## Current Owner Decisions
 
-- Publication request after f57c180: sought only Dashboard fast-forward from
-  fetched0b4f3b8 to f57c180, followed by removal/publication of its3 newly
-  integrated C1 exceptions and ledger update. User is unavailable; no grant was
-  received. No push is performed, and unavailability is not approval or refusal.
-  AIB/data-Git/runtime activation and real provider/model/data authority were
-  explicitly excluded from that request. Continue local D proposal preparation.
+- Checkpoint 1: approved 2026-12-08T15:13:50.338+08:00
+  (`d7dc419e9782ec562a497888e4e10ffdbb645a46`), owner "授权" for the two
+  explicitly pending gates. D scope: six groups/24 nodes, exact manifest
+  succession and later whole-function C5 retirement from that commit; three
+  increments, then replan. Partial worker stop/reuse-only semantics and pure
+  kind-capability separation remain frozen. This is implementation authority,
+  not D feature qualification, publication, real calls, migration or acceptance.
+- Bounded publication approved2026-12-08T15:13:50+08:00. Publish Dashboard only
+  through f57c180, verify origin, then remove the3 integrated C1 exceptions and
+  publish only that cleanup/ledger delta. First push verified exact remote SHA
+  f57c180b1d65ccfbd13866b2144313f13901ad3e. Use an isolated f57c180 worktree so
+  the local D proposal and later implementation are not published accidentally.
+  No AIB/data-Git/runtime activation, real call, migration or human acceptance.
+  Empty exceptions do not erase the existing62 violation baseline or parent work.
+  Second push verified2c276372ce300564949bb1a4176124b68a3c1917, containing
+  only exceptions/ledger cleanup over f57c180; d7dc419 is not its ancestor.
+  Zero-exception gate passed1496 files/62 baseline/0 problems; size2,
+  whitespace and strict OpenSpec passed. No product suite rerun or activation.
 - Resume,2026-12-08T14:20:05+08:00: owner forwards reviewer withdrawal of the
   F1 current-P2/must-fix classification and requests execution to topic closure
   on the refined path. This supersedes the F1 blocker in the unchanged original
@@ -618,15 +629,15 @@ and selected AIB consumers follow as independent bounded packages, not hidden D 
 
 ### D Executable Proposal Handoff,2026-12-08
 
-The concrete proposal now supersedes the draft table as the checkpoint input:
+Proposal-time evidence at d7dc419 (approval status superseded by15:13 above):
 provider-list-capture-approval.md, its manifest patch, six appended D scenarios,
 test_provider_list_capture_proposal.py, provider_list_capture_proposal_support.py
 and provider_sync/tests/test_frozen_capture_proposal.py.
 Validation Engineer authored the oracle; parent reviewed its interfaces and
-actual baseline failures. No D product implementation or approval occurred.
+actual baseline failures. No D product implementation or approval had occurred.
 
 The proposed succession replaces LISTS-C-5 with LISTS-D-6 and appends D1-D5,
-yielding17 active features if approved; the actual12-entry manifest remains
+yielding17 active features after approval; the then12-entry manifest was
 byte-identical (SHA256 af14fdbdf48321f6ab558b8b89abdadbcfc2d829782966a177712a15780875f6).
 Seven SUMMARY and C1-C4 entries/bodies remain unchanged. The same checkpoint
 must authorize later retirement of the three whole phase-specific C5 test
@@ -673,8 +684,40 @@ update until D implementation; the proposal names the later CLI/API/user-doc sco
 Human checkpoint input is six groups: trusted CLI, exact replay, fixed population,
 partial/reuse semantics, binding/budget and C5 capability succession;24 exact node
 IDs are in the patch. Three-increment budget and all non-goals remain as specified.
-No Checkpoint1 approval line is recorded for D. Publication and external/human
-acceptance remain distinct; unavailable owner input cannot be inferred as consent.
+Checkpoint1 was pending at proposal handoff and is now recorded above.
+Publication and external/human acceptance remain distinct.
+
+### Approved D Execution Increments
+
+The15:13 checkpoint activates this bounded sequence, not another planning gate.
+One production writer; no parallel native jobs or input edits during a run.
+
+- [ ] D.I1a / LISTS-D-1: implement trusted project_lists inspect/preview/confirm
+  via the existing public service, safe local-byte callback, safe JSON errors
+  and lowering-only limits. Own the command and narrowly required PM helpers,
+  focused implementation tests and current CLI/user docs. Verify the three D1
+  frozen nodes plus exact path-race/nonpositive-limit negatives; use original
+  Job300s/cleanup5s, no-dotenv nonhost/dev12. Remove only passing xfail markers.
+- [ ] D.I1b / LISTS-D-2: qualify exact CLI replay before file/profile/deadline IO
+  with the fourth frozen CLI node. Keep original Stage/list/revision/audit and
+  confirm-byte authority; no compatibility branch or new replay journal.
+  This is the second substep of the same first increment, not a fourth increment.
+- [ ] D.I2: implement fixed lease/population/binding and archive/reuse in the
+  approved order D3 -> D5 -> D4, with separately identified owner checks.
+  Preserve worker partial stop, immutable principal and shared budget.
+  Stage capability succession atomically with its affected consumers; do not
+  publish an intermediate false capability or retire C5 before D6 qualifies.
+- [ ] D.I3 / LISTS-D-6: qualify original cancellation, local configuration,
+  HTTP kind facts and actual provider refusals, then affected UI/browser/JQL
+  consumers and one delta review. Retire only the three approved whole C5
+  functions when their successor qualifies; preserve C1-C4/SUMMARY bodies.
+  Replan after this third increment, retaining body/import/protection/App/live
+  requirements rather than declaring parent completion.
+
+Current-doc updates accompany each implemented behavior, not proposal-only
+status. D implementation stays local until separately authorized for publication.
+No product test is rerun merely for this checkpoint/manifest/status change;
+the24 proposal failures and unchanged prior proof keep their recorded scopes.
 
 ### Timing And External Dependencies
 
