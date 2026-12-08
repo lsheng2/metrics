@@ -392,3 +392,53 @@ is not implied, and existing SUMMARY acceptance does not qualify C.
 - **THEN** admission SHALL refuse before runtime acquisition or business/external effects
 - **AND** authorized source-independent bootstrap, series/policy CAS and workspace configuration SHALL remain available
 - **AND** these local operations SHALL NOT be represented as capture or provider qualification
+
+### Requirement: Proposed fixed-list capture preserves approval and current-read authority
+The W3.LISTS.D contract in provider-list-capture-approval.md SHALL govern the
+proposed succession of C5 only after one explicit human scope/oracle checkpoint.
+These D scenarios are proposed, not current product claims or permission to
+weaken the frozen C oracle. The existing C1-C4 and SUMMARY contracts remain intact.
+
+#### Scenario: Trusted local list CLI preserves public service authority
+- **GIVEN** an owned project and a trusted local command with configured limits
+- **WHEN** inspect, preview or confirm-stage reads an ordinary local workbook
+- **THEN** the command SHALL reuse the existing public provider_lists service and trusted host identity
+- **AND** unsafe paths, caller authority flags and raised limits SHALL be refused without secret or path echo
+- **AND** explicit online resolution SHALL use lowering-only request, download, response and item bounds
+
+#### Scenario: CLI replay precedes current source access
+- **GIVEN** an exact owned approval whose file, profile or active project state is no longer available
+- **WHEN** its owner repeats confirm-stage through the local CLI
+- **THEN** the service SHALL return the original immutable list and Stage before current-source admission
+- **AND** no new audit, revision or provider access SHALL occur, while conflicting definitions remain refused
+
+#### Scenario: Frozen lease observes an exact approved identity partition
+- **GIVEN** a complete approved population including 500 long stable identities
+- **WHEN** the real owner-bound provider lease observes per-ID current metadata
+- **THEN** full population SHALL remain outside the compact descriptor and SHALL NOT expand live JQL
+- **AND** real markers and explicit missing members SHALL exactly partition the approved identities
+- **AND** substituted identity or missing updated metadata SHALL NOT create fabricated current facts
+
+#### Scenario: Partial fixed capture retains membership without stage completion
+- **GIVEN** approved identities with missing, denied or pending current detail reads
+- **WHEN** capture is archived and the existing worker consumes its receipt
+- **THEN** complete approved membership and valid snapshots SHALL remain while the capture stays partial
+- **AND** the worker SHALL stop before analysis or draft completion
+- **AND** a valid current unchanged item SHALL retain verified accepted-baseline reuse without granting current access to a missing item
+- **AND** partial capture SHALL NOT authorize new analysis beyond that unchanged-item reuse
+
+#### Scenario: Frozen capture completion retains original binding and budget
+- **GIVEN** an online-bound approval or an offline numeric approval with no verified principal yet
+- **WHEN** capture binds its first source resolution and verifies completion
+- **THEN** immutable approval SHALL remain unchanged and later captures SHALL retain the original verified binding
+- **AND** final owned metadata, profile, principal and marker checks SHALL share the same lease budget
+- **AND** changed source or principal, missing or denied reads, and exhausted budget SHALL NOT complete capture
+
+#### Scenario: Qualified capture succeeds without granting unqualified provider authority
+- **GIVEN** a qualified Jira fixed-list source and genuinely unqualified HSD or absent adapter
+- **WHEN** capture, local configuration, workspace admission or original-attempt cancellation is requested
+- **THEN** qualified Jira capture and workspace SHALL succeed while actual provider capture refuses unqualified HSD or absent adapters before credentials
+- **AND** workspace capability facts SHALL remain kind-derived necessary capability, not provider qualification or permission
+- **AND** local series and policy HTTP operations SHALL retain foreign-owner refusal and CSRF protection
+- **AND** local archive, series and configuration SHALL remain available without implying provider authority
+- **AND** ordinary JQL behavior and cancellation identity, contract, key and budget SHALL remain unchanged

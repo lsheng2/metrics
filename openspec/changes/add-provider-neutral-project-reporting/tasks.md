@@ -7,21 +7,28 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: owner resumes execution at2026-12-08 14:20; reviewer withdraws F1's current-P2/blocking classification.
-F1 remains a conditional risk; C5 is technically closed only within its approved scope, not whole-topic acceptance.
-F2 fresh fetch confirms13 transitional rules already integrated; remove those unused exceptions only.
-Remaining3 C1 exceptions retain Dec10 expiry/Dec11 first failure; integration authority remains required.
-F3 accepted:SoC confidence-based verified is not independent verification; no SoC qualification claimed.
-Next: commit validated F2 cleanup, then finalize executable D oracle/capability-succession proposal.
-Prepared candidate:33fb6c7 with admitted dev12/de8c007; PREPARED_NOT_ACCEPTED,not published or activated.
-Blockers: actual integration/publication authority,external/human gates and retained parent contract work.
-D scope/oracle succession needs one real checkpoint; technical preparation does not need repeated generic approval.
+Now: F2 cleanup committed f57c180;13 already-integrated waivers removed,3 C1 waivers/dates unchanged.
+C5 retains approved technical closure after reviewer withdrew F1 blocker; F1 stays conditional.
+D proposal has6 acceptance groups/24 current nodes: expected XFAIL,not implemented or approved.
+Parent corrected D6's kind-capability/provider-qualification conflation before freezing the proposal.
+Next: one human D scope/oracle succession checkpoint; separately authorize the bounded Dashboard publication.
+User unavailable at publication prompt; no grant received and no push performed.
+Prepared dynamic product candidate remains unchanged with admitted dev12/de8c007; not live/human accepted.
+Blockers: D checkpoint,publication,external/human gates and retained parent implementation scope.
+Remaining3 C1 exceptions first fail Dec11; no expiry extension or baseline relaxation.
+F3 SoC verified semantics remain unfixed; no independent-verification qualification claimed.
 Assumptions: no real provider/model/data action,L2,ordinary-serve rerun or immutable artifact promotion.
-Files: this ledger and expired-transition cleanup; acceptance owner drafts D proposal/test files separately.
+Files: D contract/patch/scenarios,three new test/support files and this sole ledger; old oracle untouched.
 Authority: Dec18 calendar target withdrawn; no unconditional whole-topic close date and no parent scope deletion.
 
 ## Current Owner Decisions
 
+- Publication request after f57c180: sought only Dashboard fast-forward from
+  fetched0b4f3b8 to f57c180, followed by removal/publication of its3 newly
+  integrated C1 exceptions and ledger update. User is unavailable; no grant was
+  received. No push is performed, and unavailability is not approval or refusal.
+  AIB/data-Git/runtime activation and real provider/model/data authority were
+  explicitly excluded from that request. Continue local D proposal preparation.
 - Resume,2026-12-08T14:20:05+08:00: owner forwards reviewer withdrawal of the
   F1 current-P2/must-fix classification and requests execution to topic closure
   on the refined path. This supersedes the F1 blocker in the unchanged original
@@ -608,6 +615,66 @@ preparation is acceptance-owner executable mapping of D1-D6 and an exact C5
 succession diff for the one human checkpoint. This draft is not that frozen oracle
 and does not authorize weakening it. Bodies, source-closed import/data protection
 and selected AIB consumers follow as independent bounded packages, not hidden D scope.
+
+### D Executable Proposal Handoff,2026-12-08
+
+The concrete proposal now supersedes the draft table as the checkpoint input:
+provider-list-capture-approval.md, its manifest patch, six appended D scenarios,
+test_provider_list_capture_proposal.py, provider_list_capture_proposal_support.py
+and provider_sync/tests/test_frozen_capture_proposal.py.
+Validation Engineer authored the oracle; parent reviewed its interfaces and
+actual baseline failures. No D product implementation or approval occurred.
+
+The proposed succession replaces LISTS-C-5 with LISTS-D-6 and appends D1-D5,
+yielding17 active features if approved; the actual12-entry manifest remains
+byte-identical (SHA256 af14fdbdf48321f6ab558b8b89abdadbcfc2d829782966a177712a15780875f6).
+Seven SUMMARY and C1-C4 entries/bodies remain unchanged. The same checkpoint
+must authorize later retirement of the three whole phase-specific C5 test
+functions when the replacement oracle qualifies; no present skips/deletions or
+partial assertion edits. Historical C5 bytes/proof remain at88a849e.
+
+Two concrete design boundaries are part of that approval: partial capture still
+stops the worker; only verified unchanged-item reuse may bypass the summary
+whole-capture-complete guard, never new partial-source analysis. Kind-derived
+workspace facts remain necessary capability, not provider permission. Parent
+rejected the first D6 draft's attempt to reuse C's False-frozen-kind HTTP helper
+for HSD; the corrected D6 qualifies frozen-Jira/local/owner/CSRF/JQL behavior,
+while HSD and missing adapters are refused at the real provider admission owner.
+No provider-wide display gate or F1 compatibility branch is introduced.
+
+Parent native evidence root: D:/AIGC/lists-d-proposal-20261208-1420.
+- cli-first failed before collection: missing pytest asyncio fixture-loop scope,
+  exit3,2.491s; original-Job emergency cleanup proved complete-empty. Preserved,
+  not a test result. Set the existing function-scope command option; no code repair.
+- cli-first-env1: one expected XFAIL,6.008s normal-empty; no feature pass.
+- oracle-baseline:24 expected XFAIL,12.878s normal-empty. --xfail-tb confirmed
+  four missing-command failures and20 current capability-guard failures, including
+  the two exact error-code assertions; no fixture/constructor failure was hidden.
+- d6-kind-facts: only the revised D6 node rerun, expected capability refusal,
+  7.217s normal-empty. Other23 nodes/support unchanged by acceptance-owner hash
+  comparison; parent inspected the changed HTTP body and verified handback hashes.
+  Current proposal mapping is exactly23 retained +1 revised =24, not26 or a pass
+  count. The superseded D6 baseline and duplicate first node are not added.
+
+oracle-baseline JUnit SHA256:
+94a3b998d6eebe144176a7f9353df6d5234c0f04454a3af8ba2b7eed4ca3ec9b.
+d6-kind-facts JUnit SHA256:
+1f8a7d12625c1dc2bbb263875eb3d849d97bdfbba0529e6411c974939b65c0e0.
+Corresponding job hashes:
+8030fd11aae29febac19d82c831e431d2fd74b118a8645a94f453cf953459bde,
+c788e434d3a1c86b02bca45a4c12d3ec82482052bb815328cc1ca5f6c07fae9c.
+All successful jobs used unchanged selected CPython3.13.7/dev12, no-dotenv
+repository runner, synthetic nonhost state, explicit nodes, original300s/5s
+Job bounds and no frame timer. No test input was edited while a job ran.
+The approved C/SUMMARY manifests/tests/support and product files remain unchanged;
+old205/55/week/ordinary-serve suites were not rerun. Current docs need no behavior
+update until D implementation; the proposal names the later CLI/API/user-doc scope.
+
+Human checkpoint input is six groups: trusted CLI, exact replay, fixed population,
+partial/reuse semantics, binding/budget and C5 capability succession;24 exact node
+IDs are in the patch. Three-increment budget and all non-goals remain as specified.
+No Checkpoint1 approval line is recorded for D. Publication and external/human
+acceptance remain distinct; unavailable owner input cannot be inferred as consent.
 
 ### Timing And External Dependencies
 

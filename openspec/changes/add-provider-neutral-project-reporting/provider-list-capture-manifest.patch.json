@@ -1,0 +1,110 @@
+{
+  "kind": "proposed-c5-succession-manifest-patch-not-an-execution-ledger",
+  "target": "openspec/changes/add-provider-neutral-project-reporting/feature_list.json",
+  "base_sha256": "af14fdbdf48321f6ab558b8b89abdadbcfc2d829782966a177712a15780875f6",
+  "requires": "One explicit human scope/oracle succession Checkpoint1 covering this patch, provider-list-capture-approval.md, D scenarios and exact test/support bytes, including retirement of the three C5 phase-specific nodes. Reject a changed base. Not applied.",
+  "succession": "REPLACE LISTS-C-5 with LISTS-D-6; append LISTS-D-1 through LISTS-D-5. Preserve seven SUMMARY and C1-C4 objects byte-identically. C5 historical proof stays at 88a849e; no current test edits or skips in this proposal.",
+  "patch": [
+    {
+      "op": "test",
+      "path": "/features/11/id",
+      "value": "LISTS-C-5"
+    },
+    {
+      "op": "replace",
+      "path": "/features/11",
+      "value": {
+        "id": "LISTS-D-6",
+        "behavior": "Qualified fixed-list capture and Jira workspace succeed with retained local owner/CSRF/policy and JQL controls; kind-derived UI facts are not provider qualification. Actual capture refuses unqualified HSD or missing adapters before credentials; original-attempt cancellation retains identity, contract, key and budget.",
+        "spec": "openspec/changes/add-provider-neutral-project-reporting/specs/project-reporting/spec.md",
+        "scenario": "Qualified capture succeeds without granting unqualified provider authority",
+        "acceptance_tests": [
+          "provider_sync/tests/test_frozen_capture_proposal.py::test_unqualified_provider_and_foreign_owner_refuse_before_credentials",
+          "project_management/tests/test_provider_list_capture_proposal.py::test_qualified_capture_preserves_local_series_and_original_attempt_cancellation",
+          "project_management/tests/test_provider_list_capture_proposal.py::test_qualified_frozen_workspace_preserves_local_authority_and_jql_controls"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/features/-",
+      "value": {
+        "id": "LISTS-D-1",
+        "behavior": "Trusted local project_lists inspect, preview and confirm-stage use the existing public list service, ordinary local files, safe output and lowering-only limits; online resolution is explicit and shares its configured budget.",
+        "spec": "openspec/changes/add-provider-neutral-project-reporting/specs/project-reporting/spec.md",
+        "scenario": "Trusted local list CLI preserves public service authority",
+        "acceptance_tests": [
+          "project_management/tests/test_provider_list_capture_proposal.py::test_trusted_cli_matches_public_inspect_preview_and_confirmation",
+          "project_management/tests/test_provider_list_capture_proposal.py::test_cli_refuses_unsafe_paths_authority_flags_and_raised_limits_without_io",
+          "project_management/tests/test_provider_list_capture_proposal.py::test_cli_lower_limits_reach_real_online_resolver_not_a_separate_budget"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/features/-",
+      "value": {
+        "id": "LISTS-D-2",
+        "behavior": "Exact owned CLI replay reaches the public service before workbook, profile or online admission and preserves the original immutable list, Stage, revision and audit despite source loss or archive.",
+        "spec": "openspec/changes/add-provider-neutral-project-reporting/specs/project-reporting/spec.md",
+        "scenario": "CLI replay precedes current source access",
+        "acceptance_tests": [
+          "project_management/tests/test_provider_list_capture_proposal.py::test_cli_exact_replay_precedes_file_profile_and_online_admission"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/features/-",
+      "value": {
+        "id": "LISTS-D-3",
+        "behavior": "The real owner-bound lease reads the complete approved population outside the compact descriptor, including 500 long IDs, partitions it into observed real markers and explicit missing members, and rejects identity substitution or fabricated metadata without live JQL.",
+        "spec": "openspec/changes/add-provider-neutral-project-reporting/specs/project-reporting/spec.md",
+        "scenario": "Frozen lease observes an exact approved identity partition",
+        "acceptance_tests": [
+          "provider_sync/tests/test_frozen_capture_proposal.py::test_fixed_population_500_long_ids_uses_real_markers_and_exact_missing_partition",
+          "provider_sync/tests/test_frozen_capture_proposal.py::test_per_id_metadata_cannot_fabricate_or_substitute_a_member[wrong-id]",
+          "provider_sync/tests/test_frozen_capture_proposal.py::test_per_id_metadata_cannot_fabricate_or_substitute_a_member[missing-updated]"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/features/-",
+      "value": {
+        "id": "LISTS-D-4",
+        "behavior": "Missing, denied or pending details retain full approved membership and valid snapshots in partial capture; the worker stops before analysis, while unchanged verified item baselines remain reusable without treating old missing-item evidence as current access.",
+        "spec": "openspec/changes/add-provider-neutral-project-reporting/specs/project-reporting/spec.md",
+        "scenario": "Partial fixed capture retains membership without stage completion",
+        "acceptance_tests": [
+          "project_management/tests/test_provider_list_capture_proposal.py::test_partial_capture_retains_full_membership_and_valid_item_snapshot[missing]",
+          "project_management/tests/test_provider_list_capture_proposal.py::test_partial_capture_retains_full_membership_and_valid_item_snapshot[denied]",
+          "project_management/tests/test_provider_list_capture_proposal.py::test_partial_capture_retains_full_membership_and_valid_item_snapshot[detail-budget]",
+          "project_management/tests/test_provider_list_capture_proposal.py::test_partial_worker_stops_before_analysis_but_valid_accepted_item_reuses"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/features/-",
+      "value": {
+        "id": "LISTS-D-5",
+        "behavior": "Frozen capture preserves the original source, owner, endpoint, profile and verified principal, binds offline approval through first source resolution, and repeats metadata/principal/marker verification in the same bounded lease; drift cannot complete.",
+        "spec": "openspec/changes/add-provider-neutral-project-reporting/specs/project-reporting/spec.md",
+        "scenario": "Frozen capture completion retains original binding and budget",
+        "acceptance_tests": [
+          "project_management/tests/test_provider_list_capture_proposal.py::test_offline_approval_binds_first_verified_source_and_rejects_next_principal",
+          "provider_sync/tests/test_frozen_capture_proposal.py::test_online_approval_principal_cannot_be_rebound_on_first_capture",
+          "provider_sync/tests/test_frozen_capture_proposal.py::test_final_verification_reloads_owned_metadata_principal_and_all_markers",
+          "provider_sync/tests/test_frozen_capture_proposal.py::test_final_drift_never_completes_original_lease[marker]",
+          "provider_sync/tests/test_frozen_capture_proposal.py::test_final_drift_never_completes_original_lease[principal]",
+          "provider_sync/tests/test_frozen_capture_proposal.py::test_final_drift_never_completes_original_lease[endpoint]",
+          "provider_sync/tests/test_frozen_capture_proposal.py::test_final_drift_never_completes_original_lease[profile-disabled]",
+          "provider_sync/tests/test_frozen_capture_proposal.py::test_final_drift_never_completes_original_lease[missing]",
+          "provider_sync/tests/test_frozen_capture_proposal.py::test_final_drift_never_completes_original_lease[denied]",
+          "provider_sync/tests/test_frozen_capture_proposal.py::test_final_checks_spend_original_request_budget_without_reset"
+        ]
+      }
+    }
+  ]
+}
