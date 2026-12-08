@@ -106,9 +106,9 @@ class TestProjectCatalog(TestCase):
         original = self.catalog.resolve
         calls = []
 
-        def changing(selection):
+        def changing(actor, project_id, selection):
             calls.append(selection)
-            return replace(original(selection), query=f'project = ALPHA{len(calls)}')
+            return replace(original(actor, project_id, selection), query=f'project = ALPHA{len(calls)}')
 
         self.catalog.resolve = changing
         self.assert_error('SOURCE_CHANGED', lambda: self.stage(project.id))

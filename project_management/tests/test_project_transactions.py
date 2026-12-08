@@ -47,9 +47,9 @@ class TestProjectTransactions(TestCase):
     def test_shouldRecheckArchiveAtCommitBoundary(self):
         original = self.catalog.resolve
 
-        def archive_during_prepare(selection):
+        def archive_during_prepare(actor, project_id, selection):
             Project.objects.filter(pk=self.project.id).update(archived=True)
-            return original(selection)
+            return original(actor, project_id, selection)
 
         self.catalog.resolve = archive_during_prepare
         with self.assertRaises(ProjectError) as raised:

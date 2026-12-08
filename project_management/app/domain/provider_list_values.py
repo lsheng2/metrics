@@ -19,16 +19,16 @@ def bounded_metadata(value):
     return encoded
 
 
-def list_descriptor(frozen_list_id, projection, approval_hash, population_hash):
+def list_descriptor(frozen_list_id, profile, approval_hash, population_hash, count):
     return ScopeDescriptor(
-        provider_id=projection.profile.provider_id,
-        profile_id=projection.profile.profile_id,
-        endpoint=projection.profile.endpoint_url,
+        provider_id=profile.provider_id,
+        profile_id=profile.profile_id,
+        endpoint=profile.endpoint_url,
         source_ref=f'frozen-list:{frozen_list_id}',
         query_kind='frozen_work_items',
         query=canonical_bytes({
             'frozen_list_id': frozen_list_id, 'approval_hash': approval_hash,
-            'population_hash': population_hash, 'count': len(projection.identities),
+            'population_hash': population_hash, 'count': count,
         }).decode('utf-8'),
         source_version=approval_hash,
     )
@@ -54,5 +54,9 @@ def projection_from_json(value):
             raise ValueError
         bounded_metadata(projection)
         return projection
+    except ProjectError as error:
+        if error.code != 'LIST_METADATA_LIMIT':
+            raise
+        raise ProjectError('FROZEN_LIST_INVALID') from None
     except (TypeError, ValueError, KeyError, AttributeError):
         raise ProjectError('FROZEN_LIST_INVALID') from None

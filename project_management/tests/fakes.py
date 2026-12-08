@@ -9,7 +9,7 @@ class FixedCatalog:
         )
         self.available = True
 
-    def resolve(self, selection):
+    def resolve(self, actor, project_id, selection):
         if not self.available:
             raise ProjectError('SOURCE_UNAVAILABLE')
         return self.descriptor

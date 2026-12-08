@@ -79,7 +79,11 @@ def validate_descriptor(descriptor, selection):
     for key, value in asdict(descriptor).items():
         bounded_text(value, 16384 if key == 'query' else 2048, 'SOURCE_UNAVAILABLE', key == 'query')
     validate_endpoint(descriptor.endpoint)
-    if descriptor.provider_id == 'jira':
+    if selection.frozen_list_id is not None:
+        valid = (descriptor.provider_id in {'jira', 'hsdes'}
+                 and descriptor.query_kind == 'frozen_work_items'
+                 and descriptor.source_ref == f'frozen-list:{selection.frozen_list_id}')
+    elif descriptor.provider_id == 'jira':
         valid = selection.scope_id is not None and descriptor.query_kind == 'jql'
     elif descriptor.provider_id == 'hsdes':
         valid = selection.scope_id is None and descriptor.query_kind == 'saved_query'

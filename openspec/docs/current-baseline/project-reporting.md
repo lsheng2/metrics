@@ -674,7 +674,7 @@ Worker调用既有采集、分析和草稿服务。无变化来源复用原接�
 ### 固定列表审批基础
 
 `project_management.app.api.provider_lists`提供显式组装的工作簿检查、审批预览、
-确认与已存列表读取接口。当前验证了C1–C3基础、owner绑定重放与原子并发行为，
+确认与已存列表读取接口。当前验证了C1–C4基础、owner绑定重放、原子并发与reader完整性，
 没有接入列表上传页面、列表CLI或固定成员采集入口；不能据此投入固定列表日常运行。
 
 审批绑定原始工作簿字节、解析策略、原始行及完整有序身份。离线数字ID不伪造
@@ -689,7 +689,12 @@ metadata/population读取不加载工作簿BLOB。已有存储selection的JSON�
 仍可无来源IO地返回原Stage，不新增revision/audit；冲突命令和其他owner/project仍被拒绝。
 审计失败和提交时配置漂移会回滚；独立连接的等价/冲突确认最终保留一个不可变winner，
 不会遗留孤立list、额外audit或revision。此证明限于共享测试库，不代表文件持久化或崩溃恢复。
-reader恶意存储与完整运行准入仍须C4–C5验收，不能从已有证明推断通过。
+目录解析使用`resolve(actor, project_id, selection)`，固定列表分支读取已验证的owner绑定
+metadata，不使用调用方提供的hash或当前registry代替已批准内容。descriptor只保存list ID、
+approval/population hash与count，可承载500个长ID而不把成员列表塞进query。
+工作簿BLOB损坏只阻止原文件取回；approval超限、重算hash的篡改或Stage关联损坏会被拒绝，
+项目详情仅将该Stage标记为`unavailable`，健康Stage仍可读取。
+`current`只表示列表完整，不代表支持采集。完整运行准入仍须C5验收。
 
 `0005_project_frozen_list`只在隔离合成测试库中迁移，未迁移用户数据库。
 精确接口与实施边界见[列表审批契约](../../changes/add-provider-neutral-project-reporting/provider-list-approval.md)。

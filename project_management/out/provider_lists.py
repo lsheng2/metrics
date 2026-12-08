@@ -33,7 +33,9 @@ class ProjectFrozenListReader:
         except ProjectFrozenList.DoesNotExist:
             raise ProjectError('FROZEN_LIST_NOT_FOUND') from None
         projection = projection_from_json(row.approval_json)
-        descriptor = list_descriptor(str(row.id), projection, row.approval_hash, row.population_hash)
+        descriptor = list_descriptor(
+            str(row.id), projection.profile, row.approval_hash, row.population_hash, len(projection.identities),
+        )
         if (projection.project_id != str(row.project_id)
                 or row.stage.project_id != row.project_id
                 or content_hash(projection) != row.approval_hash
@@ -116,7 +118,9 @@ class OrmProjectListRepository:
             bounded_metadata(projection)
             identity = str(uuid4())
             selection = ScopeSelection(projection.profile.profile_id, frozen_list_id=identity)
-            descriptor = list_descriptor(identity, projection, preview.approval_hash, preview.population_hash)
+            descriptor = list_descriptor(
+                identity, projection.profile, preview.approval_hash, preview.population_hash, len(projection.identities),
+            )
             stage = ProjectStage.objects.create(
                 project=project, key=key, name=name, selection_json=selection_to_json(selection),
                 descriptor_json=asdict(descriptor), definition_hash=descriptor.definition_hash(),

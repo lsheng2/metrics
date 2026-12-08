@@ -13,9 +13,9 @@ class CountingCatalog(FixedCatalog):
         super().__init__()
         self.calls = 0
 
-    def resolve(self, selection):
+    def resolve(self, actor, project_id, selection):
         self.calls += 1
-        return super().resolve(selection)
+        return super().resolve(actor, project_id, selection)
 
 
 class TestStagePreview(TestCase):
@@ -127,7 +127,7 @@ class TestStagePreview(TestCase):
         descriptor = self.catalog.descriptor
         calls = []
 
-        def changing_source(selection):
+        def changing_source(actor, project_id, selection):
             calls.append(selection)
             if len(calls) == 1:
                 return descriptor

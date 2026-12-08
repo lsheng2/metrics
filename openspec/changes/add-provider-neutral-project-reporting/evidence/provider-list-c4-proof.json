@@ -1,0 +1,20 @@
+{
+  "kind": "LISTS-C-4-scoped-implementation-and-review",
+  "verdict": "PASS_SCOPED",
+  "baseline": "a8395a8463701502ac60caaeec1f3fe87ce85ded",
+  "initial_report": "D:\\AIGC\\lists-c4-20261208-0739\\run-report.json",
+  "initial_report_sha256": "5e030b5da0215fbd0e9f5918f11415b7315655dc50d737f48eb32bba1cdac2ed",
+  "fix_report": "D:\\AIGC\\lists-c4-fix-20261208-0754\\run-report.json",
+  "fix_report_sha256": "75658d1f5bee495913cf653bd8fc212fa80e4ffc6af1a30d68785713cc1ea5bd",
+  "behavior": "Actor/project-bound catalog uses verified stored metadata and compact descriptors; dynamic stored bytes stay unchanged; BLOB damage is distinct from approval/population/Stage corruption.",
+  "review_fix": "Oversized stored approval maps LIST_METADATA_LIMIT to FROZEN_LIST_INVALID, isolating the unavailable Stage without hiding healthy Stages. New-input metadata limit remains unchanged.",
+  "validation": "Initial95 unique pass cases; after review fix52 unique pass cases, including real ORM RED-to-GREEN corruption regression. Headers103/56 disagree with actual nodes/stdout; preserve raw reports and count actual nodes only.",
+  "reuse": "Earlier44 consumers not rerun after the narrow stored-decode fix remain historical proof of unchanged paths, not a fresh95-case result.",
+  "job": "Final fix Job normal complete-empty,11.813 seconds,no emergency;2562 inputs stable.",
+  "retained_failures": "Initial signature RED, strict XPASS, invalid HTTP selector exit4/zero execution and oversize-regression RED remain in original packets.",
+  "oracle": "Only two C4 markers removed after actual strict XPASS. Frozen assertions/support/manifest and authorized C3 cleanup unchanged.",
+  "independent_review": "Architect Planner Reviewer cd6be56b-d443-4b3f-9b9f-a1ec42ca0bfc verified blocker fix, source/evidence binding and unchanged-consumer scope; no remaining C4 blocker, no reviewer native rerun.",
+  "gates": "Django,migration,size,whitespace,strict OpenSpec and fetched module1492/62/0 PASS.",
+  "docs_impact": "Current reporting guide documents owned catalog, corruption isolation and current versus capture-supported distinction.",
+  "remaining": "C5 operation admission,D,production exposure,live qualification and parent acceptance."
+}

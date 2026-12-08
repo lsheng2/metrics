@@ -186,3 +186,51 @@ def test_default_factory_context_admission_precedes_source_and_credentials(
     assert caught.value.code == code
     assert s.inventory() == before
     assert s.loads == s.credentials == s.transport.requests == []
+
+
+@pytest.mark.django_db(transaction=True)
+def test_oversized_stored_approval_is_invalid_without_hiding_healthy_stage(tmp_path, monkeypatch):
+    from copy import deepcopy
+
+    from project_management.app.api import provider_lists
+    from project_management.app.domain.provider_list_values import bounded_metadata
+    from project_management.tests.provider_list_approval_proposal_support import Scenario
+
+    s = Scenario(provider_lists, tmp_path, monkeypatch)
+    dynamic = s.dynamic()
+    stage = s.confirm(s.preview())
+    frozen_id = stage.selection.frozen_list_id
+    saved = s.model.objects.get(pk=frozen_id)
+    original_hashes = (saved.approval_hash, saved.population_hash)
+    tampered = deepcopy(saved.approval_json)
+    tampered['selected_rows'][0]['raw_value'] = 'x' * (1_048_576 + 1)
+    with pytest.raises(ProjectError) as new_input:
+        bounded_metadata(tampered)
+    assert new_input.value.code == 'LIST_METADATA_LIMIT'
+    s.model.objects.filter(pk=frozen_id).update(approval_json=tampered)
+    saved.refresh_from_db()
+    assert (saved.approval_hash, saved.population_hash) == original_hashes
+    before = s.inventory()
+    errors = {}
+    for name, operation in (
+        ('metadata', lambda: s.reader_api.metadata(s.actor, s.project.id, frozen_id)),
+        ('population', lambda: s.population(stage)),
+        ('catalog', lambda: s.catalog.resolve(s.actor, s.project.id, stage.selection)),
+    ):
+        try:
+            operation()
+        except ProjectError as error:
+            errors[name] = error.code
+        else:
+            errors[name] = None
+    try:
+        detail = s.api.get_project(s.actor, s.project.id)
+        statuses = {item.id: item.source_status for item in detail.stages}
+    except ProjectError as error:
+        statuses = error.code
+    assert s.inventory() == before
+    assert (errors, statuses) == (
+        {'metadata': 'FROZEN_LIST_INVALID', 'population': 'FROZEN_LIST_INVALID',
+         'catalog': 'FROZEN_LIST_INVALID'},
+        {dynamic.id: 'current', stage.id: 'unavailable'},
+    )

@@ -293,7 +293,6 @@ def test_independent_connections_converge_without_orphan_or_extra_revision(tmp_p
         assert Project.objects.get(pk=s.project.id).revision == revision + 1
 
 
-@pytest.mark.xfail(reason='add-provider-neutral-project-reporting LISTS-C-4')
 def test_catalog_preserves_legacy_bytes_and_bounds_large_population(tmp_path, monkeypatch):
     from project_management.app.api import provider_lists as proposed, selection_to_json, selection_from_json
 
@@ -338,7 +337,6 @@ def test_catalog_preserves_legacy_bytes_and_bounds_large_population(tmp_path, mo
         s.refused('INVALID_SELECTION', lambda: selection_from_json(payload))
 
 
-@pytest.mark.xfail(reason='add-provider-neutral-project-reporting LISTS-C-4')
 def test_blob_damage_and_self_rehashed_projection_tampering_are_distinct(tmp_path, monkeypatch):
     from project_management.app.api import provider_lists as proposed
 

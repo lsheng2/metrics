@@ -26,7 +26,8 @@ class ProjectManagementService:
     def get_project(self, actor: ProjectActor, project_id: str) -> ProjectDetail:
         validate_actor(actor)
         detail = self.repository.get(actor, project_id)
-        stages = tuple(replace(stage, source_status=self._source_status(stage)) for stage in detail.stages)
+        stages = tuple(replace(stage, source_status=self._source_status(actor, project_id, stage))
+                       for stage in detail.stages)
         return ProjectDetail(detail.project, stages)
 
     def preview_stage(self, actor: ProjectActor, project_id: str, *, key: str, name: str,
@@ -39,7 +40,7 @@ class ProjectManagementService:
         detail = self.repository.get(actor, project_id)
         if detail.project.archived:
             raise ProjectError('PROJECT_ARCHIVED')
-        descriptor = self.catalog.resolve(selection)
+        descriptor = self.catalog.resolve(actor, project_id, selection)
         validate_descriptor(descriptor, selection)
         return StagePreview(detail.project.id, key, name, selection, descriptor, descriptor.definition_hash())
 
@@ -53,10 +54,10 @@ class ProjectManagementService:
         detail = self.repository.get(actor, project_id)
         if detail.project.archived:
             raise ProjectError('PROJECT_ARCHIVED')
-        first = self.catalog.resolve(selection)
+        first = self.catalog.resolve(actor, project_id, selection)
         validate_descriptor(first, selection)
         self._check_expected_definition_hash(first, expected_definition_hash)
-        second = self.catalog.resolve(selection)
+        second = self.catalog.resolve(actor, project_id, selection)
         validate_descriptor(second, selection)
         if first != second:
             raise ProjectError('SOURCE_CHANGED')
@@ -66,14 +67,13 @@ class ProjectManagementService:
         validate_actor(actor)
         return self.repository.archive(actor, project_id)
 
-    def _source_status(self, stage):
-        if stage.selection.frozen_list_id is not None:
-            return 'unchecked'
+    def _source_status(self, actor, project_id, stage):
         try:
-            descriptor = self.catalog.resolve(stage.selection)
+            descriptor = self.catalog.resolve(actor, project_id, stage.selection)
             validate_descriptor(descriptor, stage.selection)
         except ProjectError as error:
-            if error.code in {'SOURCE_UNAVAILABLE', 'INVALID_SELECTION'}:
+            if error.code in {'SOURCE_UNAVAILABLE', 'INVALID_SELECTION',
+                              'FROZEN_LIST_NOT_FOUND', 'FROZEN_LIST_INVALID'}:
                 return 'unavailable'
             raise
         return 'current' if descriptor == stage.descriptor else 'source_changed'

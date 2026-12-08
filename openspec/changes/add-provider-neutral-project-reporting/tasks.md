@@ -17,7 +17,8 @@ Both external packets remain failed(parser, then fetch); standalone fetch/module
 Now C1 is committed as e6a6c66:88 unique cases passed; receipt:evidence/provider-list-c1-proof.json.
 Now C2 replay is qualified without product changes; receipt:evidence/provider-list-c2-proof.json.
 Now C3 atomic/concurrent qualification passed after scoped test cleanup; receipt:evidence/provider-list-c3-proof.json.
-Next: C4 codec, owned catalog and reader integrity; preserve compact descriptors and existing stored selections.
+Now C4 owned catalog/reader is independently signed off; receipt:evidence/provider-list-c4-proof.json.
+Next: C5 backend predicate/provider/PM admission packet, then UI packet; current is not capture-supported.
 Three expiring config-only records register the exact new paths; no dependency/source-edge waiver or baseline expansion.
 Approved C implementation uses isolated synthetic state only; no real migration/provider/model/deployment action.
 SUMMARY stays unchanged; C remains frozen except passing-node markers and the recorded C3 worker-cleanup amendment.
@@ -206,10 +207,63 @@ Authority: this is the sole execution ledger; no parent requirement is removed t
   Evidence:D:/AIGC/lists-c3-resume-20261208-0731/run-report.json and .md.
   Oracle delta is authorized cleanup plus2 markers, NOT globally marker-only.
   No support/manifest/product/policy edits; no C4/C5 or file/crash durability claim.
-- [ ] C4 / LISTS-C-4: exact codec, reader integrity and compact catalog binding.
+- [x] C4 / LISTS-C-4: exact codec, reader integrity and compact catalog binding.
   Depends on C1; verify both C4 nodes and affected serialized/signature consumers.
+  Final independent delta signoff: no blocker; oversized stored approval is isolated
+  as FROZEN_LIST_INVALID/unavailable, while new-input LIST_METADATA_LIMIT is retained.
+  Earlier awaiting-review statements below describe packet handoff, not current status.
+  Implemented PM actor/project-bound catalog with verified stored-list metadata,
+  shared compact descriptor construction and current/unavailable list status.
+  Owners:out/dashboard_scope_catalog.py,out/provider_lists.py,app/spi/catalog.py,
+  app/domain/{service,validation,provider_list_values}.py; no cross-module writer.
+  Updated exact PM fake/callback/direct-catalog signatures; no legacy overload.
+  Baseline30 pass/2 xfail; --runxfail exposed2 missing-resolve-signature failures.
+  After fix2 actual strict XPASS; only then removed2 C4 markers. C3 cleanup intact.
+  Initial consumer packet exit4:wrong HTTP test class selector,0 executed nodes;
+  retained unchanged, then corrected only selector in a fresh bounded packet.
+  Final95 unique/95 stdout passed; JUnit header103 is inconsistent,not count authority.
+  Baseline32 actual nodes/header36 similarly differs;2562 inputs stable,empty stderr.
+  Original300s/5s Job normal complete-empty in27.885s; all failures safely settled.
+  Exact shared-fake consumers plus C1-C4/foundation/catalog/scope/CLI/signed HTTP
+  and locale descriptor-byte regression qualified; no browser/SUMMARY/C5 run.
+  Django/migration consistency and module1492/62 baseline/0 new passed.
+  Scoped compute_done:LISTS-C1..4 done; exit1 for missing SUMMARY/C5 only.
+  Evidence:D:/AIGC/lists-c4-20261208-0739/run-report.json and .md.
+  Parent owns architecture/API truth-sync and independent signoff; checkbox open.
+  Review cd6be56b delta:stored projection >1MiB leaked LIST_METADATA_LIMIT;
+  real ORM regression RED proved reader/catalog/detail failure without rehash.
+  Normalize only stored decode to FROZEN_LIST_INVALID; new-input limit unchanged.
+  Files:app/domain/provider_list_values.py,tests/test_provider_list_foundation.py.
+  Regression1 GREEN,then52 unique/stdout passed(header56 discrepancy retained);
+  Job normal complete-empty in11.813s,2562 stable inputs,empty stderr.
+  RED exit1 retained with owned emergency complete-empty/error-free.
+  Prior95 proof remains historical; only unchanged dynamic CLI/HTTP/other consumer
+  paths carried,not a blanket current95 claim. C3 cleanup/C4 markers unchanged.
+  Delta Django/module1492/62 baseline/0 new passed; C5 plan preserved,not executed.
+  Evidence:D:/AIGC/lists-c4-fix-20261208-0754/run-report.json and .md.
+  Current list status is not capture permission; C5 credential guards remain open.
 - [ ] C5 / LISTS-C-5: operation-specific admission and retained local configuration.
   Depends on C1/C4; split PM, provider_sync and UI consumer subpackets before coding.
+  Serial owner split, not parallel writers or new acceptance criteria:
+  PM predicate/API and CLI: app/domain/validation.py, app/api/__init__.py,
+  management/commands/project_run.py; preflight before every runtime lookup/composition.
+  Provider: provider_sync/app/api/access.py; reject unsupported query kinds after
+  owned Stage admission and before credential/adapter work.
+  PM services: project_runs,report_preparation,capture_archive,source_resolution,
+  summary_analysis,report_assists,report_completion; guard source operations only.
+  Keep archive bootstrap, series/policy, reads and stored cancellation semantics.
+  capture_archive.py is at400 lines: split its admission concern if needed,
+  never raise caps or compress unrelated code. Refine exact helper paths before edits.
+  First backend packet verifies frozen CLI/source-operations nodes plus affected
+  provider/PM consumers; workspace node remains pending, so C5 stays unchecked.
+  UI packet: ui_web facades project_reports/report_controls/report_daily, views
+  report_daily, stage_run/daily_preparation templates and report_daily.js.
+  Derive top-level capability facts from owned Stage, separate runtime readiness.
+  Carry facts through partial/error contexts; JS must not re-enable unsupported
+  choices after a bound refresh/changed_items error. Local series controls stay usable.
+  Then frozen workspace node, HTTP/CSRF/owner checks, actual browser including
+  light/dark/390px and bound-error behavior, npm check and touched-route QA.
+  No list-upload UI, D capture or live activation is authorized by this split.
   Verify three C5 nodes, each owner regression set and required rendered UI gates.
 
 All use the approved ten frozen nodes/support, not rewritten assertions.

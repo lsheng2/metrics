@@ -27,6 +27,10 @@ class TestDashboardScopeCatalog(TestCase):
         registry_patch.start()
         self.addCleanup(registry_patch.stop)
         self.catalog = DashboardScopeCatalog(ApiForBugTrend(), self.registry)
+        self.actor = ProjectActor('catalog-owner')
+        self.project = ApiForProjectManagement(self.catalog).create_project(
+            self.actor, key='catalog', name='Catalog',
+        )
 
     def profile(self, profile_id, provider_id, **source):
         return {
@@ -39,11 +43,11 @@ class TestDashboardScopeCatalog(TestCase):
 
     def assert_error(self, code, selection):
         with self.assertRaises(ProjectError) as raised:
-            self.catalog.resolve(selection)
+            self.catalog.resolve(self.actor, self.project.id, selection)
         self.assertEqual(code, raised.exception.code)
 
     def test_shouldFreezeExactJiraQueryWithoutCredentials(self):
-        descriptor = self.catalog.resolve(ScopeSelection('alpha-jira', self.scope.id))
+        descriptor = self.catalog.resolve(self.actor, self.project.id, ScopeSelection('alpha-jira', self.scope.id))
         self.assertEqual('project = ALPHA', descriptor.query)
         self.assertEqual('jql', descriptor.query_kind)
         self.assertNotIn('never-output-this-secret', repr(descriptor))
@@ -65,20 +69,22 @@ class TestDashboardScopeCatalog(TestCase):
         self.assert_error('SOURCE_UNAVAILABLE', ScopeSelection('alpha-jira', self.scope.id))
 
     def test_shouldNotChangeRuleForMetricMappingsOrDisplayNames(self):
-        first = self.catalog.resolve(ScopeSelection('alpha-jira', self.scope.id))
+        first = self.catalog.resolve(self.actor, self.project.id, ScopeSelection('alpha-jira', self.scope.id))
         self.scope.name = 'Renamed'
         self.scope.critical_high_values = ['Urgent']
         self.scope.save()
-        self.assertEqual(first, self.catalog.resolve(ScopeSelection('alpha-jira', self.scope.id)))
+        self.assertEqual(first, self.catalog.resolve(
+            self.actor, self.project.id, ScopeSelection('alpha-jira', self.scope.id),
+        ))
         self.scope.jql = 'project = BETA'
         self.scope.save()
         self.assertNotEqual(first.definition_hash(), self.catalog.resolve(
-            ScopeSelection('alpha-jira', self.scope.id),
+            self.actor, self.project.id, ScopeSelection('alpha-jira', self.scope.id),
         ).definition_hash())
 
     def test_shouldUseSeparateHsdesSavedQueryScopesWithoutJira(self):
-        beta = self.catalog.resolve(ScopeSelection('beta-hsd'))
-        gamma = self.catalog.resolve(ScopeSelection('gamma-hsd'))
+        beta = self.catalog.resolve(self.actor, self.project.id, ScopeSelection('beta-hsd'))
+        gamma = self.catalog.resolve(self.actor, self.project.id, ScopeSelection('gamma-hsd'))
         self.assertEqual(('hsdes', 'saved_query', 'query-2'), (beta.provider_id, beta.query_kind, beta.source_ref))
         self.assertEqual('query-2', json.loads(beta.query)['source_query_ref'])
         self.assertNotEqual(beta.definition_hash(), gamma.definition_hash())
@@ -91,9 +97,11 @@ class TestDashboardScopeCatalog(TestCase):
 
     def test_shouldDetectEndpointChangesAndRejectSecretBearingUrls(self):
         selection = ScopeSelection('alpha-jira', self.scope.id)
-        first = self.catalog.resolve(selection)
+        first = self.catalog.resolve(self.actor, self.project.id, selection)
         self.records[0]['connection_settings']['base_url'] = 'https://other.example.test'
-        self.assertNotEqual(first.definition_hash(), self.catalog.resolve(selection).definition_hash())
+        self.assertNotEqual(first.definition_hash(), self.catalog.resolve(
+            self.actor, self.project.id, selection,
+        ).definition_hash())
         for endpoint in ['https://user:secret@example.test', 'https://example.test?token=x', 'file:///tmp']:
             self.records[0]['connection_settings']['base_url'] = endpoint
             self.assert_error('SOURCE_UNAVAILABLE', selection)
@@ -101,7 +109,7 @@ class TestDashboardScopeCatalog(TestCase):
     @override_settings(METRICS_JIRA_SERVER_URL='https://configured.example.test')
     def test_shouldResolveOnlyTheDeclaredLocalEndpointSetting(self):
         self.records[0]['connection_settings']['base_url'] = 'settings:METRICS_JIRA_SERVER_URL'
-        descriptor = self.catalog.resolve(ScopeSelection('alpha-jira', self.scope.id))
+        descriptor = self.catalog.resolve(self.actor, self.project.id, ScopeSelection('alpha-jira', self.scope.id))
         self.assertEqual('https://configured.example.test', descriptor.endpoint)
         self.records[0]['connection_settings']['base_url'] = 'settings:SECRET_KEY'
         self.assert_error('SOURCE_UNAVAILABLE', ScopeSelection('alpha-jira', self.scope.id))
@@ -126,5 +134,7 @@ class TestDashboardScopeCatalog(TestCase):
 
     def test_shouldReadScopeThroughProductionPublicApiWithoutNetwork(self):
         with patch.object(ProjectProviderProfileRegistry, 'load_default', side_effect=self.registry):
-            descriptor = DashboardScopeCatalog().resolve(ScopeSelection('alpha-jira', self.scope.id))
+            descriptor = DashboardScopeCatalog().resolve(
+                self.actor, self.project.id, ScopeSelection('alpha-jira', self.scope.id),
+            )
         self.assertEqual(f'scope:{self.scope.id}', descriptor.source_ref)

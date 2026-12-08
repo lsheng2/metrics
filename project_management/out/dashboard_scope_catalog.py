@@ -6,17 +6,33 @@ from django.core.exceptions import ObjectDoesNotExist
 
 from bug_metrics.app.api import ApiForBugTrend
 from bug_metrics.app.api.provider_profile_registry import ProjectProviderProfileRegistry
-from project_management.app.domain.contracts import ProjectError, ScopeDescriptor, ScopeSelection
-from project_management.app.domain.validation import bounded_text, validate_descriptor, validate_selection
+from project_management.app.domain.contracts import ProjectActor, ProjectError, ScopeDescriptor, ScopeSelection
+from project_management.app.domain.provider_list_values import list_descriptor
+from project_management.app.domain.validation import bounded_text, validate_actor, validate_descriptor, validate_selection
+from project_management.out.orm_repository import OrmProjectRepository, storage_errors
+from project_management.out.provider_lists import ProjectFrozenListReader
 
 
 class DashboardScopeCatalog:
     def __init__(self, scope_api=None, registry_loader=None):
         self.scope_api = scope_api or ApiForBugTrend()
         self.registry_loader = registry_loader or ProjectProviderProfileRegistry.load_default
+        self.projects = OrmProjectRepository()
+        self.lists = ProjectFrozenListReader()
 
-    def resolve(self, selection: ScopeSelection) -> ScopeDescriptor:
+    def resolve(self, actor: ProjectActor, project_id: str, selection: ScopeSelection) -> ScopeDescriptor:
+        validate_actor(actor)
         validate_selection(selection)
+        if selection.frozen_list_id is not None:
+            metadata = self.lists.metadata(actor, project_id, selection.frozen_list_id)
+            descriptor = list_descriptor(
+                metadata.frozen_list_id, metadata.profile, metadata.approval_hash,
+                metadata.population_hash, metadata.count,
+            )
+            validate_descriptor(descriptor, selection)
+            return descriptor
+        with storage_errors():
+            self.projects._owned(actor, project_id)
         resolution = self.registry_loader().resolve_profile(selection.profile_id)
         profile = resolution.profile
         if profile is None:
