@@ -176,8 +176,11 @@ class SummaryJournalReads:
         return paths
 
     def read_analysis_attempt(self, actor, project_id, stage_id, attempt_id):
-        repository = self._read_repository(actor, project_id, stage_id)
-        return self._analysis_attempt(repository, attempt_id)
+        with self._summary_boundary(actor, project_id):
+            repository = self._read_repository(actor, project_id, stage_id)
+            attempt = self._analysis_attempt(repository, attempt_id)
+            self._require_summary_current(repository, self._summary_dependencies(repository, attempt.prepared))
+            return attempt
 
     def _verified_summary_by_id(self, repository, summary_id):
         validate_uuid(summary_id)
@@ -213,14 +216,16 @@ class SummaryJournalReads:
 
     def read_analysis_trust(self, actor, project_id, stage_id, summary_id):
         repository = self._read_repository(actor, project_id, stage_id)
-        with repository.open_read_view() as view:
+        with self._summary_boundary(actor, project_id), repository.open_read_view() as view:
             item, _ = self._verified_summary_by_id(view, summary_id)
+            self._require_summary_current(view, item.dependencies)
             return 'human_adopted' if self._analysis_is_adopted(view, item) else 'system_validated'
 
     def read_analysis_review(self, actor, project_id, stage_id, summary_id):
         repository = self._read_repository(actor, project_id, stage_id)
-        with repository.open_read_view() as view:
+        with self._summary_boundary(actor, project_id), repository.open_read_view() as view:
             item, _ = self._verified_summary_by_id(view, summary_id)
+            self._require_summary_current(view, item.dependencies)
             summary = item.summary
             source_input = decode_json(item.prepared.input_content.encode('utf-8'))
             return AnalysisReview(

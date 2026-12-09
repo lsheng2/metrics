@@ -98,6 +98,7 @@ class ReportAuthoringDraftMixin:
                         and repository.head() is not None
                         and repository.head() != snapshot.source_commit):
                     raise ReportError('REPORT_SOURCE_CHANGED')
+                self.archive._require_report_material_purpose(repository, (snapshot, revision_payload))
                 store.write_create(
                     draft_id, command_id, request_hash=request_hash, intent=intent,
                     snapshot_bytes=snapshot_bytes, revision_payload=revision_payload,

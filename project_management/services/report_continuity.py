@@ -191,7 +191,7 @@ class ReportContinuityService:
         if existing is not None:
             self._verify_existing_seed(existing, expected_binding)
             return PreparedContextRef(existing['preparation_id'], existing['context_hash'], existing['draft_id'])
-        seed = self._seed(expected_binding, project, stage, policy, meeting, pinned, snapshot, context)
+        seed = build_context_seed(self, expected_binding, stage, policy, meeting, pinned, snapshot, context)
         return self._write_seed(actor, project_id, stage_id, seed)
 
     def _append_policy(self, series, project, stage, actor, revision, name, calendar, template_selection):
@@ -296,6 +296,7 @@ class ReportContinuityService:
         if len(canonical_bytes(seed['context'])) > self.limits.max_context_bytes:
             raise ReportError('REPORT_LIMIT')
         with self.archive._report_repository(actor, project_id, stage_id, write=True) as repository:
+            self.archive._require_report_material_purpose(repository, seed)
             existing = self._read_seed(repository, seed['preparation_id'])
             if existing is not None:
                 self._verify_existing_seed(existing, self._binding_from_seed(seed))
@@ -316,9 +317,6 @@ class ReportContinuityService:
             if error.code == 'ARCHIVE_RAW_PAGE_MISSING':
                 return None
             raise
-
-    def _seed(self, binding, project, stage, policy, meeting, pinned, snapshot, context):
-        return build_context_seed(self, binding, stage, policy, meeting, pinned, snapshot, context)
 
     def _verify_existing_seed(self, seed, binding):
         validate_prepared_context_seed(seed)

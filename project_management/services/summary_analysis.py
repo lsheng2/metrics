@@ -10,19 +10,35 @@ from project_management.app.domain.task_run_observations import execution_is_set
 from project_management.app.domain.task_runs import TaskPrincipal, TaskRunError
 from project_management.app.domain.validation import supports_capture_query_kind
 from project_management.services.summary_journal_reads import validate_principal
+from project_management.app.domain.summary_use import SummaryUseError, SummaryUseSelection
 
 
 class SummaryAnalysisService:
-    def __init__(self, archive, contract, task_run_port, clock=None):
+    def __init__(self, archive, contract, task_run_port, clock=None, *, supplemental_inputs=None):
         self.archive = archive
         self.contract = contract
         self.task_run_port = task_run_port
         self.clock = clock or (lambda: datetime.now(UTC))
+        self.supplemental_inputs = supplemental_inputs
+        if supplemental_inputs is not None:
+            self.archive._summary_authority = supplemental_inputs
+
+    def _model_identity(self):
+        metadata = getattr(self.task_run_port, 'admission_metadata', None)
+        return None if metadata is None else getattr(metadata(), 'model_identity', None)
+
+    def _authority_arguments(self):
+        return {} if self.supplemental_inputs is None else {'model_identity': self._model_identity()}
+
+    def _read_attempt(self, arguments, principal):
+        if self.supplemental_inputs is not None:
+            return self.archive._read_analysis_for_observation(*arguments, principal=principal)
+        return self.archive.read_analysis_attempt(*arguments)
 
     def recover(self, actor, project_id, stage_id, attempt_id, *, principal):
         self._require_capture_source(actor, project_id, stage_id)
         validate_principal(principal, actor.subject)
-        attempt = self.archive.read_analysis_attempt(actor, project_id, stage_id, attempt_id)
+        attempt = self._read_attempt((actor, project_id, stage_id, attempt_id), principal)
         if attempt.principal != principal:
             raise AnalysisError('ANALYSIS_PRINCIPAL_MISMATCH')
         if not attempt.dispatched:
@@ -31,15 +47,23 @@ class SummaryAnalysisService:
             attempt.request.profile_id, version=attempt.request.profile_version,
             definition_sha256=attempt.profile_definition_hash, output_schema_sha256=attempt.output_schema_hash,
         )
-        recovery = SummaryAnalysisService(self.archive, contract, self.task_run_port, clock=self.clock)
+        recovery = SummaryAnalysisService(self.archive, contract, self.task_run_port, clock=self.clock,
+                                          supplemental_inputs=self.supplemental_inputs)
         return recovery.advance(actor, project_id, stage_id, attempt_id, principal=principal)
 
-    def prepare(self, actor, project_id, stage_id, source_key, *, principal, deadline_at, cancel_requested=None):
+    def prepare(self, actor, project_id, stage_id, source_key, *, principal, deadline_at, cancel_requested=None,
+                supplemental_uses=()):
         self._require_capture_source(actor, project_id, stage_id)
         validate_principal(principal, actor.subject)
+        if (not isinstance(supplemental_uses, (tuple, list)) or len(supplemental_uses) > 1
+                or any(not isinstance(row, SummaryUseSelection) for row in supplemental_uses)):
+            raise SummaryUseError('INPUT_MODEL_USE_SCOPE_MISMATCH')
+        if supplemental_uses and self.supplemental_inputs is None:
+            raise SummaryUseError('INPUT_MODEL_USE_REQUIRED')
         return self.archive.prepare_analysis(
             actor, project_id, stage_id, source_key, self.contract, principal, deadline_at,
-            cancel_requested=cancel_requested,
+            cancel_requested=cancel_requested, supplemental_uses=supplemental_uses,
+            **self._authority_arguments(),
         )
 
     def _require_capture_source(self, actor, project_id, stage_id):
@@ -49,7 +73,7 @@ class SummaryAnalysisService:
 
     def _attempt(self, arguments, principal):
         validate_principal(principal, arguments[0].subject)
-        attempt = self.archive.read_analysis_attempt(*arguments)
+        attempt = self._read_attempt(arguments, principal)
         if not isinstance(principal, TaskPrincipal) or attempt.principal != principal:
             raise AnalysisError('ANALYSIS_PRINCIPAL_MISMATCH')
         self.contract.validate_request(attempt.request)
@@ -130,7 +154,9 @@ class SummaryAnalysisService:
                 raise AnalysisError('ANALYSIS_DEADLINE_EXPIRED')
             remaining()
             if not attempt.dispatched:
-                claimed = self.archive.claim_analysis_dispatch(*arguments, cancel_requested=cancel_requested)
+                claimed = self.archive.claim_analysis_dispatch(
+                    *arguments, cancel_requested=cancel_requested, **self._authority_arguments(),
+                )
                 dispatched = True
                 operation = 'submit' if claimed else 'observe'
             if snapshot is None:
@@ -163,6 +189,7 @@ class SummaryAnalysisService:
                 raise AnalysisError('ANALYSIS_DEADLINE_EXPIRED')
             accepted = self.archive.accept_analysis(
                 *arguments, snapshot, result, self.contract, cancel_requested=cancel_requested,
+                **self._authority_arguments(),
             )
             return AnalysisStep('accepted', attempt_id, accepted)
         except AnalysisError as error:

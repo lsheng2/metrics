@@ -13,6 +13,7 @@ from project_management.app.domain.report_contracts import (
 )
 from project_management.app.domain.report_values import report_hash
 from project_management.app.domain.summary_contracts import AnalysisError
+from project_management.app.domain.contracts import ProjectActor, ProjectError
 from project_management.app.domain.summary_input import SUMMARY_INPUT_SCOPE_NOTICE, complete_source, unchanged_since
 from project_management.services.summary_material import verified_accepted_material
 from project_management.services.report_source_values import (
@@ -114,6 +115,8 @@ class ReportSourceReader:
         timezone = validated_selection(selection)
         pinned = PinnedReadRepository(self.archive, repository, head)
         snapshot = self._snapshot(actor, project, stage, pinned, selection, timezone, head)
+        if selection.purpose != 'standup':
+            self.archive._require_report_material_purpose(pinned, snapshot)
         snapshot = ReportPublicationResolver(self.archive).same_source_baseline(
             pinned, snapshot, selection.baseline_publication_id,
         )
@@ -188,7 +191,8 @@ class ReportSourceReader:
         if len(payload) > self.limits.max_snapshot_bytes:
             raise ReportSourceError('REPORT_LIMIT')
         source = decode_snapshot(payload)
-        if self.archive._source_hash(source) != source_ref.source_hash or source.identity != identity:
+        if (self.archive._source_hash(source) != source_ref.source_hash
+                or source.identity != source_ref.identity or item_key(source.identity) != item_key(identity)):
             raise ArchiveError('ARCHIVE_RAW_PAGE_INTEGRITY_FAILED')
         if not complete_source(source):
             return self._pending_row(stage, source_key, identity, source_ref.source_hash, source, 'source_incomplete')
@@ -196,7 +200,13 @@ class ReportSourceReader:
         accepted, _ = self.archive._analysis_accepted(repository, source_key)
         if accepted is None:
             return self._pending_row(stage, source_key, identity, source_ref.source_hash, source, 'summary_pending')
-        usable = self._accepted_material(repository, source_key, chain, accepted, source_ref, source)
+        try:
+            usable = self._accepted_material(repository, source_key, chain, accepted, source_ref, source)
+        except ProjectError as error:
+            if error.code not in {'INPUT_MODEL_USE_REVOKED', 'INPUT_GRANT_REVOKED', 'INPUT_MODEL_USE_REQUIRED'}:
+                raise
+            return self._pending_row(stage, source_key, identity, source_ref.source_hash,
+                                     source, 'summary_authority_revoked')
         if not usable:
             return self._pending_row(stage, source_key, identity, source_ref.source_hash, source, 'summary_stale')
         attempt, summary_snapshot, candidate, original_input = usable
@@ -246,6 +256,8 @@ class ReportSourceReader:
             if not complete_source(source):
                 return None
         latest = material[-1]
+        with self.archive._summary_boundary(ProjectActor(repository.owner_subject), repository.project.id):
+            self.archive._require_summary_current(repository, latest.dependencies)
         return latest.attempt, latest.snapshot, accepted.candidate, decode_json(latest.prepared.input_content.encode('utf-8'))
 
     def _pending_row(self, stage, source_key, identity, source_hash, source, reason):

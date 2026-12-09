@@ -7,6 +7,7 @@ from project_management.app.domain.summary_delta import build_analysis_input
 from project_management.app.domain.summary_input import MAX_CHAIN
 from project_management.app.domain.task_run_codec import result_from_record, snapshot_from_record
 from project_management.app.api.ai_profiles import load_task_contract
+from project_management.services.summary_dependencies import historical_supplemental, merge_dependencies
 
 
 @dataclass(frozen=True, slots=True)
@@ -15,6 +16,7 @@ class VerifiedSummaryMaterial:
     attempt: AnalysisAttempt
     snapshot: dict
     prepared: PreparedAnalysis
+    dependencies: tuple = ()
 
 
 def verified_accepted_material(archive, repository, source_key, contract, chain, snapshots=None, *, through_revision=None):
@@ -77,9 +79,15 @@ def verified_accepted_material(archive, repository, source_key, contract, chain,
                 repository.project.id, repository.stage, source_key, chain[:index + 1], snapshots[:index + 1],
                 historical_contract.profile_ref, baseline, expected_revision=expected_revision,
             )
+            prepared = historical_supplemental(archive, repository, prepared, attempt.prepared)
             if prepared != attempt.prepared:
                 raise AnalysisError('ANALYSIS_RESULT_INVALID')
-            verified.append(VerifiedSummaryMaterial(accepted, attempt, decode_json(canonical_bytes(snapshot)), prepared))
+            inherited = next((item.dependencies for item in verified
+                              if item.summary.summary_id == baseline_id), ())
+            dependencies = merge_dependencies(decode_json(prepared.input_content.encode()), inherited)
+            verified.append(VerifiedSummaryMaterial(
+                accepted, attempt, decode_json(canonical_bytes(snapshot)), prepared, dependencies,
+            ))
             previous_index = index
         except (KeyError, TypeError, ValueError, AttributeError):
             raise AnalysisError('ANALYSIS_RESULT_INVALID') from None

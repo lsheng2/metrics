@@ -71,13 +71,14 @@ class ReportArchiveRepositoryAccess:
             self._recheck_read_stage(actor, project_id, stage_id, stage.definition_hash)
             return
         if write:
-            with self._locks(project, stage):
+            with self._summary_boundary(actor, project_id), self._locks(project, stage):
                 project, stage = self._stage_for_write(actor, project_id, stage_id)
                 repository = self.repository_factory.open(self.config, project, stage, actor.subject)
                 repository.verify_identity()
                 if (repository.runtime / active_capture_path(repository.runtime)).exists():
                     read_bytes(repository.runtime, active_capture_path(repository.runtime))
                     raise ArchiveError('ARCHIVE_BUSY')
+                self._require_report_summary_purpose(repository)
                 yield repository
         else:
             with self._report_read_view(actor, project_id, stage_id) as view:

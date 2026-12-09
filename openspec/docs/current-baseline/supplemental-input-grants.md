@@ -126,20 +126,43 @@ An adopted v3 narrative is omitted rather than relabeled as v4; primary evidence
 is rebuilt while revision CAS and historical adoption remain intact. Historical
 accepted replay selects its persisted contract before validating the result.
 
-The dormant `services.summary_supplemental` reconstruction seam builds a bounded
+The `services.summary_supplemental` reconstruction seam builds a bounded
 selection from actual current E/use owners and retained snapshots. It compares
 target identity, revision hashes, model selection, snapshot digest and evidence
 bytes against those owners, not caller-rehashed metadata. It performs no provider
-or model IO and writes no attempt. It currently refuses baseline-bearing inputs;
-inherited dependency closure is not implemented by this seam.
+or model IO and writes no attempt itself. Historical reconstruction uses the exact
+persisted contracts and original consent revisions without treating historical
+integrity as current permission. Dependency closure includes every original selected
+input and inherited adopted baseline, even when the candidate cites only primary fields.
 
-Model dispatch, acceptance/read/reuse fences, command transport and the same-store
-profile upgrade for selected supplemental input are not yet wired or qualified.
-The public analysis service does not yet accept `supplemental_uses` or injected
-supplemental authority. Creating consent therefore does not
-make supplemental text available to AI in this staged increment. Neither runtime
-promotion nor real database migration is performed. Summary-only consent does not
-authorize persistent editorial copies, export or secondary AI.
+The internal `SummaryAnalysisService(..., supplemental_inputs=authority)` accepts
+`prepare(..., supplemental_uses=(SummaryUseSelection(...),))` with an explicitly
+loaded v4 contract. Zero or one selection is allowed; no selection discovers ambient
+grants. The supplied authority also protects that archive's current reads. Missing
+authority denies supplemental use. Runtime admission metadata and returned dispatch
+must match consent; provider/model labels remain installation-scoped, not tenant proof.
+
+Current use checks and the durable dispatch claim share the Project authority
+transaction, acquired before the archive lock. No database transaction spans model IO.
+Revocation committed before claim prevents POST; claim winning may still allow one
+POST, but revocation then prevents acceptance. This is not provider recall.
+Principal-gated internal recovery observes the original key/deadline after revocation;
+public attempt/review/trust/adoption and reuse do not disclose revoked content.
+Revoked or incompatible adopted narrative is omitted for independent clean input,
+without rewriting history or permanently poisoning subsequent summaries.
+
+Summary-only purpose blocks stage report writes while the current summary has
+supplemental dependencies. Normal/authored/linked/period drafts, preparation and
+secondary AI share the pre-mutation archive gate. Artifact admission additionally
+checks referenced original summaries, so a later clean summary cannot launder an
+older supplemental snapshot. Transient report-source reads are allowed while
+current; revoked rows retain primary status but omit summary text, references and
+evidence with `summary_authority_revoked`. Persistent export is not authorized.
+
+This is an explicit internal service workflow, not operator activation. Default
+summary remains v3. Command transport, default4 registration, both guarded runtime
+entrances, old-store adoption and installed same-store qualification remain separate
+gates. Neither runtime promotion nor real database migration is performed.
 
 The internal `ai_host.receiver_binding.guarded_runtime` primitive now holds an
 exclusive binding lock before calling a runtime factory. It stores only receiver/

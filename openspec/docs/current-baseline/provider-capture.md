@@ -35,8 +35,9 @@ Jira 内部采集链路和诊断 CLI 已完成合成验证与独立评审；HSD 
 不换连接或补充额度。缺少 authority 时拒绝，历史 link 不能替代当前关联证明。
 目标请求及后续验证请求前、响应后和封存边界均重查授权；原始响应进入既有 page sink，
 补充快照通过独立角色索引保存，不进入默认 summary v3 profile。显式v4 retained
-reconstruction可在内部验证真实E/use记录与快照，但尚未接入summary派发、接受或报告；
-该只读能力不等于model/persistent-purpose准入。附件二进制路径未开放。
+reconstruction在显式注入权限的内部summary流程中验证真实E/use记录与快照；
+派发声明与接受另有当前权限检查，报告持久化与secondary AI用途拒绝。
+默认profile、operator命令和宿主升级未启用。附件二进制路径未开放。
 
 原始响应在 JSON 解析前保存；截断响应、HTTP 拒绝和格式错误不会被当作完整空结果。
 失败封存保留已知完整成员名单，即使只有一部分工单拿到了详情。

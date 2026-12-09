@@ -28,7 +28,6 @@ def service(example, contract):
                                   supplemental_inputs=example.authority), port
 
 
-@pytest.mark.xfail(reason='R2 uncited input dependency still forbids editorial purpose', strict=False)
 def test_uncited_retained_supplement_cannot_enter_persistent_report(source):
     contract = implemented_contract()
     from project_management.app.api.reports import ReportDraftService, ReportError, ReportRenderer, ReportSelection
@@ -53,7 +52,6 @@ def test_uncited_retained_supplement_cannot_enter_persistent_report(source):
     assert len([c for c in port.calls if c[0] == 'start']) == 1
 
 
-@pytest.mark.xfail(reason='R2 revocation is current eligibility, not permanent archive poison', strict=False)
 def test_revoked_uncited_history_allows_independent_clean_summary(source):
     contract = implemented_contract()
     example = capture_example(source)
@@ -86,7 +84,6 @@ def test_revoked_uncited_history_allows_independent_clean_summary(source):
 
 
 @pytest.mark.parametrize('transition', ['v3-to-v4', 'same-v4-selection'])
-@pytest.mark.xfail(reason='R3 same-capture semantic revision and exact replay absent', strict=False)
 def test_same_capture_semantic_revision_is_readable_replayable_and_idempotent(source, monkeypatch, transition):
     contract = implemented_contract()
     from project_management.app.api.ai_profiles import CURRENT_PROFILE_VERSIONS
@@ -125,7 +122,6 @@ def test_same_capture_semantic_revision_is_readable_replayable_and_idempotent(so
 
 
 @pytest.mark.parametrize('mutation', ['target-999', 'snapshot-hash', 'model-binding'])
-@pytest.mark.xfail(reason='G3 retained resolution, not pure not-parent predicate', strict=False)
 def test_rehashed_input_is_compared_to_real_grant_and_retained_snapshot(source, mutation):
     from project_management.services.summary_supplemental import verify_retained_supplemental_input
 
@@ -164,7 +160,6 @@ def unselected_deadline():
     return datetime.now(UTC) + timedelta(seconds=240)
 
 
-@pytest.mark.xfail(reason='R2 Project authority lock must include durable Git claim', strict=False)
 def test_dispatch_claim_occurs_inside_the_same_project_authority_boundary(source, monkeypatch):
     contract = implemented_contract()
     from project_management.services.input_grants import SupplementalInputService

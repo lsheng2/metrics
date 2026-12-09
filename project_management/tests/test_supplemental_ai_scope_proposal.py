@@ -8,7 +8,6 @@ from project_management.tests.supplemental_ai_proposal_support import (
 
 
 @pytest.mark.django_db(transaction=True)
-@pytest.mark.xfail(reason='INPUT-G-7 supplemental editorial admission fence absent', strict=False)
 def test_summary_consent_does_not_authorize_persistent_editorial_or_export_copy(source):
     contract = execution_contract()
     from project_management.app.api.reports import ReportDraftService, ReportError, ReportRenderer, ReportSelection

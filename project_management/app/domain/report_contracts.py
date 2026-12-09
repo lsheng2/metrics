@@ -5,6 +5,7 @@ from project_management.app.domain.captures import SourceChainKey, WorkItemIdent
 
 
 REPORT_ERROR_MESSAGES = {
+    'REPORT_SUPPLEMENTAL_USE_UNSUPPORTED': 'Summary consent does not authorize persistent report or secondary AI use.',
     'REPORT_SOURCE_UNSUPPORTED': 'This source does not support source-backed report operations.',
     'REPORT_INVALID': 'Report request is invalid.',
     'REPORT_NOT_FOUND': 'Report source material was not found.',

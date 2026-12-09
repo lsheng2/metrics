@@ -43,6 +43,21 @@ class OrmSummaryUseRepository:
             raise SummaryUseError('INPUT_MODEL_USE_SCOPE_MISMATCH')
         return SummaryUseGrant(**row.payload)
 
+    def historical(self, actor, project_id, use_id, revision):
+        self.grants.owned(actor, project_id)
+        row = SummaryUseRevision.objects.filter(
+            project_id=project_id, use_id=use_id, revision=revision,
+        ).first()
+        if row is None:
+            raise SummaryUseError('INPUT_MODEL_USE_REQUIRED')
+        value = SummaryUseGrant(**row.payload)
+        if (value.use_id != str(use_id) or value.revision != revision
+                or value.owner_subject != actor.subject
+                or value.revision_hash != content_hash(
+                    {key: item for key, item in asdict(value).items() if key != 'revision_hash'})):
+            raise SummaryUseError('INPUT_MODEL_USE_SCOPE_MISMATCH')
+        return value
+
     def _cas(self, actor, project_id, expected):
         project = self.grants.owned(actor, project_id)
         if type(expected) is not int or expected < 0 or not Project.objects.filter(

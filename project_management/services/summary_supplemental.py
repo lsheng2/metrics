@@ -14,11 +14,7 @@ from project_management.app.domain.summary_use import SummaryUseError, SummaryUs
 
 def build_retained_supplemental_input(archive, authority, actor, project_id, stage_id, prepared,
                                     selections, *, contract, model_identity):
-    """Rebuild one-hop input from its owners; never enumerate ambient grants.
-
-    This dormant seam admits independent primary reconstruction only. Baseline
-    dependency closure and the joint consumer fences must precede journal wiring.
-    """
+    """Rebuild one-hop input and an eligible baseline from their actual owners."""
     if authority is None:
         raise SummaryUseError('INPUT_MODEL_USE_REQUIRED')
     if (not isinstance(selections, (tuple, list)) or len(selections) > 1
@@ -36,31 +32,63 @@ def build_retained_supplemental_input(archive, authority, actor, project_id, sta
                for key in ('provider', 'model'))
     ):
         raise SummaryUseError('INPUT_MODEL_USE_SCOPE_MISMATCH')
-    # Never silently discard a supplied narrative with unverified dependencies.
-    if prepared.base_summary_id is not None:
-        raise AnalysisError('ANALYSIS_SOURCE_CHANGED')
     with authority._authority_boundary(actor, project_id):
         repository = archive._read_repository(actor, project_id, stage_id)
         chain, snapshots = archive._analysis_source(repository, prepared.source_key)
         target = chain[-1]
         if target.capture_id != prepared.target_capture_id or target.source_hash != prepared.source_hash:
             raise AnalysisError('ANALYSIS_SOURCE_CHANGED')
+        baseline = None
+        if prepared.base_summary_id is not None:
+            from project_management.services.summary_dependencies import require_current_dependencies
+            item, _ = archive._verified_summary_by_id(repository, prepared.base_summary_id)
+            if item.attempt.source_key != prepared.source_key:
+                raise AnalysisError('ANALYSIS_SOURCE_CHANGED')
+            if item.dependencies and model_identity is None:
+                raise SummaryUseError('INPUT_MODEL_USE_SCOPE_MISMATCH')
+            require_current_dependencies(archive, actor, project_id, stage_id, item.dependencies,
+                                         model_identity=model_identity)
+            baseline = item.summary
         rebuilt = build_analysis_input(
             project_id, repository.stage, prepared.source_key, chain, snapshots, contract.profile_ref,
-            expected_revision=prepared.expected_revision,
+            baseline, expected_revision=prepared.expected_revision,
         )
-        value = decode_json(rebuilt.input_content.encode())
-        for selection in selections:
-            manifest, evidence = _selected(
-                authority, actor, project_id, stage_id, prepared, selection, contract, model_identity,
-            )
-            value['supplemental'].append(manifest)
-            value['evidence'].extend(evidence)
-        payload = canonical_bytes(value)
-        if len(value['evidence']) > MAX_EVIDENCE or len(payload) > MAX_INPUT_BYTES:
-            raise AnalysisError('ANALYSIS_INPUT_LIMIT')
-        contract.validate_input(decode_json(payload))
-        return replace(rebuilt, input_content=payload.decode(), input_hash=content_hash(value))
+        return append_current_supplemental(
+            authority, actor, project_id, stage_id, rebuilt, selections,
+            contract=contract, model_identity=model_identity,
+        )
+
+
+def append_current_supplemental(authority, actor, project_id, stage_id, prepared, selections,
+                                *, contract, model_identity):
+    if not selections:
+        return prepared
+    if authority is None:
+        raise SummaryUseError('INPUT_MODEL_USE_REQUIRED')
+    if (len(selections) > 1 or contract.profile_ref != 'metrics.project_summary@4'
+            or any(not isinstance(row, SummaryUseSelection) for row in selections)
+            or not isinstance(model_identity, Mapping)
+            or not all(model_identity.get(key) for key in ('provider', 'model'))):
+        raise SummaryUseError('INPUT_MODEL_USE_SCOPE_MISMATCH')
+    manifests, evidence = [], []
+    for selection in selections:
+        manifest, items = _selected(authority, actor, project_id, stage_id, prepared,
+                                    selection, contract, model_identity)
+        manifests.append(manifest)
+        evidence.extend(items)
+    result = extend_input(prepared, manifests, evidence)
+    contract.validate_input(decode_json(result.input_content.encode()))
+    return result
+
+
+def extend_input(prepared, manifests, evidence):
+    value = decode_json(prepared.input_content.encode())
+    value['supplemental'] = manifests
+    value['evidence'].extend(evidence)
+    payload = canonical_bytes(value)
+    if len(value['evidence']) > MAX_EVIDENCE or len(payload) > MAX_INPUT_BYTES:
+        raise AnalysisError('ANALYSIS_INPUT_LIMIT')
+    return replace(prepared, input_content=payload.decode(), input_hash=content_hash(value))
 
 
 def _selected(authority, actor, project_id, stage_id, prepared, selection, contract, model):
@@ -80,15 +108,19 @@ def _selected(authority, actor, project_id, stage_id, prepared, selection, contr
         actor, project_id, stage_id, selection.capture_id,
         grant_id=grant.grant_id, expected_revision=use.grant_revision,
     )
+    return project_supplemental(grant, use, selection.capture_id, retained.source_key, retained.snapshot)
+
+
+def project_supplemental(grant, use, capture_id, source_key, snapshot):
     manifest = {
         'grant_id': grant.grant_id, 'grant_revision': grant.revision,
         'grant_revision_hash': grant.revision_hash,
         'use_id': use.use_id, 'use_revision': use.revision, 'use_revision_hash': use.revision_hash,
-        'capture_id': selection.capture_id, 'parent_stable_id': grant.parent_stable_id,
-        'source_key': retained.source_key, 'snapshot_sha256': content_hash(retained.snapshot),
+        'capture_id': capture_id, 'parent_stable_id': grant.parent_stable_id,
+        'source_key': source_key, 'snapshot_sha256': content_hash(snapshot),
         'model_provider': use.model_provider, 'model_name': use.model_name,
     }
-    return manifest, _evidence(grant.grant_id, selection.capture_id, retained.snapshot)
+    return manifest, _evidence(grant.grant_id, capture_id, snapshot)
 
 
 def _evidence(grant_id, capture_id, snapshot):

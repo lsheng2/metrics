@@ -147,8 +147,11 @@ authoring v1；summary v4仅支持显式精确加载，不能据此宣称宿主�
 空选择v4输入包含`supplemental: []`，v3原始序列化不变。同一capture上的
 v3→显式v4可以推进真实语义revision；旧人工采纳narrative不改标为v4，
 新输入重建primary evidence并保留CAS，旧接受记录先按原合同验证再重放。
-selected supplemental尚未接入公开summary流程；当前权限、继承依赖与全部
-持久化用途门禁仍是启用前提，详见[补充输入边界](supplemental-input-grants.md)。
+显式v4服务可注入`supplemental_inputs`并传入零或一个`supplemental_uses`。
+当前权限覆盖原始输入与继承基线，而非仅看输出引用；claim/accept在Project→archive
+权限边界内检查，模型调用不持有DB事务。只读审核不等于持久化或secondary-AI授权；
+报告公共写入口及原始引用材料准入会拒绝补充依赖。默认v3、CLI与宿主升级仍未启用，
+详见[补充输入边界](supplemental-input-grants.md)。
 升级须保留已准入版本，不能原地覆盖。未知版本或hash
 不匹配明确拒绝；新summary intent与历史读取使用同一支持目录，不依赖进程缓存。
 完整业务背景、从旧独立实现转向Dashboard/基座的原因和API需求映射，

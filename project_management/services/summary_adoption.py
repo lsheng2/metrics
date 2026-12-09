@@ -4,6 +4,7 @@ import uuid
 from project_management.app.domain.capture_values import canonical_bytes, content_hash
 from project_management.app.domain.captures import ArchiveError
 from project_management.app.domain.summary_contracts import AnalysisError
+from project_management.app.domain.contracts import ProjectError
 
 
 class SummaryAdoptions:
@@ -40,7 +41,7 @@ class SummaryAdoptions:
         self._validate_adoption(repository, item, path)
         return True
 
-    def _trusted_analysis_baseline(self, repository, source_key, material, *, contract=None):
+    def _trusted_analysis_baseline(self, repository, source_key, material, *, contract=None, model_identity=None):
         items = {self._adoption_path(item): item for item in material}
         adopted = []
         for path in repository.list_files(f'analysis_adoptions/{content_hash(source_key)}'):
@@ -50,6 +51,12 @@ class SummaryAdoptions:
             self._validate_adoption(repository, item, path)
             if contract is not None and item.summary.profile_definition_hash != contract.definition_hash:
                 continue
+            try:
+                self._require_summary_current(repository, item.dependencies, model_identity=model_identity)
+            except ProjectError as error:
+                if not error.code.startswith(('INPUT_MODEL_USE_', 'INPUT_GRANT_')) and error.code != 'SOURCE_CHANGED':
+                    raise
+                continue
             adopted.append(item.summary)
         return max(adopted, key=lambda summary: summary.revision) if adopted else None
 
@@ -58,6 +65,7 @@ class SummaryAdoptions:
         with self._analysis_repository(actor, project_id, stage_id, observation=True) as repository:
             with repository.open_read_view() as view:
                 item, _ = self._verified_summary_by_id(view, summary_id)
+                self._require_summary_current(view, item.dependencies)
                 summary = item.summary
                 if (type(expected_revision) is not int or expected_revision != summary.revision
                         or expected_content_sha256 != content_hash(summary.candidate)):

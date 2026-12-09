@@ -7,8 +7,8 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: external G review accepted after source verification; G.I1 retained, defaultv3 unchanged.
-Next: finish G.I2 composition and joint consumer fences; retain defaultv3 until all activation gates pass.
+Now: G.I2 explicit-v4 internal workflow and joint guards qualified; defaultv3 unchanged.
+Next: integrate G.I2, then guarded host/operator G.I3 and final activation qualification.
 Blockers: three pre-activation contract gaps; parent protection/AIB/external/human gates remain open.
 Active34 adds only approved G1-G8; original26/oracle assertions unchanged. SUMMARY final binding remains open.
 D/E completed receipts and all parent requirements retained; baseline62/allow edges unchanged.
@@ -56,6 +56,26 @@ Authority: continuing approval2026-12-08T22:59:37.698+08:00 remains limited to t
   Parent verified11-file mapping hash26cd8832d36e53011b4cbf3e5cc2e64aab93b3326dc4f495636bb2d7709a310f.
   Original failures i01/04/06 are RED; i02 helper setup and i07 canonical-wire correction retained.
   Continue same G.I2 bounded task through mandatory consumers; no new approval or broad rerun.
+  G.I2 selected-input continuation implements original+inherited dependency closure, authority-through-claim,
+  revoked original-key internal observation, clean same-capture successors and report/secondary-AI refusal.
+  `D:\AIGC\g2-1209` j15/17/20..31/34..38 union57 PASS in normal-empty Jobs; parent verified raw outputs.
+  No product edits after j23. j15's eight persistent-entry checks reuse unchanged guard/closure branches;
+  later selection shape check accepts its existing valid tuple; no cancel/adopted-baseline branch in j15.
+  j24 covers revoked cancellation, j34..36 refresh final ordering, j37/38 inherited and clean successor.
+  Mapping26-file hash=a68af75a33fe7b8f9ae503922683aa13155123431fdd162bbf59b5fa880555e4.
+  Frozen qualifications still pending: finite k-wave executes missing G1/G4/G5/G6 and amendment nodes,
+  plus two focused uncovered owner branches; do not claim57 is final immutable full-G proof.
+  Frozen same-capture tests' own isolated monkeypatch is allowed migration setup, not product activation.
+  Cost rule: one runxfail execution per missing expensive node; remove only proven green markers,
+  no immediate duplicate expensive run solely for decorator deletion. Final activation evidence is separate.
+  k01..21 missing frozen/owner nodes all actual PASS; k22 strict collection26 only, k23 cheap16PASS.
+  k03..21 use --runxfail, not asserted as decorator-free strict execution. All23Jobs normal-empty,
+  no failure/emergency; Job sum1591.675s. Existing j25..28 reused by unchanged dependencies.
+  `D:\AIGC\g2-1209\k-before.json` and k-qualified.json identical1630 inputs; k-after.json binds final
+  marker-only changes and27 owned paths; parent rechecked all1630 current hashes.
+  Final owned aggregate982c7cddedfbc88fb0d6b5d9165dc76fb118c65c4feee1b413e5f0a1e94c7348.
+  No product edits in k-wave. All PM amendments have actual proof; final default4 migration,
+  G8 commands, guarded dual entrances/adoption/queued recovery and installed qualifier remain G.I3.
 - G.I1 origin58d4ccb verified; receipt retired in635fc5f. Product review diff0203f45..58d4ccb.
 - Resume2026-12-09T18:00+08:00: owner requests continued implementation; if external review is needed,
   stop at its concrete boundary and supply a prompt. Do not delegate the entire task away.
@@ -70,7 +90,7 @@ Authority: continuing approval2026-12-08T22:59:37.698+08:00 remains limited to t
   mandatory separate installed-runtime qualifier and three implementation increments are accepted.
   This is delegated technical execution, not a new human acceptance or live/data activation.
 - [x] G.I1 - Explicit use-consent DTO/repository/CAS/audit and pure immutable v4 profile/validator.
-- [ ] G.I2 - Retained input, same-capture history and dispatch/acceptance fences; mandatory read/persistence gates before activation.
+- [x] G.I2 - Explicit-v4 internal input/same-capture/fences and mandatory consumers; final default activation remains G.I3.
 - [ ] G.I3 - Operator/default activation only after G.I2 gates; same-store recipient/recovery qualifier and final consumer closure.
 - G preparation/host/profile decisions, original15 artifact hashes and separate-lane authoring proof:
   `0203f45:openspec/changes/add-provider-neutral-project-reporting/tasks.md`.
@@ -93,33 +113,10 @@ Authority: continuing approval2026-12-08T22:59:37.698+08:00 remains limited to t
   Precommit26-path allowlist p1-wave-precommit.json excludes user's feedback; no broad repeat or real migration.
 - [x] F.I1 at bac1a26: historical-only workflow; exact strict4/owner22, source scope,
   registrations and original timeout meanings remain in that commit's tasks.md.
-- Delegated fixture correction2026-12-09: fixed donor WorkspaceContract.IDENTITY_FIELDS
-  excludes schema_version; approved NativeSource mistakenly hashed it. Coordinator changes
-  only test identity construction, not33 assertions. Remove synthetic-only production fallback;
-  real native identity positive and schema-tagged wrong-hash negative must pass. No new format.
-  Acceptance-owner amendment raw SHA256=e7601254f06274db3f3b2abe76afe0deea8fe007f24ce72184a56a236f82b2a8;
-  Git-LF after=8aa48ea3bbf325cbed2ce7fb75022848d4560cd93483cbbabf41431fedc93ecf;
-  Git-LF before=5112d91724407223d44aadf937a048afb6e208927a5cbc810763c05884c20b07.
-  Only rule_identity construction and its hash argument changed; no oracle assertions or other support edits.
-- F.I2 continuing authority2026-12-09T00:11:09+08:00: sole Dashboard writer, approved20
-  frozen nodes plus mandatory source semantics; no extra checkpoint/Validation Engineer gate.
-  One expensive node per Job300s/cleanup5s packet until measured. No stage/commit/push;
-  F2 handback stop superseded by01:57:57 directive: continue final approved I3, then ONE review.
-- [x] F.I2 implementation2026-12-09: verified same-run Jira snapshot references/envelopes/segments,
-  original physical closure + target-only logical reconstruction; all shared/unattributed raw files
-  require every item owner visible. Complete source HEAD, not old selection, governs barriers.
-  Actual-owner51 proves hidden report/body/model-input and mixed item.files refusal;52 proves
-  mid-copy physical root replacement cannot publish. Current content/provider calls unchanged.
-- F2 semantic disposition: plain and segmented detail/comment bindings, payload/logical hashes,
-  counts, origin/instance/principal, sequence/marker and same-result report refs verified.
-  Native rule identity excludes schema_version; synthetic schema-tagged acceptance is withdrawn
-  by the fixture correction above. Comment key/accountId/name matches donor.
-  Explicit unsupported refusal: headers, delta/comparison, supersession, partial/pending/denial,
-  reentry, comment removal/visibility/access loss, response-payload/search/history/attachment
-  projections, segmented/multi-ticket/multi-capture model inputs, additional policy references,
-  linked reports/cycles/wrong-run/capture/cross-result links and non-baseline summaries.
-  Minimal policy shape only; no full donor parity, principal mapping, provider call or donor runtime.
-  Workspace DTO accepts only dynamic JQL/empty filters; unknown refs/types and unconsumed result material refuse.
+- Completed F identity fixture amendment, source-closure/visibility implementation and explicit
+  supported/refused format disposition remain at f7948db and current project-history-import.md.
+  Native identity excludes schema_version; no test-only compatibility or full donor-parity claim.
+  All imported summaries remain historical_only; selected old commits cannot override source HEAD visibility.
 - Evidence root R=`D:\AIGC\history-import-implementation-20261209`; packets retain
   command.json/stdout/stderr/JUnit/Job. Qualification requires root0/normal/complete-empty, no emergency.
   Exact runner: `D:\AIGC\d12-1202\venv-r2\Scripts\python.exe -I -B scripts/validation/run_owned_report_tests.py`

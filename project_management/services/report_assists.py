@@ -44,6 +44,7 @@ class ReportAssistService:
         with self.archive._report_repository(actor, project_id, stage_id, write=True) as repo:
             store = ReportAssistStore(repo)
             current = self.drafts._store(repo).read_draft(draft_id)
+            self.archive._require_report_material_purpose(repo, (current.snapshot, current.authoring_context))
             original = store.read(assist_id, 'intent')
             if original is not None:
                 read_assist_attempt(original, self.contract)

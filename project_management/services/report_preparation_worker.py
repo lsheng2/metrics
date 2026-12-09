@@ -45,6 +45,7 @@ def require_preparation_runtime(service, request):
 
 
 def prepare_worker_context(service, actor, project_id, stage_id, operation, request):
+    service.archive._check_report_summary_purpose(actor, project_id, stage_id)
     target = getattr(request, 'target', None)
     if target is None or target.source_mode != 'refresh':
         raise ReportError('REPORT_INVALID')

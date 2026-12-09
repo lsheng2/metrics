@@ -17,7 +17,6 @@ from project_management.tests.supplemental_ai_proposal_support import (
 pytestmark = pytest.mark.django_db(transaction=True)
 
 
-@pytest.mark.xfail(reason='INPUT-G-1 explicit summary-use authority absent', strict=False)
 def test_collection_grant_alone_denies_model_input_and_explicit_use_is_revocable(source):
     contract = execution_contract()
     from project_management.app.api.supplemental_inputs import SummaryUseSelection
@@ -47,7 +46,6 @@ def test_collection_grant_alone_denies_model_input_and_explicit_use_is_revocable
     ).snapshot == example.dependency.snapshot
 
 
-@pytest.mark.xfail(reason='INPUT-G-2 authorized supplemental summary producer absent', strict=False)
 def test_authorized_retained_text_reaches_request_and_real_acceptance_not_membership(source):
     contract = execution_contract()
     example = capture_example(source)
@@ -77,7 +75,6 @@ def test_authorized_retained_text_reaches_request_and_real_acceptance_not_member
 
 
 @pytest.mark.parametrize('fence', ['before-dispatch', 'during-result', 'source-revoked'])
-@pytest.mark.xfail(reason='INPUT-G-4 dispatch and acceptance authority fence absent', strict=False)
 def test_revocation_fences_dispatch_and_acceptance_without_claiming_recall(source, fence):
     contract = execution_contract()
     example = capture_example(source)
@@ -102,7 +99,6 @@ def test_revocation_fences_dispatch_and_acceptance_without_claiming_recall(sourc
     assert len(starts) == (1 if fence == 'during-result' else 0)
 
 
-@pytest.mark.xfail(reason='INPUT-G-4 revoked unknown dispatch cannot be resubmitted', strict=False)
 def test_unknown_after_dispatch_stays_original_key_observation_not_cancellation_proof(source):
     contract = execution_contract()
     example = capture_example(source)
@@ -122,7 +118,6 @@ def test_unknown_after_dispatch_stays_original_key_observation_not_cancellation_
 
 
 @pytest.mark.parametrize('consumer', ['prepare', 'review', 'report', 'trust', 'attempt'])
-@pytest.mark.xfail(reason='INPUT-G-5 current consumers lack supplemental revocation checks', strict=False)
 def test_previously_accepted_supplement_cannot_be_reused_or_read_after_revocation(source, consumer):
     contract = execution_contract()
     example = capture_example(source)
@@ -166,7 +161,6 @@ def test_previously_accepted_supplement_cannot_be_reused_or_read_after_revocatio
 
 
 @pytest.mark.parametrize('fault', ['foreign-owner', 'stale-capture', 'forged-text'])
-@pytest.mark.xfail(reason='INPUT-G-6 retained source resolution at consumers absent', strict=False)
 def test_foreign_stale_and_rehashed_but_unretained_evidence_are_not_authority(source, monkeypatch, fault):
     contract = execution_contract()
     example = capture_example(source)

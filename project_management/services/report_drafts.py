@@ -97,6 +97,7 @@ class ReportDraftService(ReportLinkedRevisionDraftMixin, ReportPeriodViewDraftMi
                     'revision_hash': revision_hash,
                 }
                 command = self._command_payload('create', command_id, request_hash, draft_id, None, None, revision_payload, revision_hash)
+                self.archive._require_report_material_purpose(repository, snapshot)
                 store.write_create(
                     draft_id, command_id, request_hash=request_hash, intent=intent,
                     snapshot_bytes=snapshot_bytes, revision_payload=revision_payload,

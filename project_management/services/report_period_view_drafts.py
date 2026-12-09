@@ -91,6 +91,7 @@ class ReportPeriodViewDraftMixin:
                 return replay
             if store.intent_exists(draft_id):
                 return self._repair_authored_create(store, draft_id, command_id, request_hash)
+            self.archive._require_report_material_purpose(repository, (period.source_snapshot, period.weekly_context))
             store.write_create(
                 draft_id, command_id, request_hash=request_hash, intent=intent,
                 snapshot_bytes=snapshot_bytes, revision_payload=revision_payload,
