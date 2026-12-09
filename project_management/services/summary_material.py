@@ -69,8 +69,10 @@ def verified_accepted_material(archive, repository, source_key, contract, chain,
                     or canonical_bytes(candidate) != canonical_bytes(accepted.candidate)):
                 raise AnalysisError('ANALYSIS_RESULT_INVALID')
             index = positions[accepted.target_capture_id]
-            if index <= previous_index:
+            if index < previous_index:
                 raise AnalysisError('ANALYSIS_SOURCE_CHANGED')
+            if any(item.summary.input_hash == accepted.input_hash for item in verified):
+                raise AnalysisError('ANALYSIS_RESULT_INVALID')
             prepared = build_analysis_input(
                 repository.project.id, repository.stage, source_key, chain[:index + 1], snapshots[:index + 1],
                 historical_contract.profile_ref, baseline, expected_revision=expected_revision,

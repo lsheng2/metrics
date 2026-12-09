@@ -119,8 +119,24 @@ profile remains v3**. Pure v4 validation checks supplemental reference membershi
 source identity, hashes and all citation arrays. These checks do not prove current
 permission by themselves.
 
+Explicit v4 primary-only initial and cumulative builders now emit the required
+`supplemental: []`; exact v3 serialization is unchanged. An explicitly injected
+v4 contract can accept a new semantic revision on the same capture after v3.
+An adopted v3 narrative is omitted rather than relabeled as v4; primary evidence
+is rebuilt while revision CAS and historical adoption remain intact. Historical
+accepted replay selects its persisted contract before validating the result.
+
+The dormant `services.summary_supplemental` reconstruction seam builds a bounded
+selection from actual current E/use owners and retained snapshots. It compares
+target identity, revision hashes, model selection, snapshot digest and evidence
+bytes against those owners, not caller-rehashed metadata. It performs no provider
+or model IO and writes no attempt. It currently refuses baseline-bearing inputs;
+inherited dependency closure is not implemented by this seam.
+
 Model dispatch, acceptance/read/reuse fences, command transport and the same-store
-profile upgrade are not yet wired or qualified. Creating consent therefore does not
+profile upgrade for selected supplemental input are not yet wired or qualified.
+The public analysis service does not yet accept `supplemental_uses` or injected
+supplemental authority. Creating consent therefore does not
 make supplemental text available to AI in this staged increment. Neither runtime
 promotion nor real database migration is performed. Summary-only consent does not
 authorize persistent editorial copies, export or secondary AI.

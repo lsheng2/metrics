@@ -50,6 +50,8 @@ def build_analysis_input(project_id, stage, source_key, chain, snapshots, profil
         'evidence': [row for reference, source in segment
                      for row in _evidence(reference, source, target.capture_id)],
     }
+    if profile_revision == 'metrics.project_summary@4':
+        value['supplemental'] = []
     payload = canonical_bytes(value)
     if len(payload) > MAX_INPUT_BYTES:
         raise AnalysisError('ANALYSIS_INPUT_LIMIT')

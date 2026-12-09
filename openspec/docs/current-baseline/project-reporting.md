@@ -142,8 +142,14 @@ attempt和`expected_revision`。服务先验证owner、revision、任务归属�
 revision是隐藏的并发控制字段，而非让用户编辑的业务输入；每个条目表单不重复生成字段ID。
 Profile定义与校验器由共享的`project_management.profiles`能力管理，公开入口为
 `app/api/ai_profiles.py`。历史读取按持久化的ID、version、definition hash和
-output-schema hash选择不可变定义，不能用当前版本替代。当前打包支持summary v3、
-authoring v1；升级须新增定义文件并保留已准入版本，不能原地覆盖。未知版本或hash
+output-schema hash选择不可变定义，不能用当前版本替代。默认注册仍为summary v3、
+authoring v1；summary v4仅支持显式精确加载，不能据此宣称宿主已升级。
+空选择v4输入包含`supplemental: []`，v3原始序列化不变。同一capture上的
+v3→显式v4可以推进真实语义revision；旧人工采纳narrative不改标为v4，
+新输入重建primary evidence并保留CAS，旧接受记录先按原合同验证再重放。
+selected supplemental尚未接入公开summary流程；当前权限、继承依赖与全部
+持久化用途门禁仍是启用前提，详见[补充输入边界](supplemental-input-grants.md)。
+升级须保留已准入版本，不能原地覆盖。未知版本或hash
 不匹配明确拒绝；新summary intent与历史读取使用同一支持目录，不依赖进程缓存。
 完整业务背景、从旧独立实现转向Dashboard/基座的原因和API需求映射，
 见[基座handoff第0节](../../changes/add-provider-neutral-project-reporting/ai-base-review-handoff.md)。

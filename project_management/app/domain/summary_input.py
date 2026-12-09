@@ -47,6 +47,8 @@ def build_initial_input(project_id, stage, source_key, reference, snapshot, prof
                   'added_ids': sorted(snapshot.comments_by_id), 'updated_ids': [], 'deleted_ids': []},
         'evidence': evidence,
     }
+    if profile_revision == 'metrics.project_summary@4':
+        value['supplemental'] = []
     payload = canonical_bytes(value)
     if len(payload) > MAX_INPUT_BYTES:
         raise AnalysisError('ANALYSIS_INPUT_LIMIT')

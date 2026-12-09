@@ -54,7 +54,7 @@ class SummaryJournal(SummaryAdoptions, SummaryJournalReads):
                         return AnalysisPreparation('no_work', accepted=accepted)
             if not source_complete:
                 raise AnalysisError('ANALYSIS_SOURCE_INCOMPLETE')
-            baseline = self._trusted_analysis_baseline(repository, source_key, material)
+            baseline = self._trusted_analysis_baseline(repository, source_key, material, contract=contract)
             prepared = build_analysis_input(project_id, repository.stage, source_key, chain, snapshots,
                                             contract.profile_ref, baseline,
                                             expected_revision=accepted.revision if accepted else 0)
@@ -163,9 +163,15 @@ class SummaryJournal(SummaryAdoptions, SummaryJournalReads):
             attempt = self._analysis_attempt(repository, attempt_id)
             if not attempt.dispatched:
                 raise AnalysisError('ANALYSIS_INVALID')
-            candidate = contract.validate_result(attempt.prepared, attempt.request, snapshot, result)
             for accepted, record in self._analysis_accepted_history(repository, attempt.source_key):
                 if record['attempt_id'] == attempt_id:
+                    request = attempt.request
+                    historical_contract = load_task_contract(
+                        request.profile_id, version=request.profile_version,
+                        definition_sha256=request.profile_definition_sha256,
+                        output_schema_sha256=request.output_schema_sha256,
+                    )
+                    candidate = historical_contract.validate_result(attempt.prepared, request, snapshot, result)
                     if (canonical_bytes(accepted.run_result) != canonical_bytes(result)
                             or canonical_bytes(accepted.candidate) != canonical_bytes(candidate)):
                         raise AnalysisError('ANALYSIS_RESULT_INVALID')
@@ -174,6 +180,7 @@ class SummaryJournal(SummaryAdoptions, SummaryJournalReads):
                         self, repository, attempt.source_key, contract, chain, through_revision=accepted.revision,
                     )
                     return material[-1].summary
+            candidate = contract.validate_result(attempt.prepared, attempt.request, snapshot, result)
             if attempt.cancel_requested:
                 raise AnalysisError('ANALYSIS_CANCELED')
             self._cancel_if_requested(cancel_requested)
@@ -190,7 +197,7 @@ class SummaryJournal(SummaryAdoptions, SummaryJournalReads):
             existing = material[-1].summary if material else None
             if attempt.prepared.expected_revision != (existing.revision if existing else 0):
                 raise AnalysisError('ANALYSIS_ACCEPTANCE_CONFLICT')
-            baseline = self._trusted_analysis_baseline(repository, attempt.source_key, material)
+            baseline = self._trusted_analysis_baseline(repository, attempt.source_key, material, contract=contract)
             rebuilt = build_analysis_input(project_id, repository.stage, attempt.source_key, chain, sources,
                                            contract.profile_ref, baseline,
                                            expected_revision=existing.revision if existing else 0)

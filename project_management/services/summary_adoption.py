@@ -40,7 +40,7 @@ class SummaryAdoptions:
         self._validate_adoption(repository, item, path)
         return True
 
-    def _trusted_analysis_baseline(self, repository, source_key, material):
+    def _trusted_analysis_baseline(self, repository, source_key, material, *, contract=None):
         items = {self._adoption_path(item): item for item in material}
         adopted = []
         for path in repository.list_files(f'analysis_adoptions/{content_hash(source_key)}'):
@@ -48,6 +48,8 @@ class SummaryAdoptions:
                 raise AnalysisError('ANALYSIS_INVALID')
             item = items[path]
             self._validate_adoption(repository, item, path)
+            if contract is not None and item.summary.profile_definition_hash != contract.definition_hash:
+                continue
             adopted.append(item.summary)
         return max(adopted, key=lambda summary: summary.revision) if adopted else None
 

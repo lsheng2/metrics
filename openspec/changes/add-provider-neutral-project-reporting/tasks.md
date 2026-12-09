@@ -8,7 +8,7 @@ Prior records: [original history](execution-history.md) and the
 ## Now / Next / Blockers
 
 Now: external G review accepted after source verification; G.I1 retained, defaultv3 unchanged.
-Next: G.I2 retained/same-capture/consumer gates; connect the staged receiver guard before any G activation.
+Next: finish G.I2 composition and joint consumer fences; retain defaultv3 until all activation gates pass.
 Blockers: three pre-activation contract gaps; parent protection/AIB/external/human gates remain open.
 Active34 adds only approved G1-G8; original26/oracle assertions unchanged. SUMMARY final binding remains open.
 D/E completed receipts and all parent requirements retained; baseline62/allow edges unchanged.
@@ -48,6 +48,14 @@ Authority: continuing approval2026-12-08T22:59:37.698+08:00 remains limited to t
   in `D:\AIGC\g-review-amend-1209`; final Job3.850s normal/complete-empty, no emergency.
   Only five xfail decorators removed from frozen host amendment. Missing production entrance wiring,
   actual queued recovery and explicit old-store adoption remain mandatory, not waived by primitive tests.
+  G.I2 first bounded wave: explicit v4 empty-input builders and same-capture v3->v4 accept/read/replay
+  qualified; old adoption stays intact without relabelling narrative. Retained E/use resolver is unconnected
+  and denies baseline-bearing input until inherited closure exists; no selected-input acceptance exposed.
+  `D:\AIGC\g2-1209`: i18(3),i09(1),i13(38),i10/11/12/14/15(1 each), union45 unique PASS,
+  all root0/normal/complete-empty; i16 amendment8 remains XFAIL. No G.I2 closure claim.
+  Parent verified11-file mapping hash26cd8832d36e53011b4cbf3e5cc2e64aab93b3326dc4f495636bb2d7709a310f.
+  Original failures i01/04/06 are RED; i02 helper setup and i07 canonical-wire correction retained.
+  Continue same G.I2 bounded task through mandatory consumers; no new approval or broad rerun.
 - G.I1 origin58d4ccb verified; receipt retired in635fc5f. Product review diff0203f45..58d4ccb.
 - Resume2026-12-09T18:00+08:00: owner requests continued implementation; if external review is needed,
   stop at its concrete boundary and supply a prompt. Do not delegate the entire task away.
