@@ -7,19 +7,21 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: G.I1 owner boundary technically qualified; defaultv3 unchanged, no supplemental model dispatch.
+Now: G.I1 integrated at58d4ccb; defaultv3 unchanged, no supplemental model dispatch.
 Next: external focused review of G consent/recipient/revocation consumers, then G.I2 dispatch wiring.
 Blockers: G review pending; parent body/profile, protection, AIB consumers and external/human gates remain open.
 Active34 adds only approved G1-G8; original26/oracle assertions unchanged. SUMMARY final binding remains open.
 D/E completed receipts and all parent requirements retained; baseline62/allow edges unchanged.
 Assumptions: admitted dev12/de8c007, synthetic nonhost, original Job300s/cleanup5s; no real providers/models/data migration.
 Files: new G contract/spec/fixtures/proposal tests and original tasks; qualified F product remains unchanged.
-All F receipts retired; one exact G.I1 registration receipt expires2026-12-16, retire after integration.
+All F/G.I1 registration receipts retired after verified origin integration; baseline62/allow edges unchanged.
 Untracked user feedback excluded from integration; AIB unchanged. Human acceptance is not inferred.
 Authority: continuing approval2026-12-08T22:59:37.698+08:00 remains limited to the existing plan.
 
 ## Current Owner Decisions
 
+- G.I1 integrated origin58d4ccb11532ba7411ebbd0c7c680b6b94f16eec; exact registration receipt retired
+  only after ls-remote identity verification. Product review diff is0203f45..58d4ccb.
 - Resume2026-12-09T18:00+08:00: owner requests continued implementation; if external review is needed,
   stop at its concrete boundary and supply a prompt. Do not delegate the entire task away.
   Previous implementer failed with402 quota after partial edits, not a completed or untouched increment.
