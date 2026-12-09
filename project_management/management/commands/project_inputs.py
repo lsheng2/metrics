@@ -6,7 +6,7 @@ from django.core.management.base import BaseCommand, CommandError, CommandParser
 from project_management.app.api import ProjectActor, ProjectError
 from project_management.app.api.capture_archive import ArchiveError
 from project_management.app.api.supplemental_inputs import (
-    LinkedItemGrantRequest, SummaryUseGrantRequest, build_supplemental_input_service,
+    AttachmentGrantRequest, LinkedItemGrantRequest, SummaryUseGrantRequest, build_supplemental_input_service,
 )
 
 
@@ -30,11 +30,12 @@ class _Parser(CommandParser):
 
 
 class Command(BaseCommand):
-    help = 'Grant an observed linked stable item, or revoke its durable authority.'
+    help = 'Manage observed linked-item and primary attachment metadata authority.'
 
-    def __init__(self, *args, supplemental_service=None, **kwargs):
+    def __init__(self, *args, supplemental_service=None, capture_service=None, **kwargs):
         super().__init__(*args, **kwargs)
         self.supplemental_service = supplemental_service
+        self.capture_service = capture_service
 
     def create_parser(self, *args, **kwargs):
         parser = super().create_parser(*args, **kwargs)
@@ -44,13 +45,19 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         commands = parser.add_subparsers(dest='operation', required=True, parser_class=_Parser)
-        for name in ('grant-linked-item', 'revoke', 'grant-summary-use', 'revoke-summary-use'):
+        for name in ('grant-linked-item', 'revoke', 'grant-summary-use', 'revoke-summary-use',
+                     'list-attachments', 'grant-attachment', 'revoke-attachment'):
             command = commands.add_parser(name)
-            for flag in ('project-id', 'request-id'):
-                command.add_argument('--' + flag, required=True)
+            command.add_argument('--project-id', required=True)
+            if name == 'list-attachments':
+                for flag in ('stage-id', 'evidence-capture-id', 'parent-id'):
+                    command.add_argument('--' + flag, required=True)
+                continue
+            command.add_argument('--request-id', required=True)
             command.add_argument('--expected-project-revision', required=True, type=int)
-            if name == 'grant-linked-item':
-                for flag in ('stage-id', 'evidence-capture-id', 'parent-id', 'target-id'):
+            if name in ('grant-linked-item', 'grant-attachment'):
+                target = 'target-id' if name == 'grant-linked-item' else 'attachment-id'
+                for flag in ('stage-id', 'evidence-capture-id', 'parent-id', target):
                     command.add_argument('--' + flag, required=True)
             elif name == 'grant-summary-use':
                 for flag in ('stage-id', 'grant-id', 'profile-revision', 'profile-definition-sha256',
@@ -67,8 +74,24 @@ class Command(BaseCommand):
             if service is None:
                 service = build_supplemental_input_service()
             actor = ProjectActor('local_operator')
-            shared = dict(expected_project_revision=options['expected_project_revision'])
-            if options['operation'] == 'grant-linked-item':
+            shared = dict(expected_project_revision=options.get('expected_project_revision'))
+            if options['operation'] == 'list-attachments':
+                result = service.list_attachments(
+                    actor, options['project_id'], options['stage_id'],
+                    evidence_capture_id=options['evidence_capture_id'], parent_stable_id=options['parent_id'],
+                )
+            elif options['operation'] == 'grant-attachment':
+                result = service.grant_attachment(
+                    actor, options['project_id'], options['stage_id'],
+                    AttachmentGrantRequest(options['request_id'], options['evidence_capture_id'],
+                                           options['parent_id'], options['attachment_id']), **shared,
+                )
+            elif options['operation'] == 'revoke-attachment':
+                result = service.revoke_attachment(
+                    actor, options['project_id'], options['grant_id'], request_id=options['request_id'],
+                    expected_revision=options['expected_revision'], **shared,
+                )
+            elif options['operation'] == 'grant-linked-item':
                 result = service.grant_linked_item(
                     actor, options['project_id'], options['stage_id'],
                     LinkedItemGrantRequest(
@@ -100,6 +123,11 @@ class Command(BaseCommand):
             raise _error(error.code, error.message) from None
         except (OSError, ValueError, TypeError, OverflowError):
             _syntax_error(None)
-        self.stdout.write(json.dumps({
-            'schema_version': 1, 'result': asdict(result), 'error': None,
-        }))
+        if options['operation'] == 'list-attachments':
+            wire = [{key: value for key, value in asdict(row).items() if key != 'content_uri'}
+                    for row in result]
+        else:
+            wire = asdict(result)
+            if options['operation'] in ('grant-attachment', 'revoke-attachment'):
+                wire.pop('metadata')
+        self.stdout.write(json.dumps({'schema_version': 1, 'result': wire, 'error': None}))

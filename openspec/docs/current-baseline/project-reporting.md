@@ -37,6 +37,12 @@ Sample/RCA AppPackage与旧SoC/Query profile属于不同执行链，不能互相
 `BODY_NOT_REQUESTED` 状态及数量一致时，才允许继续分析。不可用、权限丢失、数量不符
 或必需部分不完整仍拒绝。应用在报告消息中固定披露该范围，不依赖模型自行声明，
 也不把未读正文伪装为已读。旧 v1/v2 请求、接受记录和回执不修改，不提供混合版本历史复用。
+本机 `project_inputs list-attachments` / `grant-attachment` / `revoke-attachment`
+可列出最新完整主工单采集中的附件元数据，并按精确 attachment ID 管理本地授权。
+该授权独立于关联工单及模型 consent；不下载正文，不新增人口成员。
+当前合法附件 capture selection 也会在 IO 前以 `CAPABILITY_UNAVAILABLE` 拒绝；
+binary capture/read-file 尚未启用。参数、CAS/replay 与当前来源边界见
+[补充输入授权](supplemental-input-grants.md#primary-attachment-metadata-authority)。
 四类输出引用数组只接受证据 ID 格式；模型不得以说明文字或方括号引用代替 ID。
 schema 的格式检查不代替应用对真实引用成员、原文、负责人和来源绑定的校验。
 

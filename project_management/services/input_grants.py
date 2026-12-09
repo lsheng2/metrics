@@ -17,12 +17,21 @@ from project_management.app.domain.input_grants import (
 )
 from project_management.models import Project
 from project_management.out.input_grants import OrmInputGrantRepository
+from project_management.out.attachment_grants import OrmAttachmentGrantRepository
+from project_management.services.capture_attachment_grants import (
+    list_attachments, grant_attachment, revoke_attachment, attachment_history, require_current_attachment,
+)
 from project_management.services.input_summary_use import (
     grant_summary_use, revoke_summary_use, require_current_summary_use,
 )
 
 
 class SupplementalInputService:
+    list_attachments = list_attachments
+    grant_attachment = grant_attachment
+    revoke_attachment = revoke_attachment
+    attachment_history = attachment_history
+    require_current_attachment = require_current_attachment
     grant_summary_use = grant_summary_use
     revoke_summary_use = revoke_summary_use
     require_current_summary_use = require_current_summary_use
@@ -30,6 +39,7 @@ class SupplementalInputService:
     def __init__(self, project_api, archive):
         self.project_api, self.archive = project_api, archive
         self.repository = OrmInputGrantRepository()
+        self.attachment_repository = OrmAttachmentGrantRepository()
         archive._summary_authority = self
 
     def _stage(self, actor, project_id, stage_id):

@@ -5,6 +5,7 @@ from project_management.app.domain.capture_values import content_hash
 from project_management.app.domain.captures import ArchiveError, CaptureIntent, MembershipInput, PartCoverage
 from project_management.app.domain.contracts import ProjectError
 from project_management.services.dependency_capture import DependencyCapture
+from project_management.services.capture_attachment_selection import admit_attachment_selection
 from project_management.services.input_grants import SupplementalInputService
 from provider_sync.app.api.access import ArchivePageSink, ProviderAccessService
 from provider_sync.app.api.access_contracts import AccessError, validate_context
@@ -30,11 +31,15 @@ class ProjectCaptureService:
         )
         return cls(project_api, access, archive, supplemental_inputs=authority)
 
-    def capture(self, context, *, cancel_requested=None, dependency_reads=()):
+    def capture(self, context, *, cancel_requested=None, dependency_reads=(), attachment_reads=()):
         validate_context(context)
         self.project_api.get_project(context.actor, context.project_id)
         if context.deadline_at <= self.clock():
             raise AccessError('CAPTURE_DEADLINE_EXPIRED')
+        if attachment_reads:
+            admit_attachment_selection(self.supplemental_inputs, context, attachment_reads, dependency_reads)
+            # No provider lease or admission until binary/current-read/replay fences ship together.
+            raise AccessError('CAPABILITY_UNAVAILABLE')
         dependencies = (DependencyCapture(self.supplemental_inputs, context, dependency_reads)
                         if dependency_reads else None)
         with self.provider_access.open_capture(context, online=True, cancel_requested=cancel_requested) as lease:

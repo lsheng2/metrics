@@ -73,7 +73,6 @@ def test_owned_local_workflow_exact_bytes_replay_and_revoke(source_factory):
     assert len(binary_requests(s)) == 1
 
 
-@pytest.mark.xfail(reason='ATTACH-H2 missing exact attachment admission', strict=False)
 @pytest.mark.parametrize('fault', ['foreign-owner', 'missing-id', 'url-id', 'other-parent', 'hsd'])
 def test_grant_requires_observed_primary_explicit_id(source_factory, fault):
     from project_management.app.api.supplemental_inputs import AttachmentGrantRequest
@@ -127,7 +126,6 @@ def test_direct_provider_missing_authority_never_fetches(source_factory, configu
         assert (s.inventory(), len(s.transport.sent), lease.usage) == before
 
 
-@pytest.mark.xfail(reason='ATTACH-H2 missing capture selection preflight', strict=False)
 @pytest.mark.parametrize('fault', ['missing', 'revision', 'parent', 'attachment'])
 def test_capture_selection_denial_does_zero_io(source_factory, fault):
     from project_management.app.api.supplemental_inputs import AttachmentRead

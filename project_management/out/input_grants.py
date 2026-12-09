@@ -16,8 +16,18 @@ from project_management.out.orm_repository import OrmProjectRepository, storage_
 
 
 class OrmInputGrantRepository:
+    kind = 'linked_item'
+    granted_event = 'input_granted'
+    revoked_event = 'input_revoked'
+
     def __init__(self):
         self.projects = OrmProjectRepository()
+
+    def _decode(self, payload):
+        return InputGrant(**payload)
+
+    def _target(self, value):
+        return value.target_stable_id
 
     def owned(self, actor, project_id):
         validate_actor(actor)
@@ -27,13 +37,13 @@ class OrmInputGrantRepository:
         with storage_errors():
             self.owned(actor, project_id)
             row = ProjectInputGrantRevision.objects.filter(
-                project_id=project_id, request_id=request_id,
+                project_id=project_id, kind=self.kind, request_id=request_id,
             ).select_related('grant').first()
             if row is None:
                 return None
             if row.command_hash != command_hash:
                 raise InputGrantError('INPUT_GRANT_REVISION_CONFLICT')
-            return InputGrant(**row.grant.payload)
+            return self._decode(row.grant.payload)
 
     def current(self, actor, project_id, grant_id):
         with storage_errors():
@@ -42,18 +52,18 @@ class OrmInputGrantRepository:
                 identity = UUID(str(grant_id))
             except (ValueError, TypeError, AttributeError):
                 raise InputGrantError('INPUT_GRANT_REQUIRED') from None
-            row = ProjectInputGrant.objects.filter(pk=identity).first()
+            row = ProjectInputGrant.objects.filter(pk=identity, kind=self.kind).first()
             if row is None:
                 raise InputGrantError('INPUT_GRANT_REQUIRED')
             if str(row.project_id) != str(project_id):
                 raise InputGrantError('INPUT_GRANT_SCOPE_MISMATCH')
-            return InputGrant(**row.payload)
+            return self._decode(row.payload)
 
     def history(self, actor, project_id, grant_id):
         self.current(actor, project_id, grant_id)
         with storage_errors():
-            return tuple(InputGrant(**row.payload) for row in
-                         ProjectInputGrantRevision.objects.filter(grant_id=grant_id))
+            return tuple(self._decode(row.payload) for row in
+                         ProjectInputGrantRevision.objects.filter(grant_id=grant_id, kind=self.kind))
 
     def _cas(self, actor, project_id, expected):
         project = self.owned(actor, project_id)
@@ -74,7 +84,7 @@ class OrmInputGrantRepository:
             revision=value.revision, state=value.state, payload=asdict(value),
         )
         ProjectInputGrantRevision.objects.create(
-            project=project, grant_id=value.grant_id, revision=value.revision,
+            project=project, grant_id=value.grant_id, kind=self.kind, revision=value.revision,
             request_id=value.request_id, command_hash=command_hash, payload=asdict(value),
         )
         self.projects._audit(project, actor, kind, value.stage_id)
@@ -91,8 +101,8 @@ class OrmInputGrantRepository:
             if not project.stages.filter(pk=value.stage_id).exists():
                 raise InputGrantError('INPUT_GRANT_SCOPE_MISMATCH')
             existing = ProjectInputGrant.objects.filter(
-                project=project, stage_id=value.stage_id,
-                parent_stable_id=value.parent_stable_id, target_stable_id=value.target_stable_id,
+                project=project, stage_id=value.stage_id, kind=self.kind,
+                parent_stable_id=value.parent_stable_id, target_stable_id=self._target(value),
             ).first()
             if existing is not None:
                 raise InputGrantError('INPUT_GRANT_REVOKED' if existing.state == 'revoked'
@@ -100,11 +110,11 @@ class OrmInputGrantRepository:
             if recheck is not None:
                 recheck()
             ProjectInputGrant.objects.create(
-                id=value.grant_id, project=project, stage_id=value.stage_id,
-                parent_stable_id=value.parent_stable_id, target_stable_id=value.target_stable_id,
+                id=value.grant_id, project=project, stage_id=value.stage_id, kind=self.kind,
+                parent_stable_id=value.parent_stable_id, target_stable_id=self._target(value),
                 revision=1, state='active', payload=asdict(value),
             )
-            return self._append(actor, project, value, command_hash, 'input_granted')
+            return self._append(actor, project, value, command_hash, self.granted_event)
 
     def revoke(self, actor, project_id, grant_id, *, request_id, command_hash,
                expected_revision, expected_project_revision):
@@ -122,4 +132,4 @@ class OrmInputGrantRepository:
                 current, revision=current.revision + 1, state='revoked', request_id=request_id,
                 previous_revision_hash=current.revision_hash, revision_hash='',
             )
-            return self._append(actor, project, value, command_hash, 'input_revoked')
+            return self._append(actor, project, value, command_hash, self.revoked_event)

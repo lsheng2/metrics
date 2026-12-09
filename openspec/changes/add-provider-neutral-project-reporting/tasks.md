@@ -8,7 +8,7 @@ Prior records: [original history](execution-history.md) and the
 ## Now / Next / Blockers
 
 Now: G.I1-I3 integrated at10df946b1033c684e9020bbce3db904581613429; origin verified and scoped review PASS.
-Next: H.I1 attachment owner/metadata grant and admission; mandatory raw/current fences accompany H.I2 binary custody.
+Next: integrate H.I1, then H.I2 binary custody with raw/current/provenance/in-flight fences before publication.
 Blockers: parent binary attachments/protection/AIB/external/human gates remain open; G technical review closed.
 Active40 adds only approved ATTACH-H1..H6 to original34; prior assertions unchanged. SUMMARY final binding remains open.
 D/E completed receipts and all parent requirements retained; baseline62/allow edges unchanged.
@@ -22,9 +22,16 @@ Authority: continuing approval2026-12-08T22:59:37.698+08:00 remains limited to t
 
 - Checkpoint 1: H approved under continuing owner authority2026-12-09T23:33:33+08:00,
   proposal d80a665, exact six-row/41-node append; original34 and G/profile bytes unchanged.
-- [ ] H.I1 - Owned observed metadata/attachment grant/CAS and selection admission.
+- [x] H.I1 - Owned observed metadata/attachment grant/CAS and selection admission; valid binary selection still refuses before IO.
 - [ ] H.I2 - Binary custody with current/raw-read/provenance/in-flight fences before first publication.
 - [ ] H.I3 - Recovery/adversarial/default-command qualification and one scoped review; no model purpose.
+- H.I1 `D:\AIGC\h-1210\qualification-summary.json`: exact42 unique PASS/13 normal-empty Jobs,
+  parent verified raw command/Job/JUnit hashes,1197 final inputs and19 owned paths.
+  Nine frozen H2 nodes executed with --runxfail, only two proven-green markers removed; AST unchanged.
+  Shared ORM attachment-kind isolation preserves E/G grants; default list/grant/revoke is usable.
+  Valid binary selection remains CAPABILITY_UNAVAILABLE before IO; H1/fullH acceptance is not claimed.
+  q03 refreshes explicit evidence admission, q04 E default command; dependency-scoped reuse recorded.
+  Django schema/check and module1609/baseline62 pass; no boundary exception or product profile change.
 - Attachment preparation found a provider-reference gap, not a coding approval gate:
   official9.12 metadata documents a download URI; current10.3-family spec identifies10.3.29,
   not historical10.3.26. `evidence/attachment-provider-reference.json` preserves sources/hashes.
@@ -68,27 +75,11 @@ Authority: continuing approval2026-12-08T22:59:37.698+08:00 remains limited to t
   wiring/default-profile statements there are historical, superseded by integrated10df946.
   Frozen same-capture monkeypatch is isolated migration setup, not runtime activation.
   Do not rerun expensive nodes only for marker deletion; bind final evidence to actual changed inputs.
-  G.I3 `D:\AIGC\g3-1209` source-before/after verify1639 inputs; only three frozen marker files changed
-  after qualification. Owned33 mapping8571de07c1b8f68911c7964273a558a811e32529924aedd482c13c0816307621.
-  Parent checked g01..19 exactG19, a01..03, c01..14(15 consumers), h12(35 host), h13installed,
-  v01 collection-only, v02cheap43: 40Jobs root0/normal/complete-empty/no emergency, unique115 executed.
-  Qualification38Jobs plus collection/smoke2; combined Job2552.808s, no overlap claimed.
-  g/a bodies use --runxfail where marked, not mislabeled strict; AST proof preserves all original assertions.
-  Five PM amendments reuse k15..19 under reuse-proof.json's explicit unchanged dependency rationale.
-  receiver_maintenance enrollment requires prior identity receipts, full stop and independent backup;
-  receipt hashes establish consistency, not historical identity authenticity. No actual old-state adoption.
-  Final focused reviewer e57617e0 signed scoped PASS for R1/R2/R3 and direct consumers.
-  Independent `D:\AIGC\g-final-review-1210`: r1-0142(3),r2-claim-0144(1),r23-history-0146(1)
-  PASS, all normal-empty; parent checked raw proof. Old identity authenticity remains trusted-operator
-  evidence, not inferred from hashes. No actual deployment/enrollment/live/human/whole-topic acceptance.
-- G.I1 origin58d4ccb verified; receipt retired in635fc5f. Product review diff0203f45..58d4ccb.
-- Resume2026-12-09T18:00+08:00: owner requests continued implementation; if external review is needed,
-  stop at its concrete boundary and supply a prompt. Do not delegate the entire task away.
-  Completed G.I1 recovery/failure/identity/gate records remain at
-  `635fc5f:openspec/changes/add-provider-neutral-project-reporting/tasks.md` and
-  `D:\AIGC\supplemental-ai-implementation-20261209\resume-01..07`.
-  Final40 unique checks normal-empty; only G3 marker removed. These qualify G.I1 owner
-  boundaries, not G1 end-to-end or wholeG; no F/E broad repeat or defaultprofile activation.
+  Final G1639-input binding, G19/consumer/installed proof, marker AST and independent reviewer
+  e57617e0 PASS are preserved in `10df946:openspec/changes/add-provider-neutral-project-reporting/tasks.md`
+  and `D:\AIGC\g3-1209`, `D:\AIGC\g-final-review-1210`. G integrated; no whole-topic acceptance.
+  Enrollment still requires authentic prior identity/full stop/independent backup; hashes are not authenticity.
+  Earlier G.I1 recovery/failure/gate records remain at635fc5f; no real deployment/enrollment/live claim.
 
 - Checkpoint 1: approved under continuing owner authority2026-12-08T22:59:37.698+08:00
   against G proposal4a404d70beedec5d8da7f1006d1e3408e14412e1; exact eight-row append,19 business nodes,

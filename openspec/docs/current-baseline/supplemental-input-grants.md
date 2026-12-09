@@ -1,4 +1,4 @@
-# Supplemental linked-item grants
+# Supplemental input grants
 
 ## Current implementation boundary
 
@@ -16,6 +16,60 @@ Attachment bodies, recursive targets, new HTTP/UI routes and body admission into
 live-provider qualification or permission to activate an existing user instance.
 
 ## Public owner API
+
+### Primary attachment metadata authority
+
+The trusted-local metadata workflow lists actual captured primary-parent attachment
+metadata and grants or revokes one explicit attachment ID. It does **not** download
+or read attachment bytes. The list and grant require an explicitly named latest
+complete capture, primary membership, consistent facts/comments/history and actual
+attachment metadata. Missing IDs are never inferred from a URI or filename.
+IDs are positive ASCII decimal strings of at most 64 digits without leading zero.
+Filename is data, not a filesystem path.
+
+`AttachmentMetadata` is a frozen/slotted owner value exported by both
+`app.api.supplemental_inputs` and `app.api.capture_archive`; provider consumers
+must reuse it rather than create another metadata shape. The supplemental service
+provides `list_attachments`, `grant_attachment(AttachmentGrantRequest(...))`,
+`revoke_attachment`, `attachment_history` and `require_current_attachment`.
+The five captured metadata fields determine `metadata_sha256`; callers cannot
+substitute their own metadata as permission. Current checks join stage/profile,
+endpoint and retained principal resolution with the latest consistent primary
+metadata, including partial captures; they never fall back past relation loss.
+Offline checks do not establish current upstream permission.
+
+Migration `0009_attachment_grant_kind` extends the existing current/append-only
+grant tables with a separate attachment kind and command/relation namespace.
+The Project CAS and `input_attachment_granted` / `input_attachment_revoked`
+audit commit atomically. Strict integer revisions reject booleans. Exact owner
+replay returns current state, including revoked state, without another audit;
+changed payload under that key conflicts and revoked lineages cannot be renewed.
+An attachment grant ID cannot satisfy E linked-item or G summary-use consent.
+
+```text
+manage.py project_inputs list-attachments --project-id P --stage-id S
+  --evidence-capture-id C --parent-id I
+manage.py project_inputs grant-attachment --project-id P --stage-id S --request-id R
+  --evidence-capture-id C --parent-id I --attachment-id A --expected-project-revision N
+manage.py project_inputs revoke-attachment --project-id P --grant-id G --request-id R
+  --expected-revision N --expected-project-revision N
+```
+
+The default command uses actual container composition and `local_operator`,
+without credential/provider IO. List output omits `content_uri`; grant/revoke
+output contains identity, revisions and hashes, not metadata URLs or payloads.
+Commands use the existing versioned JSON result/error envelope.
+
+`ProjectCaptureService.capture(..., attachment_reads=(AttachmentRead(...),))`
+validates one exact selection before IO and rejects combined dependency/attachment
+selections. **Binary capability is not active**: even a valid selection currently
+returns `CAPABILITY_UNAVAILABLE` before opening a provider or archive admission.
+`capture-attachment` / `read-attachment-file` are not available commands.
+Binary transport, custody/provenance, current raw-read fences and persisted
+in-flight no-redownload recovery must be implemented together before activation.
+H1's full binary workflow and H2/H3 qualification are not complete.
+
+### Linked-item authority
 
 Import from `project_management.app.api.supplemental_inputs`:
 

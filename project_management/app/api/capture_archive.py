@@ -5,6 +5,7 @@ from project_management.app.domain.captures import (
     SourceChainKey, SourceChainPage, StoredSnapshotRef, WorkItemIdentity,
     CaptureMetadata, CaptureMetadataPage,
 )
+from project_management.app.domain.attachment_grants import AttachmentMetadata
 from project_management.app.domain.capture_values import decode_snapshot
 from project_management.app.domain.report_contracts import ReportSelection, ReportSourceSnapshot
 from project_management.services.report_membership import ScopeMember, ScopeMembershipSnapshot
@@ -14,6 +15,7 @@ from project_management.app.domain.source_resolution import (
 )
 
 __all__ = [
+    "AttachmentMetadata",
     "ArchiveError", "ArchiveIdentity", "ArchiveLimits", "ArchiveStorageConfig", "CaptureArchiveService",
     "CaptureCoverage", "CaptureIntent", "CaptureManifest", "CapturePage", "CaptureReceipt",
     "CaptureMetadata", "CaptureMetadataPage",
