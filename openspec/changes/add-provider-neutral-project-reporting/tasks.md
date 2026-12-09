@@ -7,9 +7,9 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: G.I2 explicit-v4 internal workflow and joint guards qualified; defaultv3 unchanged.
-Next: integrate G.I2, then guarded host/operator G.I3 and final activation qualification.
-Blockers: three pre-activation contract gaps; parent protection/AIB/external/human gates remain open.
+Now: G.I1-I3 scoped technical qualification and final R1/R2/R3 review PASS; integration follows.
+Next: integrate exact G candidate, then bounded post-G remaining-scope replan.
+Blockers: parent binary attachments/protection/AIB/external/human gates remain open; G technical review closed.
 Active34 adds only approved G1-G8; original26/oracle assertions unchanged. SUMMARY final binding remains open.
 D/E completed receipts and all parent requirements retained; baseline62/allow edges unchanged.
 Assumptions: admitted dev12/de8c007, synthetic nonhost, original Job300s/cleanup5s; no real providers/models/data migration.
@@ -20,6 +20,12 @@ Authority: continuing approval2026-12-08T22:59:37.698+08:00 remains limited to t
 
 ## Current Owner Decisions
 
+- Owner continuation2026-12-09T23:33:33+08:00: "i'm going to sleep now. i authorize you
+  everything for following execution until the full topic can be closed".
+  Continue planned implementation, verification, integration and necessary technical decisions without
+  routine approval pauses. Preserve frozen assertions, credentials, shared resources and original budgets.
+  Authorization is not evidence of human acceptance or missing provider/source facts; record genuine
+  blockers honestly and continue independent safe work rather than inventing closure.
 - External review2026-12-09T19:52 accepted: no proven G.I1 rollback defect; fix three
   pre-activation gaps, not classify unimplemented I2/I3 as current regressions.
   R1: dev12 initialization requeues undispatched work using current model config before
@@ -56,26 +62,23 @@ Authority: continuing approval2026-12-08T22:59:37.698+08:00 remains limited to t
   Parent verified11-file mapping hash26cd8832d36e53011b4cbf3e5cc2e64aab93b3326dc4f495636bb2d7709a310f.
   Original failures i01/04/06 are RED; i02 helper setup and i07 canonical-wire correction retained.
   Continue same G.I2 bounded task through mandatory consumers; no new approval or broad rerun.
-  G.I2 selected-input continuation implements original+inherited dependency closure, authority-through-claim,
-  revoked original-key internal observation, clean same-capture successors and report/secondary-AI refusal.
-  `D:\AIGC\g2-1209` j15/17/20..31/34..38 union57 PASS in normal-empty Jobs; parent verified raw outputs.
-  No product edits after j23. j15's eight persistent-entry checks reuse unchanged guard/closure branches;
-  later selection shape check accepts its existing valid tuple; no cancel/adopted-baseline branch in j15.
-  j24 covers revoked cancellation, j34..36 refresh final ordering, j37/38 inherited and clean successor.
-  Mapping26-file hash=a68af75a33fe7b8f9ae503922683aa13155123431fdd162bbf59b5fa880555e4.
-  Frozen qualifications still pending: finite k-wave executes missing G1/G4/G5/G6 and amendment nodes,
-  plus two focused uncovered owner branches; do not claim57 is final immutable full-G proof.
-  Frozen same-capture tests' own isolated monkeypatch is allowed migration setup, not product activation.
-  Cost rule: one runxfail execution per missing expensive node; remove only proven green markers,
-  no immediate duplicate expensive run solely for decorator deletion. Final activation evidence is separate.
-  k01..21 missing frozen/owner nodes all actual PASS; k22 strict collection26 only, k23 cheap16PASS.
-  k03..21 use --runxfail, not asserted as decorator-free strict execution. All23Jobs normal-empty,
-  no failure/emergency; Job sum1591.675s. Existing j25..28 reused by unchanged dependencies.
-  `D:\AIGC\g2-1209\k-before.json` and k-qualified.json identical1630 inputs; k-after.json binds final
-  marker-only changes and27 owned paths; parent rechecked all1630 current hashes.
-  Final owned aggregate982c7cddedfbc88fb0d6b5d9165dc76fb118c65c4feee1b413e5f0a1e94c7348.
-  No product edits in k-wave. All PM amendments have actual proof; final default4 migration,
-  G8 commands, guarded dual entrances/adoption/queued recovery and installed qualifier remain G.I3.
+  G.I2 selected-input/joint-guard and exact j/k qualification history is retained at
+  `11c0a2a:openspec/changes/add-provider-neutral-project-reporting/tasks.md`.
+  Frozen same-capture monkeypatch is isolated migration setup, not runtime activation.
+  Do not rerun expensive nodes only for marker deletion; bind final evidence to actual changed inputs.
+  G.I3 `D:\AIGC\g3-1209` source-before/after verify1639 inputs; only three frozen marker files changed
+  after qualification. Owned33 mapping8571de07c1b8f68911c7964273a558a811e32529924aedd482c13c0816307621.
+  Parent checked g01..19 exactG19, a01..03, c01..14(15 consumers), h12(35 host), h13installed,
+  v01 collection-only, v02cheap43: 40Jobs root0/normal/complete-empty/no emergency, unique115 executed.
+  Qualification38Jobs plus collection/smoke2; combined Job2552.808s, no overlap claimed.
+  g/a bodies use --runxfail where marked, not mislabeled strict; AST proof preserves all original assertions.
+  Five PM amendments reuse k15..19 under reuse-proof.json's explicit unchanged dependency rationale.
+  receiver_maintenance enrollment requires prior identity receipts, full stop and independent backup;
+  receipt hashes establish consistency, not historical identity authenticity. No actual old-state adoption.
+  Final focused reviewer e57617e0 signed scoped PASS for R1/R2/R3 and direct consumers.
+  Independent `D:\AIGC\g-final-review-1210`: r1-0142(3),r2-claim-0144(1),r23-history-0146(1)
+  PASS, all normal-empty; parent checked raw proof. Old identity authenticity remains trusted-operator
+  evidence, not inferred from hashes. No actual deployment/enrollment/live/human/whole-topic acceptance.
 - G.I1 origin58d4ccb verified; receipt retired in635fc5f. Product review diff0203f45..58d4ccb.
 - Resume2026-12-09T18:00+08:00: owner requests continued implementation; if external review is needed,
   stop at its concrete boundary and supply a prompt. Do not delegate the entire task away.
@@ -91,7 +94,7 @@ Authority: continuing approval2026-12-08T22:59:37.698+08:00 remains limited to t
   This is delegated technical execution, not a new human acceptance or live/data activation.
 - [x] G.I1 - Explicit use-consent DTO/repository/CAS/audit and pure immutable v4 profile/validator.
 - [x] G.I2 - Explicit-v4 internal input/same-capture/fences and mandatory consumers; final default activation remains G.I3.
-- [ ] G.I3 - Operator/default activation only after G.I2 gates; same-store recipient/recovery qualifier and final consumer closure.
+- [x] G.I3 - Default4/operator/guarded startup and same-store recovery qualified; scoped final review PASS.
 - G preparation/host/profile decisions, original15 artifact hashes and separate-lane authoring proof:
   `0203f45:openspec/changes/add-provider-neutral-project-reporting/tasks.md`.
   Collection/local-read custody is not model consent; summary-only purpose remains separate from

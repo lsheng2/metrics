@@ -10,7 +10,7 @@ from project_management.app.domain.summary_contracts import AnalysisError
 from project_management.services.task_contracts import AuthoringTaskContract, SummaryTaskContract
 
 
-CURRENT_PROFILE_VERSIONS = {'metrics.project_summary': '3', 'metrics.report_authoring': '1'}
+CURRENT_PROFILE_VERSIONS = {'metrics.project_summary': '4', 'metrics.report_authoring': '1'}
 PROFILE_FILES = {
     ('metrics.project_summary', '4'): (
         'project_summary_v4.json', '8e5c9ab8b85e0a6c1e68d1239e936befe66ebf3848cb8acabf2bdc83552563e4',

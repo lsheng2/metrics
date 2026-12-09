@@ -30,6 +30,7 @@ class SupplementalInputService:
     def __init__(self, project_api, archive):
         self.project_api, self.archive = project_api, archive
         self.repository = OrmInputGrantRepository()
+        archive._summary_authority = self
 
     def _stage(self, actor, project_id, stage_id):
         detail = self.project_api.get_project(actor, project_id)

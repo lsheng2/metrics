@@ -90,12 +90,13 @@ Partial captures cannot be read as supplemental evidence.
 
 Without `dependency_reads`, input hashes, archive schema-1 bytes, required parts
 and summary behavior are unchanged. Existing manifests/objects are not rewritten.
-Both current initial and delta summary inputs remain metadata-only; a separately
-approved profile and consumer qualification are required before using these bodies.
+Without an explicit summary-use selection, initial and delta summary inputs still
+exclude these supplemental bodies. The independent consent and purpose fences below
+are required to use them; collection alone never opts them into a model request.
 
 ## Trusted local command
 
-### Staged summary-use consent
+### Explicit summary-use consent
 
 Collection and local reading do not authorize a model call. The public service also
 provides `grant_summary_use` and `revoke_summary_use` for a separate, revocable
@@ -113,9 +114,9 @@ grant intact. Current-use checking also joins current E authority, so E revocati
 cannot be bypassed by an old use record. Contention returns `PROJECT_BUSY` and an
 uncertain caller must retain its original request key and revisions.
 
-Migration `0008_summary_use` adds the current/append-only consent tables. The v4
-profile is available by exact version/digest for validation, but **the default
-profile remains v3**. Pure v4 validation checks supplemental reference membership,
+Migration `0008_summary_use` adds the current/append-only consent tables. The current
+code registers **summary v4 by default**; immutable v3 remains available for historical
+reads and replay, not fresh v3 dispatch. Pure v4 validation checks supplemental reference membership,
 source identity, hashes and all citation arrays. These checks do not prove current
 permission by themselves.
 
@@ -135,12 +136,15 @@ persisted contracts and original consent revisions without treating historical
 integrity as current permission. Dependency closure includes every original selected
 input and inherited adopted baseline, even when the candidate cites only primary fields.
 
-The internal `SummaryAnalysisService(..., supplemental_inputs=authority)` accepts
+The `SummaryAnalysisService(..., supplemental_inputs=authority)` accepts
 `prepare(..., supplemental_uses=(SummaryUseSelection(...),))` with an explicitly
 loaded v4 contract. Zero or one selection is allowed; no selection discovers ambient
 grants. The supplied authority also protects that archive's current reads. Missing
 authority denies supplemental use. Runtime admission metadata and returned dispatch
 must match consent; provider/model labels remain installation-scoped, not tenant proof.
+Default archive/capture/run composition supplies the owner authority. The optional
+`expected_capture_id` preparation fence pins the CLI's requested capture under the
+same Project/archive boundary; a stale selection cannot silently prepare a newer capture.
 
 Current use checks and the durable dispatch claim share the Project authority
 transaction, acquired before the archive lock. No database transaction spans model IO.
@@ -159,10 +163,39 @@ older supplemental snapshot. Transient report-source reads are allowed while
 current; revoked rows retain primary status but omit summary text, references and
 evidence with `summary_authority_revoked`. Persistent export is not authorized.
 
-This is an explicit internal service workflow, not operator activation. Default
-summary remains v3. Command transport, default4 registration, both guarded runtime
-entrances, old-store adoption and installed same-store qualification remain separate
-gates. Neither runtime promotion nor real database migration is performed.
+Trusted local `project_inputs grant-summary-use` / `revoke-summary-use` commands
+use the same authority. `project_run summary-start` / `summary-observe` use the
+same journal and external task port, never the report worker. Start requires exactly
+one of `--without-supplemental` or `--use-id` with `--use-revision`, along with
+project/stage, expected stage hash, capture, primary stable ID and absolute deadline.
+Both commands require `--execute-local --wait-seconds N` (0 < N <= 60).
+The wait option bounds additional queued/running polling after the service's initial
+bounded exchange; it is not a wall-clock cap on startup or local archive work.
+Unknown work is observation-only under its original key/deadline. Output contains
+only attempt ID, state, summary ID and persisted deadline, never input or response text.
+CLI exit promises neither continued background execution nor cancellation of unknown work.
+An occupied resident store returns `RUN_BUSY`, not a second state directory.
+
+```text
+manage.py project_inputs grant-summary-use --project-id PROJECT --stage-id STAGE
+  --request-id REQUEST --grant-id GRANT --expected-grant-revision GRANT_REVISION
+  --expected-project-revision PROJECT_REVISION --profile-revision metrics.project_summary@4
+  --profile-definition-sha256 EXACT_V4_DIGEST --model-provider CONFIGURED_PROVIDER --model-name CONFIGURED_MODEL
+
+manage.py project_run summary-start --project-id PROJECT --stage-id STAGE --execute-local
+  --wait-seconds 5 --expected-stage-hash STAGE_HASH --capture-id CAPTURE --stable-id PRIMARY_ID
+  --deadline-at ABSOLUTE_DEADLINE --use-id USE --use-revision USE_REVISION
+
+manage.py project_run summary-observe --project-id PROJECT --stage-id STAGE --execute-local
+  --wait-seconds 5 --attempt-id ORIGINAL_ATTEMPT
+
+manage.py project_inputs revoke-summary-use --project-id PROJECT --use-id USE --request-id REQUEST
+  --expected-revision USE_REVISION --expected-project-revision PROJECT_REVISION
+```
+
+Each command is wrapped for readability. Use `--without-supplemental` instead of
+the paired use flags for primary-only preparation. Do not pass URL, API key,
+replacement key or deadline to observation.
 
 The internal `ai_host.receiver_binding.guarded_runtime` primitive now holds an
 exclusive binding lock before calling a runtime factory. It stores only receiver/
@@ -174,10 +207,18 @@ Credential-bearing URLs are rejected and API keys are never read for fingerprint
 Key rotation can still change a tenant: this is installation-admin trust, not tenant
 identity verification.
 
-This primitive is **not yet connected to the ordinary or local startup entrances**.
-Its focused checks include installed-runtime pause/stop operations, not actual queued
-recovery or old-store adoption qualification. It therefore does not yet close the
-startup-recovery finding or authorize v4 activation. Existing installations are unchanged.
+Both ordinary `serve` and the local task-port entrance now enter this guard before
+the SDK factory. Ordinary maintenance drain still closes HTTP/project producers
+and uses the original StopBudget before authorizing the final receiver transition.
+Pre-factory refusal does not pretend a runtime producer started. Public installed-runtime
+checks cover same-receiver queued recovery, changed-URL pre-factory refusal, and retained
+v3 result observation under v4. These synthetic checks are not deployment or live-model approval.
+
+Old nonempty unbound stores require explicit, independently preserved prior identity
+and stop/backup evidence; they are never auto-enrolled from current settings.
+See [receiver maintenance](receiver-maintenance.md) for the exact receipt contract,
+`receiver_maintenance enroll` / `drain`, bounds and fail-closed cases.
+No real user database migration, adoption or service restart is performed by this code change.
 
 ### Collection command
 

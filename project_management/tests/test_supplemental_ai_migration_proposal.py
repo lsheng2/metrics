@@ -24,7 +24,6 @@ def test_v3_definition_bytes_remain_exact_and_explicitly_loadable():
     assert baseline_contract().profile_ref == 'metrics.project_summary@3'
 
 
-@pytest.mark.xfail(reason='INPUT-G-2 default v4 initial/delta construction pending', strict=False)
 def test_default_v4_initial_and_delta_build_empty_selection_without_v3_fallback():
     contract = load_task_contract('metrics.project_summary')
     assert contract.profile_ref == 'metrics.project_summary@4'
@@ -51,7 +50,6 @@ def test_default_v4_initial_and_delta_build_empty_selection_without_v3_fallback(
     assert 'supplemental' not in historical
 
 
-@pytest.mark.xfail(reason='INPUT-G-2 persisted-v3 replay under default v4 pending', strict=False)
 def test_default_v4_replays_immutable_v3_history_without_rewriting_it():
     assert load_task_contract('metrics.project_summary').profile_ref == 'metrics.project_summary@4'
     from project_management.tests.summary_legacy_fixture import legacy_summary_archive

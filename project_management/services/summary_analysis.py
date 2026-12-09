@@ -35,7 +35,7 @@ class SummaryAnalysisService:
             return self.archive._read_analysis_for_observation(*arguments, principal=principal)
         return self.archive.read_analysis_attempt(*arguments)
 
-    def recover(self, actor, project_id, stage_id, attempt_id, *, principal):
+    def recover(self, actor, project_id, stage_id, attempt_id, *, principal, observation_budget=None):
         self._require_capture_source(actor, project_id, stage_id)
         validate_principal(principal, actor.subject)
         attempt = self._read_attempt((actor, project_id, stage_id, attempt_id), principal)
@@ -49,10 +49,11 @@ class SummaryAnalysisService:
         )
         recovery = SummaryAnalysisService(self.archive, contract, self.task_run_port, clock=self.clock,
                                           supplemental_inputs=self.supplemental_inputs)
-        return recovery.advance(actor, project_id, stage_id, attempt_id, principal=principal)
+        return recovery.advance(actor, project_id, stage_id, attempt_id, principal=principal,
+                                observation_budget=observation_budget)
 
     def prepare(self, actor, project_id, stage_id, source_key, *, principal, deadline_at, cancel_requested=None,
-                supplemental_uses=()):
+                supplemental_uses=(), expected_capture_id=None):
         self._require_capture_source(actor, project_id, stage_id)
         validate_principal(principal, actor.subject)
         if (not isinstance(supplemental_uses, (tuple, list)) or len(supplemental_uses) > 1
@@ -63,6 +64,7 @@ class SummaryAnalysisService:
         return self.archive.prepare_analysis(
             actor, project_id, stage_id, source_key, self.contract, principal, deadline_at,
             cancel_requested=cancel_requested, supplemental_uses=supplemental_uses,
+            expected_capture_id=expected_capture_id,
             **self._authority_arguments(),
         )
 

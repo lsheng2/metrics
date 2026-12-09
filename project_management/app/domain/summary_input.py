@@ -6,8 +6,8 @@ REQUIRED_PARTS = ('facts', 'comments', 'history')
 OPTIONAL_BODY_METADATA_PARTS = ('attachments', 'dependencies')
 BODY_NOT_REQUESTED = 'BODY_NOT_REQUESTED'
 SUMMARY_INPUT_SCOPE_NOTICE = (
-    'Attachment and linked-item bodies were not supplied to AI summary input; '
-    'AI summaries cover only fields, comments and history.'
+    'Primary summary evidence covers fields, comments and history. Supplemental linked-item '
+    'evidence requires explicit current summary-use consent; attachment bodies are not supplied.'
 )
 MAX_INPUT_BYTES = 65536
 MAX_EVIDENCE = 64

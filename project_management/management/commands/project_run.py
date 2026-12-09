@@ -20,13 +20,23 @@ from project_management.app.api.project_runs import (
 from project_management.app.api.report_factories import build_report_preparation_for_run
 from project_management.app.api.reports import PublicationRef, ReportError, TemplateSelection, UserTemplateSelection
 from project_management.app.api.task_runtime import LocalRuntimeCleanupError, open_local_task_run_port
+from project_management.app.api.summary_analysis import AnalysisError
+from project_management.app.api.capture_archive import ArchiveError
+from project_management.management.commands import _summary_run
 
 
 class Command(BaseCommand):
     help = 'Inspect and explicitly run project report operations.'
 
+    def create_parser(self, *args, **kwargs):
+        parser = super().create_parser(*args, **kwargs)
+        parser.allow_abbrev = False
+        parser.error = _summary_run.syntax_error
+        return parser
+
     def add_arguments(self, parser):
         commands = parser.add_subparsers(dest='operation', required=True)
+        _summary_run.add_arguments(commands)
         start = commands.add_parser('start')
         start.add_argument('project_id')
         start.add_argument('stage_id')
@@ -98,7 +108,7 @@ class Command(BaseCommand):
             self.stderr.flush()
             self._exit_after_cleanup_failure()
             return
-        except (RunError, ReportError, ProjectError) as error:
+        except (RunError, ReportError, ProjectError, AnalysisError, ArchiveError) as error:
             raise CommandError(json.dumps({'schema_version': 1, 'result': None, 'error': {
                 'code': error.code,
                 'message': error.message,
@@ -107,6 +117,8 @@ class Command(BaseCommand):
                                      cls=DjangoJSONEncoder))
 
     def _run_command(self, actor, options, contexts):
+        if options['operation'] in {'summary-start', 'summary-observe'}:
+            return _summary_run.run(actor, options, contexts)
         self._source_preflight(actor, options)
         runtime = get_project_runtime()
         daily_local = options['operation'] in {'prepare', 'reprepare'} and options.get('execute_local')

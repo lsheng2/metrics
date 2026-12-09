@@ -34,10 +34,12 @@ Jira 内部采集链路和诊断 CLI 已完成合成验证与独立评审；HSD 
 本服务拥有的 lease 和同轮一致父快照，单跳读取指定稳定 ID；不递归、不增加成员，
 不换连接或补充额度。缺少 authority 时拒绝，历史 link 不能替代当前关联证明。
 目标请求及后续验证请求前、响应后和封存边界均重查授权；原始响应进入既有 page sink，
-补充快照通过独立角色索引保存，不进入默认 summary v3 profile。显式v4 retained
+补充快照通过独立角色索引保存，不进入成员或主source chain。默认 summary v4 的空选择
+仍只供应主工单证据；显式v4 retained
 reconstruction在显式注入权限的内部summary流程中验证真实E/use记录与快照；
 派发声明与接受另有当前权限检查，报告持久化与secondary AI用途拒绝。
-默认profile、operator命令和宿主升级未启用。附件二进制路径未开放。
+summary-only operator命令已接入同一权限与journal；宿主在factory之前校验receiver binding。
+旧未绑定store不能自动升级，必须有保留的旧身份与维护证据。附件二进制路径未开放。
 
 原始响应在 JSON 解析前保存；截断响应、HTTP 拒绝和格式错误不会被当作完整空结果。
 失败封存保留已知完整成员名单，即使只有一部分工单拿到了详情。

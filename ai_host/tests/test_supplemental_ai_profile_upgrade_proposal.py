@@ -37,7 +37,6 @@ def drain(handle):
 
 
 @pytest.mark.django_db(transaction=True)
-@pytest.mark.xfail(reason='INPUT-G profile-upgrade installed-host qualification pending', strict=False)
 def test_same_store_upgrade_dispatches_default_v4_and_observes_original_v3(tmp_path):
     current = load_task_contract('metrics.project_summary')
     assert current.profile_ref == 'metrics.project_summary@4'  # Before any runtime/endpoint.

@@ -55,7 +55,8 @@ def test_explicit_v4_empty_selection_preserves_v3_primary_bytes(length):
         assert initial.input_content == prepared.input_content
 
 
-def test_explicit_v4_same_capture_preserves_v3_replay_and_adopted_history():
+def test_explicit_v4_same_capture_preserves_v3_replay_and_adopted_history(monkeypatch):
+    from project_management.app.api.ai_profiles import CURRENT_PROFILE_VERSIONS
     scenario = SummaryScenario()
     scenario.setUp()
     with scenario.archive_service() as (root, archive):
@@ -74,12 +75,14 @@ def test_explicit_v4_same_capture_preserves_v3_replay_and_adopted_history():
             return service.advance(*args, preparation.attempt.attempt_id,
                                    principal=scenario.principal()).accepted
 
+        monkeypatch.setitem(CURRENT_PROFILE_VERSIONS, 'metrics.project_summary', '3')
         original = prepare(old_service)
         before = accept(old_service, original)
         archive.adopt_analysis(
             *args, before.summary_id, expected_revision=before.revision,
             expected_content_sha256=_candidate_hash(before),
         )
+        monkeypatch.setitem(CURRENT_PROFILE_VERSIONS, 'metrics.project_summary', '4')
         next_preparation = prepare(new_service)
         assert next_preparation.kind == 'ready'
         value = json.loads(next_preparation.attempt.request.input_json)

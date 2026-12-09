@@ -40,16 +40,21 @@ class SummaryJournal(SummaryAuthority, SummaryAdoptions, SummaryJournalReads):
             yield repository
 
     def prepare_analysis(self, actor, project_id, stage_id, source_key, contract, principal, deadline_at,
-                         *, cancel_requested=None, supplemental_uses=(), model_identity=None):
+                         *, cancel_requested=None, supplemental_uses=(), model_identity=None,
+                         expected_capture_id=None):
         validate_principal(principal, actor.subject)
         contract = load_task_contract(
             contract.profile.id, version=contract.profile.version,
             definition_sha256=contract.definition_hash, output_schema_sha256=contract.output_schema_hash,
         )
+        if contract.definition_hash != load_task_contract(contract.profile.id).definition_hash:
+            raise AnalysisError('ANALYSIS_CONTRACT_INVALID')
         with self._analysis_repository(actor, project_id, stage_id) as repository:
             chain, snapshots, source_complete = self._analysis_source_state(
                 repository, source_key, allow_partial_reuse=True,
             )
+            if expected_capture_id is not None and chain[-1].capture_id != expected_capture_id:
+                raise AnalysisError('ANALYSIS_SOURCE_CHANGED')
             material = verified_accepted_material(self, repository, source_key, contract, chain, snapshots)
             accepted = material[-1].summary if material else None
             # Validate explicit selection even on a no-work path.
@@ -76,7 +81,7 @@ class SummaryJournal(SummaryAuthority, SummaryAdoptions, SummaryJournalReads):
                             if supplemental_uses or not error.code.startswith(('INPUT_MODEL_USE_', 'INPUT_GRANT_')):
                                 raise
                         else:
-                            return AnalysisPreparation('no_work', accepted=accepted)
+                            return AnalysisPreparation('no_work', attempt=material[-1].attempt, accepted=accepted)
             if not source_complete:
                 raise AnalysisError('ANALYSIS_SOURCE_INCOMPLETE')
             baseline = self._trusted_analysis_baseline(repository, source_key, material, contract=contract,
@@ -122,6 +127,8 @@ class SummaryJournal(SummaryAuthority, SummaryAdoptions, SummaryJournalReads):
                 raise AnalysisError('ANALYSIS_OBSERVATION_LIMIT')
             if attempt.dispatched:
                 return False
+            if attempt.profile_definition_hash != load_task_contract(attempt.request.profile_id).definition_hash:
+                raise AnalysisError('ANALYSIS_CONTRACT_INVALID')
             if attempt.request.profile_version == '4' and getattr(self, '_summary_authority', None) is not None:
                 verify_retained_supplemental_input(
                     self, getattr(self, '_summary_authority', None), actor, project_id, stage_id,

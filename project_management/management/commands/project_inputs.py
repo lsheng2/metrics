@@ -6,7 +6,7 @@ from django.core.management.base import BaseCommand, CommandError, CommandParser
 from project_management.app.api import ProjectActor, ProjectError
 from project_management.app.api.capture_archive import ArchiveError
 from project_management.app.api.supplemental_inputs import (
-    LinkedItemGrantRequest, build_supplemental_input_service,
+    LinkedItemGrantRequest, SummaryUseGrantRequest, build_supplemental_input_service,
 )
 
 
@@ -44,7 +44,7 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         commands = parser.add_subparsers(dest='operation', required=True, parser_class=_Parser)
-        for name in ('grant-linked-item', 'revoke'):
+        for name in ('grant-linked-item', 'revoke', 'grant-summary-use', 'revoke-summary-use'):
             command = commands.add_parser(name)
             for flag in ('project-id', 'request-id'):
                 command.add_argument('--' + flag, required=True)
@@ -52,8 +52,13 @@ class Command(BaseCommand):
             if name == 'grant-linked-item':
                 for flag in ('stage-id', 'evidence-capture-id', 'parent-id', 'target-id'):
                     command.add_argument('--' + flag, required=True)
+            elif name == 'grant-summary-use':
+                for flag in ('stage-id', 'grant-id', 'profile-revision', 'profile-definition-sha256',
+                             'model-provider', 'model-name'):
+                    command.add_argument('--' + flag, required=True)
+                command.add_argument('--expected-grant-revision', required=True, type=int)
             else:
-                command.add_argument('--grant-id', required=True)
+                command.add_argument('--use-id' if name == 'revoke-summary-use' else '--grant-id', required=True)
                 command.add_argument('--expected-revision', required=True, type=int)
 
     def handle(self, *args, **options):
@@ -70,6 +75,20 @@ class Command(BaseCommand):
                         options['request_id'], options['evidence_capture_id'],
                         options['parent_id'], options['target_id'],
                     ), **shared,
+                )
+            elif options['operation'] == 'grant-summary-use':
+                result = service.grant_summary_use(
+                    actor, options['project_id'], options['stage_id'],
+                    SummaryUseGrantRequest(
+                        options['request_id'], options['grant_id'], options['expected_grant_revision'],
+                        options['profile_revision'], options['profile_definition_sha256'],
+                        options['model_provider'], options['model_name'],
+                    ), **shared,
+                )
+            elif options['operation'] == 'revoke-summary-use':
+                result = service.revoke_summary_use(
+                    actor, options['project_id'], options['use_id'], request_id=options['request_id'],
+                    expected_revision=options['expected_revision'], **shared,
                 )
             else:
                 result = service.revoke(

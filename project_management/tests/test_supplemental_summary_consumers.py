@@ -296,7 +296,7 @@ def test_empty_v4_same_capture_selection_change_is_idempotent_without_default_pr
     from project_management.tests.provider_list_capture_proposal_support import SummaryPort
     from project_management.tests.supplemental_ai_amendment_support import unselected
 
-    assert CURRENT_PROFILE_VERSIONS['metrics.project_summary'] == '3'
+    assert CURRENT_PROFILE_VERSIONS['metrics.project_summary'] == '4'
     example = capture_example(source)
     contract = execution_contract()
     port = SummaryPort(contract)
@@ -318,4 +318,4 @@ def test_empty_v4_same_capture_selection_change_is_idempotent_without_default_pr
     assert prepare(example, service, use).accepted.summary_id == second.summary_id
     assert s.inventory() == before
     assert len([call for call in port.calls if call[0] == 'start']) == 2
-    assert CURRENT_PROFILE_VERSIONS['metrics.project_summary'] == '3'
+    assert CURRENT_PROFILE_VERSIONS['metrics.project_summary'] == '4'

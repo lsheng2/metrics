@@ -26,7 +26,6 @@ def cli(name, *arguments):
     return response['result']
 
 
-@pytest.mark.xfail(reason='INPUT-G-8 trusted-local summary commands pending', strict=False)
 def test_default_commands_grant_start_observe_and_revoke_the_same_summary(source, monkeypatch):
     contract = execution_contract()  # Missing decided API stops before capture.
     example = capture_example(source)

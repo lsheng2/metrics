@@ -56,8 +56,10 @@ def archive_config_from_settings(source):
 
 
 def build_capture_archive_service(config=None, project_api=None):
-    return CaptureArchiveService(project_api or build_project_api(), LocalArchiveRepositoryFactory(),
-                                 config or archive_config_from_settings(settings))
+    api = project_api or build_project_api()
+    archive = CaptureArchiveService(api, LocalArchiveRepositoryFactory(), config or archive_config_from_settings(settings))
+    SupplementalInputService(api, archive)
+    return archive
 
 
 def build_supplemental_input_service():

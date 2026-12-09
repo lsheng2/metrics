@@ -24,7 +24,7 @@ def test_trust_reader_selects_persisted_contract_after_current_profile_upgrade(t
     fixture, archive, repository, summary_id = historical_candidate()
     old = fixture.contract.profile
     new_value = decode_json(old.definition_json.encode())
-    new_value['version'] = '4'
+    new_value['version'] = str(int(old.version) + 1)
     new_value['instructions'] += '\nUse the supplied observations only.'
     current = TaskProfileDefinition(canonical_bytes(new_value).decode())
     (tmp_path / 'old.json').write_text(old.definition_json, encoding='utf-8')
@@ -36,10 +36,10 @@ def test_trust_reader_selects_persisted_contract_after_current_profile_upgrade(t
     }
     before = dict(repository.files)
     with patch.object(ai_profiles, 'PROFILE_FILES', definitions), \
-            patch.object(ai_profiles, 'CURRENT_PROFILE_VERSIONS', {old.id: '4'}, create=True), \
+            patch.object(ai_profiles, 'CURRENT_PROFILE_VERSIONS', {old.id: current.version}, create=True), \
             patch.object(ai_profiles, 'files', return_value=tmp_path), \
             patch.object(archive, '_read_repository', return_value=repository):
-        assert ai_profiles.load_task_profile(old.id).version == '4'
+        assert ai_profiles.load_task_profile(old.id).version == current.version
         assert archive.read_analysis_trust(
             fixture.actor, fixture.project.id, fixture.stage.id, summary_id,
         ) == 'system_validated'

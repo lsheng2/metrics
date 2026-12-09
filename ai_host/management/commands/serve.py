@@ -108,7 +108,7 @@ class Command(BaseCommand):
         from ai_host.admission import admit_runtime_candidate
         runtime_record = admit_runtime_candidate()
 
-        from ai_base_runtime import start_blocking
+        from ai_host.receiver_binding import guarded_runtime, authorize_receiver_transition
         from ai_host.host import MetricsHost
         from ai_host.lifecycle import run_http_server, stop_owned_resources
         from ai_host.serve_control import start_stop_monitor
@@ -132,14 +132,20 @@ class Command(BaseCommand):
         deadline = None if lifetime_seconds is None else time.monotonic() + lifetime_seconds
         runtime_settings = build_runtime_settings()
         host = MetricsHost()
-        host.config.state_dir.mkdir(parents=True, exist_ok=True)
         max_request_body_size = body_limit_for_waitress(runtime_settings, (METRICS_APP,))
-        fence.begin('runtime')
-        context = start_blocking(
+        def runtime_factory(*args, **kwargs):
+            from ai_base_runtime import start_blocking
+            # Guard refusal precedes any producer start attempt. Once this
+            # factory is reached, the existing startup/rollback fence owns it.
+            fence.begin('runtime')
+            return start_blocking(*args, **kwargs)
+
+        context = guarded_runtime(
             runtime_settings,
             host,
             [METRICS_APP],
             start_timeout=RUNTIME_START_SECONDS,
+            runtime_factory=runtime_factory,
         )
         server = None
         server_thread = None
@@ -214,6 +220,10 @@ class Command(BaseCommand):
                         from dataclasses import replace
                         outcome = replace(
                             outcome, exit_code=3, cleanup_errors=outcome.cleanup_errors + tuple(server_errors),
+                        )
+                    if outcome.drain_completed is True and outcome.exit_code == 0:
+                        authorize_receiver_transition(
+                            handle, timeout=budget.started_at + options['drain_timeout_seconds'] - time.monotonic(),
                         )
                     fence.resources_stopped(outcome)
                     self._write_stop_event(outcome.project_result)

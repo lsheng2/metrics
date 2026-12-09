@@ -31,8 +31,9 @@ Sample/RCA AppPackage与旧SoC/Query profile属于不同执行链，不能互相
 [消费者资格矩阵](../../changes/add-provider-neutral-project-reporting/consumer-qualification-matrix.md)；
 该矩阵不表示完整产品或父级验收已经通过。
 
-当前摘要 profile 为 `metrics.project_summary@3`：必须完整读取主工单的字段、评论和历史，
-且快照一致。附件与关联工单正文不在本 profile 的读取范围；仅当已保留元数据与
+当前代码的摘要 profile 为 `metrics.project_summary@4`：必须完整读取主工单的字段、评论和历史，
+且快照一致。附件正文不供应；关联工单正文仅可由当前独立summary-use consent显式选入一跳，
+默认空选择不读取关联正文。主工单的附件/关联元数据仅当与
 `BODY_NOT_REQUESTED` 状态及数量一致时，才允许继续分析。不可用、权限丢失、数量不符
 或必需部分不完整仍拒绝。应用在报告消息中固定披露该范围，不依赖模型自行声明，
 也不把未读正文伪装为已读。旧 v1/v2 请求、接受记录和回执不修改，不提供混合版本历史复用。
@@ -142,15 +143,16 @@ attempt和`expected_revision`。服务先验证owner、revision、任务归属�
 revision是隐藏的并发控制字段，而非让用户编辑的业务输入；每个条目表单不重复生成字段ID。
 Profile定义与校验器由共享的`project_management.profiles`能力管理，公开入口为
 `app/api/ai_profiles.py`。历史读取按持久化的ID、version、definition hash和
-output-schema hash选择不可变定义，不能用当前版本替代。默认注册仍为summary v3、
-authoring v1；summary v4仅支持显式精确加载，不能据此宣称宿主已升级。
+output-schema hash选择不可变定义，不能用当前版本替代。默认注册为summary v4、
+authoring v1；不可变summary v3保留给历史读取/重放，不能再派发未claim的v3 intent。
 空选择v4输入包含`supplemental: []`，v3原始序列化不变。同一capture上的
 v3→显式v4可以推进真实语义revision；旧人工采纳narrative不改标为v4，
 新输入重建primary evidence并保留CAS，旧接受记录先按原合同验证再重放。
 显式v4服务可注入`supplemental_inputs`并传入零或一个`supplemental_uses`。
 当前权限覆盖原始输入与继承基线，而非仅看输出引用；claim/accept在Project→archive
 权限边界内检查，模型调用不持有DB事务。只读审核不等于持久化或secondary-AI授权；
-报告公共写入口及原始引用材料准入会拒绝补充依赖。默认v3、CLI与宿主升级仍未启用，
+报告公共写入口及原始引用材料准入会拒绝补充依赖。summary-only CLI已接入；
+普通与本地宿主在factory之前持有receiver binding，实际旧store升级仍须维护证据，
 详见[补充输入边界](supplemental-input-grants.md)。
 升级须保留已准入版本，不能原地覆盖。未知版本或hash
 不匹配明确拒绝；新summary intent与历史读取使用同一支持目录，不依赖进程缓存。
@@ -550,7 +552,7 @@ HSDES直接由Stage的saved-query profile路由，不伪造Jira scope。
 
 AI填写是单独的候选操作，不是模板渲染或生成报告的默认副作用。
 手工编辑不依赖嵌入运行时；候选先审阅再保存，继续沿原显式定稿/Git/权限边界。
-应用自有`metrics.report_authoring@1`与`metrics.project_summary@3`使用同一宿主的
+应用自有`metrics.report_authoring@1`与`metrics.project_summary@4`使用同一宿主的
 typed task-run端口，但分别验证自己的输入、输出与接受规则；合成资格不是正式模型资格。
 当前接线与限定证据见[开发验证指南](../../../docs/development/reporting-delivery.md#assist-validation)；
 [ASSIST合同](../../changes/add-provider-neutral-project-reporting/assist-execution.md)保留业务接受规则的历史依据。
@@ -836,7 +838,7 @@ Ego桌面验证保留在本地`.tmp/project-reporting-w2/browser/`，不将合�
 Dashboard 通过 `ai_host` 在自身进程内托管一个 AIB runtime，使用同源 AI pane
 和 App-owned 同步 task-run 端口。候选 wheel 的精确版本、来源和 SHA256 由
 [`ai_host/runtime_artifact.json`](../../../ai_host/runtime_artifact.json)固定并在使用前校验。
-摘要和报告辅助分别引用 `metrics.project_summary@3` 与 `metrics.report_authoring@1`；
+摘要和报告辅助分别引用 `metrics.project_summary@4` 与 `metrics.report_authoring@1`；
 schema、instructions 和定义摘要由 `project_management/ai_profiles` 的应用档案提供。
 这些应用策略不会变成其他 App 的默认策略。
 

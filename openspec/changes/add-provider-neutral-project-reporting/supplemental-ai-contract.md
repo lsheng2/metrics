@@ -1,14 +1,17 @@
 # INPUT-G: authorized retained supplemental summary input
 
-Status: proposed, preparation only, 2026-12-09. Owner: PM acceptance owner.
-Review amendment: R1/R2/R3 at635fc5f supersede the original startup/activation and
-same-capture assumptions below. G.I1 is integrated; default3 and active34/original19
-business oracle identities remain unchanged. The amendment adds mandatory qualifiers,
-not new manifest rows or permission to activate dispatch.
+Status: implemented and scoped technically qualified, 2026-12-10. Owner: PM acceptance owner.
+R1/R2/R3 amendments are implemented and independently signed off. Default4, operator
+commands and guarded startup are qualified on synthetic/installed-runtime evidence.
+Active34/original19 business assertions remain unchanged. This is not real deployment,
+old-store enrollment, live-provider qualification or human acceptance.
+Current behavior: ../../docs/current-baseline/supplemental-input-grants.md and
+../../docs/current-baseline/receiver-maintenance.md. Preparation sections below retain
+historical decisions and evidence; `tasks.md` records final bindings and remaining scope.
 R2: new use permission, public contract and cross-boundary evidence acceptance.
 Attachment to the existing change; `tasks.md` is the only execution state.
 The parent's continuing technical delegation applies; no additional user stop.
-No product/profile activation or active-manifest edit is authorized by this artifact.
+Execution authority comes from the owner decisions recorded in `tasks.md`.
 
 ## Decision and limits
 
