@@ -68,3 +68,54 @@ The system SHALL expose explicit grant/revoke and zero-or-one selection through 
 - **GIVEN** a real E capture and trusted local default composition
 - **WHEN** an owner grants use, starts and observes the selected summary, then revokes use
 - **THEN** one attempt and one POST are retained and revoked observation returns a permission error.
+
+### Requirement: Receiver changes are fenced before automatic recovery
+
+Both host startup paths SHALL hold an exclusive durable nonsecret receiver/profile binding before runtime initialization. Same-config dirty recovery MAY proceed. Changed configuration SHALL require pause, empty public work/exposure inventory, flushed state and confirmed normal stop. Keys and credential hashes SHALL NOT enter the binding. Unbound nonempty stores SHALL require explicit safe adoption.
+
+#### Scenario: Changed receiver cannot recover queued work
+- **GIVEN** retained undispatched work and a dirty binding
+- **WHEN** provider, model, base URL or profile configuration changes
+- **THEN** startup refuses before the runtime factory; unchanged configuration may recover under the same binding.
+
+#### Scenario: Normal stop alone is not safe transition proof
+- **GIVEN** a bound host with no verified drain or with incomplete stop
+- **WHEN** a different receiver is selected
+- **THEN** transition is denied; only empty public inventory plus flush and confirmed normal context exit permits it.
+
+### Requirement: Supplemental activation requires all purpose consumers
+
+The system SHALL keep supplemental dispatch inactive until current read, reuse, adoption and persistent-purpose guards are qualified together. Dependency purpose SHALL derive from original input and inherited baselines, not output citations. Adoption SHALL NOT widen purpose. Revoked history SHALL remain internally integrity-verifiable without preventing independent clean work.
+
+#### Scenario: Uncited supplemental input still denies persistent reports
+- **GIVEN** real retained supplemental input with a response citing only primary fields
+- **WHEN** a persistent report is requested under summary-only consent
+- **THEN** admission fails before mutation or secondary model dispatch.
+
+#### Scenario: Revoked history does not poison independent clean work
+- **GIVEN** an accepted supplemental summary whose use is revoked
+- **WHEN** a new summary excludes that input and baseline
+- **THEN** clean acceptance is allowed under revision CAS while reads of the revoked summary still deny.
+
+### Requirement: Same capture supports distinct semantic revisions
+
+Acceptance SHALL allow the same capture for a genuinely changed profile or selected input while preserving exact historical contracts, revision CAS and input idempotence. Capture order SHALL NOT move backward. Equivalent semantic input SHALL reuse existing acceptance rather than issue a duplicate revision.
+
+#### Scenario: Same capture survives profile and selection changes
+- **GIVEN** a real accepted v3 or empty-selection v4 summary
+- **WHEN** the same capture is analyzed under v4 or a changed authorized selection
+- **THEN** the next revision is readable and replayable without rewriting receipts or forcing recapture.
+
+### Requirement: Retained authority exceeds syntax validation
+
+Current retained resolution SHALL compare every dependency against the real grant, captured snapshot and permitted model binding even when request hashes and envelopes are self-consistent. The Project authority lock SHALL span the check and durable dispatch claim.
+
+#### Scenario: Rehashed foreign target remains unauthorized
+- **GIVEN** a valid upstream-produced selected input
+- **WHEN** target999, snapshot digest or model binding is substituted and hashes regenerated
+- **THEN** retained resolution rejects before dispatch despite valid request syntax.
+
+#### Scenario: Dispatch claim holds the shared revocation boundary
+- **GIVEN** a valid selected input and the Project authority boundary
+- **WHEN** the durable Git dispatch claim is appended
+- **THEN** that same boundary is still held; check then unlock then claim is forbidden.

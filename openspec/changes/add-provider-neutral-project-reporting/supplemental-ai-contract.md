@@ -1,6 +1,10 @@
 # INPUT-G: authorized retained supplemental summary input
 
 Status: proposed, preparation only, 2026-12-09. Owner: PM acceptance owner.
+Review amendment: R1/R2/R3 at635fc5f supersede the original startup/activation and
+same-capture assumptions below. G.I1 is integrated; default3 and active34/original19
+business oracle identities remain unchanged. The amendment adds mandatory qualifiers,
+not new manifest rows or permission to activate dispatch.
 R2: new use permission, public contract and cross-boundary evidence acceptance.
 Attachment to the existing change; `tasks.md` is the only execution state.
 The parent's continuing technical delegation applies; no additional user stop.
@@ -25,7 +29,8 @@ Alternatives: (a) silently reinterpret E custody as model consent: rejected;
 recipient identity contract and is **unsupported here**. Current `TaskRunAdmissionMetadata`
 exposes provider/model/runtime version, not endpoint/tenant/store identity. Provider/model
 labels are not an endpoint allowlist. Consent here explicitly targets the locally configured
-embedded summary runtime on this installation, not an arbitrary remote endpoint. Never
+embedded summary runtime on this installation, including installation-admin gateway
+reconfiguration AFTER the R1 safe lifecycle boundary, not an arbitrary remote endpoint. Never
 present it as endpoint-scoped consent. Endpoint/tenant scope remains unsupported, not an
 implicit follow-on implementation requirement or another user approval checkpoint.
 
@@ -289,7 +294,7 @@ its old profile is no longer declared. `admission/task_recovery.py::_restore_req
 cannot requeue an undispatched v3 request without its declared profile; recovery marks
 it interrupted/indeterminate. This is NOT transparent queued-work migration.
 
-Safe promotion contract: use the existing maintenance admission pause; require public
+Safe promotion contract (strengthened by R1 below): use the existing maintenance admission pause; require public
 `operations.outstanding_work()` empty for task/chat IDs, admissions, cleanup AND exposed
 run IDs, then verified persistent-state flush/complete stop. Retain existing backup/
 maintenance receipts and restart same store/App with the new immutable current profile.
@@ -335,18 +340,199 @@ System validation is not F7 human adoption; adoption itself must check current a
 
 ## Budget, non-goals and validation handoff
 
-At most3 implementation increments under the existing parent:
-1. G1/G3: use-consent DTO/repository/CAS/audit and pure v4 validator/profile. Owner tests:
+At most3 implementation increments under the existing parent, superseding the earlier
+I2-before-I3 activation order:
+1. G.I1 DONE — G1/G3: use-consent DTO/repository/CAS/audit and pure v4 validator/profile. Owner tests:
    new `test_summary_use_grants.py` and `test_supplemental_summary_validation.py`.
-2. G2/G4/G6/G8: exact retained builder, same runtime selection, dispatch/acceptance fences,
-   existing command entry and v3→v4 replay/default/maintenance qualification above.
+2. G.I2 — G2/G4/G5/G6/G7 and R1/R2/R3: exact retained builder, same runtime selection,
+   atomic dispatch/acceptance, same-capture history, ALL required current-consumer and
+   persistent-purpose guards. Internal scaffolding may commit dormant; no default4 or CLI
+   supplemental dispatch before these joint gates. Add the guarded receiver lifecycle.
    Add focused tests in new `test_supplemental_summary_fences.py`; no old oracle edits.
-3. G5/G7: material/reuse/delta/adoption/report admission/read siblings and human-doc updates.
+3. G.I3 — final G8 operator/default-composition/runtime qualification and human-doc updates.
    New `test_supplemental_summary_consumers.py` must cover the table's unqualified siblings,
    including empty-selection reuse, supplemental-only change, model mismatch, replay after
    revoke and common draft/authoring/linked/preparation admission. Stop/replan rather than
    extending scope or claiming those cases from the frozen subset.
 
+## Review635fc5f amendments: mandatory before activation
+
+These are accepted finding repairs under the same change, not a new approval/plan.
+The external three passing checks are I1 owner evidence, not proof of these lifecycle
+and consumer claims. Existing G3 is pure membership validation: target101 tests “not
+parent”, not retained-target identity. Preserve its body and genuine E specimen.
+
+### R1: receiver binding fences automatic recovery before initialize
+
+Actual entrances are `serve.Command._run_bound_server` and
+`local_runtime.local_task_run_port`, both currently calling `start_blocking` directly.
+`MetricsHost.__init__` is not a lifecycle owner. Dev12 `DomainServices.initialize`
+starts recovery before yielding the handle; `_restore_request` requeues undispatched
+work using current model configuration, outside the Dashboard claim. Checking metadata
+after startup or only at a new summary POST cannot close this gap.
+
+Minimal internal host API, proposed in `ai_host/receiver_binding.py`:
+
+```python
+guarded_runtime(settings, host, apps, *, start_timeout, runtime_factory=None)
+# Context manager yields the original runtime handle; None selects installed start_blocking.
+authorize_receiver_transition(handle, *, timeout)
+# Calls public pause + inventory; records a candidate proof inside the owning context.
+class ReceiverBindingError(Exception):
+    code: str
+```
+
+Both production entrances MUST use this context, never a parallel runtime/store.
+Hold one exclusive, bounded, non-reentrant receiver-binding lock for the canonical
+existing state root for the whole context, including factory startup, rollback and
+confirmed stop. Use atomic/fsynced host-owned `receiver-binding.json` in that same state directory;
+do not modify runtime SQL. Bind schema version, App ID, receiver fingerprint, exact
+registered profile catalogue digest, monotonic binding epoch and lifecycle generation.
+State is `active_dirty` BEFORE invoking the factory. Crashes, failed startup, ordinary
+stop, missing/incomplete proof and uncertain writes stay dirty/fail closed.
+
+Fingerprint only validated nonsecret provider, model and base URL (scheme, normalized
+host/default port, exact path; no lossy path normalization). Reject URL userinfo,
+query and fragment rather than persisting/hashing credentials. Never access/hash API
+key values, passwords, bearer tokens or secret environment values. Raw base URL need
+not be logged/persisted; retain only the canonical nonsecret configuration digest.
+Identical labels with a different URL MUST differ. Missing-model state is explicit
+and must not silently match a configured receiver. Bind profile set/digests separately.
+
+Same-config dirty restart is allowed so the SAME receiver can perform normal runtime
+recovery; changed receiver/profile while dirty fails `RECEIVER_TRANSITION_REQUIRED`
+BEFORE the runtime factory. Hold/validate the binding before automatic recovery,
+not merely before a Dashboard producer context. API key rotation at the same endpoint
+is intentionally outside this fingerprint: it can change the real tenant. Consent
+is installation-admin trust, NOT tenant proof, and neither hashes nor runtime labels
+can establish tenant identity. Tenant-scoped permission remains unsupported.
+
+`authorize_receiver_transition` may only accept a handle owned by this live context;
+no caller-supplied boolean/proof JSON. Under one deadline call `pause_admission`, require
+empty task/chat/exposed IDs, zero admissions and cleanup via public `outstanding_work`.
+Keep admission paused through exit, recheck inventory before stop, and require normal
+owner exit plus actual context exit with `completed`, `persistent_state_flushed` and
+no unclosed resources. Only then durably write `safe_transition` bound to this generation,
+receiver and profile digest. `StopResult` alone is never drain proof; an exception after
+the candidate proof invalidates it. The next startup consumes proof atomically by writing
+dirty for the new configuration/epoch before factory invocation. Replayed/corrupt/missing
+proof cannot authorize a transition. Reconcile this with existing maintenance drain;
+do not replace its HTTP/project-producer drain with only a runtime inventory.
+
+Error codes: `RECEIVER_BINDING_BUSY`, `RECEIVER_BINDING_UNBOUND`,
+`RECEIVER_CONFIG_INVALID`, `RECEIVER_TRANSITION_REQUIRED`,
+`RECEIVER_DRAIN_INCOMPLETE`, `RECEIVER_STOP_UNCONFIRMED`; sanitize messages.
+Missing binding is fresh ONLY if under the lock the state root is proven absent/empty
+(excluding this guard's own lock). Existing nonempty/unbound state refuses before factory.
+Safe adoption is an explicit maintenance migration: retain backup/inventory, identify
+the actual previous nonsecret receiver/profiles, stop all old owners, then enroll that
+EXACT prior configuration under the same binding lock, dirty BEFORE recovery. Do not
+permit a proposed changed configuration as the adoption identity. If the previous
+identity cannot be established, adoption is blocked, not guessed from current settings.
+Recover/observe under the old identity, resolve exposures only with independent evidence,
+then drain/flush/stop to authorize a later change. Adoption is outside automatic startup;
+its operator command/provenance receipt must be qualified before use on an old store.
+
+New pure boundary-spy qualifiers in `ai_host/tests/test_receiver_binding_amendment.py`
+cover same-config queued recovery, changed provider/model/URL/profile zero factory calls,
+normal stop without drain, abnormal exit, unconfirmed stop, outstanding work, unbound
+stores, lifetime lock and credential handling. They do NOT claim real SDK recovery.
+G.I3 additionally requires actual BOTH entrance-to-guard composition witnesses in new
+owner tests, alongside the unchanged frozen installed-host same-store selector (which
+tests raw runtime compatibility, not this new host fence). A new guarded-context
+owned-loopback queued recovery witness must show unchanged config recovery vs changed
+config pre-factory refusal. Do not edit the frozen qualifier to disguise this gap.
+No real model/new SDK testkit/full native suite is required.
+
+### R2: joint activation, input dependency purpose and shared authority fence
+
+Activation is atomic across G.I2 + required consumer guards formerly deferred to G.I3:
+default4, CLI dispatch and ordinary-host registration stay OFF until the gates below.
+Adoption cannot widen purpose. Supplemental taint is the union of ORIGINAL input
+dependencies and inherited baseline dependencies, even when output cites only `fields`.
+Compute/verify that closure from retained original inputs; never infer “clean” from
+output refs, rendered evidence, omission of a supplemental narrative, or mere hashes.
+
+Separate historical integrity reconstruction from current eligibility. Immutable revoked
+records remain integrity-verifiable internally; they are not public readable/reusable
+content. A genuinely new clean preparation may omit revoked/incompatible baseline and
+rebuild primary facts, retain revision CAS, and accept on the same capture. It must not
+copy old narrative/dependency bytes or permanently poison the whole source archive.
+Pending/unknown earlier execution still blocks unsafe new work under existing rules.
+Public attempt/review/trust/adoption deny revoked content. Internal recovery may read
+the immutable original request solely for principal-gated bounded original-key lookup/get/
+result observation; never POST, renew deadline, expose text, or bypass acceptance checks.
+
+The existing `_authority_boundary` no-change Project write is the shared serialization
+lock with E/use revoke. Hold it around current-use/grant validation AND the durable Git
+dispatch claim; check→unlock→claim is invalid. Use a single lock order (Project authority
+then archive); nested helpers must not invert it. Acceptance and dependency-bearing
+adoption/persistent admission likewise check under the same authority/CAS boundary.
+No database transaction spans a model call; durable-claim-wins remains the honest fence.
+
+| Producer/authority owner | Consumers that MUST pass before activation | Discriminating gate |
+| --- | --- | --- |
+| Original input + baseline dependency closure / `summary_material` | `summary_journal_reads`, no-work reuse, `_trusted_analysis_baseline`, `summary_adoption` | revoked/current read and adopted/inherited uncited dependency cases; clean-after-revoke amendment |
+| `summary_analysis` and `summary_journal` | claim, acceptance, unknown recovery | same Project boundary through Git claim amendment + existing G4 original-key unknown |
+| Verified source dependency purpose / `report_sources` | drafts, authoring drafts, linked revision drafts, period view drafts, preparations | common pre-mutation admission; uncited real-producer refusal amendment plus sibling negative selectors |
+| Same dependency closure | `report_assists`/secondary AI, publications, export and period reads | no forwarding/persistent copy under summary-only consent; no grandfathered purpose via adoption |
+
+No sibling is waived by one draft test. Before activation the implementation owner must
+add focused negatives in `test_supplemental_summary_consumers.py` for every listed
+persistent entry, inherited adopted baseline, and secondary AI. The amended eight
+nonhost nodes below are targeted counterexamples, not an exhaustive substitute.
+
+### R3: nondecreasing capture order with semantic revisions
+
+`summary_material.verified_accepted_material` currently requires `index > previous_index`.
+Replace that assumption with nondecreasing capture order PLUS exact semantic-input
+identity, revision CAS and historical contract verification. Same capture with changed
+profile or exact selected-use set may create the next revision; backward capture is
+forbidden. The source identity stays fixed. Equivalent same-profile/selection/input
+returns the existing no-work/acceptance, not an automatic duplicate revision.
+Expected revision alone must not manufacture a new semantic request. Derive attempt/key
+from the real changed input; never rewrite or randomly re-key an old request/receipt.
+
+New `test_supplemental_ai_review_amendment.py` uses actual E capture/ORM/archive and
+real services with only the external model boundary scripted: v3 acceptance then promote4
+on the SAME capture, and v4 empty→selected on the SAME capture; both must read/replay
+all revisions under their exact persisted contracts without changing old bytes. No forced
+recapture. It also checks uncited supplemental→report refusal and revoked uncited
+history→independent clean summary (old read remains denied).
+
+Retained-resolution seam proposed in `services/summary_supplemental.py`:
+`verify_retained_supplemental_input(archive, authority, actor, project_id, stage_id,
+prepared, *, model_identity) -> None`. It resolves every manifest/evidence/baseline
+dependency against real current grants and retained snapshots; raises existing typed
+scope/evidence/source errors. Call it from prepare/claim/accept/rebuild as appropriate,
+inside the enclosing authority boundary for decisions. Tests compare a valid upstream
+input, then target999, snapshot digest and model mutations with regenerated canonical
+input hash/request/UUID. Syntax/request validation alone must pass; owning retained
+resolution must reject. This defeats not-parent/hash-only validators without forging
+an accepted record. Pure G3 remains useful but insufficient authority evidence.
+
+### Amendment validation and source binding
+
+Amendments are mandatory qualifiers for G2/G4/G5/G6/G7/G8, not activated feature rows.
+First checks are the two new `test_*amendment.py` files through the owned no-dotenv runner,
+in separate host/nonhost processes, 300s operation/5s cleanup. New nonhost nodes assert
+the missing exact composition signature (or import the decided retained resolver) before
+expensive E capture. Host nodes import the decided guard inside the body before any
+runtime call. Expected failure is authoring readiness, never acceptance PASS.
+Do not run installed-runtime tests in this preparation. Once implemented, run each
+storage scenario separately (expected60–180s; same-capture multi-accept may need splitting
+if it cannot finish300s, never raise caps). Host pure spies should take under15s; owned
+loopback qualification requires its own measured ≤300s packet and clean shutdown.
+Bind activation evidence to final product SHA, admitted dev12 manifest, exact3/4 profile
+digests, original34/19 oracle identities, new amendment hashes, both startup paths and
+per-selector JUnit/Job. Re-run changed consumers if those inputs move. No product,
+manifest, parent tasks or frozen fixture modifications are authorized here.
+
+### Original preparation evidence (historical, before G.I1)
+
+The following original measurements/exceptions are retained as history, not claims about
+the current I1 tree. Review-amendment closure uses only the new selectors above and keeps
+active34/19 unchanged; original26/E22/F evidence is not rerun or rewritten.
 Preparation gate profile: **governance**, scoped contract/oracle preparation only.
 First focused check: owned runner selecting `test_supplemental_ai_schema_proposal.py`.
 Then explicit collection and non-strict xfail execution of dedicated business/consumer/scope

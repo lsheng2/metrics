@@ -7,9 +7,9 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: G.I1 integrated at58d4ccb; defaultv3 unchanged, no supplemental model dispatch.
-Next: external focused review of G consent/recipient/revocation consumers, then G.I2 dispatch wiring.
-Blockers: G review pending; parent body/profile, protection, AIB consumers and external/human gates remain open.
+Now: external G review accepted after source verification; G.I1 retained, defaultv3 unchanged.
+Next: implement the frozen receiver startup guard, then G.I2 with same-capture and mandatory consumer gates.
+Blockers: three pre-activation contract gaps; parent protection/AIB/external/human gates remain open.
 Active34 adds only approved G1-G8; original26/oracle assertions unchanged. SUMMARY final binding remains open.
 D/E completed receipts and all parent requirements retained; baseline62/allow edges unchanged.
 Assumptions: admitted dev12/de8c007, synthetic nonhost, original Job300s/cleanup5s; no real providers/models/data migration.
@@ -20,36 +20,45 @@ Authority: continuing approval2026-12-08T22:59:37.698+08:00 remains limited to t
 
 ## Current Owner Decisions
 
-- G.I1 integrated origin58d4ccb11532ba7411ebbd0c7c680b6b94f16eec; exact registration receipt retired
-  only after ls-remote identity verification. Product review diff is0203f45..58d4ccb.
+- External review2026-12-09T19:52 accepted: no proven G.I1 rollback defect; fix three
+  pre-activation gaps, not classify unimplemented I2/I3 as current regressions.
+  R1: dev12 initialization requeues undispatched work using current model config before
+  Dashboard claim checks. Host must fence receiver configuration before runtime factory/recovery;
+  same labels/different gateway is configuration drift, not equivalent receiver identity.
+  R2: no supplemental dispatch activation until current read/reuse/adoption and ALL persistent
+  report/secondary-AI admission gates exist. Use original/inherited input dependencies, not cited refs.
+  R3: legitimate profile/selection change may accept next revision on the same capture;
+  retain exact historical reconstruction/CAS/idempotence; never force recapture or rewrite old bytes.
+  Reviewer3PASS raw Job/JUnit verified at
+  `D:\AIGC\supplemental-ai-review-20261209\review-635fc5f-1926`; root0/normal/complete-empty.
+  Parent verified recovery source, report material path and strict capture-index rejection.
+  Existing acceptance author amends only G contract/new focused oracles under continuing authority;
+  original19 tests stay frozen. No new broad review, runtime upgrade, store reset or live action.
+  Review amendment accepted under continuing delegation: updated G contract/delta,
+  test_receiver_binding_amendment17 and test_supplemental_ai_review_amendment8 plus dedicated support.
+  Evidence `D:\AIGC\g-review-amend-1209\amendment-receipt.json`,
+  SHA256=d6bebaceee34c69150d2f2eb873c0bf1e7dc910cfd32a924572c7c2528d9d516.
+  Parent verified all five artifact hashes, protected34/original19 and product hashes, raw receipts.
+  Preparation25XFAIL is missing-seam proof only; actual host/nonhost qualification remains pending.
+  Guard holds one recipient-binding lock through runtime lifetime, dirty-before-initialize;
+  changed config needs public pause/empty inventory plus normal flushed completed stop.
+  Same-config dirty recovery allowed; nonempty unbound state requires qualified explicit adoption.
+- G.I1 origin58d4ccb verified; receipt retired in635fc5f. Product review diff0203f45..58d4ccb.
 - Resume2026-12-09T18:00+08:00: owner requests continued implementation; if external review is needed,
   stop at its concrete boundary and supply a prompt. Do not delegate the entire task away.
-  Previous implementer failed with402 quota after partial edits, not a completed or untouched increment.
-  Rg=`D:\AIGC\supplemental-ai-implementation-20261209`; i1-01 had12FAIL/19PASS,
-  i1-02 had3FAIL/9PASS; both emergency-empty. Current owner tests already corrected two
-  authoring errors (empty regex warning and AnalysisError type) before the interruption.
-  resume-01 reproduced the remaining missing supplemental namespace; implemented bounded source/ref validation.
-  resume-03 strict25PASS includes G3, original delta consumers and isolated Django/schema check.
-  resume-04 actual capture/local-read1PASS, race2FAIL due to new test's wrong busy-code expectation.
-  Existing ORM contract is PROJECT_BUSY, not STORAGE_UNAVAILABLE; no production weakening.
-  resume-05 race2PASS and new revoke-boundary lock translation1FAIL; fixed missing storage_errors scope.
-  resume-06 strict39PASS: consent/CAS/rollback/revoke/races, pure G3, original E owners/delta/schema.
-  resume-07 actual E capture/local-read1PASS separately, normal-empty; final union40 unique checks.
-  Only G3 frozen xfail removed, AST otherwise identical; other14 G proposal artifacts unchanged.
-  Final module gate resume-module-02 checks1575/baseline62 with one exact dated registration;
-  size20/whitespace/strictOpenSpec pass. No historical F/E full rerun or defaultprofile activation.
-  These are G.I1 owner evidence, not G1 end-to-end or wholeG acceptance. Defaultv3 remains unchanged.
-  External review requested per owner: one bounded permission/recipient/revocation-consumer check
-  before wiring model dispatch, including whether summary-only report refusal is an acceptable scope.
-  Review implementation and frozen G design together; do not reopen C/D/E/F or add a broad audit.
+  Completed G.I1 recovery/failure/identity/gate records remain at
+  `635fc5f:openspec/changes/add-provider-neutral-project-reporting/tasks.md` and
+  `D:\AIGC\supplemental-ai-implementation-20261209\resume-01..07`.
+  Final40 unique checks normal-empty; only G3 marker removed. These qualify G.I1 owner
+  boundaries, not G1 end-to-end or wholeG; no F/E broad repeat or defaultprofile activation.
 
 - Checkpoint 1: approved under continuing owner authority2026-12-08T22:59:37.698+08:00
   against G proposal4a404d70beedec5d8da7f1006d1e3408e14412e1; exact eight-row append,19 business nodes,
   mandatory separate installed-runtime qualifier and three implementation increments are accepted.
   This is delegated technical execution, not a new human acceptance or live/data activation.
 - [x] G.I1 - Explicit use-consent DTO/repository/CAS/audit and pure immutable v4 profile/validator.
-- [ ] G.I2 - Real retained input, v4 empty-selection/v3-history behavior, dispatch/acceptance fences.
-- [ ] G.I3 - Revocation-aware read/reuse/adoption/report siblings, operator entry and same-store qualifier.
+- [ ] G.I2 - Retained input, same-capture history and dispatch/acceptance fences; mandatory read/persistence gates before activation.
+- [ ] G.I3 - Operator/default activation only after G.I2 gates; same-store recipient/recovery qualifier and final consumer closure.
 - G preparation under continuing delegation: E collection/local-read custody is not model consent.
   Choose explicit summary-only use consent to the configured installation plus exact profile/provider/model;
   do not claim unsupported endpoint/tenant-specific consent. Durable dispatch claim is the revocation fence,
