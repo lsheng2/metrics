@@ -8,7 +8,7 @@ from project_management.app.domain.captures import (
     ArchiveError, CaptureMetadata, CaptureMetadataPage, CapturePage, CaptureReceipt, SourceChainPage,
 )
 from project_management.storage.objects import ObjectStore
-from project_management.storage.paths import validate_uuid
+from project_management.storage.paths import read_bytes, validate_uuid
 from project_management.app.spi.archive_reads import ArchiveBlobRequest
 
 
@@ -49,7 +49,29 @@ class ArchiveReads:
         if (admitted.get('intent_hash') != content_hash(manifest.intent)
                 or type(limit) is not int or limit <= 0 or reference.size_bytes > limit):
             raise ArchiveError('ARCHIVE_MANIFEST_INVALID')
+        self._require_raw_page_provenance(repository, manifest, admitted, reference)
         return ObjectStore(repository.objects, limit).read(reference)
+
+    def _require_raw_page_provenance(self, repository, manifest, admitted, reference):
+        # Validate the original context, not possession of a body hash copied into another manifest.
+        pending = self._pending(manifest.intent)
+        try:
+            original = decode_json(read_bytes(pending.root, 'intent.json'))
+            declared = decode_json(repository.read_file(
+                f'captures/{manifest.intent.capture_id}/page-intents.json',
+            ))
+            matches = [row for row in declared if row['page_id'] == reference.page_id]
+            recorded = decode_json(read_bytes(pending.root, f'pages/{reference.page_id}/intent.json'))
+            if (original != admitted or matches != [recorded]
+                    or recorded['intent_hash'] != content_hash(manifest.intent)
+                    or pending.read_page(reference.page_id).reference != reference):
+                raise ArchiveError('ARCHIVE_MANIFEST_INVALID')
+        except ArchiveError as error:
+            if error.code == 'ARCHIVE_RAW_PAGE_MISSING':
+                raise ArchiveError('ARCHIVE_MANIFEST_INVALID') from None
+            raise
+        except (KeyError, TypeError, ValueError):
+            raise ArchiveError('ARCHIVE_MANIFEST_INVALID') from None
 
     def read_snapshot(self, actor, project_id, stage_id, capture_id, source_key):
         repository = self._read_repository(actor, project_id, stage_id)

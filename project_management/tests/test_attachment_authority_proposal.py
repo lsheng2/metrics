@@ -23,7 +23,6 @@ from provider_sync.app.api.access_contracts import AccessError
 pytestmark = pytest.mark.django_db(transaction=True)
 
 
-@pytest.mark.xfail(reason='ATTACH-H1 missing attachment workflow', strict=False)
 def test_owned_local_workflow_exact_bytes_replay_and_revoke(source_factory):
     from project_management.app.api.supplemental_inputs import AttachmentGrantRequest
     from project_management.management.commands.project_inputs import Command
@@ -149,7 +148,6 @@ def test_capture_selection_denial_does_zero_io(source_factory, fault):
     assert (s.inventory(), len(s.credentials), len(s.transport.sent)) == before
 
 
-@pytest.mark.xfail(reason='ATTACH-H3 missing current relation/source fences', strict=False)
 @pytest.mark.parametrize('fault', ['removed', 'id-absent', 'principal', 'disabled'])
 def test_current_relation_and_source_precede_binary_get(source_factory, fault):
     from project_management.app.api.supplemental_inputs import AttachmentRead

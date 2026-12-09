@@ -9,7 +9,7 @@ from project_management.services.dependency_capture import DependencyCapture
 from project_management.services.capture_attachment_selection import admit_attachment_selection
 from project_management.services.input_grants import SupplementalInputService
 from provider_sync.app.api.access import ArchivePageSink, ProviderAccessService
-from provider_sync.app.api.access_contracts import AccessError, validate_context
+from provider_sync.app.api.access_contracts import AccessContext, AccessError, CaptureLimits, validate_context
 
 
 class ProjectCaptureService:

@@ -7,8 +7,8 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: G.I1-I3 integrated at10df946b1033c684e9020bbce3db904581613429; origin verified and scoped review PASS.
-Next: integrate H.I2 internal custody, then H.I3 default CLI/output/recovery and final frozen qualification.
+Now: G integrated; H41 and native output repair qualified, final focused H review PASS.
+Next: integrate H and prepare bounded product-protection contract; AIB/external/human obligations remain.
 Blockers: parent binary attachments/protection/AIB/external/human gates remain open; G technical review closed.
 Active40 adds only approved ATTACH-H1..H6 to original34; prior assertions unchanged. SUMMARY final binding remains open.
 D/E completed receipts and all parent requirements retained; baseline62/allow edges unchanged.
@@ -24,41 +24,38 @@ Authority: continuing approval2026-12-08T22:59:37.698+08:00 remains limited to t
   proposal d80a665, exact six-row/41-node append; original34 and G/profile bytes unchanged.
 - [x] H.I1 - Owned observed metadata/attachment grant/CAS and selection admission; valid binary selection still refuses before IO.
 - [x] H.I2 - Internal binary custody with current/raw-read/provenance/in-flight fences; CLI activation remains H.I3.
-- [ ] H.I3 - Recovery/adversarial/default-command qualification and one scoped review; no model purpose.
-- H.I1 `D:\AIGC\h-1210\qualification-summary.json`: exact42 unique PASS/13 normal-empty Jobs,
-  parent verified raw command/Job/JUnit hashes,1197 final inputs and19 owned paths.
-  Nine frozen H2 nodes executed with --runxfail, only two proven-green markers removed; AST unchanged.
-  Shared ORM attachment-kind isolation preserves E/G grants; default list/grant/revoke is usable.
-  Valid binary selection remains CAPABILITY_UNAVAILABLE before IO; H1/fullH acceptance is not claimed.
-  q03 refreshes explicit evidence admission, q04 E default command; dependency-scoped reuse recorded.
-  Django schema/check and module1609/baseline62 pass; no boundary exception or product profile change.
-  H.I2 `D:\AIGC\h-1210\h2-qualification-summary.json`:56 unique checks/18 normal-empty Jobs;
-  parent verified28 owned hashes,1226 final inputs and raw receipts. No added boundary allowance.
-  Main b10..26 evidence reused only on unchanged branches; b30 refreshes corrected finalized replay
-  against later Git trees, revocation and positive bytes. Earlier failed receipt drift remains diagnostic.
-  Only4 new xfail markers removed;41 frozen bodies/helpers unchanged. Cumulative19/41 nodes,
-  H2/H6 scoped DONE;22 named business nodes and default capture/read-file/repair qualification remain.
-  No attachment model purpose, real provider qualification or actual data migration is inferred.
-- Attachment preparation found a provider-reference gap, not a coding approval gate:
-  official9.12 metadata documents a download URI; current10.3-family spec identifies10.3.29,
-  not historical10.3.26. `evidence/attachment-provider-reference.json` preserves sources/hashes.
-  No binary DTO/oracle invented. One bounded clarification distinguishes documented parent/attachment
-  identity facts from our fail-closed direct-200/no-redirect transport policy before parking this scope.
-  Narrowing accepted after official9.12 AttachmentJsonBean.getId/converter/Attachment.getIssue evidence:
-  primary-parent explicit attachment ID plus current metadata content URI is sufficient for authoring.
-  Direct complete200/identity encoding/no redirects/ranges/exact size/original budgets are application
-  restrictions, not claims about every Jira deployment. Missing explicitID refuses; never derive fromURI.
-  Same-length200 login/error bytes cannot be universally detected by MIME/hash; deployment remains unqualified.
-  Continue the original authoring task with one genuine adapter/record_map/archive producer proof,
-  preserving earlier research and unchanged G schema/active34; no attachment model purpose.
-  H proposal pre-freeze correction: make shared-download budget distinct from per-response limits;
-  distinguish transport-delivered body from octets beyond HTTP framing; qualify actual parser setup.
-  Current/raw-read and in-flight replay fences must accompany first binary retention, not follow it.
-  Final H proposal accepted under continuing delegation: six groups/41 nodes, at most3 increments.
-  `D:\AIGC\attachment-proposal-1210`: x01/x02 each41XFAIL, p01 metadata producer1PASS;
-  revised f01 parser2PASS/13XFAIL, c02 collection44 only; all normal-empty.
-  Parent verified eight final artifact hashes and exact41 node mapping; product/active34 unchanged.
-  Body custody remains separate from model purpose; current/raw guards precede first binary publication.
+- [x] H.I3 - H41/output/recovery/default CLI qualified; focused review and native P1 repair signed off.
+- H.I1 integration dc8ddff; exact42-check/13Job proof,1197 input hashes and pending-IO boundary remain
+  in `eb2a710:openspec/changes/add-provider-neutral-project-reporting/tasks.md` and h-1210 qualification-summary.json.
+  H.I2 exact56-check/18Job/source binding/replay-repair records are retained in
+  `eb2a710:openspec/changes/add-provider-neutral-project-reporting/tasks.md` and h2-qualification-summary.json.
+  H.I3 default binary CLI/output/recovery implemented, not committed;41/41 frozen nodes have proof.
+  c17 H4 failure is confirmed oracle setup: source_factory producesmetadata sequence1, bodycapture sequence2;
+  unchanged build_initial_input correctly rejects sequence2. Neither provider nor G regression.
+  Acceptance owner authorized to replace only H4's initial-builder setup with the real cumulative chain
+  under continuing delegation; preserve every business assertion, source producer and active40.
+  `D:\AIGC\h-1210\h3-oracle-contradiction.json` binds the two actual manifests and originalfailure.
+  Other HIII50 unique checks/28 authoritative Jobs normal-empty; no broad repeat for this setup correction.
+  Approved H4 setup amendment receipt312a60eb... preserved all8 assertions; d01/d02 both normal PASS,
+  Job102.504/102.088s, followed only by marker removal. h3 final52fresh/30Jobs, all normal-empty.
+  Parent verified exactH41 coverage,14owned hashes and1232 current inputs; no whole-parent claim.
+  Focused final reviewer c76f4c07 checks H only; C/D/E/F/G and universal deployment remain out of scope.
+  Final H review P1 (now fixed): _attachment_file._cleanup checked identity then path-unlinked after
+  parent protection exits; real rename/replacement can cause deletion of an independent file.
+  `D:\AIGC\h-final-review-1210\r02-native-framing` preserves the native counterexample that blocked initial H approval.
+  Same implementer repairs by retaining native leaf handle through publication and handle-bound deletion;
+  rechecking a pathname is not a fix. Only output owner/default CLI evidence is invalidated.
+  P1 repair fix04..07:21 unique PASS/4normal Jobs; parent verified raw hashes and1233 unchanged inputs.
+  CreateFileW/WriteFile/FlushFileBuffers/FileRenameInfo/FileDispositionInfo retain one leaf handle
+  through cleanup inside parent pins. No path unlink/reopen fallback; old RED remains intact.
+  fix06 refreshes H1,fix05 default composition; other40 nodes do not execute leaf output and are reused.
+  Reviewer c76f4c07 closed P1 and signed scoped H PASS; followup-f01 independently2PASS normal-empty,
+  JUnit c4cafccc9fb95a7b389b795eb4bae14bc7d894f58d10e4f8799d1a8f5ced6205. Parent verified.
+- H source research, narrowed authoring decision, producer/parser setup proof and budget-oracle
+  corrections remain in `d80a665:openspec/changes/add-provider-neutral-project-reporting/tasks.md`
+  and evidence/attachment-provider-reference.json. Official9.12 identity/URI facts ground the subset;
+  no claim that every deployment supports direct200/identity coding or detects arbitrary same-length login pages.
+  Binary custody never grants model purpose; current/raw/in-flight fences accompany first publication.
 - Owner continuation2026-12-09T23:33:33+08:00: "i'm going to sleep now. i authorize you
   everything for following execution until the full topic can be closed".
   Continue planned implementation, verification, integration and necessary technical decisions without
@@ -106,14 +103,8 @@ Authority: continuing approval2026-12-08T22:59:37.698+08:00 remains limited to t
   invalid empty-ticket33 evidence remains historical only. No synthetic compatibility restored.
   Final19-product aggregate c16be244483143cfe636f7b10a881484f7667baf18d5b4fd4724f277275eb908.
   F origin integration/eleven receipt retirements:69fa369; baseline62 unchanged.
-- [x] Final source-valid F: R\p1-q01..33 exact frozen33; p1-o01..10 affected owners12.
-  All45 unique nodes/43 Jobs root0/normal/complete-empty, no failure/retry/emergency.
-  R\p1-wave-results.json binds selectors/commands/Job/JUnit; p1-wave-acceptance.xml contains only new33.
-  p1-wave-before.json/after.json bind identical100 input paths; parent rechecked all current hashes.
-  Job sum3771.915s; wave wall3961.683s;60-minute checkpoint continued only the two remaining planned packets.
-  compute_done F1/F2/F3 DONE, exit1/3of26: other23 rows omitted, not newly failed or qualified.
-  Prior invalid-input33 excluded. Reuse direct31/independent P1 proof and untouched schema/Django only.
-  Precommit26-path allowlist p1-wave-precommit.json excludes user's feedback; no broad repeat or real migration.
+- [x] F source-valid45 checks/43normal Jobs: R\p1-wave-results.json and f7948db retain exact source,
+  timing/commands/AST/failure/reuse evidence; prior invalid-input33 excluded. No real migration claim.
 - [x] F.I1 at bac1a26: historical-only workflow; exact strict4/owner22, source scope,
   registrations and original timeout meanings remain in that commit's tasks.md.
 - Completed F identity fixture amendment, source-closure/visibility implementation and explicit

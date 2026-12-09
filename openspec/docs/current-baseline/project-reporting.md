@@ -42,7 +42,13 @@ Sample/RCA AppPackage与旧SoC/Query profile属于不同执行链，不能互相
 该授权独立于关联工单及模型 consent；不下载正文，不新增人口成员。
 内部服务现支持显式、有界附件 binary custody，复用原 provider lease/session/budgets；
 新旧 raw read 入口均检查当前授权，原 request 的未决采集不得自动重下。
-CLI binary capture/read-file 尚未启用，剩余 adversarial/recovery 与默认命令资格仍待完成。
+本机 `capture-attachment` / `read-attachment-file` 已接入真实默认组合；
+Windows 输出固定物理父目录，exclusive/no-overwrite，不采用附件 filename 构造路径。
+当前权限贯穿文件发布；普通 raw-page 入口也拒绝跨 capture 的 binary hash 别名。
+输出 leaf 的创建句柄持续持有至最终权限检查与清理，rename/delete 复用该句柄，
+不使用路径身份检查后再 unlink；失败清理期间父目录仍保持固定。
+H1–H6 本机合成资格已通过，仍待 focused parent review；保护、AIB、外部资格与
+人工验收是独立门槛，不代表完整主题或真实部署已经完成。
 附件正文不进入模型、主工单人口或正文解析。参数、CAS/replay 与当前来源边界见
 [补充输入授权](supplemental-input-grants.md#primary-attachment-metadata-authority)。
 四类输出引用数组只接受证据 ID 格式；模型不得以说明文字或方括号引用代替 ID。

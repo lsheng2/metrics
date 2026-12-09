@@ -5,9 +5,11 @@ from django.core.management.base import BaseCommand, CommandError, CommandParser
 
 from project_management.app.api import ProjectActor, ProjectError
 from project_management.app.api.capture_archive import ArchiveError
+from project_management.app.api.project_capture import AccessError, ConnectionError
 from project_management.app.api.supplemental_inputs import (
     AttachmentGrantRequest, LinkedItemGrantRequest, SummaryUseGrantRequest, build_supplemental_input_service,
 )
+from project_management.management._attachment_command import add_attachment_commands, attachment_command
 
 
 def _error(code, message):
@@ -30,7 +32,7 @@ class _Parser(CommandParser):
 
 
 class Command(BaseCommand):
-    help = 'Manage observed linked-item and primary attachment metadata authority.'
+    help = 'Manage observed inputs and explicitly selected local attachment custody.'
 
     def __init__(self, *args, supplemental_service=None, capture_service=None, **kwargs):
         super().__init__(*args, **kwargs)
@@ -45,6 +47,7 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         commands = parser.add_subparsers(dest='operation', required=True, parser_class=_Parser)
+        add_attachment_commands(commands)
         for name in ('grant-linked-item', 'revoke', 'grant-summary-use', 'revoke-summary-use',
                      'list-attachments', 'grant-attachment', 'revoke-attachment'):
             command = commands.add_parser(name)
@@ -70,10 +73,14 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         try:
+            actor = ProjectActor('local_operator')
+            if options['operation'] in ('capture-attachment', 'read-attachment-file'):
+                wire = attachment_command(self, actor, options)
+                self.stdout.write(json.dumps({'schema_version': 1, 'result': wire, 'error': None}))
+                return
             service = self.supplemental_service
             if service is None:
                 service = build_supplemental_input_service()
-            actor = ProjectActor('local_operator')
             shared = dict(expected_project_revision=options.get('expected_project_revision'))
             if options['operation'] == 'list-attachments':
                 result = service.list_attachments(
@@ -119,7 +126,7 @@ class Command(BaseCommand):
                     request_id=options['request_id'], expected_revision=options['expected_revision'],
                     **shared,
                 )
-        except (ProjectError, ArchiveError) as error:
+        except (ProjectError, ArchiveError, AccessError, ConnectionError) as error:
             raise _error(error.code, error.message) from None
         except (OSError, ValueError, TypeError, OverflowError):
             _syntax_error(None)

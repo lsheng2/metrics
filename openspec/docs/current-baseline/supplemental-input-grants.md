@@ -91,11 +91,46 @@ payloads/deadlines conflict. An unresolved attempt returns
 Do not delete the retained runtime request/admission records to retry or bypass
 authority; missing original custody bindings fail closed.
 
-This is an internal service slice, not full deployment qualification.
-`capture-attachment` / `read-attachment-file` remain unavailable commands until
-their exclusive-file output and default-composition qualification. H1's full CLI
-workflow, the remaining adversarial/recovery qualification and live-provider
-qualification are not complete. No attachment model purpose is granted.
+The trusted-local command uses the real default capture/container composition:
+
+```text
+manage.py project_inputs capture-attachment --project-id P --stage-id S --grant-id G
+  --expected-revision N --parent-id I --attachment-id A --capture-id C --request-id R
+  --deadline-at ISO_ABSOLUTE --expected-stage-hash H --execute-local
+manage.py project_inputs read-attachment-file --project-id P --stage-id S --capture-id C
+  --grant-id G --expected-revision N --output EXPLICIT_LOCAL_FILE
+```
+
+Capture checks the current stage hash before provider IO and retains the supplied
+IDs/deadline and normal CaptureLimits defaults. Read-file never derives a path from
+downloaded metadata. The qualified Windows writer pins physical parent directories
+against write/delete sharing and holds the exclusive-creation leaf handle with
+write/delete access and read-only sharing through write, flush, publication and
+the final authority check. It rejects network/traversal/reparse/symlink/hardlink
+paths. `FileRenameInfo` publishes without replacement; failure cleanup uses
+`FileDispositionInfo` on that same retained handle before parents are released,
+never a pathname ownership check followed by unlink or a reopened leaf.
+Existing files, including a racing foreign winner, are not overwritten or cleaned.
+Current authority is held/rechecked through publication; native acquisition,
+flush and CloseHandle failures are surfaced rather than certified as success.
+Unsupported native platforms refuse with `INPUT_ATTACHMENT_OUTPUT_UNSAFE`.
+Output is only capture/grant identity, SHA256 and byte count, never bytes, URLs or
+credentials. Explicit local output already received by an operator cannot be recalled.
+
+Both binary and ordinary raw page reads verify original admission/page provenance.
+Copying a binary hash into an older ordinary manifest cannot grant another context
+permission; genuinely recorded ordinary JSON remains readable. Keep the original
+local admission/page records, not just content-addressed objects.
+
+H1–H6 local synthetic qualification is complete; focused parent review remains
+open. This is not whole-topic or deployment acceptance: protection, AI Base,
+external qualification and human acceptance remain separate gates.
+No attachment model purpose, extraction, rendering or recursive access is granted.
+Provider references describe the narrow Jira Server/Data Center **9.12** metadata
+contract; the separately retained mutable 10.3-family reference identifies **10.3.29**.
+See [original source references](../../changes/add-provider-neutral-project-reporting/evidence/attachment-provider-reference.json).
+Direct-200/identity/no-redirect restrictions are application policy, not universal
+Jira behavior; real deployment permission/login/proxy behavior remains unqualified.
 
 ### Linked-item authority
 

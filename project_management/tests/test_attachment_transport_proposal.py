@@ -58,11 +58,10 @@ def test_installed_http_response_declared_length_setup(case):
     assert response.closed and wire.closed
 
 
-@pytest.mark.xfail(reason='ATTACH-H4 missing direct binary subset', strict=False)
 @pytest.mark.parametrize('encoding', [None, 'identity'])
 def test_complete_identity_stream_retains_bytes_not_model_input(source_factory, encoding):
     from project_management.app.api.supplemental_inputs import AttachmentRead
-    from project_management.app.domain.summary_input import build_initial_input
+    from project_management.app.domain.summary_delta import build_analysis_input
 
     s = source_factory()
     service, owner = setup_authority(s)
@@ -81,15 +80,23 @@ def test_complete_identity_stream_retains_bytes_not_model_input(source_factory, 
         s.actor, s.project.id, s.stage.id, result.capture_id, s.key(s.stage, '101'),
     )
     assert snapshot.coverage.attachments.reason_code == 'BODY_NOT_REQUESTED'
-    built = build_initial_input(s.project.id, s.stage, s.key(s.stage, '101'),
-                                result.snapshots[0], snapshot, 'metrics.project_summary@4')
+    chain = s.pipeline_value.archive.source_chain(
+        s.actor, s.project.id, s.stage.id, s.key(s.stage, '101'),
+    ).items
+    snapshots = tuple(
+        s.pipeline_value.archive.read_snapshot(
+            s.actor, s.project.id, s.stage.id, reference.capture_id, s.key(s.stage, '101'),
+        )
+        for reference in chain
+    )
+    built = build_analysis_input(s.project.id, s.stage, s.key(s.stage, '101'),
+                                 chain, snapshots, 'metrics.project_summary@4', baseline=None)
     value = json.loads(built.input_content)
     assert value['supplemental'] == []
     assert 'ATTACHMENT ORIGINAL' not in built.input_content
     assert {row['kind'] for row in value['evidence']} <= {'field', 'comment', 'history'}
 
 
-@pytest.mark.xfail(reason='ATTACH-H4 missing bounded response qualification', strict=False)
 @pytest.mark.parametrize('fault,code', [
     ('foreign-redirect', 'PROVIDER_REDIRECT_UNSUPPORTED'),
     ('same-origin-redirect', 'PROVIDER_REDIRECT_UNSUPPORTED'),
@@ -144,7 +151,6 @@ def test_unsupported_or_incomplete_stream_never_publishes_blob(source_factory, f
     assert_closed(s)
 
 
-@pytest.mark.xfail(reason='ATTACH-H3 missing exact URI and metadata binding', strict=False)
 @pytest.mark.parametrize('fault', ['foreign-uri', 'outside-context', 'metadata-size'])
 def test_changed_current_metadata_never_authorizes_a_different_resource(source_factory, fault):
     from project_management.app.api.supplemental_inputs import AttachmentRead
@@ -165,7 +171,6 @@ def test_changed_current_metadata_never_authorizes_a_different_resource(source_f
     assert all(url.startswith('https://tracker.example.test/jira/') for url, _, _ in s.transport.sent)
 
 
-@pytest.mark.xfail(reason='ATTACH-H5 missing inherited binary budgets', strict=False)
 @pytest.mark.parametrize('limit', ['requests', 'response-bytes', 'total-bytes', 'deadline'])
 def test_attachment_spends_only_original_lease_budget(source_factory, limit):
     from project_management.app.api.supplemental_inputs import AttachmentRead
@@ -231,7 +236,6 @@ def test_attachment_spends_only_original_lease_budget(source_factory, limit):
     assert_closed(s)
 
 
-@pytest.mark.xfail(reason='ATTACH-H5 missing original-key replay', strict=False)
 def test_lost_caller_result_replays_without_get_or_new_budget(source_factory):
     from project_management.app.api.supplemental_inputs import AttachmentRead
 
@@ -277,7 +281,6 @@ def test_unconfigured_or_disabled_raw_reader_cannot_bypass_grant(source_factory)
         assert denied.value.code == 'SOURCE_UNAVAILABLE'
 
 
-@pytest.mark.xfail(reason='ATTACH-H4 missing visible binary storage quota refusal', strict=False)
 def test_storage_quota_cannot_publish_complete_attachment(source_factory):
     from project_management.app.api.supplemental_inputs import AttachmentRead
 

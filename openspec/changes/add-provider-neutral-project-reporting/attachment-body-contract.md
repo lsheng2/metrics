@@ -1,13 +1,13 @@
 # W3.ATTACHMENTS / MIG19: bounded original-byte custody
 
-Status: **proposal only**, 2026-12-10; continuing owner authority permits authoring.
-Parent owns activation and `tasks.md`; this attachment is not a second ledger.
+Status: **implemented, scoped technical qualification and focused review passed**, 2026-12-10.
+`tasks.md` binds the actual implementation, H4 setup amendment and native output repair;
+this attachment retains the proposal contract and is not a second ledger.
 R2 triggers: permission, public API, durable binary custody and cross-module capture.
-Active34 SHA256 `e97f946950ba8f39a68b038dc44ccb16d7f0ac8bdc5c35a79468edd6acaaf1d8`
-and every old oracle remain frozen. The separate append is inactive.
-Docs impact now: none (no implementation). Implementation must update
-`openspec/docs/current-baseline/supplemental-input-grants.md` and the reporting
-operator/reference guide; do not describe these commands as shipped beforehand.
+The approved six-row append is active in the 40-feature parent manifest. Prior34
+assertions remain unchanged. Current behavior is documented in
+`openspec/docs/current-baseline/supplemental-input-grants.md` and `project-reporting.md`.
+This is local synthetic qualification, not real provider/deployment or human acceptance.
 
 ## Outcome, evidence and supported subset
 
