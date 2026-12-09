@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "path": ".github/module-boundaries.json",
+    "rule": "config_relaxed",
+    "target": "files:project_management.capture:project_management/services/input_summary_use.py",
+    "wp": "INPUT-G G.I1",
+    "reason": "2026-12-09 approved summary-use consent methods on the existing supplemental capture authority; no public path or allow-edge expansion.",
+    "expires_on": "2026-12-16"
+  }
+]

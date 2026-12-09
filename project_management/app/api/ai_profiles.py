@@ -12,6 +12,9 @@ from project_management.services.task_contracts import AuthoringTaskContract, Su
 
 CURRENT_PROFILE_VERSIONS = {'metrics.project_summary': '3', 'metrics.report_authoring': '1'}
 PROFILE_FILES = {
+    ('metrics.project_summary', '4'): (
+        'project_summary_v4.json', '8e5c9ab8b85e0a6c1e68d1239e936befe66ebf3848cb8acabf2bdc83552563e4',
+    ),
     ('metrics.project_summary', '3'): (
         'project_summary.json', '328c72f3e47dbf647e792d680c0d088c353d6e5fdf050f0d275e1aa0e5814fd6',
     ),

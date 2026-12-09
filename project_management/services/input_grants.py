@@ -17,9 +17,16 @@ from project_management.app.domain.input_grants import (
 )
 from project_management.models import Project
 from project_management.out.input_grants import OrmInputGrantRepository
+from project_management.services.input_summary_use import (
+    grant_summary_use, revoke_summary_use, require_current_summary_use,
+)
 
 
 class SupplementalInputService:
+    grant_summary_use = grant_summary_use
+    revoke_summary_use = revoke_summary_use
+    require_current_summary_use = require_current_summary_use
+
     def __init__(self, project_api, archive):
         self.project_api, self.archive = project_api, archive
         self.repository = OrmInputGrantRepository()

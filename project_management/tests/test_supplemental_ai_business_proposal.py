@@ -12,7 +12,6 @@ from project_management.tests.supplemental_ai_schema_support import (
 )
 
 
-@pytest.mark.xfail(reason='INPUT-G-3 supplemental namespace is not implemented', strict=False)
 def test_supplemental_identity_and_all_citation_consumers_are_closed():
     prepared, output = projected_example()
     contract = proposal_contract()

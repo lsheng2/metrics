@@ -95,6 +95,38 @@ approved profile and consumer qualification are required before using these bodi
 
 ## Trusted local command
 
+### Staged summary-use consent
+
+Collection and local reading do not authorize a model call. The public service also
+provides `grant_summary_use` and `revoke_summary_use` for a separate, revocable
+summary-use record. `SummaryUseGrantRequest` binds an existing E grant/revision,
+the exact `metrics.project_summary@4` definition digest, and the permitted configured
+model provider/name. Source scope comes from the current E grant, not caller metadata.
+This targets the configured installation; provider/model labels do not identify an
+endpoint or tenant and are not an endpoint allowlist.
+
+The commands share Project CAS and atomic audit with append-only consent revisions.
+An audit failure rolls back all mutations. Exact owner-gated replay returns the
+current state without reactivation, another revision or audit; a conflicting request
+or stale revision refuses. Use-only revocation leaves the E collection/local-read
+grant intact. Current-use checking also joins current E authority, so E revocation
+cannot be bypassed by an old use record. Contention returns `PROJECT_BUSY` and an
+uncertain caller must retain its original request key and revisions.
+
+Migration `0008_summary_use` adds the current/append-only consent tables. The v4
+profile is available by exact version/digest for validation, but **the default
+profile remains v3**. Pure v4 validation checks supplemental reference membership,
+source identity, hashes and all citation arrays. These checks do not prove current
+permission by themselves.
+
+Model dispatch, acceptance/read/reuse fences, command transport and the same-store
+profile upgrade are not yet wired or qualified. Creating consent therefore does not
+make supplemental text available to AI in this staged increment. Neither runtime
+promotion nor real database migration is performed. Summary-only consent does not
+authorize persistent editorial copies, export or secondary AI.
+
+### Collection command
+
 `project_inputs` uses the real PM container composition by default and derives
 `ProjectActor('local_operator')`. It is not a multi-user authentication interface.
 Use the existing isolated archive root and its exact configured Git author identity.

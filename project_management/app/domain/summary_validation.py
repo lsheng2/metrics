@@ -14,10 +14,11 @@ def validate_candidate(prepared, candidate):
             or candidate['target_capture_id'] != prepared.target_capture_id
             or candidate['base_summary_id'] != prepared.base_summary_id):
         raise AnalysisError('ANALYSIS_RESULT_INVALID')
+    supplemental = _supplemental_prefixes(source, prepared)
     references = {}
     for row in source['evidence']:
         if (row['ref_id'] in references or row['source_hash'] != content_hash(row['value'])
-                or not _valid_evidence_identity(row, prepared.target_capture_id)):
+                or not _valid_evidence_identity(row, prepared.target_capture_id, supplemental)):
             raise AnalysisError('ANALYSIS_EVIDENCE_INVALID')
         references[row['ref_id']] = row
     selected = _selected(candidate['evidence'], references)
@@ -38,7 +39,30 @@ def validate_candidate(prepared, candidate):
     return local
 
 
-def _valid_evidence_identity(row, target_capture_id):
+def _supplemental_prefixes(source, prepared):
+    entries = source.get('supplemental', [])
+    if source['profile_revision'] != 'metrics.project_summary@4':
+        if entries:
+            raise AnalysisError('ANALYSIS_EVIDENCE_INVALID')
+        return ()
+    if (len(prepared.input_content.encode('utf-8')) > 65536
+            or len(source['evidence']) > 64 or len(entries) > 1):
+        raise AnalysisError('ANALYSIS_EVIDENCE_INVALID')
+    prefixes = []
+    parent = prepared.source_key
+    for entry in entries:
+        key = entry['source_key']
+        if (entry['parent_stable_id'] != parent.stable_id
+                or entry['capture_id'] != prepared.target_capture_id
+                or key['stable_id'] == parent.stable_id
+                or any(key[field] != getattr(parent, field) for field in
+                       ('provider_id', 'endpoint_id', 'principal_id', 'rule_hash'))):
+            raise AnalysisError('ANALYSIS_EVIDENCE_INVALID')
+        prefixes.append(f"supplemental:{entry['grant_id']}:{entry['capture_id']}:")
+    return tuple(prefixes)
+
+
+def _valid_evidence_identity(row, target_capture_id, supplemental=()):
     if row['kind'] == 'field':
         key, pointer = 'fields', '/fields'
         if row['source_id'] != 'fields':
@@ -49,6 +73,9 @@ def _valid_evidence_identity(row, target_capture_id):
             return False
         key = f"{row['kind']}:{row['source_id']}"
         pointer = '/' + collection + '/' + row['source_id'].replace('~', '~0').replace('/', '~1')
+    if row['ref_id'].startswith('supplemental:'):
+        return (row['capture_id'] == target_capture_id and row['json_pointer'] == pointer
+                and any(row['ref_id'] == prefix + key for prefix in supplemental))
     expected = key if row['capture_id'] == target_capture_id else f"archived:{row['capture_id']}:{key}"
     return row['ref_id'] == expected and row['json_pointer'] == pointer
 

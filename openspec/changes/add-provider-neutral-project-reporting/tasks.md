@@ -7,24 +7,45 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: G proposal frozen at4a404d7; continuing delegation approves exact G1-G8 append and bounded execution.
-Next: G.I1 explicit use-consent storage/CAS and pure v4 validation, then its direct producer/consumer checks.
-Blockers: parent body/profile, protection, intended AIB consumers and external/human gates remain open.
+Now: G.I1 owner boundary technically qualified; defaultv3 unchanged, no supplemental model dispatch.
+Next: external focused review of G consent/recipient/revocation consumers, then G.I2 dispatch wiring.
+Blockers: G review pending; parent body/profile, protection, AIB consumers and external/human gates remain open.
 Active34 adds only approved G1-G8; original26/oracle assertions unchanged. SUMMARY final binding remains open.
 D/E completed receipts and all parent requirements retained; baseline62/allow edges unchanged.
 Assumptions: admitted dev12/de8c007, synthetic nonhost, original Job300s/cleanup5s; no real providers/models/data migration.
 Files: new G contract/spec/fixtures/proposal tests and original tasks; qualified F product remains unchanged.
-All eleven F registration receipts retired after verified origin integration; baseline62/allow edges unchanged.
+All F receipts retired; one exact G.I1 registration receipt expires2026-12-16, retire after integration.
 Untracked user feedback excluded from integration; AIB unchanged. Human acceptance is not inferred.
 Authority: continuing approval2026-12-08T22:59:37.698+08:00 remains limited to the existing plan.
 
 ## Current Owner Decisions
 
+- Resume2026-12-09T18:00+08:00: owner requests continued implementation; if external review is needed,
+  stop at its concrete boundary and supply a prompt. Do not delegate the entire task away.
+  Previous implementer failed with402 quota after partial edits, not a completed or untouched increment.
+  Rg=`D:\AIGC\supplemental-ai-implementation-20261209`; i1-01 had12FAIL/19PASS,
+  i1-02 had3FAIL/9PASS; both emergency-empty. Current owner tests already corrected two
+  authoring errors (empty regex warning and AnalysisError type) before the interruption.
+  resume-01 reproduced the remaining missing supplemental namespace; implemented bounded source/ref validation.
+  resume-03 strict25PASS includes G3, original delta consumers and isolated Django/schema check.
+  resume-04 actual capture/local-read1PASS, race2FAIL due to new test's wrong busy-code expectation.
+  Existing ORM contract is PROJECT_BUSY, not STORAGE_UNAVAILABLE; no production weakening.
+  resume-05 race2PASS and new revoke-boundary lock translation1FAIL; fixed missing storage_errors scope.
+  resume-06 strict39PASS: consent/CAS/rollback/revoke/races, pure G3, original E owners/delta/schema.
+  resume-07 actual E capture/local-read1PASS separately, normal-empty; final union40 unique checks.
+  Only G3 frozen xfail removed, AST otherwise identical; other14 G proposal artifacts unchanged.
+  Final module gate resume-module-02 checks1575/baseline62 with one exact dated registration;
+  size20/whitespace/strictOpenSpec pass. No historical F/E full rerun or defaultprofile activation.
+  These are G.I1 owner evidence, not G1 end-to-end or wholeG acceptance. Defaultv3 remains unchanged.
+  External review requested per owner: one bounded permission/recipient/revocation-consumer check
+  before wiring model dispatch, including whether summary-only report refusal is an acceptable scope.
+  Review implementation and frozen G design together; do not reopen C/D/E/F or add a broad audit.
+
 - Checkpoint 1: approved under continuing owner authority2026-12-08T22:59:37.698+08:00
   against G proposal4a404d70beedec5d8da7f1006d1e3408e14412e1; exact eight-row append,19 business nodes,
   mandatory separate installed-runtime qualifier and three implementation increments are accepted.
   This is delegated technical execution, not a new human acceptance or live/data activation.
-- [ ] G.I1 - Explicit use-consent DTO/repository/CAS/audit and pure immutable v4 profile/validator.
+- [x] G.I1 - Explicit use-consent DTO/repository/CAS/audit and pure immutable v4 profile/validator.
 - [ ] G.I2 - Real retained input, v4 empty-selection/v3-history behavior, dispatch/acceptance fences.
 - [ ] G.I3 - Revocation-aware read/reuse/adoption/report siblings, operator entry and same-store qualifier.
 - G preparation under continuing delegation: E collection/local-read custody is not model consent.

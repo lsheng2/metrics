@@ -3,6 +3,9 @@
 from project_management.app.domain.input_grants import (
     DependencyEvidence, DependencyRead, InputGrant, InputGrantAuthority, InputGrantError, LinkedItemGrantRequest,
 )
+from project_management.app.domain.summary_use import (
+    SummaryUseGrantRequest, SummaryUseSelection, SummaryUseGrant,
+)
 from project_management.container import (
     SupplementalInputService, build_supplemental_input_service as _build,
 )
@@ -15,4 +18,5 @@ def build_supplemental_input_service():
 __all__ = [
     'DependencyEvidence', 'DependencyRead', 'InputGrant', 'InputGrantAuthority', 'InputGrantError',
     'LinkedItemGrantRequest', 'SupplementalInputService', 'build_supplemental_input_service',
+    'SummaryUseGrantRequest', 'SummaryUseSelection', 'SummaryUseGrant',
 ]
