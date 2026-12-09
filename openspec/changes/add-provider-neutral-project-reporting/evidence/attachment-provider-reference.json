@@ -1,0 +1,416 @@
+{
+  "schema_version": 1,
+  "purpose": "W3.ATTACHMENTS/MIG19 public-reference research receipt, not an execution ledger or frozen implementation contract",
+  "disposition": "narrowed_direct_subset_proposal",
+  "initial_disposition": "missing_reference_stop",
+  "initial_receipt_sha256": "6a149ed5959817fb4cdb5462b747001cb0c22a89ccd7048b68448ef8c1bdd687",
+  "history_note": "Original missing_reference_boundary, future_oracle_boundary, protected_inputs and original references below describe the initial research stop. The followup supersedes its broad blocker without rewriting that finding, the 10.3.29 download identity or historical code/ledger hashes.",
+  "change": "add-provider-neutral-project-reporting",
+  "ledger": "openspec/changes/add-provider-neutral-project-reporting/tasks.md",
+  "repository_head": "10df946b1033c684e9020bbce3db904581613429",
+  "docs_impact": "none: research only; no implemented behavior or current human documentation changed",
+  "research_only": {
+    "real_provider_requests": 0,
+    "model_requests": 0,
+    "credentials_read": false,
+    "hsd_private_references_accessed": false,
+    "public_reference_fetches_separate_from_tests": true,
+    "raw_downloads_retained_in_repository": false,
+    "hash_definition": "SHA256 of complete HTTP response body bytes read by urllib.request, not rendered page text",
+    "no_exhaustive_atlassian_documentation_search_claim": true
+  },
+  "references": [
+    {
+      "url": "https://docs.atlassian.com/software/jira/docs/api/REST/9.12.0/",
+      "final_url": "https://docs.atlassian.com/software/jira/docs/api/REST/9.12.0/",
+      "retrieved_at": "2026-12-09T17:51:30.676852+00:00",
+      "http_status": 200,
+      "version_identity": "9.12.0 from versioned URL",
+      "content_type": "text/html",
+      "byte_count": 1230300,
+      "sha256": "ee0252f4fa2c46ced4e0a76175c76752858d867273d15af225395d9a5a32a67c",
+      "locator": "#api/2/attachment-getAttachment",
+      "documented_subset": {
+        "method": "GET",
+        "path_template": "/rest/api/2/attachment/{id}",
+        "request_body": null,
+        "response_200": "application/json attachment metadata, not attachment bytes",
+        "response_403": "Calling user is not permitted to view the attachment",
+        "response_404": "Attachment does not exist or attachments feature disabled",
+        "metadata_properties": ["self", "filename", "author", "created", "size", "mimeType", "properties", "content", "thumbnail"],
+        "metadata_schema_required": ["size"],
+        "content_meaning": "URI that can be used to download the actual attached file",
+        "example_content_uri": "http://www.example.com/jira/attachments/10000",
+        "example_is_not_a_path_construction_rule": true,
+        "attachment_id_property_in_displayed_schema": false
+      }
+    },
+    {
+      "url": "https://developer.atlassian.com/server/jira/platform/jira_software_dc_10003_swagger.v3.json",
+      "final_url": "https://developer.atlassian.com/server/jira/platform/jira_software_dc_10003_swagger.v3.json",
+      "retrieved_at": "2026-12-09T17:51:32.648091+00:00",
+      "http_status": 200,
+      "openapi": "3.0.1",
+      "info_version": "10.3.29",
+      "content_type": "application/json; charset=utf-8",
+      "byte_count": 563957,
+      "sha256": "db19243ce8ff2b396b940dbce95ad5094424ccb0ceddecc8a717594f5846371c",
+      "locators": ["paths./api/2/attachment/{id}.get", "components.schemas.AttachmentBean", "paths./api/2/issue/{issueIdOrKey}.get"],
+      "attachment_paths": [
+        "/api/2/attachment/meta",
+        "/api/2/attachment/{id}",
+        "/api/2/attachment/{id}/expand/human",
+        "/api/2/attachment/{id}/expand/raw",
+        "/api/2/issue/{issueIdOrKey}/attachments"
+      ],
+      "documented_subset": {
+        "metadata_path_id": "required string path parameter",
+        "metadata_responses": ["200 application/json metadata with download URI", "403 forbidden", "404 missing or disabled"],
+        "attachment_bean": "type object with no property-level response schema",
+        "issue_get_200": "Full issue representation in JSON",
+        "issue_get_404": "Issue not found or user lacks permission to view it",
+        "binary_download_operation_in_listed_paths": false,
+        "expand_endpoints_are_not_original_binary_downloads": true
+      },
+      "prior_receipt": {
+        "path": "openspec/changes/add-provider-neutral-project-reporting/provider-api-evidence.md",
+        "info_version": "10.3.26",
+        "sha256": "c81cfed0b29478254ec342687eccae6e26ea7df591571d763ded9e9c90aa5e1b",
+        "interpretation": "Version-family URL changed; do not relabel historical evidence or infer configured server version"
+      }
+    }
+  ],
+  "unusable_references": [
+    {
+      "url": "https://docs.atlassian.com/software/jira/docs/api/REST/9.12.0/jira-rest-plugin.wadl",
+      "result": "404 NoSuchKey from the WADL link in the official 9.12.0 reference"
+    },
+    {
+      "url": "https://docs.atlassian.com/software/jira/docs/api/REST/10.3.0/",
+      "result": "404"
+    },
+    {
+      "url": "https://developer.atlassian.com/server/jira/platform/rest/v10000/api-group-issue-attachments/",
+      "result": "Parent reported rating shell only; not treated as API evidence and not independently qualified here"
+    }
+  ],
+  "missing_reference_boundary": {
+    "established": "Metadata endpoint is permission-gated and supplies a file-download URI. This receipt does not claim Jira lacks attachment download support.",
+    "not_established": [
+      "Selected server/version attachment-ID field and its exact association with current parent issue attachment metadata",
+      "Provider-supported retrieval method and binary response contract at the returned content URI, including authentication and parent permission enforcement",
+      "Direct success versus redirect behavior and login/error response distinction for the selected deployment",
+      "Response framing, content encoding, truncation and integrity semantics sufficient to qualify exact original bytes",
+      "Range semantics if range or resume is ever proposed; neither is admitted by this research"
+    ],
+    "required_input": "Authoritative version-matched attachment-content/servlet documentation or official specification covering these facts. Configured provider/server version remains an explicit later qualification input.",
+    "no_inference": "Do not freeze /attachment/content, /secure/attachment, example URL path construction, response statuses, MIME acceptance or a synthetic binary success fixture from these metadata references.",
+    "decision": "Stop before exact new DTO/API/CLI/binary SPI/error shapes, inactive feature append, delta spec or frozen acceptance tests. Those deliverables are not approval-ready."
+  },
+  "local_boundary_observations": [
+    {
+      "owner": "provider_sync/out/jira_capture.py",
+      "producer": "JiraCaptureAdapter.capture and _metadata_coverage",
+      "consumers": ["project_management/app/domain/captures.py", "project_management/app/domain/summary_input.py"],
+      "observation": "Attachment metadata is retained with BODY_NOT_REQUESTED; not binary implementation or model-purpose permission"
+    },
+    {
+      "owner": "provider_sync/app/api/access.py",
+      "producer": "ProviderAccessService.capture_dependency and service-owned lease",
+      "consumers": ["provider_sync/services/capture_lease.py", "provider_sync/services/capture_session.py"],
+      "observation": "E owns linked-item current authority and same-lease relation checking. Reuse the original request/byte/deadline accounting, not a new fetcher or replenished session"
+    },
+    {
+      "owner": "provider_sync/out/capture_reader.py",
+      "producer": "BoundCaptureReader.read",
+      "consumers": ["provider_sync/app/spi/capture.py", "provider_sync/services/capture_session.py"],
+      "observation": "Current route allowlist excludes attachment downloads; redirects disabled. get_json requires a JSON object. Binary admission must not disguise bytes as JSON"
+    },
+    {
+      "owner": "project_management/services/input_grants.py",
+      "producer": "SupplementalInputService and ORM current/revision authority",
+      "consumers": ["project_management/management/commands/project_inputs.py", "project_management/services/dependency_archive.py", "project_management/services/archive_reads.py"],
+      "observation": "Reuse owner/CAS/audit/current-source methods where appropriate, not an ambient attachment grant. Raw-page audit reads need an explicit binary role/current-authority decision before reuse"
+    },
+    {
+      "owner": "project_management/storage/objects.py",
+      "producer": "ObjectStore.put/read",
+      "consumers": ["project_management/services/dependency_archive.py", "project_management/services/archive_reads.py"],
+      "observation": "Existing SHA256 payload namespace retains/verifies exact bytes. Do not add a second blob store or use downloaded filename as a path"
+    }
+  ],
+  "retained_constraints_not_new_contracts": [
+    "One usable trusted-local selection, owner grant/revoke, capture and exact-byte read-file workflow; extending existing project_inputs/capture entry points is preferred to a dead-end API",
+    "Current parent stable ID plus attachment ID plus source scope, verified principal and original lease; historical metadata, same host and caller URL are not current permission",
+    "Recheck authority around network/finalization/local read, including old cache and shared or unattributed raw access",
+    "Fail closed on redirects unless separately qualified; never forward credentials to foreign origin",
+    "Bound actual stream bytes, not declared size; interrupted/oversized/error content cannot become a qualified successful blob",
+    "Legitimate MIME types are not a safety guarantee; HTML errors must not be confused with legitimate attachment content",
+    "No PDF parsing, extraction, execution, recursive attachments, population expansion, inline browser content or model purpose",
+    "E linked-item custody and G summary-only text consent remain separate; summary v4 still excludes attachment content",
+    "HSD remains unqualified and fail-closed; no alternative private-document access"
+  ],
+  "future_oracle_boundary": {
+    "genuine_producer_setup": ["project_management/tests/supplemental_input_proposal_support.py", "project_management/tests/provider_list_capture_proposal_support.py"],
+    "external_http_only_double": "provider_sync/tests/capture_gateway_fixtures.py:FixtureHttpAdapter",
+    "fixture_fact": "FixtureHttpAdapter can carry bytes, but its ability to do so does not qualify an attachment contract; CaptureScenario currently routes issue JSON only",
+    "existing_oracle_edits": "none; any eventual new response branch belongs in dedicated proposal support, leaving E/D/G assertions and setup untouched",
+    "required_discriminators": ["positive exact bytes rejects deny-all", "binding rejects hash-only", "removed current relation", "revoked old read", "foreign redirect", "size lie", "original budget exhaustion", "interruption cannot finalize success"],
+    "cleanup": "Future owned tests must separately record normal response/session close and normal-empty Job completion; forced cleanup is failure evidence, not a successful capture. Original timeout300 and cleanup5 remain.",
+    "gate_profile_for_future_behavior": "governance",
+    "this_receipt_checks": "Offline JSON/source-identity checks, scoped nonzero size/whitespace and strict existing-change OpenSpec only; no pytest/Jobs/JUnit or producer proof required for this missing-reference stop",
+    "bounded_cost_after_reference": "At most three implementation increments: authority/local workflow; original-lease binary custody; adversarial current-read/consumer closure. Collection/xfail preparation first; at most one real synthetic producer capture to establish setup. Not an execution authorization or measured timing."
+  },
+  "protected_inputs": {
+    "tracked_file_count": 2681,
+    "tracked_mapping_sha256": "c7a3b48e76284be8e15ce1d41088fd7cf0665b570f88e6af317eeec5240d3708",
+    "tracked_mapping_encoding": "SHA256 of UTF8 json.dumps(path_to_sha256, sort_keys=True, separators=(',', ':')) for existing git ls-files regular files",
+    "active_feature_count": 34,
+    "active_manifest_sha256": "e97f946950ba8f39a68b038dc44ccb16d7f0ac8bdc5c35a79468edd6acaaf1d8",
+    "parent_tasks_sha256": "0e44c6b45d9098575b73acefa4c8aae7ad6f49838699ec7bbe91144c86f1c5ec",
+    "user_untracked_feedback_sha256": "e328cf2b72d588adbc51b6a0797f16f6c4ac3e92f0a8ce2da1836bf354e9f9cd",
+    "module_boundaries_sha256": "efdb1dbc46df4a5ba7a55a5ba126dd4476e761118b633fb138bf4acf74014a0a",
+    "boundary_baseline_sha256": "9d62b0698128211c76efe3311094977be2c128d0e319f217fb618a7ffc08bf88",
+    "aib_head": "2570cab835786994a54c2a570e010c9b0bd5b85d",
+    "aib_worktree": "clean at inspection; no AIB edits"
+  },
+  "followup": {
+    "authority": "Parent accepted narrowed authoring at 2026-12-10T01:58:50.954+08:00 under continuing owner authority; no product activation",
+    "decision": "Provider identity and parent association are documented. Complete200/identity/framing/no-redirect/no-range are our fail-closed subset, not missing vendor guarantees.",
+    "reference_facts": [
+      "9.12 Get issue example contains fields.attachment[] and documents permission-related404; its example omits id.",
+      "9.12 AttachmentJsonBean.getId returns String; getContent/getFilename/getSize/getMimeType define explicit metadata values.",
+      "9.12 AttachmentJsonBeanConverter converts real Attachment objects to these beans; Attachment.getIssue returns the issue owning the file.",
+      "9.12 Get attachment documents permission-related403 and a URI usable to download the actual attachment.",
+      "Require actual explicit parent attachment ID and matching attachment metadata; missing ID is unsupported, never URI-derived.",
+      "No claim that selected deployments always return direct200 or that MIME/size/hash distinguish an arbitrary same-length200 error page."
+    ],
+    "retrievals": [
+      {
+        "url": "https://docs.atlassian.com/software/jira/docs/api/REST/9.12.0/",
+        "locators": ["#api/2/issue-getIssue", "#api/2/attachment-getAttachment"],
+        "retrieved_at": "2026-12-09T18:00:41.223252+00:00",
+        "status": 200,
+        "bytes": 1230300,
+        "sha256": "ee0252f4fa2c46ced4e0a76175c76752858d867273d15af225395d9a5a32a67c"
+      },
+      {
+        "url": "https://docs.atlassian.com/software/jira/docs/api/9.12.0/com/atlassian/jira/issue/fields/rest/json/beans/AttachmentJsonBean.html",
+        "locators": ["#getId--", "#getContent--", "#getFilename--", "#getSize--", "#getMimeType--"],
+        "retrieved_at": "2026-12-09T18:00:42.390060+00:00",
+        "status": 200,
+        "bytes": 47929,
+        "sha256": "c301cf2d208bff892ff26214665826db6b891324d3462524e324d4d63b76b08d"
+      },
+      {
+        "url": "https://docs.atlassian.com/software/jira/docs/api/9.12.0/com/atlassian/jira/issue/fields/rest/json/beans/AttachmentJsonBeanConverter.html",
+        "locators": ["#shortBean-com.atlassian.jira.issue.attachment.Attachment-", "#shortBeans-java.util.Collection-"],
+        "retrieved_at": "2026-12-09T18:00:43.301668+00:00",
+        "status": 200,
+        "bytes": 13286,
+        "sha256": "1376842d034a8d0ec747ef7b2adb11755cbcf173210d2e1aa9cd118a9fff62e5"
+      },
+      {
+        "url": "https://docs.atlassian.com/software/jira/docs/api/9.12.0/com/atlassian/jira/issue/attachment/Attachment.html",
+        "locators": ["#getIssue--", "#getIssueId--", "#getId--"],
+        "retrieved_at": "2026-12-09T18:00:44.374427+00:00",
+        "status": 200,
+        "bytes": 28953,
+        "sha256": "8c12dfb80da56acfff34d72892225c5e2a87df80fe893789e77db21f7559fea3"
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+        "locators": ["#section-9.3.1", "#section-8.4", "#section-15.3.1"],
+        "retrieved_at": "2026-12-09T18:00:46.342577+00:00",
+        "status": 200,
+        "bytes": 1187554,
+        "sha256": "d431760660ea44e130f6e919dab216df2d0b3a490567a98089267523368fe1e5"
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc9112.html",
+        "locators": ["#section-6.3", "#section-8"],
+        "retrieved_at": "2026-12-09T18:00:47.941656+00:00",
+        "status": 200,
+        "bytes": 280426,
+        "sha256": "587ec383523df5a9713f2f4192199876af1d6d4a260ce996e0a1f9e4f19dde42"
+      }
+    ],
+    "example_binding": {
+      "parent_request": {"method": "GET", "path": "/rest/api/2/issue/101", "params": {"fields": "*all", "expand": "changelog,names,schema"}, "body": null},
+      "attachment_metadata_request": {"method": "GET", "path": "/rest/api/2/attachment/10000", "body": null},
+      "documented_field_projection": {"id": "attachment_id", "filename": "filename", "size": "size_bytes", "mimeType": "mime_type", "content": "content_uri"},
+      "synthetic_parent_attachment": {"id": "10000", "filename": "../not-a-path.bin", "size": 39, "mimeType": "application/octet-stream", "content": "https://tracker.example.test/jira/attachments/10000"},
+      "size_rule": "The executable fixture computes size from len(PAYLOAD); the literal example must be checked against it before freeze.",
+      "body_request": {"method": "GET", "uri_source": "exact checked current metadata.content", "headers": {"Accept-Encoding": "identity"}, "body": null},
+      "producer": "JiraCaptureAdapter.capture -> jira_pages.record_map -> SnapshotInput -> actual PM capture archive/raw ObjectStore/Git",
+      "not_provider_proof": "Only external HTTP responses are synthetic. No accepted snapshot or binary evidence is hand-constructed. Metadata producer proof is not proof of unimplemented binary transport or a live Jira deployment."
+    },
+    "proposal_files": [
+      "openspec/changes/add-provider-neutral-project-reporting/attachment-body-contract.md",
+      "openspec/changes/add-provider-neutral-project-reporting/specs/attachment-local-custody/spec.md",
+      "openspec/changes/add-provider-neutral-project-reporting/attachment-feature-append.json",
+      "project_management/tests/attachment_proposal_support.py",
+      "project_management/tests/test_attachment_authority_proposal.py",
+      "project_management/tests/test_attachment_transport_proposal.py",
+      "project_management/tests/test_attachment_metadata_producer.py"
+    ],
+    "gate_profile": "governance for implementation; preparation is collection, missing-interface xfail, one genuine producer check and artifact hygiene only",
+    "environment": {
+      "python": "D:\\AIGC\\d12-1202\\venv-r2\\Scripts\\python.exe",
+      "runner": "scripts/validation/run_owned_report_tests.py",
+      "artifacts_root": "D:\\AIGC\\attachment-proposal-1210",
+      "timeout_seconds": 300,
+      "cleanup_seconds": 5,
+      "lane": "nonhost synthetic ORM/Git L0/L1; no dotenv, external test network, L2,8017 or real database",
+      "raw_artifacts": ["command.json", "stdout.log", "stderr.log", "job.json", "junit.xml"],
+      "normal_vs_forced": "Require root0, normal verdict, complete-empty scope and emergency_cleanup=null. Forced cleanup or source close failure is not a passing proof."
+    }
+  },
+  "preparation_receipt": {
+    "claim": "Proposal preparation only: exact collection, expected failures and one existing metadata-producer PASS; no binary implementation qualification",
+    "inactive_features": ["ATTACH-H1", "ATTACH-H2", "ATTACH-H3", "ATTACH-H4", "ATTACH-H5", "ATTACH-H6"],
+    "unique_proposed_nodes": 41,
+    "producer_selector": "project_management/tests/test_attachment_metadata_producer.py::test_real_jira_parent_attachment_metadata_reaches_pm_archive",
+    "producer_result": "One genuine JiraCaptureAdapter/record_map/PM ORM/archive/Git/ObjectStore capture PASS; exact JSON attachment metadata retained, BODY_NOT_REQUESTED, no binary GET",
+    "test_inputs_unchanged_through_jobs": true,
+    "protected_tracked_count_excluding_parent_ledger": 2680,
+    "protected_mapping_sha256_before_and_after": "2f4efca92a71906febb382a8a877a39a7ae08ffb8d7de003d93950c6015a1f17",
+    "parent_ledger": "Parent continues independently; tasks.md excluded from execution-input equality and never edited by this author",
+    "total_job_elapsed_seconds": 37.9051569,
+    "producer_job_elapsed_seconds": 22.0027424,
+    "producer_pytest_reported_seconds": 20.00,
+    "timing_scope": "Job elapsed sum includes acquisition/call/cleanup; not whole authoring wall time or a future binary qualification estimate",
+    "interpretation_limit": "xfail reports have reason-only skipped entries, not exception tracebacks. Static AST/export audit confirms each proposed body starts with its absent AttachmentRead/AttachmentGrantRequest import before lazy source creation; no future-body PASS claim.",
+    "diagnostic_history": "Collection first inspected with an incorrect flat-node parser; actual tree output was parsed without rerun. x01 JUnit had no traceback; x02 added -rx but still only reasons. All original raw artifacts retained; no product/test input changes and no third xfail run.",
+    "jobs": [
+      {
+        "leaf": "c01", "result": "42 collected; collection JUnit has zero executed cases",
+        "job_sha256": "15d0eaa8977df5d93637f4e6ad8cb584e02d16caf2f15789d7ceeea5c5ba206a",
+        "junit_sha256": "280ecc4820f051e29e6269eab28ae660bc5a329d51119227d897738b2b83d48e",
+        "command_sha256": "9af7fbd8cf80ef67b4fdced40fa78500281fc927e667a12ff46f4093bf7b7c47",
+        "stdout_sha256": "f12ce462b1f4e1b2b5ff970c52def09d479ac7e804d1ec4b6ac181122ce8a773"
+      },
+      {
+        "leaf": "x01", "result": "41 XFAIL, exact inactive node set",
+        "job_sha256": "857d63be82230b7d44ba0302676015457bc530a4aa5981174ef5995192824e8e",
+        "junit_sha256": "2fa2f2a4391241f00995d84b27460e25d57900620180c99687b03dacd2f2d48d",
+        "command_sha256": "81f47022e42e3ee09f62e801609f7ff67be3bba90cb457a7565b7d46c160f47a",
+        "stdout_sha256": "1433d2999bbc5471da6c4841e25f46bde0f71202ac806c9925785654cdb79129"
+      },
+      {
+        "leaf": "x02", "result": "41 XFAIL, same nodes; additional reason summary only",
+        "job_sha256": "2bb319a66e9ac22404224a818a5ebb172b14c7f257f02f98ee44d7efb7fb1de9",
+        "junit_sha256": "2d242f9d2635f40074e63fe7e45f36ff2eacde56e9734e4879a4127459d9d9e0",
+        "command_sha256": "a7275f5855bbec79c588fedcf7c3076bfdb86b3ace4453ed7e41238e99ea4dbf",
+        "stdout_sha256": "326aa9d31d45989d7c46277ce00caaddc2ef2b52a8761a7357debe76aa6b0e23"
+      },
+      {
+        "leaf": "p01", "result": "1 metadata producer PASS; the only producer-proof Job",
+        "job_sha256": "8b7c7fc2e4098d3ddecc9944bde069bc0e975cb41b3410436ed0f8edea869aa8",
+        "junit_sha256": "7d575aca3723518356757fdcec7657188feeb4e31a6ab307f7171ecd4a2622b9",
+        "command_sha256": "38fae3b5523f41084d6f10ba587343ee8011c1fa84e06ad88244f0e04f02ed50",
+        "stdout_sha256": "9fe2d10bf8a4eec376e6113822ee96e9975ceb6679b5dd119cb518bc55399497"
+      }
+    ],
+    "all_jobs": "root0, normal verdict, complete-empty, no emergency cleanup; all stderr empty",
+    "stderr_sha256_all": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "post_job_changes": "Contract clarified public DTO placement and current partial-parent observation; this result receipt added. No test/support/product/runner changes after freeze.",
+    "artifact_sha256": {
+      "openspec/changes/add-provider-neutral-project-reporting/attachment-body-contract.md": "0498f7d01d23156686a2090bd95732583192f6c4859cb5c682be8a1ffee60119",
+      "openspec/changes/add-provider-neutral-project-reporting/attachment-feature-append.json": "26c16180d21a67fadb2a017787cae4c9e44b38c770ee9d78ef969ecf22c22e6d",
+      "openspec/changes/add-provider-neutral-project-reporting/specs/attachment-local-custody/spec.md": "ae8bb7b091af57a4a0e6d9fe76f755d9f650d244b5ad426ab33a5f68b7f417ff",
+      "project_management/tests/attachment_proposal_support.py": "f14a5ed9dece16e4b82581ede2313e090f43eb8bdab7bef76d9408fe639881ea",
+      "project_management/tests/test_attachment_authority_proposal.py": "55498aa7ac33d6d060f988cec3a9378423c194f226faabbc1f3ba069b23b1e7b",
+      "project_management/tests/test_attachment_transport_proposal.py": "67e52838e4b4068b4e9358c34b1234d25bb640ea8720863f595f032df993d322",
+      "project_management/tests/test_attachment_metadata_producer.py": "3cda874ef25ce8187bb409368fe7fbcec10afdc50ec5305f9149cb4e4fee2d7a"
+    }
+  },
+  "pre_freeze_corrections": {
+    "authority": "Parent review 2026-12-10T02:33:43.189+08:00; only three requested proposal corrections, no product activation",
+    "prior_receipt_sha256": "ffbc3befe85902e24f54b15ded6527eb550739de7466691e4138bed9eb0180d6",
+    "history": "preparation_receipt above retains original c01/x01/x02/p01 inputs and results. Its artifact mapping is historical; final_artifact_sha256 below supersedes it for parent freeze.",
+    "budget_correction": {
+      "response_case": "response8192/download262144/payload20000; prior JSON debit observed at external HTTP callback; remaining download > payload; exact CAPTURE_RESPONSE_LIMIT; body GET and8192-byte partial prefix required",
+      "total_case": "response65536/download8192/payload20000; prior JSON debit observed at external HTTP callback; 0 < remaining download < payload < response cap; exact CAPTURE_DOWNLOAD_LIMIT; body GET and exact remaining-byte prefix required",
+      "counter_reset_discriminator": "Total-case retained page bytes, including prior JSON, equal8192, not8192 plus earlier JSON. No interchangeable error or metadata-only preflight surrogate.",
+      "qualification": "These are corrected future business assertions, currently XFAIL; not claims that binary budget behavior is implemented"
+    },
+    "framing_correction": {
+      "length_prefix_node": "Unchanged node identity, explicitly adversarial unframed SPI delivering surplus BODY bytes despite its header; not a promise to inspect excess socket bytes beyond the parser-delimited body",
+      "setup_nodes": [
+        "project_management/tests/test_attachment_transport_proposal.py::test_installed_http_response_declared_length_setup[complete]",
+        "project_management/tests/test_attachment_transport_proposal.py::test_installed_http_response_declared_length_setup[truncated]"
+      ],
+      "setup_boundary": "BytesIO HTTP message -> installed stdlib http.client.HTTPResponse -> urllib3.HTTPResponse with enforce_content_length=True; no socket/network/provider",
+      "complete": "Declared39-byte body delivered exactly; surplus stream bytes are not exposed as representation",
+      "truncated": "Three missing declared bytes produce urllib3 ProtocolError and remaining length3",
+      "urllib3_version": "2.8.0",
+      "parser_source_sha256": {
+        "D:\\AIGC\\d12-1202\\venv-r2\\Lib\\site-packages\\urllib3\\response.py": "0e4559c737914d4f8f941dca9ecfaf6caec6792258302bffec7b8b41dae3c71a",
+        "C:\\Python313\\Lib\\http\\client.py": "b30d95f3598f14fcc9666bcb9f9c31f35bcf0cbed363fe800a18d4fa84f9286c"
+      },
+      "standards": "Existing RFC9112 retrieval, sections6.3 and8; application validates transport-delivered representation/framing, not arbitrary excess socket bytes"
+    },
+    "activation_correction": "H.I2 must contain raw/current-read role/provenance/revocation guards AND persisted unresolved-intent no-redownload fence before its first binary GET/retention. H.I3 finishes recovery/adversarial/consumer qualification and activates default capture/read-file CLI only after I2 guards. Attachment model purpose remains disabled.",
+    "metadata_proof_reuse": {
+      "leaf": "p01",
+      "rerun": false,
+      "dependency_rationale": "Explicit p01 selector imports attachment_proposal_support -> unchanged D CaptureScenario and E configured_access plus FixtureHttpAdapter; it does not import test_attachment_transport_proposal. Producer test/support and all2680 non-ledger tracked inputs remain byte-identical. Only transport test, contract, delta and evidence changed.",
+      "unchanged_inputs": [
+        "project_management/tests/test_attachment_metadata_producer.py",
+        "project_management/tests/attachment_proposal_support.py",
+        "project_management/tests/provider_list_capture_proposal_support.py",
+        "project_management/tests/supplemental_input_proposal_support.py",
+        "provider_sync/tests/capture_gateway_fixtures.py"
+      ],
+      "hash_binding": "Original preparation_receipt.artifact_sha256 and local_code_sha256; protected tracked aggregate2f4efca92a71906febb382a8a877a39a7ae08ffb8d7de003d93950c6015a1f17"
+    },
+    "validation": {
+      "collected": "44 = unchanged inactive41 + parser setup2 + reused metadata producer1",
+      "changed_only_execution": "15 = parser setup2 PASS + changed transport/budget13 XFAIL; no source_factory or metadata capture executed",
+      "additional_job_seconds": 8.9871189,
+      "cleanup": "Both root0/normal/complete-empty; no emergency; original timeout300/cleanup5; stderr empty",
+      "jobs": [
+        {
+          "leaf": "c02",
+          "elapsed_seconds": 3.4005898,
+          "command_sha256": "cdf569a65e776a3fd2034cf61646e5fef6a60a3c16f1457acd249dfd4106d82d",
+          "job_sha256": "ca4845e6e44265edc2a3c83a9f880bad312cce483f4014a4ee7a2cd148da72b1",
+          "junit_sha256": "14f5c736c474026a957d4cfd282bc52cfd546361879772950e33f7b8e015bdb9",
+          "stdout_sha256": "462306b5c37a0c41eb5ba2df55514deec8fa4515658f013bfd6ca4e5e1790366"
+        },
+        {
+          "leaf": "f01",
+          "elapsed_seconds": 5.5865291,
+          "command_sha256": "9fc5ac006b7b11a38e764beb9d5238d6cff57a603a54dc90ff57274aa7c4fae5",
+          "job_sha256": "360fba20a7a6e4fb94e02831eba8e6afdabeb6c98af42c797babae30470c6ceb",
+          "junit_sha256": "df1527468b720f930a011e826dddb7b6cdf8ec90ef57165307604da1bd2afd82",
+          "stdout_sha256": "74d634f5da5c7371ca8dfd9d25215dc57eff7c1d3265053dd3414f6451c59a12"
+        }
+      ]
+    },
+    "final_artifact_sha256": {
+      "openspec/changes/add-provider-neutral-project-reporting/attachment-body-contract.md": "7ceaaef5d0d1ad6e3432deecea8440a12d186c2c30d8893c49496515743e78be",
+      "openspec/changes/add-provider-neutral-project-reporting/attachment-feature-append.json": "26c16180d21a67fadb2a017787cae4c9e44b38c770ee9d78ef969ecf22c22e6d",
+      "openspec/changes/add-provider-neutral-project-reporting/specs/attachment-local-custody/spec.md": "790812a095e946a6e8c99e083fb4ce92c4b9fe033ae53922f12be1dd82c35bfa",
+      "project_management/tests/attachment_proposal_support.py": "f14a5ed9dece16e4b82581ede2313e090f43eb8bdab7bef76d9408fe639881ea",
+      "project_management/tests/test_attachment_authority_proposal.py": "55498aa7ac33d6d060f988cec3a9378423c194f226faabbc1f3ba069b23b1e7b",
+      "project_management/tests/test_attachment_transport_proposal.py": "391ddf9d3aa4837a6ae3e7f7341b2116f07bb36d34b367e3f8fa94251d8ef8dc",
+      "project_management/tests/test_attachment_metadata_producer.py": "3cda874ef25ce8187bb409368fe7fbcec10afdc50ec5305f9149cb4e4fee2d7a"
+    }
+  },
+  "local_code_sha256": {
+    "provider_sync/app/api/access.py": "f314ea4937e045a594aa2f5fa9eadeba36cdd134d684fbf348ed69eb1b6753cb",
+    "provider_sync/services/capture_lease.py": "2e8042441fff5d4f363e522e733932f0f52f63ca2dc5d7f2db054a5537c783ec",
+    "provider_sync/services/capture_session.py": "9f464b92e86d8d5eab41223d6795fb465d9c9d6ccdedae529cee9a7f52fa0ad6",
+    "provider_sync/out/capture_reader.py": "5bc748fd51a5546dc117485dababe4aad69ce021b8fbb6df1859b45fc3b59e3b",
+    "provider_sync/out/jira_capture.py": "a57e5a289f2e3bb3d990b4dacf9a88233c7302c41fea6ce6116770b49db5d158",
+    "provider_sync/app/spi/capture.py": "a45cca0c2dbdec2ba4f6de4405e84fd7813f3f1f1e275477661428f48dd4fd19",
+    "project_management/services/input_grants.py": "713a56f6fdf36a1936c212eef702fefd960807861bfa8e7d0831475fb8c609d4",
+    "project_management/services/dependency_archive.py": "3a89a1d0b0d531761939f32cbb95b7c289098c946589910bde3c0f7897094ba1",
+    "project_management/management/commands/project_inputs.py": "c84ef3ff63e9ede7dec240faa743b040704423b8a216694155e50442d9a19c16",
+    "project_management/tests/supplemental_input_proposal_support.py": "464dd3a5aeaf1d07fed95e11c9b138d62a0555c3794306171e92756d36f90765",
+    "project_management/tests/provider_list_capture_proposal_support.py": "1e4a6a7501bbae656995963ec90303752485bdb5df85c2a8a2156680bc6701ee",
+    "provider_sync/tests/capture_gateway_fixtures.py": "228ccd6d89e729aeeb71bfd1a811354a767ef32f49dc7d37fdae88e389a2a6ec"
+  }
+}

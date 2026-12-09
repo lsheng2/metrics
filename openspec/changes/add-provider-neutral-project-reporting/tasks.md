@@ -7,8 +7,8 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: G.I1-I3 scoped technical qualification and final R1/R2/R3 review PASS; integration follows.
-Next: integrate exact G candidate, then bounded post-G remaining-scope replan.
+Now: G.I1-I3 integrated at10df946b1033c684e9020bbce3db904581613429; origin verified and scoped review PASS.
+Next: freeze/activate narrowed H attachment custody contract, then implement its first owned workflow increment.
 Blockers: parent binary attachments/protection/AIB/external/human gates remain open; G technical review closed.
 Active34 adds only approved G1-G8; original26/oracle assertions unchanged. SUMMARY final binding remains open.
 D/E completed receipts and all parent requirements retained; baseline62/allow edges unchanged.
@@ -20,6 +20,26 @@ Authority: continuing approval2026-12-08T22:59:37.698+08:00 remains limited to t
 
 ## Current Owner Decisions
 
+- Attachment preparation found a provider-reference gap, not a coding approval gate:
+  official9.12 metadata documents a download URI; current10.3-family spec identifies10.3.29,
+  not historical10.3.26. `evidence/attachment-provider-reference.json` preserves sources/hashes.
+  No binary DTO/oracle invented. One bounded clarification distinguishes documented parent/attachment
+  identity facts from our fail-closed direct-200/no-redirect transport policy before parking this scope.
+  Narrowing accepted after official9.12 AttachmentJsonBean.getId/converter/Attachment.getIssue evidence:
+  primary-parent explicit attachment ID plus current metadata content URI is sufficient for authoring.
+  Direct complete200/identity encoding/no redirects/ranges/exact size/original budgets are application
+  restrictions, not claims about every Jira deployment. Missing explicitID refuses; never derive fromURI.
+  Same-length200 login/error bytes cannot be universally detected by MIME/hash; deployment remains unqualified.
+  Continue the original authoring task with one genuine adapter/record_map/archive producer proof,
+  preserving earlier research and unchanged G schema/active34; no attachment model purpose.
+  H proposal pre-freeze correction: make shared-download budget distinct from per-response limits;
+  distinguish transport-delivered body from octets beyond HTTP framing; qualify actual parser setup.
+  Current/raw-read and in-flight replay fences must accompany first binary retention, not follow it.
+  Final H proposal accepted under continuing delegation: six groups/41 nodes, at most3 increments.
+  `D:\AIGC\attachment-proposal-1210`: x01/x02 each41XFAIL, p01 metadata producer1PASS;
+  revised f01 parser2PASS/13XFAIL, c02 collection44 only; all normal-empty.
+  Parent verified eight final artifact hashes and exact41 node mapping; product/active34 unchanged.
+  Body custody remains separate from model purpose; current/raw guards precede first binary publication.
 - Owner continuation2026-12-09T23:33:33+08:00: "i'm going to sleep now. i authorize you
   everything for following execution until the full topic can be closed".
   Continue planned implementation, verification, integration and necessary technical decisions without
@@ -35,35 +55,12 @@ Authority: continuing approval2026-12-08T22:59:37.698+08:00 remains limited to t
   report/secondary-AI admission gates exist. Use original/inherited input dependencies, not cited refs.
   R3: legitimate profile/selection change may accept next revision on the same capture;
   retain exact historical reconstruction/CAS/idempotence; never force recapture or rewrite old bytes.
-  Reviewer3PASS raw Job/JUnit verified at
-  `D:\AIGC\supplemental-ai-review-20261209\review-635fc5f-1926`; root0/normal/complete-empty.
-  Parent verified recovery source, report material path and strict capture-index rejection.
-  Existing acceptance author amends only G contract/new focused oracles under continuing authority;
-  original19 tests stay frozen. No new broad review, runtime upgrade, store reset or live action.
-  Review amendment accepted under continuing delegation: updated G contract/delta,
-  test_receiver_binding_amendment17 and test_supplemental_ai_review_amendment8 plus dedicated support.
-  Evidence `D:\AIGC\g-review-amend-1209\amendment-receipt.json`,
-  SHA256=d6bebaceee34c69150d2f2eb873c0bf1e7dc910cfd32a924572c7c2528d9d516.
-  Parent verified all five artifact hashes, protected34/original19 and product hashes, raw receipts.
-  Preparation25XFAIL is missing-seam proof only; actual host/nonhost qualification remains pending.
-  Guard holds one recipient-binding lock through runtime lifetime, dirty-before-initialize;
-  changed config needs public pause/empty inventory plus normal flushed completed stop.
-  Same-config dirty recovery allowed; nonempty unbound state requires qualified explicit adoption.
-  Staged R1 primitive implemented at ai_host/receiver_binding.py, not wired to either startup entrance.
-  impl-r1-01 boundary17PASS; impl-r1-02 strict25PASS includes real installed public pause/stop/profile change,
-  in `D:\AIGC\g-review-amend-1209`; final Job3.850s normal/complete-empty, no emergency.
-  Only five xfail decorators removed from frozen host amendment. Missing production entrance wiring,
-  actual queued recovery and explicit old-store adoption remain mandatory, not waived by primitive tests.
-  G.I2 first bounded wave: explicit v4 empty-input builders and same-capture v3->v4 accept/read/replay
-  qualified; old adoption stays intact without relabelling narrative. Retained E/use resolver is unconnected
-  and denies baseline-bearing input until inherited closure exists; no selected-input acceptance exposed.
-  `D:\AIGC\g2-1209`: i18(3),i09(1),i13(38),i10/11/12/14/15(1 each), union45 unique PASS,
-  all root0/normal/complete-empty; i16 amendment8 remains XFAIL. No G.I2 closure claim.
-  Parent verified11-file mapping hash26cd8832d36e53011b4cbf3e5cc2e64aab93b3326dc4f495636bb2d7709a310f.
-  Original failures i01/04/06 are RED; i02 helper setup and i07 canonical-wire correction retained.
-  Continue same G.I2 bounded task through mandatory consumers; no new approval or broad rerun.
-  G.I2 selected-input/joint-guard and exact j/k qualification history is retained at
-  `11c0a2a:openspec/changes/add-provider-neutral-project-reporting/tasks.md`.
+  Initial review3PASS and acceptance amendment25-node hashes/source proof remain in
+  `10df946:openspec/changes/add-provider-neutral-project-reporting/tasks.md`;
+  no runtime upgrade/store reset/live action or original19 assertion weakening.
+  Completed R1 staging and G.I2 subwave/final j/k qualification history is retained at
+  `11c0a2a:openspec/changes/add-provider-neutral-project-reporting/tasks.md`; earlier pending
+  wiring/default-profile statements there are historical, superseded by integrated10df946.
   Frozen same-capture monkeypatch is isolated migration setup, not runtime activation.
   Do not rerun expensive nodes only for marker deletion; bind final evidence to actual changed inputs.
   G.I3 `D:\AIGC\g3-1209` source-before/after verify1639 inputs; only three frozen marker files changed
@@ -850,17 +847,17 @@ status. D implementation stays local until separately authorized for publication
 No product test is rerun merely for this checkpoint/manifest/status change;
 the24 proposal failures and unchanged prior proof keep their recorded scopes.
 
-### Post-F Budget Replan: Bounded Remaining Path
+### Post-G Budget Replan: Bounded Remaining Path
 
-The three F increments and their single review repair are complete at f7948db;
-origin/main was verified at f7948dbf200f585a82562c44b4436c96ff5a35d3.
-This is the required finite replan, not another import increment or broader donor parity.
-D/E/F scopes are implemented; retained parent clauses remain open. Continuing
+The three G increments and focused R1/R2/R3 closure are complete at10df946;
+origin/main was verified at10df946b1033c684e9020bbce3db904581613429.
+This is the required finite replan, not another G validation wave or broader consent scope.
+C/D/E/F/G technical scopes are integrated; retained parent clauses remain open. Continuing
 owner authority covers planned decisions, not invented evidence or human outcomes.
 
 | Order / kind | Exact next boundary | Exit and limit |
 | --- | --- | --- |
-| 1 / next bounded preparation | W3.ATTACHMENTS/W5.INPUT: binary-body custody and authorized supplemental evidence through the versioned AI profile. E already provides linked-item grants/capture; F does not grant model access. | Inspect the existing grant/capture/input/acceptance seam and provider authority; author one bounded executable contract before implementation. Preserve ungranted zero-read, revocation, redirects/limits, partial results and no unauthorized model evidence. Stop preparation at a concrete unsupported provider contract, not another generic approval. No credentials/live calls or automatic profile promotion. |
+| 1 / next bounded preparation | W3.ATTACHMENTS: explicitly selected Jira binary-body custody, current grant/revocation, original limits and exact-byte local reads. G already covers separately authorized linked text; neither E nor G grants attachment AI use. | Author one bounded executable contract after verifying official attachment/content semantics. Reuse provider lease/capture/ObjectStore and trusted operator entry; no parser, recursive expansion, new UI or implicit model use. Stop only at a concrete missing provider fact; no credential/live calls or invented HSD behavior. |
 | 2 / prove gap before changing code | W7.DEPLOY/PROTECTION: synthetic restore, install identity/rollback and bounded backup/retention. F's owned historical import is complete only for its documented source subset. | Reuse `scripts/validation/windows_migration_rehearsal.py:51-90` copy/restore and before/after inventory checks; these do not by themselves qualify product backup/retention. Map exact unmatched clauses, not a second archive. Unsupported import formats are not silently admitted; real migration/remotes/activation keep their explicit boundaries. |
 | 3 / immutable consumer qualification | Intended AIB Sample/RCA, SoC, Dashboard Query and M13; Dashboard candidate stays dev12/de8c007. | Select and record each consumed artifact/engine before its focused check. Keep source/wheel/install/promotion separate. SoC verified semantics remain unresolved; profile presence or another consumer's PASS cannot qualify it. No blanket all-App upgrade or dev12 overwrite. |
 | 4 / evidence-only where still valid | Remaining W3-W7 existing-core assertions and SUMMARY1-7. | Reuse bound week/Save/RA68/ordinary-serve and existing consumer receipts at their actual layers. Refresh only a missing or invalidated assertion; final complete manifest is run once on the selected immutable candidate. No full205 rerun for this plan or fake-as-live substitution. |
@@ -874,7 +871,7 @@ NOT_RUN unless needed by a selected consumer and explicitly isolated. Optional
 chat/scheduler and ownership redesign retain their recorded disposition; no
 silent scope deletion to claim overall closure.
 
-Publication is an independent integration action: D/E/F are now on origin/main.
+Publication is an independent integration action: C/D/E/F/G are now on origin/main.
 The eleven F registration receipts can retire against that actual remote baseline;
 none is extended. Previously retired C/D/E receipts stay retired.
 No product or environment change in this replan; current human docs need no update.
