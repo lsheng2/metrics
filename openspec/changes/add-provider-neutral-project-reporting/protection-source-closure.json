@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "status": "proposal-only-inactive-refined-for-parent-freeze",
+  "dashboard_commit": "df13084d6b87f6c23adef4b0f185c26ac0a8e2db",
+  "active_feature_count": 40,
+  "active_manifest_sha256": "6f510cd3b8cce43752a238867a4168faf4ec90568b1a4fbb160e2502edbc4257",
+  "legacy": {
+    "git_dir": "D:/AIGC/input-f-source-20261208.git",
+    "commit": "3d06b7a4a25434ee2fa133c9b4bef5f9c7c1366d",
+    "inspection": "git show/rev-parse and ast.parse only; no checkout/import/execution or historical data",
+    "scope": "bounded semantic source closure with explicit dependency cuts, NOT complete legacy parity",
+    "blobs": [
+      {"path": "src/standup/backup.py", "blob": "0b121c420278427049a4390f1768eaf23e567114"},
+      {"path": "src/standup/retention.py", "blob": "7cb77208d3f4dff3af9ce64847242d3a085803af"},
+      {"path": "src/standup/storage/backup_material.py", "blob": "dd248c583a7affa1790032f73a7e51af07343827"},
+      {"path": "src/standup/storage/backup_restore.py", "blob": "ea04626a93132714e632d4f4baa5dd27d4b7d0fb"},
+      {"path": "src/standup/storage/backup_chain.py", "blob": "1003be86c7c97bc140e690f5ee34f9a4d48d331c"},
+      {"path": "src/standup/storage/backup_inventory.py", "blob": "1d65c8c4ea102e216170eab73a775cc3852d8233"},
+      {"path": "src/standup/storage/maintenance_targets.py", "blob": "9ab4353d77b23ebc21af2c408d83ce21609f9ff2"},
+      {"path": "tests/integration/test_backup.py", "blob": "839bc94c49038db97939e21160e30b9909291d67"},
+      {"path": "tests/integration/test_backup_failures.py", "blob": "6bb1fb0d2c86566fc583ffd05514cf7f364df75a"},
+      {"path": "tests/unit/test_retention.py", "blob": "972a9cebfb136a6dc3fbe565b0b0237583d8db2f"},
+      {"path": "tests/support/backup_cases.py", "blob": "1b4b1902e606fd18f6dff543a6eadb4921efd968"}
+    ],
+    "direct_import_cut_sets": {
+      "backup.py": ["adapters.backup_git", "backup_capacity", "backup_health", "deployment_lock", "deployment_state", "domain.backup", "domain.errors", "domain.resources", "domain.values", "external_backups", "resource_capacity", "runtime_bootstrap", "storage.archive", "storage.backup_chain", "storage.backup_reads", "storage.backup_restore", "storage.backup_transfer", "storage.git", "storage.installation", "storage.maintenance_state", "storage.maintenance_targets", "storage.operations", "storage.paths"],
+      "retention.py": ["deployment_state", "domain.archive", "domain.errors", "domain.values", "storage.backup_inventory", "storage.backup_io", "storage.index_files", "storage.objects", "storage.paths"],
+      "storage/backup_material.py": ["deployment_fs", "deployment_lock", "domain.archive", "domain.errors", "domain.import_documents", "domain.values", "resource_ledger", "storage.maintenance_state", "storage.paths", "storage.staging"],
+      "storage/backup_restore.py": ["backup_capacity", "domain.archive", "domain.errors", "domain.resources", "domain.values", "report_capacity", "storage.archive", "storage.backup_chain", "storage.backup_io", "storage.backup_views", "storage.git", "storage.index", "storage.maintenance_targets", "storage.paths"],
+      "storage/backup_chain.py": ["domain.archive", "domain.errors", "domain.values", "storage.backup_inventory", "storage.backup_io", "storage.backup_views", "storage.git", "storage.paths"],
+      "storage/backup_inventory.py": ["domain.archive", "domain.errors", "domain.history_import", "domain.values", "domain.workspace_metadata", "storage.import_archive", "storage.objects", "storage.paths"],
+      "storage/maintenance_targets.py": ["deployment_fs", "deployment_lock", "deployment_state", "domain.errors", "domain.resources", "domain.values", "resource_capacity", "runtime_security", "storage.maintenance_state", "storage.paths"]
+    },
+    "test_import_cuts": {
+      "tests/integration/test_backup.py": ["tests.integration.test_archive_publication", "tests.support.archive_cases", "tests.support.captures", "tests.support.factories"],
+      "tests/integration/test_backup_failures.py": ["standup.domain.errors", "tests.integration.test_external_backup", "tests.support.archive_cases", "tests.support.backup_cases", "tests.support.captures", "tests.support.factories"],
+      "tests/unit/test_retention.py": ["tests.support.archive_cases", "tests.support.captures", "tests.support.factories", "tests.support.index_cases"],
+      "tests/support/backup_cases.py": ["standup.domain.contracts", "standup.domain.values", "standup.runtime_security", "standup.storage.git", "standup.storage.installation", "standup.storage.objects", "standup.workspaces", "tests.support.archive_cases", "tests.support.captures", "tests.unit.test_budget"]
+    },
+    "nonported_couplings": [
+      "BackupContext/BackupService depends on bootstrap, installation registry, common OperationStore slot and native helper jobs: replace composition with existing PM owner/fences; do not port this control engine.",
+      "MaintenanceTargets depends on native owner SID/ACL/volume, auxiliary-root registry and deployment lock: retain explicit target identity semantics, qualify Dashboard handles separately, no legacy registry.",
+      "backup_material recovery evidence includes budget/maintenance/operation controls: preserve selected PM evidence inactive, never reconstruct an active legacy budget or operation authority.",
+      "backup_restore uses GitArchive/StateIndex/bundles/helpers and workspace bootstrap: use current PM SQLite catalog and current public readers; no legacy archive format admission.",
+      "retention uses own_files identity pinning and immutable publication proof: keep the safety rule, not its cleanup/age engine; this proposal grants zero deletions.",
+      "ExternalBackups, schedules and remote transports remain out of this import closure; cut edges are not claims of ported or complete parity.",
+      "Legacy tests use dynamic product_module and archive/install/budget fixture closure; not executed or copied, and not used as target acceptance."
+    ]
+  },
+  "dashboard_owners": [
+    {"path": "project_management/app/api/__init__.py", "blob": "f2d13548e2f646ce760e6dce763ef4257e4c3137", "authority": "real project owner/catalog consumer"},
+    {"path": "project_management/models.py", "blob": "bde8f4a5982221c458953fd1492d0da36f2e3e77", "authority": "Project Stage Audit and model imports"},
+    {"path": "project_management/models_report_templates.py", "blob": "eea442cf5eb9c4ff9ec660dd3da8320d0eaf8b83", "authority": "template revisions usage commands"},
+    {"path": "project_management/models_report_series.py", "blob": "b23eb7e8c575a12278758e286df753d3c4c22d77", "authority": "series policies meetings"},
+    {"path": "project_management/models_provider_lists.py", "blob": "cedb060ebe72df72c15d19ab8099c2466e4ae245", "authority": "frozen list membership"},
+    {"path": "project_management/models_input_grants.py", "blob": "f6c66cf74bad9d6fc51ba51b48a745ed024ef5be", "authority": "current and prior grants"},
+    {"path": "project_management/models_summary_use.py", "blob": "9ed458e71db7f459a13d0ea805f9736b58ef5be9", "authority": "summary use and revision"},
+    {"path": "project_management/models_history_import.py", "blob": "daf982331c0daf5bd0057f1b9e2b95645d18f243", "authority": "F import plans commands"},
+    {"path": "project_management/storage/locks.py", "blob": "3579cea8b1776ccdb4acfcb141c2c8ee1009af3d", "authority": "existing root/stage locking"},
+    {"path": "project_management/storage/git_safety.py", "blob": "6906514ce422a80b06fdb1fdc72a2dc37679263d", "authority": "validated physical configuration"},
+    {"path": "project_management/app/api/capture_archive.py", "blob": "7ed0cd7389be792d6cf40ffa59e598410d2435eb", "authority": "archive public API"},
+    {"path": "project_management/app/api/reports.py", "blob": "d53d4faffbfee87ca37708694800b21f924f729d", "authority": "report public API"},
+    {"path": "project_management/services/report_sources.py", "blob": "217104eebb2db539cfc83886553655dab9e2b769", "authority": "accepted summary consumer"},
+    {"path": "project_management/tests/report_source_fixtures.py", "blob": "04c77c65ec3effb954123d70747634ded019f7db", "authority": "real capture/acceptance producer with synthetic runtime DTOs"},
+    {"path": "scripts/validation/windows_migration_rehearsal.py", "blob": "59e58f46afb4418394b231281274590b54395b34", "authority": "existing copy/restore inventory proof and physical rebind"},
+    {"path": "scripts/validation/windows_migration_inventory.py", "blob": "011de96dce0a469f99a158efe56288dce5cb5cbc", "authority": "rehearsal source/path checks, not product backup policy"},
+    {"path": "ai_host/receiver_enrollment.py", "blob": "0cf9f4dd4829dd0035edff868d0df8c9408c1ad3", "authority": "prior identity/full StopResult/independent backup, unchanged"}
+  ],
+  "contract_differences": [
+    {"legacy": "workspace/installation bootstrap and complete Git chain", "proposal": "single owned Project/all stages plus complete PM relational SQLite capsule", "oracle": ["PROTECTION-P1", "PROTECTION-P3"]},
+    {"legacy": "common maintenance operation slot/native backup helper", "proposal": "bounded synchronous PM service, original target receipt, existing ownership/lock boundaries", "oracle": ["PROTECTION-P2", "PROTECTION-P4", "PROTECTION-P5"]},
+    {"legacy": "standup inactive restore reconstructs index and publication views", "proposal": "current PM public readers on separate restored catalog/archive; no activation, only explicit physical rebind", "oracle": ["PROTECTION-P1", "PROTECTION-P6"]},
+    {"legacy": "exact redundant publication/diagnostic copies may be removed under current immutable proof", "proposal": "preview only and no deletion authority", "oracle": ["PROTECTION-P7"]},
+    {"legacy": "network targets, backup chains, scheduling and data remotes", "proposal": "not admitted here; MIG-17 and scheduling explicitly retained for separate conditional activation", "oracle": []}
+  ],
+  "legacy_test_mapping": [
+    {"tests": ["test_inventory_keeps_original_objects_from_earlier_runs_and_source_refs", "test_missing_older_binary_prevents_inventory_even_when_latest_run_has_no_objects", "test_inventory_refuses_a_corrupted_original_without_advancing_git"], "target": ["PROTECTION-P1", "PROTECTION-P3", "PROTECTION-P4"]},
+    {"tests": ["test_missing_base_failed_attempts_restart_and_cancellation_preserve_protection_and_pending"], "target": ["PROTECTION-P5"], "difference": "no incremental-chain or cancellation engine parity claim"},
+    {"tests": ["test_only_old_proved_views_are_deleted_and_originals_staging_latest_remain", "test_forged_view_proof_cannot_delete_a_staging_path", "test_unique_logs_and_unfinished_results_are_never_age_cleanup_candidates"], "target": ["PROTECTION-P7"], "difference": "no deletion in this proposal"}
+  ],
+  "pre_refinement_input_sha256": [
+    {"path": "openspec/changes/add-provider-neutral-project-reporting/protection-contract.md", "sha256": "cc384a575cc15ace659798e7c03d12bf56bbaf4fbb0f449eef57ed356fbd0920"},
+    {"path": "openspec/changes/add-provider-neutral-project-reporting/protection-feature-append.json", "sha256": "c17f796889a5523742628557909fba21ac2eb15e19b0f599399be7f7eecbf410"},
+    {"path": "openspec/changes/add-provider-neutral-project-reporting/specs/manual-project-protection/spec.md", "sha256": "169a1a970092c399adfda2600f7989613e04ba31969c509a9a132d8155b44bc6"},
+    {"path": "project_management/tests/protection_proposal_support.py", "sha256": "d463308e731b9ae9b557be0c82da152f662b802e3454fb1296461031f0fbd010"},
+    {"path": "project_management/tests/test_protection_proposal.py", "sha256": "f7693b5c4cdc3a1b5bd7c391cf001edf97b8f2c5dc6c115cedeafc464482d3bf"},
+    {"path": "project_management/tests/test_protection_path_proposal.py", "sha256": "09be4b4683076e9821b40373b18bf1e3b742988d1f703624ab8ef2a4f27e8da1"}
+  ],
+  "initial_proposal_checks": {
+    "gate_profile": "governance",
+    "claim": "proposal preparation only; implementation governance closure not claimed",
+    "python": "D:/AIGC/d12-1202/venv-r2/Scripts/python.exe",
+    "python_version": "3.13.7",
+    "runtime_pin": "0.1.1.dev12",
+    "job_timeout_seconds": 300,
+    "cleanup_seconds": 5,
+    "observed": {"producer_tests_passed": 1, "proposal_xfailed": 22, "proposal_groups": 7},
+    "jobs": [
+      {"leaf": "p01", "job_elapsed_seconds": 138.17825929999526, "pytest_seconds": 136.05, "normal": true, "scope": "complete-empty", "emergency_cleanup": null},
+      {"leaf": "p02", "job_elapsed_seconds": 5.376177899997856, "pytest_seconds": 2.99, "normal": true, "scope": "complete-empty", "emergency_cleanup": null}
+    ],
+    "evidence_sha256": [
+      {"path": "D:/AIGC/protection-proposal-1210/p01/command.json", "sha256": "01a8ed27f181168ae68d165de074e91dcc0c1cf70d570828a0fae0beaa796eef"},
+      {"path": "D:/AIGC/protection-proposal-1210/p01/job.json", "sha256": "3124db74a0144a3b96b1a30dfdd22385e5e9604114eea0683e02222e8f81aeac"},
+      {"path": "D:/AIGC/protection-proposal-1210/p01/junit.xml", "sha256": "1bbea094cea4efcef7f4d7ae9a51a4c3dd3d91d004eca8e45af9af025079c633"},
+      {"path": "D:/AIGC/protection-proposal-1210/p02/command.json", "sha256": "b29c1953520d2bbebb4cb9f47525cb757c5a92bebaede0675344c539e8912544"},
+      {"path": "D:/AIGC/protection-proposal-1210/p02/job.json", "sha256": "e498cc03d574e966e1c8d631900c823016c942e80cb47297589b5d65593d7c3a"},
+      {"path": "D:/AIGC/protection-proposal-1210/p02/junit.xml", "sha256": "8d5277cb19f0207970cae1320ed378ba6be6acdbf1c0ad178e295e10d5c8f464"}
+    ],
+    "mechanical": ["openspec validate add-provider-neutral-project-reporting --strict", "check_file_size_limits.py --include-untracked: checked=9", "check_diff_whitespace.py --include-untracked"],
+    "metadata": "11 legacy blobs, 17 owner blobs, 22 JUnit xfail mappings and missing first imports checked; initial incorrect traceback-text expectation corrected without altering tests"
+  },
+  "refinement": {
+    "request_time": "2026-12-10T07:13:01.850+08:00",
+    "prior_source_closure_sha256": "df79174a7a247ff602f21cb9a30e70799690deafc42e1351398f30ff7dc1f484",
+    "decisions": [
+      "Current protected control capability -> receiver-binding capability -> SQLite/Project write fence -> archive root -> sorted stage locks; never archive before DB.",
+      "Add non-starting ai_host protection adapter and default registered CLI within I1; current receiver guard alone is not a backup adapter.",
+      "Independent protected control owner/target/command receipts survive source catalog/archive loss. No arbitrary receipt JSON authority, source fallback or current credential read.",
+      "Production first slice is Windows trusted-local local_operator ownership. Different SID, lost control root or another PM owner needs separate adoption.",
+      "Exact 19-model closure and full original bytes; ordinary reporting positive, E/G/H custody-only integrity plus real current-read denial.",
+      "Mandatory Q1-Q5 qualifiers supplement inactive P1-P7, not Active40. No whole-installation or all-W7 completion."
+    ],
+    "additional_existing_owners": [
+      {"path": "ai_host/receiver_binding.py", "blob": "32d167960521fd9991cae937d8396562885f248e"},
+      {"path": "ai_host/local_runtime.py", "blob": "cd5c235a9613ea3fcb4332181e5b1293dfff982d"},
+      {"path": "ai_host/maintenance.py", "blob": "12de7cf08a83f2fcbbf201d5207481095191b14c"},
+      {"path": "ai_host/management/commands/receiver_maintenance.py", "blob": "fd0afe3d1019252b4c1b7151564d37d65b4c8339"},
+      {"path": "ai_host/package.py", "blob": "576a7a0cd97a24ae6344b07b7947187cb5376b91"},
+      {"path": "project_management/container.py", "blob": "5ee992f104108c3c25f795637131d25f5a5c1b30"},
+      {"path": "project_management/out/orm_repository.py", "blob": "eb741c24cee182009cec75fabceb3da6cec43eed"},
+      {"path": "project_management/out/dashboard_scope_catalog.py", "blob": "bb7140d4ea3016f9bf6310bc10d15fd0e39bb92d"},
+      {"path": "project_management/services/input_grants.py", "blob": "c92d3cee54749e17b20c4b6115b814be4ba86d6c"},
+      {"path": "project_management/services/input_summary_use.py", "blob": "9b91e0b961f6773b02a9c3f8f8990b458496aad8"},
+      {"path": "project_management/services/capture_attachment_grants.py", "blob": "6061ada2e8b90dc672c0b52196204c3e6568820f"},
+      {"path": "project_management/services/capture_attachment_reads.py", "blob": "efc506d373d18055423a8d7e85aab81332777414"},
+      {"path": "project_management/management/_attachment_native.py", "blob": "f2471d1ced38a050566346b44df8302993a0a5de"},
+      {"path": "bug_metrics/provider_connections/windows_files.py", "blob": "5ad546610ae1ae993c9e47a65533fee62f312446", "disposition": "same-handle ACL precedent only; no private cross-module import or credential access"},
+      {"path": "project_management/tests/attachment_proposal_support.py", "blob": "d77c3e297417fafab3311dc897b6cfacf668c51d"},
+      {"path": "project_management/tests/supplemental_ai_proposal_support.py", "blob": "e0d1642a7f646d3c8935bbf79910866d90eed197"},
+      {"path": "project_management/tests/provider_list_capture_proposal_support.py", "blob": "ace6251db4cb4fae4a8b76ad75d4b65c4ab0a751"},
+      {"path": "project_management/tests/history_import_proposal_support.py", "blob": "419187effe24afc94a3c434f8194185f7740ec00"},
+      {"path": "project_management/tests/history_import_source_support.py", "blob": "2930eb37940361ec3d6e0cd220a9bb86a6ef013c"},
+      {"path": "project_management/services/report_continuity.py", "blob": "849569cc801b8e9792a5ff63d8583d49c9856df3"},
+      {"path": "project_management/services/report_meetings.py", "blob": "2aaaa74c4fcca411aaeae743b080427da18228ce"}
+    ],
+    "required_owner_qualifiers": [
+      {"id": "Q1", "node": "ai_host/tests/test_protection_cli_proposal.py::test_q1_retained_receiver_and_database_before_archive_fence", "claim": "current retained receiver lock excludes restart; real G/H write and archive contention"},
+      {"id": "Q1", "node": "ai_host/tests/test_protection_cli_proposal.py::test_q1_busy_database_is_rejected_before_any_archive_lock", "claim": "actual competing SQLite write prevents archive lock acquisition"},
+      {"id": "Q2", "node": "ai_host/tests/test_protection_cli_proposal.py::test_q2_default_cli_backup_verify_restore_status_without_original_catalog_or_archive", "claim": "default composition, actual SID/ACL owner, complete source loss, offline readback, missing authority denial"},
+      {"id": "Q2", "node": "ai_host/tests/test_protection_cli_proposal.py::test_q2_default_disabled_refuses_before_source_or_target_io", "claim": "manual opt-in is necessary"},
+      {"id": "Q3", "node": "project_management/tests/test_protection_family_proposal.py::test_q3_real_grants_use_binary_custody_survive_but_current_reads_deny[False]", "claim": "D/E/G/H populated active records preserved, unavailable provider/current model authority still denied"},
+      {"id": "Q3", "node": "project_management/tests/test_protection_family_proposal.py::test_q3_real_grants_use_binary_custody_survive_but_current_reads_deny[True]", "claim": "real revoke histories and original binary bytes preserved, current and raw reads remain revoked"},
+      {"id": "Q4", "node": "project_management/tests/test_protection_catalog_proposal.py::test_q4_real_template_use_series_policy_and_meeting_history_roundtrip", "claim": "genuine template use, series revisions, skip/restore and draft consumer roundtrip"},
+      {"id": "Q5", "node": "project_management/tests/test_protection_catalog_proposal.py::test_q5_real_F_import_plan_command_and_originals_roundtrip_offline", "claim": "genuine F import plans/commands/history-only reads and originals survive without donor access"}
+    ],
+    "producer_reuse": {
+      "evidence": "p01 test_existing_producers_have_real_readable_state: 1 passed, not rerun",
+      "reason": "Actual ordinary producer inputs and transitive existing product/helper files unchanged. Only unreachable planned_service/approve/restored_readers and future proposal bodies changed; no new business proof inferred.",
+      "symbol_ast_sha256": [
+        {"path": "project_management/tests/protection_proposal_support.py", "symbol": "SyntheticCatalog", "sha256": "2bc5ad5539f8e26d84fc477d70f80f8cee1cc608fb87c9bb7e92579c881ab485"},
+        {"path": "project_management/tests/protection_proposal_support.py", "symbol": "command", "sha256": "d85e04a5519589229b70700e57ca41c66fb0943a0aa93c1ad2243dd9138e538d"},
+        {"path": "project_management/tests/protection_proposal_support.py", "symbol": "build_project", "sha256": "ddd52617dd792bb5b126a7aa5b0b329c0fb1a7f90662b737de6d09e3646f2775"},
+        {"path": "project_management/tests/protection_proposal_support.py", "symbol": "observe", "sha256": "3f566ea251a169df6cf7e30cf738acdd3c5b4907720a27b19b00abc438504737"},
+        {"path": "project_management/tests/protection_proposal_support.py", "symbol": "payload_bytes", "sha256": "89419384aa776838203ad1f9f4af62d29956f234f76d2e49eef7ecb3f5b46ad4"},
+        {"path": "project_management/tests/test_protection_proposal.py", "symbol": "test_existing_producers_have_real_readable_state", "sha256": "d11c87ab2469f9916f2e5e90fc473a4d226335be4f6f4aaff74747d4fafc19bb"}
+      ]
+    }
+  },
+  "proposal_input_sha256": [
+    {"path": "openspec/changes/add-provider-neutral-project-reporting/protection-contract.md", "sha256": "99cd6ae340d524bcea5b1ddf084d8a69bb75d7c3185ab3aeb69a9e83309f472f"},
+    {"path": "openspec/changes/add-provider-neutral-project-reporting/protection-production-contract.md", "sha256": "6d67adb417ff3ff074dd658e645ee4cafd1c50d19f437df41804ceb99aa1aa50"},
+    {"path": "openspec/changes/add-provider-neutral-project-reporting/protection-feature-append.json", "sha256": "db6edeac8b1b10bcb95d7b2e9512d1a1c327f55947bde3f1f2bc788e5b503b42"},
+    {"path": "openspec/changes/add-provider-neutral-project-reporting/specs/manual-project-protection/spec.md", "sha256": "26a3020c32c8c7dc463df116022ae5e9065d32739e34ae2db04d8a2d77810ab4"},
+    {"path": "project_management/tests/protection_proposal_support.py", "sha256": "782b0dc553a8010f4e111dd546222181eeeb53b0f0a49737dccc97dc2985a8e3"},
+    {"path": "project_management/tests/test_protection_proposal.py", "sha256": "cf4590a555e146bf85283ddb687d1ebdfd575b620763ad3971f0698152103d4d"},
+    {"path": "project_management/tests/test_protection_path_proposal.py", "sha256": "364b697b5b93e7df873e5e23dd7cd933965d519045e3d64f1f753ab147f9ce00"},
+    {"path": "project_management/tests/protection_family_proposal_support.py", "sha256": "2e667b2e288bf8745c1692c79f3f5bc7ea9a0a6481bc330d467d6d51ef9434fb"},
+    {"path": "project_management/tests/test_protection_family_proposal.py", "sha256": "93ca10e684c7e3f1ad02c7a591cef248a95e4a94f7a4a483e514a21f9acc1aed"},
+    {"path": "project_management/tests/test_protection_catalog_proposal.py", "sha256": "0fd5dd61937ff02ad0f742c2e16a7a373278762090e208fe7ad05218830fe627"},
+    {"path": "ai_host/tests/protection_cli_proposal_support.py", "sha256": "46a56a7d3d717682dbc62eacbf23bcf6ffac7bd45fbd8d6a98ff833c1ca64549"},
+    {"path": "ai_host/tests/test_protection_cli_proposal.py", "sha256": "3ed8ceed940afaf88fc369ba5101d3b630cd234b3edfa3805b12300ed63cbd33"}
+  ],
+  "proposal_checks": {
+    "gate_profile": "governance",
+    "claim": "refined inactive preparation only, not business backup/restore or production guard qualification",
+    "python": "D:/AIGC/d12-1202/venv-r2/Scripts/python.exe",
+    "python_version": "3.13.7",
+    "runtime_pin": "0.1.1.dev12",
+    "job_timeout_seconds": 300,
+    "cleanup_seconds": 5,
+    "producer_proof": "p01 reused by unchanged six-symbol call-graph and unchanged existing dependency blobs; no 136s rerun",
+    "mapped_current_nodes": {"P1_P7_xfailed": 22, "mandatory_Q1_Q5_xfailed": 8, "new_business_passes": 0},
+    "authoritative_jobs": [
+      {"leaf": "r03", "scope": "22 P nodes only; its two older Q3 results superseded by r07", "job_seconds": 5.5663363999992725, "pytest_seconds": 3.51},
+      {"leaf": "r07", "scope": "4 current Q3/Q4/Q5 nonhost nodes", "job_seconds": 5.230284099998244, "pytest_seconds": 2.86},
+      {"leaf": "r09", "scope": "4 current Q1/Q2 host/fileDB nodes", "job_seconds": 7.51790830000391, "pytest_seconds": 5.44}
+    ],
+    "all_refinement_runs": {
+      "leaves": ["r01", "r02", "r03", "r04", "r05", "r06", "r07", "r08", "r09"],
+      "aggregate_job_seconds": 56.964917100012826,
+      "normal_complete_empty": 9,
+      "emergency_cleanup": 0,
+      "scope_note": "incremental cheap proposal checks; no producer rerun or runtime/provider/model execution"
+    },
+    "evidence_sha256": [
+      {"path": "D:/AIGC/protection-proposal-1210/r03/command.json", "sha256": "80c9cf938bb5603581a73e731381fea86804e84e1718d1a15bacc35b08b6bece"},
+      {"path": "D:/AIGC/protection-proposal-1210/r03/job.json", "sha256": "551f723dc020d0586601c37e83c8fc24306b579eaa192ae79d895461c859f515"},
+      {"path": "D:/AIGC/protection-proposal-1210/r03/junit.xml", "sha256": "d7091e9163f9b350b69724f50607c920a8a2b87662503416d676f35150b4d950"},
+      {"path": "D:/AIGC/protection-proposal-1210/r07/command.json", "sha256": "5a7b35ea05f0edede824b1bb92fede73f83dbda1b590cbe3c1f3ff0ed1278871"},
+      {"path": "D:/AIGC/protection-proposal-1210/r07/job.json", "sha256": "9d6b5e7e263e1366b279e67bc258ceddc430e747ae1058d86fb8555107ec7134"},
+      {"path": "D:/AIGC/protection-proposal-1210/r07/junit.xml", "sha256": "504addcabb235496e317b93832dc7a9d8cd006b516eaf554ce71aabe894136d1"},
+      {"path": "D:/AIGC/protection-proposal-1210/r09/command.json", "sha256": "92a85745fa3a2e88b036fd9ad118cbb64b0c3db251164f7436c68568a0bc24cb"},
+      {"path": "D:/AIGC/protection-proposal-1210/r09/job.json", "sha256": "cb05cd1f1fd737b785f62c25ca52d9cfa4bd7fd9dcfbab4aaa797f438bbf3e44"},
+      {"path": "D:/AIGC/protection-proposal-1210/r09/junit.xml", "sha256": "c91770c8f199f516e930c1ec52def8cdc6407e8589431dbeec581c3f3d23de04"}
+    ],
+    "mechanical": ["openspec validate add-provider-neutral-project-reporting --strict", "check_file_size_limits.py --include-untracked: checked=15", "check_diff_whitespace.py --include-untracked"],
+    "binding_checks": "11 legacy blobs, 38 existing owner blobs, 6 reused producer AST hashes, 30 current JUnit xfail nodes; original Active40 unchanged"
+  },
+  "unqualified": ["old-format parity", "real user backup", "runtime recovery", "new Q1-Q5 bodies beyond missing imports", "native reparse/alias race proof", "remote activation", "automatic deletion", "lost-control-root or different-SID adoption"]
+}

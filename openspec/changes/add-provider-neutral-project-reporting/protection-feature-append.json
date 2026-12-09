@@ -1,0 +1,83 @@
+{
+  "change": "add-provider-neutral-project-reporting",
+  "features": [
+    {
+      "id": "PROTECTION-P1",
+      "behavior": "Restore a complete project catalog and original bytes through real offline business readers",
+      "spec": "openspec/specs/manual-project-protection/spec.md",
+      "scenario": "P1 original source unavailable",
+      "acceptance_tests": [
+        "project_management/tests/test_protection_proposal.py::test_p1_restore_uses_catalog_and_real_consumers_without_source"
+      ]
+    },
+    {
+      "id": "PROTECTION-P2",
+      "behavior": "Explicit owner target approval and quiescence precede any copy",
+      "spec": "openspec/specs/manual-project-protection/spec.md",
+      "scenario": "P2 deny changed authority before copying",
+      "acceptance_tests": [
+        "project_management/tests/test_protection_proposal.py::test_p2_authority_and_target_refusal_precede_copy[foreign]",
+        "project_management/tests/test_protection_proposal.py::test_p2_authority_and_target_refusal_precede_copy[purpose]",
+        "project_management/tests/test_protection_proposal.py::test_p2_authority_and_target_refusal_precede_copy[target-changed]",
+        "project_management/tests/test_protection_proposal.py::test_p2_authority_and_target_refusal_precede_copy[nonempty]",
+        "project_management/tests/test_protection_proposal.py::test_p2_authority_and_target_refusal_precede_copy[overlap]",
+        "project_management/tests/test_protection_proposal.py::test_p2_authority_and_target_refusal_precede_copy[not-quiescent]",
+        "project_management/tests/test_protection_path_proposal.py::test_p2_backup_refuses_hardlinked_source_members",
+        "project_management/tests/test_protection_path_proposal.py::test_p2_preview_is_nonmutating"
+      ]
+    },
+    {
+      "id": "PROTECTION-P3",
+      "behavior": "Database/object completeness and verified original receipt are necessary for restore",
+      "spec": "openspec/specs/manual-project-protection/spec.md",
+      "scenario": "P3 missing dependencies or unproven state",
+      "acceptance_tests": [
+        "project_management/tests/test_protection_proposal.py::test_p3_missing_required_material_cannot_restore_even_if_outer_hash_is_recomputed[catalog.sqlite3]",
+        "project_management/tests/test_protection_proposal.py::test_p3_missing_required_material_cannot_restore_even_if_outer_hash_is_recomputed[archive-object]",
+        "project_management/tests/test_protection_path_proposal.py::test_p3_unproven_receipt_never_authorizes_restore[copied]",
+        "project_management/tests/test_protection_path_proposal.py::test_p3_unproven_receipt_never_authorizes_restore[unknown]",
+        "project_management/tests/test_protection_path_proposal.py::test_p3_unproven_receipt_never_authorizes_restore[partial]",
+        "project_management/tests/test_protection_path_proposal.py::test_p3_unproven_receipt_never_authorizes_restore[failed]"
+      ]
+    },
+    {
+      "id": "PROTECTION-P4",
+      "behavior": "Mid-copy source drift cannot verify a mixed snapshot",
+      "spec": "openspec/specs/manual-project-protection/spec.md",
+      "scenario": "P4 source changes during copy",
+      "acceptance_tests": [
+        "project_management/tests/test_protection_proposal.py::test_p4_changed_source_inside_original_fence_never_verifies"
+      ]
+    },
+    {
+      "id": "PROTECTION-P5",
+      "behavior": "Original command receipt survives lost return; quotas and IO failures never grant success",
+      "spec": "openspec/specs/manual-project-protection/spec.md",
+      "scenario": "P5 lost return replay and failed writes",
+      "acceptance_tests": [
+        "project_management/tests/test_protection_proposal.py::test_p5_same_command_replays_original_receipt_and_changed_request_conflicts",
+        "project_management/tests/test_protection_proposal.py::test_p5_partial_failure_is_not_a_verified_backup[bytes]",
+        "project_management/tests/test_protection_proposal.py::test_p5_partial_failure_is_not_a_verified_backup[files]",
+        "project_management/tests/test_protection_proposal.py::test_p5_partial_failure_is_not_a_verified_backup[io-target-replaced]"
+      ]
+    },
+    {
+      "id": "PROTECTION-P6",
+      "behavior": "Only explicitly receipted physical metadata rebinds; original payloads and destinations are protected",
+      "spec": "openspec/specs/manual-project-protection/spec.md",
+      "scenario": "P6 no overwrite or historical rewrite",
+      "acceptance_tests": [
+        "project_management/tests/test_protection_proposal.py::test_p6_rebind_is_explicit_physical_only_and_never_overwrites"
+      ]
+    },
+    {
+      "id": "PROTECTION-P7",
+      "behavior": "Retention preview has no deletion authority",
+      "spec": "openspec/specs/manual-project-protection/spec.md",
+      "scenario": "P7 no deletion authority from a backup receipt",
+      "acceptance_tests": [
+        "project_management/tests/test_protection_proposal.py::test_p7_retention_never_deletes_original_unfinished_or_only_backup"
+      ]
+    }
+  ]
+}

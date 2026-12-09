@@ -7,8 +7,8 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: G integrated; H41 and native output repair qualified, final focused H review PASS.
-Next: integrate H and prepare bounded product-protection contract; AIB/external/human obligations remain.
+Now: H integrated atdf13084d6b87f6c23adef4b0f185c26ac0a8e2db; origin verified after focused review/P1 closure.
+Next: freeze refined project-protection contract and activate exact P1-P7; AIB/external/human obligations remain.
 Blockers: parent binary attachments/protection/AIB/external/human gates remain open; G technical review closed.
 Active40 adds only approved ATTACH-H1..H6 to original34; prior assertions unchanged. SUMMARY final binding remains open.
 D/E completed receipts and all parent requirements retained; baseline62/allow edges unchanged.
@@ -20,6 +20,12 @@ Authority: continuing approval2026-12-08T22:59:37.698+08:00 remains limited to t
 
 ## Current Owner Decisions
 
+- P refinement accepted: protected control -> retained receiver -> SQLite/Project -> archive locks;
+  real default-disabled host adapter/CLI, project-only19-model closure and source-independent owner records.
+  P22 plus mandatoryQ8 freeze populated-family/current-permission/source-loss qualifiers; no fake current authority.
+  Source receipt02eddbb3b6dbf1d1cadd8cf3306300d2524fc77e574da3eb2b696b460014944d binds12artifacts.
+  Parent verified raw r03/r07/r09 Jobs and30 pending node identities; original ordinary producer1PASS
+  is setup evidence only. No whole-installation/remote/scheduler/automatic deletion scope or delivery-date promise.
 - Checkpoint 1: H approved under continuing owner authority2026-12-09T23:33:33+08:00,
   proposal d80a665, exact six-row/41-node append; original34 and G/profile bytes unchanged.
 - [x] H.I1 - Owned observed metadata/attachment grant/CAS and selection admission; valid binary selection still refuses before IO.
@@ -841,17 +847,17 @@ status. D implementation stays local until separately authorized for publication
 No product test is rerun merely for this checkpoint/manifest/status change;
 the24 proposal failures and unchanged prior proof keep their recorded scopes.
 
-### Post-G Budget Replan: Bounded Remaining Path
+### Post-H Budget Replan: Bounded Remaining Path
 
-The three G increments and focused R1/R2/R3 closure are complete at10df946;
-origin/main was verified at10df946b1033c684e9020bbce3db904581613429.
-This is the required finite replan, not another G validation wave or broader consent scope.
-C/D/E/F/G technical scopes are integrated; retained parent clauses remain open. Continuing
+The three H increments and native-output finding closure are complete atdf13084;
+origin/main was verified atdf13084d6b87f6c23adef4b0f185c26ac0a8e2db.
+This is the required finite replan, not another H validation wave or broader body/model scope.
+C/D/E/F/G/H technical scopes are integrated; retained parent clauses remain open. Continuing
 owner authority covers planned decisions, not invented evidence or human outcomes.
 
 | Order / kind | Exact next boundary | Exit and limit |
 | --- | --- | --- |
-| 1 / next bounded preparation | W3.ATTACHMENTS: explicitly selected Jira binary-body custody, current grant/revocation, original limits and exact-byte local reads. G already covers separately authorized linked text; neither E nor G grants attachment AI use. | Author one bounded executable contract after verifying official attachment/content semantics. Reuse provider lease/capture/ObjectStore and trusted operator entry; no parser, recursive expansion, new UI or implicit model use. Stop only at a concrete missing provider fact; no credential/live calls or invented HSD behavior. |
+| Completed scope / do not repeat | W3.ATTACHMENTS H: observed primary Jira attachment custody, current raw access, original budgets and chosen-file output. | Integrateddf13084 with H41 and focused repair review; conditional direct-download subset only. No attachment AI purpose, parser, recursive expansion, universal Jira or live qualification inferred. |
 | 2 / prove gap before changing code | W7.DEPLOY/PROTECTION: synthetic restore, install identity/rollback and bounded backup/retention. F's owned historical import is complete only for its documented source subset. | Reuse `scripts/validation/windows_migration_rehearsal.py:51-90` copy/restore and before/after inventory checks; these do not by themselves qualify product backup/retention. Map exact unmatched clauses, not a second archive. Unsupported import formats are not silently admitted; real migration/remotes/activation keep their explicit boundaries. |
 | 3 / immutable consumer qualification | Intended AIB Sample/RCA, SoC, Dashboard Query and M13; Dashboard candidate stays dev12/de8c007. | Select and record each consumed artifact/engine before its focused check. Keep source/wheel/install/promotion separate. SoC verified semantics remain unresolved; profile presence or another consumer's PASS cannot qualify it. No blanket all-App upgrade or dev12 overwrite. |
 | 4 / evidence-only where still valid | Remaining W3-W7 existing-core assertions and SUMMARY1-7. | Reuse bound week/Save/RA68/ordinary-serve and existing consumer receipts at their actual layers. Refresh only a missing or invalidated assertion; final complete manifest is run once on the selected immutable candidate. No full205 rerun for this plan or fake-as-live substitution. |
@@ -865,7 +871,7 @@ NOT_RUN unless needed by a selected consumer and explicitly isolated. Optional
 chat/scheduler and ownership redesign retain their recorded disposition; no
 silent scope deletion to claim overall closure.
 
-Publication is an independent integration action: C/D/E/F/G are now on origin/main.
+Publication is an independent integration action: C/D/E/F/G/H are now on origin/main.
 The eleven F registration receipts can retire against that actual remote baseline;
 none is extended. Previously retired C/D/E receipts stay retired.
 No product or environment change in this replan; current human docs need no update.
