@@ -125,6 +125,21 @@ make supplemental text available to AI in this staged increment. Neither runtime
 promotion nor real database migration is performed. Summary-only consent does not
 authorize persistent editorial copies, export or secondary AI.
 
+The internal `ai_host.receiver_binding.guarded_runtime` primitive now holds an
+exclusive binding lock before calling a runtime factory. It stores only receiver/
+profile digests, marks the binding dirty before initialization, and refuses changed
+configuration unless the prior guarded owner established paused, empty public work
+inventory followed by normal flushed stop. A normal stop without drain is insufficient.
+Same-configuration recovery is allowed; a nonempty store with no binding is refused.
+Credential-bearing URLs are rejected and API keys are never read for fingerprinting.
+Key rotation can still change a tenant: this is installation-admin trust, not tenant
+identity verification.
+
+This primitive is **not yet connected to the ordinary or local startup entrances**.
+Its focused checks include installed-runtime pause/stop operations, not actual queued
+recovery or old-store adoption qualification. It therefore does not yet close the
+startup-recovery finding or authorize v4 activation. Existing installations are unchanged.
+
 ### Collection command
 
 `project_inputs` uses the real PM container composition by default and derives

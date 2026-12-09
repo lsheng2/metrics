@@ -72,7 +72,6 @@ class RuntimeBoundary:
 
 
 @pytest.mark.parametrize('change', ['provider', 'model', 'same-label-url', 'profile'])
-@pytest.mark.xfail(reason='R1 pre-initialize receiver binding absent', strict=False)
 def test_dirty_same_config_recovers_but_changed_config_never_calls_runtime(tmp_path, change):
     guard, _, error = api()
     runtime = RuntimeBoundary()
@@ -104,7 +103,6 @@ def test_dirty_same_config_recovers_but_changed_config_never_calls_runtime(tmp_p
 @pytest.mark.parametrize('failure', [
     'none', 'outstanding', 'chat', 'admissions', 'cleanup', 'exposure', 'unconfirmed-stop', 'body-error',
 ])
-@pytest.mark.xfail(reason='R1 durable drain-plus-stop proof absent', strict=False)
 def test_only_empty_public_inventory_and_confirmed_stop_authorize_change(tmp_path, failure):
     guard, authorize, error = api()
     incomplete = {'outstanding', 'chat', 'admissions', 'cleanup', 'exposure'}
@@ -141,7 +139,6 @@ def test_only_empty_public_inventory_and_confirmed_stop_authorize_change(tmp_pat
         assert len(runtime.calls) == 1
 
 
-@pytest.mark.xfail(reason='R1 unbound-store and exclusive lifecycle boundary absent', strict=False)
 def test_nonempty_unbound_store_denies_and_binding_lock_spans_runtime_lifetime(tmp_path):
     guard, _, error = api()
     root = tmp_path / 'old'
@@ -167,7 +164,6 @@ def test_nonempty_unbound_store_denies_and_binding_lock_spans_runtime_lifetime(t
     'https://user:credential@example.test/v1', 'https://example.test/v1?api_key=credential',
     'https://example.test/v1#credential',
 ])
-@pytest.mark.xfail(reason='R1 nonsecret receiver identity validation absent', strict=False)
 def test_secret_bearing_receiver_url_is_rejected_before_factory(tmp_path, url):
     guard, _, error = api()
     runtime = RuntimeBoundary()
@@ -180,7 +176,6 @@ def test_secret_bearing_receiver_url_is_rejected_before_factory(tmp_path, url):
     assert not runtime.calls
 
 
-@pytest.mark.xfail(reason='R1 credentials excluded from durable receiver identity', strict=False)
 def test_same_endpoint_key_rotation_is_installation_trust_not_tenant_proof(tmp_path):
     guard, _, _ = api()
 

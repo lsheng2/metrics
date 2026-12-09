@@ -8,7 +8,7 @@ Prior records: [original history](execution-history.md) and the
 ## Now / Next / Blockers
 
 Now: external G review accepted after source verification; G.I1 retained, defaultv3 unchanged.
-Next: implement the frozen receiver startup guard, then G.I2 with same-capture and mandatory consumer gates.
+Next: G.I2 retained/same-capture/consumer gates; connect the staged receiver guard before any G activation.
 Blockers: three pre-activation contract gaps; parent protection/AIB/external/human gates remain open.
 Active34 adds only approved G1-G8; original26/oracle assertions unchanged. SUMMARY final binding remains open.
 D/E completed receipts and all parent requirements retained; baseline62/allow edges unchanged.
@@ -43,6 +43,11 @@ Authority: continuing approval2026-12-08T22:59:37.698+08:00 remains limited to t
   Guard holds one recipient-binding lock through runtime lifetime, dirty-before-initialize;
   changed config needs public pause/empty inventory plus normal flushed completed stop.
   Same-config dirty recovery allowed; nonempty unbound state requires qualified explicit adoption.
+  Staged R1 primitive implemented at ai_host/receiver_binding.py, not wired to either startup entrance.
+  impl-r1-01 boundary17PASS; impl-r1-02 strict25PASS includes real installed public pause/stop/profile change,
+  in `D:\AIGC\g-review-amend-1209`; final Job3.850s normal/complete-empty, no emergency.
+  Only five xfail decorators removed from frozen host amendment. Missing production entrance wiring,
+  actual queued recovery and explicit old-store adoption remain mandatory, not waived by primitive tests.
 - G.I1 origin58d4ccb verified; receipt retired in635fc5f. Product review diff0203f45..58d4ccb.
 - Resume2026-12-09T18:00+08:00: owner requests continued implementation; if external review is needed,
   stop at its concrete boundary and supply a prompt. Do not delegate the entire task away.
@@ -59,25 +64,11 @@ Authority: continuing approval2026-12-08T22:59:37.698+08:00 remains limited to t
 - [x] G.I1 - Explicit use-consent DTO/repository/CAS/audit and pure immutable v4 profile/validator.
 - [ ] G.I2 - Retained input, same-capture history and dispatch/acceptance fences; mandatory read/persistence gates before activation.
 - [ ] G.I3 - Operator/default activation only after G.I2 gates; same-store recipient/recovery qualifier and final consumer closure.
-- G preparation under continuing delegation: E collection/local-read custody is not model consent.
-  Choose explicit summary-only use consent to the configured installation plus exact profile/provider/model;
-  do not claim unsupported endpoint/tenant-specific consent. Durable dispatch claim is the revocation fence,
-  not provider recall. Report/editorial/export permission and binary attachments remain separate.
-  Before freezing, require one supported operator entry and exact v3-history/v4-new-dispatch consumer checks;
-  no API-only dead end, automatic all-grant lookup or new runtime. Original author refines the proposal.
-- G refinement accepted: existing project_inputs plus summary-only project_run provide operator transport;
-  maintenance/local runtime context, not a second report worker. Old v3 bytes/replay remain immutable;
-  new empty-selection preparation uses v4, not a dispatch fallback or relabelled adopted narrative.
-  Admitted dev12 store binds schema/App ID, not profile catalogue digest. Promotion still requires
-  pause, empty outstanding/exposure, verified flush/stop and same-store restart; no reset/rekey workaround.
-  G1-G8 propose19 business nodes plus a separate mandatory installed-runtime same-store upgrade witness.
-  At most3 increments: consent/pure validator; source/dispatch/acceptance; readers/operator/migration consumers.
-  Proposal source and evidence: `D:\AIGC\supplemental-ai-proposal-20261209\revision-receipt.json`,
-  SHA2566ae01f0f1eacd7718c045d9f847417d6fe36d79c40647758fb794dcbc0370203.
-  Parent verified15 artifact hashes and both raw receipt sets. p08=15PASS/16XFAIL,61.674s;
-  r11-final-new=1PASS/3XFAIL,6.468s; separate r02-host=1XFAIL,7.622s; all normal-empty.
-  Collection35nonhost+1host is not acceptance. Missing DTO/default-profile guards explain pending nodes.
-  Original26/E22/F100 preserved; no product, runtime activation or current human-doc behavior change.
+- G preparation/host/profile decisions, original15 artifact hashes and separate-lane authoring proof:
+  `0203f45:openspec/changes/add-provider-neutral-project-reporting/tasks.md`.
+  Collection/local-read custody is not model consent; summary-only purpose remains separate from
+  editorial/export/binary support. Explicit operator selection, immutable v3 history and same-store
+  maintenance are retained; external-review amendments above supersede the original activation ordering.
 - Completed F implementation/review/fixture amendments and original failure receipts:
   `f7948db:openspec/changes/add-provider-neutral-project-reporting/tasks.md`.
   R=`D:\AIGC\history-import-implementation-20261209`. P1 closed by original reviewer b1efd327;
