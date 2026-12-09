@@ -390,6 +390,95 @@
       "spec": "openspec/specs/supplemental-summary-input/spec.md",
       "scenario": "Trusted local commands use the same durable summary workflow",
       "acceptance_tests": ["project_management.tests.test_supplemental_ai_host_proposal::test_default_commands_grant_start_observe_and_revoke_the_same_summary"]
+    },
+    {
+      "id": "ATTACH-H1",
+      "behavior": "Trusted-local observed selection, grant, capture, exact-byte read-file, replay and revoke",
+      "spec": "openspec/specs/attachment-local-custody/spec.md",
+      "scenario": "H1 owned local workflow and exact replay",
+      "acceptance_tests": [
+        "project_management/tests/test_attachment_authority_proposal.py::test_owned_local_workflow_exact_bytes_replay_and_revoke"
+      ]
+    },
+    {
+      "id": "ATTACH-H2",
+      "behavior": "Only owned observed primary attachment identity authorizes capture, including direct provider calls",
+      "spec": "openspec/specs/attachment-local-custody/spec.md",
+      "scenario": "H2 missing foreign or mismatched authority does no target IO",
+      "acceptance_tests": [
+        "project_management/tests/test_attachment_authority_proposal.py::test_grant_requires_observed_primary_explicit_id[foreign-owner]",
+        "project_management/tests/test_attachment_authority_proposal.py::test_grant_requires_observed_primary_explicit_id[missing-id]",
+        "project_management/tests/test_attachment_authority_proposal.py::test_grant_requires_observed_primary_explicit_id[url-id]",
+        "project_management/tests/test_attachment_authority_proposal.py::test_grant_requires_observed_primary_explicit_id[other-parent]",
+        "project_management/tests/test_attachment_authority_proposal.py::test_grant_requires_observed_primary_explicit_id[hsd]",
+        "project_management/tests/test_attachment_authority_proposal.py::test_direct_provider_missing_authority_never_fetches[False]",
+        "project_management/tests/test_attachment_authority_proposal.py::test_direct_provider_missing_authority_never_fetches[True]",
+        "project_management/tests/test_attachment_authority_proposal.py::test_capture_selection_denial_does_zero_io[missing]",
+        "project_management/tests/test_attachment_authority_proposal.py::test_capture_selection_denial_does_zero_io[revision]",
+        "project_management/tests/test_attachment_authority_proposal.py::test_capture_selection_denial_does_zero_io[parent]",
+        "project_management/tests/test_attachment_authority_proposal.py::test_capture_selection_denial_does_zero_io[attachment]"
+      ]
+    },
+    {
+      "id": "ATTACH-H3",
+      "behavior": "Current relation, source identity and in-flight revocation fence GET, publication and historical reads",
+      "spec": "openspec/specs/attachment-local-custody/spec.md",
+      "scenario": "H3 current metadata source drift and in-flight revocation",
+      "acceptance_tests": [
+        "project_management/tests/test_attachment_authority_proposal.py::test_current_relation_and_source_precede_binary_get[removed]",
+        "project_management/tests/test_attachment_authority_proposal.py::test_current_relation_and_source_precede_binary_get[id-absent]",
+        "project_management/tests/test_attachment_authority_proposal.py::test_current_relation_and_source_precede_binary_get[principal]",
+        "project_management/tests/test_attachment_authority_proposal.py::test_current_relation_and_source_precede_binary_get[disabled]",
+        "project_management/tests/test_attachment_authority_proposal.py::test_revocation_during_body_denies_finalization_and_all_old_reads",
+        "project_management/tests/test_attachment_transport_proposal.py::test_changed_current_metadata_never_authorizes_a_different_resource[foreign-uri]",
+        "project_management/tests/test_attachment_transport_proposal.py::test_changed_current_metadata_never_authorizes_a_different_resource[outside-context]",
+        "project_management/tests/test_attachment_transport_proposal.py::test_changed_current_metadata_never_authorizes_a_different_resource[metadata-size]"
+      ]
+    },
+    {
+      "id": "ATTACH-H4",
+      "behavior": "Only complete bounded direct identity bytes qualify, with honest unsupported and quota failures",
+      "spec": "openspec/specs/attachment-local-custody/spec.md",
+      "scenario": "H4 exact original bytes or explicit incomplete unsupported failure",
+      "acceptance_tests": [
+        "project_management/tests/test_attachment_transport_proposal.py::test_complete_identity_stream_retains_bytes_not_model_input[None]",
+        "project_management/tests/test_attachment_transport_proposal.py::test_complete_identity_stream_retains_bytes_not_model_input[identity]",
+        "project_management/tests/test_attachment_transport_proposal.py::test_unsupported_or_incomplete_stream_never_publishes_blob[foreign-redirect]",
+        "project_management/tests/test_attachment_transport_proposal.py::test_unsupported_or_incomplete_stream_never_publishes_blob[same-origin-redirect]",
+        "project_management/tests/test_attachment_transport_proposal.py::test_unsupported_or_incomplete_stream_never_publishes_blob[coding]",
+        "project_management/tests/test_attachment_transport_proposal.py::test_unsupported_or_incomplete_stream_never_publishes_blob[range-response]",
+        "project_management/tests/test_attachment_transport_proposal.py::test_unsupported_or_incomplete_stream_never_publishes_blob[html-error]",
+        "project_management/tests/test_attachment_transport_proposal.py::test_unsupported_or_incomplete_stream_never_publishes_blob[size-lie]",
+        "project_management/tests/test_attachment_transport_proposal.py::test_unsupported_or_incomplete_stream_never_publishes_blob[length-prefix]",
+        "project_management/tests/test_attachment_transport_proposal.py::test_unsupported_or_incomplete_stream_never_publishes_blob[interrupted]",
+        "project_management/tests/test_attachment_transport_proposal.py::test_unsupported_or_incomplete_stream_never_publishes_blob[close-failure]",
+        "project_management/tests/test_attachment_transport_proposal.py::test_storage_quota_cannot_publish_complete_attachment"
+      ]
+    },
+    {
+      "id": "ATTACH-H5",
+      "behavior": "Original shared budgets and original request identity survive failures and exact replay",
+      "spec": "openspec/specs/attachment-local-custody/spec.md",
+      "scenario": "H5 original budget exhaustion and lost caller receipt",
+      "acceptance_tests": [
+        "project_management/tests/test_attachment_transport_proposal.py::test_attachment_spends_only_original_lease_budget[requests]",
+        "project_management/tests/test_attachment_transport_proposal.py::test_attachment_spends_only_original_lease_budget[response-bytes]",
+        "project_management/tests/test_attachment_transport_proposal.py::test_attachment_spends_only_original_lease_budget[total-bytes]",
+        "project_management/tests/test_attachment_transport_proposal.py::test_attachment_spends_only_original_lease_budget[deadline]",
+        "project_management/tests/test_attachment_transport_proposal.py::test_lost_caller_result_replays_without_get_or_new_budget"
+      ]
+    },
+    {
+      "id": "ATTACH-H6",
+      "behavior": "Current authority and immutable provenance guard both attachment and legacy raw-page reads",
+      "spec": "openspec/specs/attachment-local-custody/spec.md",
+      "scenario": "H6 rehashed unattributed or unconfigured raw access is denied",
+      "acceptance_tests": [
+        "project_management/tests/test_attachment_authority_proposal.py::test_rehashed_or_unattributed_index_cannot_authorize_raw_read[rehashed-parent]",
+        "project_management/tests/test_attachment_authority_proposal.py::test_rehashed_or_unattributed_index_cannot_authorize_raw_read[unattributed]",
+        "project_management/tests/test_attachment_authority_proposal.py::test_rehashed_or_unattributed_index_cannot_authorize_raw_read[missing-entry]",
+        "project_management/tests/test_attachment_transport_proposal.py::test_unconfigured_or_disabled_raw_reader_cannot_bypass_grant"
+      ]
     }
   ]
 }

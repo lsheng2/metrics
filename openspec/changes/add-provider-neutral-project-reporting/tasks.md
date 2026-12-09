@@ -8,9 +8,9 @@ Prior records: [original history](execution-history.md) and the
 ## Now / Next / Blockers
 
 Now: G.I1-I3 integrated at10df946b1033c684e9020bbce3db904581613429; origin verified and scoped review PASS.
-Next: freeze/activate narrowed H attachment custody contract, then implement its first owned workflow increment.
+Next: H.I1 attachment owner/metadata grant and admission; mandatory raw/current fences accompany H.I2 binary custody.
 Blockers: parent binary attachments/protection/AIB/external/human gates remain open; G technical review closed.
-Active34 adds only approved G1-G8; original26/oracle assertions unchanged. SUMMARY final binding remains open.
+Active40 adds only approved ATTACH-H1..H6 to original34; prior assertions unchanged. SUMMARY final binding remains open.
 D/E completed receipts and all parent requirements retained; baseline62/allow edges unchanged.
 Assumptions: admitted dev12/de8c007, synthetic nonhost, original Job300s/cleanup5s; no real providers/models/data migration.
 Files: new G contract/spec/fixtures/proposal tests and original tasks; qualified F product remains unchanged.
@@ -20,6 +20,11 @@ Authority: continuing approval2026-12-08T22:59:37.698+08:00 remains limited to t
 
 ## Current Owner Decisions
 
+- Checkpoint 1: H approved under continuing owner authority2026-12-09T23:33:33+08:00,
+  proposal d80a665, exact six-row/41-node append; original34 and G/profile bytes unchanged.
+- [ ] H.I1 - Owned observed metadata/attachment grant/CAS and selection admission.
+- [ ] H.I2 - Binary custody with current/raw-read/provenance/in-flight fences before first publication.
+- [ ] H.I3 - Recovery/adversarial/default-command qualification and one scoped review; no model purpose.
 - Attachment preparation found a provider-reference gap, not a coding approval gate:
   official9.12 metadata documents a download URI; current10.3-family spec identifies10.3.29,
   not historical10.3.26. `evidence/attachment-provider-reference.json` preserves sources/hashes.
