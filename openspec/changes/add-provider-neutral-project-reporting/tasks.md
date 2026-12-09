@@ -8,9 +8,9 @@ Prior records: [original history](execution-history.md) and the
 ## Now / Next / Blockers
 
 Now: H integrated atdf13084d6b87f6c23adef4b0f185c26ac0a8e2db; origin verified after focused review/P1 closure.
-Next: freeze refined project-protection contract and activate exact P1-P7; AIB/external/human obligations remain.
+Next: P.I1 protected owner/default stopped-source adapter, approval and catalog capsule; AIB/external/human obligations remain.
 Blockers: parent binary attachments/protection/AIB/external/human gates remain open; G technical review closed.
-Active40 adds only approved ATTACH-H1..H6 to original34; prior assertions unchanged. SUMMARY final binding remains open.
+Active47 adds only approved PROTECTION-P1..P7 to original40; prior assertions unchanged. SUMMARY final binding remains open.
 D/E completed receipts and all parent requirements retained; baseline62/allow edges unchanged.
 Assumptions: admitted dev12/de8c007, synthetic nonhost, original Job300s/cleanup5s; no real providers/models/data migration.
 Files: new G contract/spec/fixtures/proposal tests and original tasks; qualified F product remains unchanged.
@@ -20,6 +20,11 @@ Authority: continuing approval2026-12-08T22:59:37.698+08:00 remains limited to t
 
 ## Current Owner Decisions
 
+- Checkpoint 1: P approved under continuing owner authority2026-12-09T23:33:33+08:00
+  atfc1ae39: exact P1-P7/22 nodes plus mandatoryQ8, <=3 increments, project-only offline scope.
+- [ ] P.I1 - Protected control/default host ownership, ordered source fences, approval/catalog capsule.
+- [ ] P.I2 - Complete19-model verify/restore/readback, permission-preserving populated families and physical-only rebind.
+- [ ] P.I3 - Replay/failure/default CLI/retention-preview qualification and focused closure; no deletion/runtime activation.
 - P refinement accepted: protected control -> retained receiver -> SQLite/Project -> archive locks;
   real default-disabled host adapter/CLI, project-only19-model closure and source-independent owner records.
   P22 plus mandatoryQ8 freeze populated-family/current-permission/source-loss qualifiers; no fake current authority.
