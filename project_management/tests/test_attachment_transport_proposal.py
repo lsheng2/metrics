@@ -257,7 +257,6 @@ def test_lost_caller_result_replays_without_get_or_new_budget(source_factory):
     assert len(s.transport.sent) == before[0]
 
 
-@pytest.mark.xfail(reason='ATTACH-H6 missing raw-page authority composition', strict=False)
 def test_unconfigured_or_disabled_raw_reader_cannot_bypass_grant(source_factory):
     from project_management.app.api.supplemental_inputs import AttachmentRead
 

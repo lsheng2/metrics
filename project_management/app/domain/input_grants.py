@@ -12,6 +12,10 @@ class InputGrantError(ProjectError):
 
     def __init__(self, code):
         messages = {
+            'INPUT_ATTACHMENT_INCOMPLETE': 'Attachment custody is incomplete.',
+            'INPUT_ATTACHMENT_CAPTURE_UNCERTAIN': 'The original attachment capture remains unresolved.',
+            'INPUT_ATTACHMENT_OUTPUT_UNSAFE': 'Attachment output path is unsafe.',
+            'INPUT_ATTACHMENT_OUTPUT_EXISTS': 'Attachment output already exists.',
             'INPUT_GRANT_REQUIRED': 'An explicit input grant is required.',
             'INPUT_GRANT_SCOPE_MISMATCH': 'Input grant does not match the requested source.',
             'INPUT_GRANT_REVISION_CONFLICT': 'Input grant request or revision conflicts.',
@@ -76,3 +80,10 @@ class InputGrantAuthority(Protocol):
                                    grant_id, expected_revision,
                                    parent_source_key: SourceChainKey,
                                    target_stable_id: str) -> None: ...
+
+    def require_current_attachment(self, actor, project_id, stage_id, *,
+                                   grant_id, expected_revision,
+                                   parent_source_key: SourceChainKey,
+                                   attachment_id: str, metadata_sha256: str) -> None: ...
+
+    def attachment_history(self, actor, project_id, grant_id) -> tuple: ...

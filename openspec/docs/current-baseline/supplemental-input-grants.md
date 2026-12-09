@@ -61,13 +61,41 @@ output contains identity, revisions and hashes, not metadata URLs or payloads.
 Commands use the existing versioned JSON result/error envelope.
 
 `ProjectCaptureService.capture(..., attachment_reads=(AttachmentRead(...),))`
-validates one exact selection before IO and rejects combined dependency/attachment
-selections. **Binary capability is not active**: even a valid selection currently
-returns `CAPABILITY_UNAVAILABLE` before opening a provider or archive admission.
-`capture-attachment` / `read-attachment-file` are not available commands.
-Binary transport, custody/provenance, current raw-read fences and persisted
-in-flight no-redownload recovery must be implemented together before activation.
-H1's full binary workflow and H2/H3 qualification are not complete.
+supports one explicit internal binary custody selection and rejects combined
+dependency/attachment selections. It uses the original service-created provider
+lease, principal, request/deadline/byte counters and selected requests session.
+Current parent metadata and the explicit attachment metadata endpoint must agree
+with the grant before GET; parent metadata is checked again after the body.
+Only the exact returned HTTPS URI under the configured origin/context is eligible.
+Redirects, range/resume, encoded paths, ambiguous framing and content decoding
+are unsupported. A complete identity body must match current metadata size.
+Response and cumulative download limits remain distinct; failed responses retain
+only their bounded diagnostic prefix. Response/session cleanup failure prevents
+successful publication. These restrictions are not universal Jira guarantees:
+size/hash/MIME cannot identify every same-length erroneous HTTP 200 response.
+
+The existing object store retains original bytes. `attachments.json`, the original
+admission and page intents bind the exact parent, metadata, grant revision and binary
+role; selected captures place the designated binary diagnostic last in `pages`.
+No selection changes ordinary capture serialization, and binary pages are not
+snapshot/source-chain members or summary evidence. `read_attachment` and existing
+`read_page` both hold/recheck current local authority; unconfigured readers deny
+binary access. Missing role/provenance cannot downgrade bytes to ordinary JSON.
+A later recorded relation loss fences earlier successful custody, including when
+the later capture is partial. This does not recall already-written user files.
+
+Original request/capture/context/selection records precede provider work. Exact
+finalized replay rechecks authority without another GET or commit; changed keys'
+payloads/deadlines conflict. An unresolved attempt returns
+`INPUT_ATTACHMENT_CAPTURE_UNCERTAIN`, never an automatic download retry.
+Do not delete the retained runtime request/admission records to retry or bypass
+authority; missing original custody bindings fail closed.
+
+This is an internal service slice, not full deployment qualification.
+`capture-attachment` / `read-attachment-file` remain unavailable commands until
+their exclusive-file output and default-composition qualification. H1's full CLI
+workflow, the remaining adversarial/recovery qualification and live-provider
+qualification are not complete. No attachment model purpose is granted.
 
 ### Linked-item authority
 

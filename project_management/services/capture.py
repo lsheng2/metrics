@@ -4,6 +4,7 @@ from bug_metrics.app.api.provider_connections import ConnectionError
 from project_management.app.domain.capture_values import content_hash
 from project_management.app.domain.captures import ArchiveError, CaptureIntent, MembershipInput, PartCoverage
 from project_management.app.domain.contracts import ProjectError
+from project_management.app.domain.input_grants import InputGrantError
 from project_management.services.dependency_capture import DependencyCapture
 from project_management.services.capture_attachment_selection import admit_attachment_selection
 from project_management.services.input_grants import SupplementalInputService
@@ -34,12 +35,10 @@ class ProjectCaptureService:
     def capture(self, context, *, cancel_requested=None, dependency_reads=(), attachment_reads=()):
         validate_context(context)
         self.project_api.get_project(context.actor, context.project_id)
+        if attachment_reads:
+            return capture_attachments(self, context, attachment_reads, dependency_reads, cancel_requested)
         if context.deadline_at <= self.clock():
             raise AccessError('CAPTURE_DEADLINE_EXPIRED')
-        if attachment_reads:
-            admit_attachment_selection(self.supplemental_inputs, context, attachment_reads, dependency_reads)
-            # No provider lease or admission until binary/current-read/replay fences ship together.
-            raise AccessError('CAPABILITY_UNAVAILABLE')
         dependencies = (DependencyCapture(self.supplemental_inputs, context, dependency_reads)
                         if dependency_reads else None)
         with self.provider_access.open_capture(context, online=True, cancel_requested=cancel_requested) as lease:
@@ -104,3 +103,64 @@ class ProjectCaptureService:
             if not complete and failure is None:
                 failure = next(iter(result.failures), 'PROVIDER_RESPONSE_INVALID')
         return failure
+
+
+def capture_attachments(self, context, reads, dependency_reads, cancel_requested):
+    """One custody attempt; publication follows source and session cleanup."""
+    authority, archive = self.supplemental_inputs, self.archive
+    grant = admit_attachment_selection(authority, context, reads, dependency_reads)
+    replay = archive.begin_attachment_capture(context, reads, grant, self.required_parts)
+    if replay is not None:
+        return replay
+    lease, intent, failure = None, None, None
+    membership = MembershipInput((), PartCoverage('partial', None, 0, None, 'CAPTURE_NOT_STARTED'), ())
+    try:
+        lease = self.provider_access.open_capture(context, online=True, cancel_requested=cancel_requested)
+        archive.bind_source_resolution(context.actor, context.project_id, context.stage_id, lease.resolved_scope)
+        value = {'context': context, 'resolution': lease.resolved_scope,
+                 'required_parts': self.required_parts, 'attachment_reads': reads}
+        intent = CaptureIntent(context.project_id, context.stage_id, context.capture_id, context.request_id,
+                               lease.source_identity, content_hash(value), self.required_parts, context.deadline_at)
+        archive.prepare(context.actor, intent, attachment_input=value, attachment_grants=(grant,))
+        lease.attach_archive_sink(ArchivePageSink(
+            intent, lambda page: archive.append_page(context.actor, intent, page),
+            lambda page: archive.append_attachment_page(context.actor, intent, page),
+        ))
+        observed = lease.enumerate()
+        population = observed.fixed_population if observed.fixed_population is not None else tuple(
+            row.identity for row in observed.members)
+        membership = MembershipInput(population, observed.coverage, observed.raw_page_ids)
+        if observed.coverage.state != 'complete':
+            raise AccessError(observed.coverage.reason_code or 'PROVIDER_PAGE_INVALID')
+        failure = self._capture_details(context, intent, lease, observed)
+        if failure is None:
+            parent = next((row for row in observed.members if row.identity.stable_id == grant.parent_stable_id), None)
+            if parent is None:
+                raise InputGrantError('INPUT_GRANT_RELATION_CHANGED')
+            self.provider_access.capture_attachment(
+                lease, grant_id=grant.grant_id, expected_revision=grant.revision,
+                parent_marker=parent, attachment_id=grant.attachment_id,
+            )
+            lease.verify_final()
+    except (AccessError, ConnectionError, ProjectError, ArchiveError) as error:
+        if intent is None:
+            raise
+        failure = error.code
+    finally:
+        if lease is not None:
+            try:
+                lease.close()
+            except Exception:
+                if intent is None:
+                    raise AccessError('PROVIDER_CLEANUP_FAILED') from None
+                failure = 'PROVIDER_CLEANUP_FAILED'
+    if failure is None:
+        with authority._authority_boundary(context.actor, context.project_id):
+            try:
+                admit_attachment_selection(authority, context, reads, ())
+            except (ProjectError, ArchiveError) as error:
+                failure = error.code
+            if failure is None:
+                return archive.finalize(context.actor, intent, membership, complete=True)
+    return archive.finalize_partial(context.actor, context.project_id, context.stage_id,
+                                    context.capture_id, failure_code=failure, membership=membership)

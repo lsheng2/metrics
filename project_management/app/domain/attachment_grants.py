@@ -4,7 +4,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 import re
 
-from project_management.app.domain.captures import RawPageRef, SourceChainKey
+from project_management.app.domain.captures import RawPageInput, RawPageRef, SourceChainKey
 from project_management.app.domain.input_grants import InputGrantError
 
 
@@ -80,3 +80,12 @@ class AttachmentEvidence:
     metadata: AttachmentMetadata
     raw_page: RawPageRef
     payload: bytes
+
+
+@dataclass(frozen=True, slots=True)
+class AttachmentPageInput:
+    raw: RawPageInput
+    grant_id: str
+    grant_revision: int
+    attachment_id: str
+    metadata_sha256: str

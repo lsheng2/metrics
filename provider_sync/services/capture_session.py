@@ -12,6 +12,7 @@ from provider_sync.app.api.access_contracts import (
     AccessContext, AccessError, RequestUsage, validate_context, validate_request_context,
 )
 from provider_sync.app.spi.capture import ArchivePageSink, CapturedJson, HeldRawPage, RawResponse
+from provider_sync.services.attachment_session import get_binary
 
 
 def canonical_bytes(value):
@@ -153,6 +154,7 @@ class ProviderReadSession:
 
 
 class CaptureSession(ProviderReadSession):
+    get_binary = get_binary
     def __init__(self, context, reader, *, timeout_seconds, authorize=None, clock=None, monotonic=None):
         validate_context(context)
         super().__init__(context, reader, timeout_seconds=timeout_seconds, authorize=authorize,

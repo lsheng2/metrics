@@ -8,7 +8,7 @@ Prior records: [original history](execution-history.md) and the
 ## Now / Next / Blockers
 
 Now: G.I1-I3 integrated at10df946b1033c684e9020bbce3db904581613429; origin verified and scoped review PASS.
-Next: integrate H.I1, then H.I2 binary custody with raw/current/provenance/in-flight fences before publication.
+Next: integrate H.I2 internal custody, then H.I3 default CLI/output/recovery and final frozen qualification.
 Blockers: parent binary attachments/protection/AIB/external/human gates remain open; G technical review closed.
 Active40 adds only approved ATTACH-H1..H6 to original34; prior assertions unchanged. SUMMARY final binding remains open.
 D/E completed receipts and all parent requirements retained; baseline62/allow edges unchanged.
@@ -23,7 +23,7 @@ Authority: continuing approval2026-12-08T22:59:37.698+08:00 remains limited to t
 - Checkpoint 1: H approved under continuing owner authority2026-12-09T23:33:33+08:00,
   proposal d80a665, exact six-row/41-node append; original34 and G/profile bytes unchanged.
 - [x] H.I1 - Owned observed metadata/attachment grant/CAS and selection admission; valid binary selection still refuses before IO.
-- [ ] H.I2 - Binary custody with current/raw-read/provenance/in-flight fences before first publication.
+- [x] H.I2 - Internal binary custody with current/raw-read/provenance/in-flight fences; CLI activation remains H.I3.
 - [ ] H.I3 - Recovery/adversarial/default-command qualification and one scoped review; no model purpose.
 - H.I1 `D:\AIGC\h-1210\qualification-summary.json`: exact42 unique PASS/13 normal-empty Jobs,
   parent verified raw command/Job/JUnit hashes,1197 final inputs and19 owned paths.
@@ -32,6 +32,13 @@ Authority: continuing approval2026-12-08T22:59:37.698+08:00 remains limited to t
   Valid binary selection remains CAPABILITY_UNAVAILABLE before IO; H1/fullH acceptance is not claimed.
   q03 refreshes explicit evidence admission, q04 E default command; dependency-scoped reuse recorded.
   Django schema/check and module1609/baseline62 pass; no boundary exception or product profile change.
+  H.I2 `D:\AIGC\h-1210\h2-qualification-summary.json`:56 unique checks/18 normal-empty Jobs;
+  parent verified28 owned hashes,1226 final inputs and raw receipts. No added boundary allowance.
+  Main b10..26 evidence reused only on unchanged branches; b30 refreshes corrected finalized replay
+  against later Git trees, revocation and positive bytes. Earlier failed receipt drift remains diagnostic.
+  Only4 new xfail markers removed;41 frozen bodies/helpers unchanged. Cumulative19/41 nodes,
+  H2/H6 scoped DONE;22 named business nodes and default capture/read-file/repair qualification remain.
+  No attachment model purpose, real provider qualification or actual data migration is inferred.
 - Attachment preparation found a provider-reference gap, not a coding approval gate:
   official9.12 metadata documents a download URI; current10.3-family spec identifies10.3.29,
   not historical10.3.26. `evidence/attachment-provider-reference.json` preserves sources/hashes.

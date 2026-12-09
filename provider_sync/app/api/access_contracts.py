@@ -5,11 +5,16 @@ from uuid import UUID
 
 from project_management.app.api import ProjectActor, ScopeDescriptor
 from project_management.app.api.capture_archive import (
-    CaptureCoverage, PartCoverage, SnapshotInput, WorkItemIdentity,
+    AttachmentMetadata, CaptureCoverage, PartCoverage, RawPageRef, SnapshotInput, WorkItemIdentity,
 )
 
 
 ERROR_MESSAGES = {
+    'ATTACHMENT_URI_UNSUPPORTED': 'The observed attachment URI is unsupported.',
+    'ATTACHMENT_ENCODING_UNSUPPORTED': 'Attachment content encoding is unsupported.',
+    'ATTACHMENT_RESPONSE_UNSUPPORTED': 'Attachment response framing or status is unsupported.',
+    'ATTACHMENT_SIZE_MISMATCH': 'Attachment bytes do not match current metadata.',
+    'PROVIDER_CLEANUP_FAILED': 'The provider response or session did not close normally.',
     'INVALID_ARGUMENTS': 'Provider access arguments are invalid.',
     'CAPABILITY_UNAVAILABLE': 'This provider access capability is unavailable.',
     'PART_CONTRACT_UNQUALIFIED': 'The provider response contract is not qualified.',
@@ -140,6 +145,13 @@ def _validate_context_fields(context, names):
 class RequestUsage:
     requests: int
     downloaded_bytes: int
+
+
+@dataclass(frozen=True, slots=True)
+class AttachmentObservation:
+    metadata: AttachmentMetadata
+    raw_page: RawPageRef
+    usage: RequestUsage
 
 
 @dataclass(frozen=True, slots=True)

@@ -62,17 +62,6 @@ def test_real_metadata_default_commands_atomic_lineage_and_current_admission(
                  parent_source_key=s.key(s.stage, '101'), attachment_id=ATTACHMENT_ID,
                  metadata_sha256=current.metadata_sha256)
     service.require_current_attachment(s.actor, s.project.id, s.stage.id, **check)
-    from project_management.app.api.project_capture import ProjectCaptureService
-    from project_management.tests.supplemental_input_proposal_support import configured_access
-    from provider_sync.app.api.access_contracts import AccessError
-    owner = ProjectCaptureService(s.api, configured_access(s, service), s.pipeline_value.archive,
-                                  supplemental_inputs=service)
-    io_before = s.inventory(), len(s.credentials), len(s.transport.sent)
-    with pytest.raises(AccessError) as pending:
-        owner.capture(s.capture_context(s.stage),
-                      attachment_reads=(api.AttachmentRead(current.grant_id, 1, '101', ATTACHMENT_ID),))
-    assert pending.value.code == 'CAPABILITY_UNAVAILABLE'
-    assert (s.inventory(), len(s.credentials), len(s.transport.sent)) == io_before
     s.records[0]['enabled'] = False
     with pytest.raises(ProjectError) as disabled:
         service.require_current_attachment(s.actor, s.project.id, s.stage.id, **check)

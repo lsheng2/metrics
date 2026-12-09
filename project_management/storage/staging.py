@@ -35,11 +35,14 @@ class PendingCaptureStore:
         self.runtime_root = runtime_root
         self.root = runtime_root / 'pending' / validate_uuid(capture_id)
 
-    def write_intent(self, intent: CaptureIntent, intent_hash: str, limits, *, dependency_input_hash=None) -> str:
+    def write_intent(self, intent: CaptureIntent, intent_hash: str, limits, *,
+                     dependency_input_hash=None, attachment_binding=None) -> str:
         payload = {'intent_hash': intent_hash, 'intent': intent, 'prepared_at': datetime.now(UTC).isoformat(),
                    'limits': limits}
         if dependency_input_hash is not None:
             payload['dependency_input_hash'] = dependency_input_hash
+        if attachment_binding is not None:
+            payload['attachment_binding'] = attachment_binding
         self._write('intent.json', payload, immutable=True)
         return intent_hash
 

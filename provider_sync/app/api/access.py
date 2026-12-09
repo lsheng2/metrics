@@ -12,9 +12,11 @@ from provider_sync.services.capture_lease import ProviderCaptureLease
 from provider_sync.services.capture_session import CaptureSession, fingerprint
 from provider_sync.services.frozen_capture import FrozenCaptureScope
 from provider_sync.app.spi.capture import ArchivePageSink
+from provider_sync.services.attachment_capture import capture_attachment
 
 
 class ProviderAccessService:
+    capture_attachment = capture_attachment
     def __init__(self, project_api, connection_resolver, adapter_registry, archive, *, clock=None,
                  reader_factory=BoundCaptureReader, profile_registry=None,
                  grant_authority: InputGrantAuthority | None = None):

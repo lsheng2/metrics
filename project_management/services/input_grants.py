@@ -18,6 +18,7 @@ from project_management.app.domain.input_grants import (
 from project_management.models import Project
 from project_management.out.input_grants import OrmInputGrantRepository
 from project_management.out.attachment_grants import OrmAttachmentGrantRepository
+from project_management.services.capture_attachment_reads import read_attachment
 from project_management.services.capture_attachment_grants import (
     list_attachments, grant_attachment, revoke_attachment, attachment_history, require_current_attachment,
 )
@@ -27,6 +28,7 @@ from project_management.services.input_summary_use import (
 
 
 class SupplementalInputService:
+    read_attachment = read_attachment
     list_attachments = list_attachments
     grant_attachment = grant_attachment
     revoke_attachment = revoke_attachment

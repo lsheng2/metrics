@@ -37,6 +37,10 @@ class ArchiveReads:
     def read_page(self, actor, project_id, stage_id, capture_id, page_id):
         repository = self._read_repository(actor, project_id, stage_id)
         manifest = self._read_manifest(repository, capture_id)
+        with self._attachment_read_boundary(actor, project_id, stage_id, repository, manifest, page_id):
+            return self._read_page_bytes(repository, manifest, capture_id, page_id)
+
+    def _read_page_bytes(self, repository, manifest, capture_id, page_id):
         reference = next((page for page in manifest.pages if page.page_id == page_id), None)
         if reference is None:
             raise ArchiveError('ARCHIVE_RAW_PAGE_MISSING')

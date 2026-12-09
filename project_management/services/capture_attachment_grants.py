@@ -37,6 +37,8 @@ def _observation(service, actor, project_id, stage_id, parent_id, *, evidence=No
     if capture_id is None or (evidence is not None and evidence != capture_id):
         raise InputGrantError('INPUT_GRANT_RELATION_CHANGED')
     manifest = service.archive.read_capture(actor, project_id, stage_id, capture_id)
+    if manifest.failure_code == 'INPUT_GRANT_RELATION_CHANGED':
+        raise InputGrantError('INPUT_GRANT_RELATION_CHANGED')
     source = manifest.intent.source
     if (manifest.intent.project_id != str(project_id) or manifest.intent.stage_id != str(stage_id)
             or source.provider_id != 'jira' or source.endpoint_id != endpoint

@@ -6,15 +6,17 @@ from urllib3.exceptions import HTTPError
 
 from provider_sync.app.api.access_contracts import AccessError
 from provider_sync.app.spi.capture import RawResponse
+from provider_sync.out.attachment_reader import read_binary
 
 
 JIRA_READ_PATH = re.compile(
-    r'/rest/api/2/(?:myself|search|filter/[1-9][0-9]*|'
+    r'/rest/api/2/(?:myself|search|filter/[1-9][0-9]*|attachment/[1-9][0-9]*|'
     r'issue/(?:[1-9][0-9]*(?:/comment)?|[A-Za-z][A-Za-z0-9_]*-[1-9][0-9]*))'
 )
 
 
 class BoundCaptureReader:
+    read_binary = read_binary
     def __init__(self, *, info, session):
         self.info = info
         self.session = session

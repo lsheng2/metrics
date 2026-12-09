@@ -101,7 +101,6 @@ def test_grant_requires_observed_primary_explicit_id(source_factory, fault):
     assert (s.inventory(), len(s.credentials), len(s.transport.sent)) == before
 
 
-@pytest.mark.xfail(reason='ATTACH-H2 missing provider binary authority', strict=False)
 @pytest.mark.parametrize('configured', [False, True])
 def test_direct_provider_missing_authority_never_fetches(source_factory, configured):
     from project_management.app.api.supplemental_inputs import AttachmentGrantRequest
@@ -176,7 +175,6 @@ def test_current_relation_and_source_precede_binary_get(source_factory, fault):
     assert not binary_requests(s)
 
 
-@pytest.mark.xfail(reason='ATTACH-H3 missing in-flight and cached read fences', strict=False)
 def test_revocation_during_body_denies_finalization_and_all_old_reads(source_factory):
     from project_management.app.api.supplemental_inputs import AttachmentRead
 
@@ -207,7 +205,6 @@ def test_revocation_during_body_denies_finalization_and_all_old_reads(source_fac
     assert len(s.transport.sent) == before
 
 
-@pytest.mark.xfail(reason='ATTACH-H6 missing role and immutable provenance binding', strict=False)
 @pytest.mark.parametrize('fault', ['rehashed-parent', 'unattributed', 'missing-entry'])
 def test_rehashed_or_unattributed_index_cannot_authorize_raw_read(source_factory, fault):
     from project_management.app.api.supplemental_inputs import AttachmentRead
