@@ -8,7 +8,7 @@ Prior records: [original history](execution-history.md) and the
 ## Now / Next / Blockers
 
 Now: H integrated atdf13084d6b87f6c23adef4b0f185c26ac0a8e2db; origin verified after focused review/P1 closure.
-Next: integrate P.I2 authenticated restore/readback, then P.III default CLI/failure/replay/retention-preview qualification.
+Next: P.III default CLI/failure/replay/retention-preview qualification; P.I2 integrated2375546, ten registrations retired.
 Blockers: parent binary attachments/protection/AIB/external/human gates remain open; G technical review closed.
 Active47 adds only approved PROTECTION-P1..P7 to original40; prior assertions unchanged. SUMMARY final binding remains open.
 D/E completed receipts and all parent requirements retained; baseline62/allow edges unchanged.
