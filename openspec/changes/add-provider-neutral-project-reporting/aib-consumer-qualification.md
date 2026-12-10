@@ -1,9 +1,10 @@
 # Bounded AIB intended-consumer qualification contract
 
-Status: **SoC SOURCE SAFETY REPAIR VERIFIED / remaining qualification pending**, 2026-12-10.
-This is not full App or topic acceptance. [Repair evidence](evidence/aib-soc-truth-repair.json)
-records four unchanged owner regressions plus synthesis/DTO checks and four qualified
-real-composition/orchestrator/HTTP checks. Visible UI and independent verification remain pending.
+Status: **LEGACY SAFETY REPAIRS QUALIFIED / new App artifacts pending**, 2026-12-10.
+This is not full App or topic acceptance. [SoC evidence](evidence/aib-soc-truth-repair.json)
+binds owner/consumer checks; [RCA and mounted evidence](evidence/aib-legacy-rca-repair.json)
+binds59 unmarked cases, independent review and actual SoC/RCA browser journeys.
+Independent SoC verification/new App, selected new App wheels and external/human gates remain open.
 Parent authority remains `tasks.md`; this is a contract, not an execution ledger.
 Source feedback, active47 and AIB active features remain unchanged.
 Identity receipt: [aib-consumer-identities.json](evidence/aib-consumer-identities.json).
@@ -19,13 +20,15 @@ Executable refinement: [aib-consumer-executable-preparation.json](evidence/aib-c
    are not an independent check. The smallest safety repair uses existing
    `unverifiable`; this repair now covers all five property families, leaves extraction
    confidence unchanged and explicitly reports checker unavailability. It does not implement verification.
-2. **Legacy RCA's conditional P0 is applicable to its desktop composition.**
+2. **Legacy RCA's conditional P0 was applicable; its scoped safety repair is qualified.**
    `config/app-profiles.json` enables `reportWorkflow`; default `Settings.app_profile`
    is `report_creator`; `app.main.create_app` constructs `ReviewAgentService` and
-   mounts `review_router`. Review failure fabricates findings, persistence failure
-   fabricates an id, and finalization does not validate a review. This is source
+   mounts `review_router`. Previously, review failure fabricated findings, persistence
+   failure fabricated an id, and finalization did not validate a review. This is source
    reachability, not evidence that a user's running deployment enables it.
-   Export also finalizes; phase PATCH can label a task finalized independently.
+   Export/phase previously finalized independently. The qualified candidate now binds
+   complete current input/latest attempt and gates finalization atomically; export
+   remains ordinary draft export. Qualification uses synthetic external model boundaries.
 3. New Sample/RCA already call the post-D11 public `RunSubmit(timeout_seconds=...)`.
    Their dev5 dependency declarations and dev1 browser identity checks are stale
    qualification inputs, not evidence of an installed dev5-compatible application.
@@ -34,11 +37,11 @@ Executable refinement: [aib-consumer-executable-preparation.json](evidence/aib-c
    A source import or RCA resource ZIP import cannot qualify an installed App.
    Source runtime metadata still says dev12: rebuilding HEAD as dev12 is forbidden.
 
-**Decision:** first repair legacy SoC truth, then default legacy RCA P0, reusing
-legacy environment readiness. Only then select the existing private dev13 wheel
+**Decision:** legacy SoC truth and default legacy RCA P0 safety gates are satisfied
+in the qualified source lane. Next select the existing private dev13 wheel
 for Sample followed by new RCA; do not rebuild the SDK absent an actual runtime-code fix. Dashboard stays dev12. Qualify
 fresh-scoped new Apps, not existing desktop installations. Default legacy RCA/SoC
-readiness is **blocked**, not silently superseded by those new Apps.
+deployment/migration readiness is not silently inferred from those new Apps or these source checks.
 
 ## Intended consumer / entry / engine / artifact matrix
 
@@ -52,8 +55,8 @@ All original Dashboard, RCAP/RCA, Sample and SoC requirements remain retained.
 | New Sample AppPackage | `apps/sample_agent/src/ai_base_sample_agent/app.py:create_app`; `routes.start_brief_task`/`observe_task_result`; test host `tests/serve_sample_app.py` calls `create_runtime` | Public `ai_base_runtime`, OpenAI-compatible Pydantic backend with scripted endpoint for qualification; existing dev13 private wheel | App routes/store/assets; packaged Runtime UI approval; accept/edit/export/reload. **First new-App qualification**, not default desktop readiness. Factory is not an installed console entry. |
 | New RCA/RCAP AppPackage | `apps/report_creator/src/ai_base_report_creator/app.py:create_app`; `workflow.py`, `materialization.py`, `writes.py`; test host `tests/serve_report_creator_app.py` | Same dev13 private runtime; scripted endpoint; independent App wheel | Generate/review/context/durable content, approval/finalize/export, UI transport. **Second**, reuse unchanged runtime evidence, not Sample business proof. |
 | Legacy Sample desktop profile | `scripts/start-minimal-chat-dev.ps1 -Profile sample_agent` -> `dev-stack.common.ps1:New-BackendWindowCommand` -> uvicorn `app.main:app`; desktop `App.tsx` profile navigation | `L/template_runtime/services/agent_runtime.py:AgentRuntimeService` -> `AgentBackendRegistry`; default `pydantic_ai`, separate optional `copilot_sdk` | Shared chat/drafts/workspaces, RAG profile. **Not in private App-wheel release**; no existing-deployment readiness claim. Trigger: selecting this entry for release or retiring it under W4.REMOVE. |
-| Legacy RCA desktop profile | Same launcher, `-Profile report_creator` (also Settings default) -> `app.main.create_app` -> review/workflow/draft services | Legacy `template_runtime`, not `ai_base_runtime` wheel | `routes/review.py`, `report_tasks.py`, `drafts.py`; workflow DB; `RCAWorkflowPage.tsx`, `lib/api.ts`. **P0 blocks this entry** until fail-closed binding; new RCA PASS does not close it. |
-| Legacy SoC desktop profile | Same launcher, `-Profile soc_ai_driver` -> `app.main` ip_completion -> `PipelineOrchestrator` -> extraction/verification/compliance/synthesis | Domain pipeline is stub/heuristic Python, **not a runtime task-profile execution**; top-level chat separately uses legacy `AgentRuntimeService` | Auto-analyze and explicit analyze -> analysis GET/patch -> `api-soc-client.ts` -> `SocSessionsPage.tsx`; synthesis confidence; compliance receives report. **F3 safety repair selected**, independent verification still unavailable. |
+| Legacy RCA desktop profile | Same launcher, `-Profile report_creator` (also Settings default) -> `app.main.create_app` -> review/workflow/draft services | Legacy `template_runtime`, not `ai_base_runtime` wheel | Review/finalize/direct/export/phase safety repair and mounted failure journey **qualified**. This is not new App wheel, legacy deployment migration or human acceptance. |
+| Legacy SoC desktop profile | Same launcher, `-Profile soc_ai_driver` -> `app.main` ip_completion -> `PipelineOrchestrator` -> extraction/verification/compliance/synthesis | Domain pipeline is stub/heuristic Python, **not a runtime task-profile execution**; top-level chat separately uses legacy `AgentRuntimeService` | Auto/explicit analyze -> analysis GET, synthesis/DTO and actual unavailable-summary rendering **qualified**. Independent verification remains unavailable. |
 | Proposed new SoC App | Existing `extract-embeddable-agent-runtime/soc/soc-execution-packet.md` names `apps/soc_ai_driver`, `ai_base_soc_ai_driver.create_app` | No such App directory at inspected HEAD; no selected wheel | Model-backed extraction/verification/compliance, durable project/session, patch review/apply/ack/bridge remain **missing implementation**, not qualification-only. Excluded from this finite artifact release, retained as a whole-topic blocker; trigger: separate bounded SoC construction packet. |
 | Dashboard Query desktop sidecar | `-Profile dashboard_query_agent` -> legacy app-service; `app_chat_registration.py` metrics-dashboard binding, `dashboard_capabilities.py`, connector and desktop query surface | Legacy `AgentRuntimeService`, not Dashboard embedded dev12 nor new Sample | Metrics connector/Grafana operations and chat. **Not selected for this private App-wheel release**. Trigger: explicit sidecar user journey/real connector qualification; no provider/Grafana access here. |
 
@@ -174,7 +177,7 @@ use a frozen no-dotenv source/ancestor scope and whitelisted env before import.
 Native machine-discovery/console L2 remains **NOT_RUN_L2**; an outer Job does not
 authorize targeting other processes. No8017, real providers/models/credentials.
 
-## Three finite next increments (proposal, not a second ledger)
+## Original three-increment proposal (historical; status is in the parent ledger)
 
 Parent must commit exact proposal/oracle bytes and record cross-repo checkpoint
 before product execution. No new reviewer/agent or automatic broad upgrade.
@@ -214,12 +217,13 @@ explicitly outside this artifact release, with the triggers above.
 
 ## Commands and closure boundaries
 
-Now: selected Python `-I -B`, static AST/JSON/TOML/hash reads only, original
+Initial preparation used selected Python `-I -B`, static AST/JSON/TOML/hash reads and original
 `scripts/validation/owned_qualification_job.py` operation300s/cleanup5s.
 Raw `command.json`, `job.json`, stdout/stderr and identities live under
 `D:\AIGC\aib-consumers-plan-1210`. First preparation was static-only; the refinement
 adds actual four-case SoC RED/pending JUnit and RCA collection-only JUnit.
-No RCA body/browser or full-suite execution is claimed.
+That preparation claimed no RCA body/browser or full-suite execution. Later source and
+mounted safety qualification supersedes this readiness status through the receipts above.
 
 Before review, scope both repository gates to owned Dashboard proposal files:
 `python -I -B scripts/check_file_size_limits.py --include-untracked <paths>` and

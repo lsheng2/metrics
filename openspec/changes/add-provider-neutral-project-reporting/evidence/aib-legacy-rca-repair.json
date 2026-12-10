@@ -1,0 +1,90 @@
+{
+  "status": "SCOPED_TECHNICAL_REPAIR_INTEGRATED",
+  "aib_commit": "ee746d328b46b41c0cd9c854c5808ddeb39f0554",
+  "aib_origin_main_verified": true,
+  "scope": "Legacy RCA review truth and finalization authority; SoC unavailable-verification presentation. Not new App wheels, live models, human acceptance or whole-topic closure.",
+  "oracle_freeze": "AIB361d7b2",
+  "execution_checkpoint": "AIBbebc873 / Dashboardacd220c",
+  "candidate_packet": "D:\\AIGC\\rca-repair-1210\\packet-01\\review-packet.json",
+  "candidate_packet_sha256": "2efb972f6804fdaf9f0227cfe988f939a0e9cb494da21bde05b8f2cd56e9acd5",
+  "parent_verification": {
+    "changed_source_and_snapshot_paths": 20,
+    "retained_artifacts": 39,
+    "normal_qualifying_jobs": 9,
+    "final_unmarked_cases": 59,
+    "breakdown": {"frozen": 30, "producer": 1, "existing": 17, "owner": 11},
+    "failures_errors_skips": 0,
+    "scoped_compute_done": "2/2, not46/46",
+    "original44": "Unchanged",
+    "frontend_build": "Owned offline SDK + tsc + Vite passed",
+    "oracles": "Only pending markers removed; assertions, parameters, node IDs and helper unchanged."
+  },
+  "source_review": {
+    "agent": "50ed9d4d-9e85-4274-89b5-afd219de614d",
+    "receipt": "D:\\AIGC\\rca-review-1210-2135\\evidence-01\\review.json",
+    "sha256": "968186ac03800376dae070f0fbf144fdf7b2c5b29e65b1d89353a61c5b7e8589",
+    "verdict": "SCOPED_SOURCE_PASS",
+    "blocking_findings": [],
+    "independent_focused_pass": 7,
+    "mounted_evidence_supplement": {
+      "receipt": "D:\\AIGC\\rca-review-1210-2135\\mounted-evidence-supplement.receipt.json",
+      "sha256": "91aa2920d7cc396e05e3c401fabc4756c2a87081b6cbe2ee4eb35b88cb816254",
+      "verdict": "SCOPED_PASS",
+      "original_receipt_preserved": true,
+      "source_or_browser_rerun": false
+    }
+  },
+  "soc_browser": {
+    "root": "D:\\AIGC\\rca-ui-1210\\soc-03",
+    "journey": "Actual Project -> Session -> Analysis visibly reports Independent verification unavailable.",
+    "model_claim": "No independent checker or live-model qualification",
+    "job_seconds": 277.39889189999667,
+    "normal_complete_empty": true,
+    "emergency_cleanup": null,
+    "sha256": {
+      "job.json": "8cab2af46b7ce223de2e212e9ba8766587d5af90f6bf2127ef5e2573633b547e",
+      "command.json": "e59b8deddedb3c0b88c8f4a1e90fb54c408a1d64b14e14961252f0d2ed9d9ebd",
+      "result.json": "0565a203f60d083331042903b2fb4156b59099482d882e5e98d76cc76fb9b708",
+      "visible-snapshot.txt": "7a32604285338d67d1d7de9ea1248589777606a817e2d9bbcc73e884bd95af47"
+    },
+    "host_note": "This first successful host retained the configured default port in its informational footer; actual owned endpoints were12487/12490. Later host sets the actual ephemeral app port."
+  },
+  "rca_browser": {
+    "root": "D:\\AIGC\\rca-ui-1210\\rca-03",
+    "journey": "UI creation -> preflight -> phase signoff -> generation -> approved review -> failed newer review -> stale finalize refused -> actual Markdown and HTML downloads.",
+    "model_purposes": ["preflight", "generation", "review_approved", "review_failure"],
+    "business_state": "New UI-created task, old review superseded, latest failed, no finalized receipt; not the pre-seeded task.",
+    "ui_state": "Safe unavailable alert; old approval and Finalize absent; both draft exports available.",
+    "finalize": "Actual mounted HTTP409 review_not_current using the old approved review ID.",
+    "job_seconds": 34.91914509999333,
+    "normal_complete_empty": true,
+    "emergency_cleanup": null,
+    "sha256": {
+      "job.json": "5740ba839f85869647e408f65ecd11768cd9dc38eeefcf5180366e60e23d17f1",
+      "command.json": "f3bd1670a63471f8cd1fb403a45f8a28353f587571c76b54e69142e331534b2a",
+      "result.json": "47abada96c57d7c57ee93df9f9f58fc6ef04dbe0adccf99b7e7e0d20afcfe64b",
+      "browser-pass.json": "5638bbe302226a913aee3c3653e8a4ce8ea5e9b5a20a4514c6866e4a4d3c3038",
+      "actual-ui-task.json": "8c2c4496401fa9e76675ecdfc6bd477b16f3082b249c0c76152afa94e3a0e21e",
+      "approved-snapshot.txt": "3f357e8fa9bc67d74776062bd37606a1e75a60e2eb5f9945d367179ac9b94806",
+      "failed-review-snapshot.txt": "ca348cd0b44c23e6360f246200bd4dc4c44bc6f497465f68bb4cea272547db7d",
+      "model-calls.json": "8005a1b8ea0e8c64030df41a826ba288f1bea020058eca1fd927d0beec6759f3",
+      "draft.md": "ad2442b6ee643e3ef5661b5aae5003b4faf3a2ad975eb5048081d9a090960cb5",
+      "draft.html": "caebbb08b4d2c0873ee22fbc8fff0aaec81b4c906c8dfca90ea7e0d968cca5f5"
+    }
+  },
+  "browser_harness_readiness": {
+    "receipt": "D:\\AIGC\\rca-ui-readiness-1210\\ready-01\\readiness-packet.json",
+    "sha256": "8a2692ee9bcc733d18cb2b03d220a1f37efdeeea34c2981de853554d2b124f42",
+    "meaning": "18 actual ASGI requests qualify purpose-correct external model/probe fixtures; not browser proof.",
+    "host_sha256": "840a35a758c4475544f8812bc3da643e21e4e47416852c0fb2b41f054c90d89b"
+  },
+  "preserved_browser_attempts": [
+    "soc-01: Vite converts configured port0 to default5173; owned-listener guard correctly refused.",
+    "soc-02: overstrict harness denied numeric loopback lookup. Only literal loopback lookup was admitted; external DNS/network remain denied.",
+    "rca-01: generic workflow navigation cannot restore a seeded task; narrow probe fake rejected a legitimate omitted health timeout. No review exercised.",
+    "rca-02: coordinator round trips exhausted the original operation budget before review. rca-03 batches observed UI actions under a fresh unchanged300/5 budget.",
+    "round-12: invalid ego bare-role locator; corrected to the observed select element without repeating dispatched business actions."
+  ],
+  "cleanup": "Both successful helper Jobs normal and complete-empty; Ego TaskSpace2 finished with no retained test pages.",
+  "remaining": ["Selected new Sample/RCA source/wheel qualification", "Independent SoC implementation/new App", "External and human topic gates"]
+}

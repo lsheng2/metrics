@@ -7,8 +7,8 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: SoC6 owner/DTO+4 joined PASS; RCA env/producer ready,30 actual business RED frozen at AIB361d7b2; browser open.
-Next: execute RCA REVIEW-TRUTH13 then FINALIZE-BINDING17 with consistent direct/DTO/UI consumers; no partial release.
+Now: AIBee746d3 integrated/origin verified: RCA59/scoped2-of46 + independent7 + actual UI PASS; SoC safety/joined/browser PASS.
+Next: qualify selected new Sample/RCA App artifacts with dev13+qualification.cc42b7a; Dashboard dev12 unchanged.
 Blockers: final parent/AIB/external/human gates remain open; scoped G/H/P technical work does not close the topic.
 Active47 adds only approved PROTECTION-P1..P7 to original40; prior assertions unchanged. SUMMARY final binding remains open.
 D/E completed receipts and all parent requirements retained; baseline62/allow edges unchanged.
@@ -21,20 +21,20 @@ Authority: continuing approval2026-12-08T22:59:37.698+08:00 remains limited to t
 ## Current Owner Decisions
 
 - AIB consumer preparation distinguishes new AppPackages from default desktop legacy engines.
-  SoC confidence-only verdicts repaired in source; RCA fallback/finalize/export/phase remain release-blocking.
+  SoC verdict truth and RCA review/finalize/export/phase safety repairs are qualified; new App artifacts remain unqualified.
   Prioritize these safety repairs before new Sample/RCA wheel qualification; no Dashboard dev12 promotion.
   Select existing immutable dev13+qualification.cc42b7a only for the new App qualification lane;
   Source pins/dev1 demos are not installed or legacy-desktop proof; new App qualification remains pending.
-  SoC4 actual RED -> GREEN plus2 direct consumer checks; RCA31 skips are not producer/business qualification.
+  SoC4 actual RED -> GREEN plus2 direct checks; RCA30 actual RED -> GREEN, not skipped collection.
   Initial11-artifact freeze: `D:\AIGC\aib-consumers-plan-1210\final-proposal-hashes.json`, SHA5dc679b57514d29ec9387562183778501ce3ace5ee6a4abdaffe8b8481974b19.
   SoC repair receipt: `evidence/aib-soc-truth-repair.json`,6PASS/root0/normal/complete-empty/no emergency.
   Frozen oracle AST differs only by removed xfails; extraction unchanged, all5 families explicitly unverifiable.
-  Joined followup4 also passes with real create_app/orchestrator/GET; visible UI and independent checker still open.
+  Joined followup4 and actual SoC unavailable-summary browser PASS; independent checker/new SoC App remain open.
   RCA readiness: `evidence/aib-legacy-rca-readiness.json`;120 wheels, producer1PASS, original setup/connectivity failures retained.
   Cross-repo checkpoint: AIB proposal e431baa freezes seven test/contract files, product unchanged.
   Checkpoint 1: RCA approved under continuing owner authority2026-12-09T23:33:33+08:00 at AIB361d7b2; original44 unchanged.
-- [ ] RCA.I1 - Implement frozen REVIEW-TRUTH13; verify selected legacy source nodes with original Job300/cleanup5.
-- [ ] RCA.I2 - Implement FINALIZE-BINDING17/direct/DTO/UI consumers; qualify all30 and affected checks, then one scoped review.
+- [x] RCA.I1 - REVIEW-TRUTH13 qualified; exact full-input/current revision and durable latest attempt, no fabricated authority.
+- [x] RCA.I2 - FINALIZE-BINDING17/direct/DTO/UI qualified; receipt `evidence/aib-legacy-rca-repair.json`,59PASS + independent7 + mounted journey.
 - Checkpoint 1: P approved under continuing owner authority2026-12-09T23:33:33+08:00
   atfc1ae39: exact P1-P7/22 nodes plus mandatoryQ8, <=3 increments, project-only offline scope.
 - [x] P.I1 - Protected control/default stopped-source owner, ordered fences and ordinary loose-Git project capsule; full restoration pending.

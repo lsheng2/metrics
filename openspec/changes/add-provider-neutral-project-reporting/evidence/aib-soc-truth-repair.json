@@ -69,6 +69,7 @@
       "work/result.json": "b9b444ecea8540c8b1884dbcf8bb03c4eb906b15f48379a7ea5ecd9e083505f7"
     }
   },
-  "not_verified": ["Visible SoC journey", "Independent checker", "New SoC App", "RCA authority repair", "Whole-topic closure"],
+  "mounted_followup_receipt": "aib-legacy-rca-repair.json",
+  "not_verified": ["Independent checker", "New SoC App", "Whole-topic closure"],
   "omitted_full_backend_command": "D:\\AIGC\\Report_creater_agent\\.venv\\Scripts\\python.exe -m pytest tests -q (cwd services\\app-service): existing environment has 18 direct dependency mismatches; bounded qualification forbids substituting an unqualified whole-suite run."
 }
