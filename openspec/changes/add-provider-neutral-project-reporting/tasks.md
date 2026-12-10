@@ -8,7 +8,7 @@ Prior records: [original history](execution-history.md) and the
 ## Now / Next / Blockers
 
 Now: H integrated atdf13084d6b87f6c23adef4b0f185c26ac0a8e2db; origin verified after focused review/P1 closure.
-Next: integrate P.I1 scoped owner/capsule increment, then P.I2 complete restore/catalog and packed-Git support.
+Next: P.I2 complete restore/catalog/packed-Git support; P.I1 integrated04dd135 and registration receipts retired.
 Blockers: parent binary attachments/protection/AIB/external/human gates remain open; G technical review closed.
 Active47 adds only approved PROTECTION-P1..P7 to original40; prior assertions unchanged. SUMMARY final binding remains open.
 D/E completed receipts and all parent requirements retained; baseline62/allow edges unchanged.
@@ -27,7 +27,7 @@ Authority: continuing approval2026-12-08T22:59:37.698+08:00 remains limited to t
 - [ ] P.I3 - Replay/failure/default CLI/retention-preview qualification and focused closure; no deletion/runtime activation.
   P.I1 review packet `D:\AIGC\p-1210\i1-inputs-0809\review-packet.json`
   SHA0f444eb23f76a9b53fd10261cd8e6a3663ac7b2ab12b12432cb81383acf7f87d:
-  parent verified27 owned hashes and31 unique PASS/9 normal-empty Jobs; six exact registrations pending integration.
+  parent verified27 owned hashes and31 unique PASS/9 normal-empty Jobs; six exact registrations retired after origin04dd135.
   Earlier full-producer/CLI capsules predate only strict record/schema/HEAD-kind predicates; retained actual
   bytes have integer1/exact8requestfields/commit HEAD. Final metadata17/adversarial4 cover final normal paths.
   This is dependency-scoped reuse, not final-SHA rerun or complete negative mutation coverage.
