@@ -7,8 +7,8 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: P integrated atfaa254a; AIB SoC R0 f6198d2 source owner/synthesis/DTO passes6 unmarked cases; full App qualification open.
-Next: qualify the declared legacy environment and genuine RCA default producer before activating its fail-closed repair.
+Now: P integrated atfaa254a; AIB SoC f6198d2 has6 owner/DTO plus4 real composition/orchestrator/GET PASS; browser open.
+Next: correct RCA fixture's missing synthetic gateway availability, qualify genuine producer, then activate fail-closed repair.
 Blockers: final parent/AIB/external/human gates remain open; scoped G/H/P technical work does not close the topic.
 Active47 adds only approved PROTECTION-P1..P7 to original40; prior assertions unchanged. SUMMARY final binding remains open.
 D/E completed receipts and all parent requirements retained; baseline62/allow edges unchanged.
@@ -30,7 +30,8 @@ Authority: continuing approval2026-12-08T22:59:37.698+08:00 remains limited to t
   SHA5dc679b57514d29ec9387562183778501ce3ace5ee6a4abdaffe8b8481974b19; parent checked11artifacts/rawproof.
   SoC repair receipt: `evidence/aib-soc-truth-repair.json`,6PASS/root0/normal/complete-empty/no emergency.
   Frozen oracle AST differs only by removed xfails; extraction unchanged, all5 families explicitly unverifiable.
-  Synthesis preserves confidence and DTO preserves unavailability; actual orchestrator/GET/UI still pending.
+  Joined followup4 also passes with real create_app/orchestrator/GET; visible UI and independent checker still open.
+  Legacy source env now qualified from120 hash-bound wheels; first RCA producer failed at missing synthetic availability.
   Cross-repo checkpoint: AIB proposal e431baa freezes seven test/contract files, product unchanged.
   RCA activation still waits for fresh declared environment and positive producer; no frozen/shared env mutation.
 - Checkpoint 1: P approved under continuing owner authority2026-12-09T23:33:33+08:00

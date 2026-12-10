@@ -45,6 +45,30 @@
     "included_in_six": true
   },
   "docs_impact": "AIB docs/soc-ai-driver/README.md now describes unavailable independent verification and marks the prior full-implementation/test claims historical.",
-  "not_verified": ["Actual orchestrator and analysis GET", "Visible SoC journey", "Full legacy dependency compatibility", "Independent checker", "New SoC App", "RCA authority repair", "Whole-topic closure"],
+  "joined_followup": {
+    "raw_root": "D:\\AIGC\\aib-soc-1210\\joined-01",
+    "python": "D:\\AIGC\\aib-consumers-qualification\\legacy-py314\\Scripts\\python.exe",
+    "environment_ready_sha256": "a053bc65a7a3178cb85a4cba3147bf81e90b7c7c2c304f3fc0fb7a45efc85640",
+    "base_commit": "f6198d2b87d544c42e7efdf62c8bc80eee472bfd",
+    "test_commit": "9d4e70bda1d5a44a5eb1e075ba2ee1e9c2711650",
+    "source_files": 276,
+    "test_overlay": "services/app-service/tests/test_soc_verification_routes.py",
+    "test_sha256": "299efcbe075bac6dde077e2d25ace91bf72cc99c3bf792ef47fb0ed5e175c7fd",
+    "passed": 4,
+    "scope": "Real create_app composition, auto/explicit analyze and analysis GET; real RTL extraction through orchestrator plus existing synthesis regression. No business or pipeline doubles.",
+    "normal": true,
+    "root_exit": 0,
+    "scope_state": "complete-empty",
+    "emergency_cleanup": null,
+    "artifact_sha256": {
+      "command.json": "547303bb9a8fa26ef56567e6170f9a54d090e42c69b7979410ca920d4ae2f0db",
+      "job.json": "754fbd0359671291de858b305a143b021a68a96623677b7c62952a0cbba03d5f",
+      "runner.py": "7903650ea4a804d94ff20b63ac202ad8205709b05d76e010023c4d62da8102b0",
+      "work/junit.xml": "25ea10517741bd3999c7a20426779e4291c7f0757fdc4b497750122a9a6e0317",
+      "work/source-map.json": "0e555a95d973e9e9f0afc7b66601dfd4b62fdea941fc20873a86d00439a2d5d1",
+      "work/result.json": "b9b444ecea8540c8b1884dbcf8bb03c4eb906b15f48379a7ea5ecd9e083505f7"
+    }
+  },
+  "not_verified": ["Visible SoC journey", "Independent checker", "New SoC App", "RCA authority repair", "Whole-topic closure"],
   "omitted_full_backend_command": "D:\\AIGC\\Report_creater_agent\\.venv\\Scripts\\python.exe -m pytest tests -q (cwd services\\app-service): existing environment has 18 direct dependency mismatches; bounded qualification forbids substituting an unqualified whole-suite run."
 }

@@ -2,7 +2,8 @@
 
 Status: **SoC SOURCE SAFETY REPAIR VERIFIED / remaining qualification pending**, 2026-12-10.
 This is not full App or topic acceptance. [Repair evidence](evidence/aib-soc-truth-repair.json)
-records four unchanged owner regressions plus synthesis/DTO checks; real orchestrator/GET/UI remain pending.
+records four unchanged owner regressions plus synthesis/DTO checks and four qualified
+real-composition/orchestrator/HTTP checks. Visible UI and independent verification remain pending.
 Parent authority remains `tasks.md`; this is a contract, not an execution ledger.
 Source feedback, active47 and AIB active features remain unchanged.
 Identity receipt: [aib-consumer-identities.json](evidence/aib-consumer-identities.json).
