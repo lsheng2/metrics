@@ -12,7 +12,6 @@ pending = pytest.mark.xfail(reason='PROTECTION Q1/Q2 production composition not 
 BOUNDS = ('--max-bytes', '67108864', '--max-files', '10000', '--timeout-seconds', '240')
 
 
-@pending
 def test_q1_retained_receiver_and_database_before_archive_fence(tmp_path):
     from ai_host.protection import build_default_protection_service
     from project_management.storage.protection_snapshot import hold_snapshot
@@ -120,7 +119,6 @@ def test_q2_default_cli_backup_verify_restore_status_without_original_catalog_or
             assert not control.exists(), 'Offline status cannot fabricate authority from a loose target receipt'
 
 
-@pending
 def test_q2_default_disabled_refuses_before_source_or_target_io(tmp_path):
     from ai_host.management.commands.project_protection import Command  # noqa: F401
     from django.test import override_settings
@@ -134,7 +132,6 @@ def test_q2_default_disabled_refuses_before_source_or_target_io(tmp_path):
     assert not (tmp_path / 'must-not-exist').exists()
 
 
-@pending
 def test_q1_busy_database_is_rejected_before_any_archive_lock(tmp_path, monkeypatch):
     from project_management.storage.protection_snapshot import hold_snapshot
     from project_management.app.api.protection import ProtectionError

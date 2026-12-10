@@ -8,7 +8,7 @@ and [report template](../../openspec/docs/validation/performance-report-template
 The dated measurements below remain historical evidence for their named bytes.
 
 Current development rules: [AI Contract](../../AI_CONTRACT.md).
-Current behavior and task state:
+Current behavior: [staged project protection](../operations/project-protection.md), the
 [reporting guide](../../openspec/docs/current-baseline/project-reporting.md) and
 [one task ledger](../../openspec/changes/add-provider-neutral-project-reporting/tasks.md).
 The approved delivery order and interfaces are in

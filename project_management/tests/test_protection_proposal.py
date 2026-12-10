@@ -108,7 +108,6 @@ def test_p3_missing_required_material_cannot_restore_even_if_outer_hash_is_recom
     assert payload_bytes(fixture.root) == fixture.original_bytes
 
 
-@pending
 def test_p4_changed_source_inside_original_fence_never_verifies(tmp_path):
     from project_management.app.api.protection import ProtectionError
 

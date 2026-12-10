@@ -8,7 +8,7 @@ Prior records: [original history](execution-history.md) and the
 ## Now / Next / Blockers
 
 Now: H integrated atdf13084d6b87f6c23adef4b0f185c26ac0a8e2db; origin verified after focused review/P1 closure.
-Next: P.I1 protected owner/default stopped-source adapter, approval and catalog capsule; AIB/external/human obligations remain.
+Next: integrate P.I1 scoped owner/capsule increment, then P.I2 complete restore/catalog and packed-Git support.
 Blockers: parent binary attachments/protection/AIB/external/human gates remain open; G technical review closed.
 Active47 adds only approved PROTECTION-P1..P7 to original40; prior assertions unchanged. SUMMARY final binding remains open.
 D/E completed receipts and all parent requirements retained; baseline62/allow edges unchanged.
@@ -22,9 +22,17 @@ Authority: continuing approval2026-12-08T22:59:37.698+08:00 remains limited to t
 
 - Checkpoint 1: P approved under continuing owner authority2026-12-09T23:33:33+08:00
   atfc1ae39: exact P1-P7/22 nodes plus mandatoryQ8, <=3 increments, project-only offline scope.
-- [ ] P.I1 - Protected control/default host ownership, ordered source fences, approval/catalog capsule.
+- [x] P.I1 - Protected control/default stopped-source owner, ordered fences and ordinary loose-Git project capsule; full restoration pending.
 - [ ] P.I2 - Complete19-model verify/restore/readback, permission-preserving populated families and physical-only rebind.
 - [ ] P.I3 - Replay/failure/default CLI/retention-preview qualification and focused closure; no deletion/runtime activation.
+  P.I1 review packet `D:\AIGC\p-1210\i1-inputs-0809\review-packet.json`
+  SHA0f444eb23f76a9b53fd10261cd8e6a3663ac7b2ab12b12432cb81383acf7f87d:
+  parent verified27 owned hashes and31 unique PASS/9 normal-empty Jobs; six exact registrations pending integration.
+  Earlier full-producer/CLI capsules predate only strict record/schema/HEAD-kind predicates; retained actual
+  bytes have integer1/exact8requestfields/commit HEAD. Final metadata17/adversarial4 cover final normal paths.
+  This is dependency-scoped reuse, not final-SHA rerun or complete negative mutation coverage.
+  Current writers disable auto packing, but valid readers accept packed Git; loose-only I1 is NOT full-P waiver.
+  P.I2 must qualify real repack/packed refs, corruption and source-independent restore/readback/Q3-Q5.
 - P refinement accepted: protected control -> retained receiver -> SQLite/Project -> archive locks;
   real default-disabled host adapter/CLI, project-only19-model closure and source-independent owner records.
   P22 plus mandatoryQ8 freeze populated-family/current-permission/source-loss qualifiers; no fake current authority.
