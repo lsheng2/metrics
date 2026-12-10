@@ -7,34 +7,32 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: P.I1-I3 integrated atfaa254aa235c37a345f459fa6656c47301661084; origin verified after scoped review.
-Next: freeze executable AIB SoC/legacy-RCA truth regressions, repair actual legacy entries, then qualify selected new App artifacts.
-Blockers: parent binary attachments/protection/AIB/external/human gates remain open; G technical review closed.
+Now: P integrated atfaa254a; AIB SoC R0 f6198d2 source owner/synthesis/DTO passes6 unmarked cases; full App qualification open.
+Next: qualify the declared legacy environment and genuine RCA default producer before activating its fail-closed repair.
+Blockers: final parent/AIB/external/human gates remain open; scoped G/H/P technical work does not close the topic.
 Active47 adds only approved PROTECTION-P1..P7 to original40; prior assertions unchanged. SUMMARY final binding remains open.
 D/E completed receipts and all parent requirements retained; baseline62/allow edges unchanged.
 Assumptions: admitted dev12/de8c007, synthetic nonhost, original Job300s/cleanup5s; no real providers/models/data migration.
-Files: new G contract/spec/fixtures/proposal tests and original tasks; qualified F product remains unchanged.
+Files: AIB SoC verification/tests/current guide; paired repair evidence and consumer contract; prior Dashboard product unchanged.
 All F/G.I1 registration receipts retired after verified origin integration; baseline62/allow edges unchanged.
-Untracked user feedback excluded from integration; AIB unchanged. Human acceptance is not inferred.
+Untracked user feedback excluded from integration. Human acceptance is not inferred.
 Authority: continuing approval2026-12-08T22:59:37.698+08:00 remains limited to the existing plan.
 
 ## Current Owner Decisions
 
 - AIB consumer preparation distinguishes new AppPackages from default desktop legacy engines.
-  Source-confirmed SoC confidence-only verified/disputed remains a defect; default legacy RCA review
-  fallback/finalize/export/phase paths are reachable and remain release-blocking until bound/fail-closed.
+  SoC confidence-only verdicts repaired in source; RCA fallback/finalize/export/phase remain release-blocking.
   Prioritize these safety repairs before new Sample/RCA wheel qualification; no Dashboard dev12 promotion.
   Select existing immutable dev13+qualification.cc42b7a only for the new App qualification lane;
-  source pin declarations/dev1 demos are not installed or legacy-desktop proof. Executable oracles pending.
-  Executable SoC4 regressions now have actual assertion RED; RCA31 collected/skipped only.
-  AIB legacy environment has18 direct mismatches; no RCA producer/business qualification inferred.
+  Source pins/dev1 demos are not installed or legacy-desktop proof; new App qualification remains pending.
+  SoC4 actual RED -> GREEN plus2 direct consumer checks; RCA31 skips are not producer/business qualification.
   Freeze paired proposal hashes at `D:\AIGC\aib-consumers-plan-1210\final-proposal-hashes.json`,
   SHA5dc679b57514d29ec9387562183778501ce3ace5ee6a4abdaffe8b8481974b19; parent checked11artifacts/rawproof.
-  SoC R0 repair may execute in the admitted minimal source lane. RCA requires its fresh declared environment
-  and genuine default producer before activating R2 behavior changes; no frozen/shared environment mutation.
+  SoC repair receipt: `evidence/aib-soc-truth-repair.json`,6PASS/root0/normal/complete-empty/no emergency.
+  Frozen oracle AST differs only by removed xfails; extraction unchanged, all5 families explicitly unverifiable.
+  Synthesis preserves confidence and DTO preserves unavailability; actual orchestrator/GET/UI still pending.
   Cross-repo checkpoint: AIB proposal e431baa freezes seven test/contract files, product unchanged.
-  Continuing authority approves the SoC R0 safety repair now; legacy RCA product activation still waits
-  for declared dependency/environment and actual positive producer qualification, not skipped collection.
+  RCA activation still waits for fresh declared environment and positive producer; no frozen/shared env mutation.
 - Checkpoint 1: P approved under continuing owner authority2026-12-09T23:33:33+08:00
   atfc1ae39: exact P1-P7/22 nodes plus mandatoryQ8, <=3 increments, project-only offline scope.
 - [x] P.I1 - Protected control/default stopped-source owner, ordered fences and ordinary loose-Git project capsule; full restoration pending.

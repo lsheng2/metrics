@@ -1,6 +1,8 @@
 # Bounded AIB intended-consumer qualification contract
 
-Status: **EXECUTABLE PROPOSAL / preparation only**, 2026-12-10. Not product acceptance.
+Status: **SoC SOURCE SAFETY REPAIR VERIFIED / remaining qualification pending**, 2026-12-10.
+This is not full App or topic acceptance. [Repair evidence](evidence/aib-soc-truth-repair.json)
+records four unchanged owner regressions plus synthesis/DTO checks; real orchestrator/GET/UI remain pending.
 Parent authority remains `tasks.md`; this is a contract, not an execution ledger.
 Source feedback, active47 and AIB active features remain unchanged.
 Identity receipt: [aib-consumer-identities.json](evidence/aib-consumer-identities.json).
@@ -9,12 +11,13 @@ Executable refinement: [aib-consumer-executable-preparation.json](evidence/aib-c
 
 ## Findings and decision
 
-1. **SoC F3 remains a real semantic defect.** The default legacy pipeline passes
-   empty collateral; `VerificationAgent.run` calls ports >=.9 and parameters >=.85
+1. **SoC F3's confidence-only verdict defect is repaired at its source owner.**
+   The previous default legacy pipeline passed empty collateral; `VerificationAgent.run` called ports >=.9 and parameters >=.85
    verified using extraction citations, and ports <.7 disputed without contrary
    evidence. Confidence, a prompt requesting independence, and zero-token output
    are not an independent check. The smallest safety repair uses existing
-   `unverifiable`, not a new protocol or a claim that verification is implemented.
+   `unverifiable`; this repair now covers all five property families, leaves extraction
+   confidence unchanged and explicitly reports checker unavailability. It does not implement verification.
 2. **Legacy RCA's conditional P0 is applicable to its desktop composition.**
    `config/app-profiles.json` enables `reportWorkflow`; default `Settings.app_profile`
    is `report_creator`; `app.main.create_app` constructs `ReviewAgentService` and
@@ -65,10 +68,10 @@ Legacy `copilot_sdk` is a separate chain, not qualified by that classification.
 | --- | --- | --- | --- |
 | App package identity/pin | App pyproject and built wheels -> resolver, installed module origin, browser EXPECTED_PACKAGES | Offline dependency-resolved install plus `pip check` accepts both exact new App versions with exact dev13; no checkout product import | `artifact`, then `feature` + bounded `runtime` for UI claims |
 | Runtime admission/schema/provenance | `R` public task/chat and backend -> each App request, result/store, shared UI | Replayed intent keeps key/deadline; schema invalidity and unknown dispatch never become successful business acceptance | Existing focused owner and App selectors below; `governance` for acceptance authority |
-| SoC verdict/adjustment/summary | `L/app/services/soc/pipeline/verification_agent.py` -> orchestrator, synthesis, DTO/analysis GET, visible summary | High/low confidence without independent evidence yields only unverifiable, no copied verification evidence or confidence boost | First proposed direct `TestSocPipelineAgents` regression; `feature-ui`, bounded `runtime` if visible truth claimed |
+| SoC verdict/adjustment/summary | `L/app/services/soc/pipeline/verification_agent.py` -> orchestrator, synthesis, DTO/analysis GET, visible summary | High/low confidence without independent evidence yields only unverifiable, no copied verification evidence or confidence boost | `test_soc_verification_truth_proposed.py` and `test_soc_verification_consumers.py` pass; `feature-ui` and bounded `runtime` remain required for visible truth |
 | Legacy RCA accepted/finalized state | review agent + workflow store -> review/finalize, export, phase PATCH, UI | Failed/unbound/stale review cannot produce accepted/finalized state through any sibling writer | First proposed route regression in existing `test_rca_workflow_api.py`; `governance` + `runtime` for desktop claim |
 
-No current business authority changes in this preparation. Its gate is **artifact**
+The original preparation changed no business authority. Its gate was **artifact**
 (identity/JSON/syntax/links/hygiene), not runtime or release. Broader governance
 selection above belongs to actual fixes; it is not permission for full historical
 Dashboard/Grafana or AIB suite sweeps.

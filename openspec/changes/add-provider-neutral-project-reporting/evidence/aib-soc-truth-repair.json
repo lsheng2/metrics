@@ -1,0 +1,50 @@
+{
+  "kind": "bounded-source-owner-repair",
+  "date": "2026-12-10",
+  "scope": "Legacy SoC verification owner, direct synthesis consumer and serialized analysis DTO; not full application qualification.",
+  "aib_parent": "e431baa",
+  "aib_commit": "f6198d2b87d544c42e7efdf62c8bc80eee472bfd",
+  "red_evidence": "aib-consumer-executable-preparation.json",
+  "behavior": "Without an independent checker, every extracted property is unverifiable, verification evidence is empty, adjustment is neutral and the summary explicitly reports unavailability.",
+  "oracle_change": "Only three xfail decorators removed from the frozen four-case oracle; AST comparison against e431baa confirms all other syntax is unchanged.",
+  "raw_root": "D:\\AIGC\\aib-soc-1210\\owner-strict-02",
+  "interpreter": "D:\\AIGC\\m13-1202\\cpython-31310-qualification\\venv\\Scripts\\python.exe",
+  "runner_flags": ["-I", "-B", "-S", "--consumers"],
+  "isolation": "Explicit source export and site-packages, disabled plugin autoload, no application bootstrap, dotenv reads and external networking denied.",
+  "result": {
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "marked_xfail": 0,
+    "source_unchanged_during_run": true,
+    "root_exit": 0,
+    "normal": true,
+    "scope": "complete-empty",
+    "emergency_cleanup": null
+  },
+  "source_sha256": {
+    "app/__init__.py": "fed0283d1c479515a79ea6101553c9a93ab4efde33a22687831697000444bd42",
+    "app/schemas_soc.py": "5e6dc293ce5759c532bae78567e4974b8f639ed46ac34e97305c6e37704b007f",
+    "app/services/soc/pipeline/verification_agent.py": "d70d258d44f42e10758919576c3a15f31a6c63dfc5818539b63773ce5eeab303",
+    "tests/test_soc_verification_truth_proposed.py": "49faeb8b682c651da70cbacd1f9c962166cd98cb6874d8d79107286d79f9de96",
+    "app/services/soc/pipeline/synthesis_agent.py": "05f8586fd9f69bc0e0be6171d99b35ea1e2369ea192d33baa1244661899dceb8",
+    "tests/test_soc_verification_consumers.py": "847ded5b8dce31b306331efd3d2b3e05da9e3e6c7712525b241463ffa8364921"
+  },
+  "artifact_sha256": {
+    "job.json": "637a5b23568d6ad3d6c38fe271bd78bd9f0fe43e5d5905108a8cea2229d86754",
+    "command.json": "a8eb6e9a6069c1b46a1c9706373ac81bb1dbfd48cac632e3bf0dee9376ca0b66",
+    "runner.py": "75352421170e909fafbf1cd4c795b369aeda447e40d528579908d8ff8b5fbd53",
+    "work/junit.xml": "dc2329b7df835728ea4dfb1363b1e99966589b140615c6e5e7f43deb99cdecbf",
+    "work/source-map.json": "db118b3bcfc3d4a9297b477633ed638488d86f5e4ddd9a517f3ae919dcffa47e",
+    "work/result.json": "903bc512c2749ac266d53676c11d6ae49a70b6237eefd9e9c21c2e9a7d60f236"
+  },
+  "earlier_green": {
+    "root": "D:\\AIGC\\aib-soc-1210\\owner-green-01",
+    "cases": 4,
+    "mode": "--runxfail; actual bodies executed",
+    "included_in_six": true
+  },
+  "docs_impact": "AIB docs/soc-ai-driver/README.md now describes unavailable independent verification and marks the prior full-implementation/test claims historical.",
+  "not_verified": ["Actual orchestrator and analysis GET", "Visible SoC journey", "Full legacy dependency compatibility", "Independent checker", "New SoC App", "RCA authority repair", "Whole-topic closure"],
+  "omitted_full_backend_command": "D:\\AIGC\\Report_creater_agent\\.venv\\Scripts\\python.exe -m pytest tests -q (cwd services\\app-service): existing environment has 18 direct dependency mismatches; bounded qualification forbids substituting an unqualified whole-suite run."
+}
