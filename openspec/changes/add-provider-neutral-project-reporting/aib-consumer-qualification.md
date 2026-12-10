@@ -1,6 +1,9 @@
 # Bounded AIB intended-consumer qualification contract
 
-Status: **LEGACY SAFETY REPAIRS QUALIFIED / new App artifacts pending**, 2026-12-10.
+Status: **LEGACY SAFETY REPAIRS QUALIFIED / new App artifacts BLOCKED**, 2026-12-10.
+New-App installation misdirected51 distributions into the previously read-only M13
+base interpreter. [Incident evidence](evidence/aib-new-app-environment-incident.json)
+stops further use pending independent recovery/replacement and destination-guard review.
 This is not full App or topic acceptance. [SoC evidence](evidence/aib-soc-truth-repair.json)
 binds owner/consumer checks; [RCA and mounted evidence](evidence/aib-legacy-rca-repair.json)
 binds59 unmarked cases, independent review and actual SoC/RCA browser journeys.
@@ -85,10 +88,11 @@ Dashboard/Grafana or AIB suite sweeps.
 - Runtime: `0.1.1.dev13+qualification.cc42b7a`,
   `D:\AIGC\m13-1202\private-cc42b7a-v1\wheels\ai_base_runtime-0.1.1.dev13+qualification.cc42b7a-py3-none-any.whl`,
   SHA256 `ea372942b14475c8fe874cc2520c7719b027724136df646856a4ec0eb63f0fbf`.
-- Read-only preflight interpreter:
+- Historical pre-incident preflight interpreter (**not currently admitted**):
   `D:\AIGC\m13-1202\cpython-31310-qualification\venv\Scripts\python.exe`,
-  CPython3.13.10. All178 wheel/install runtime files match; all144 recorded
-  versions match. Four source files differ only in line endings; exact bytes are
+  CPython3.13.10. The earlier preflight established178 wheel/install runtime files and144 recorded
+  matching versions. Their continued equality after the incident does not clear the changed base.
+  Four source files differ only in line endings; exact bytes are
   **not** identical. AIB2570cab differs from6738dc8 only in its coordination tasks.
 - Dashboard's CPython3.13.7 `D:\AIGC\d12-1202\venv-r2\Scripts\python.exe`,
   dev12 package/store/receiver and existing resources are untouched.

@@ -1,0 +1,53 @@
+{
+  "status": "BLOCKED_PENDING_INDEPENDENT_ENVIRONMENT_REVIEW",
+  "responsibility": "The coordinating agent's delegated new-App qualification wrote outside its approved environment.",
+  "scope": "New Sample/RCA artifact qualification; prior integrated legacy safety work is not rolled back.",
+  "incident_packet": "D:\\AIGC\\aib-consumers-qualification\\new-apps-1210-2230\\incident-01\\review-packet.json",
+  "incident_packet_sha256": "d100b6245539bd80f494c98f42139dcf15da6f0ced64ee0d98625e49ad5648b0",
+  "affected_base": "D:\\AIGC\\m13-1202\\cpython-31310-qualification\\python",
+  "written_roots": ["Lib\\site-packages", "Scripts"],
+  "misdirected_distributions": 51,
+  "cause": "CPython3.13 -S omitted site initialization. Appending the intended venv site-packages allowed importing pip but did not establish venv prefixes; pip used the shared base installation scheme.",
+  "intended_venv": "D:\\AIGC\\aib-consumers-qualification\\new-apps-1210-2230\\build-py31310",
+  "parent_read_only_verification": {
+    "incident_packet_hash": true,
+    "partial_repository_path_hashes": 3,
+    "retained_artifact_hashes": 55,
+    "selected_sdk_wheel_hash_unchanged": true,
+    "affected_interpreter_executed_by_parent": false
+  },
+  "agent_read_only_observations_not_full_environment_clearance": {
+    "original_venv_distribution_versions_unchanged": 144,
+    "original_venv_runtime_files_unchanged": 178,
+    "base_archive_changed_or_missing_files": 0,
+    "additional_site_scripts_files_relative_to_archive": 4962,
+    "archive_difference_or_RECORD_is_not_exclusive_deletion_authority": true
+  },
+  "partial_sample_state": {
+    "source_cases_passed_before_incident": 21,
+    "earlier_fixture_failure_retained": true,
+    "uncommitted_paths": [
+      "AIB:apps/sample_agent/pyproject.toml",
+      "AIB:apps/sample_agent/tests/serve_sample_app.py",
+      "AIB:apps/sample_agent/tests/test_admission_response_loss.py"
+    ],
+    "app_wheels_built": 0,
+    "installed_or_browser_qualification": "NOT_RUN",
+    "new_rca_work": "NOT_STARTED"
+  },
+  "containment": {
+    "this_tasks_further_use_and_installs_stopped": true,
+    "base_logically_unadmitted_for_this_task": true,
+    "system_wide_quarantine_or_ACL_changes": false,
+    "deletion_rollback_replacement_attempted": false,
+    "partial_app_code_committed_or_pushed": false
+  },
+  "required_review": [
+    "Establish writes and possible overwritten/pre-existing files from authoritative preimages, not absence from the base archive alone.",
+    "Choose an evidence-bound restoration or a fresh independent interpreter tree; retain the affected shared tree until its owner approves disposition.",
+    "Verify sys.prefix, sys.exec_prefix, sys.base_prefix and the actual pip installation scheme before any mutation.",
+    "Prove wrong-prefix/outside-root targets fail before writes; do not treat manually forcing prefix variables or normal Job completion as isolation.",
+    "Requalify interpreter, dependencies, SDK and App origins in the selected repaired/replacement lane before resuming."
+  ],
+  "closure": "No installed App, clean-environment, recovery or whole-topic completion claim."
+}
