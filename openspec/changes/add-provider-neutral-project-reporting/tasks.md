@@ -31,6 +31,12 @@ Authority: continuing approval2026-12-08T22:59:37.698+08:00 remains limited to t
   Source receipt02eddbb3b6dbf1d1cadd8cf3306300d2524fc77e574da3eb2b696b460014944d binds12artifacts.
   Parent verified raw r03/r07/r09 Jobs and30 pending node identities; original ordinary producer1PASS
   is setup evidence only. No whole-installation/remote/scheduler/automatic deletion scope or delivery-date promise.
+  P source setup correction approved: configured host fixture's hardcodeddf13084 conflicts with
+  current-HEAD admission after every commit. Derive actual owned checkout HEAD in test setup only;
+  preserve production mismatch rejection and all P/Q assertions. This is static authoring evidence,
+  not an executed source-admission defect; initial Q1 RED stopped at missing implementation.
+  Amendment receipt `D:\AIGC\p-1210\source-setup-amendment.json` SHA191003bdad2c4688cc3ca156c37012cc648b51f2d2af50e73d7f28b34d6592cf;
+  configured helper raw SHA b5599658c88793c6726535bad2379af9f83aae39427803a1e55df9d7e8f4b57b.
 - Checkpoint 1: H approved under continuing owner authority2026-12-09T23:33:33+08:00,
   proposal d80a665, exact six-row/41-node append; original34 and G/profile bytes unchanged.
 - [x] H.I1 - Owned observed metadata/attachment grant/CAS and selection admission; valid binary selection still refuses before IO.
@@ -247,80 +253,13 @@ Authority: continuing approval2026-12-08T22:59:37.698+08:00 remains limited to t
 
 ## Approved W3.LISTS.C Milestones
 
-- [x] C1 / LISTS-C-1: PM projection, parser/B mapping and minimal owned
-  confirmation persistence; review fixes and scoped gate signed off;
-  no production route/command activation.
-  Owned: app/api/{provider_lists.py,__init__.py}, app/domain/{provider_lists.py,
-  provider_list_values.py,selection_codec.py,contracts.py,validation.py,service.py},
-  services/provider_list_input.py, out/{provider_lists.py,orm_repository.py},
-  container.py, app/spi/provider_lists.py,
-  models.py, models_provider_lists.py, migrations/0005_project_frozen_list.py,
-  tests/test_provider_list_foundation.py; frozen oracle only C1 marker removal
-  after actual strict XPASS. All paths above are under project_management/.
-  Baseline: repository run_report_authoring_tests.py, catalog/scope/transaction
-  files plus two C1 nodes:26 PASS/2 XFAIL; separate --runxfail proves missing
-  provider_lists ImportError at both nodes. Original Job normal baseline;
-  RED exit1/owned emergency cleanup; no unstable inputs.
-  Verify same focused selection, B/parser/serialized consumers, isolated check,
-  migration consistency, size/whitespace and fetched module gate. All native
-  packets use selected dev12 -I -B -X utf8, external fresh root,
-  retained original owned_qualification_job,300s operation/5s failure cleanup.
-  Initial result: both C1 nodes strict-XPASSed before their exact marker removal;
-  final focused packet77 PASS,0 skipped/failed; normal Job complete-empty,
-  2557 inputs stable. Isolated Django check, migration consistency, size,
-  whitespace and OpenSpec validation PASS. compute_done:LISTS-C-1 only.
-  Initial failed module packet64/62 remains retained; parent subsequently added
-  exact API/service ownership claims. Review fix: container constructs real B and
-  injects its context admission via PM SPI; API re-exports class via container.
-  New real-B endpoint/profile/provider RED:11 PASS/3 FAIL, wrong endpoint approved;
-  binding receipt to original safe profile fixes all3; foundation14 PASS.
-  Final combined packet88 PASS,0 skipped/failed; normal Job complete-empty in
-  11.711s,2559 inputs stable. Existing C1 markers/support/manifest unchanged.
-  Isolated check and migration consistency PASS; no C2-C5 nodes were run.
-  Earlier fetched gate exit1 for the three exact config patterns remains retained.
-  Parent dated registration now passes1492 files/62 baseline/0 new; no source-edge
-  waiver or dependency/baseline expansion. Independent delta signoff has no blocker.
-  Raw JUnit header149 disagrees with88 unique testcase nodes and stdout88passed;
-  count only the verified nodes, preserve discrepancy and leave cause unknown.
-  C2-C5 not executed/closed; reader/replay/atomic foundation is not their proof.
-- [x] C2 / LISTS-C-2: exact owner-bound replay with no current-source IO.
-  Depends on C1; verify the frozen C2 node and existing immutable replay checks.
-  Reuse300s/5s original-owned packets and the same isolated nonhost runner.
-  First observe existing behavior; only C2's marker may be removed after strict
-  XPASS. Refresh C1/foundation/transactions as direct consumers; no broad rerun.
-  Result on e6a6c66: initial strict C2 produced actual XPASS; existing product
-  behavior already satisfied the frozen oracle. Removed exactly its xfail
-  decorator from project_management/tests/test_provider_list_approval_proposal.py;
-  no production/assertion/support/manifest/config change or manufactured RED.
-  Final runner selection: C2+C1 two nodes, three nearest immutable catalog nodes,
-  test_project_transactions.py and test_provider_list_foundation.py.
-  Command entry: selected dev12 -I -B -X utf8
-  scripts/validation/run_report_authoring_tests.py; strict xfail, standard JUnit.
-  Final25 unique testcase nodes/25 stdout passed; JUnit header25 agrees.
-  Original Job normal complete-empty in10.431s,2560 inputs stable; no emergency.
-  Initial strict packet remains exit1/XPASS, owned emergency cleanup complete-empty.
-  Fetch separate; module gate PASS1492 files/62 baseline/0 new violations.
-  External packet root:D:/AIGC/lists-c2-20261208-0715; no C3-C5 qualification.
-  Coordinator verified marker-only diff, report/JUnit hashes,25 actual pass nodes
-  and normal Job settlement. No independent-agent rerun claimed or needed for marker-only change.
-- [x] C3 / LISTS-C-3: transaction failure and independent-connection convergence.
-  Depends on C1/C2; verify both C3 nodes, original-command retries and no orphans.
-  Qualified after the Current Owner Decisions cleanup-only oracle amendment;
-  coordinator verified exact delta and raw clean result. No product fix or assertion change.
-  Original2 failed packets retained:D:/AIGC/lists-c3-20261208-0722.
-  They exposed in-memory SQLite worker handles not closed by Django close_all();
-  both original Job emergency cleanups were complete-empty/error-free.
-  Authorized native-handle finally cleanup observed2 strict XPASS with empty
-  stderr; exit1 retained with owned emergency complete-empty, not a normal pass.
-  Then deleted exactly2 C3 markers; final C3+C1/C2+foundation+transactions:
-  24 unique nodes/24 stdout/header24 passed; stderr empty,2561 inputs stable.
-  Original300s/5s Job normal complete-empty in10.644s; no emergency cleanup.
-  Isolated Django check normal; migration consistency covered by foundation.
-  Fetch separate; module1492/62 baseline/0 new,size,whitespace,OpenSpec PASS.
-  Scoped compute_done:LISTS-C1..3 done; exit1 for missing SUMMARY/C4/C5 only.
-  Evidence:D:/AIGC/lists-c3-resume-20261208-0731/run-report.json and .md.
-  Oracle delta is authorized cleanup plus2 markers, NOT globally marker-only.
-  No support/manifest/product/policy edits; no C4/C5 or file/crash durability claim.
+- [x] C1 / LISTS-C-1: projection, parser/B binding, owned persistence and review fixes qualified.
+- [x] C2 / LISTS-C-2: exact owner-bound replay without current-source IO qualified.
+- [x] C3 / LISTS-C-3: transactional failure and independent-connection convergence qualified.
+  Exact owned paths, commands, native-cleanup amendment, input hashes, counts and original failures:
+  `df13084:openspec/changes/add-provider-neutral-project-reporting/tasks.md`, this section.
+  C1 header149 versus88 actual nodes remains unresolved attribution, not extra coverage;
+  C3 cleanup-only oracle amendment is not mislabeled globally marker-only. No evidence deleted.
 - [x] C4 / LISTS-C-4: exact codec, reader integrity and compact catalog binding.
   Depends on C1; verify both C4 nodes and affected serialized/signature consumers.
   Final independent delta signoff: no blocker; oversized stored approval is isolated

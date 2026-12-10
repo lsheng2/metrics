@@ -3,6 +3,7 @@ from contextlib import contextmanager
 from io import StringIO
 import json
 from pathlib import Path
+import subprocess
 from types import SimpleNamespace
 
 from django.core.management import call_command
@@ -82,10 +83,18 @@ def stopped_owner(root):
 
 
 def configured(fixture, tmp_path, *, enabled=True):
+    source = subprocess.run(
+        ['git', '--no-replace-objects', '-C', str(Path(__file__).resolve().parents[2]),
+         'rev-parse', '--verify', 'HEAD^{commit}'],
+        capture_output=True, check=True, timeout=5,
+    )
+    source_commit = source.stdout.decode('ascii').strip()
+    if len(source_commit) != 40 or any(char not in '0123456789abcdef' for char in source_commit):
+        raise ValueError('Owned fixture HEAD must be a full ASCII commit identity')
     return override_settings(
         METRICS_PROJECT_PROTECTION_ENABLED=enabled,
         METRICS_PROJECT_PROTECTION_CONTROL_ROOT=str(tmp_path / 'owner-control'),
-        METRICS_PROJECT_PROTECTION_SOURCE_COMMIT='df13084d6b87f6c23adef4b0f185c26ac0a8e2db',
+        METRICS_PROJECT_PROTECTION_SOURCE_COMMIT=source_commit,
         METRICS_STATE_DIR=str(tmp_path / 'host-state'),
         METRICS_PROJECT_ARCHIVE_ROOT=str(fixture.root),
         METRICS_PROJECT_ARCHIVE_AUTHOR_NAME=fixture.archive.config.author_name,
