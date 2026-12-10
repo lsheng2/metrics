@@ -57,11 +57,11 @@ class HeldControl:
     def __init__(self, tree):
         self.tree = tree
 
-    def read(self, path):
+    def read(self, path, *, limit=1024 * 1024):
         with self.tree.open_read(path) as handle:
             handle.check_security()
             try:
-                return json.loads(handle.read(1024 * 1024))
+                return json.loads(handle.read(limit))
             except (ValueError, UnicodeError):
                 raise ProtectionError('PROTECTION_RECORD_INVALID') from None
 

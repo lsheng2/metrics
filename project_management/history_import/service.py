@@ -23,6 +23,10 @@ def boundary(write=False):
         @wraps(method)
         def guarded(self, actor, project_id, stage_id, *args, **kwargs):
             try:
+                from project_management.storage.readonly_catalog import is_readonly_catalog
+                if is_readonly_catalog():
+                    from .protection_read import require_history_scope
+                    require_history_scope(self, actor, project_id)
                 owned(self, actor, project_id, stage_id,
                       code='IMPORT_PLAN_CHANGED' if write else 'IMPORT_SOURCE_UNAUTHORIZED')
                 return method(self, actor, project_id, stage_id, *args, **kwargs)

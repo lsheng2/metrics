@@ -5,7 +5,7 @@ from uuid import UUID, uuid5
 import pytest
 
 from project_management.tests.protection_proposal_support import (
-    approve, backed_up, build_project, command, limits, payload_bytes, planned_service, restored_readers,
+    append_pending, approve, backed_up, build_project, command, limits, payload_bytes, planned_service, restored_readers,
 )
 from project_management.tests.protection_family_proposal_support import (
     FixtureStopped, assert_project_only_catalog, catalog_connection, catalog_rows,
@@ -23,13 +23,12 @@ def restore(service, fixture, tmp_path):
                            approval=approval, limits=limits())
 
 
-@pending
 def test_q4_real_template_use_series_policy_and_meeting_history_roundtrip(tmp_path):
     from project_management.app.api.protection import ProtectionError  # noqa: F401
     from project_management.app.api import reports
     from project_management.tests.history_persistence_fixtures import calendar, continuity_document
 
-    fixture = build_project(tmp_path)
+    fixture = build_project(tmp_path, include_pending=False)
     templates = reports.ReportTemplateService()
     document, policy = continuity_document(), {'schema_version': 2, 'instructions': {}, 'daily_note_instructions': None}
     template = templates.create(fixture.actor, fixture.project_id, command_id=command(),
@@ -75,13 +74,14 @@ def test_q4_real_template_use_series_policy_and_meeting_history_roundtrip(tmp_pa
             expected_revision_hash=view.revision_hash, expected_series_policy_hash=series.revision_hash,
             action=action, from_date=view.from_date, through_date=view.through_date, reason='Synthetic qualification',
         )
+    append_pending(fixture)
     before, originals = catalog_rows(fixture.project_id), payload_bytes(fixture.root)
     for name in ('ReportTemplateUse', 'ReportTemplateUsage', 'ReportTemplateCommand',
                  'ReportSeries', 'ReportSeriesCommand', 'ReportSeriesPolicyRevisionRecord', 'ReportMeetingChange'):
         assert before[name][1], name
     service = planned_service(fixture)
     restored = restore(service, fixture, tmp_path)
-    with restored_readers(fixture, restored) as readers:
+    with restored_readers(fixture, restored, protection_service=service) as readers:
         assert_project_only_catalog(fixture.project_id)
         assert catalog_rows(fixture.project_id) == before
         observed = reports.ReportContinuityService(
@@ -92,7 +92,6 @@ def test_q4_real_template_use_series_policy_and_meeting_history_roundtrip(tmp_pa
     assert payload_bytes(restored.archive_root) == originals
 
 
-@pending
 def test_q5_real_F_import_plan_command_and_originals_roundtrip_offline(tmp_path, monkeypatch):
     from project_management.app.api.protection import ProtectionError  # noqa: F401
     from project_management.app.api import ApiForProjectManagement, history_import
@@ -122,7 +121,9 @@ def test_q5_real_F_import_plan_command_and_originals_roundtrip_offline(tmp_path,
     restored = restore(protection, fixture, tmp_path)
     scenario.donor.root.rename(tmp_path / 'unavailable-F-source')
     empty = ProjectProviderProfileRegistry.from_records([])
-    with catalog_connection(restored.catalog_path, readonly=True):
+    with protection.open_restored_catalog(
+        fixture.actor, fixture.project_id, restore_command_id=restored.command_id,
+    ) as verified, catalog_connection(verified.catalog_path, readonly=True):
         assert_project_only_catalog(fixture.project_id)
         assert catalog_rows(fixture.project_id) == before
         api = ApiForProjectManagement(DashboardScopeCatalog(registry_loader=lambda: empty))

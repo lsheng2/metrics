@@ -9,6 +9,10 @@ from .paths import read_bytes, validate_directory, write_bytes
 
 
 def write_configuration(archive, hooks, author_name, author_email):
+    write_bytes(archive / '.git', 'config', configuration_bytes(hooks, author_name, author_email))
+
+
+def configuration_bytes(hooks, author_name, author_email):
     parser = configparser.RawConfigParser()
     parser['core'] = {
         'repositoryformatversion': '0', 'filemode': 'false', 'bare': 'false',
@@ -26,7 +30,7 @@ def write_configuration(archive, hooks, author_name, author_email):
             parser[section][key] = json.dumps(value, ensure_ascii=False)
     output = StringIO()
     parser.write(output)
-    write_bytes(archive / '.git', 'config', output.getvalue().encode('utf-8'))
+    return output.getvalue().encode('utf-8')
 
 
 def validate_configuration(archive, hooks, author_name, author_email):

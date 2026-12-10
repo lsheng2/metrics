@@ -7,20 +7,22 @@ import pywintypes
 
 from project_management.app.domain.protection import ProtectionError, ProtectionLimits, ProtectionReceipt
 from project_management.services.protection_targets import ProtectionTargets
+from project_management.services.protection_restore import ProtectionRestores
 from project_management.storage.protection_control import ControlStore
 from project_management.storage.protection_native import NativeTree
 from project_management.storage.protection_capsule import Budget, capture, verify_material
 from project_management.storage.protection_wire import digest, encode, identifier, raw, receipt_from
 
 
-class ProtectionService(ProtectionTargets):
+class ProtectionService(ProtectionRestores, ProtectionTargets):
     encode = staticmethod(encode)
 
-    def __init__(self, *, project_api, archive, identity, quiescence, control_root, owner_subject):
+    def __init__(self, *, project_api, archive, identity, quiescence, control_root, owner_subject, readback):
         self.project_api, self.archive = project_api, archive
         self.identity, self.quiescence = identity, quiescence
         self.owner_subject = owner_subject
         self.control = ControlStore(Path(control_root), owner_subject)
+        self.readback = readback
 
     def resolve_approval(self, actor, project_id, *, approval_hash):
         self._actor(actor, project_id)
@@ -108,6 +110,8 @@ class ProtectionService(ProtectionTargets):
 
     def _status(self, control, actor, project_id, command_id):
         request = self._request(control, actor, project_id, command_id)
+        if request['approval']['purpose'] == 'restore':
+            return self._restore_status(control, actor, project_id, command_id, request)
         from project_management.app.domain.protection import TargetApproval
         approval = TargetApproval(**{**request['approval'],
                                     'canonical_path': Path(request['approval']['canonical_path'])})

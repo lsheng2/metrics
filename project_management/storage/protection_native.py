@@ -214,6 +214,7 @@ class NativeTree:
     def write(self, relative, raw):
         with NativeHandle(self.child(relative, make_parents=True), create=True, writable=True) as handle:
             handle.write(raw)
+            return handle.identity
 
     def ensure_directory(self, relative):
         self.child(relative + '/.directory-sentinel', make_parents=True)
@@ -223,3 +224,24 @@ class NativeTree:
 
     def __exit__(self, *exc):
         self.stack.close()
+
+
+@contextmanager
+def git_read_address(root):
+    """Derive a reader spelling, not new authority; retain both directory handles."""
+    import win32api
+    with NativeTree(root) as tree:
+        original = tree._pin(tree.root / '.git')
+        spelling = Path(win32api.GetShortPathName(str(tree.root)))
+        api, _ = windows()
+        handle = api.CreateFile(str(spelling / '.git'), 0x20080, 1, None, 3, 0x02200000, None)
+        try:
+            info = api.GetFileInformationByHandle(handle)
+            identity = f'{info[4]:08x}:{info[8]:08x}{info[9]:08x}'
+            final = api.GetFinalPathNameByHandle(handle, 0)
+            if (identity != original.identity or info[0] & 0x400
+                    or final.removeprefix('\\\\?\\').casefold() != str(original.path).casefold()):
+                fail()
+            yield spelling
+        finally:
+            handle.Close()

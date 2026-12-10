@@ -9,6 +9,7 @@ from project_management.app.domain.protection import ProtectionError
 from project_management.app.domain.captures import ArchiveError
 from project_management.models import Project, ProjectStage
 from project_management.storage.locks import exclusive_lock
+from project_management.storage.protection_schema import validate_schema
 
 
 def require_deadline(deadline):
@@ -28,6 +29,7 @@ def hold_snapshot(project_api, archive, actor, project_id, *, deadline_at):
     try:
         require_deadline(deadline_at)
         with transaction.atomic(using=connection.alias):
+            validate_schema(connection.connection)
             if Project.objects.using(connection.alias).filter(
                 pk=project_id, owner_subject=actor.subject,
             ).update(revision=F('revision')) != 1:

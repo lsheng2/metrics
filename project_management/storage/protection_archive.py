@@ -79,7 +79,7 @@ def validate_directories(directories, project_id, stages):
         if parts[0] == 'archive':
             if parts[1] == '.git':
                 if not re.fullmatch(r'archive/\.git(?:/(?:objects(?:/(?:[a-f0-9]{2}|info|pack))?|'
-                                    r'refs(?:/(?:heads|tags))?|logs(?:/refs(?:/heads)?)?))?', tail):
+                                    r'info|refs(?:/(?:heads|tags))?|logs(?:/refs(?:/heads)?)?))?', tail):
                     invalid()
             elif parts[1] not in NAMESPACES:
                 invalid()
@@ -107,7 +107,7 @@ def bytes_inventory(leaves, check):
     return result
 
 
-def validate_archive(files, project_id, stage_ids, *, budget):
+def validate_archive(files, project_id, stage_ids, *, budget, physical_root, check):
     try:
         marker = json.loads(files['archive-root.json'])
         if (set(marker) != {'schema_version', 'root_id', 'canonical_root', 'author_name', 'author_email', 'branch'}
@@ -126,17 +126,19 @@ def validate_archive(files, project_id, stage_ids, *, budget):
             tail = name[len(prefix) + 1:]
             _classify(tail, files[name])
         heads = {}
+        inspection = {'bytes': 0, 'objects': 0}
         for stage in sorted(allowed_stages):
             prefix = f'projects/{project_id}/stages/{stage}'
             if not any(name.startswith(prefix + '/') for name in files):
                 continue  # A never-initialized DB stage has no archive bytes.
-            head, objects = validate_git(files, prefix, marker, budget=budget)
+            head, objects = validate_git(files, prefix, marker, budget=budget, physical_root=physical_root,
+                                         check=check, inspection=inspection)
             heads[stage] = head
-            for kind, value in objects.values():
+            for _, kind, value in objects.objects():
                 if kind == b'tree':
                     for mode, _, child in tree_entries(value):
                         expected = b'tree' if mode == b'40000' else b'blob'
-                        if objects[child][0] != expected:
+                        if objects.rows[child][0].encode() != expected:
                             invalid()
                 if kind == b'blob':
                     _references(value, files, prefix)

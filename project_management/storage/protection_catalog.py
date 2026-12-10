@@ -14,7 +14,7 @@ def _uuid(value):
     return identifier(str(value)).replace('-', '')
 
 
-def _raw_rows(source, table, where, parameters):
+def _raw_rows(source, table, where, parameters, meter):
     columns = [row[1] for row in source.execute(f'PRAGMA table_info("{table}")')]
     expressions = []
     for name in columns:
@@ -23,15 +23,21 @@ def _raw_rows(source, table, where, parameters):
     result = []
     for row in source.execute(f'SELECT {",".join(expressions)} FROM "{table}" WHERE {where} ORDER BY rowid',
                               parameters):
+        meter['check']()
         values = [row[i + 1].decode('utf-8') if row[i] == 'text' else row[i + 1]
                   for i in range(0, len(row), 2)]
+        meter['used'] += 128 + sum(len(value.encode('utf-8')) if isinstance(value, str)
+                                  else len(value) if isinstance(value, bytes) else 8 for value in values)
+        if meter['used'] > meter['maximum']:
+            raise ProtectionError('PROTECTION_LIMIT_EXCEEDED')
         result.append(dict(zip(columns, values)))
     return columns, result
 
 
-def _selected(source, subject, project_id):
+def _selected(source, subject, project_id, *, max_bytes=512 * 1024**2, check=lambda: None):
     project = _uuid(project_id)
     selected, columns = {}, {}
+    meter = dict(used=0, maximum=max_bytes, check=check)
     indirect = {'ReportTemplateRevisionRecord': ('template_id', 'ReportTemplate'),
                 'ReportSeriesPolicyRevisionRecord': ('series_id', 'ReportSeries'),
                 'ReportMeetingChange': ('series_id', 'ReportSeries')}
@@ -44,7 +50,7 @@ def _selected(source, subject, project_id):
             where, params = f'"{foreign}" IN ({",".join("?" for _ in ids)})', ids
         else:
             where, params = 'project_id=?', (project,)
-        names, rows = _raw_rows(source, table, where, params)
+        names, rows = _raw_rows(source, table, where, params, meter)
         columns[table] = names
         if model == 'Project':
             if len(rows) != 1:
@@ -101,16 +107,23 @@ def _metadata(rows):
                 rows_sha256=sha256(json.dumps(encoded, sort_keys=True, separators=(',', ':')).encode()).hexdigest())
 
 
-def export_catalog(connection, actor, project_id):
+def export_catalog(connection, actor, project_id, *, max_bytes=512 * 1024**2, check=lambda: None):
     source = connection.connection
     schema = validate_schema(source)
-    columns, rows = _selected(source, actor.subject, project_id)
+    if type(max_bytes) is not int or max_bytes < 4096 or max_bytes > 512 * 1024**2:
+        raise ProtectionError('PROTECTION_LIMIT_EXCEEDED')
+    previous = source.setlimit(sqlite3.SQLITE_LIMIT_LENGTH,
+                               min(source.getlimit(sqlite3.SQLITE_LIMIT_LENGTH), max_bytes))
     target = sqlite3.connect(':memory:')
     try:
+        columns, rows = _selected(source, actor.subject, project_id, max_bytes=max_bytes, check=check)
+        page_size = target.execute('PRAGMA page_size').fetchone()[0]
+        target.execute(f'PRAGMA max_page_count={max_bytes // page_size}')
         for kind, _, _, sql in sorted(schema, key=lambda row: row[0] != 'table'):
             if sql is not None:
                 target.execute(sql)
         for table, values in rows.items():
+            check()
             names = columns[table]
             quoted = ','.join(f'"{name}"' for name in names)
             target.executemany(f'INSERT INTO "{table}" ({quoted}) VALUES ({",".join("?" for _ in names)})',
@@ -119,14 +132,24 @@ def export_catalog(connection, actor, project_id):
         if target.execute('PRAGMA foreign_key_check').fetchall():
             raise ProtectionError('PROTECTION_CATALOG_INVALID')
         data = target.serialize()
+        if len(data) > max_bytes:
+            raise ProtectionError('PROTECTION_LIMIT_EXCEEDED')
         return data, _metadata(rows)
+    except sqlite3.Error as error:
+        code = getattr(error, 'sqlite_errorcode', None)
+        raise ProtectionError('PROTECTION_LIMIT_EXCEEDED' if code in (sqlite3.SQLITE_FULL, sqlite3.SQLITE_TOOBIG)
+                              else 'PROTECTION_CATALOG_INVALID') from None
     finally:
         target.close()
+        source.setlimit(sqlite3.SQLITE_LIMIT_LENGTH, previous)
 
 
-def verify_catalog(data, subject, project_id):
+def verify_catalog(data, subject, project_id, *, max_bytes=512 * 1024**2, check=lambda: None):
+    if len(data) > max_bytes:
+        raise ProtectionError('PROTECTION_LIMIT_EXCEEDED')
     database = sqlite3.connect(':memory:')
     try:
+        database.setlimit(sqlite3.SQLITE_LIMIT_LENGTH, max_bytes)
         database.deserialize(data)
         database.execute('PRAGMA trusted_schema=OFF')
         validate_schema(database)
@@ -139,7 +162,7 @@ def verify_catalog(data, subject, project_id):
         if (names != set(TABLES) or any(kind not in ('table', 'index') or table not in TABLES for kind, table in extra)
                 or database.execute('PRAGMA foreign_key_check').fetchall()):
             raise ProtectionError('PROTECTION_CATALOG_INVALID')
-        _, rows = _selected(database, subject, project_id)
+        _, rows = _selected(database, subject, project_id, max_bytes=max_bytes, check=check)
         if any(database.execute(f'SELECT count(*) FROM "{table}"').fetchone()[0] != len(values)
                for table, values in rows.items()):
             raise ProtectionError('PROTECTION_CATALOG_INVALID')

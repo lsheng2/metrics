@@ -3,17 +3,17 @@ import configparser
 from hashlib import sha1, sha256
 import json
 import re
-import zlib
 
 from project_management.app.domain.protection import ProtectionError
 from project_management.storage.git import OPTIONS
+from project_management.storage.protection_git_cli import GitMaterial, validate_pack_files
 
 
 def invalid():
     raise ProtectionError('PROTECTION_ARCHIVE_INVALID')
 
 
-def validate_git(files, stage_prefix, marker, *, budget):
+def validate_git(files, stage_prefix, marker, *, budget, physical_root, check, inspection):
     prefix = stage_prefix + '/archive/'
     git = prefix + '.git/'
     config = configparser.RawConfigParser()
@@ -33,11 +33,16 @@ def validate_git(files, stage_prefix, marker, *, budget):
         expected['core.hookspath'] = str(Path(marker['canonical_root']) / stage_prefix / 'runtime' / 'empty-hooks')
         if actual != expected or files[git + 'HEAD'] != b'ref: refs/heads/main\n':
             invalid()
-        head = files[git + 'refs/heads/main'].decode('ascii').strip()
     except (KeyError, ValueError, UnicodeError, configparser.Error):
         invalid()
-    objects = {}
-    expanded = 0
+    from pathlib import Path
+    bound = getattr(check, '__self__', None)
+    if bound is None:
+        invalid()
+    material = GitMaterial(physical_root / stage_prefix / 'archive',
+                           physical_root / stage_prefix / 'runtime' / 'empty-hooks',
+                           check=check, max_bytes=budget, max_objects=bound.limits.max_files, inspection=inspection)
+    validate_pack_files(files, git, bound.limits.max_files)
     for path, data in files.items():
         if not path.startswith(git):
             continue
@@ -51,50 +56,37 @@ def validate_git(files, stage_prefix, marker, *, budget):
             ):
                 invalid()
             continue
-        match = re.fullmatch(r'objects/([a-f0-9]{2})/([a-f0-9]{38})', relative)
-        if match is None:
-            # PM disables GC and emits loose objects. Foreign packs/configuration refuse.
-            invalid()
-        identifier = ''.join(match.groups())
-        decoder = zlib.decompressobj()
-        value = decoder.decompress(data, budget + 1)
-        expanded += len(value)
-        if not decoder.eof or decoder.unused_data or expanded > budget:
-            invalid()
-        if sha1(value).hexdigest() != identifier:
-            invalid()
-        header, separator, body = value.partition(b'\0')
-        try:
-            kind, count = header.split(b' ')
-            if not separator or int(count) != len(body) or kind not in (b'commit', b'tree', b'blob'):
+        if relative == 'packed-refs':
+            continue  # Git resolves loose-ref precedence and validates packed references.
+        if relative == 'info/refs':
+            if any(re.fullmatch(rb'[a-f0-9]{40}\trefs/(heads|tags)/[a-zA-Z0-9._/-]+(?:\^\{\})?', line) is None
+                   for line in data.splitlines()):
                 invalid()
-        except (ValueError, TypeError):
+            continue
+        if relative == 'objects/info/packs':
+            for line in data.splitlines():
+                if not line:
+                    continue
+                match = re.fullmatch(rb'P (pack-[a-f0-9]{40}\.pack)', line)
+                if match is None or git + 'objects/pack/' + match[1].decode() not in files:
+                    invalid()
+            continue
+        if re.fullmatch(r'objects/pack/pack-[a-f0-9]{40}\.(pack|idx|rev)', relative):
+            continue
+        if re.fullmatch(r'refs/(heads|tags)/[a-zA-Z0-9._/-]+', relative):
+            continue
+        if re.fullmatch(r'objects/[a-f0-9]{2}/[a-f0-9]{38}', relative) is None:
             invalid()
-        objects[identifier] = (kind, body)
-    if objects.get(head, (None,))[0] != b'commit':
-        invalid()
+    head = material.inspect()
+    for line in files.get(git + 'info/refs', b'').splitlines():
+        if line.split(b'\t', 1)[0].decode() not in material.rows:
+            invalid()
     for path, value in files.items():
         if path.startswith(prefix) and not path.startswith(git):
             blob = sha1(b'blob ' + str(len(value)).encode() + b'\0' + value).hexdigest()
-            if objects.get(blob) != (b'blob', value):
+            if material.rows.get(blob) != ('blob', len(value)):
                 invalid()
-    # Validate every object, including retained dangling recovery candidates.
-    for identifier, (kind, body) in objects.items():
-        if kind == b'commit':
-            rows = body.split(b'\n\n', 1)[0].splitlines()
-            if not rows or not rows[0].startswith(b'tree '):
-                invalid()
-            for row in rows:
-                if row.startswith((b'tree ', b'parent ')):
-                    wanted, key = row.split(b' ', 1)
-                    expected_kind = b'tree' if wanted == b'tree' else b'commit'
-                    if objects.get(key.decode('ascii'), (None,))[0] != expected_kind:
-                        invalid()
-        elif kind == b'tree':
-            for _, _, child in tree_entries(body):
-                if child not in objects:
-                    invalid()
-    return head, objects
+    return head, material
 
 
 def tree_entries(body):

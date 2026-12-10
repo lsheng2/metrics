@@ -58,6 +58,8 @@
         "project_management/app/api/spreadsheet.py",
         "project_management/app/api/provider_lists.py",
         "project_management/app/api/supplemental_inputs.py",
+        "project_management/app/api/protection.py",
+        "project_management/services/protection_readback.py",
         "project_management/management/**", "project_management/migrations/**",
         "project_management/services/__init__.py"
       ],
@@ -70,6 +72,7 @@
         "project_management/app/api/spreadsheet.py",
         "project_management/app/api/provider_lists.py",
         "project_management/app/api/supplemental_inputs.py",
+        "project_management/app/api/protection.py",
         "project_management/management/**", "project_management/migrations/**",
         "project_management/services/__init__.py"
       ]
@@ -104,11 +107,15 @@
       "files": [
         "project_management/app/api/capture_archive.py", "project_management/app/api/project_capture.py",
         "project_management/app/api/history_import.py",
-        "project_management/app/api/protection.py",
         "project_management/services/protection.py",
         "project_management/services/protection_targets.py",
+        "project_management/services/protection_restore.py",
+        "project_management/services/protection_scopes.py",
+        "project_management/services/protection_custody.py",
         "project_management/storage/protection_capsule.py",
         "project_management/storage/protection_snapshot.py",
+        "project_management/storage/protection_restore.py",
+        "project_management/history_import/protection_read.py",
         "project_management/history_import/__init__.py",
         "project_management/history_import/authority.py",
         "project_management/history_import/native.py",
@@ -132,7 +139,7 @@
         "project_management.out"
       ],
       "public": ["project_management/app/api/capture_archive.py", "project_management/app/api/project_capture.py",
-                 "project_management/app/api/history_import.py", "project_management/app/api/protection.py"]
+                 "project_management/app/api/history_import.py"]
     },
     "project_management.runs": {
       "files": [

@@ -25,29 +25,31 @@ def test_existing_producers_have_real_readable_state(tmp_path):
     assert fixture.expected == observe(fixture)
 
 
-@pending
 def test_p1_restore_uses_catalog_and_real_consumers_without_source(tmp_path):
     from project_management.app.api.protection import ProtectionError  # noqa: F401
+    from project_management.tests.protection_read_scope_support import owned_source_catalog, missing_source_catalog
 
-    fixture = build_project(tmp_path)
-    service = planned_service(fixture)
-    _, receipt = backed_up(service, fixture, tmp_path)
-    approval = approve(service, fixture, tmp_path / 'restore', 'restore', backup_command_id=receipt.command_id)
-    restored = service.restore(
-        fixture.actor, fixture.project_id, command_id=command(), receipt=receipt,
-        approval=approval, limits=limits(),
-    )
-    assert restored.state == 'verified_inactive' and restored.activation_performed is False
-    assert restored.catalog_path.is_file() and restored.catalog_path.stat().st_size > 0
-    parked = tmp_path / 'unavailable-source'
-    fixture.root.rename(parked)
-    try:
-        with restored_readers(fixture, restored) as readers:
-            assert observe(readers) == fixture.expected
-            assert readers.api.get_project(fixture.actor, fixture.project_id).stages[0].source_status == 'unavailable'
-        assert payload_bytes(restored.archive_root) == fixture.original_bytes
-    finally:
-        parked.rename(fixture.root)
+    with owned_source_catalog(tmp_path) as source_catalog:
+        fixture = build_project(tmp_path)
+        service = planned_service(fixture)
+        _, receipt = backed_up(service, fixture, tmp_path)
+        approval = approve(service, fixture, tmp_path / 'restore', 'restore', backup_command_id=receipt.command_id)
+        restored = service.restore(
+            fixture.actor, fixture.project_id, command_id=command(), receipt=receipt,
+            approval=approval, limits=limits(),
+        )
+        assert restored.state == 'verified_inactive' and restored.activation_performed is False
+        assert restored.catalog_path.is_file() and restored.catalog_path.stat().st_size > 0
+        parked = tmp_path / 'unavailable-source'
+        fixture.root.rename(parked)
+        try:
+            with missing_source_catalog(source_catalog):
+                with restored_readers(fixture, restored, protection_service=service) as readers:
+                    assert observe(readers) == fixture.expected
+                    assert readers.api.get_project(fixture.actor, fixture.project_id).stages[0].source_status == 'unavailable'
+                assert payload_bytes(restored.archive_root) == fixture.original_bytes
+        finally:
+            parked.rename(fixture.root)
 
 
 @pending
@@ -170,7 +172,6 @@ def test_p5_partial_failure_is_not_a_verified_backup(tmp_path, failure):
     assert payload_bytes(fixture.root) == fixture.original_bytes
 
 
-@pending
 def test_p6_rebind_is_explicit_physical_only_and_never_overwrites(tmp_path):
     from project_management.app.api.protection import ProtectionError
 

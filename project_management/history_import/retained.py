@@ -20,6 +20,12 @@ def manifest_path(import_id):
 
 
 def load(service, actor, project_id, stage_id, import_id, target=None):
+    from project_management.storage.readonly_catalog import is_readonly_catalog
+    if is_readonly_catalog():
+        from .protection_read import historical_target, require_history_scope
+        require_history_scope(service, actor, project_id)
+        if target is None:
+            target = historical_target(service, actor, project_id, stage_id, import_id)
     project, stage, repo, binding, ids = target or current(service, actor, project_id, stage_id)
     path = manifest_path(import_id)
     require(path in repo.list_files('history_imports', binding['target_archive_head']), 'IMPORT_NOT_FOUND')
@@ -106,6 +112,10 @@ def read_file(service, actor, project_id, stage_id, import_id, file_id):
 
 
 def listing(service, actor, project_id, stage_id, *, limit, after):
+    from project_management.storage.readonly_catalog import is_readonly_catalog
+    if is_readonly_catalog():
+        from .protection_read import historical_listing
+        return historical_listing(service, actor, project_id, stage_id, limit=limit, after=after)
     target = current(service, actor, project_id, stage_id)
     _, _, repo, binding, _ = target
     require(type(limit) is int and 1 <= limit <= 100, 'IMPORT_LIMIT')

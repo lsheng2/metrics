@@ -29,11 +29,12 @@ PENDING = (
 )
 RUNTIME = (
     r'active-capture\.json',
+    r'finalize/source_resolution/first\.json(?:\.candidate)?',
     rf'index-[a-f0-9]{{32}}',
     rf'finalize/(?:captures|bootstrap|source_resolution|analysis_attempts|accepted_summaries|'
     rf'analysis_adoptions|report_publications|history_imports)/[a-f0-9]+\.json(?:\.candidate)?',
     rf'pending/{UUID}/(?:{PENDING})',
-    rf'report-drafts/{UUID}/(?:(?:intent|snapshot|current|finalization|finalized)\.json|'
+    rf'report-drafts/{UUID}/(?:(?:intent|snapshot|current|finalization|finalized|preparation-binding)\.json|'
     rf'commands/{UUID}\.json|revisions/{REV}\.json|recovery/{UUID}\.json|'
     rf'finalization-files/{UUID}/(?:{REPORT}))',
     rf'report-preparations/{UUID}/(?:intent|context)\.json',

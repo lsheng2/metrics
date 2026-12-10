@@ -10,7 +10,6 @@ pytestmark = pytest.mark.django_db(transaction=True)
 pending = pytest.mark.xfail(reason='PROTECTION Q3 material verifier not implemented', raises=ImportError)
 
 
-@pending
 @pytest.mark.parametrize('revoked', [False, True])
 def test_q3_real_grants_use_binary_custody_survive_but_current_reads_deny(tmp_path, monkeypatch, revoked):
     from project_management.app.api.protection import MaterialAudit  # noqa: F401

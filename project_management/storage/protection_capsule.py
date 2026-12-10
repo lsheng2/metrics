@@ -27,6 +27,10 @@ class Budget:
         if monotonic() >= self.end or datetime.now(UTC) >= self.deadline:
             raise ProtectionError('PROTECTION_DEADLINE_EXCEEDED')
 
+    def remaining(self):
+        self.check()
+        return min(self.end - monotonic(), (self.deadline - datetime.now(UTC)).total_seconds())
+
     def charge(self, data):
         self.check()
         self.bytes += len(data)
@@ -36,7 +40,7 @@ class Budget:
 
     def write(self, tree, path, data):
         self.charge(data)
-        tree.write(path, data)
+        return tree.write(path, data)
 
 
 def stage_ids(data):
@@ -60,7 +64,7 @@ def capture(service, actor, project_id, request, target, budget, guard):
         with hold_snapshot(service.project_api, service.archive, actor, project_id, deadline_at=budget.deadline) as db:
             if service._database_identity() != request['source']['database']:
                 raise ProtectionError('PROTECTION_SOURCE_CHANGED')
-            data, catalog = export_catalog(db, actor, project_id)
+            data, catalog = export_catalog(db, actor, project_id, max_bytes=budget.limits.max_bytes, check=budget.check)
             prefixes = ['archive-root.json']
             project_path = root / 'projects' / project_id
             if project_path.exists():
@@ -75,7 +79,8 @@ def capture(service, actor, project_id, request, target, budget, guard):
                 stages = stage_ids(data)
                 directories = directory_inventory(source)
                 validate_directories(directories, project_id, stages)
-                archive = validate_archive(original, project_id, stages, budget=budget.limits.max_bytes)
+                archive = validate_archive(original, project_id, stages, budget=budget.limits.max_bytes,
+                                           physical_root=root, check=budget.check)
                 prefix = 'capsules/' + request['command_id']
                 for directory in directories:
                     budget.check()
@@ -87,7 +92,8 @@ def capture(service, actor, project_id, request, target, budget, guard):
                     budget.write(target, prefix + '/archive/' + name, value)
                     files.append(dict(path='archive/' + name, sha256=sha256(value).hexdigest(), size_bytes=len(value)))
                 guard.check()
-                if (bytes_inventory(leaves, budget.check) != original or export_catalog(db, actor, project_id)[0] != data
+                if (bytes_inventory(leaves, budget.check) != original
+                        or export_catalog(db, actor, project_id, max_bytes=budget.limits.max_bytes, check=budget.check)[0] != data
                         or service._database_identity() != request['source']['database']):
                     raise ProtectionError('PROTECTION_SOURCE_CHANGED')
                 manifest = dict(
@@ -110,7 +116,8 @@ def _borrowed_guard(guard):
     guard.check()
 
 
-def verify_material(receipt, request, *, check):
+@contextmanager
+def held_capsule(receipt, request, *, check):
     root = receipt.capsule_path
     limits = request['limits']
     from project_management.app.domain.protection import ProtectionLimits
@@ -140,18 +147,31 @@ def verify_material(receipt, request, *, check):
             if directory_inventory(held) != sorted(manifest['directories']):
                 raise ProtectionError('PROTECTION_CAPSULE_INVALID')
             data = bytes_inventory(leaves, check)
-        for row in manifest['files']:
-            if (set(row) != {'path', 'sha256', 'size_bytes'} or type(row['size_bytes']) is not int
-                    or len(data[row['path']]) != row['size_bytes']
-                    or sha256(data[row['path']]).hexdigest() != row['sha256']):
+            _validate_contents(manifest, data, request, bounds, root, check)
+            yield manifest, data
+            check()
+            if bytes_inventory(leaves, check) != data:
                 raise ProtectionError('PROTECTION_CAPSULE_INVALID')
-        catalog = data['catalog.sqlite3']
-        if verify_catalog(catalog, request['actor_subject'], request['project_id']) != manifest['catalog']:
+
+
+def _validate_contents(manifest, data, request, bounds, root, check):
+    for row in manifest['files']:
+        if (set(row) != {'path', 'sha256', 'size_bytes'} or type(row['size_bytes']) is not int
+                or len(data[row['path']]) != row['size_bytes']
+                or sha256(data[row['path']]).hexdigest() != row['sha256']):
             raise ProtectionError('PROTECTION_CAPSULE_INVALID')
-        archive = {name[8:]: value for name, value in data.items() if name.startswith('archive/')}
-        validate_directories([name[8:] for name in manifest['directories'] if name != 'archive'],
-                             request['project_id'], stage_ids(catalog))
-        if validate_archive(archive, request['project_id'], stage_ids(catalog),
-                            budget=bounds.max_bytes) != manifest['archive']:
-            raise ProtectionError('PROTECTION_CAPSULE_INVALID')
+    catalog = data['catalog.sqlite3']
+    if verify_catalog(catalog, request['actor_subject'], request['project_id'],
+                      max_bytes=bounds.max_bytes, check=check) != manifest['catalog']:
+        raise ProtectionError('PROTECTION_CAPSULE_INVALID')
+    archive = {name[8:]: value for name, value in data.items() if name.startswith('archive/')}
+    validate_directories([name[8:] for name in manifest['directories'] if name != 'archive'],
+                         request['project_id'], stage_ids(catalog))
+    if validate_archive(archive, request['project_id'], stage_ids(catalog),
+                        budget=bounds.max_bytes, physical_root=root / 'archive', check=check) != manifest['archive']:
+        raise ProtectionError('PROTECTION_CAPSULE_INVALID')
+
+
+def verify_material(receipt, request, *, check):
+    with held_capsule(receipt, request, check=check) as (manifest, _):
         return manifest

@@ -26,10 +26,14 @@ class ProtectionTargets:
         if not owned:
             raise ProtectionError('PROTECTION_NOT_AUTHORIZED')
 
-    def _safe_target(self, path):
+    def _safe_target(self, path, *, offline=False, source=None):
         path = canonical(path)
         forbidden = [self.control.root, Path(__file__).resolve().parents[2]]
-        if self.archive is not None:
+        if source is not None:
+            forbidden.append(Path(source['archive_root']))
+            if source.get('database', {}).get('kind') == 'sqlite-file':
+                forbidden.append(Path(source['database']['path']))
+        if not offline and self.archive is not None:
             forbidden.append(self.archive.config.root)
             if hasattr(self.quiescence, 'root'):
                 forbidden.append(self.quiescence.root)
@@ -43,8 +47,8 @@ class ProtectionTargets:
                 raise ProtectionError('PROTECTION_TARGET_UNSAFE')
         return path
 
-    def _observe_target(self, path):
-        path = self._safe_target(path)
+    def _observe_target(self, path, *, offline=False, source=None):
+        path = self._safe_target(path, offline=offline, source=source)
         if not path.parent.is_dir():
             raise ProtectionError('PROTECTION_TARGET_UNSAFE')
         with NativeTree(path.parent) as parent:
@@ -58,36 +62,55 @@ class ProtectionTargets:
 
     def preview_target(self, actor, project_id, *, path, purpose, backup_command_id=None):
         self._actor(actor, project_id)
-        if purpose != 'backup' or backup_command_id is not None:
-            raise ProtectionError('PROTECTION_RESTORE_NOT_ENABLED')
-        self._owned_source(actor, project_id)
-        observation = self._observe_target(path)
+        if purpose == 'restore':
+            with self.control.acquire() as control:
+                return self._preview(actor, project_id, path, purpose, backup_command_id, control)
+        return self._preview(actor, project_id, path, purpose, backup_command_id, None)
+
+    def _preview(self, actor, project_id, path, purpose, backup_command_id, control):
+        backup = request = None
+        if purpose == 'backup' and backup_command_id is None:
+            self._owned_source(actor, project_id)
+        elif purpose == 'restore' and control is not None:
+            identifier(backup_command_id)
+            backup = self._status(control, actor, project_id, backup_command_id)
+            if backup.state != 'verified':
+                raise ProtectionError('PROTECTION_RECEIPT_INVALID')
+            request = self._request(control, actor, project_id, backup_command_id)
+        else:
+            raise ProtectionError('PROTECTION_APPROVAL_INVALID')
+        observation = self._observe_target(path, offline=purpose == 'restore',
+                                           source=request['source'] if request else None)
         payload = dict(observation=observation, purpose=purpose, project_id=str(project_id),
                        actor_subject=actor.subject, os_owner_sid=str(current_sid()))
+        if backup is not None:
+            payload['backup'] = encode(backup)
         return TargetPreview(digest(payload), Path(observation['path']), purpose,
-                             str(project_id), actor.subject, None)
+                             str(project_id), actor.subject, backup_command_id)
 
     def approve_target(self, actor, project_id, *, preview, expected_hash):
         self._actor(actor, project_id)
         if not isinstance(preview, TargetPreview) or preview.preview_hash != expected_hash:
             raise ProtectionError('PROTECTION_APPROVAL_INVALID')
-        self._owned_source(actor, project_id)
         # CONTROL capability is outermost, including target admission updates.
-        with self.control.acquire(create=True) as control:
-            current = self.preview_target(actor, project_id, path=preview.canonical_path,
-                                          purpose=preview.purpose, backup_command_id=preview.backup_command_id)
+        with self.control.acquire(create=preview.purpose == 'backup') as control:
+            current = self._preview(actor, project_id, preview.canonical_path,
+                                    preview.purpose, preview.backup_command_id, control)
             if current != preview:
                 raise ProtectionError('PROTECTION_TARGET_CHANGED')
             self._distinct_target(control, preview.canonical_path)
             with NativeTree(preview.canonical_path, create=True, protected=True) as target:
                 if not target.empty():
                     raise ProtectionError('PROTECTION_TARGET_NOT_EMPTY')
-                with NativeTree(self.archive.config.root) as source:
-                    source_binding = dict(
-                        archive_root=str(source.root), archive_identity=source.owner.identity,
-                        identity=encode(self.identity), schema_sha256=SCHEMA_SHA256,
-                        database=self._database_identity(),
-                    )
+                if preview.purpose == 'restore':
+                    source_binding = self._request(control, actor, project_id, preview.backup_command_id)['source']
+                else:
+                    with NativeTree(self.archive.config.root) as source:
+                        source_binding = dict(
+                            archive_root=str(source.root), archive_identity=source.owner.identity,
+                            identity=encode(self.identity), schema_sha256=SCHEMA_SHA256,
+                            database=self._database_identity(),
+                        )
                 payload = dict(preview=encode(preview), target_identity=target.owner.identity,
                                source=source_binding, os_owner_sid=str(current_sid()))
                 approval = TargetApproval(digest(payload), preview.canonical_path, preview.purpose,
@@ -120,7 +143,7 @@ class ProtectionTargets:
             if selected == other or selected.startswith(other + '\\') or other.startswith(selected + '\\'):
                 raise ProtectionError('PROTECTION_TARGET_UNSAFE')
 
-    def _approval(self, control, actor, project_id, approval):
+    def _approval(self, control, actor, project_id, approval, *, purpose='backup'):
         if not isinstance(approval, TargetApproval):
             raise ProtectionError('PROTECTION_APPROVAL_INVALID')
         identifier(approval.approval_hash, hashed=True)
@@ -129,6 +152,6 @@ class ProtectionTargets:
                 or record['binding']['os_owner_sid'] != str(current_sid())
                 or digest(record['binding']) != approval.approval_hash
                 or approval.actor_subject != actor.subject or approval.project_id != str(project_id)
-                or approval.purpose != 'backup'):
+                or approval.purpose != purpose):
             raise ProtectionError('PROTECTION_APPROVAL_INVALID')
         return record

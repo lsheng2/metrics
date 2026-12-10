@@ -1,1 +1,72 @@
-[]
+[
+  {
+    "path": ".github/module-boundaries.json", "rule": "config_relaxed",
+    "target": "files:project_management.capture:project_management/services/protection_scopes.py",
+    "wp": "add-provider-neutral-project-reporting P.I2 retained-read scope",
+    "reason": "2026-12-10 exact approved dynamically-held read-scope owner registration; no allow edge or baseline change. Retire after integration.",
+    "expires_on": "2026-12-17"
+  },
+  {
+    "path": ".github/module-boundaries.json", "rule": "config_relaxed",
+    "target": "files:project_management.root:project_management/app/api/protection.py",
+    "wp": "add-provider-neutral-project-reporting P.I2",
+    "reason": "2026-12-10 exact facade composition-owner move; delegates to existing container, no allow-edge/baseline change. Retire after integration.",
+    "expires_on": "2026-12-17"
+  },
+  {
+    "path": ".github/module-boundaries.json", "rule": "config_relaxed",
+    "target": "public:project_management.root:project_management/app/api/protection.py",
+    "wp": "add-provider-neutral-project-reporting P.I2",
+    "reason": "2026-12-10 preserve the same public facade at the composition owner; no contract or allow-edge expansion. Retire after integration.",
+    "expires_on": "2026-12-17"
+  },
+  {
+    "path": ".github/module-boundaries.json", "rule": "config_relaxed",
+    "target": "files:project_management.capture:project_management/app/api/protection.py",
+    "wp": "add-provider-neutral-project-reporting P.I2",
+    "reason": "2026-12-10 remove former facade claim during exact composition-owner move; no allow-edge/baseline change. Retire after integration.",
+    "expires_on": "2026-12-17"
+  },
+  {
+    "path": ".github/module-boundaries.json", "rule": "config_relaxed",
+    "target": "public:project_management.capture:project_management/app/api/protection.py",
+    "wp": "add-provider-neutral-project-reporting P.I2",
+    "reason": "2026-12-10 remove former public owner claim, same API remains public at root; no allow-edge expansion. Retire after integration.",
+    "expires_on": "2026-12-17"
+  },
+  {
+    "path": ".github/module-boundaries.json", "rule": "config_relaxed",
+    "target": "files:project_management.root:project_management/services/protection_readback.py",
+    "wp": "add-provider-neutral-project-reporting P.I2",
+    "reason": "2026-12-10 exact read-only public-consumer orchestration registration; private callback composed by container. Retire after integration.",
+    "expires_on": "2026-12-17"
+  },
+  {
+    "path": ".github/module-boundaries.json", "rule": "config_relaxed",
+    "target": "files:project_management.capture:project_management/services/protection_restore.py",
+    "wp": "add-provider-neutral-project-reporting P.I2",
+    "reason": "2026-12-10 exact protected restore command owner registration; no allow-edge/baseline change. Retire after integration.",
+    "expires_on": "2026-12-17"
+  },
+  {
+    "path": ".github/module-boundaries.json", "rule": "config_relaxed",
+    "target": "files:project_management.capture:project_management/services/protection_custody.py",
+    "wp": "add-provider-neutral-project-reporting P.I2",
+    "reason": "2026-12-10 exact E/H retained-custody validator owner registration; current permission guards unchanged. Retire after integration.",
+    "expires_on": "2026-12-17"
+  },
+  {
+    "path": ".github/module-boundaries.json", "rule": "config_relaxed",
+    "target": "files:project_management.capture:project_management/storage/protection_restore.py",
+    "wp": "add-provider-neutral-project-reporting P.I2",
+    "reason": "2026-12-10 exact catalog/archive rebind coordinator registration; no allow-edge/baseline change. Retire after integration.",
+    "expires_on": "2026-12-17"
+  },
+  {
+    "path": ".github/module-boundaries.json", "rule": "config_relaxed",
+    "target": "files:project_management.capture:project_management/history_import/protection_read.py",
+    "wp": "add-provider-neutral-project-reporting P.I2",
+    "reason": "2026-12-10 exact historical-only readonly F target reader registration; live writer admission unchanged. Retire after integration.",
+    "expires_on": "2026-12-17"
+  }
+]

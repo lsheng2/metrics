@@ -8,7 +8,7 @@ Prior records: [original history](execution-history.md) and the
 ## Now / Next / Blockers
 
 Now: H integrated atdf13084d6b87f6c23adef4b0f185c26ac0a8e2db; origin verified after focused review/P1 closure.
-Next: P.I2 complete restore/catalog/packed-Git support; P.I1 integrated04dd135 and registration receipts retired.
+Next: integrate P.I2 authenticated restore/readback, then P.III default CLI/failure/replay/retention-preview qualification.
 Blockers: parent binary attachments/protection/AIB/external/human gates remain open; G technical review closed.
 Active47 adds only approved PROTECTION-P1..P7 to original40; prior assertions unchanged. SUMMARY final binding remains open.
 D/E completed receipts and all parent requirements retained; baseline62/allow edges unchanged.
@@ -23,7 +23,7 @@ Authority: continuing approval2026-12-08T22:59:37.698+08:00 remains limited to t
 - Checkpoint 1: P approved under continuing owner authority2026-12-09T23:33:33+08:00
   atfc1ae39: exact P1-P7/22 nodes plus mandatoryQ8, <=3 increments, project-only offline scope.
 - [x] P.I1 - Protected control/default stopped-source owner, ordered fences and ordinary loose-Git project capsule; full restoration pending.
-- [ ] P.I2 - Complete19-model verify/restore/readback, permission-preserving populated families and physical-only rebind.
+- [x] P.I2 - Complete19-model verify/restore/readback, authenticated temporary read scope, populated families and physical-only rebind.
 - [ ] P.I3 - Replay/failure/default CLI/retention-preview qualification and focused closure; no deletion/runtime activation.
   P.I1 review packet `D:\AIGC\p-1210\i1-inputs-0809\review-packet.json`
   SHA0f444eb23f76a9b53fd10261cd8e6a3663ac7b2ab12b12432cb81383acf7f87d:
@@ -33,6 +33,28 @@ Authority: continuing approval2026-12-08T22:59:37.698+08:00 remains limited to t
   This is dependency-scoped reuse, not final-SHA rerun or complete negative mutation coverage.
   Current writers disable auto packing, but valid readers accept packed Git; loose-only I1 is NOT full-P waiver.
   P.I2 must qualify real repack/packed refs, corruption and source-independent restore/readback/Q3-Q5.
+  P.I2 candidate implements restore/status/custody audit/physical rebind and bounded packed-Git readers.
+  Parent verified35 owned mappings (excluding concurrently amended Q4 setup) and28 unique PASS/12normal Jobs,
+  including P1/P6, Q3 active/revoked, Q5 and actual source DB+archive loss. Earlier/final source reuse is explicit.
+  `D:\AIGC\p-1210\i2-handoff\review-packet.json` SHA7a341a4a06e4e31daf1d38dafb5bc80eb48522d4e70396e7534f3104df282616.
+  Q4 failed before protection: build_project created unfinished capture before later report writes;
+  ARCHIVE_BUSY is correct. Acceptance-owner setup reorder preserves unfinished evidence and all assertions.
+  No removal of busy guard/active marker, no dummy records or additional live-provider permission.
+  P.I2 authority gap confirmed before commit: generic report/F historical branches currently trust
+  SQLite URI mode=ro, not an active CONTROL-approved custody context. RO is not permission.
+  Acceptance owner adds explicit scoped restored-catalog API/setup and arbitrary-RO/foreign/expired-scope
+  negatives; implementation must validate CONTROL/SID/command/actor/project/native catalog+archive identity
+  for the dynamic read lifetime. G/H current-read checks remain unchanged; no permanent path whitelist.
+  Read-scope amendment frozen: receipt07063f87f6e06e59318b6b0ba2abc1cf1f4daabe8f09e670aea038659eecc934;
+  `open_restored_catalog(actor, project_id, restore_command_id=...)` yields verified receipt only inside
+  current protected/native scope. Parent verified8 amended paths, Q4 receipt2e9216ee... and3missing-method xfails.
+  P1/Q2/Q4/Q5 assertions retained; explicit context setup and Q4 pending order are approved exceptions.
+  Scope/Q4 repair qualified: `D:\AIGC\p-1210\i2-scope-handoff\review-packet.json`
+  SHAfca9164ab808c0b05d8d141751d551f9d721ff95a93966f6a7a55abea4b8a2a1.
+  Parent verified40 product hashes,17 unique PASS/12normal Jobs (QR1-3/Q4/P1/P6/source-loss/Q5/Q3).
+  CONTROL/SID/command/native identity now gates temporary historical reads; RO flag alone grants nothing.
+  Per-Job earlier/final differences are explicit; final QR tests cover shared read debit and lifetime.
+  Packed-corruption/native/catalog/schema prior evidence reused only by unchanged dependency; P.III remains open.
 - P refinement accepted: protected control -> retained receiver -> SQLite/Project -> archive locks;
   real default-disabled host adapter/CLI, project-only19-model closure and source-independent owner records.
   P22 plus mandatoryQ8 freeze populated-family/current-permission/source-loss qualifiers; no fake current authority.

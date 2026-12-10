@@ -58,6 +58,7 @@ def test_q1_retained_receiver_and_database_before_archive_fence(tmp_path):
 def test_q2_default_cli_backup_verify_restore_status_without_original_catalog_or_archive(tmp_path, monkeypatch):
     from ai_host.management.commands.project_protection import Command  # noqa: F401
     from project_management.app.api.protection import MetadataChange, RestoreReceipt
+    from ai_host.protection import build_default_protection_service
     from ai_host.tests.protection_cli_proposal_support import (
         approved, assert_control_owner, cli, configured, local_project, source_lost, stopped_owner,
     )
@@ -106,7 +107,9 @@ def test_q2_default_cli_backup_verify_restore_status_without_original_catalog_or
                 'archive_root': Path(restored['archive_root']),
                 'changed_metadata': tuple(MetadataChange(**row) for row in restored['changed_metadata']),
             })
-            with restored_readers(fixture, record) as readers:
+            with restored_readers(
+                fixture, record, protection_service=build_default_protection_service(mode='offline'),
+            ) as readers:
                 assert_project_only_catalog(fixture.project_id)
                 assert observe(readers) == fixture.expected
             assert payload_bytes(record.archive_root) == fixture.original_bytes

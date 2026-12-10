@@ -1,19 +1,20 @@
-# Manual project protection — staged I1
+# Manual project protection — staged inactive restoration
 
 ## Current scope
 
 Manual protection is **disabled by default**, Windows trusted-local only, and
 limited to projects owned by `local_operator`. The implemented workflow is
 explicit target preview/approval, a project-only SQLite/archive capsule, custody
-verification, and protected command status. Nothing starts MetricsHost or the SDK.
+verification, protected command status, and an API-only inactive restore/audit.
+Nothing starts MetricsHost or the SDK.
 
-This is not yet a restore or disaster-recovery release. Restore/rebind, ordinary
-restored business readback, populated D/E/G/H and F families, and complete
-source-loss CLI qualification remain P.I2/P.I3 gates. Retention and restore
-commands refuse; no deletion, scheduler, remote transport or runtime activation
-is available. A `verified` backup means the recorded capsule's catalog/foreign
-keys, retained Git/object dependencies and inventory passed custody checks,
-not that restored business behavior or current provider permission was proved.
+This is not a complete disaster-recovery release. Ordinary and D/E/G/H/F restored
+reads, including template/series/meeting histories, are qualified separately from
+current permissions. Full source-loss CLI and failure/retention qualification
+remain gated. Restore and retention **CLI commands still
+refuse**; no deletion, scheduler, remote transport or runtime activation exists.
+A `verified` backup establishes custody. API `verified_inactive` additionally
+requires restored public business reads, not current provider/model authority.
 
 ## Configuration and authority
 
@@ -79,18 +80,78 @@ relations refuse. Selected project directories, loose Git objects/history,
 original object payloads and unfinished evidence are retained; only explicitly
 classified shared-root siblings and lock files are omitted.
 
-The current Git validator admits the **loose-object format emitted by PM** (PM
-disables automatic GC). Imported Git packs and unrecognized layouts refuse;
-there is no hash-only fallback or implied format qualification. Empty directories,
-including the empty-hooks directory, are inventoried as well as files.
+The validator admits loose objects and the `.pack/.idx/.rev`, packed refs and
+server-info files produced by actual Git repacking. Existing bounded Git readers
+validate object types/hashes, reachability and loose-ref precedence; there is no
+new pack/delta codec. Packed sizes/counts are admitted before complete inspection,
+and aggregate decompressed objects share each archive verification bound.
+Unrecognized layouts still refuse; this is not a waiver of remaining format
+qualification. Empty directories, including empty-hooks, are also inventoried.
+
+Git for Windows uses an internal native short spelling where necessary for deep
+capsule paths. Both the original directory and that reader address remain held
+and their physical identities must match. This creates no alias and does not
+permit user-supplied alias/reparse destinations.
+
+## Inactive restore API
+
+Use the same protected CONTROL and OS owner in offline composition. Obtain the
+backup receipt by `status`, preview a **different empty target** with
+`purpose='restore', backup_command_id=...`, approve its exact preview hash, then
+call `restore(actor, project_id, command_id=..., receipt=..., approval=..., limits=...)`.
+The original restore deadline/limits are persisted before copying.
+
+Only copied `archive-root.json.canonical_root` and stage Git empty-hooks paths
+change. Their original bytes live outside the archive under
+`owner-transition/original/`; `owner-transition.json` and the restore receipt
+record old/new hashes. Catalog columns, logical owner/root/project/stage identities,
+commits, grants/use histories and F-import plan/source paths are not rewritten.
+
+**SQLite `mode=ro` is not permission.** Historical report/F reads require the live
+context returned by:
+
+```python
+with service.open_restored_catalog(actor, project_id, restore_command_id=command_id) as verified:
+    # Actual readonly catalog is installed here. Use ordinary PM readers
+    # with verified.archive_root; constructing a reader alone grants nothing.
+    ...
+```
+
+Entry re-resolves CONTROL/current SID, the verified restore command, actor/project,
+restore-purpose approval, and the recorded native target/catalog/archive identities.
+CONTROL lock and native pins remain held throughout the block. An inner readonly
+connection must resolve its **actual SQLite main file** to the same native catalog,
+not merely advertise a matching settings filename. Foreign scope or byte-identical
+replacement files refuse. Normal exit and exceptions revoke borrowed readers.
+Same-bound nesting borrows the remaining observation budget, without changing
+original mutation deadlines or command receipts.
+
+Initial restore readback uses the same private validator/installer under its held
+original restore capabilities and remaining mutation budget, before publishing
+verified success. There is no permanent registration, constructor side effect,
+path whitelist or RO-only fallback.
+
+Within this scope, ordinary historical material remains readable without
+relabeling an unavailable source as current; live report-source admission stays
+closed. F historical reads validate the retained owned plan, captured membership
+and original bytes, never a recreated provider identity or donor path. Live
+writable F admission is unchanged. Nonempty G/H dependencies acquire no exemption.
+
+`audit_restored_material(..., restore_command_id=...)` revalidates custody and
+returns hashes with `current_authority=False`. E/H audit invokes retained
+admission/index/attribution validators and grant history, not a normal attachment
+read with its permission failure suppressed. Current G/H reads remain unchanged;
+their negative qualification uses an independent writable scratch catalog.
 
 Offline verify/status use CONTROL and the approved target, not original ORM,
-archive, provider configuration or runtime. They do not bypass G/H current/raw-read
-guards, revive revoked grants, or provide Save/Apply authority. Restore business
-readback and the populated-family permission audit remain separate gates.
+archive, provider configuration or runtime. API restore likewise works after both
+source catalog and archive are physically unavailable. These operations do not
+bypass G/H current/raw-read guards, revive revoked grants, or provide Save/Apply
+authority. Lost CONTROL/SID still needs separate adoption.
 
-Ownership registration, 2026-12-10: the protection facade, two service files,
-snapshot fence and capsule coordinator use the existing PM capture owner.
-No allow edge or baseline allowance was added.
+Ownership registration, 2026-12-10: the facade delegates through the existing PM
+container; readonly cross-consumer readback is root orchestration, while capture
+owns restore/custody coordinators. Exact file registrations add no allow edge or
+baseline allowance.
 
 Contract history: [production refinement](../../openspec/changes/add-provider-neutral-project-reporting/protection-production-contract.md).

@@ -27,9 +27,18 @@ from project_management.services.report_source_values import (
 from project_management.services.report_publication_reads import ReportPublicationResolver
 from project_management.services.report_membership import ScopeMember, ScopeMembershipSnapshot
 from project_management.app.spi.archive_reads import ArchiveBlobRequest
+from project_management.app.domain.protection import ProtectionError
+from project_management.storage.protection_read_scope import require_scope
 
 
 COMPARISON_POLICY_HASH = report_hash({'policy': 'initial-baseline', 'version': 1})
+
+
+def _require_retained_scope(actor, project_id, archive_root):
+    try:
+        return require_scope(actor, project_id, archive_root)
+    except ProtectionError:
+        raise ReportSourceError('REPORT_SOURCE_CHANGED') from None
 
 
 class PinnedReadRepository:
@@ -85,14 +94,24 @@ class ReportSourceReader:
         self.limits = checked_limits(limits)
 
     def read(self, actor, project_id, stage_id, selection: ReportSelection) -> ReportSourceSnapshot:
+        return self._read(actor, project_id, stage_id, selection, historical=False)
+
+    def read_retained(self, actor, project_id, stage_id, selection):
+        return self._read(actor, project_id, stage_id, selection, historical=True)
+
+    def _read(self, actor, project_id, stage_id, selection, *, historical):
+        if historical:
+            _require_retained_scope(actor, project_id, self.archive.config.root)
         timezone = validated_selection(selection)
         if selection.parent_publication_id is not None:
             snapshot = ReportPublicationResolver(self.archive).parent_snapshot(actor, project_id, stage_id, selection)
             if len(canonical_bytes(snapshot)) > self.limits.max_snapshot_bytes:
                 raise ReportSourceError('REPORT_LIMIT')
+            if historical:
+                _require_retained_scope(actor, project_id, self.archive.config.root)
             return snapshot
         project, stage = self.archive._stage_for_read(actor, project_id, stage_id)
-        if stage.source_status != 'current':
+        if stage.source_status != 'current' and not historical:
             raise ReportSourceError('REPORT_SOURCE_CHANGED')
         self.archive._validate_root_before_lock()
         repository = self.archive.repository_factory.open(self.archive.config, project, stage, actor.subject)
@@ -107,6 +126,8 @@ class ReportSourceReader:
         except (ArchiveError, AnalysisError, ReportError):
             raise ReportSourceError('REPORT_SOURCE_CHANGED') from None
         self._final_recheck(actor, project, stage, repository, head)
+        if historical:
+            _require_retained_scope(actor, project_id, self.archive.config.root)
         if len(canonical_bytes(snapshot)) > self.limits.max_snapshot_bytes:
             raise ReportSourceError('REPORT_LIMIT')
         return snapshot
@@ -244,6 +265,8 @@ class ReportSourceReader:
         )
 
     def _accepted_material(self, repository, source_key, chain, accepted, current_reference, current_source):
+        from contextlib import nullcontext
+        from project_management.storage.readonly_catalog import is_readonly_catalog
         sources = tuple(current_source if reference == current_reference
                         else decode_snapshot(repository.read_file(reference.git_path)) for reference in chain)
         material = verified_accepted_material(self.archive, repository, source_key, self.contract, chain, sources)
@@ -256,7 +279,15 @@ class ReportSourceReader:
             if not complete_source(source):
                 return None
         latest = material[-1]
-        with self.archive._summary_boundary(ProjectActor(repository.owner_subject), repository.project.id):
+        if is_readonly_catalog():
+            _require_retained_scope(ProjectActor(repository.owner_subject), repository.project.id, self.archive.config.root)
+            if latest.dependencies != ():
+                # Custody never supplies the current-use authority needed by supplemental material.
+                raise ReportSourceError('REPORT_SOURCE_CHANGED')
+            boundary = nullcontext()
+        else:
+            boundary = self.archive._summary_boundary(ProjectActor(repository.owner_subject), repository.project.id)
+        with boundary:
             self.archive._require_summary_current(repository, latest.dependencies)
         return latest.attempt, latest.snapshot, accepted.candidate, decode_json(latest.prepared.input_content.encode('utf-8'))
 

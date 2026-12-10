@@ -7,6 +7,10 @@ from project_management.app.domain.capture_values import json_value
 from project_management.app.domain.contracts import ProjectError
 from project_management.app.domain.history_import_values import plan_from, require
 from project_management.models import Project, ProjectHistoryImportCommand, ProjectHistoryImportPlan
+from project_management.storage.readonly_catalog import is_readonly_catalog
+from project_management.storage.protection_read_scope import require_scope
+from project_management.app.domain.protection import ProtectionError
+from project_management.app.domain.history_import import HistoryImportError
 
 
 class HistoryImportRepository:
@@ -18,13 +22,19 @@ class HistoryImportRepository:
 
     @contextmanager
     def authority(self, actor, project_id, *, revision=None):
+        if is_readonly_catalog():
+            try:
+                require_scope(actor, project_id)
+            except ProtectionError:
+                raise HistoryImportError('IMPORT_SOURCE_UNAUTHORIZED') from None
         with transaction.atomic():
             rows = Project.objects.filter(pk=project_id, owner_subject=actor.subject)
             if not rows.exists():
                 raise ProjectError('PROJECT_NOT_FOUND')
             if revision is not None:
                 rows = rows.filter(revision=revision)
-            require(rows.update(revision=F('revision')) == 1, 'IMPORT_PLAN_CHANGED')
+            if revision is not None or not is_readonly_catalog():
+                require(rows.update(revision=F('revision')) == 1, 'IMPORT_PLAN_CHANGED')
             yield
 
     def store_plan(self, plan, binding):

@@ -151,6 +151,8 @@ bool-as-int, nonfinite values, relative paths and unknown fields.
 `status(*,command_id)` -> ProtectionReceipt|RestoreReceipt;
 `retention_preview(*,receipt)` -> RetentionPreview;
 `audit_restored_material(*,restore_command_id)` -> MaterialAudit.
+`open_restored_catalog(actor, project_id, *, restore_command_id)` ->
+`ContextManager[RestoreReceipt]` is the sole public retained-read scope entry.
 Returned receipts passed back to methods are consistency references, never authority:
 re-resolve protected command record and actor/SID before trusting any field.
 
@@ -262,3 +264,92 @@ not a closure date. No missing default adapter/qualifier can be deferred past P.
 Stop for inaccessible owner proof, lost control root, history rewriting, unsafe
 native path capability or a scope exceeding these three increments.
 MIG17/network/schedules/automatic deletion/installation restore remain unimplemented.
+
+## 6. Retained-read authority amendment (2026-12-10, within P)
+
+Read-only storage is a restriction, **not authorization**. `mode=ro`, `query_only`,
+database name/path, a constructor, a prior restore return or arbitrary JSON cannot
+select historical report/F behavior. This corrects a concrete authority gap, not
+a new feature or permission to relax current G/H reads.
+
+### Exact scope lifecycle
+
+`service.open_restored_catalog(actor, project_id, *, restore_command_id)` SHALL:
+
+1. Re-resolve current protected CONTROL/SID, actor/project, original command hash,
+   `purpose=restore`, target approval and durable `verified_inactive` outcome.
+   Reject partial/unknown/foreign/missing authority; never query the source DB,
+   original archive or provider/credential configuration to reconstruct it.
+2. Hold original control/target capabilities and pin the approved restored root,
+   native catalog identity and archive identity. Validate retained material and
+   physical rebind proof before enabling historical reads. Open an actual read-only
+   SQLite connection and install it as the current default only for this context.
+   An inner read-only connection to the same catalog (for example Q5's existing
+   `catalog_connection`) is admissible only after its actual main database's native
+   identity matches the held file. Matching URI text alone is insufficient.
+3. Install a **private dynamic scope**, bound to actor, project, command, native
+   catalog/archive identities and the retained capabilities. Every historical
+   branch checks the live scope, actual current catalog and archive, and budget;
+   direct `read_retained` calls cannot bypass this check. No public registration
+   function, caller boolean, serialized capability or permanent path whitelist.
+4. Yield the independently verified `RestoreReceipt`, not a new grant DTO.
+   A fresh observation budget is at most the recorded restore limits
+   (512MiB/10000 files/300s hard ceilings). Bound cumulative reads and checks;
+   never change persisted command/receipt bytes or renew a mutation deadline.
+5. Close the owned read connection/handles and reset the dynamic scope on normal
+   exit and exceptions; restore the previous connection reference without opening
+   its database. Escaped readers and copied dynamic contexts lose authority when
+   the retained lease closes. They cannot regain it by reopening the same RO path.
+6. Same-bound nested scopes borrow validated retained capabilities, recheck
+   identity, and use the remaining outer budget; no deadline reset or duplicate
+   owner acquisition. Inner exit/exception restores the outer scope. Different
+   actor/project/catalog/archive bindings refuse without disturbing the outer.
+
+No model, provider, mutation, activation or renewed grant authority is conveyed.
+Normal writable-catalog/current-authority behavior remains unchanged. Without a
+matching scope, RO report historical entry refuses with
+`ReportSourceError('REPORT_SOURCE_CHANGED')`; F historical entry refuses with
+`ProjectError('IMPORT_SOURCE_UNAUTHORIZED')`, before any attempted write.
+Read-context owner mismatch uses `ProtectionError('PROTECTION_NOT_AUTHORIZED')`.
+These must not be accidental SQLite read-only errors masquerading as permission.
+Existing live F reads already admitted through their current owner/profile boundary
+remain valid; this amendment controls the restoration/offline historical branch,
+not an unrelated rewrite of the accepted F producer workflow.
+
+### Producer/consumer propagation and initial restore
+
+| Authority owner | Consumer requiring this exact validation |
+| --- | --- |
+| Protection service + CONTROL/NativeTree | Public scope entry and audit observation |
+| Private live read scope | `ReportArchiveReads.read_report_material`, direct `ReportSourceReader.read_retained` and ordinary-only retained acceptance branch |
+| Same private scope | F `retained.load`, `retained.listing`, `protection_read` and repository's read-only no-write ownership path |
+| Existing current grants/use | Supplemental dependency/attachment/raw reads and model-use checks: unchanged, never bypassed by this scope |
+
+Initial restore readback precedes durable `verified_inactive`, so it cannot call
+the public completed-restore entry recursively or publish success first. Within
+the already held original restore command/control/target capabilities, after full
+copy/catalog/material verification, the restore owner enters the **same private
+validator and scope installer** using those retained capabilities and its original
+remaining mutation budget. This provisional scope is not constructible from a
+request dict/boolean and cannot escape the owner call. Readback failure revokes
+it and prevents success. Subsequent audit/readback uses the verified outcome path.
+`protection_readback.restored_catalog` by itself supplies no custody authority.
+Do not register authority in service construction or leave it active after restore.
+
+### Amendment oracles and artifact roles
+
+P1/Q2 use a real protected service scope with source DB/archive unavailable.
+Q4 retains the separately approved pending-after-meetings ordering; its readers
+enter this scope. Q5 wraps its existing RO catalog block in the real protection
+scope. All existing business assertions remain unchanged. Q3 raw catalog equality
+and **writable scratch current-permission denial** remain outside historical scope.
+
+Mandatory inactive `QR1/QR2/QR3` qualifiers cover: arbitrary RO denial vs a real
+restored-capsule positive, wrong actor/project/native catalog/archive, nested
+exception restoration, exit revocation of borrowed readers, and F get/list/item/
+file denial without scope. New tests xfail only at the missing method probe before
+genuine producer setup. They are not new active47 rows or business PASS evidence.
+The amendment receipt records input hashes, AST whitelist and qualifier mapping;
+it is evidence, not another task ledger. Original source-closure and Q4 receipts
+remain immutable. Actual scope lifetime/budget/native qualification is required
+before PII closure; no source producer or Q4 rerun is implied by preparation.

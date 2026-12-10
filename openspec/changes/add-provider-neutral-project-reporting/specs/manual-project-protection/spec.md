@@ -17,6 +17,20 @@ file/hash equality, and SHALL NOT activate runtime or provider authority.
 - **AND** the default trusted-local CLI completes backup, verify, restore and status
   using independently retained protected owner approvals, never source ORM fallback
 
+#### Scenario: Retained reads require a live approved custody scope
+- **GIVEN** a genuinely verified inactive restore and separately retained protected
+  CONTROL/SID/project/target/command authority
+- **WHEN** `open_restored_catalog(actor, project_id, restore_command_id=...)` is
+  entered under a fresh bounded read-only observation budget
+- **THEN** ordinary report and F historical-only reads may use the matching native
+  catalog/archive identities only during that context, without source fallback
+- **AND** arbitrary RO/query-only databases, wrong actor/project/catalog/archive,
+  and borrowed readers after exit or exception cannot obtain historical permission
+- **AND** nested scopes restore the prior live scope without renewing its budget,
+  and G/H current grant/model-use refusals remain unchanged
+- **AND** initial restore readback uses the same private validated scope under its
+  retained original mutation capabilities before publishing verified success
+
 ### Requirement: P2 Explicit owner target and snapshot authority
 The system SHALL bind preview/approval to actor, project, purpose and canonical
 destination identity, and SHALL hold owned writer quiescence, archive locks and a

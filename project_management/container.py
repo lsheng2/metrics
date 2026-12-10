@@ -15,6 +15,16 @@ def build_project_api() -> ApiForProjectManagement:
     return ApiForProjectManagement(DashboardScopeCatalog())
 
 
+def build_protection_service(*, project_api, archive, identity, quiescence, control_root, owner_subject):
+    from functools import partial
+    from project_management.services.protection import ProtectionService
+    from project_management.services.protection_readback import readback
+    from project_management.services.protection_custody import audit_capture
+    return ProtectionService(project_api=project_api, archive=archive, identity=identity,
+                             quiescence=quiescence, control_root=control_root,
+                             owner_subject=owner_subject, readback=partial(readback, custody=audit_capture))
+
+
 def _validate_project_list_context(context, *, actor, project_id, profile):
     if context is None:
         return

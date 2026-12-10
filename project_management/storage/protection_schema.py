@@ -35,4 +35,15 @@ def validate_schema(connection):
             or any(row[0] not in ('table', 'index') for row in rows)
             or schema_hash(rows) != SCHEMA_SHA256):
         raise ProtectionError('PROTECTION_SCHEMA_CHANGED')
+    from django.apps import apps
+    models = {model.__name__: model for model in
+              apps.get_app_config('project_management').get_models(include_auto_created=True)
+              if not model._meta.proxy}
+    if set(models) != set(MODELS):
+        raise ProtectionError('PROTECTION_SCHEMA_CHANGED')
+    for name, table in zip(MODELS, TABLES):
+        model = models[name]
+        actual = {row[1] for row in connection.execute(f'PRAGMA table_info("{table}")')}
+        if model._meta.db_table != table or {field.column for field in model._meta.local_fields} != actual:
+            raise ProtectionError('PROTECTION_SCHEMA_CHANGED')
     return rows

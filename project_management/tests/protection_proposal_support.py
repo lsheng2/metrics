@@ -1,13 +1,10 @@
 """Synthetic real PM/ORM/archive producers; no backup implementation or donor import."""
 from contextlib import contextmanager
-from copy import deepcopy
 from dataclasses import asdict, replace
 from datetime import UTC, datetime, timedelta
 from hashlib import sha256
 from types import SimpleNamespace
 from uuid import uuid4
-
-from django.db import connections
 
 from project_management.app.api import ApiForProjectManagement, ProjectError, ScopeSelection
 from project_management.app.api.capture_archive import CaptureArchiveService, ArchiveStorageConfig
@@ -56,7 +53,7 @@ def command():
     return str(uuid4())
 
 
-def build_project(tmp_path):
+def build_project(tmp_path, *, include_pending=True):
     case = ReportSourceScenario()
     case.setUp()
     api = ApiForProjectManagement(SyntheticCatalog(case.stage.descriptor))
@@ -99,18 +96,24 @@ def build_project(tmp_path):
         case.actor, case.project.id, command_id=command(), name='Protected template',
         document=schema1_document(), fill_policy={'schema_version': 1, 'instructions': {}},
     )
-    # A real unfinished capture must survive as evidence, never become resumed work.
-    pending = replace(case.intent(), deadline_at=datetime.now(UTC) + timedelta(minutes=4))
-    archive.prepare(case.actor, pending)
-    archive.append_page(case.actor, pending, case.page(payload=b'{"unfinished":"retain me"}'))
     fixture = SimpleNamespace(
         case=case, api=api, archive=archive, reports=service, captured=captured,
         publications=publications, draft=draft, template=template, root=root,
         quiescence=OwnedStoppedFixture(), project_id=case.project.id, actor=case.actor,
     )
+    if include_pending:
+        append_pending(fixture)
     fixture.expected = observe(fixture)
     fixture.original_bytes = payload_bytes(root)
     return fixture
+
+
+def append_pending(fixture):
+    case, archive = fixture.case, fixture.archive
+    # A real unfinished capture must survive as evidence, never become resumed work.
+    pending = replace(case.intent(), deadline_at=datetime.now(UTC) + timedelta(minutes=4))
+    archive.prepare(case.actor, pending)
+    archive.append_page(case.actor, pending, case.page(payload=b'{"unfinished":"retain me"}'))
 
 
 def observe(fixture):
@@ -151,33 +154,25 @@ def payload_bytes(root):
 
 
 @contextmanager
-def restored_readers(fixture, restored):
-    """Real readers on a distinct read-only SQLite connection, never the source DB."""
-    from django.db.backends.sqlite3.base import DatabaseWrapper
+def restored_readers(fixture, restored, *, protection_service):
+    """Real readers borrow the verified owner's live scope, never mere RO flags."""
     from bug_metrics.app.api.provider_profile_registry import ProjectProviderProfileRegistry
     from project_management.app.api.factories import build_capture_archive_service
     from project_management.out.dashboard_scope_catalog import DashboardScopeCatalog
 
-    previous = connections['default']
-    settings = deepcopy(previous.settings_dict)
-    settings['NAME'] = restored.catalog_path.as_uri() + '?mode=ro'
-    settings['OPTIONS'] = {'uri': True}
-    isolated = DatabaseWrapper(settings, alias='default')
-    connections['default'] = isolated
-    try:
+    with protection_service.open_restored_catalog(
+        fixture.actor, fixture.project_id, restore_command_id=restored.command_id,
+    ) as verified:
         api = ApiForProjectManagement(DashboardScopeCatalog(
             registry_loader=lambda: ProjectProviderProfileRegistry.from_records([]),
         ))
         archive = build_capture_archive_service(
-            project_api=api, config=replace(fixture.archive.config, root=restored.archive_root),
+            project_api=api, config=replace(fixture.archive.config, root=verified.archive_root),
         )
         service = reports.ReportDraftService(
             archive, reports.ReportSourceReader(archive, fixture.case.contract), reports.ReportRenderer(),
         )
         yield SimpleNamespace(**{**vars(fixture), 'api': api, 'archive': archive, 'reports': service})
-    finally:
-        isolated.close()
-        connections['default'] = previous
 
 
 def planned_service(fixture):
