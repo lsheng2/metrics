@@ -1,0 +1,53 @@
+{
+  "status": "REPLACEMENT_DEPENDENCY_LANES_ADMITTED_NOT_APP_QUALIFICATION",
+  "incident": "aib-new-app-environment-incident.json",
+  "strategy": "Retain the affected shared tree untouched and unadmitted; use a separately authenticated independent interpreter and fresh per-purpose venvs.",
+  "old_tree_restored_deleted_or_executed": false,
+  "base": "D:\\AIGC\\m13-replacement-1210\\candidate-01\\python",
+  "archive_sha256": "54bcc5741f0b8db3ebd40acc8e16dfb59eebb2fedbafe65d78be57f992f0f4b3",
+  "base_files": 3657,
+  "fresh_signatures": "python.exe and python313.dll Valid / Python Software Foundation",
+  "review": {
+    "owner": "5ad91c68-48e3-4cb6-8927-836d1e697730",
+    "plan_receipt": "D:\\AIGC\\aib-consumers-qualification\\independent-isolation-review-20261210-2252-4b8d1c9f\\review-receipt.md",
+    "plan_sha256": "adc596365b4ea2d88f5415a6ecddabdeec5b129499ef154c8e321048199f388a",
+    "findings_receipt": "D:\\AIGC\\aib-consumers-qualification\\independent-isolation-admission-review-20261210-2331-9c7e42ab\\review-supplement.md",
+    "findings_sha256": "88017b5cd03ab55632cc549065d6c48c293800002f7fd59dfbfc41b6e72eb0ad",
+    "closure_receipt": "D:\\AIGC\\aib-consumers-qualification\\independent-isolation-findings-20261210-2355-62eaf719\\finding-closure-supplement.md",
+    "closure_sha256": "3bc27166064bb65983c57162d27fee2c58a138c8262704e2e7b1a0ed8c51835f",
+    "verdict": "F1/F2 closed; concrete three-lane R1 satisfied; hash-bound bulk wheels admitted. Not a full repeat review."
+  },
+  "guards": {
+    "location": "Session b61db720 files: guarded_python_launch.py, install_destination.py, startup_admission.py, install_write_fence.py, safe_pip_entry.py",
+    "identity": "Genuine normal -I -B venv/base prefixes, version, executable, user-site and exact search path; never forced prefixes or -S mutation.",
+    "startup": "Complete derived import roots/config, customizer/package/bytecode rejection, earlier-path shadow rejection, exact setuptools84.2.1 hook/dependencies.",
+    "inputs": "Explicit hash-bound local wheels/METADATA names/extras only; actual binary policy; source/editable/nested requirements/URLs and destination overrides refused.",
+    "writes": "All actual pip scheme categories plus ordinary Python write/network/link/subprocess fence; not an OS sandbox for malicious native code.",
+    "evidence": "D:\\AIGC\\m13-replacement-1210",
+    "failing_first": "guard-red-01, startup-red-01, write-fence-red-01, review-findings-red-01 retained",
+    "final_tests": "review-findings-green-01:32PASS; wheel-metadata-green-01:33PASS after one additional real-wheel positive",
+    "actual_probes": "probes-01: normal and four prefix/ambient refusals; no installs",
+    "actual_install_witness": "install-witness-02: all five destinations/12 RECORD paths, both parsed overrides refused, normal complete-empty",
+    "witness_envs": "candidate-01/venv and witness-02 remain witness-only, never build or App environments"
+  },
+  "dependency_install": {
+    "root": "D:\\AIGC\\m13-replacement-1210\\dependency-install-02",
+    "result_sha256": "7d02da95a7b6438dfa1e58d551cadc74a4d094b0718ab6b01b18106b919d4ed4",
+    "job_sha256": "c8ddd6d285661dc1919f43139ade38b49cf425cf2f5f751c031becfc4881bd61",
+    "lanes": ["candidate-01/build-env", "candidate-01/sample-env", "candidate-01/rca-env"],
+    "per_lane_distributions": 52,
+    "per_lane_record_files_checked": 5488,
+    "per_lane_runtime_files_matching_sdk": 178,
+    "pip_check": "PASS in all three; normal offline resolution, no --no-deps",
+    "selected_wheels": 51,
+    "old_recorded_files_unchanged": 5434,
+    "new_base_closed_files_unchanged": 3657,
+    "selected_wheels_unchanged": 51,
+    "job_seconds": 138.85080230000312,
+    "root_exit": 0,
+    "normal_complete_empty": true,
+    "emergency_cleanup": null
+  },
+  "additional_failure_preserved": "dependency-install-01 rejected nested vendored METADATA before installation. Select exactly the top-level wheel dist-info/METADATA; real setuptools dry-run RED1->GREEN33, prior32 negatives retained.",
+  "remaining": "New Sample/RCA source, actual wheel, installed-origin and bounded browser qualification. Old-environment restoration and whole-topic/human acceptance are not claimed."
+}

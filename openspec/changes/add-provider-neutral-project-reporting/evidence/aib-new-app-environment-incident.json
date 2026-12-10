@@ -1,5 +1,6 @@
 {
-  "status": "BLOCKED_PENDING_INDEPENDENT_ENVIRONMENT_REVIEW",
+  "status": "HISTORICAL_INCIDENT_OLD_TREE_STILL_UNADMITTED",
+  "replacement_receipt": "aib-independent-environment-replacement.json",
   "responsibility": "The coordinating agent's delegated new-App qualification wrote outside its approved environment.",
   "scope": "New Sample/RCA artifact qualification; prior integrated legacy safety work is not rolled back.",
   "incident_packet": "D:\\AIGC\\aib-consumers-qualification\\new-apps-1210-2230\\incident-01\\review-packet.json",
@@ -35,7 +36,7 @@
     "installed_or_browser_qualification": "NOT_RUN",
     "new_rca_work": "NOT_STARTED"
   },
-  "containment": {
+  "initial_containment": {
     "this_tasks_further_use_and_installs_stopped": true,
     "base_logically_unadmitted_for_this_task": true,
     "system_wide_quarantine_or_ACL_changes": false,

@@ -7,9 +7,9 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: Legacy safety integrated at AIBee746d3; new-App qualification stopped after51 distributions were misinstalled into shared M13 base.
-Next: independent environment-owner review of recovery/replacement and pre-write destination guards; no further installs/qualification.
-Blockers: M13 base unadmitted for this task; `evidence/aib-new-app-environment-incident.json`; external/human/topic gates remain open.
+Now: Independent replacement base/three52-distribution lanes admitted; old M13 remains untouched/unadmitted; legacy safety integrated.
+Next: resume new Sample then RCA source/wheel/installed/browser qualification through the reviewed common launcher and guards.
+Blockers: App gates remain; replacement evidence `evidence/aib-independent-environment-replacement.json`; external/human/topic gates open.
 Active47 adds only approved PROTECTION-P1..P7 to original40; prior assertions unchanged. SUMMARY final binding remains open.
 D/E completed receipts and all parent requirements retained; baseline62/allow edges unchanged.
 Assumptions: admitted dev12/de8c007, synthetic nonhost, original Job300s/cleanup5s; no real providers/models/data migration.
@@ -22,7 +22,7 @@ Authority: continuing approval2026-12-08T22:59:37.698+08:00 remains limited to t
 
 - AIB consumer preparation distinguishes new AppPackages from default desktop legacy engines.
   SoC verdict truth and RCA review/finalize/export/phase safety repairs are qualified; new App artifacts remain unqualified.
-  New-App incident stops use of the affected M13 base; no cleanup/rollback attempted and no Dashboard dev12 promotion.
+  Old M13 stays unadmitted; independent replacement admitted after targeted finding closure; no rollback or Dashboard dev12 promotion.
   Select existing immutable dev13+qualification.cc42b7a only for the new App qualification lane;
   Source pins/dev1 demos are not installed or legacy-desktop proof; new App qualification remains pending.
   SoC4 actual RED -> GREEN plus2 direct checks; RCA30 actual RED -> GREEN, not skipped collection.

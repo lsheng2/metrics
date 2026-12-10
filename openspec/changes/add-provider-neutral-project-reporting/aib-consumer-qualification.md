@@ -1,9 +1,10 @@
 # Bounded AIB intended-consumer qualification contract
 
-Status: **LEGACY SAFETY REPAIRS QUALIFIED / new App artifacts BLOCKED**, 2026-12-10.
+Status: **LEGACY SAFETY REPAIRS QUALIFIED / new App qualification resumed in independent lanes**.
 New-App installation misdirected51 distributions into the previously read-only M13
 base interpreter. [Incident evidence](evidence/aib-new-app-environment-incident.json)
-stops further use pending independent recovery/replacement and destination-guard review.
+stopped use of that tree. [Replacement evidence](evidence/aib-independent-environment-replacement.json)
+now admits independent build/Sample/RCA lanes after targeted review; the old tree remains unadmitted.
 This is not full App or topic acceptance. [SoC evidence](evidence/aib-soc-truth-repair.json)
 binds owner/consumer checks; [RCA and mounted evidence](evidence/aib-legacy-rca-repair.json)
 binds59 unmarked cases, independent review and actual SoC/RCA browser journeys.
@@ -85,6 +86,11 @@ Dashboard/Grafana or AIB suite sweeps.
 
 ## Exact candidate and environment contract
 
+- Current new-App interpreters are the separate `build-env`, `sample-env`, `rca-env`
+  under `D:\AIGC\m13-replacement-1210\candidate-01`, using the authenticated independent
+  `python` base. Each has52 admitted distributions; source/wheel/App qualification
+  remains separate. The common pre-start scanner and normal `-I -B` target/wheel
+  guards are mandatory; never reuse either witness venv or the contaminated base.
 - Runtime: `0.1.1.dev13+qualification.cc42b7a`,
   `D:\AIGC\m13-1202\private-cc42b7a-v1\wheels\ai_base_runtime-0.1.1.dev13+qualification.cc42b7a-py3-none-any.whl`,
   SHA256 `ea372942b14475c8fe874cc2520c7719b027724136df646856a4ec0eb63f0fbf`.
