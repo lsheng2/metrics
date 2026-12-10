@@ -7,9 +7,9 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: Independent replacement base/three52-distribution lanes admitted; old M13 remains untouched/unadmitted; legacy safety integrated.
-Next: resume new Sample then RCA source/wheel/installed/browser qualification through the reviewed common launcher and guards.
-Blockers: App gates remain; replacement evidence `evidence/aib-independent-environment-replacement.json`; external/human/topic gates open.
+Now: New Sample21/RCA27 pass in source and installed lanes; immutable wheels built, RCA resources2PASS; browser pending.
+Next: qualify five named mounted journeys plus both installed Apps' shared Runtime UI cancellation using owned Job/fresh browser contexts.
+Blockers: Browser/integration gates remain; `evidence/aib-new-app-candidate.json`; old M13 unadmitted and external/human/topic gates open.
 Active47 adds only approved PROTECTION-P1..P7 to original40; prior assertions unchanged. SUMMARY final binding remains open.
 D/E completed receipts and all parent requirements retained; baseline62/allow edges unchanged.
 Assumptions: admitted dev12/de8c007, synthetic nonhost, original Job300s/cleanup5s; no real providers/models/data migration.

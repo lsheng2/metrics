@@ -1,0 +1,51 @@
+{
+  "status": "SOURCE_WHEEL_INSTALLED_QUALIFIED_BROWSER_PENDING",
+  "scope": "New Sample and RCA AppPackages, not legacy desktop migration or whole-topic acceptance.",
+  "packet": "D:\\AIGC\\m13-replacement-1210\\apps-qualification-1211\\review-packet-01\\review-packet.json",
+  "packet_sha256": "64b6b1944290389e4849e22dca81a2713bd21b426307cd9b7dbec0432e6198e1",
+  "parent_verified": {
+    "candidate_source_paths": 7,
+    "normal_qualifying_jobs": 9,
+    "source_and_installed_junit_checked": true,
+    "wheel_members_and_installed_product_origins_checked": true,
+    "product_business_implementation_changed": false
+  },
+  "runtime": {
+    "version": "0.1.1.dev13+qualification.cc42b7a",
+    "wheel_sha256": "ea372942b14475c8fe874cc2520c7719b027724136df646856a4ec0eb63f0fbf",
+    "installed_files_checked": 178,
+    "dashboard_dev12_unchanged": true,
+    "original_affected_interpreter_unused": true
+  },
+  "sample": {
+    "version": "0.1.1.dev2+qualification.aibconsumers1",
+    "wheel": "D:\\AIGC\\m13-replacement-1210\\apps-qualification-1211\\build-sample_agent-01\\program\\wheels\\ai_base_sample_agent-0.1.1.dev2+qualification.aibconsumers1-py3-none-any.whl",
+    "sha256": "ab7f7f81714a4280309c8282bf857ee34f2fb32d8b8bdefe4ce849f8693bc2b9",
+    "installed_env": "D:\\AIGC\\m13-replacement-1210\\candidate-01\\sample-env",
+    "source_pass": 21,
+    "installed_pass": 21,
+    "lost_response": "Actual admitted public route loses response; identical intent/key replays one run/result/draft and one provider request."
+  },
+  "rca": {
+    "version": "0.1.1.dev2+qualification.aibconsumers1",
+    "wheel": "D:\\AIGC\\m13-replacement-1210\\apps-qualification-1211\\build-report_creator-01\\program\\wheels\\ai_base_report_creator-0.1.1.dev2+qualification.aibconsumers1-py3-none-any.whl",
+    "sha256": "edd6e4a5ac4bc74f24d9606beaaf3f7c30aac799c7a402bfb12368ceab98ea09",
+    "installed_env": "D:\\AIGC\\m13-replacement-1210\\candidate-01\\rca-env",
+    "source_pass": 27,
+    "installed_pass": 27,
+    "resource_pass": 2,
+    "resource_boundary": "Original assertions use byte-identical real candidate wheel; ZIP import is not installed-origin proof."
+  },
+  "preserved_failures": [
+    "Original environment isolation incident and preincident evidence remain separate.",
+    "Owned pytest NUL log write rejected before collection; fixed explicit owned log destination and absent-JUnit handling.",
+    "Resource child argv guard compared a Windows command-line string as a list; fixed exact list2cmdline representation, not assertion weakening."
+  ],
+  "remaining_browser": [
+    "Sample desktop approval/reload and375px denial",
+    "RCA desktop approval, pending-approval reload and durable download",
+    "Actual shared Runtime UI cancellation through each installed App"
+  ],
+  "browser_execution": "9586e2c4 owns external frozen harness adaptation and selected cases only. No global CIM/listener discovery or user browser profile; retained creator-owned Job authority and fresh contexts required.",
+  "not_claimed": ["Browser PASS", "Legacy profile replacement", "Live models/providers", "Full neutral-backend/SoC implementation", "Human acceptance", "Whole-topic closure"]
+}
