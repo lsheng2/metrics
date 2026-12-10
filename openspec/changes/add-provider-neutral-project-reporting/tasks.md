@@ -1152,8 +1152,8 @@ already describe the approved ordinary serve behavior.
 
 ## Parked Parent Reporting Work
 
-These remain open and are not merge prerequisites by default. The current read-only
-[applicability map](evidence/parent-applicability-2026-12-07.json) covers every row:
+These remain open and are not merge prerequisites by default. The historical2026-12-07
+[applicability map](evidence/parent-applicability-2026-12-07.json) predates C/D/E/F/G/H/P and legacy safety receipts above:
 implemented children, partial scope, optional deferral and external acceptance are
 distinct. The user authorized convergence, not silent removal of parent requirements.
 Further implementation starts only from a demonstrated missing contract, not an old
