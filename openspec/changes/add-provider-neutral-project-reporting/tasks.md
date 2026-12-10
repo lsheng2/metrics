@@ -7,9 +7,9 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: New Sample21/RCA27 pass in source and installed lanes; immutable wheels built, RCA resources2PASS; browser pending.
-Next: qualify five named mounted journeys plus both installed Apps' shared Runtime UI cancellation using owned Job/fresh browser contexts.
-Blockers: Browser/integration gates remain; `evidence/aib-new-app-candidate.json`; old M13 unadmitted and external/human/topic gates open.
+Now: AIBf76b522 integrated/origin verified: Sample21/RCA27 source+installed, RCA resources2 and browser7 scoped PASS (5reuse+2fresh).
+Next: freeze bounded shared SDK admission-error HTTP projection contract/RED tests before repair/new immutable candidate; no dev13 overwrite.
+Blockers: retained_bytes_exhausted masking as HTTP500 confirmed/open; old M13 unadmitted; SoC/external/human/topic gates remain.
 Active47 adds only approved PROTECTION-P1..P7 to original40; prior assertions unchanged. SUMMARY final binding remains open.
 D/E completed receipts and all parent requirements retained; baseline62/allow edges unchanged.
 Assumptions: admitted dev12/de8c007, synthetic nonhost, original Job300s/cleanup5s; no real providers/models/data migration.

@@ -1,5 +1,7 @@
 {
-  "status": "SOURCE_WHEEL_INSTALLED_QUALIFIED_BROWSER_PENDING",
+  "status": "SOURCE_WHEEL_INSTALLED_BROWSER_SCOPED_PASS_WITH_FOLLOWUP",
+  "aib_commit": "f76b52217105297c83d3a3e4dbac38faf97ca85e",
+  "aib_origin_main_verified": true,
   "scope": "New Sample and RCA AppPackages, not legacy desktop migration or whole-topic acceptance.",
   "packet": "D:\\AIGC\\m13-replacement-1210\\apps-qualification-1211\\review-packet-01\\review-packet.json",
   "packet_sha256": "64b6b1944290389e4849e22dca81a2713bd21b426307cd9b7dbec0432e6198e1",
@@ -41,11 +43,26 @@
     "Owned pytest NUL log write rejected before collection; fixed explicit owned log destination and absent-JUnit handling.",
     "Resource child argv guard compared a Windows command-line string as a list; fixed exact list2cmdline representation, not assertion weakening."
   ],
-  "remaining_browser": [
-    "Sample desktop approval/reload and375px denial",
-    "RCA desktop approval, pending-approval reload and durable download",
-    "Actual shared Runtime UI cancellation through each installed App"
-  ],
-  "browser_execution": "9586e2c4 owns external frozen harness adaptation and selected cases only. No global CIM/listener discovery or user browser profile; retained creator-owned Job authority and fresh contexts required.",
-  "not_claimed": ["Browser PASS", "Legacy profile replacement", "Live models/providers", "Full neutral-backend/SoC implementation", "Human acceptance", "Whole-topic closure"]
+  "browser": {
+    "packet": "D:\\AIGC\\m13-replacement-1210\\browser-qualification-1211-attempt-02\\evidence-packet-03\\evidence-packet.json",
+    "sha256": "5f591ef5b0bd6bfe1d89115385114f02d45e06dfb585f310db52e20cde8e0355",
+    "passed": 7,
+    "exact_dependency_reuse": 5,
+    "fresh_final_cancellation_cases": 2,
+    "parent_checked": "All7 raw JUnit and normal root0/complete-empty/no-emergency receipts",
+    "coverage": "Sample approval/reload,375px denial; RCA approval,pending reload,durable download; actual shared-UI cancellation in both installed Apps.",
+    "cancellation": "One held provider run with stricter initial concurrency1; same other budgets. Real UI Cancel, correlated canceled state, no target provider call, unchanged App-store bytes, release/reload/no-replay completed.",
+    "oracle_amendment": "Terminal Cancel is absent by actual App.tsx contract; exact toBeDisabled -> toHaveCount(0) correction. Other assertions unchanged.",
+    "fixture_correction": "Sample blocker uses a separate fresh context so its localStorage cannot overwrite target workspace selection.",
+    "ownership": "Retained creator-owned Job membership/exclusive loopback sockets; no global CIM/listener discovery or user browser profile."
+  },
+  "open_sdk_issue": {
+    "id": "retained_bytes_exhausted-http500-masking",
+    "status": "OPEN_CONFIRMED",
+    "evidence": "Packet03 retains original-profile transparent public facade observation: RuntimeOperationError(retained_bytes_exhausted) becomes HTTP500 internal_error.",
+    "cancellation_fixture_explanation": "Three131433-byte reservations plus even target output131072 exceed524288. The original request was not admitted, so those failures are not cancellation coverage.",
+    "not_fixed_by": "Concurrency1 fixture and corrected terminal-button assertion",
+    "next_boundary": "Shared SDK HTTP error projection needs a bounded contract/test repair and a new immutable runtime candidate; never overwrite dev13 or these App wheels."
+  },
+  "not_claimed": ["Legacy profile replacement", "Live models/providers", "Full neutral-backend/SoC implementation", "Human acceptance", "Whole-topic closure"]
 }
