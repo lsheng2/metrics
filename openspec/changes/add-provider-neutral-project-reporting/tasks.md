@@ -8,7 +8,7 @@ Prior records: [original history](execution-history.md) and the
 ## Now / Next / Blockers
 
 Now: AIBf76b522 integrated/origin verified: Sample21/RCA27 source+installed, RCA resources2 and browser7 scoped PASS (5reuse+2fresh).
-Next: freeze bounded shared SDK admission-error HTTP projection contract/RED tests before repair/new immutable candidate; no dev13 overwrite.
+Next: HTTP-ADM source repair under approved AIBf7b0569, then one new immutable SDK/App candidate increment; no dev13/dev2 overwrite.
 Blockers: retained_bytes_exhausted masking as HTTP500 confirmed/open; old M13 unadmitted; SoC/external/human/topic gates remain.
 Active47 adds only approved PROTECTION-P1..P7 to original40; prior assertions unchanged. SUMMARY final binding remains open.
 D/E completed receipts and all parent requirements retained; baseline62/allow edges unchanged.
@@ -20,21 +20,21 @@ Authority: continuing approval2026-12-08T22:59:37.698+08:00 remains limited to t
 
 ## Current Owner Decisions
 
-- AIB consumer preparation distinguishes new AppPackages from default desktop legacy engines.
-  SoC verdict truth and RCA review/finalize/export/phase safety repairs are qualified; new App artifacts remain unqualified.
+- New AppPackages remain distinct from legacy engines; scoped dev2/dev13 App qualification and legacy safety repairs are integrated.
   Old M13 stays unadmitted; independent replacement admitted after targeted finding closure; no rollback or Dashboard dev12 promotion.
-  Select existing immutable dev13+qualification.cc42b7a only for the new App qualification lane;
-  Source pins/dev1 demos are not installed or legacy-desktop proof; new App qualification remains pending.
+  Immutable dev13/dev2 evidence remains valid in its recorded scope, not a promise that new HTTP projections already exist.
   SoC4 actual RED -> GREEN plus2 direct checks; RCA30 actual RED -> GREEN, not skipped collection.
   Initial11-artifact freeze: `D:\AIGC\aib-consumers-plan-1210\final-proposal-hashes.json`, SHA5dc679b57514d29ec9387562183778501ce3ace5ee6a4abdaffe8b8481974b19.
   SoC repair receipt: `evidence/aib-soc-truth-repair.json`,6PASS/root0/normal/complete-empty/no emergency.
   Frozen oracle AST differs only by removed xfails; extraction unchanged, all5 families explicitly unverifiable.
   Joined followup4 and actual SoC unavailable-summary browser PASS; independent checker/new SoC App remain open.
   RCA readiness: `evidence/aib-legacy-rca-readiness.json`;120 wheels, producer1PASS, original setup/connectivity failures retained.
-  Cross-repo checkpoint: AIB proposal e431baa freezes seven test/contract files, product unchanged.
   Checkpoint 1: RCA approved under continuing owner authority2026-12-09T23:33:33+08:00 at AIB361d7b2; original44 unchanged.
 - [x] RCA.I1 - REVIEW-TRUTH13 qualified; exact full-input/current revision and durable latest attempt, no fabricated authority.
 - [x] RCA.I2 - FINALIZE-BINDING17/direct/DTO/UI qualified; receipt `evidence/aib-legacy-rca-repair.json`,59PASS + independent7 + mounted journey.
+- Checkpoint 1: HTTP-ADM approved at AIBf7b0569 under continuing authority; eight HTTP cells and four exact EXP-37 expectations superseded.
+- [ ] HTTP-ADM.I1 - Source projection, canonical docs and focused facade/HTTP/WSGI/registry checks; `evidence/aib-http-admission-amendment.json`.
+- [ ] HTTP-ADM.I2 - New immutable SDKdev14/Appdev3 candidates and affected installed consumers; no broad original51 rerun or Dashboard promotion.
 - Checkpoint 1: P approved under continuing owner authority2026-12-09T23:33:33+08:00
   atfc1ae39: exact P1-P7/22 nodes plus mandatoryQ8, <=3 increments, project-only offline scope.
 - [x] P.I1 - Protected control/default stopped-source owner, ordered fences and ordinary loose-Git project capsule; full restoration pending.

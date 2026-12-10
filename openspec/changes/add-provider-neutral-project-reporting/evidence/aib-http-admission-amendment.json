@@ -1,0 +1,34 @@
+{
+  "status": "APPROVED_SOURCE_IMPLEMENTATION_PENDING",
+  "aib_freeze": "f7b05698fa710036c2608ea5db1b4b9078c235fa",
+  "authority": "Continuing delegated user technical authority; not human product acceptance.",
+  "original_manifest": "D:\\AIGC\\m13-replacement-1210\\chat-http-amendment-1211\\artifact-manifest.json",
+  "original_manifest_sha256": "d9c808c35f3a15f5712b95bb63f0c7e524a88326020995e69d4adbf6c8a8f26a",
+  "approval_manifest": "D:\\AIGC\\m13-replacement-1210\\chat-http-amendment-1211\\approval-artifact-manifest-01.json",
+  "approval_manifest_sha256": "8f9194a657ceaaaa375d89aa6e466af7484515685116abb320e750c25ad6a99d",
+  "contract": "Eight supported chat faults retain exact canonical safe HTTP envelope; six admission/resource codes503, limit_exceeded422, idempotency_conflict409. No Retry-After.",
+  "unchanged": "Exceptions, result locations, retry/UNKNOWN semantics, refusal/persistence/exposure behavior and original46 feature objects.",
+  "exp37_supersession": {
+    "codes": ["admission_queue_full", "admission_paused", "admission_undetermined", "retained_bytes_exhausted"],
+    "change": "Only four expected HTTP strings no->503; capability_queue_full remains no and all other assertions unchanged.",
+    "before_sha256": "fdc50898e724035de9cb98fc13e1982f82451e908f4d2d9229665d75d7d151dd",
+    "after_sha256": "54c42d44c4779b87fa98ef478f79472cfca79105608bd4c5ac06a499c00f8642",
+    "integration": "Approved exact edit is kept for the coherent source-repair commit, not independently presented as a green test change."
+  },
+  "red": {
+    "cases": 23,
+    "http_assertion_failures": 16,
+    "controls_passed": 7,
+    "errors_skips": 0,
+    "actual_producers": 8,
+    "pure_projection_cases": 8,
+    "job_normal_complete_empty": true,
+    "observer_is_not_product_pass": true
+  },
+  "next": ["Source projection and focused facade/HTTP/WSGI/registry checks", "New immutable SDK candidate and affected installed consumers"],
+  "reserved_versions_subject_to_allocation_uniqueness": {
+    "sdk": "0.1.1.dev14+qualification.chathttp1",
+    "apps": "0.1.1.dev3+qualification.chathttp1"
+  },
+  "not_claimed": "Implemented repair, WSGI admission envelope, new wheel/install/browser qualification, Dashboard promotion or whole-topic closure."
+}
