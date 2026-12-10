@@ -1,0 +1,73 @@
+{
+  "kind": "inactive-executable-oracle-index",
+  "active": false,
+  "change": "add-provider-neutral-project-reporting",
+  "implementation_reference": "AIB:openspec/changes/extract-embeddable-agent-runtime",
+  "status": "EXECUTABLE_PROPOSAL_RCA_PRODUCER_ENVIRONMENT_BLOCKED",
+  "rule": "Executable files now live under AIB services/app-service/tests. Parent freezes paired bytes before product execution; RCA additionally needs the real default producer witness in a correct isolated environment. These inactive identifiers do not count toward compute_done.",
+  "executable_files": [
+    "AIB:services/app-service/tests/test_soc_verification_truth_proposed.py",
+    "AIB:services/app-service/tests/test_rca_review_truth_proposed.py",
+    "AIB:services/app-service/tests/test_rca_finalization_truth_proposed.py"
+  ],
+  "rca_exact_contract": "AIB:openspec/changes/extract-embeddable-agent-runtime/legacy-review-authority.proposed.md",
+  "rca_inactive_append": "AIB:openspec/changes/extract-embeddable-agent-runtime/legacy-review-feature-append.proposed.json",
+  "scenarios": [
+    {
+      "id": "AIB-SOC-TRUTH",
+      "lane": "R0 scoped regression; no new protocol",
+      "owner": "services/app-service/app/services/soc/pipeline/verification_agent.py:VerificationAgent.run",
+      "proposed_test": "services/app-service/tests/test_soc_verification_truth_proposed.py::test_no_independent_evidence_cannot_verify_or_dispute",
+      "given": "Real RawExtractionResult ports at confidence 0.0, 0.69, 0.7, 0.89, 0.9, 1.0 and parameters at 0.0, 0.84, 0.85, 1.0; extraction SourceCitation populated; no independent evidence.",
+      "when": "Call actual VerificationAgent.run with empty collateral, then repeat with unrelated nonempty chunks that are not independently checked.",
+      "then": [
+        "Exactly one result for each supplied port/parameter path; every verdict is existing unverifiable.",
+        "No verified or disputed verdict, no extraction citation copied as verification evidence, and neutral confidence adjustment exactly 1.0.",
+        "overall_consistency_score is 0; summary explicitly says independent verification unavailable, not that a successful check occurred.",
+        "Original extraction values, confidence and citations are preserved; empty extraction does not report positive verification."
+      ],
+      "second_wrong_implementation": "Always-unverifiable label but retained evidence, 1.1 confidence boost or success summary must fail.",
+      "consumer_regression": "Use actual orchestrator and synthesis with synthetic extraction input; both auto-analyze and explicit analyze expose the same honest analysis GET/patch data. Verify visible SocSessionsPage summary with one bounded scripted journey.",
+      "limits": "This safety repair does not implement independent verification. Clocks/resets/interfaces are not currently verified; preserve the requirement, do not infer success from missing items."
+    },
+    {
+      "id": "AIB-RCA-REVIEW-TRUTH",
+      "lane": "R2 existing AIB change, inactive append only",
+      "owner": "services/app-service/app/services/review_agent_service.py:run_review and _record_review_session",
+      "proposed_test": "services/app-service/tests/test_rca_review_truth_proposed.py::test_model_failure_or_malformed_response_cannot_create_review_authority",
+      "given": "Actual report_creator composition and temporary real draft/workflow stores; external model SPI is controlled.",
+      "when": "Inject model exception, malformed/nonobject response, truncated review input or review persistence failure.",
+      "then": [
+        "No fabricated business findings or fabricated persisted review id is returned as a completed review.",
+        "No accepted review/finalized state is created; explicit safe unavailable/failure state remains observable.",
+        "A real structured approved review is a positive control, but only authorizes its exact persisted task/draft/revision, not all later content."
+      ],
+      "second_wrong_implementation": "Return needs_revision but persist status accepted, or fabricate rev_<task-prefix> when the write failed.",
+      "existing_test_risk": "test_run_review_returns_structured_response checks shape; _MOCK_REVIEW_JSON is needs_revision. It does not discriminate model unavailability, persistence failure or trustworthy review binding."
+    },
+    {
+      "id": "AIB-RCA-FINALIZE-BINDING",
+      "lane": "R2 existing AIB change, inactive append only",
+      "owner": "services/app-service/app/services/report_workflow_service.py and review_agent_service.py:finalize_report",
+      "proposed_test": "services/app-service/tests/test_rca_finalization_truth_proposed.py::test_finalize_without_current_review_is_refused",
+      "given": "Real temporary workflow/draft stores with current and superseded revisions, two tasks and actual route composition.",
+      "when": "Submit missing, unknown, other-task/draft, superseded, stale-revision, mock/failed or needs_revision review through finalize; attempt equivalent final state through export or phase PATCH.",
+      "then": [
+        "Refuse final acceptance without a current persisted qualifying review and explicit human finalization authority; keep authoritative state unchanged.",
+        "Ordinary export may remain available under its existing document contract but must not manufacture accepted review or finalized state.",
+        "Phase PATCH cannot bypass the finalization owner; its finalized label cannot contradict authoritative status.",
+        "Exact valid current-review finalization succeeds; repeat is idempotent; changing draft after review invalidates it."
+      ],
+      "second_wrong_implementation": "Fix /finalize while register_export still auto-approves pending review or update_task_phase writes finalized.",
+      "stale_test": "test_finalize_without_review_session_succeeds explicitly encodes the unsafe acceptance and needs acceptance-owner succession, not quiet deletion.",
+      "consumer_regression": "test_rca_v03_workflow.py joined journey, routes/drafts.py export and report_tasks.py phase routes, RCAWorkflowPage.tsx failed-review/refused-finalize presentation.",
+      "limits": "Do not invent an override. If a human exception is required, its explicit persisted authority needs a separately frozen contract before implementation."
+    }
+  ],
+  "qualification_only_not_new_behavior_oracles": [
+    "New Sample/RCA package identity, offline dependency resolution and installed origin/asset proof.",
+    "Existing Core EXP6-10/EXP33-37 and schema/provenance tests; existing RCA unknown-admission and evidence/current-review tests.",
+    "Sample lost-admission-response same-key route test is a missing coverage hypothesis, not a proven product defect; write a characterization at its existing test owner before deciding any fix.",
+    "No constant, manifest-restatement, profile-presence or model-confidence tests substitute for these real-boundary behaviors."
+  ]
+}

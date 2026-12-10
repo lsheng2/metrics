@@ -1,0 +1,112 @@
+{
+  "kind": "bounded-aib-consumer-preparation",
+  "date": "2026-12-10",
+  "status": "STATIC_IDENTITY_VERIFIED_NOT_CONSUMER_QUALIFIED",
+  "dashboard_head": "faa254aa235c37a345f459fa6656c47301661084",
+  "dashboard_origin_main_observed": "faa254aa235c37a345f459fa6656c47301661084",
+  "aib_root": "D:\\AIGC\\Report_creater_agent",
+  "aib_head": "2570cab835786994a54c2a570e010c9b0bd5b85d",
+  "aib_worktree_clean_at_preflight": true,
+  "aib_delta_since_6738dc8": ["openspec/changes/extract-embeddable-agent-runtime/tasks.md"],
+  "runtime_and_new_apps_git_delta_from_cc42b7a": [],
+  "active47_sha256": "c74efdf0ac60431793117a287aabf82d25d5abdb4f13354486361d67ebc31cde",
+  "parent_ledger_sha256": "ef5da1a004ee3944daa243544d7d2b18bca5b2c7ec234936f18ba77b9ec76193",
+  "untouched_user_feedback_sha256": "e328cf2b72d588adbc51b6a0797f16f6c4ac3e92f0a8ce2da1836bf354e9f9cd",
+  "dashboard_runtime": {
+    "version": "0.1.1.dev12",
+    "source_commit": "de8c0079958111dc13cc325ed3c0df5a6955bdbe",
+    "admitted_wheel_sha256": "c90b1a7d6332ebbb701ae7fe9fd03d574983596d14abbe9f8de3c34c7d3639b9",
+    "manifest_sha256": "c9192fa0c7ca19848570309d9d464799c804224e4999a5b6d3994ed8d6c5c74a",
+    "scope": "Manifest read only; no new dev12 wheel/install qualification, promotion or state movement."
+  },
+  "selected_new_app_runtime": {
+    "version": "0.1.1.dev13+qualification.cc42b7a",
+    "wheel": "D:\\AIGC\\m13-1202\\private-cc42b7a-v1\\wheels\\ai_base_runtime-0.1.1.dev13+qualification.cc42b7a-py3-none-any.whl",
+    "wheel_sha256": "ea372942b14475c8fe874cc2520c7719b027724136df646856a4ec0eb63f0fbf",
+    "interpreter": "D:\\AIGC\\m13-1202\\cpython-31310-qualification\\venv\\Scripts\\python.exe",
+    "python_version": "3.13.10",
+    "python_executable_sha256": "9fd0f2110c58518c86a1e8aaf42a75203d1268eedfe829acb76a7e46ecefc39d",
+    "runtime_file_count": 178,
+    "wheel_install_mismatches": [],
+    "installed_extra_or_missing_runtime_files_excluding_pycache": [],
+    "distribution_count": 144,
+    "distribution_version_delta_from_qualified_receipt": {},
+    "source_normalized_equal": true,
+    "source_raw_byte_equal": false,
+    "crlf_lf_only_source_differences": [
+      "ai_base_runtime/testkit/host_support/_resource_observer.py",
+      "ai_base_runtime/testkit/host_support/_windows_handle_api.py",
+      "ai_base_runtime/testkit/host_support/_windows_handle_windows.py",
+      "ai_base_runtime/testkit/host_support/_windows_handles.py"
+    ],
+    "app_distributions_installed": [],
+    "missing_build_distributions": ["setuptools", "wheel"],
+    "package_imports_executed": false,
+    "modified": false,
+    "promoted": false
+  },
+  "app_declarations_not_installed_proof": {
+    "ai-base-sample-agent": {"version": "0.1.1.dev1", "runtime_pin": "0.1.1.dev5"},
+    "ai-base-report-creator": {"version": "0.1.1.dev1", "runtime_pin": "0.1.1.dev5"}
+  },
+  "index": {
+    "project": "D-AIGC-Report_creater_agent",
+    "indexed_at": "2026-11-29T13:51:38Z",
+    "watched": false,
+    "coverage": "App pyproject paths metadata_match. Initially supplied services/soc and services/app-service/main.py paths reported missing; actual owners are beneath services/app-service/app.",
+    "action": "Direct actual-path reads; no rebuild. Graph absence not treated as source absence."
+  },
+  "raw_evidence_root": "D:\\AIGC\\aib-consumers-plan-1210",
+  "raw_evidence_sha256": {
+    "identities.json": "75de6131523b1841f9eac429a8d1f7259076ab796078de872245fdb66a1f62a3",
+    "static-identity/command.json": "cc793d6adc3694b02cfdb99d9174f715efe1c73af501927f789d79b9945e54fc",
+    "static-identity/job.json": "64d58283fc2b458e98b609be85201c744134a7912ef4b09de31b9c21f9d5d9d2",
+    "static-identity/stdout.log": "3c29f0f587936a8441ba964d7f1796683cdc9c4b54cadfccc72ce9ff7b1e2c21",
+    "static-identity/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "inspect_static.py": "7f8504bd75cc39c3d41c9b0cca2a443d68bc845f3746bafd9a1b7356fa7627e2",
+    "run_static_owned.py": "7c0bdd218b94f15e3e6e0df83723db65e4a5f95269bf57b2dccfffb033fc3c79"
+  },
+  "static_evidence": {
+    "source_files_hashed": 100,
+    "test_definition_files_parsed": 24,
+    "full_source_runtime_hashes_and_versions": "identities.json",
+    "original_operation_seconds": 300,
+    "cleanup_seconds": 5,
+    "job_elapsed_seconds": 1.5770255999959772,
+    "exit_code": 0,
+    "normal_complete_empty": true,
+    "emergency_cleanup": null,
+    "network": "All connect/bind/getaddrinfo denied by static child audit hook",
+    "test_bodies_or_collection_run": false,
+    "junit": null,
+    "junit_reason": "No tests executed; static checks are not converted into acceptance test results."
+  },
+  "selected_source_sha256": {
+    "apps/report_creator/pyproject.toml": "9954f23d862b241e48689777959c6af675590956f95f92c5dfeee7c00e475768",
+    "apps/sample_agent/pyproject.toml": "68bdfee5a6011bcc4114cfd4dc68e981e41c930507ffea218ccac22db5a5fef7",
+    "packages/runtime/pyproject.toml": "db4a7f78945f74d4264c34e03b04e9df1ed7a932daa33c84a66c75f27b63a419",
+    "services/app-service/app/services/report_workflow_service.py": "c6a52041da602625d7e8de7f76dfd6cc15aaa7630413d34b5a645ba52845e1b7",
+    "services/app-service/app/services/review_agent_service.py": "448a890d1f879b93fbd45cd2c47e80b87700ae7773ad0474564a07ea6658c921",
+    "services/app-service/app/services/soc/pipeline/orchestrator.py": "bf25d1d92f07b2ff3d66c832872db8aef7f0c7f0ac67b7ead353c25839cf2ed9",
+    "services/app-service/app/services/soc/pipeline/verification_agent.py": "921e37666c79c41e564de59379ac18231184833294bb966f2abd4106035300d6",
+    "services/app-service/tests/test_rca_workflow_api.py": "f4dd44c43c887fcd7891cf7c04bb142af84654b349df7ad37be3212ebe05deb7",
+    "services/app-service/tests/test_soc_routes.py": "a2b8b4bcba24531b7891fa6a2898bbb293d6cb7ce9b13d0d8c5fba8efd53f1d0",
+    "packages/runtime/tests/test_provenance_public_proposal.py": "b7bd5e3355370b1ca366c1a56ef678822cf03e10a5a1c703d5269b80c2ef6a71",
+    "packages/runtime/tests/test_provenance_projection_proposal.py": "3bd59576fbf7ac3350dca4bdf93522914675d2c58d685c1910dc8d04e214dc25",
+    "packages/runtime/tests/test_provenance_semantics_proposal.py": "f769eb9d1f372b64ac3c47ac59e0026bf62f334cc85e2cf19164ff40f2c7827f",
+    "services/app-service/pyproject.toml": "ff7c66ec481e81a784ceea064bd5c3653b4650add68e7b1aaf61c8d29c8db694"
+  },
+  "dashboard_runner_sha256": {
+    "scripts/validation/owned_qualification_job.py": "656a3ad0ae2e502085ea9659f4bbe0fc6a6629fdc7cb4cf6244586696564b5e1",
+    "scripts/validation/ordinary_serve_harness.py": "4a87444598438e708b399e3ba890f25f6a2392ae9684d4e3ffa49731048481df",
+    "scripts/check_file_size_limits.py": "0a5c90350a76137bd91be69ee7ec40bd472b6757f76d90d19c0ee3cde617244c",
+    "scripts/check_diff_whitespace.py": "16413115ef4e88785e97fdd74243ebf27218d9eb9397205a7d920de25f9b5d72"
+  },
+  "prior_attribution_sha256": "f5c55f3b59ec0efeca25b94944bc6da77fb0793e0834ce624dd3a0b3cf8f4718",
+  "unverified": [
+    "All new installed App and browser qualification; no build or install performed.",
+    "Executable failing-first SoC/RCA regression tests; only inactive scenarios authored.",
+    "Legacy desktop readiness and modern SoC implementation.",
+    "Existing-store migrations, real providers/models, native L2, Copilot D10 and human acceptance."
+  ]
+}

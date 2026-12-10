@@ -7,8 +7,8 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: P.I1-I3 scoped qualification and final raw-budget finding follow-up PASS; candidate ready for integration.
-Next: integrate P, then bounded AIB consumer/artifact qualification; retain external/human requirements.
+Now: P.I1-I3 integrated atfaa254aa235c37a345f459fa6656c47301661084; origin verified after scoped review.
+Next: freeze executable AIB SoC/legacy-RCA truth regressions, repair actual legacy entries, then qualify selected new App artifacts.
 Blockers: parent binary attachments/protection/AIB/external/human gates remain open; G technical review closed.
 Active47 adds only approved PROTECTION-P1..P7 to original40; prior assertions unchanged. SUMMARY final binding remains open.
 D/E completed receipts and all parent requirements retained; baseline62/allow edges unchanged.
@@ -20,6 +20,21 @@ Authority: continuing approval2026-12-08T22:59:37.698+08:00 remains limited to t
 
 ## Current Owner Decisions
 
+- AIB consumer preparation distinguishes new AppPackages from default desktop legacy engines.
+  Source-confirmed SoC confidence-only verified/disputed remains a defect; default legacy RCA review
+  fallback/finalize/export/phase paths are reachable and remain release-blocking until bound/fail-closed.
+  Prioritize these safety repairs before new Sample/RCA wheel qualification; no Dashboard dev12 promotion.
+  Select existing immutable dev13+qualification.cc42b7a only for the new App qualification lane;
+  source pin declarations/dev1 demos are not installed or legacy-desktop proof. Executable oracles pending.
+  Executable SoC4 regressions now have actual assertion RED; RCA31 collected/skipped only.
+  AIB legacy environment has18 direct mismatches; no RCA producer/business qualification inferred.
+  Freeze paired proposal hashes at `D:\AIGC\aib-consumers-plan-1210\final-proposal-hashes.json`,
+  SHA5dc679b57514d29ec9387562183778501ce3ace5ee6a4abdaffe8b8481974b19; parent checked11artifacts/rawproof.
+  SoC R0 repair may execute in the admitted minimal source lane. RCA requires its fresh declared environment
+  and genuine default producer before activating R2 behavior changes; no frozen/shared environment mutation.
+  Cross-repo checkpoint: AIB proposal e431baa freezes seven test/contract files, product unchanged.
+  Continuing authority approves the SoC R0 safety repair now; legacy RCA product activation still waits
+  for declared dependency/environment and actual positive producer qualification, not skipped collection.
 - Checkpoint 1: P approved under continuing owner authority2026-12-09T23:33:33+08:00
   atfc1ae39: exact P1-P7/22 nodes plus mandatoryQ8, <=3 increments, project-only offline scope.
 - [x] P.I1 - Protected control/default stopped-source owner, ordered fences and ordinary loose-Git project capsule; full restoration pending.
@@ -840,18 +855,18 @@ status. D implementation stays local until separately authorized for publication
 No product test is rerun merely for this checkpoint/manifest/status change;
 the24 proposal failures and unchanged prior proof keep their recorded scopes.
 
-### Post-H Budget Replan: Bounded Remaining Path
+### Post-P Budget Replan: Bounded Remaining Path
 
-The three H increments and native-output finding closure are complete atdf13084;
-origin/main was verified atdf13084d6b87f6c23adef4b0f185c26ac0a8e2db.
-This is the required finite replan, not another H validation wave or broader body/model scope.
-C/D/E/F/G/H technical scopes are integrated; retained parent clauses remain open. Continuing
+The three P increments and scoped-read/raw-budget corrections are complete atfaa254a;
+origin/main was verified atfaa254aa235c37a345f459fa6656c47301661084.
+This is the required finite replan, not another P validation wave or full installation DR.
+C/D/E/F/G/H/P technical scopes are integrated; retained parent clauses remain open. Continuing
 owner authority covers planned decisions, not invented evidence or human outcomes.
 
 | Order / kind | Exact next boundary | Exit and limit |
 | --- | --- | --- |
 | Completed scope / do not repeat | W3.ATTACHMENTS H: observed primary Jira attachment custody, current raw access, original budgets and chosen-file output. | Integrateddf13084 with H41 and focused repair review; conditional direct-download subset only. No attachment AI purpose, parser, recursive expansion, universal Jira or live qualification inferred. |
-| 2 / prove gap before changing code | W7.DEPLOY/PROTECTION: synthetic restore, install identity/rollback and bounded backup/retention. F's owned historical import is complete only for its documented source subset. | Reuse `scripts/validation/windows_migration_rehearsal.py:51-90` copy/restore and before/after inventory checks; these do not by themselves qualify product backup/retention. Map exact unmatched clauses, not a second archive. Unsupported import formats are not silently admitted; real migration/remotes/activation keep their explicit boundaries. |
+| Completed bounded protection / retained broader deployment | P project-only manual backup/inactive restore, CONTROL-bound historical reads, retention preview without deletion. | Integratedfaa254a with P22/Q8/QR3 and focused repair signoff. Installation/SDK-state recovery, actual encrypted target/adoption, network/MIG17, scheduling and deletion are not implied; qualify only if selected scope requires them. |
 | 3 / immutable consumer qualification | Intended AIB Sample/RCA, SoC, Dashboard Query and M13; Dashboard candidate stays dev12/de8c007. | Select and record each consumed artifact/engine before its focused check. Keep source/wheel/install/promotion separate. SoC verified semantics remain unresolved; profile presence or another consumer's PASS cannot qualify it. No blanket all-App upgrade or dev12 overwrite. |
 | 4 / evidence-only where still valid | Remaining W3-W7 existing-core assertions and SUMMARY1-7. | Reuse bound week/Save/RA68/ordinary-serve and existing consumer receipts at their actual layers. Refresh only a missing or invalidated assertion; final complete manifest is run once on the selected immutable candidate. No full205 rerun for this plan or fake-as-live substitution. |
 | 5 / external and human | HSD reference/RA12, actual provider/model/Outlook, named installation and Checkpoint2. | Existing private-reference denial remains a blocker, not a reason to try another access route. Require the permitted reference/environment and actual owner outcome. Automation cannot manufacture human acceptance or an unconditional closure date. |
@@ -864,7 +879,7 @@ NOT_RUN unless needed by a selected consumer and explicitly isolated. Optional
 chat/scheduler and ownership redesign retain their recorded disposition; no
 silent scope deletion to claim overall closure.
 
-Publication is an independent integration action: C/D/E/F/G/H are now on origin/main.
+Publication is an independent integration action: C/D/E/F/G/H/P are now on origin/main.
 The eleven F registration receipts can retire against that actual remote baseline;
 none is extended. Previously retired C/D/E receipts stay retired.
 No product or environment change in this replan; current human docs need no update.
