@@ -7,9 +7,9 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: AIBf76b522 integrated/origin verified: Sample21/RCA27 source+installed, RCA resources2 and browser7 scoped PASS (5reuse+2fresh).
-Next: HTTP-ADM source repair under approved AIBf7b0569, then one new immutable SDK/App candidate increment; no dev13/dev2 overwrite.
-Blockers: retained_bytes_exhausted masking as HTTP500 confirmed/open; old M13 unadmitted; SoC/external/human/topic gates remain.
+Now: AIB47b779c/origin verified: HTTP-ADM source36PASS;8 HTTP cells repaired, refusals/UNKNOWN preserved. Prior Appf76b522 proof retained.
+Next: new immutable SDK/App candidate increment from47b779c and fresh admitted environments; no dev13/dev2 overwrite.
+Blockers: HTTP source repair not yet in installed candidates; old M13 unadmitted; SoC/external/human/topic gates remain.
 Active47 adds only approved PROTECTION-P1..P7 to original40; prior assertions unchanged. SUMMARY final binding remains open.
 D/E completed receipts and all parent requirements retained; baseline62/allow edges unchanged.
 Assumptions: admitted dev12/de8c007, synthetic nonhost, original Job300s/cleanup5s; no real providers/models/data migration.
@@ -33,7 +33,7 @@ Authority: continuing approval2026-12-08T22:59:37.698+08:00 remains limited to t
 - [x] RCA.I1 - REVIEW-TRUTH13 qualified; exact full-input/current revision and durable latest attempt, no fabricated authority.
 - [x] RCA.I2 - FINALIZE-BINDING17/direct/DTO/UI qualified; receipt `evidence/aib-legacy-rca-repair.json`,59PASS + independent7 + mounted journey.
 - Checkpoint 1: HTTP-ADM approved at AIBf7b0569 under continuing authority; eight HTTP cells and four exact EXP-37 expectations superseded.
-- [ ] HTTP-ADM.I1 - Source projection, canonical docs and focused facade/HTTP/WSGI/registry checks; `evidence/aib-http-admission-amendment.json`.
+- [x] HTTP-ADM.I1 - Source36PASS/docs, exact23-node identity erratum; HTTP-ADM5/5, scoped9/51. `evidence/aib-http-admission-amendment.json`.
 - [ ] HTTP-ADM.I2 - New immutable SDKdev14/Appdev3 candidates and affected installed consumers; no broad original51 rerun or Dashboard promotion.
 - Checkpoint 1: P approved under continuing owner authority2026-12-09T23:33:33+08:00
   atfc1ae39: exact P1-P7/22 nodes plus mandatoryQ8, <=3 increments, project-only offline scope.

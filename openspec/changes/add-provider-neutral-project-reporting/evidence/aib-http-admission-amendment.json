@@ -1,5 +1,5 @@
 {
-  "status": "APPROVED_SOURCE_IMPLEMENTATION_PENDING",
+  "status": "SOURCE_VERIFIED_ARTIFACT_QUALIFICATION_PENDING",
   "aib_freeze": "f7b05698fa710036c2608ea5db1b4b9078c235fa",
   "authority": "Continuing delegated user technical authority; not human product acceptance.",
   "original_manifest": "D:\\AIGC\\m13-replacement-1210\\chat-http-amendment-1211\\artifact-manifest.json",
@@ -25,10 +25,26 @@
     "job_normal_complete_empty": true,
     "observer_is_not_product_pass": true
   },
-  "next": ["Source projection and focused facade/HTTP/WSGI/registry checks", "New immutable SDK candidate and affected installed consumers"],
+  "source_increment": {
+    "aib_commit_and_verified_origin": "47b779c2aaa12a71d5f3a45d3227e4c9307b688a",
+    "packet": "D:\\AIGC\\m13-replacement-1210\\chat-http-source-1211\\green-01\\review-packet.json",
+    "sha256": "98c9117a830f88c2e27d4e823a386ea9bb0ee4c3aea682a897fcca08c06c2b05",
+    "passed": 36,
+    "scope": "23 frozen cases, 2 real WSGI refusals, 11 existing facade/HTTP/registry checks.",
+    "wsgi_red": "Two actual 500 vs 503/422 failures; no errors/skips, zero rows and provider calls.",
+    "green": "Zero failures/errors/skips; root0, normal, complete-empty, no emergency cleanup.",
+    "product_change": "Exactly eight CODE_REGISTRY HTTP cells; every other tuple field unchanged.",
+    "oracle": "Exactly five pending decorators removed; approved EXP37 four strings unchanged.",
+    "identity_erratum": "Acceptance owner removed packages/runtime/ from exactly23 new test references; original46 objects and all assertions unchanged. Each maps to one existing passing JUnit case.",
+    "corrected_feature_list_sha256": "2746643d5571130e3a7184b8070ce8ef99af32491519ccd09131e944b6825e93",
+    "scoped_feature_status": "HTTP-ADM5/5;9/51 overall with this scoped report. Other42 not evaluated by this report, not newly failing.",
+    "docs_impact": "API/reference and recovery: Runtime-Output-Contracts.md, API-Schema-Plan.md and design registry.",
+    "unchanged_sdk_guide": "Application-SDK-Interface-Spec.md describes distinct legacy Chat/task-run/1 surfaces; no wire or client change there."
+  },
+  "next": ["New immutable SDK candidate and affected installed consumers"],
   "reserved_versions_subject_to_allocation_uniqueness": {
     "sdk": "0.1.1.dev14+qualification.chathttp1",
     "apps": "0.1.1.dev3+qualification.chathttp1"
   },
-  "not_claimed": "Implemented repair, WSGI admission envelope, new wheel/install/browser qualification, Dashboard promotion or whole-topic closure."
+  "not_claimed": "Full51 acceptance, new wheel/install/browser qualification, Dashboard promotion or whole-topic closure."
 }
