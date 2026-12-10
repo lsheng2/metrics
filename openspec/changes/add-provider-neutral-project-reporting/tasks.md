@@ -7,8 +7,8 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: P integrated atfaa254a; AIB SoC f6198d2 has6 owner/DTO plus4 real composition/orchestrator/GET PASS; browser open.
-Next: correct RCA fixture's missing synthetic gateway availability, qualify genuine producer, then activate fail-closed repair.
+Now: SoC6 owner/DTO+4 joined PASS; RCA env/producer ready,30 actual business RED frozen at AIB361d7b2; browser open.
+Next: execute RCA REVIEW-TRUTH13 then FINALIZE-BINDING17 with consistent direct/DTO/UI consumers; no partial release.
 Blockers: final parent/AIB/external/human gates remain open; scoped G/H/P technical work does not close the topic.
 Active47 adds only approved PROTECTION-P1..P7 to original40; prior assertions unchanged. SUMMARY final binding remains open.
 D/E completed receipts and all parent requirements retained; baseline62/allow edges unchanged.
@@ -26,14 +26,15 @@ Authority: continuing approval2026-12-08T22:59:37.698+08:00 remains limited to t
   Select existing immutable dev13+qualification.cc42b7a only for the new App qualification lane;
   Source pins/dev1 demos are not installed or legacy-desktop proof; new App qualification remains pending.
   SoC4 actual RED -> GREEN plus2 direct consumer checks; RCA31 skips are not producer/business qualification.
-  Freeze paired proposal hashes at `D:\AIGC\aib-consumers-plan-1210\final-proposal-hashes.json`,
-  SHA5dc679b57514d29ec9387562183778501ce3ace5ee6a4abdaffe8b8481974b19; parent checked11artifacts/rawproof.
+  Initial11-artifact freeze: `D:\AIGC\aib-consumers-plan-1210\final-proposal-hashes.json`, SHA5dc679b57514d29ec9387562183778501ce3ace5ee6a4abdaffe8b8481974b19.
   SoC repair receipt: `evidence/aib-soc-truth-repair.json`,6PASS/root0/normal/complete-empty/no emergency.
   Frozen oracle AST differs only by removed xfails; extraction unchanged, all5 families explicitly unverifiable.
   Joined followup4 also passes with real create_app/orchestrator/GET; visible UI and independent checker still open.
-  Legacy source env now qualified from120 hash-bound wheels; first RCA producer failed at missing synthetic availability.
+  RCA readiness: `evidence/aib-legacy-rca-readiness.json`;120 wheels, producer1PASS, original setup/connectivity failures retained.
   Cross-repo checkpoint: AIB proposal e431baa freezes seven test/contract files, product unchanged.
-  RCA activation still waits for fresh declared environment and positive producer; no frozen/shared env mutation.
+  Checkpoint 1: RCA approved under continuing owner authority2026-12-09T23:33:33+08:00 at AIB361d7b2; original44 unchanged.
+- [ ] RCA.I1 - Implement frozen REVIEW-TRUTH13; verify selected legacy source nodes with original Job300/cleanup5.
+- [ ] RCA.I2 - Implement FINALIZE-BINDING17/direct/DTO/UI consumers; qualify all30 and affected checks, then one scoped review.
 - Checkpoint 1: P approved under continuing owner authority2026-12-09T23:33:33+08:00
   atfc1ae39: exact P1-P7/22 nodes plus mandatoryQ8, <=3 increments, project-only offline scope.
 - [x] P.I1 - Protected control/default stopped-source owner, ordered fences and ordinary loose-Git project capsule; full restoration pending.

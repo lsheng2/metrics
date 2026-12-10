@@ -1,0 +1,53 @@
+{
+  "scope": "Legacy RCA dependency and actual producer readiness, frozen business counterexamples; not implementation acceptance.",
+  "freeze_commit": "361d7b2e0d849150d5d79e35ac7cf2d195d80c67",
+  "environment": "D:\\AIGC\\aib-consumers-qualification\\legacy-py314",
+  "environment_evidence": "D:\\AIGC\\aib-consumers-plan-1210\\rca-curl-1955",
+  "environment_receipt_sha256": "a053bc65a7a3178cb85a4cba3147bf81e90b7c7c2c304f3fc0fb7a45efc85640",
+  "environment_evidence_manifest_sha256": "01d2499f772c770355374da9cb629ba9d9e9489097b4fe932ff25c9d096dbfdd",
+  "wheels": {"total": 120, "official_downloaded": 79, "hash_verified_reused": 41},
+  "installation": {
+    "offline_normal_resolution": true,
+    "pip_check": "No broken requirements found.",
+    "selected_requirement_checks": 126,
+    "wheel_installed_file_comparisons": 13288,
+    "original_or_shared_environments_modified": false
+  },
+  "preserved_failures": [
+    "rca-acquire-1947: direct urllib connectivity WinError10060; version availability unknown; owned emergency cleanup complete-empty.",
+    "rca-curl-1955/producer.xml: setup error because fixture lacked synthetic gateway availability; model review not reached."
+  ],
+  "transport_correction": "Native curl through configured standard network route reached official HTTPS; no credentials/config discovery, TLS bypass, retries or changed pins.",
+  "fixture": {
+    "path": "AIB:services/app-service/tests/rca_review_truth_support.py",
+    "before_sha256": "0f9085ff038a7845e942bacb1b6a79ba3e02c7332ed5ee51d635453c5cd649ac",
+    "after_sha256": "6dfbce17f95f3db17cdb918a4db83c90d4165538eb2fbb716de2658fd81cb724",
+    "amendment": "Synthetic key/loopback URL and full external gateway probe response only; actual availability/catalog and business owners retained."
+  },
+  "producer": {
+    "root": "D:\\AIGC\\aib-consumers-plan-1210\\rca-producer-amend-2017",
+    "packet_sha256": "b17b573fb352f87ea195f178116691068b7202d4306d3547095d399f6f5a9aa3",
+    "junit_sha256": "0c07c32541dff80d3e936d0f0c168018853c8c9ae75bf24de3d3a916baeed47f",
+    "job_sha256": "2390fad955078bba963aa2d13026139dfc4fd7d3ed719b7e598efff10615a25c",
+    "passed": 1,
+    "skipped": 0,
+    "normal_complete_empty": true,
+    "emergency_cleanup": null
+  },
+  "business_red": {
+    "root": "D:\\AIGC\\aib-consumers-plan-1210\\rca-activation-2028",
+    "packet_sha256": "0bded366fcad99c4f73c60a440d15992abb7f46070093c92967d13c46f84b6a7",
+    "active_feature_list_sha256": "8eb2f056b0aed6b3a8f8be54ee298c443e0973de013c8458cffba895a05a7286",
+    "original44_unchanged": true,
+    "new_features": 2,
+    "assertion_failures": 28,
+    "missing_binding_failures": 2,
+    "setup_teardown_errors": 0,
+    "skips": 0,
+    "readiness_passes": 1,
+    "compute_done": "0/2; exact30 node mapping, no checker changes",
+    "marker_suppression": "Only two exact pending reasons in exported copies; repository assertions/nodeids/skips unchanged.",
+    "normal_observer_is_not_product_pass": true
+  },
+  "remaining": ["RCA review/finalization implementation", "Affected existing consumers and UI", "New App artifact qualification", "Human acceptance and whole-topic closure"]
+}
