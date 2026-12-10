@@ -5,14 +5,15 @@
 Manual protection is **disabled by default**, Windows trusted-local only, and
 limited to projects owned by `local_operator`. The implemented workflow is
 explicit target preview/approval, a project-only SQLite/archive capsule, custody
-verification, protected command status, and an API-only inactive restore/audit.
+verification, protected command status, inactive restore/audit and nondeleting
+retention preview. The registered CLI uses the same protected services.
 Nothing starts MetricsHost or the SDK.
 
 This is not a complete disaster-recovery release. Ordinary and D/E/G/H/F restored
 reads, including template/series/meeting histories, are qualified separately from
-current permissions. Full source-loss CLI and failure/retention qualification
-remain gated. Restore and retention **CLI commands still
-refuse**; no deletion, scheduler, remote transport or runtime activation exists.
+current permissions. There is no deletion, scheduler, remote transport or runtime
+activation. Scope qualification is not installation-wide recovery or an adoption
+approval.
 A `verified` backup establishes custody. API `verified_inactive` additionally
 requires restored public business reads, not current provider/model authority.
 
@@ -51,6 +52,10 @@ python manage.py project_protection approve --project UUID --target ABS --purpos
 python manage.py project_protection backup --project UUID --command-id UUID --approval-hash SHA256 --max-bytes N --max-files N --timeout-seconds N
 python manage.py project_protection verify --project UUID --backup-command UUID
 python manage.py project_protection status --project UUID --command-id UUID
+python manage.py project_protection preview --project UUID --target RESTORE_ABS --purpose restore --backup-command BACKUP_UUID
+python manage.py project_protection approve --project UUID --target RESTORE_ABS --purpose restore --backup-command BACKUP_UUID --preview-hash SHA256
+python manage.py project_protection restore --project UUID --backup-command BACKUP_UUID --command-id RESTORE_UUID --approval-hash SHA256 --max-bytes N --max-files N --timeout-seconds N
+python manage.py project_protection retention-preview --project UUID --backup-command BACKUP_UUID
 ```
 
 Preview creates nothing. Approval binds the observed target, actor, project,
@@ -70,6 +75,20 @@ terminal-receipt reservations consume the original bounds. There is no free-disk
 admission heuristic. Same-command replay observes the original outcome without
 source recapture, changed limits or a restarted copy deadline. Partial/unknown
 evidence is retained, not overwritten or automatically retried.
+After CONTROL can be reacquired, an abandoned prepared/copying backup is reported
+as `unknown`, not as an active background task. Replay returns that original
+uncertainty without recopying or extending its deadline. Verified lost-return
+replay resolves the protected original outcome.
+
+Backup preview/approval and backup use source composition. Verify, restore
+preview/approval, restore, status and retention-preview use offline composition;
+they do not run source-dependent Django system checks. Errors are redacted JSON
+envelopes with nonzero integer command exits. There is no receipt-file, actor,
+force, overwrite or delete flag.
+
+Retention preview always returns `delete_allowed=False`, no deletion candidates,
+and blockers explaining retained originals/unfinished evidence. It verifies the
+owned capsule but cannot turn a backup receipt into deletion authority.
 
 ## Capsule and staged verification
 
@@ -125,6 +144,20 @@ not merely advertise a matching settings filename. Foreign scope or byte-identic
 replacement files refuse. Normal exit and exceptions revoke borrowed readers.
 Same-bound nesting borrows the remaining observation budget, without changing
 original mutation deadlines or command receipts.
+
+Archive raw objects (including F original files) and metadata/sidecars read through
+the archive file-read port share that budget with Git output. Each file read
+reserves its held native file's actual bytes and one read before allocation; an
+understated reference cannot authorize a larger read. Reads retain the approved
+handle and verify its protected member hash. Failed IO/integrity checks do not
+refund reservations, and constructing another reader or nesting the scope does
+not reset them. Scoped mapped reads stay on the authorized thread; ordinary
+unscoped read pools remain parallel. Byte/file exhaustion raises `PROTECTION_LIMIT_EXCEEDED`, never
+empty or truncated content; native chunk reads also check the existing deadline.
+F validates its full retained object closure on each read, so its debit can exceed
+the size of the requested returned file. CONTROL revalidation and entry/exit
+custody inventory retain their separate existing bounded checks; the observation
+counter is not a measurement of all filesystem IO.
 
 Initial restore readback uses the same private validator/installer under its held
 original restore capabilities and remaining mutation budget, before publishing

@@ -1,4 +1,4 @@
-"""Manual, default-disabled local protection. Restore is not activated in I1."""
+"""Manual, default-disabled local protection; restore remains inactive custody."""
 import json
 from pathlib import Path
 
@@ -7,11 +7,11 @@ from django.core.management.base import BaseCommand, CommandError
 
 from ai_host.protection import build_default_protection_service
 from project_management.app.api import ProjectActor
-from project_management.app.api.protection import ProtectionError, ProtectionLimits, TargetApproval
+from project_management.app.api.protection import ProtectionError, ProtectionLimits
 
 
 class Command(BaseCommand):
-    help = 'Preview/approve/backup/verify/status for one explicitly owned project; no runtime start.'
+    help = 'Owned project backup, inactive restore and nondeleting retention preview; no runtime start.'
     requires_system_checks = []
     requires_migrations_checks = False
 
@@ -56,24 +56,26 @@ class Command(BaseCommand):
                 action in ('preview', 'approve') and options['purpose'] == 'backup')
             service = build_default_protection_service(mode='source' if source else 'offline')
             actor = ProjectActor('local_operator')
-            if action in ('restore', 'retention-preview') or options.get('purpose') == 'restore':
-                raise ProtectionError('PROTECTION_RESTORE_NOT_ENABLED')
             if action in ('preview', 'approve'):
                 preview = service.preview_target(actor, project, path=options['target'],
                                                  purpose=options['purpose'],
                                                  backup_command_id=options.get('backup_command'))
                 result = preview if action == 'preview' else service.approve_target(
                     actor, project, preview=preview, expected_hash=options['preview_hash'])
-            elif action == 'backup':
-                approval = service.resolve_approval(actor, project, approval_hash=options['approval_hash'])
-                result = service.backup(actor, project, command_id=options['command_id'], approval=approval,
-                                        limits=ProtectionLimits(options['max_bytes'], options['max_files'],
-                                                                options['timeout_seconds']))
+            elif action in ('backup', 'restore'):
+                approval = service.resolve_approval(actor, project, approval_hash=options['approval_hash'],
+                                                    purpose=action)
+                bounds = ProtectionLimits(options['max_bytes'], options['max_files'], options['timeout_seconds'])
+                arguments = dict(command_id=options['command_id'], approval=approval, limits=bounds)
+                if action == 'restore':
+                    arguments['receipt'] = service.status(actor, project, command_id=options['backup_command'])
+                result = getattr(service, action)(actor, project, **arguments)
             elif action == 'status':
                 result = service.status(actor, project, command_id=options['command_id'])
             else:
                 receipt = service.status(actor, project, command_id=options['backup_command'])
-                result = service.verify(actor, project, receipt=receipt)
+                result = (service.retention_preview(actor, project, receipt=receipt) if action == 'retention-preview'
+                          else service.verify(actor, project, receipt=receipt))
             self.stdout.write(json.dumps({'schema_version': 1, 'result': service.encode(result), 'error': None}))
         except (ProtectionError, OSError, pywintypes.error, ValueError, TypeError, KeyError) as error:
             code = error.code if isinstance(error, ProtectionError) else 'PROTECTION_UNAVAILABLE'

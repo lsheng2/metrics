@@ -83,5 +83,5 @@ class ProtectionReadScopes:
             actor=actor, project_id=project_id, command_id=command_id, control_root=self.control.root,
             root=approval.canonical_path, identities=identities, budget=budget, validate_owner=validate_owner,
             receipt=receipt, material=material, request=request, catalog_metadata=observed['catalog_metadata'],
-            archive_bytes=observed['archive_bytes'],
+            archive_bytes=observed['archive_bytes'], read_members=observed['leaves'],
         )

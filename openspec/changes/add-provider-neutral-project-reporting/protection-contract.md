@@ -1,8 +1,11 @@
-# P: manual project protection — inactive proposal
+# P: manual project protection
 
-Status: proposed, not activated. R2 trigger: durable recovery data and public API.
-Parent `tasks.md` alone owns execution. Active40 and all earlier oracles stay frozen.
+Status: implemented and scoped technically qualified; default operation remains disabled.
+R2 trigger: durable recovery data and public API. Parent `tasks.md` binds execution and evidence.
+The approved P1-P7 append is active in the 47-feature parent manifest; prior assertions remain frozen.
 This is a contract delta, **not** old-format parity or W7 completion.
+Baseline-gap descriptions and preparation results below are historical. Current operation,
+ownership, limits and exclusions are in `docs/operations/project-protection.md`.
 Parent pre-freeze corrections are normative in
 [production composition and catalog closure](protection-production-contract.md).
 

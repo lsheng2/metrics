@@ -13,7 +13,6 @@ pytestmark = pytest.mark.django_db(transaction=True)
 pending = pytest.mark.xfail(reason='PROTECTION-P inactive proposal; API not implemented', raises=ImportError)
 
 
-@pending
 def test_p2_backup_refuses_hardlinked_source_members(tmp_path):
     from project_management.app.api.protection import ProtectionError
 
@@ -28,7 +27,6 @@ def test_p2_backup_refuses_hardlinked_source_members(tmp_path):
     assert alias.read_bytes() == path.read_bytes()
 
 
-@pending
 @pytest.mark.parametrize('state', ['copied', 'unknown', 'partial', 'failed'])
 def test_p3_unproven_receipt_never_authorizes_restore(tmp_path, state):
     from project_management.app.api.protection import ProtectionError
@@ -44,7 +42,6 @@ def test_p3_unproven_receipt_never_authorizes_restore(tmp_path, state):
     assert payload_bytes(fixture.root) == fixture.original_bytes
 
 
-@pending
 def test_p2_preview_is_nonmutating(tmp_path):
     from project_management.app.api.protection import ProtectionError  # noqa: F401
 

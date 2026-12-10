@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pywintypes
 
-from project_management.app.domain.protection import ProtectionError, ProtectionLimits, ProtectionReceipt
+from project_management.app.domain.protection import ProtectionError, ProtectionLimits, ProtectionReceipt, RetentionPreview
 from project_management.services.protection_targets import ProtectionTargets
 from project_management.services.protection_restore import ProtectionRestores
 from project_management.storage.protection_control import ControlStore
@@ -24,14 +24,14 @@ class ProtectionService(ProtectionRestores, ProtectionTargets):
         self.control = ControlStore(Path(control_root), owner_subject)
         self.readback = readback
 
-    def resolve_approval(self, actor, project_id, *, approval_hash):
+    def resolve_approval(self, actor, project_id, *, approval_hash, purpose='backup'):
         self._actor(actor, project_id)
         identifier(approval_hash, hashed=True)
         from project_management.app.domain.protection import TargetApproval
         with self.control.acquire() as control:
             row = control.read('targets/' + approval_hash + '.json')['approval']
             approval = TargetApproval(**{**row, 'canonical_path': Path(row['canonical_path'])})
-            self._approval(control, actor, project_id, approval)
+            self._approval(control, actor, project_id, approval, purpose=purpose)
             return approval
 
     def backup(self, actor, project_id, *, command_id, approval, limits):
@@ -127,6 +127,10 @@ class ProtectionService(ProtectionRestores, ProtectionTargets):
                         or receipt.capsule_path != approval.canonical_path / 'capsules' / command_id
                         or encode(receipt.deadline_at) != request['deadline_at'] or receipt.state != state):
                     raise ProtectionError('PROTECTION_RECORD_INVALID')
+                # Holding CONTROL excludes a live synchronous writer. An abandoned
+                # in-progress receipt is uncertainty, never permission for another copy.
+                if state in ('prepared', 'copying'):
+                    return replace(receipt, state='unknown', error_code='PROTECTION_IO_UNKNOWN')
                 return receipt
         raise ProtectionError('PROTECTION_IO_UNKNOWN')
 
@@ -138,6 +142,8 @@ class ProtectionService(ProtectionRestores, ProtectionTargets):
 
     def verify(self, actor, project_id, *, receipt):
         self._actor(actor, project_id)
+        if not isinstance(receipt, ProtectionReceipt):
+            raise ProtectionError('PROTECTION_RECEIPT_INVALID')
         identifier(receipt.command_id)
         with self.control.acquire() as control:
             stored = self._status(control, actor, project_id, receipt.command_id)
@@ -169,3 +175,12 @@ class ProtectionService(ProtectionRestores, ProtectionTargets):
                 target.write('verified.json', raw(result))
                 control.write('commands/' + stored.command_id + '/verified.json', encode(result))
                 return result
+
+    def retention_preview(self, actor, project_id, *, receipt):
+        self._actor(actor, project_id)
+        verified = self.verify(actor, project_id, receipt=receipt)
+        if verified.state != 'verified':
+            raise ProtectionError('PROTECTION_RECEIPT_INVALID')
+        return RetentionPreview(False, (), (
+            'ORIGINALS_AND_UNFINISHED_EVIDENCE_RETAINED', 'DELETION_NOT_AUTHORIZED',
+        ))

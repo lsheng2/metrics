@@ -52,7 +52,6 @@ def test_p1_restore_uses_catalog_and_real_consumers_without_source(tmp_path):
             parked.rename(fixture.root)
 
 
-@pending
 @pytest.mark.parametrize('case', ['foreign', 'purpose', 'target-changed', 'nonempty', 'overlap', 'not-quiescent'])
 def test_p2_authority_and_target_refusal_precede_copy(tmp_path, case):
     from project_management.app.api.protection import ProtectionError
@@ -83,7 +82,6 @@ def test_p2_authority_and_target_refusal_precede_copy(tmp_path, case):
         assert (target / 'foreign.txt').read_bytes() == b'keep'
 
 
-@pending
 @pytest.mark.parametrize('member', ['catalog.sqlite3', 'archive-object'])
 def test_p3_missing_required_material_cannot_restore_even_if_outer_hash_is_recomputed(tmp_path, member):
     from project_management.app.api.protection import ProtectionError
@@ -131,7 +129,6 @@ def test_p4_changed_source_inside_original_fence_never_verifies(tmp_path):
     assert changed, 'test must cross the actual catalog-copy boundary, not fail during setup'
 
 
-@pending
 def test_p5_same_command_replays_original_receipt_and_changed_request_conflicts(tmp_path):
     from project_management.app.api.protection import ProtectionError
 
@@ -151,7 +148,6 @@ def test_p5_same_command_replays_original_receipt_and_changed_request_conflicts(
     assert payload_bytes(fixture.root) == fixture.original_bytes
 
 
-@pending
 @pytest.mark.parametrize('failure', ['bytes', 'files', 'io-target-replaced'])
 def test_p5_partial_failure_is_not_a_verified_backup(tmp_path, failure):
     from project_management.app.api.protection import ProtectionError
@@ -193,7 +189,6 @@ def test_p6_rebind_is_explicit_physical_only_and_never_overwrites(tmp_path):
     assert payload_bytes(restored.root) == before
 
 
-@pending
 def test_p7_retention_never_deletes_original_unfinished_or_only_backup(tmp_path):
     from project_management.app.api.protection import ProtectionError  # noqa: F401
 

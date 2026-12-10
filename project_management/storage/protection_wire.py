@@ -44,18 +44,23 @@ def identifier(value, *, hashed=False):
 
 
 def receipt_from(value):
-    if set(value) != {field.name for field in fields(ProtectionReceipt)}:
+    if type(value) is not dict or set(value) != {field.name for field in fields(ProtectionReceipt)}:
         raise ProtectionError('PROTECTION_RECORD_INVALID')
     data = dict(value)
-    if not re.fullmatch(r'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{6}Z', data['deadline_at']):
+    if (any(type(data[name]) is not str for name in ('deadline_at', 'capsule_path', 'state'))
+            or data['error_code'] is not None and type(data['error_code']) is not str
+            or not re.fullmatch(r'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{6}Z', data['deadline_at'])):
         raise ProtectionError('PROTECTION_RECORD_INVALID')
-    data['deadline_at'] = datetime.fromisoformat(data['deadline_at'])
-    data['capsule_path'] = Path(data['capsule_path'])
+    try:
+        data['deadline_at'] = datetime.fromisoformat(data['deadline_at'])
+        data['capsule_path'] = Path(data['capsule_path'])
+    except (TypeError, ValueError):
+        raise ProtectionError('PROTECTION_RECORD_INVALID')
     identifier(data['command_id'])
     identifier(data['request_hash'], hashed=True)
     if data['manifest_sha256'] is not None:
         identifier(data['manifest_sha256'], hashed=True)
-    if not data['capsule_path'].is_absolute() or data['state'] not in (
+    if not data['capsule_path'].is_absolute() or '..' in data['capsule_path'].parts or data['state'] not in (
         'prepared', 'copying', 'copied', 'verified', 'partial', 'unknown', 'failed',
     ):
         raise ProtectionError('PROTECTION_RECORD_INVALID')

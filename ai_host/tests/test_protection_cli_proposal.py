@@ -54,7 +54,6 @@ def test_q1_retained_receiver_and_database_before_archive_fence(tmp_path):
     assert marker.read_bytes() == original
 
 
-@pending
 def test_q2_default_cli_backup_verify_restore_status_without_original_catalog_or_archive(tmp_path, monkeypatch):
     from ai_host.management.commands.project_protection import Command  # noqa: F401
     from project_management.app.api.protection import MetadataChange, RestoreReceipt

@@ -38,6 +38,14 @@ class Budget:
         if self.bytes > self.limits.max_bytes or self.files > self.limits.max_files:
             raise ProtectionError('PROTECTION_LIMIT_EXCEEDED')
 
+    def reserve_read(self, size):
+        self.check()
+        if (type(size) is not int or size < 0 or size > self.limits.max_bytes - self.bytes
+                or self.files >= self.limits.max_files):
+            raise ProtectionError('PROTECTION_LIMIT_EXCEEDED')
+        self.bytes += size
+        self.files += 1
+
     def write(self, tree, path, data):
         self.charge(data)
         return tree.write(path, data)

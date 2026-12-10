@@ -9,6 +9,7 @@ import uuid
 
 from project_management.app.domain.captures import ArchiveError
 from project_management.storage.atomic_publish import publish_immutable
+from project_management.storage.read_port import current_read_port
 
 
 JSON_READ_LIMIT = 16 * 1024 * 1024
@@ -73,17 +74,22 @@ def controlled_path(root: Path, relative: str) -> Path:
 
 
 @archive_io_errors()
-def read_bytes(root: Path, relative: str, *, limit: int = JSON_READ_LIMIT) -> bytes:
+def read_bytes(root: Path, relative: str, *, limit: int = JSON_READ_LIMIT, expected_size: int | None = None) -> bytes:
     path = controlled_path(root, relative)
+    port = current_read_port()
+    if port is not None:
+        return port.read(path, limit=limit, expected_size=expected_size)
     try:
         before = path.stat(follow_symlinks=False)
+        if expected_size is not None and before.st_size != expected_size:
+            raise ArchiveError('ARCHIVE_RAW_PAGE_INTEGRITY_FAILED')
         if before.st_size > limit:
             raise ArchiveError('ARCHIVE_MANIFEST_INVALID')
         with path.open('rb') as stream:
             opened = os.fstat(stream.fileno())
             if (before.st_dev, before.st_ino) != (opened.st_dev, opened.st_ino):
                 raise ArchiveError('ARCHIVE_STORAGE_UNAVAILABLE')
-            data = stream.read(limit + 1)
+            data = stream.read((before.st_size if expected_size is not None else limit) + 1)
     except FileNotFoundError:
         raise ArchiveError('ARCHIVE_RAW_PAGE_MISSING') from None
     if len(data) > limit or len(data) != before.st_size:

@@ -7,8 +7,8 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: H integrated atdf13084d6b87f6c23adef4b0f185c26ac0a8e2db; origin verified after focused review/P1 closure.
-Next: P.III default CLI/failure/replay/retention-preview qualification; P.I2 integrated2375546, ten registrations retired.
+Now: P.I1-I3 scoped qualification and final raw-budget finding follow-up PASS; candidate ready for integration.
+Next: integrate P, then bounded AIB consumer/artifact qualification; retain external/human requirements.
 Blockers: parent binary attachments/protection/AIB/external/human gates remain open; G technical review closed.
 Active47 adds only approved PROTECTION-P1..P7 to original40; prior assertions unchanged. SUMMARY final binding remains open.
 D/E completed receipts and all parent requirements retained; baseline62/allow edges unchanged.
@@ -24,7 +24,7 @@ Authority: continuing approval2026-12-08T22:59:37.698+08:00 remains limited to t
   atfc1ae39: exact P1-P7/22 nodes plus mandatoryQ8, <=3 increments, project-only offline scope.
 - [x] P.I1 - Protected control/default stopped-source owner, ordered fences and ordinary loose-Git project capsule; full restoration pending.
 - [x] P.I2 - Complete19-model verify/restore/readback, authenticated temporary read scope, populated families and physical-only rebind.
-- [ ] P.I3 - Replay/failure/default CLI/retention-preview qualification and focused closure; no deletion/runtime activation.
+- [x] P.I3 - P22/Q8/QR3/default CLI/replay/retention preview qualified; focused review/raw-budget repair signed off.
   P.I1 review packet `D:\AIGC\p-1210\i1-inputs-0809\review-packet.json`
   SHA0f444eb23f76a9b53fd10261cd8e6a3663ac7b2ab12b12432cb81383acf7f87d:
   parent verified27 owned hashes and31 unique PASS/9 normal-empty Jobs; six exact registrations retired after origin04dd135.
@@ -55,6 +55,25 @@ Authority: continuing approval2026-12-08T22:59:37.698+08:00 remains limited to t
   CONTROL/SID/command/native identity now gates temporary historical reads; RO flag alone grants nothing.
   Per-Job earlier/final differences are explicit; final QR tests cover shared read debit and lifetime.
   Packed-corruption/native/catalog/schema prior evidence reused only by unchanged dependency; P.III remains open.
+  P.III candidate: `D:\AIGC\p-1210\i3-handoff\review-packet.json`
+  SHAdfa66d01930f1531220985245e769ad31b7da91ab086a5e525d68abf52f2b934;
+  parent verified10 owned hashes,35 selected normal Jobs and exactP22/Q8/QR3 mapping (23fresh/10reused).
+  Selected evidence contains45 distinct testcases including owner smoke; not a fresh all33 or active47 run.
+  Initial i3-p2-purpose failed in pre-protection Git producer; identical later pass does not explain native cause.
+  Focused reviewer b5c17c02 checks P contracts/permissions/restore only; no broad parent re-audit.
+  Final P review P2 confirmed: authenticated raw-page/ObjectStore reads bypass shared observation byte debit.
+  Genuine restored public reads returned9,437,184 bytes under8,388,608 limit; only52,038 Git bytes charged.
+  `D:\AIGC\p-final-review-1210\r1642-raw-cap` retains failure; candidate not approved for commit.
+  Same implementer must admit/debit actual raw/F object reads before IO through the existing live scope;
+  preserve permissions, non-scoped behavior and nested counters. No wholesale P/G/H rerun or new budget.
+  Raw-budget repair packet d892fe64920f7dcbb5e67417d98290bfe2486f19336b4c6d445f519a7f21de16:
+  `D:\AIGC\p-1210\i3-rawfix-handoff\review-packet.json`; parent verified21 candidate paths,
+  16 unique PASS/7normal Jobs including unchanged original counterexample, actual F and QR/default CLI.
+  Scoped mapped IO stays on caller thread to retain its read port; non-scoped parallel behavior unchanged.
+  Before-read native admission/shared debit covers raw files and objects, no failed-read refund;
+  existing permission guards/oracles remain unchanged. Reviewer b5c17c02 closed the finding and signed scoped P PASS.
+  Independent followup-1805-repro/owner both normal PASS (34.49/38.31s); parent verified raw JUnit/Job.
+  The unchanged counterexample now stops at7,340,032 payload bytes under8MiB. No full-W7/topic acceptance.
 - P refinement accepted: protected control -> retained receiver -> SQLite/Project -> archive locks;
   real default-disabled host adapter/CLI, project-only19-model closure and source-independent owner records.
   P22 plus mandatoryQ8 freeze populated-family/current-permission/source-loss qualifiers; no fake current authority.

@@ -3,6 +3,7 @@ from contextlib import contextmanager
 from contextvars import ContextVar
 from dataclasses import dataclass
 from pathlib import Path
+from hashlib import sha256
 import sqlite3
 from threading import get_ident
 from urllib.parse import parse_qs, unquote, urlsplit
@@ -14,6 +15,8 @@ import pywintypes
 from project_management.app.domain.protection import ProtectionError
 from project_management.storage.protection_native import NativeTree
 from project_management.storage.readonly_catalog import is_readonly_catalog
+from project_management.storage.read_port import using_read_port
+from project_management.app.domain.captures import ArchiveError
 
 
 _LIVE = ContextVar('project_protection_read_scope', default=None)
@@ -112,6 +115,40 @@ def require_scope(actor, project_id, archive_root=None):
     return frame
 
 
+class _ScopedFileReadPort:
+    def __init__(self, scope, members):
+        self.scope, self.members = scope, members
+
+    def read(self, path, *, limit, expected_size):
+        frame = self.scope
+        if current_scope() is not frame:
+            _deny()
+        from project_management.app.domain.contracts import ProjectActor
+        frame.check(ProjectActor(frame.actor), frame.project_id, frame.root / 'archive')
+        try:
+            key = path.relative_to(frame.root).as_posix()
+        except ValueError:
+            _deny()
+        member = self.members.get(key)
+        expected_hash = frame.material['member_sha256'].get(key)
+        if member is None or expected_hash is None:
+            _deny()
+        member._validate(False)
+        size = member.size
+        if type(limit) is not int or limit < 0 or size > limit:
+            raise ArchiveError('ARCHIVE_MANIFEST_INVALID')
+        if expected_size is not None and size != expected_size:
+            raise ArchiveError('ARCHIVE_RAW_PAGE_INTEGRITY_FAILED')
+        # Admission uses the held file's actual size, not a caller's estimate.
+        # Once reserved, IO/hash failures and retrying stores never refund it.
+        frame.budget.reserve_read(size)
+        data = member.read(limit=size, check=frame.budget.check)
+        if len(data) != size or sha256(data).hexdigest() != expected_hash:
+            raise ArchiveError('ARCHIVE_RAW_PAGE_INTEGRITY_FAILED')
+        frame.budget.check()
+        return data
+
+
 class _ScopedGit:
     def __init__(self, original, scope):
         self.original, self.scope = original, scope
@@ -145,7 +182,7 @@ def bound_read_repository(repository):
 
 @contextmanager
 def _install_scope(*, actor, project_id, command_id, control_root, root, identities,
-                   budget, validate_owner, receipt, material, request, catalog_metadata, archive_bytes):
+                   budget, validate_owner, receipt, material, request, catalog_metadata, archive_bytes, read_members):
     if current_scope() is not None:
         _deny()
     validate_owner()
@@ -165,7 +202,8 @@ def _install_scope(*, actor, project_id, command_id, control_root, root, identit
         frame.active = True
         token = _LIVE.set(frame)
         frame.check(actor, project_id, root / 'archive')
-        yield frame
+        with using_read_port(_ScopedFileReadPort(frame, read_members)):
+            yield frame
         frame.check(actor, project_id, root / 'archive')
     finally:
         frame.active = False

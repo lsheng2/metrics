@@ -3,6 +3,8 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from itertools import islice
 
+from project_management.storage.read_port import current_read_port
+
 
 def _read(function, value, check):
     check()
@@ -15,7 +17,9 @@ def _read(function, value, check):
 def ordered_read_map(function, items, check):
     items = tuple(items)
     check()
-    if len(items) < 2:
+    # A held read port may bind native handles and authority to the calling thread.
+    # Do not silently drop that capability (or mint it on a worker thread).
+    if len(items) < 2 or current_read_port() is not None:
         yield (_read(function, item, check) for item in items)
         return
     iterator = iter(items)

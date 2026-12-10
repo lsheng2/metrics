@@ -130,18 +130,24 @@ class NativeHandle:
         if not owner_access:
             fail('PROTECTION_OWNER_UNAVAILABLE')
 
-    def read(self, limit=512 * 1024**2):
+    def read(self, limit=512 * 1024**2, *, check=None):
+        if check is not None:
+            check()
         self._validate(False)
         if self.size > limit:
             fail('PROTECTION_LIMIT_EXCEEDED')
         self.api.SetFilePointer(self.handle, 0, 0)
         chunks, remaining = [], self.size
         while remaining:
+            if check is not None:
+                check()
             _, data = self.api.ReadFile(self.handle, min(remaining, 65536))
             if not data:
                 fail('PROTECTION_SOURCE_CHANGED')
             chunks.append(data)
             remaining -= len(data)
+        if check is not None:
+            check()
         return b''.join(chunks)
 
     def write(self, raw):

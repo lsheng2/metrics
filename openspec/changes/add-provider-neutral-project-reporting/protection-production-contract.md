@@ -1,6 +1,9 @@
-# P pre-freeze: production ownership, catalog closure and source loss
+# P: production ownership, catalog closure and source loss
 
-Proposed only. This refines P1–P7; no installation/all-W7 closure or runtime activation.
+Implemented and scoped technically qualified. This refines P1–P7; no installation/all-W7
+closure or actual runtime activation is implied. Baseline statements below describe proposal-time gaps.
+Current operations and limitations are documented in `docs/operations/project-protection.md`;
+`tasks.md` binds the final review and shared raw-read budget repair.
 No donor code, existing receiver contract or approved G/H oracle is changed.
 
 ## 1. Feasible missing production seam, explicitly inside P.I1

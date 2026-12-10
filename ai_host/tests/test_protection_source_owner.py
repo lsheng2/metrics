@@ -86,6 +86,11 @@ def test_default_cli_owned_backup_verify_status_preserves_receiver_generation(tm
         assert verified['state'] == 'verified'
         assert verified['deadline_at'] == copied['deadline_at']
         assert cli(fixture.project_id, 'status', '--command-id', key) == verified
+        from project_management.tests.protection_proposal_support import payload_bytes
+        before = payload_bytes(tmp_path / 'backup')
+        retained = cli(fixture.project_id, 'retention-preview', '--backup-command', key)
+        assert retained['delete_allowed'] is False and retained['candidates'] == [] and retained['blockers']
+        assert payload_bytes(tmp_path / 'backup') == before
     request = json.loads((tmp_path / 'owner-control' / 'commands' / key / 'request.json').read_bytes())
     assert request['source']['receiver_binding'] == binding
     assert json.loads((tmp_path / 'host-state' / 'ai-base' / 'receiver-binding.json').read_bytes()) == binding
