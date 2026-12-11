@@ -1,5 +1,5 @@
 {
-  "status": "SDK16_QUALIFIED_SOC_EXECUTION_BLOCKED_ON_PUBLIC_RECOVERY_CONTROL_CONTRACT",
+  "status": "RG_HELD_DISPATCH_CHECKPOINT_APPROVED_SOC_EXECUTION_STILL_INACTIVE",
   "basis": "Installed project slice at AIB12eed7e and read-only canonical session readiness assessment.",
   "authority": "Continuing delegated technical authority; no real data migration or external activation.",
   "outcome": "Declared draft-session create/list/detail/cancel/reload with principal isolation and atomic CAS; route-only capability remains.",
@@ -402,6 +402,48 @@
     "status": "Proposal only; public control contract/oracles and new exact Checkpoint1 required. No SDK17 allocation, App activation, model-purpose consent or implementation approval inferred.",
     "budget": "One focused control-contract/readiness preparation after explicit owner decision, not another unrelated artifact wave."
   },
-  "handoff_frontier": "Address the named public recovery-control gap before freezing SoC executable extraction. Preserve SDK16 and all completed slices; the next gate is exact RG control/oracle agreement, not more preview construction.",
+  "recovery_gate_preparation_decision": {
+    "approved_on": "2026-12-12",
+    "authority": "Continuing technical delegation and explicit autopilot continuation; readiness/oracle authoring only, not implementation Checkpoint1.",
+    "selected_seam": "RuntimeSettings.task_dispatch_mode automatic(default)/held, instance-local owned-original-request Task facade release and blocking mirror, actual mode in availability.",
+    "nonnegotiable": "Held applies before recovery to new and recovered task sends; observation/cancel remain real Core operations. No durable consent bit, second queue, ordinary recovery/pause change or implicit App model-use grant.",
+    "first_proof": "Controlled public-produced queued crash image against actual installed SDK16, synthetic receivers only; distinguish a measured send/counterexample from the prior static order proof.",
+    "acceptance": "Author exact RG1..4 pending oracles, consumer/public-shape amendment census and bounded readiness; preserve active85 and all existing default/pause/recovery assertions.",
+    "budget": "One contract/readiness packet, then exact source checkpoint decision; no SDK17 allocation, App activation or live calls."
+  },
+  "recovery_gate_request_identity_decision": {
+    "approved_on": "2026-12-12",
+    "basis": "Installed SDK16 request_payload/request_digest and stored-request equality omit correlation_id; it appears only in public DTO declaration/validation, not durable execution identity.",
+    "choice": "Release takes the full RunSubmit DTO but compares the existing durable execution-request identity plus owned App/principal/key and current definition digest/structural fingerprint. correlation_id is explicitly excluded correlation metadata.",
+    "preserve": "Keep public DTO correlation validation and ordinary start/lookup idempotency unchanged. Do not persist/backfill correlation or claim an absent historical value was originally None.",
+    "rationale": "Correlation metadata is not data-use authority and cannot select another run; adding a persistence migration solely for it is unnecessary for the current contract.",
+    "oracle": "Include changed-correlation same-identity positive control and independent conflict negatives for every durable identity/definition dimension.",
+    "measured_gap": "sdk-recovery-gate-readiness-1212/counterexample-01: pre-start lookup/cancel RuntimeNotRunning; after startup pause blocks new admission but R2 still receives original queued K. Key/deadline retained; previously dispatched blocker indeterminate/not resent. Synthetic only, normal34.132s Job.",
+    "scheduler_gate": "Before freeze define bounded held admission/eligibility in the existing scheduler; unreleased work must not monopolize execution slots or starve an independently released run. No unbounded queue, budget refund or ordinary automatic ordering change.",
+    "scope": "Resume readiness only; not SDK implementation, SoC activation or Checkpoint1/2."
+  },
+  "recovery_gate_checkpoint_1": {
+    "approved_on": "2026-12-12",
+    "freeze_commit": "0554a1bc50a405c3191f753d5841027049c69d66",
+    "authority": "Continuing delegated technical authority for one explicit held-dispatch SDK increment; no App model-use or human acceptance.",
+    "features": 89,
+    "original_objects_unchanged": 85,
+    "appended_stories": 4,
+    "actual_nodes": 36,
+    "readiness_root": "D:\\AIGC\\m13-replacement-1210\\sdk-recovery-gate-readiness-1212-r3",
+    "receipt_sha256": "d6b46e7d6e4b728f91d20b085cf654c4aa86c52c13ded5f6422ee5238d358ded",
+    "manifest_sha256": "6ffc410727a9c90b04d7091f7e731b6abf220e21554e316d0fb7b842e7a072b9",
+    "parent_verified": "460closed artifact hashes and8proposal/oracle hashes; exact85+4 append. Prior measured SDK16 counterexample44files preserved and not rerun.",
+    "independent_readiness": "Validation Engineer closed ordinary-held TASK/Chat isolation, exact-once cancel/expiry/debt capacity return, and release lifecycle/loop/DTO gaps. Live blocking check is injected post-commit reply ambiguity, not natural pre-commit timeout proof.",
+    "readiness": "8automatic fixture controls PASS,36xfail/36CALLmissingAPI,zeroerrors; RG0/4. Original failed fixtures/authoring remain.",
+    "public_changes": "Strict RuntimeSettings.task_dispatch_mode automatic(default)/held; async release(principal,RunSubmit), blocking mirrors, actual mode field on AvailabilitySnapshot.",
+    "identity": "Existing durable execution identity+ownedApp/principal/key+currentdefinitiondigest/structuralfingerprint; correlation metadata excluded with DTOvalidation unchanged. No payload/schema/backfill.",
+    "scheduler": "Held new tasks consume existing waiting capacity. Existing condition checks cancel/expiry, eligibility, then active limit; ineligible work holds no active slot. Existing reserve_recovered debt preserved; new admission bounded. Zero max_queued_runs already invalid. No new FIFO/queue/budget refund.",
+    "error_order": "Frozen proposal/spec precedence and existing codes; terminal/uncertain unchanged, live expiry timed_out/deadline_exceeded, expired-at-restart existing indeterminate/run_interrupted.",
+    "exact_amendments": "r3/proposed/design.patch and blocking-callers.patch only; two release additions to old caller helper arrays, no old assertion weakening. task-dispatch-control spec/4rows already integrated at freeze.",
+    "budget": "One SDK source increment; strict36 plus affected controls/default automatic/Chat/pause/recovery and independent review, then replan.",
+    "not_authorized": ["SoC activation/model-purpose consent", "Durable release flags/new queue/status/payload schema", "Private journal operations or model-disable workaround", "SDK16 overwrite/consumer upgrade", "Live models/providers/data migration", "Whole-topic closure"]
+  },
+  "handoff_frontier": "Implement only the exact frozen RG held/release source contract. Preserve default automatic/Chat/pause behavior and all immutable artifacts; SoC executable definition and consent remain later.",
   "not_authorized_here": ["Real user database migration", "SDK changes", "AI/RAG/collateral/bridge/UI activation", "Existing installed upgrade", "Whole-topic closure"]
 }

@@ -4,8 +4,8 @@ This is the sole execution authority; historical checkboxes are not current task
 
 ## Now / Next / Blockers
 
-Now: SDKdev16 artifact29c7f21 qualified; AIBd49299f records installed-source recovery-control gap. SoC extraction freeze is blocked, not activated; existing source/artifact qualifications remain valid.
-Next: review/freeze SDK held-start + original-request per-run release prerequisite (RG1..4), with public observation/cancel while held; no private SQL, model-disable workaround or ordinary recovery change.
+Now: SDK16 gap measured; AIB0554a1b freezes RG4/36nodes after independent readiness fixes. Original85 retained,89 registered;8controls/36pending/36RED are readiness,0RGGREEN.
+Next: one held-dispatch SDK source increment under Checkpoint1; current Core identity excludes correlation metadata, eligibility precedes active-slot promotion, automatic/Chat/pause semantics unchanged.
 Blockers: SDK16 can schedule recovered tasks before public lookup/cancel; pause is admission-only. Later SoC/external/human/SUMMARY gates remain; Dashboard47 unchanged and oldM13 quarantined.
 Authority/assumptions: continuing approval2026-12-08T22:59:37.698+08:00; admitted dev12/de8c007, synthetic nonhost, Job300s/cleanup5s; no real providers/models/data migration.
 
@@ -33,8 +33,8 @@ Authority/assumptions: continuing approval2026-12-08T22:59:37.698+08:00; admitte
 - [x] SOC.MATERIAL.SOURCE - Checkpoint 1: approved 2026-12-11 (6272e7b437177e507bfa2c3526f3730d04d3d8e7); source46c605e qualified6/6 with exact stage supersessions and independent lock-finding closure. Receipt holds scope; not Checkpoint2.
 - [x] SOC.MATERIAL.ARTIFACT - AIB9be753f Appdev3 installed47+independent47; parent5510RECORD/120origins/14App179SDK checked, old8lanes retained. Next input-contract readiness is not analysis activation; receipt holds replan.
 - [x] SOC.INPUT.SOURCE - Checkpoint 1: approved 2026-12-11 (b41550d55d7e354396fb28c6c1e903b58fa1389b); source57bf0bb INPUT6/6 and independent71+9 qualified. Sealed preview is not dispatch authority; exact scope in receipt.
-- [x] SDK.TASKS-ONLY.SOURCE - Checkpoint 1: approved 2026-12-11 (48cb31b4e1d18b118d929ed2e67ffab3f69cc18c); sourcec4dd240 TO6/6 and WAL-framing finding closed, exact RO/signature changes only. Not arbitrary tamper authentication or Checkpoint2.
-- [x] SDK.TASKS-ONLY.ARTIFACT - AIB29c7f21 privateSDK16 qualified173instances/165keys+independent70; exact formal test-child binding,180SDKmembers/5490RECORD/115origins. Failures retained; no consumer or SoC upgrade.
+- [x] SDK.TASKS-ONLY.SOURCE / SDK.TASKS-ONLY.ARTIFACT - Checkpoint 1: approved 2026-12-11 (48cb31b4e1d18b118d929ed2e67ffab3f69cc18c); sourcec4dd240/artifact29c7f21 qualified,173instances/165keys+independent70. Exact scope/limits/failures in receipt; no consumer upgrade.
+- [ ] SDK.RECOVERY-GATE.SOURCE - Checkpoint 1: approved 2026-12-12 (0554a1bc50a405c3191f753d5841027049c69d66), continuing authority; one RG4 SDK increment with exact public-shape/two-caller additions, no schema/payload or automatic policy change. Not Checkpoint2.
 - Checkpoint 1: P approved under continuing owner authority2026-12-09T23:33:33+08:00
   atfc1ae39: exact P1-P7/22 nodes plus mandatoryQ8, <=3 increments, project-only offline scope.
 - [x] P.I1 - Protected control/default stopped-source owner, ordered fences and ordinary loose-Git project capsule; full restoration pending.
