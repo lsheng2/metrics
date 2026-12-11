@@ -1,5 +1,6 @@
 {
-  "status": "SOURCE10_VERIFIED_INDEPENDENT_REVIEW_PENDING",
+  "status": "SOURCE_INTEGRATED_INSTALLED_QUALIFICATION_PENDING",
+  "aib_commit_and_verified_origin": "1e065a9cd432db9822edbef83438574b8ab48418",
   "aib_freeze": "463c52b60eef18dbb8a1de7bb093cd618f638e08",
   "runtime_source": "8d9c098978b79097a888bd0a03ad3bfe3fe95577",
   "authority": "Continuing delegated technical approval; not human acceptance.",
@@ -27,6 +28,26 @@
     "source_scope": "SDK unchanged; only SoC App source/helper/resource, four marker deletions, and current SoC documentation.",
     "review": "Independent source review in progress; source-only qualification."
   },
+  "review_p2": {
+    "finding": "Canonical positive integer limit has no maximum; direct SQLite binding overflowed for values beyond signed64.",
+    "initial_review": "Independent10PASS did not cover the boundary; reviewer withheld signoff.",
+    "actual_red": "limit-red-01:12PASS/3FAIL, zero errors/skips. 2**63,10**100 and1e40 returned500 even on empty stores.",
+    "fix": "Convert schema-valid integer values to int and saturate only the SQL LIMIT binding at signed64 maximum. No public schema maximum or reinterpretation as422.",
+    "green": "source-green-02:15PASS, zero failures/errors/skips; normal root0/complete-empty/no-emergency.",
+    "new_checks": "Signed64 maximum,2**63,10**100,1.0 and1e40 on empty/populated lists and exclusive cursors.",
+    "scope": "Only store LIMIT conversion and supplemental tests changed; canonical resource/frozen four stories unchanged.",
+    "review_closure": "Same reviewer closed P2 after two-file inspection and independent5PASS; normal root0/complete-empty/no-emergency.",
+    "review_junit_sha256": "0786127beb924210a3f01e652c0439eb8ed61e20af72c228841f15409694c89b",
+    "review_job_sha256": "3ca4fcad60cae3c960d70dac0ceb8fe969de1fe2e52ce80aa206f7f40fcf4c43"
+  },
+  "next_artifact_increment": {
+    "approval": "One finite private artifact/installed consumer increment under continuing delegated authority; no additional workflow implementation.",
+    "reserved_sdk_version_subject_to_uniqueness": "0.1.1.dev15+qualification.socprojects1",
+    "reserved_app_version_subject_to_uniqueness": "0.1.1.dev1+qualification.socprojects1",
+    "scope": "New SDK wheel from1e065a9 with version-only staging, new SoC App manifest/wheel, fresh isolated installed environment, actual fifteen project/edge cases and artifact/resource/origin checks.",
+    "test_environment_binding": "Installed lane may set only test helper SOURCE to the pre-admitted installed site-packages root; all business assertions and canonical fixture remain unchanged. Product must load entirely from installed wheels, never source paths.",
+    "constraints": "No overwrite of frozen wheels/environments, old M13 reuse, extra workflows, real models/providers, blanket Sample/RCA/Dashboard upgrade or fullSoC claim."
+  },
   "budget": "One usable project source milestone, then replan.",
-  "not_claimed": ["Independent source signoff", "Installed SDK/App", "UI", "Sessions/collateral/AI/RAG", "Bridge or external mutation", "Full61 acceptance", "Whole-topic closure"]
+  "not_claimed": ["Cross-vendor review", "Installed SDK/App", "UI", "Sessions/collateral/AI/RAG", "Bridge or external mutation", "Full61 acceptance", "Whole-topic closure"]
 }
