@@ -7,8 +7,8 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: AIB12eed7e private project slice installed15 qualified; session readiness/3155hashes verified: closure/fullvalidators/1466checks,8pending/8RED,0businessGREEN.
-Next: freeze six new session objects/delta and exact checkpoint; then one source vertical with authorized canonical/oracle/metadata supersessions. See session decision receipt.
+Now: AIB21f57e1 freezes67 features (original61 plus six session objects/eight nodes); exact Checkpoint1 recorded. Session business0/6; installed15 stays project-only.
+Next: implement one declared draft-session source vertical with exact canonical/oracle/metadata supersessions, strict8/project-P2/canonical gates and independent source review; then replan.
 Blockers: later SoC workflow/external/human gates remain. Old M13 is quarantined, not a prerequisite; burst-read observation retained.
 Active47 adds only approved PROTECTION-P1..P7 to original40; prior assertions unchanged. SUMMARY final binding remains open.
 Assumptions: admitted dev12/de8c007, synthetic nonhost, original Job300s/cleanup5s; no real providers/models/data migration.
@@ -34,7 +34,15 @@ Authority: continuing approval2026-12-08T22:59:37.698+08:00 remains limited to t
 - [x] SOC.PROJECT.PREP - Checkpoint1 approved463c52b under continuing authority; `evidence/aib-soc-project-source.json`, one source milestone.
 - [x] SOC.PROJECT.SOURCE - Integrated1e065a9: four stories+11 focused cases strictPASS; independent P2 closed, not installed/fullSoC.
 - [x] SOC.PROJECT.ARTIFACT - Integrated12eed7e; SDKdev15/SoCdev1 installed15PASS, approved origin-only binding, no business assertion changes.
-- [ ] SOC.SESSION.PREP - Freeze declared draft/cancel, owner-CAS and explicit synthetic migration; preserve61 until exact supersession approval.
+- [x] SOC.SESSION.PREP - AIB21f57e1 freezes declared draft/cancel, owner-CAS and explicit synthetic migration; original61 retained, six objects/eight nodes appended exactly.
+- Checkpoint 1: approved 2026-12-11 (21f57e1e9585cfb8c3966c68eb585ffbacd1c786), under continuing user technical authority and the explicit handoff directive.
+  One coherent App-local source milestone binds six inseparable acceptance stories to one schema/route stage.
+  Activate only the sealed candidate-canonical.patch, four-replacement/two-function old-oracle patch,
+  and metadata-supersession-01.json (SHA4314a9d1c791108a4b957e34991ac72fcfecee0afca4ee5f7836fdfd2a3aa33b).
+  Preserve project DDL/business/P2, six canonical negative assertions, empty capabilities and all original evidence.
+  Freeze gates: OpenSpec strict, scoped size/whitespace9, exact append6/nodes8 and unchanged original19 test files.
+  Reuse readiness receipt26ae2dc8 for unchanged executable inputs, not business success. No new installed/data/external authority.
+- [ ] SOC.SESSION.SOURCE - Implement and qualify strict8 plus project/P2 and canonical/resource consumers; independent review, current docs, commit/push and bounded replan.
 - Checkpoint 1: P approved under continuing owner authority2026-12-09T23:33:33+08:00
   atfc1ae39: exact P1-P7/22 nodes plus mandatoryQ8, <=3 increments, project-only offline scope.
 - [x] P.I1 - Protected control/default stopped-source owner, ordered fences and ordinary loose-Git project capsule; full restoration pending.

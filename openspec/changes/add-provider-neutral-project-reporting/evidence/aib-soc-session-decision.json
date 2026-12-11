@@ -1,5 +1,5 @@
 {
-  "status": "READINESS_VERIFIED_AWAITING_EXACT_FREEZE_CHECKPOINT",
+  "status": "EXACT_FREEZE_CHECKPOINT_SOURCE_AUTHORIZED",
   "basis": "Installed project slice at AIB12eed7e and read-only canonical session readiness assessment.",
   "authority": "Continuing delegated technical authority; no real data migration or external activation.",
   "outcome": "Declared draft-session create/list/detail/cancel/reload with principal isolation and atomic CAS; route-only capability remains.",
@@ -42,6 +42,17 @@
     "scope": "Only existing SOC-PROJECT-SURFACE behavior/scenario and three exact spec text replacements; ID/test selector and all other objects retained.",
     "activation": "With coherent implementation and approved two-function old-oracle patch, not with preparation-only new-six append."
   },
-  "handoff_frontier": "Do not rerun verified preparation because earlier proposal prose says NOT_RUN. Next integrate exact six-object append/delta, freeze/checkpoint, then one source vertical; apply narrowly authorized old-oracle/canonical/metadata supersessions coherently.",
-  "not_authorized_here": ["Production implementation before checkpoint", "Real user database migration", "SDK changes", "AI/RAG/collateral/bridge/UI activation", "Installed upgrade", "Whole-topic closure"]
+  "checkpoint_1": {
+    "approved_on": "2026-12-11",
+    "aib_commit": "21f57e1e9585cfb8c3966c68eb585ffbacd1c786",
+    "authority": "Continuing technical delegation plus explicit handoff instruction to freeze and implement.",
+    "features": 67,
+    "original_features_unchanged": 61,
+    "exact_appended_objects": 6,
+    "exact_nodes": 8,
+    "scope": "One coherent App-local source vertical; exact sealed canonical, two-function oracle and metadata supersessions only. No Checkpoint2.",
+    "freeze_checks": "OpenSpec strict; scoped size/whitespace9; exact append/delta; original19 test files and six executable proposal inputs hash-identical."
+  },
+  "handoff_frontier": "Implement one approved source vertical, then strict8/project-P2/canonical/resource checks and independent source review. Preserve readiness and failed attempts; replan before any new artifact qualification.",
+  "not_authorized_here": ["Real user database migration", "SDK changes", "AI/RAG/collateral/bridge/UI activation", "Installed upgrade", "Whole-topic closure"]
 }
