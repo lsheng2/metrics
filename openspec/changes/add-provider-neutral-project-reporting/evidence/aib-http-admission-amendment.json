@@ -1,5 +1,5 @@
 {
-  "status": "SOURCE_VERIFIED_ARTIFACT_QUALIFICATION_PENDING",
+  "status": "SOURCE_INSTALLED_AND_CHANGED_BROWSER_SCOPED_QUALIFIED",
   "aib_freeze": "f7b05698fa710036c2608ea5db1b4b9078c235fa",
   "authority": "Continuing delegated user technical authority; not human product acceptance.",
   "original_manifest": "D:\\AIGC\\m13-replacement-1210\\chat-http-amendment-1211\\artifact-manifest.json",
@@ -41,10 +41,33 @@
     "docs_impact": "API/reference and recovery: Runtime-Output-Contracts.md, API-Schema-Plan.md and design registry.",
     "unchanged_sdk_guide": "Application-SDK-Interface-Spec.md describes distinct legacy Chat/task-run/1 surfaces; no wire or client change there."
   },
-  "next": ["New immutable SDK candidate and affected installed consumers"],
+  "installed_increment": {
+    "aib_commit_and_verified_origin": "3ffcbfecedf1fff9707a5c6a29877349f6dfeb4e",
+    "packet": "D:\\AIGC\\m13-replacement-1210\\chat-http-artifacts-1211\\review-packet-01\\review-packet.json",
+    "sha256": "b887eec3cb50da9b8b5ef279b3f65bbee2bd1c4cbc93e299c507737671c417ca",
+    "parent_admission_sha256": "f724276a3db6cc3002df3e31f26d34fe9b60c834b81235362a80f3273826c98d",
+    "sdk_sha256": "05d3fbd703bf2c6199e647865c6dcf84ea07cea2383b869c64bc0d3cbb95c8c2",
+    "sample_sha256": "b910083c23bffbcd689f340574d9156b254dc5732abd3d6d870838a5f2d15073",
+    "rca_sha256": "1408c303a79dc9d0f4cc0de4b0a8c949298180755a4a9aec8ee880d2606c1906",
+    "checks": "Sample25HTTP+4App and RCA25HTTP+2App;13 normal Jobs. Guard41, actual prefixes/schemes, RECORDs and installed origins checked.",
+    "new_lanes": "chathttp1-build-env/chathttp1-sample-env/chathttp1-rca-env; original base and guards unchanged.",
+    "reuse": "SDK177/178 and Sample10/RCA20 product members byte-identical; changed services.py qualified, old normal journeys not counted as fresh.",
+    "coordination_deviation": "Intermediate readiness notice was bundled with execution results; parent independently verified artifacts before browser admission."
+  },
+  "browser": {
+    "packet": "D:\\AIGC\\m13-replacement-1210\\chat-http-browser-1211-01\\evidence-packet-01\\evidence-packet.json",
+    "sha256": "197f05a6eb747d8d0742ba8af035f9970a2309ba77bb8f47f4602fe17d877d1f",
+    "fresh_pass": 2,
+    "parent_checked_hashes": 473,
+    "behavior": "Both actual Apps show503/retained_bytes_exhausted with no Retry-After, one target POST/key, no reload POST, no target row/provider call and unchanged complete App-store bytes.",
+    "lifecycle": "Both final root0/normal/complete-empty/no-emergency; original300/5.",
+    "old_seven": "Dependency-bound historical evidence only, not newly executed.",
+    "followup": "Existing GET503/http_admission_limited with Retry-After2 observed on simultaneous blocker completion; retained as separate read-backpressure/UX observation, not proven changed-code regression. Broad burst-load behavior remains unqualified."
+  },
+  "next": ["Integrate immutable candidate increment", "Resume remaining neutral-backend and SoC frontier"],
   "reserved_versions_subject_to_allocation_uniqueness": {
     "sdk": "0.1.1.dev14+qualification.chathttp1",
     "apps": "0.1.1.dev3+qualification.chathttp1"
   },
-  "not_claimed": "Full51 acceptance, new wheel/install/browser qualification, Dashboard promotion or whole-topic closure."
+  "not_claimed": "Full51 acceptance, broad burst-load/recovery UX qualification, Dashboard promotion or whole-topic closure."
 }

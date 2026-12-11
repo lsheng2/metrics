@@ -7,14 +7,13 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: AIB47b779c/origin verified: HTTP-ADM source36PASS;8 HTTP cells repaired, refusals/UNKNOWN preserved. Prior Appf76b522 proof retained.
-Next: new immutable SDK/App candidate increment from47b779c and fresh admitted environments; no dev13/dev2 overwrite.
-Blockers: HTTP source repair not yet in installed candidates; old M13 unadmitted; SoC/external/human/topic gates remain.
+Now: AIB3ffcbfe/origin integrated: HTTP source36PASS, immutable dev14/dev3 installed56PASS and2 actual browser errors qualified.
+Next: prepare SOC.N1 acceptance from existing SoC construction contract; no product activation, invented external protocol or completed-child rerun.
+Blockers: old M13 unadmitted; SoC/external/human/topic gates remain. Separate burst-read throttling observation retained, not fixed.
 Active47 adds only approved PROTECTION-P1..P7 to original40; prior assertions unchanged. SUMMARY final binding remains open.
 D/E completed receipts and all parent requirements retained; baseline62/allow edges unchanged.
 Assumptions: admitted dev12/de8c007, synthetic nonhost, original Job300s/cleanup5s; no real providers/models/data migration.
-Files: AIB SoC verification/tests/current guide; paired repair evidence and consumer contract; prior Dashboard product unchanged.
-All F/G.I1 registration receipts retired after verified origin integration; baseline62/allow edges unchanged.
+Files: App candidate pins/current guides/paired evidence; next SoC acceptance only. Dashboard product and baseline62 unchanged.
 Untracked user feedback excluded from integration. Human acceptance is not inferred.
 Authority: continuing approval2026-12-08T22:59:37.698+08:00 remains limited to the existing plan.
 
@@ -34,7 +33,8 @@ Authority: continuing approval2026-12-08T22:59:37.698+08:00 remains limited to t
 - [x] RCA.I2 - FINALIZE-BINDING17/direct/DTO/UI qualified; receipt `evidence/aib-legacy-rca-repair.json`,59PASS + independent7 + mounted journey.
 - Checkpoint 1: HTTP-ADM approved at AIBf7b0569 under continuing authority; eight HTTP cells and four exact EXP-37 expectations superseded.
 - [x] HTTP-ADM.I1 - Source36PASS/docs, exact23-node identity erratum; HTTP-ADM5/5, scoped9/51. `evidence/aib-http-admission-amendment.json`.
-- [ ] HTTP-ADM.I2 - New immutable SDKdev14/Appdev3 candidates and affected installed consumers; no broad original51 rerun or Dashboard promotion.
+- [x] HTTP-ADM.I2 - Immutable SDKdev14/Appdev3 installed56PASS plus2 browser error cases; no broad51 rerun or Dashboard promotion.
+- [ ] SOC.N1.PREP - Freeze first honest SoC App source oracle from accepted construction packet; no product/real bridge/RAG readiness claim.
 - Checkpoint 1: P approved under continuing owner authority2026-12-09T23:33:33+08:00
   atfc1ae39: exact P1-P7/22 nodes plus mandatoryQ8, <=3 increments, project-only offline scope.
 - [x] P.I1 - Protected control/default stopped-source owner, ordered fences and ordinary loose-Git project capsule; full restoration pending.

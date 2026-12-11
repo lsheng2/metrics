@@ -3,6 +3,7 @@
   "aib_commit": "f76b52217105297c83d3a3e4dbac38faf97ca85e",
   "aib_origin_main_verified": true,
   "scope": "New Sample and RCA AppPackages, not legacy desktop migration or whole-topic acceptance.",
+  "current_followup": "Historical dev2/dev13 receipt retained. New dev3/dev14 source/installed/browser HTTP repair is recorded in aib-http-admission-amendment.json; old artifacts are not patched.",
   "packet": "D:\\AIGC\\m13-replacement-1210\\apps-qualification-1211\\review-packet-01\\review-packet.json",
   "packet_sha256": "64b6b1944290389e4849e22dca81a2713bd21b426307cd9b7dbec0432e6198e1",
   "parent_verified": {
@@ -58,11 +59,11 @@
   },
   "open_sdk_issue": {
     "id": "retained_bytes_exhausted-http500-masking",
-    "status": "OPEN_CONFIRMED",
+    "status": "HISTORICAL_DEV13_CONFIRMED_RESOLVED_IN_NEW_DEV14_CANDIDATE",
     "evidence": "Packet03 retains original-profile transparent public facade observation: RuntimeOperationError(retained_bytes_exhausted) becomes HTTP500 internal_error.",
     "cancellation_fixture_explanation": "Three131433-byte reservations plus even target output131072 exceed524288. The original request was not admitted, so those failures are not cancellation coverage.",
     "not_fixed_by": "Concurrency1 fixture and corrected terminal-button assertion",
-    "next_boundary": "Shared SDK HTTP error projection needs a bounded contract/test repair and a new immutable runtime candidate; never overwrite dev13 or these App wheels."
+    "next_boundary": "Bounded repair and new dev14/dev3 qualification are recorded in aib-http-admission-amendment.json at AIB3ffcbfe; immutable dev13/dev2 here retain original behavior."
   },
   "not_claimed": ["Legacy profile replacement", "Live models/providers", "Full neutral-backend/SoC implementation", "Human acceptance", "Whole-topic closure"]
 }
