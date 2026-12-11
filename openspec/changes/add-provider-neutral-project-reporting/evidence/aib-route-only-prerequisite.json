@@ -1,0 +1,27 @@
+{
+  "status": "APPROVED_SOURCE_IMPLEMENTATION_PENDING",
+  "aib_freeze": "42122a4b9ee56e00dd196bfdbf355ae67f64d533",
+  "authority": "Continuing delegated user technical authority; not human acceptance.",
+  "scope": "Explicit route-only AppPackage as prerequisite to real SoC project routes, without dummy agents or temporary501 callbacks.",
+  "packet": "D:\\AIGC\\m13-replacement-1210\\route-only-freeze-1211\\freeze-packet-01",
+  "receipt_sha256": "8dd80f8f97d6a3c58522ef6c591da756b51a3cbe9f554886920b8cff7bd7c7cf",
+  "manifest_sha256": "58b28a64958f5f18cba168e07d3237c315975381f84e47976ed5e5b2d8dc6303",
+  "parent_verified_content_hashes": 326,
+  "oracle": {
+    "original_features_preserved": 51,
+    "new_features": 6,
+    "new_nodes": 18,
+    "pending_xfail": 18,
+    "actual_constructor_red": 18,
+    "errors": 0,
+    "recovery_or_producer_assertions_reached": false
+  },
+  "contract": [
+    "One App/runtime; valid nonempty routes, explicit empty agents, no model-dependent declarations.",
+    "No Chat/model dispatch; real async/blocking ASGI/WSGI App routes remain usable; Chat UI entry refuses404 before bootstrap.",
+    "Under existing state lock, read-only admission precedes writable open and recovery; reject prior AI artifacts without mutation.",
+    "Authentication-only audit, route-only restart and later additive agent capability remain supported."
+  ],
+  "budget": ["SDK source qualification", "Separately frozen SoC project consumer integration"],
+  "not_claimed": ["Implemented source", "Recovery protection verified", "New installed SDK", "SoC workflow", "Full57 acceptance", "Whole-topic closure"]
+}
