@@ -1,5 +1,5 @@
 {
-  "status": "SESSION_SOURCE_ARTIFACT_INTEGRATED_MATERIAL_SOURCE_CHECKPOINT_APPROVED",
+  "status": "MATERIAL_SOURCE_INTEGRATED_PRIVATE_ARTIFACT_QUALIFICATION_NEXT",
   "basis": "Installed project slice at AIB12eed7e and read-only canonical session readiness assessment.",
   "authority": "Continuing delegated technical authority; no real data migration or external activation.",
   "outcome": "Declared draft-session create/list/detail/cancel/reload with principal isolation and atomic CAS; route-only capability remains.",
@@ -153,6 +153,30 @@
     "budget": "One coherent source vertical, strict6 plus retained28/necessary owner checks, canonical/resource consumers and independent review, then replan.",
     "not_authorized": ["New HTTP routes or create_app parameter", "Chat/AI/RAG/indexing/apply/UI activation", "Real exporter/Designer facts", "SDK change", "Installed upgrade", "Real data migration", "Whole-topic closure"]
   },
-  "handoff_frontier": "Implement only the exact frozen material source vertical next. Reuse completed session source/artifact and material readiness by dependency; do not treat current local leases as real producer qualification.",
+  "material_source_integration": {
+    "aib_commit": "46c605e8facbbee076ca60f118ed40c8fc495395",
+    "origin_main_verified": true,
+    "receipt": "AIB openspec/changes/extract-embeddable-agent-runtime/evidence/w3/soc-material-source-20261211.json",
+    "receipt_sha256": "73601abd58db5e00e0a8366365ea82a9a750cd50803d5dbbec0683df9e89c825",
+    "parent_final": "D:\\AIGC\\m13-replacement-1210\\soc-material-source-1211\\parent-final-01\\receipt.json",
+    "parent_final_sha256": "082e5aa943ba49ff81e5239d40bb31db27d6283cc06e8e2baddc9de740a36a5f",
+    "qualified": "MAT6/6; strict34 plus13owner, independent34/11 then focused13 after actual reader-lock finding; canonical1466/resource retained by unchanged inputs.",
+    "finding": "Real COMMIT busy wait could publish after cancellation/deadline despite progress handler. Capture now acquires necessary exclusive lock before final checks/INSERT; stored read retains IMMEDIATE. Two REDs preserved; scoped independent signoff.",
+    "parent_verified": "3428original artifacts,246current dependencies,17committed Gitblob identities, final34/13/independent13 raw outcomes and normal Jobs.",
+    "scope": "Local trusted producer leases and immutable/current-authorized material only; source7/5/21, no route/task/AI/RAG/bridge/UI activation. InstalledAppdev2 remains session6.",
+    "coverage": "16/73 from scoped JUnit, not whole73. No real producer or human Checkpoint2."
+  },
+  "post_material_source_replan": {
+    "decision": "One App-only material artifact qualification, then replan task-input representation; no new SDK or broad consumer upgrade.",
+    "source": "46c605e8facbbee076ca60f118ed40c8fc495395",
+    "proposed_app_version_subject_to_uniqueness": "0.1.1.dev3+qualification.socmaterial1",
+    "sdk": "Reuse exact SDKdev15/99cb7c0c, unchanged source.",
+    "environment_subject_to_uniqueness": "D:\\AIGC\\m13-replacement-1210\\candidate-01\\socmaterial1-env",
+    "oracle": "Installed-only new material6+retained28+owner13=47; only pre-admitted support.SOURCE origin binding, no assertions or helpers changed.",
+    "bounds": "Existing guarded normal-I-B, ownedJob300/cleanup5 and unchanged innerbounds; offline resolved dependencies/RECORD/pipcheck/origins; preserve prior7 plus session2 environment.",
+    "budget": "One readiness/allocation and one artifact increment, independent review, then replan; two equivalent failures stop.",
+    "next_contract_gate": "Real snapshot-to-model representation and versioned citation/input contract not decided by opaque capture. Actual exporter/grant/property authority remains separate; no Designer protocol guessed."
+  },
+  "handoff_frontier": "Qualify only the new immutable material App in a fresh lane; do not rerun completed source/readiness. Keep actual producer and analysis-input representation separate from local lease proof.",
   "not_authorized_here": ["Real user database migration", "SDK changes", "AI/RAG/collateral/bridge/UI activation", "Existing installed upgrade", "Whole-topic closure"]
 }
