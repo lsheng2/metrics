@@ -1,5 +1,5 @@
 {
-  "status": "DESIGN_DECISIONS_APPROVED_ACCEPTANCE_PREPARATION_ONLY",
+  "status": "READINESS_VERIFIED_AWAITING_EXACT_FREEZE_CHECKPOINT",
   "basis": "Installed project slice at AIB12eed7e and read-only canonical session readiness assessment.",
   "authority": "Continuing delegated technical authority; no real data migration or external activation.",
   "outcome": "Declared draft-session create/list/detail/cancel/reload with principal isolation and atomic CAS; route-only capability remains.",
@@ -24,5 +24,24 @@
     "execution_approval": "Use new frozen repo-relative copies and existing admitted source lane. Proposed six named-column fixture adaptations/design registration stay in disposable copy; no real stores or broader environment review.",
     "remaining_decision_check": "Opaque ipVlnv mapping must preserve absent/empty/arbitrary strings without weakening ordinary ID constraints."
   },
+  "verified_readiness": {
+    "packet": "D:\\AIGC\\m13-replacement-1210\\soc-session-readiness-1211\\readiness-packet-01",
+    "receipt_sha256": "26ae2dc8d0e90341e46dafc08d9f17790b957f75355ae871bd7c91aa68bfd29e",
+    "manifest_sha256": "e7a2c5b154100a0304a97d47a4c41cf3e0a256d3930e4105e0aa01c510f4866b",
+    "parent_verified_hashes": 3155,
+    "canonical": "Candidate-only6tables/5views/17triggers, full validator and1466reference state checks passed; VLNV absent/empty/opaque and mutation negatives passed.",
+    "tests": "Pending8xfail and RED8call failures, no setup/collection errors; six session-create404, one missing migration API, one inactive amendment.",
+    "fixtures": "11synthetic checks and two-thread/two-runtime fixture qualified; this does not qualify product cancel CAS.",
+    "jobs": "Four selected Jobs root0/normal/complete-empty/no-emergency; earlier timeout/log failures retained.",
+    "business_features_done": 0,
+    "current_repo": "Only seven untracked proposal/test files; active61/canonical/resources/production unchanged."
+  },
+  "metadata_supersession": {
+    "path": "D:\\AIGC\\m13-replacement-1210\\soc-session-readiness-1211\\metadata-supersession-01.json",
+    "sha256": "4314a9d1c791108a4b957e34991ac72fcfecee0afca4ee5f7836fdfd2a3aa33b",
+    "scope": "Only existing SOC-PROJECT-SURFACE behavior/scenario and three exact spec text replacements; ID/test selector and all other objects retained.",
+    "activation": "With coherent implementation and approved two-function old-oracle patch, not with preparation-only new-six append."
+  },
+  "handoff_frontier": "Do not rerun verified preparation because earlier proposal prose says NOT_RUN. Next integrate exact six-object append/delta, freeze/checkpoint, then one source vertical; apply narrowly authorized old-oracle/canonical/metadata supersessions coherently.",
   "not_authorized_here": ["Production implementation before checkpoint", "Real user database migration", "SDK changes", "AI/RAG/collateral/bridge/UI activation", "Installed upgrade", "Whole-topic closure"]
 }

@@ -7,8 +7,8 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: AIB12eed7e/origin integrated: SDKdev15/SoCdev1 private wheels and15 installed checks verified; identity12/guard42, old artifacts unchanged.
-Next: run candidate-only session schema/guard closure and full validators, then eight pending/RED cases; exact supersession checkpoint before product changes.
+Now: AIB12eed7e private project slice installed15 qualified; session readiness/3155hashes verified: closure/fullvalidators/1466checks,8pending/8RED,0businessGREEN.
+Next: freeze six new session objects/delta and exact checkpoint; then one source vertical with authorized canonical/oracle/metadata supersessions. See session decision receipt.
 Blockers: later SoC workflow/external/human gates remain. Old M13 is quarantined, not a prerequisite; burst-read observation retained.
 Active47 adds only approved PROTECTION-P1..P7 to original40; prior assertions unchanged. SUMMARY final binding remains open.
 Assumptions: admitted dev12/de8c007, synthetic nonhost, original Job300s/cleanup5s; no real providers/models/data migration.
