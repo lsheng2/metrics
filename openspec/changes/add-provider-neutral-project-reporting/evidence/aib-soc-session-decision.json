@@ -1,5 +1,5 @@
 {
-  "status": "INPUT_PREVIEW_CHECKPOINT_APPROVED_SESSION_MATERIAL_QUALIFICATIONS_RETAINED",
+  "status": "INPUT_PREVIEW_SOURCE_INTEGRATED_EXECUTION_DEFINITION_PREPARATION_NEXT",
   "basis": "Installed project slice at AIB12eed7e and read-only canonical session readiness assessment.",
   "authority": "Continuing delegated technical authority; no real data migration or external activation.",
   "outcome": "Declared draft-session create/list/detail/cancel/reload with principal isolation and atomic CAS; route-only capability remains.",
@@ -237,11 +237,40 @@
     "canonical_amendment": "checks-01/program/candidate-canonical.patch and candidate-registry-guard.json; exact new input/intent/citation metadata/schema/5DDL plus registration only.",
     "stage_amendments": "checks-01/program/old-oracle.patch,old-oracle-AST-scope.json and literal postimages: fivefiles/sevenimports/tenstagecalls; current-spec-count.patch only approved count/current-target clauses. Old business assertions remain.",
     "format_only": "Integrated SOC-INPUT-3's physical-byte/no-eviction and token-fit constraints as AND clauses in the same scenario to meet OpenSpec description length; semantics and tests unchanged.",
+    "stage_truth_clarification": "After independent SOURCE PASS, parent found SOC-MAT-6 still said current factories admit7/5/21 while frozen SOC-INPUT-6 requires8/5/25. Replace only that current-factory count with8/5/25; retain old-session migration clause, scenario/IDs/tests unchanged. This makes the already-approved current8 succession consistent, not a new behavior or weaker oracle.",
     "writer_closure": "Capture AND reservation transactions count retained material+input+intent bytes; both write orders/exactfit/one-byte-over/duplicate-nocharge/recordcap frozen.",
     "scope": "Strict explicit UTF8 snapshot preview, immutable citation/input/intent bytes and current lease through durable reservation; historical key observation without dispatch authority.",
     "budget": "One coherent source increment; strict24 plus retained47 and necessary owner checks, targeted changed canonical consumers, independent review, then replan.",
     "not_authorized": ["Task/agent/profile registration", "RunSubmit dispatch or executable definition", "New HTTP/create_app parameter", "AI/RAG/indexing/bridge/UI", "SDK changes or installed promotion", "Real data migration", "Whole-topic closure"]
   },
-  "handoff_frontier": "Implement only the frozen sealed-preview input-intent source slice; enforce both-writer budget and live-lease commit, preserve all earlier source/artifact scopes. Dispatch remains a separate exact gate.",
+  "task_input_source_integration": {
+    "aib_commit": "57bf0bba5e7fc12ffbdf13314017ea9974b9f290",
+    "origin_main_verified": true,
+    "receipt": "AIB openspec/changes/extract-embeddable-agent-runtime/evidence/w3/soc-input-source-20261211.json",
+    "receipt_sha256": "8acd4a0428b07de0178edb1cb36ecd3ebffe30a1bbdc4cf93f1f876a0d24c5a5",
+    "parent_final": "D:\\AIGC\\m13-replacement-1210\\soc-input-source-1211\\parent-final-01\\receipt.json",
+    "parent_final_sha256": "47879492553dc0a25bfc929f600b95ef7cdc75a703c69d133f9822db3295f711",
+    "qualified": "Strict71(new24+retained47),owner9,independent71+9; no failures/errors/skips. INPUT6/6,scoped22/79.",
+    "parent_verified": "5975artifacts,21postimages,259frozen dependencies; final258unchanged plus count-only spec clarification; independent rawJUnit/normalJobs.",
+    "scope": "Sealed exact UTF8/citation/intent reservation and history, live lease throughCOMMIT, both-writer shared quota,current8; no executable profile/agent/dispatch.",
+    "docs": "CurrentSoCguide API/reference/migration updated; remaining SOC-MAT current-factory7 phrase corrected to already-approved8.",
+    "installed": "Appdev3/current7 unchanged; no installed8 proof or consumer promotion."
+  },
+  "post_input_source_replan": {
+    "decision": "Do not mint a preview-only App immediately; consolidate artifact qualification after the next genuinely executable user workflow. Existing immutable Appdev3 remains untouched.",
+    "budget": "One bounded execution-definition/acceptance preparation, then exact checkpoint; no product activation inferred.",
+    "goal": "Smallest real public-runtime task vertical consuming sealed input with original-key recovery and truthful App result acceptance, not another execution engine or more preview layers.",
+    "must_decide": [
+      "Exact immutable execution instructions/input/output definition and version; old closed profiles remain historical until exact approved supersession.",
+      "Every output citation resolves to the selected immutable input material/version/excerpt; model statements are not independent factual verification by themselves.",
+      "Original material/input scope versus advancing workflow/session version, with explicit current grant and owned CAS; no ignoring changed ownership or source facts.",
+      "Live authority through durable dispatch binding; original-key UNKNOWN observation, deadline/limits/definition identity and cancellation ownership.",
+      "Explicit single extraction versus complete three-stage analysis boundary; never label an extraction-only result analysis-ready, compliance-complete or independently verified.",
+      "Actual producer/consumer schema and stage-oracle changes plus truthful source/scripted-provider versus real-model/external qualification."
+    ],
+    "not_authorized_yet": "Registration/dispatch/model calls/new routes/SDK changes or real adapters without the next exact freeze; no blanket artifact refresh.",
+    "external_boundary": "Real exporter/grants/properties and Designer/ack remain separate facts. Synthetic source-contract tests do not depend on W3.SHELL and do not close external gates."
+  },
+  "handoff_frontier": "Prepare the smallest executable task definition/acceptance boundary from source57bf0bb; do not rebuild a preview artifact or treat historical receipt bytes as current dispatch permission.",
   "not_authorized_here": ["Real user database migration", "SDK changes", "AI/RAG/collateral/bridge/UI activation", "Existing installed upgrade", "Whole-topic closure"]
 }

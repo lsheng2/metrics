@@ -4,8 +4,8 @@ This is the sole execution authority; historical checkboxes are not current task
 
 ## Now / Next / Blockers
 
-Now: Material source/Appdev3 integrated. AIBb41550d freezes input6/24nodes appended to original73; targeted8/5/25 readiness,24pending/24RED verified,0inputGREEN.
-Next: one sealed-preview reservation source vertical under exact Checkpoint1; BOTH writers share retained quota, lease through COMMIT, explicit current8 migration. No execution-definition/profile/agent/model activation.
+Now: AIB57bf0bb sealed input source pushed/remote verified: INPUT6/6,strict71+owner9 and independent71+9; exact8/5/25,shared both-writer quota. InstalledAppdev3 stays7; scoped22/79.
+Next: bounded executable-definition preparation: exact instructions/output citations/profile limits plus current grant through durable dispatch/result/cancel binding. No immediate preview-only artifact wave or model activation.
 Blockers: later SoC workflow/external/human gates remain. Old M13 is quarantined, not a prerequisite; burst-read observation retained.
 Active47 adds only approved PROTECTION-P1..P7 to original40; prior assertions unchanged. SUMMARY final binding remains open.
 Authority/assumptions: continuing approval2026-12-08T22:59:37.698+08:00; admitted dev12/de8c007, synthetic nonhost, Job300s/cleanup5s; no real providers/models/data migration.
@@ -34,7 +34,7 @@ Authority/assumptions: continuing approval2026-12-08T22:59:37.698+08:00; admitte
 - [x] SOC.MATERIAL.SOURCE - Checkpoint 1: approved 2026-12-11 (6272e7b437177e507bfa2c3526f3730d04d3d8e7); source46c605e qualified6/6 with exact stage supersessions and independent lock-finding closure. Receipt holds scope; not Checkpoint2.
 - [x] SOC.MATERIAL.ARTIFACT - AIB9be753f Appdev3 installed47+independent47; parent5510RECORD/120origins/14App179SDK checked, old8lanes retained. Next input-contract readiness is not analysis activation; receipt holds replan.
 - Checkpoint 1: approved 2026-12-11 (b41550d55d7e354396fb28c6c1e903b58fa1389b), sealed-preview6/24nodes under continuing authority; exact candidate and stage/spec amendments in session decision receipt. No execution definition or Checkpoint2.
-- [ ] SOC.INPUT.SOURCE - One input reservation/history-read/current8 vertical; shared capture+input budget and real commit fences; preserve original73 except exact approved stage/spec shifts; independent review before replan.
+- [x] SOC.INPUT.SOURCE - AIB57bf0bb INPUT6/6 and independent71+9 qualified; original73 retained except authorized stage/spec succession. Next execution-definition preparation must not reinterpret sealed preview as dispatch authority.
 - Checkpoint 1: P approved under continuing owner authority2026-12-09T23:33:33+08:00
   atfc1ae39: exact P1-P7/22 nodes plus mandatoryQ8, <=3 increments, project-only offline scope.
 - [x] P.I1 - Protected control/default stopped-source owner, ordered fences and ordinary loose-Git project capsule; full restoration pending.

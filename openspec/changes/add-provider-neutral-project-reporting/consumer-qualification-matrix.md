@@ -20,6 +20,7 @@
 | SoC 新 App：安装态 | SDKdev15 + SoCdev1，`socprojects1-env` | 不可变 project-only 三路由，installed15 项检查 | 不含 sessions，不原地 patch、不自动升级 |
 | SoC 新 App：session 候选 | 源码 `6277399`，制品整合 `d7bea33`；Appdev2 + 原 SDKdev15；全新 `socsessions1-env` | 七个 POST；source6/6、strict28、完整 canonical/resource；installed28及独立28；5505RECORD/115origin；显式 synthetic migration | 不推广至旧消费者；DECLARED snapshot 不证明材料存在，schema 不等于 AI/approval/apply/UI 功能 |
 | SoC 新 App：材料候选 | 源码 `46c605e`、制品 `9be753f`；Appdev3 + 原 SDKdev15；全新 `socmaterial1-env` | MAT6/6、strict34/owner13及锁竞态复审；installed47+独立47、5510RECORD/120origin；7/5/21 存储 | 仅本地 trusted producer 合同，不证明真实 producer 或分析输入；旧8环境未升级 |
+| SoC 新 App：输入源码 | `57bf0bb`；8/5/25；sealed preview 与原 key 历史读取 | INPUT6/6、71+9及独立71+9；lease覆盖输入COMMIT，capture/input共享配额，精确UTF8与citation绑定 | 没有执行 definition、agent/profile 注册或dispatch；Appdev3仍是current7，暂不为内部preview另造制品 |
 | Dashboard Query 旧profile | `template_runtime`宿主、application SDK/UI入口 | 有测试入口；fake transport只能证明其局部协议/UI行为 | 不等于Dashboard embedded消费，不证明当前runtime任务持久化、恢复或真实模型链 |
 
 `services/app-service/pyproject.toml`没有声明`ai-base-runtime`依赖；
@@ -58,9 +59,10 @@ factory admission 与显式迁移共用精确 schema/内容准入；旧库不会
 
 新的不可变 session App 已完成限定资格；材料源码已落实本地 producer lease 和
 实际字节/digest/scope 核验及独立材料制品资格，但尚未交付真实适配器或模型输入。
-接下来必须冻结 snapshot-to-model 表示、版本化 citation/input，以及持有授权 lease
-到持久输入 reservation 的边界，才可推进分析/验证/合规。不能把返回的历史 capture
-当永久授权，也不能复用旧 closed profile 版本承载新增字段。
+严格UTF8输入表示、版本化 citation/intent 和持有 lease 到输入 reservation 已在源码落实。
+接下来必须冻结可执行 definition、输出引用验证、当前授权与推进中的 workflow scope、
+dispatch/UNKNOWN/result/cancel 边界，才可调用 runtime。不能把 sealed preview 当执行批准，
+不能把一次 extraction 称为完整 analysis，也不能把模型陈述本身称为独立事实验证。
 review/approval/apply/Designer ack、W3.SHELL、UI、legacy migration/removal、
 Dashboard Query/live/external 和最终人工门仍需各自证据。可选 assistant/scheduler
 继续 disabled-by-default/deferred，不成为启动前置。
