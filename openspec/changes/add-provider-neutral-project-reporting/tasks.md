@@ -4,8 +4,8 @@ This is the sole execution authority; historical checkboxes are not current task
 
 ## Now / Next / Blockers
 
-Now: AIB e4814cd commits held/release source RG4/4, strict36/final143 and scoped independent50; two findings closed. A parallel pre-intent timeout remains unexplained, not erased by serialPASS.
-Next: one SoC executable-extraction contract/oracle readiness packet using exact frozen SDK source; decide purpose/receiver authority and workflow binding before implementation or new artifacts.
+Now: AIB e4814cd RG source accepted; SoC execution proposal has5real controls/2schema checks/8pending-RED, but App negative vectors and current-schema policy remain unfrozen.
+Next: acceptance-owner completion/review of finite-drain consent, exact current schema and all named negative vectors; no App implementation, SDK17 or installed claims before checkpoint.
 Blockers: SDK16 remains automatic-only; no installed held qualification or SoC execution grant. Later SoC/external/human/SUMMARY gates remain; Dashboard47 unchanged and oldM13 quarantined.
 Authority/assumptions: continuing approval2026-12-08T22:59:37.698+08:00; admitted dev12/de8c007, synthetic nonhost, Job300s/cleanup5s; no real providers/models/data migration.
 

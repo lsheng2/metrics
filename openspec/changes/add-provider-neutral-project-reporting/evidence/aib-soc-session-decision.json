@@ -489,6 +489,24 @@
     "budget": "One acceptance-readiness packet plus independent owner review, then exact Checkpoint1. No further SDK prerequisite without a demonstrated new gap.",
     "not_done": "SDK installed held qualification and timeout RCA; SoC later stages, W3.SHELL, legacy migration/removal, Dashboard Query/live/external, full accounting and humanCheckpoint2."
   },
-  "handoff_frontier": "Prepare the bounded executable SoC consumer contract against exact SDK e4814cd source. Do not activate profiles/model use or create artifacts before that readiness decision.",
+  "soc_execution_preparation_policy": {
+    "status": "Preparation only; no Checkpoint1 or real data/model authority",
+    "finite_drain": "Accept as an explicit opt-in contract choice for synthetic readiness: separate source owner AND model-purpose authority bind one original request/profile/receiver and original deadline. Unsupported zero-send instantaneous revocation must reject before admission; never silently substitute finite drain.",
+    "uncertainty": "After release attempt, revocation requests cancel and drains under that finite grant; racing sends are disclosed and result becomes ineligible. Already-dispatched UNKNOWN remains owned beyond deadline without resend permission. dispatched=false is not proof of no send.",
+    "oracle_gate": "Current8 pending entry nodes cover insufficient negatives. Complete the precise named vectors and independent acceptance-owner review before any freeze or implementation.",
+    "schema_review": "Resolve proposed dual8/10 factory admission against current-contract-only policy. Prefer one exact current schema per new App release and explicit synthetic migration, with exact old stage-oracle supersession rather than compatibility fallbacks; independent owner must specify the coherent contract before authoring final oracles.",
+    "not_granted": "No source implementation, installed artifact, real consent, external model/provider call or human acceptance."
+  },
+  "soc_execution_owner_review_decision": {
+    "status": "Authorize exact preparation corrections only; no Checkpoint1/product execution",
+    "review_root": "D:\\AIGC\\m13-replacement-1210\\soc-execution-owner-review-1212",
+    "accepted": "F1-F6 corrections in amendments.md and current10-only supersession.md: independent role-bound source/purpose grants, actual fixed receiver custody, explicit public model/wire provenance, strict guarded facts/history and four-writer quota/evidence behavior.",
+    "current_schema": "Next source App has one exact10/5/33 schema. Default remains seven routes/agents0/profiles0 with empty extraction tables. Old1/6/7/8 require their exact explicit synthetic migrator to10, never startup fallback or automatic chain. Existing installed artifacts remain immutable.",
+    "model_output_scope_reduction": "Approve F7/A6: App validates public parsed RunResult and public provenance, not unavailable raw model JSON member-name uniqueness. SDK json.loads has already collapsed duplicate keys; no private backend access or new SDK change to invent that proof.",
+    "duplicate_key_boundaries": "Retain strict duplicate/nonfinite rejection for every App-owned stored JSON cell and duplicate evidence/property-name rejection. Preserve raw-model-duplicate-key in coverage as an explicit unavailable-information boundary with public SDK control, not a silently skipped rejection assertion or business pass.",
+    "provenance": "For this synthetic bounded profile require exact reported model, single complete observation, one intent/response and prompted_schema planned/wire modes. No implicit aliases/multiple-attempt policy or remote endpoint attestation.",
+    "next": "Author the complete exact negative vectors and coherent canonical/stage/old-oracle amendment packet in a fresh revision; independent readiness signoff and exact freeze remain required."
+  },
+  "handoff_frontier": "Complete the corrected SoC oracle/canonical preparation under the explicit F1-F7 decisions, preserving active89 and all old business assertions until coherent approved implementation.",
   "not_authorized_here": ["Real user database migration", "SDK changes", "AI/RAG/collateral/bridge/UI activation", "Existing installed upgrade", "Whole-topic closure"]
 }
