@@ -14,5 +14,15 @@
     "oracle": "Preparation lists exact one-table/three-route/session404 supersessions; existing61 and canonical/resource/production files remain unchanged until parent checkpoint."
   },
   "budget": "One acceptance preparation, then one approved source vertical, then replan.",
+  "preparation": {
+    "proposal": "AIB openspec/changes/extract-embeddable-agent-runtime/soc/soc-session-acceptance-proposed.md",
+    "initial_sha256": "031f0ee8d02d851455a4e3bfc7b5ed4de0565e83a00e34378a7061df72052000",
+    "proposed_functions": 6,
+    "expected_cases_not_yet_collected": 8,
+    "scope": "Seven new proposal/test files only; active61/canonical registry/resources/production unchanged.",
+    "required_before_checkpoint": "Controlled candidate-only SQLite closure and full canonical validators, then actual pending/RED causes with no setup errors.",
+    "execution_approval": "Use new frozen repo-relative copies and existing admitted source lane. Proposed six named-column fixture adaptations/design registration stay in disposable copy; no real stores or broader environment review.",
+    "remaining_decision_check": "Opaque ipVlnv mapping must preserve absent/empty/arbitrary strings without weakening ordinary ID constraints."
+  },
   "not_authorized_here": ["Production implementation before checkpoint", "Real user database migration", "SDK changes", "AI/RAG/collateral/bridge/UI activation", "Installed upgrade", "Whole-topic closure"]
 }
