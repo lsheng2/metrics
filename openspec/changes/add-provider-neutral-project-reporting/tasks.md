@@ -7,8 +7,8 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: AIB1e065a9/origin integrated: SoC source15PASS, independent P2 closure/five-case rerun; SDK/current schema/frozen stories unchanged.
-Next: one approved new SDKdev15/SoCdev1 private artifact and installed qualification increment; no new workflow or blanket consumer upgrade.
+Now: SoC source1e065a9 remains qualified. Artifact guard42PASS; two freeze EOL-identity failures stopped before build/install, evidence retained.
+Next: approved identity-only replan: exact Git preservation plus explicit text EOL/path mapping negatives, then new build/install leaves; no weaker gates.
 Blockers: installed SoC and later workflow/external/human gates remain. Old M13 is quarantined, not a prerequisite; burst-read observation retained.
 Active47 adds only approved PROTECTION-P1..P7 to original40; prior assertions unchanged. SUMMARY final binding remains open.
 Assumptions: admitted dev12/de8c007, synthetic nonhost, original Job300s/cleanup5s; no real providers/models/data migration.

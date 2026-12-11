@@ -48,6 +48,18 @@
     "test_environment_binding": "Installed lane may set only test helper SOURCE to the pre-admitted installed site-packages root; all business assertions and canonical fixture remain unchanged. Product must load entirely from installed wheels, never source paths.",
     "constraints": "No overwrite of frozen wheels/environments, old M13 reuse, extra workflows, real models/providers, blanket Sample/RCA/Dashboard upgrade or fullSoC claim."
   },
+  "artifact_identity_replan": {
+    "blocked_packet": "D:\\AIGC\\m13-replacement-1210\\soc-projects-artifacts-1211\\review-packet-01\\review-packet.json",
+    "sha256": "19a74949fb26da5bb1a3297e2fa007778a9abdaeb78a562865f96a712e97dd43",
+    "state": "Worker correctly stopped after two equivalent freeze identity failures; no wheel build, new environment or installation.",
+    "guard_cases_pass": 42,
+    "root_cause": "Git blobs use LF while git archive emitted checkout-converted CRLF; raw representations were compared as if identical.",
+    "additional_readiness_defect": "tests/... feature selectors need unique pinned repository-root resolution; two legacy RCA test paths are not in the selected archive.",
+    "parent_proof": "D:\\AIGC\\m13-replacement-1210\\soc-projects-artifacts-1211\\identity-replan-01\\proof.json",
+    "parent_proof_sha256": "a42c1b6884a057f147a3e082549437366a7f1f66c41d48d2dfb895978826cdfd",
+    "verified": "Immutable61 entries and19 resolved tests retain exact Git identity, except four approved marker removals. Three SoC test/helper archive files match source15 exactly; SDK five-file delta and UI bytes match expectations.",
+    "authorized_replan": "Fix only text representation/path identity gates with positive and changed-byte/ambiguous-path negatives, then new leaves. Preserve all original failures, binary/resource exact checks and installation restrictions."
+  },
   "budget": "One usable project source milestone, then replan.",
   "not_claimed": ["Cross-vendor review", "Installed SDK/App", "UI", "Sessions/collateral/AI/RAG", "Bridge or external mutation", "Full61 acceptance", "Whole-topic closure"]
 }
