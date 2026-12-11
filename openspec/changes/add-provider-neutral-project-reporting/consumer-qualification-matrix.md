@@ -18,7 +18,7 @@
 | Sample/RCA 旧profile | `app-service` / `template_runtime` 自有backend registry | legacy RCA 完整当前输入/最新 review 与 finalize 绑定修复，以及实际 mounted 失败旅程已资格化 | 不证明 legacy Sample 全面就绪；不是新 App 制品或真实用户部署迁移 |
 | SoC 旧profile | `app-service` 的 domain pipeline；不是新 task-profile 执行 | 缺独立 checker 时明确 `unverifiable`，五类属性与实际 UI unavailable 表达已有补证 | 独立验证器、真实分析/合规仍缺；extraction confidence 不再算验证事实 |
 | SoC 新 App：安装态 | SDKdev15 + SoCdev1，`socprojects1-env` | 不可变 project-only 三路由，installed15 项检查 | 不含 sessions，不原地 patch、不自动升级 |
-| SoC 新 App：源码态 | AIB `6277399`，public route-only SDK，七个 canonical POST | session6/6；strict28、完整 canonical/resource、独立24及修复后5项；显式 synthetic migration | 新 session wheel/install 资格仍待做；DECLARED snapshot 不证明材料存在，schema 不等于 AI/approval/apply/UI 功能 |
+| SoC 新 App：session 候选 | 源码 `6277399`，制品整合 `d7bea33`；Appdev2 + 原 SDKdev15；全新 `socsessions1-env` | 七个 POST；source6/6、strict28、完整 canonical/resource；installed28及独立28；5505RECORD/115origin；显式 synthetic migration | 不推广至旧消费者；DECLARED snapshot 不证明材料存在，schema 不等于 AI/approval/apply/UI 功能 |
 | Dashboard Query 旧profile | `template_runtime`宿主、application SDK/UI入口 | 有测试入口；fake transport只能证明其局部协议/UI行为 | 不等于Dashboard embedded消费，不证明当前runtime任务持久化、恢复或真实模型链 |
 
 `services/app-service/pyproject.toml`没有声明`ai-base-runtime`依赖；
@@ -55,7 +55,7 @@ factory admission 与显式迁移共用精确 schema/内容准入；旧库不会
 内部对象过滤必须匹配字面 `sqlite_`，不能用 LIKE 通配符隐藏任意表/trigger。
 原 RED、回归及独立 finding closure 均保留；并未削弱 owner、版本、P2 或历史断言。
 
-下一层不是“启用全部 canonical 表”：先资格化新的不可变 App，再定义材料生产者、
+新的不可变 session App 已完成限定资格；下一层不是“启用全部 canonical 表”，而是定义材料生产者、
 实际字节/digest/scope 核验与不可变分析输入，之后才可推进真实分析/验证/合规。
 review/approval/apply/Designer ack、W3.SHELL、UI、legacy migration/removal、
 Dashboard Query/live/external 和最终人工门仍需各自证据。可选 assistant/scheduler

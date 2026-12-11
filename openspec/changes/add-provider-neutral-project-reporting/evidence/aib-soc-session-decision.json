@@ -1,5 +1,5 @@
 {
-  "status": "SOURCE_INTEGRATED_REVIEWED_ARTIFACT_PREPARATION_NEXT",
+  "status": "SESSION_SOURCE_ARTIFACT_INTEGRATED_MATERIAL_SOURCE_CHECKPOINT_APPROVED",
   "basis": "Installed project slice at AIB12eed7e and read-only canonical session readiness assessment.",
   "authority": "Continuing delegated technical authority; no real data migration or external activation.",
   "outcome": "Declared draft-session create/list/detail/cancel/reload with principal isolation and atomic CAS; route-only capability remains.",
@@ -96,6 +96,63 @@
     "after_artifact": "Replan material producer/byte-digest-scope verification before analysis. No declared snapshot may be treated as verified material.",
     "not_yet_done": "New version allocated, metadata frozen, recipe admitted, wheel built or installed. No installed-session PASS claimed."
   },
-  "handoff_frontier": "Read source receipt and post_source_replan; do not rerun completed readiness/source or repaired canonical/oracles. Next bounded artifact readiness, not installed promotion or full-topic closure.",
+  "artifact_integration": {
+    "aib_commit": "d7bea331702fb9ef54e8cf487e0ef0636bfa4276",
+    "origin_main_verified": true,
+    "receipt": "AIB openspec/changes/extract-embeddable-agent-runtime/evidence/w3/soc-session-artifacts-20261211.json",
+    "receipt_sha256": "aabef50b2f98a0d25d4e113189b56811abd2dab3f6d1aee4dbbf1f675ac14af6",
+    "packet": "D:\\AIGC\\m13-replacement-1210\\soc-sessions-artifacts-1211\\review-packet-01\\review-packet.json",
+    "packet_sha256": "33ccd7d228f5e1a6097f2b013f4695de46001b33f2d3d2311a6d459c7e3ebecf",
+    "app": "0.1.1.dev2+qualification.socsessions1",
+    "app_wheel_sha256": "d073c1dc17ca24458bd8fa70dab7a4bf776f0461d840ff000dbce2d76aa0093d",
+    "sdk": "Unchanged exact dev15 wheel99cb7c0c; no rebuild.",
+    "installed": "28 strict PASS plus independent28; no failures/errors/skips/xfail. Only approved support.SOURCE origin binding, no business assertion change.",
+    "parent_verified": "5505installed RECORD files/53distributions,115 product origins,9App/179SDK wheel+installed members, both28-case JUnit/84phase reports and normal Jobs, exact resource.",
+    "isolation": "Fresh socsessions1-env;7old envs,3657basefiles,3257oldpacketfiles and51supplywheels unchanged. Offline full resolution/pip-check, no consumer promotion.",
+    "review": "Validation Engineer scoped artifact PASS/no blocker; independent Job48.162s root0/normal/complete-empty, original90/300/5 bounds.",
+    "final_gates": "gates-02 normal; metadata/docs/receipt binding, whitespace, portable size, OpenSpec strict.",
+    "source_feature_status": "Session6/6; scoped10/67, not whole67 or Checkpoint2."
+  },
+  "post_artifact_replan": {
+    "decision": "One bounded material-authority acceptance preparation next; no product activation before its exact freeze/checkpoint.",
+    "goal": "Establish actual authorized snapshot/collateral producer -> immutable material -> task-input authority, separate from current declared ID/digest.",
+    "must_resolve": ["App-local material producer interface and owner", "Actual bytes/digest/current scope verification", "Immutable source/citation and input persistence", "Existing public RAG readiness and its consumers"],
+    "constraints": "Preserve7routes/emptycapabilities/currentstage until coherent next implementation. Do not invent Designer endpoint/ack, import legacy pipeline or treat future DDL as capability.",
+    "external_dependency": "SOC-DESIGNER-APPLY-ACK still blocks actual external integration, not local source-contract tests; no cyclic dependency on W3.SHELL.",
+    "budget": "One preparation and readiness decision; no open-ended implementation, automatic full pipeline or new SDK.",
+    "retained_topic_work": "W3.SHELL,realDesigner/ack,UI,legacy migration/removal,DashboardQuery/live/external,humanCheckpoint2; optionalassistant/scheduler remain disabled/deferred."
+  },
+  "material_preparation": {
+    "proposal_commit": "a03a63705d24f7c8f9de303fa6b78032041520d2",
+    "origin_main_verified": true,
+    "status": "Proposal reviewed; authoring/readiness only, no Checkpoint1 or implementation activation.",
+    "accepted_design_choices": "Capture-only App-local producer lease, immutable raw-byte receipt and current-authorized read; no create_app parameter/routes/tasks. Strict UTF-8 excerpt subset, opaque snapshot bytes, explicit host bounds and absolute deadline.",
+    "scope_basis": "One SOC.N2/N3 material seam; no external Designer prerequisite for synthetic source-contract tests, no RAG readiness inferred.",
+    "next_exact_work": "Author executable six-story pending oracles and precise candidate-only canonical/storage amendment, preserving active67 and current six-table oracles. Prove fixture/collection/readiness in a new guarded leaf before freeze.",
+    "not_approved": "Product activation, new live producer facts, external endpoint, real migration, expanded capabilities or business success.",
+    "observation": "Public RAG implementation exists; parsed-text digest is not raw-byte material identity or SoC current authorization. Snapshot exporter/grants/properties authority remains unestablished for a real adapter.",
+    "budget": "Finish the one material acceptance preparation through executable readiness, then parent exact freeze/checkpoint decision."
+  },
+  "material_checkpoint_1": {
+    "approved_on": "2026-12-11",
+    "freeze_commit": "6272e7b437177e507bfa2c3526f3730d04d3d8e7",
+    "authority": "Continuing delegated technical authority, scoped to previously approved material frontier and one source increment; not human acceptance.",
+    "features": 73,
+    "original_objects_unchanged": 67,
+    "new_stories_and_exact_nodes": 6,
+    "readiness_packet": "D:\\AIGC\\m13-replacement-1210\\soc-material-readiness-1211-v3-final\\review-packet-01",
+    "manifest_sha256": "538284fd0f9bed0350735642dedec66f12e73a28db08aecb37a5e56d1e4de34c",
+    "parent_verified_artifact_hashes": 3674,
+    "canonical_reuse": "v2 full canonical/registration/1466state checks with original validators; exact unchanged candidate7/5/21 dependency binding. Original failed double transformation retained.",
+    "fixtures_and_RED": "synthetic6/currentpublic6/standalone7 fixtures PASS;6pending and6call-phase missing-materials RED, no collection/setup/teardown errors; all selected Jobs normal.",
+    "exact_canonical_amendment": "v2/review-packet-01/candidate-canonical.patch; activate only the frozen schema/DDL/field mapping/registration delta and generated exact resource.",
+    "exact_stage_supersession": "v3-final/review-packet-01/old-oracle-stage.patch and scope.json: three frozen files/fivefunctions/six stagecalls+imports; one spec stage-count bullet. All business/P2/owner/CAS/hostport/outcome assertions retained.",
+    "fresh_and_migration": "One current7/5/21 stage only. Explicit known project-only->current7 and known session6->current7 migrations, no automatic chain/dual-runtime fallback. Real migration remains unauthorized.",
+    "setup_correction": "MAT6 uses explicit synthetic old6, not advancing current factory. Public App reload after material capture/cancel and immutable audit retention now explicit. Old-six row preservation excludes only new material rows.",
+    "scope": "Local composition-injected producer lease; immutable byte capture/current-authorized read with explicit RuntimeLimits and fixed deadline; current factories/reopen and migration.",
+    "budget": "One coherent source vertical, strict6 plus retained28/necessary owner checks, canonical/resource consumers and independent review, then replan.",
+    "not_authorized": ["New HTTP routes or create_app parameter", "Chat/AI/RAG/indexing/apply/UI activation", "Real exporter/Designer facts", "SDK change", "Installed upgrade", "Real data migration", "Whole-topic closure"]
+  },
+  "handoff_frontier": "Implement only the exact frozen material source vertical next. Reuse completed session source/artifact and material readiness by dependency; do not treat current local leases as real producer qualification.",
   "not_authorized_here": ["Real user database migration", "SDK changes", "AI/RAG/collateral/bridge/UI activation", "Existing installed upgrade", "Whole-topic closure"]
 }

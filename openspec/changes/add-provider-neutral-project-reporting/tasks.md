@@ -4,12 +4,11 @@ This is the sole execution authority; historical checkboxes are not current task
 
 ## Now / Next / Blockers
 
-Now: AIB6277399 source pushed/remote verified: session6/6, strict28, canonical1466/resource, independent24+finding5; exact admission P1 closed. SDKdev15/SoCdev1 stays project-only.
-Next: prepare one new immutable SoC session App artifact qualifier using unchanged SDKdev15; authenticate allocation, installed-only oracle binding and new-lane recipe before build/install. See session decision receipt/replan.
+Now: Session source/Appdev2 installed qualification integrated. Material freezeAIB6272e7b adds6stories to original67; readiness3674hashes verified,6pending/6RED,0materialGREEN.
+Next: one App-local material capture/current-read source vertical under exact Checkpoint1, preserving7routes/emptycapabilities; apply only approved stage/canonical supersessions, then strict regressions and independent review.
 Blockers: later SoC workflow/external/human gates remain. Old M13 is quarantined, not a prerequisite; burst-read observation retained.
 Active47 adds only approved PROTECTION-P1..P7 to original40; prior assertions unchanged. SUMMARY final binding remains open.
-Assumptions: admitted dev12/de8c007, synthetic nonhost, original Job300s/cleanup5s; no real providers/models/data migration.
-Authority: continuing approval2026-12-08T22:59:37.698+08:00 remains limited to the existing plan.
+Authority/assumptions: continuing approval2026-12-08T22:59:37.698+08:00; admitted dev12/de8c007, synthetic nonhost, Job300s/cleanup5s; no real providers/models/data migration.
 
 ## Current Owner Decisions
 
@@ -31,10 +30,11 @@ Authority: continuing approval2026-12-08T22:59:37.698+08:00 remains limited to t
 - [x] SOC.PROJECT.PREP - Checkpoint1 approved463c52b under continuing authority; `evidence/aib-soc-project-source.json`, one source milestone.
 - [x] SOC.PROJECT.SOURCE - Integrated1e065a9: four stories+11 focused cases strictPASS; independent P2 closed, not installed/fullSoC.
 - [x] SOC.PROJECT.ARTIFACT - Integrated12eed7e; SDKdev15/SoCdev1 installed15PASS, approved origin-only binding, no business assertion changes.
-- [x] SOC.SESSION.PREP - AIB21f57e1 freezes declared draft/cancel, owner-CAS and explicit synthetic migration; original61 retained, six objects/eight nodes appended exactly.
-- Checkpoint 1: approved 2026-12-11 (21f57e1e9585cfb8c3966c68eb585ffbacd1c786), continuing authority; one coherent six-story App source milestone. Exact supersessions/gates: `evidence/aib-soc-session-decision.json`; not Checkpoint2.
+- [x] SOC.SESSION.PREP - Checkpoint 1: approved 2026-12-11 (21f57e1e9585cfb8c3966c68eb585ffbacd1c786); original61+six/eight frozen under continuing authority. Exact scope: `evidence/aib-soc-session-decision.json`; not Checkpoint2.
 - [x] SOC.SESSION.SOURCE - AIB6277399 source/guide/receipt integrated; strict28, independent24+5 and exact supersessions; P1literal-prefix repair and semantic-preserving OpenSpec layout reviewed. Source receipt SHAfc88c196.
-- [ ] SOC.SESSION.ARTIFACT - Replan: one private immutable App-only build/install qualifier after allocation/recipe admission, no SDK rebuild or existing-consumer upgrade; then replan material authority. Evidence/budget: `evidence/aib-soc-session-decision.json`.
+- [x] SOC.SESSION.ARTIFACT - AIBd7bea33 installed28+independent28 qualified; guard42, pip/RECORD/origin/raw-resource proof, no SDK rebuild or existing-consumer upgrade. Evidence/replan: `evidence/aib-soc-session-decision.json`.
+- Checkpoint 1: approved 2026-12-11 (6272e7b437177e507bfa2c3526f3730d04d3d8e7), material6 source-only stories under continuing authority; exact canonical/stage amendments and budget in session decision receipt. Not Checkpoint2.
+- [ ] SOC.MATERIAL.SOURCE - One coherent local capture/current-read/migration vertical; original67 assertions retained except exact stage imports/calls and one spec bullet. No task/RAG/bridge/UI or installed promotion.
 - Checkpoint 1: P approved under continuing owner authority2026-12-09T23:33:33+08:00
   atfc1ae39: exact P1-P7/22 nodes plus mandatoryQ8, <=3 increments, project-only offline scope.
 - [x] P.I1 - Protected control/default stopped-source owner, ordered fences and ordinary loose-Git project capsule; full restoration pending.

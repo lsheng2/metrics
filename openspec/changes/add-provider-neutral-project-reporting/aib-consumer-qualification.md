@@ -1,13 +1,15 @@
 # Bounded AIB intended-consumer qualification contract
 
-Status: **BOUNDED APP QUALIFICATIONS INTEGRATED / SoC session source qualified**, 2026-12-11.
+Status: **BOUNDED APP QUALIFICATIONS INTEGRATED / SoC private session candidate qualified**, 2026-12-11.
 Current consumer identities and evidence are in the
 [consumer matrix](consumer-qualification-matrix.md); the sole ledger remains `tasks.md`.
 Sample/RCA Appdev3 with SDKdev14 have scoped installed/HTTP/browser evidence.
-SDKdev15/SoCdev1 is installed project-only; SoC session source6277399 has28 strict
-checks and independent finding closure but no session wheel qualification.
+SDKdev15/SoCdev1 remains installed project-only; SoC session source6277399 has28
+strict checks and independent finding closure. Separate Appdev2/SDKdev15 installed28
+and independent28 are integrated atd7bea33; no existing consumer is upgraded.
 The [session decision](evidence/aib-soc-session-decision.json) records the bounded
-App-only artifact replan. No SDK rebuild, blanket upgrade or real migration is implied.
+completed App-only artifact increment and material-authority preparation. No SDK
+rebuild, blanket upgrade or real migration is implied.
 The dev13 selection, missing-App and pending-wheel statements below describe the
 earlier preparation stage; they are superseded for those exact consumers, not new tasks.
 
