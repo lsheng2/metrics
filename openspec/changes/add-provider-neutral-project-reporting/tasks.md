@@ -4,8 +4,8 @@ This is the sole execution authority; historical checkboxes are not current task
 
 ## Now / Next / Blockers
 
-Now: AIB46c605e material source pushed/remote verified: MAT6/6,strict34/owner13, independent finding13; real reader-lock COMMIT P1 closed. Appdev2 remains installed session6, not material7.
-Next: one new immutable material App artifact qualification with unchanged SDKdev15 and installed-only47 cases; no existing-consumer upgrade or real producer. Then replan actual task-input representation.
+Now: AIB9be753f material Appdev3/unchanged SDKdev15 pushed/remote verified: installed47+independent47,5510RECORD/120origins; old8lanes unchanged. Scoped16/73, not topic/human acceptance.
+Next: freeze a bounded material-to-task input contract before analysis: snapshot representation/profile version/citation identity and lease-held durable reservation; keep real producer facts and Designer/ack separate.
 Blockers: later SoC workflow/external/human gates remain. Old M13 is quarantined, not a prerequisite; burst-read observation retained.
 Active47 adds only approved PROTECTION-P1..P7 to original40; prior assertions unchanged. SUMMARY final binding remains open.
 Authority/assumptions: continuing approval2026-12-08T22:59:37.698+08:00; admitted dev12/de8c007, synthetic nonhost, Job300s/cleanup5s; no real providers/models/data migration.
@@ -34,7 +34,7 @@ Authority/assumptions: continuing approval2026-12-08T22:59:37.698+08:00; admitte
 - [x] SOC.SESSION.SOURCE - AIB6277399 source/guide/receipt integrated; strict28, independent24+5 and exact supersessions; P1literal-prefix repair and semantic-preserving OpenSpec layout reviewed. Source receipt SHAfc88c196.
 - [x] SOC.SESSION.ARTIFACT - AIBd7bea33 installed28+independent28 qualified; guard42, pip/RECORD/origin/raw-resource proof, no SDK rebuild or existing-consumer upgrade. Evidence/replan: `evidence/aib-soc-session-decision.json`.
 - [x] SOC.MATERIAL.SOURCE - Checkpoint 1: approved 2026-12-11 (6272e7b437177e507bfa2c3526f3730d04d3d8e7); source46c605e qualified6/6 with exact stage supersessions and independent lock-finding closure. Receipt holds scope; not Checkpoint2.
-- [ ] SOC.MATERIAL.ARTIFACT - One new App-only immutable candidate, unchangedSDKdev15, fresh isolated install47 and independent review; preserve both earlier SoC lanes. Scope/budget: session decision receipt.
+- [x] SOC.MATERIAL.ARTIFACT - AIB9be753f Appdev3 installed47+independent47; parent5510RECORD/120origins/14App179SDK checked, old8lanes retained. Next input-contract readiness is not analysis activation; receipt holds replan.
 - Checkpoint 1: P approved under continuing owner authority2026-12-09T23:33:33+08:00
   atfc1ae39: exact P1-P7/22 nodes plus mandatoryQ8, <=3 increments, project-only offline scope.
 - [x] P.I1 - Protected control/default stopped-source owner, ordered fences and ordinary loose-Git project capsule; full restoration pending.

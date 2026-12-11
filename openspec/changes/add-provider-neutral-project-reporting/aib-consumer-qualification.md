@@ -1,12 +1,15 @@
 # Bounded AIB intended-consumer qualification contract
 
-Status: **BOUNDED APP QUALIFICATIONS INTEGRATED / SoC private session candidate qualified**, 2026-12-11.
+Status: **BOUNDED APP QUALIFICATIONS INTEGRATED / SoC private material candidate qualified**, 2026-12-11.
 Current consumer identities and evidence are in the
 [consumer matrix](consumer-qualification-matrix.md); the sole ledger remains `tasks.md`.
 Sample/RCA Appdev3 with SDKdev14 have scoped installed/HTTP/browser evidence.
 SDKdev15/SoCdev1 remains installed project-only; SoC session source6277399 has28
 strict checks and independent finding closure. Separate Appdev2/SDKdev15 installed28
 and independent28 are integrated atd7bea33; no existing consumer is upgraded.
+Material source46c605e and separate Appdev3/SDKdev15 installed47+independent47 are
+integrated at9be753f; current7 storage/local producer leases are qualified only
+within that private artifact boundary. Real producers and model-input authority remain open.
 The [session decision](evidence/aib-soc-session-decision.json) records the bounded
 completed App-only artifact increment and material-authority preparation. No SDK
 rebuild, blanket upgrade or real migration is implied.

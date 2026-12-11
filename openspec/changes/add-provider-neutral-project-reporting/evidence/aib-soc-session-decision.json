@@ -1,5 +1,5 @@
 {
-  "status": "MATERIAL_SOURCE_INTEGRATED_PRIVATE_ARTIFACT_QUALIFICATION_NEXT",
+  "status": "SESSION_AND_MATERIAL_SOURCE_ARTIFACTS_INTEGRATED_TASK_INPUT_CONTRACT_NEXT",
   "basis": "Installed project slice at AIB12eed7e and read-only canonical session readiness assessment.",
   "authority": "Continuing delegated technical authority; no real data migration or external activation.",
   "outcome": "Declared draft-session create/list/detail/cancel/reload with principal isolation and atomic CAS; route-only capability remains.",
@@ -177,6 +177,38 @@
     "budget": "One readiness/allocation and one artifact increment, independent review, then replan; two equivalent failures stop.",
     "next_contract_gate": "Real snapshot-to-model representation and versioned citation/input contract not decided by opaque capture. Actual exporter/grant/property authority remains separate; no Designer protocol guessed."
   },
-  "handoff_frontier": "Qualify only the new immutable material App in a fresh lane; do not rerun completed source/readiness. Keep actual producer and analysis-input representation separate from local lease proof.",
+  "material_artifact_integration": {
+    "aib_commit": "9be753f1e5846954cd15a2602b06115e992b55d5",
+    "origin_main_verified": true,
+    "receipt": "AIB openspec/changes/extract-embeddable-agent-runtime/evidence/w3/soc-material-artifacts-20261211.json",
+    "receipt_sha256": "6ca9849f02684ef95396e3bfab1ee8cb9cad42322eab81efd9e4433f23491c62",
+    "packet": "D:\\AIGC\\m13-replacement-1210\\soc-material-artifacts-1211\\review-packet-01\\review-packet.json",
+    "packet_sha256": "226ad167b9d1f5002875f8aa6f755e69637c059bddb5c2096b834de989f96638",
+    "app": "0.1.1.dev3+qualification.socmaterial1",
+    "app_wheel_sha256": "7f0ae667d8cae0e08c410847cda0f90c51c279648ed0dd98259647a98ce29746",
+    "sdk": "Exact dev15/99cb7c0c reused, no rebuild.",
+    "qualified": "installed47 plus independent47, zero failures/errors/skips; real reader-lock cases included. Expected scoped16/73.",
+    "parent_verified": "5510RECORD/53distributions,120installed product origins,14App/179SDK wheel+installed members, both47JUnit/141phase reports and normal Jobs, exact resource.",
+    "independent_review_sha256": "73d88b24ab20705ec1e6f1893dd262c99e4c15e9a5d3e7b179a99930dae413fd",
+    "preservation": "Fresh socmaterial1-env; original8envs/base/supply/priorpackets retained; no promotion or real migration.",
+    "failure_retained": "installed01 had12 missing canonical-reference imports; only newrunner test-reference loader corrected, test/helper/product/env unchanged. Original root1/emergency cleanup retained, not reclassified normal.",
+    "final_gates": "gates02 normal, strictOpenSpec/portablehygiene/metadata/docs/receipt binding.",
+    "not_claimed": "Real producer, model representation, analysis/RAG/bridge/UI, whole73, humanCheckpoint2."
+  },
+  "post_material_artifact_replan": {
+    "decision": "One bounded task-input contract/readiness preparation next, not automatic analysis implementation or another artifact wave.",
+    "must_freeze": [
+      "Explicit snapshot-to-model representation and unsupported-format refusal; opaque captured bytes are not a model-input format.",
+      "Versioned SourceCitation/input schema binding document version, raw/parsed identity and exact excerpt digest; never mutate the closed2026-11-15 profile in place.",
+      "Lease-held current authorization through durable input reservation; a returned read_current value is not a perpetual grant.",
+      "Exact persisted profile/version/input bytes/hash/client key/limits/original timeout/minimum result retention/absolute deadline, mapped to public RunSubmit.not_after.",
+      "Replay/unknown/cancel/current-result acceptance consumers before any task or agent capability activation."
+    ],
+    "authority_boundary": "Real exporter serialization, grant/revocation mapping and current-properties origin remain separate adapter facts. Designer apply/ack blocks external integration, not local synthetic source-contract tests.",
+    "budget": "One preparation/readiness packet, exact oracle and checkpoint required before new behavior.",
+    "do_not_repeat": "Completed session/material readiness, source, artifacts and C/D/E/F/G/H/P; refresh only genuinely invalidated dependencies.",
+    "topic_open": "SoC analysis/verification/compliance/review/approval/apply/ack/UI, W3.SHELL, legacy migration/removal, DashboardQuery/live/external and humanCheckpoint2. Optionalassistant/scheduler remain disabled/deferred."
+  },
+  "handoff_frontier": "Start from the task-input contract gates above, source9be753f and delivered Appdev3. Do not claim opaque captures are model inputs or reopen completed material/source/artifact loops.",
   "not_authorized_here": ["Real user database migration", "SDK changes", "AI/RAG/collateral/bridge/UI activation", "Existing installed upgrade", "Whole-topic closure"]
 }
