@@ -13,6 +13,7 @@
 | --- | --- | --- | --- |
 | Dashboard 产品 | `ai_host` 消费 embedded `ai-base-runtime`；manifest 固定 dev12 / `de8c007` | 所列174个安装文件匹配；G1和人工 ordinary serve 各有独立限定证据；`fullAibQualification=false` | 整体真实工作流、长期运行容量和多 App 资格；不消费 HEAD 的 M13 |
 | AIB runtime | 已有不可变 dev13；HTTP 修复为 dev14；route-only 为 dev15 | 各自独立源码/制品和消费者证据；本次 sessions 未修改 SDK | 不能把新版本自动推广到 Dashboard 或所有 App；真实存量迁移仍单列 |
+| AIB tasks-only 源码 | `c4dd240`；显式 `tasks_only=True`，不注册 agent/Chat | TO6/6、strict91/owner16；只读 task/audit/WAL fence；独立复审关闭已复现 salt/framing 缺陷 | 尚无新 SDK 制品；不是 SoC 数据使用授权。WAL 检查不认证任意 foreign-salt 内容 |
 | Sample AppPackage | 新 Appdev3 + SDKdev14，独立 chathttp1 lane | installed HTTP/App 检查及限定浏览器错误态；原正常旅程按依赖复用 | 不是所有真实模型、负载或默认 desktop 部署资格 |
 | RCA AppPackage | 新 Appdev3 + SDKdev14，独立 chathttp1 lane | 独立 RCA installed HTTP/App 检查及限定浏览器错误态 | 不继承 Sample 业务证明，不等于 legacy RCA 已迁移 |
 | Sample/RCA 旧profile | `app-service` / `template_runtime` 自有backend registry | legacy RCA 完整当前输入/最新 review 与 finalize 绑定修复，以及实际 mounted 失败旅程已资格化 | 不证明 legacy Sample 全面就绪；不是新 App 制品或真实用户部署迁移 |

@@ -4,10 +4,9 @@ This is the sole execution authority; historical checkboxes are not current task
 
 ## Now / Next / Blockers
 
-Now: Input source57bf0bb integrated; SDK48cb31b freezes TO6/91nodes appended to original79. Readiness70controls+9regressions/91pending/91RED verified;0TOGREEN. Installed lanes untouched.
-Next: one explicit SDK tasks_only source increment under Checkpoint1: model vs Chat gates, early readonly task-history/audit/WAL fence; preserve defaultRO/ordinary oracles. No SoC activation or data-use consent implied.
-Blockers: later SoC workflow/external/human gates remain. Old M13 is quarantined, not a prerequisite; burst-read observation retained.
-Active47 adds only approved PROTECTION-P1..P7 to original40; prior assertions unchanged. SUMMARY final binding remains open.
+Now: SDKc4dd240 tasks_only source pushed/remote verified: TO6/6 strict91/owner16 and independent WAL-finding16; defaultRO/ordinary proof retained. No SDKwheel or SoC activation.
+Next: one immutable SDKdev16 tasks-only artifact qualifier in a fresh lane, unchanged consumer pins; then resume SoC execution-definition/purpose/receiver/workflow/recovery contract.
+Blockers: later SoC/external/human and SUMMARY binding remain; Dashboard active47=original40+P1..P7 unchanged. Old M13 quarantined; burst-read observation retained.
 Authority/assumptions: continuing approval2026-12-08T22:59:37.698+08:00; admitted dev12/de8c007, synthetic nonhost, Job300s/cleanup5s; no real providers/models/data migration.
 
 ## Current Owner Decisions
@@ -34,7 +33,8 @@ Authority/assumptions: continuing approval2026-12-08T22:59:37.698+08:00; admitte
 - [x] SOC.MATERIAL.SOURCE - Checkpoint 1: approved 2026-12-11 (6272e7b437177e507bfa2c3526f3730d04d3d8e7); source46c605e qualified6/6 with exact stage supersessions and independent lock-finding closure. Receipt holds scope; not Checkpoint2.
 - [x] SOC.MATERIAL.ARTIFACT - AIB9be753f Appdev3 installed47+independent47; parent5510RECORD/120origins/14App179SDK checked, old8lanes retained. Next input-contract readiness is not analysis activation; receipt holds replan.
 - [x] SOC.INPUT.SOURCE - Checkpoint 1: approved 2026-12-11 (b41550d55d7e354396fb28c6c1e903b58fa1389b); source57bf0bb INPUT6/6 and independent71+9 qualified. Sealed preview is not dispatch authority; exact scope in receipt.
-- [ ] SDK.TASKS-ONLY.SOURCE - Checkpoint 1: approved 2026-12-11 (48cb31b4e1d18b118d929ed2e67ffab3f69cc18c), continuing technical authority; one SDK-only TO6 increment with exact RO text/signature supersession, no existing oracle edits. Not Checkpoint2.
+- [x] SDK.TASKS-ONLY.SOURCE - Checkpoint 1: approved 2026-12-11 (48cb31b4e1d18b118d929ed2e67ffab3f69cc18c); sourcec4dd240 TO6/6 and WAL-framing finding closed, exact RO/signature changes only. Not arbitrary tamper authentication or Checkpoint2.
+- [ ] SDK.TASKS-ONLY.ARTIFACT - One new immutable SDK-only candidate/isolated installed qualification; no App or Dashboard upgrade. Exact scope, old-lane preservation and remaining SoC gates: session decision receipt.
 - Checkpoint 1: P approved under continuing owner authority2026-12-09T23:33:33+08:00
   atfc1ae39: exact P1-P7/22 nodes plus mandatoryQ8, <=3 increments, project-only offline scope.
 - [x] P.I1 - Protected control/default stopped-source owner, ordered fences and ordinary loose-Git project capsule; full restoration pending.

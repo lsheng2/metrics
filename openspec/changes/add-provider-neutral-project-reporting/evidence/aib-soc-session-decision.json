@@ -1,5 +1,5 @@
 {
-  "status": "SDK_TASKS_ONLY_CHECKPOINT_APPROVED_INPUT_SOURCE_RETAINED",
+  "status": "SDK_TASKS_ONLY_SOURCE_INTEGRATED_ARTIFACT_QUALIFICATION_NEXT",
   "basis": "Installed project slice at AIB12eed7e and read-only canonical session readiness assessment.",
   "authority": "Continuing delegated technical authority; no real data migration or external activation.",
   "outcome": "Declared draft-session create/list/detail/cancel/reload with principal isolation and atomic CAS; route-only capability remains.",
@@ -309,6 +309,33 @@
     "budget": "One SDK source increment, exact91 plus affected defaultRO/ordinary tests, independent review, then artifact/App replan. No blanket historical-suite replay.",
     "not_authorized": ["SoC task/profile/agent activation", "Data model-purpose consent or receiver approval", "Real models/providers/data migration", "SDK artifact overwrite or consumer upgrade", "Schema/recovery policy redesign", "Whole-topic closure"]
   },
-  "handoff_frontier": "Implement only explicit SDK tasks_only and its frozen source proofs. Preserve all consumers and SoC preview; model-purpose/receiver/workflow/recovery App binding remains later.",
+  "tasks_only_source_integration": {
+    "aib_commit": "c4dd240050482d4c835aa23f87e2672e0a4b6a50",
+    "origin_main_verified": true,
+    "receipt": "AIB openspec/changes/extract-embeddable-agent-runtime/evidence/w3/tasks-only-source-20261211.json",
+    "receipt_sha256": "6ff236a37351e5d27c81dd8fe0d6119ebd23ccf3874e3c8dcf73d76d9193f223",
+    "parent_final": "D:\\AIGC\\m13-replacement-1210\\sdk-tasks-only-source-1211\\parent-final-01\\receipt.json",
+    "parent_final_sha256": "f19744eee967d842de103725c436db61319796a65fee30b69c9cf6872544d785",
+    "qualified": "TO6/6:strict91/owner16; defaultRO18/original9/focused37/signature2 retained by exact dependency. Independent91/12 identified P1, focused independent16 closed demonstrated framing defect.",
+    "finding": "First active-frame salt corruption hid later committed WAL frames and writable open erased evidence. Full framing scan now refuses partial suffix/current-epoch reappearance; genuine RESTART old tail remains admitted.",
+    "limitation": "Framing/epoch continuity only, not arbitrary foreign-salt provenance authentication; fully aligned rewrites without current-epoch reappearance need not be detected. Current SDK reference states this explicitly.",
+    "followup_receipt_sha256": "5b8a5eef86613248eadb05b9c8dacb18881d2bb03405abeab097c14c3707ef0",
+    "independent_receipt_sha256": "10816747b32bbf8d06b035bdc2254fa73d59185baf9cbe2d9349ada09ea37b19",
+    "parent_verified": "2815followup artifacts,12unchanged reviewed candidate files plus exact parent docs/receipt updates; final91/16/independent16 and normal Jobs. Original14381 evidence preservation independently checked.",
+    "scope": "One explicit model-but-no-Chat SDK capability and readonly task/audit/WAL fence; no schema/recovery policy redesign or App source/pin change.",
+    "coverage": "Scoped6/85, not full85 or human acceptance; no SDK artifact or SoC model-use grant."
+  },
+  "post_tasks_only_source_replan": {
+    "decision": "One immutable SDK-only artifact qualification before an App consumes the new public field; no all-consumer upgrade.",
+    "source": "c4dd240050482d4c835aa23f87e2672e0a4b6a50",
+    "proposed_version_subject_to_uniqueness": "0.1.1.dev16+qualification.tasksonly1",
+    "environment_subject_to_uniqueness": "D:\\AIGC\\m13-replacement-1210\\candidate-01\\tasksonly1-env",
+    "metadata": "Use explicit version-only frozen staging or recorded SDK manifest amendment; never rebuild changed source as dev12/dev15 or overwrite old wheels.",
+    "qualification": "Installed-only TO91/owner16 and affected defaultRO/ordinary/signature consumers, exact SDK resource/RECORD/origin and full offline dependency resolution; test fixtures are not product source.",
+    "preservation": "All existing base/SDK/App wheels and nine current environments remain unchanged; no SoC/Sample/RCA/Dashboard pin or installation change.",
+    "budget": "One allocation/readiness plus one artifact increment and independent review, then resume the bounded App execution contract.",
+    "not_granted": "SoC model-purpose/receiver consent, workflow-origin/current-version rebind, recovery authorization, actual producer/model/Designer facts or Checkpoint2."
+  },
+  "handoff_frontier": "Qualify the new immutable SDK tasks-only artifact only. SoC remains default route-only; its executable definition and purpose/receiver/recovery fencing still require an exact later checkpoint.",
   "not_authorized_here": ["Real user database migration", "SDK changes", "AI/RAG/collateral/bridge/UI activation", "Existing installed upgrade", "Whole-topic closure"]
 }
