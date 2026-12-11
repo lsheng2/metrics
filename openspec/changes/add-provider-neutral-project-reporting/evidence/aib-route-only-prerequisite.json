@@ -1,5 +1,5 @@
 {
-  "status": "SOURCE27_VERIFIED_INDEPENDENT_REVIEW_PENDING",
+  "status": "SOURCE_INTEGRATED_SOC_CONSUMER_PENDING",
   "aib_freeze": "42122a4b9ee56e00dd196bfdbf355ae67f64d533",
   "authority": "Continuing delegated user technical authority; not human acceptance.",
   "scope": "Explicit route-only AppPackage as prerequisite to real SoC project routes, without dummy agents or temporary501 callbacks.",
@@ -32,6 +32,7 @@
     "actual_result": "Corrected node1PASS through owned normal-empty Job; no product authentication changes."
   },
   "source_increment": {
+    "aib_commit_and_verified_origin": "8d9c098978b79097a888bd0a03ad3bfe3fe95577",
     "packet": "D:\\AIGC\\m13-replacement-1210\\route-only-source-1211\\review-packet-01\\review-packet.json",
     "sha256": "4296b2b66d841112f06c7069cbdfc8bca4a3887a2b2e7ca53f12904a5283517b",
     "acceptance_pass": 18,
@@ -40,7 +41,10 @@
     "feature_status": "RO6/6; scoped9/57, not full57 acceptance.",
     "source_boundary": "Real WAL-only and unpruned queued task/chat/executing approval images refuse before recovery and preserve durable bytes/identity.",
     "preserved_failure": "First fence probe10PASS/8FAIL: mode=ro created absent empty WAL. Under state lock, use main-only immutable read only without WAL/journal; actual WAL always uses normal read-only.",
-    "review": "Independent Architect Planner Reviewer source gate in progress; no broader closure."
+    "review": "Independent Architect Planner Reviewer found no blocking source findings; reran18 with no failures/errors/skips and normal-empty owned Job. Parent verified11 changed files and256 source inputs.",
+    "review_junit_sha256": "d8a941c6c17ff3d50be6c11cc72787d64c86a1b5afa1d1e648405ea5238fc2db",
+    "review_job_sha256": "ba522510d1c2c2541bb07068a9c759520f652fd88de092328e0addd140b1fe04",
+    "review_inputs_sha256": "d35edc920db81557ecbdf2731ad4309f961a976df9caaa803140470470f4d5b6"
   },
   "contract": [
     "One App/runtime; valid nonempty routes, explicit empty agents, no model-dependent declarations.",
@@ -49,5 +53,5 @@
     "Authentication audit remains ephemeral direct host delivery/drop; route-only restart and later additive agent capability remain supported."
   ],
   "budget": ["SDK source qualification", "Separately frozen SoC project consumer integration"],
-  "not_claimed": ["Independent source signoff", "New installed SDK", "SoC workflow", "Full57 acceptance", "Whole-topic closure"]
+  "not_claimed": ["Cross-vendor review", "New installed SDK", "SoC workflow", "Full57 acceptance", "Whole-topic closure"]
 }
