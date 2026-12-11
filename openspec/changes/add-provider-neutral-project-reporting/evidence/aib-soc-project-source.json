@@ -1,5 +1,5 @@
 {
-  "status": "SOURCE_INTEGRATED_INSTALLED_QUALIFICATION_PENDING",
+  "status": "SOURCE_AND_PRIVATE_INSTALLED_PROJECT_SLICE_INTEGRATED",
   "aib_commit_and_verified_origin": "1e065a9cd432db9822edbef83438574b8ab48418",
   "aib_freeze": "463c52b60eef18dbb8a1de7bb093cd618f638e08",
   "runtime_source": "8d9c098978b79097a888bd0a03ad3bfe3fe95577",
@@ -60,6 +60,18 @@
     "verified": "Immutable61 entries and19 resolved tests retain exact Git identity, except four approved marker removals. Three SoC test/helper archive files match source15 exactly; SDK five-file delta and UI bytes match expectations.",
     "authorized_replan": "Fix only text representation/path identity gates with positive and changed-byte/ambiguous-path negatives, then new leaves. Preserve all original failures, binary/resource exact checks and installation restrictions."
   },
+  "installed_increment": {
+    "aib_commit_and_verified_origin": "12eed7e25f9de7628d9992fd320ff370c386f257",
+    "packet": "D:\\AIGC\\m13-replacement-1210\\soc-projects-artifacts-1211\\review-packet-02\\review-packet.json",
+    "sha256": "70c6864fd01bc783fbf9fc98932b17b11d007c8a04bbcb85880906f54da6139d",
+    "sdk_sha256": "99cb7c0c4a01a53ff06d683e2603a249ce141645caa9a0ec3d2bd399d0dcacda",
+    "app_sha256": "5e38b9586b18f0c90d7c00f516170ddfbebc491c3a2c86a0ca87d2260b56074e",
+    "environment": "D:\\AIGC\\m13-replacement-1210\\candidate-01\\socprojects1-env",
+    "installed_pass": 15,
+    "parent_verified": "179SDK+6App product members,5502RECORD files, installed origins, actualfivepipdestinations,15JUnit,8normalJobs,guard42/identity12 and one-name launcher extension.",
+    "adaptation": "Only expected SOURCE bound to admitted site-packages; no product-source injection or business assertion changes.",
+    "old_artifacts_and_environments": "Unchanged; no other App promotion."
+  },
   "budget": "One usable project source milestone, then replan.",
-  "not_claimed": ["Cross-vendor review", "Installed SDK/App", "UI", "Sessions/collateral/AI/RAG", "Bridge or external mutation", "Full61 acceptance", "Whole-topic closure"]
+  "not_claimed": ["Cross-vendor review", "Public release or standalone activation", "UI", "Sessions/collateral/AI/RAG", "Bridge or external mutation", "Full61 acceptance", "Whole-topic closure"]
 }
