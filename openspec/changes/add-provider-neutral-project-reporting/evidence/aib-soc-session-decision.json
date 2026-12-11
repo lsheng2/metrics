@@ -1,5 +1,5 @@
 {
-  "status": "SDK_TASKS_ONLY_SOURCE_INTEGRATED_ARTIFACT_QUALIFICATION_NEXT",
+  "status": "SDK16_ARTIFACT_INTEGRATED_SOC_EXECUTABLE_CONTRACT_PREPARATION_NEXT",
   "basis": "Installed project slice at AIB12eed7e and read-only canonical session readiness assessment.",
   "authority": "Continuing delegated technical authority; no real data migration or external activation.",
   "outcome": "Declared draft-session create/list/detail/cancel/reload with principal isolation and atomic CAS; route-only capability remains.",
@@ -336,6 +336,57 @@
     "budget": "One allocation/readiness plus one artifact increment and independent review, then resume the bounded App execution contract.",
     "not_granted": "SoC model-purpose/receiver consent, workflow-origin/current-version rebind, recovery authorization, actual producer/model/Designer facts or Checkpoint2."
   },
-  "handoff_frontier": "Qualify the new immutable SDK tasks-only artifact only. SoC remains default route-only; its executable definition and purpose/receiver/recovery fencing still require an exact later checkpoint.",
+  "sdk_artifact_origin_binding": {
+    "status": "Approved exact test-child entry binding; no global/environment-file/helper mutation.",
+    "basis": "Frozen test_host_spi_security._configure_runtime_import_path otherwise appends absent ORACLES/packages/runtime/src; formal branch instead rejects source overrides and requires installed origins.",
+    "partial_packet": "D:\\AIGC\\m13-replacement-1210\\sdk-tasks-only-artifacts-1211\\review-packet-01\\review-packet.json",
+    "partial_packet_sha256": "63a20efe81f4d41ed2d8fca6ab449e77f7acf669e9a403a9e7534fc04b53ec0a",
+    "exact_child_environment": {
+      "AIB_RUNTIME_FORMAL_GATE": "1",
+      "AIB_RUNTIME_CHECKOUT_ROOT": "D:\\AIGC\\Report_creater_agent",
+      "AIB_RUNTIME_DESIGN": "D:\\AIGC\\m13-replacement-1210\\sdk-tasks-only-artifacts-1211\\oracles\\openspec\\changes\\extract-embeddable-agent-runtime\\design.md"
+    },
+    "design_guard": "Use only the already frozen independent design, hash-match its c4dd240 authority; real checkout path is an exclusion boundary, not a product/design import source.",
+    "preserve": "All tests/helpers/assertions/85objects, core guards, immutable dev16 wheel e8c8887b and sealed tasksonly1-env; no source path, fake module/prefix, budget extension, rebuild/reinstall or consumer upgrade.",
+    "resume": "Fresh attempt leaves; rerun TO1 under formal binding, remaining requested TO/owner/RO/ordinary/signature selection. Any additional authority input change needs a separate precise decision.",
+    "prior_failures": "freeze01 LF/archive mismatch and installedTO1 source-mode premise remain original failures/emergency-complete-empty, not normal qualification."
+  },
+  "tasks_only_artifact_integration": {
+    "qualified_on": "2026-12-12",
+    "aib_commit": "29c7f2121ae289bc755d776c2eb936497bc72fee",
+    "origin_main_verified": true,
+    "receipt": "AIB openspec/changes/extract-embeddable-agent-runtime/evidence/w3/tasks-only-artifacts-20261211.json",
+    "receipt_sha256": "7d2e28ff038e6fbc3cfa0018fab9d657ccbae401b218f93c393cea9270838245",
+    "packet": "D:\\AIGC\\m13-replacement-1210\\sdk-tasks-only-artifacts-1211-formal-03\\review-packet-01\\review-packet.json",
+    "packet_sha256": "5f4a34b68af15777b83c2b6bad10bfc021993010173150cb1887732caffec26c",
+    "sdk": "0.1.1.dev16+qualification.tasksonly1",
+    "wheel_sha256": "e8c8887b0fd9f1f422e354ea289ef84859030664cf04bcb4a4da486e0345e3dc",
+    "environment": "D:\\AIGC\\m13-replacement-1210\\candidate-01\\tasksonly1-env",
+    "installed": "TO91/owner16/RO18/original9/focused37/signature2;173case instances/165distinctJUnitkeys, no skips/errors,11normalclosedJobs.",
+    "independent": "Fresh70unique cases (TO2/TO5/owner/signature), four normalJobs; remaining proofs hash-revalidated, no full85 claim.",
+    "independent_receipt_sha256": "c1797e97ce1f9e7e2c906f2403d666d1e64dbb3d8bdfefb2b713a5a5abd2d3e4",
+    "identity": "180SDK product members,5490RECORD,115installed origins, exact source/archive/Git/staged version/wheel identities and offline pip destinations.",
+    "preservation": "Old9envs/base3657/supply51/sixpriorpackets and all consumer source/pins unchanged; no App wheel or upgrade.",
+    "entry": "Exact three formal test-child environment bindings approved above; frozenhelpers/guards/assertions unchanged.",
+    "retained_failures": "Originalfreeze01 andTO1 source-premise failures; formal02 raw-insertion verifier LF/CRLF error, repaired only expected CRLF insert in freshformal03. Each failure/emergency-cleanup retained.",
+    "manifest_erratum": "Originalpartial worker hashed open stdout before final print; originalmanifest/log mismatch preserved. Newformal03manifest sealed after allJobs closed.",
+    "limits": "WAL framing/epoch continuity only; SDK capability is not SoC model-purpose/receiver consent or human acceptance."
+  },
+  "post_sdk_artifact_replan": {
+    "decision": "Resume one bounded SoC executable extraction acceptance preparation; no more prerequisite artifact loops absent a demonstrated dependency.",
+    "sdk": "Use actual immutable SDKdev16 public contracts, keeping all existing installed consumers pinned.",
+    "must_resolve": [
+      "First complete executable definition for the reserved snapshot-text target: exact instructions/input/output/refusal/citation validation and effective numeric limits.",
+      "Independent App-local model-use consent binding actual input/definition/material/receiver, separate from authentication and local read grants.",
+      "Server-recorded origin-scope to current extraction workflow revision; never hide owner/source/constraint changes or label one extraction full analysis.",
+      "Trusted runtime composition with exact receiver configuration and pre-start handling of every recoverable App binding; observe/cancel/recovery must not bypass revoked consent.",
+      "Lease and owned-submit settlement through actual dispatch or undispatched terminal observation; original request/key/not_after and definition evidence retained.",
+      "Concrete public API feasibility: identify a genuine missing SDK recovery/observation control if needed rather than masking it with private SQL, disabled-model tricks or fake interfaces."
+    ],
+    "budget": "One explicit contract/oracle/readiness packet and review; exact checkpoint before activation. No real model/provider/data use.",
+    "not_done": "SoC extraction and later verification/compliance/review/approval/apply/ack/UI, W3.SHELL, legacy migration/removal, Query/live/external, humanCheckpoint2.",
+    "optional": "Assistant/scheduler remain disabled/deferred."
+  },
+  "handoff_frontier": "Prepare the first real SoC extraction execution contract against SDKdev16, including purpose/receiver and recovery authority. Do not infer permission from SDK availability or sealed preview history.",
   "not_authorized_here": ["Real user database migration", "SDK changes", "AI/RAG/collateral/bridge/UI activation", "Existing installed upgrade", "Whole-topic closure"]
 }

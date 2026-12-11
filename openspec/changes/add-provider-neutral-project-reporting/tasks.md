@@ -4,8 +4,8 @@ This is the sole execution authority; historical checkboxes are not current task
 
 ## Now / Next / Blockers
 
-Now: SDKc4dd240 tasks_only source pushed/remote verified: TO6/6 strict91/owner16 and independent WAL-finding16; defaultRO/ordinary proof retained. No SDKwheel or SoC activation.
-Next: one immutable SDKdev16 tasks-only artifact qualifier in a fresh lane, unchanged consumer pins; then resume SoC execution-definition/purpose/receiver/workflow/recovery contract.
+Now: AIB29c7f21 SDKdev16 private artifact pushed/remote verified: TO91/owner16/RO18/original9/focused37/signature2,173instances/165keys; independent70. Old9envs and all consumer pins unchanged.
+Next: one bounded SoC executable extraction contract: exact definition/output evidence, explicit model-use/receiver consent and workflow/recovery binding using public SDK16. No registration/dispatch before checkpoint.
 Blockers: later SoC/external/human and SUMMARY binding remain; Dashboard active47=original40+P1..P7 unchanged. Old M13 quarantined; burst-read observation retained.
 Authority/assumptions: continuing approval2026-12-08T22:59:37.698+08:00; admitted dev12/de8c007, synthetic nonhost, Job300s/cleanup5s; no real providers/models/data migration.
 
@@ -34,7 +34,7 @@ Authority/assumptions: continuing approval2026-12-08T22:59:37.698+08:00; admitte
 - [x] SOC.MATERIAL.ARTIFACT - AIB9be753f Appdev3 installed47+independent47; parent5510RECORD/120origins/14App179SDK checked, old8lanes retained. Next input-contract readiness is not analysis activation; receipt holds replan.
 - [x] SOC.INPUT.SOURCE - Checkpoint 1: approved 2026-12-11 (b41550d55d7e354396fb28c6c1e903b58fa1389b); source57bf0bb INPUT6/6 and independent71+9 qualified. Sealed preview is not dispatch authority; exact scope in receipt.
 - [x] SDK.TASKS-ONLY.SOURCE - Checkpoint 1: approved 2026-12-11 (48cb31b4e1d18b118d929ed2e67ffab3f69cc18c); sourcec4dd240 TO6/6 and WAL-framing finding closed, exact RO/signature changes only. Not arbitrary tamper authentication or Checkpoint2.
-- [ ] SDK.TASKS-ONLY.ARTIFACT - One new immutable SDK-only candidate/isolated installed qualification; no App or Dashboard upgrade. Exact scope, old-lane preservation and remaining SoC gates: session decision receipt.
+- [x] SDK.TASKS-ONLY.ARTIFACT - AIB29c7f21 privateSDK16 qualified173instances/165keys+independent70; exact formal test-child binding,180SDKmembers/5490RECORD/115origins. Failures retained; no consumer or SoC upgrade.
 - Checkpoint 1: P approved under continuing owner authority2026-12-09T23:33:33+08:00
   atfc1ae39: exact P1-P7/22 nodes plus mandatoryQ8, <=3 increments, project-only offline scope.
 - [x] P.I1 - Protected control/default stopped-source owner, ordered fences and ordinary loose-Git project capsule; full restoration pending.
