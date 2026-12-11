@@ -1,6 +1,6 @@
 # Bounded AIB intended-consumer qualification contract
 
-Status: **BOUNDED APP QUALIFICATIONS INTEGRATED / SoC private material candidate qualified**, 2026-12-11.
+Status: **BOUNDED APP QUALIFICATIONS / held-dispatch SOURCE accepted**, 2026-12-12.
 Current consumer identities and evidence are in the
 [consumer matrix](consumer-qualification-matrix.md); the sole ledger remains `tasks.md`.
 Sample/RCA Appdev3 with SDKdev14 have scoped installed/HTTP/browser evidence.
@@ -15,6 +15,13 @@ completed App-only artifact increment and material-authority preparation. No SDK
 rebuild, blanket upgrade or real migration is implied.
 The dev13 selection, missing-App and pending-wheel statements below describe the
 earlier preparation stage; they are superseded for those exact consumers, not new tasks.
+
+SDK16 tasks-only is separately qualified; held/release exists only in source
+`e4814cd` (RG4/4, strict36, final143 checks and independent finding follow-up50).
+No SDK17 or consumer upgrade follows. An initial parallel positive-control
+pre-intent timeout is retained with unresolved full RCA; serial success is not
+universal performance proof. Next freeze the actual SoC execution/consent
+consumer before selecting an immutable combined SDK/App qualification.
 
 ## Historical qualification preparation and retained constraints
 

@@ -1,6 +1,6 @@
 # 消费者与资格边界
 
-更新日期：2026-12-11；AIB material artifact `9be753f`。Dashboard 产品仍固定 dev12/de8c007。
+更新日期：2026-12-12；AIB held-dispatch source `e4814cd`。Dashboard 产品仍固定 dev12/de8c007。
 这是当前消费事实与证据边界，不是第二份执行计划；状态只由 [tasks](tasks.md) 管理。
 原 12-07 [核对记录](evidence/fast-convergence-inventory.json)及下方补证按各自时点保留；
 当前变更以 [HTTP 资格](evidence/aib-http-admission-amendment.json)、
@@ -14,6 +14,7 @@
 | Dashboard 产品 | `ai_host` 消费 embedded `ai-base-runtime`；manifest 固定 dev12 / `de8c007` | 所列174个安装文件匹配；G1和人工 ordinary serve 各有独立限定证据；`fullAibQualification=false` | 整体真实工作流、长期运行容量和多 App 资格；不消费 HEAD 的 M13 |
 | AIB runtime | 已有不可变 dev13；HTTP 修复为 dev14；route-only 为 dev15 | 各自独立源码/制品和消费者证据；本次 sessions 未修改 SDK | 不能把新版本自动推广到 Dashboard 或所有 App；真实存量迁移仍单列 |
 | AIB tasks-only SDK | 源码 `c4dd240`，制品整合 `29c7f21`；私有 dev16，显式 `tasks_only=True`，无 agent/Chat | TO91/owner16及保留消费者共173次/165独立key；独立70；180SDK members/5490RECORD/115origins | 不升级现有消费者，不授予 SoC 模型数据使用权限。WAL 检查不认证任意 foreign-salt 内容 |
+| AIB held-dispatch 源码 | `e4814cd`，启动前 held、原请求 release、actual availability mode | RG4/4、strict36、最终143次及 finding-only 独立50；admission注册前放行和过期取消容量缺陷已修复 | 无 SDK17 安装资格；保留一次并行正向控制 pre-intent timeout，完整 RCA 未明；不授予 SoC 用途权限 |
 | Sample AppPackage | 新 Appdev3 + SDKdev14，独立 chathttp1 lane | installed HTTP/App 检查及限定浏览器错误态；原正常旅程按依赖复用 | 不是所有真实模型、负载或默认 desktop 部署资格 |
 | RCA AppPackage | 新 Appdev3 + SDKdev14，独立 chathttp1 lane | 独立 RCA installed HTTP/App 检查及限定浏览器错误态 | 不继承 Sample 业务证明，不等于 legacy RCA 已迁移 |
 | Sample/RCA 旧profile | `app-service` / `template_runtime` 自有backend registry | legacy RCA 完整当前输入/最新 review 与 finalize 绑定修复，以及实际 mounted 失败旅程已资格化 | 不证明 legacy Sample 全面就绪；不是新 App 制品或真实用户部署迁移 |
@@ -22,7 +23,7 @@
 | SoC 新 App：session 候选 | 源码 `6277399`，制品整合 `d7bea33`；Appdev2 + 原 SDKdev15；全新 `socsessions1-env` | 七个 POST；source6/6、strict28、完整 canonical/resource；installed28及独立28；5505RECORD/115origin；显式 synthetic migration | 不推广至旧消费者；DECLARED snapshot 不证明材料存在，schema 不等于 AI/approval/apply/UI 功能 |
 | SoC 新 App：材料候选 | 源码 `46c605e`、制品 `9be753f`；Appdev3 + 原 SDKdev15；全新 `socmaterial1-env` | MAT6/6、strict34/owner13及锁竞态复审；installed47+独立47、5510RECORD/120origin；7/5/21 存储 | 仅本地 trusted producer 合同，不证明真实 producer 或分析输入；旧8环境未升级 |
 | SoC 新 App：输入源码 | `57bf0bb`；8/5/25；sealed preview 与原 key 历史读取 | INPUT6/6、71+9及独立71+9；lease覆盖输入COMMIT，capture/input共享配额，精确UTF8与citation绑定 | 没有执行 definition、agent/profile 注册或dispatch；Appdev3仍是current7，暂不为内部preview另造制品 |
-| SoC 执行/恢复接入 | `d49299f` 的 installed SDK16 静态调用链 | 确认恢复调度早于 public lookup/cancel；pause只影响新准入 | 缺少启动即held及逐run放行的公共控制；不能安全冻结可撤销 consent 的执行合同，不是 SDK16 原合同资格失败 |
+| SoC 执行/恢复接入 | SDK16 原自动恢复缺口已有实际反例；新控制仅在 `e4814cd` source | held期间可真实观察/取消，逐run放行且重启需fresh release；没有第二任务引擎 | App consent/receiver/工作流绑定和执行 definition 尚待冻结，不能将 SDK 控制当 App 授权或已安装能力 |
 | Dashboard Query 旧profile | `template_runtime`宿主、application SDK/UI入口 | 有测试入口；fake transport只能证明其局部协议/UI行为 | 不等于Dashboard embedded消费，不证明当前runtime任务持久化、恢复或真实模型链 |
 
 `services/app-service/pyproject.toml`没有声明`ai-base-runtime`依赖；
@@ -66,9 +67,11 @@ factory admission 与显式迁移共用精确 schema/内容准入；旧库不会
 dispatch/UNKNOWN/result/cancel 边界，才可调用 runtime。不能把 sealed preview 当执行批准，
 不能把一次 extraction 称为完整 analysis，也不能把模型陈述本身称为独立事实验证。
 SDK16 的自动恢复会先于 public observation 调度已排队任务。因此在 source/purpose
-撤销或 receiver 改变后，不能用“启动后立刻 pause/cancel”证明零发送。下一步必须
-先冻结公共 recovery/dispatch gate，使真实观察/取消可在无发送权限时运行；这只是
-已证实的 API 时序缺口与提案，尚无 runtime 反例执行、RG 实现或 App 激活证据。
+撤销或 receiver 改变后，不能用“启动后立刻 pause/cancel”证明零发送。该缺口已有
+受控真实 runtime 反例；`e4814cd` 的 held/release 源码及两项并发修复已限定验收，
+但 SDK16 不含新控制。先冻结 SoC 用途/receiver authority、执行 definition 与
+原 scope 到当前 workflow 的绑定，再选择不可变 SDK/App 制品；不得自动推广 HEAD。
+独立复审首次并行正向控制的 pre-intent timeout 保留，串行通过不等于完整 RCA。
 review/approval/apply/Designer ack、W3.SHELL、UI、legacy migration/removal、
 Dashboard Query/live/external 和最终人工门仍需各自证据。可选 assistant/scheduler
 继续 disabled-by-default/deferred，不成为启动前置。

@@ -4,9 +4,9 @@ This is the sole execution authority; historical checkboxes are not current task
 
 ## Now / Next / Blockers
 
-Now: SDK held candidate34/36 exposed a canceled-observation oracle race and stale facade set; independent owner verified exact amendments at AIB71a5674. No source signoff.
-Next: finish the same source increment using amended RG4/36, then strict acceptance, affected consumers, current docs and independent source review; preserve automatic/Chat/pause/cancellation semantics.
-Blockers: SDK16 can schedule recovered tasks before public lookup/cancel; pause is admission-only. Later SoC/external/human/SUMMARY gates remain; Dashboard47 unchanged and oldM13 quarantined.
+Now: AIB e4814cd commits held/release source RG4/4, strict36/final143 and scoped independent50; two findings closed. A parallel pre-intent timeout remains unexplained, not erased by serialPASS.
+Next: one SoC executable-extraction contract/oracle readiness packet using exact frozen SDK source; decide purpose/receiver authority and workflow binding before implementation or new artifacts.
+Blockers: SDK16 remains automatic-only; no installed held qualification or SoC execution grant. Later SoC/external/human/SUMMARY gates remain; Dashboard47 unchanged and oldM13 quarantined.
 Authority/assumptions: continuing approval2026-12-08T22:59:37.698+08:00; admitted dev12/de8c007, synthetic nonhost, Job300s/cleanup5s; no real providers/models/data migration.
 
 ## Current Owner Decisions
@@ -34,7 +34,7 @@ Authority/assumptions: continuing approval2026-12-08T22:59:37.698+08:00; admitte
 - [x] SOC.MATERIAL.ARTIFACT - AIB9be753f Appdev3 installed47+independent47; parent5510RECORD/120origins/14App179SDK checked, old8lanes retained. Next input-contract readiness is not analysis activation; receipt holds replan.
 - [x] SOC.INPUT.SOURCE - Checkpoint 1: approved 2026-12-11 (b41550d55d7e354396fb28c6c1e903b58fa1389b); source57bf0bb INPUT6/6 and independent71+9 qualified. Sealed preview is not dispatch authority; exact scope in receipt.
 - [x] SDK.TASKS-ONLY.SOURCE / SDK.TASKS-ONLY.ARTIFACT - Checkpoint 1: approved 2026-12-11 (48cb31b4e1d18b118d929ed2e67ffab3f69cc18c); sourcec4dd240/artifact29c7f21 qualified,173instances/165keys+independent70. Exact scope/limits/failures in receipt; no consumer upgrade.
-- [ ] SDK.RECOVERY-GATE.SOURCE - Checkpoint 1: approved 2026-12-12 (71a5674700fae03d60e234b41bcd4283ce77a437), amends0554a1b only for canceled observation and additive facade set; sameRG4/36, one source increment, no schema/payload/automatic policy change or Checkpoint2.
+- [x] SDK.RECOVERY-GATE.SOURCE - Checkpoint 1: approved 2026-12-12 (71a5674700fae03d60e234b41bcd4283ce77a437), source e4814cd RG4/4; exact amendments/143checks/independent50 and retained timeout limits in receipt. No SDK17/consumer upgrade/Checkpoint2.
 - Checkpoint 1: P approved under continuing owner authority2026-12-09T23:33:33+08:00
   atfc1ae39: exact P1-P7/22 nodes plus mandatoryQ8, <=3 increments, project-only offline scope.
 - [x] P.I1 - Protected control/default stopped-source owner, ordered fences and ordinary loose-Git project capsule; full restoration pending.

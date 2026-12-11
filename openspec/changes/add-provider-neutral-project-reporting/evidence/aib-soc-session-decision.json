@@ -1,5 +1,5 @@
 {
-  "status": "RG_HELD_DISPATCH_CHECKPOINT_APPROVED_SOC_EXECUTION_STILL_INACTIVE",
+  "status": "RG_SCOPED_SOURCE_ACCEPTED_SOC_EXECUTION_READINESS_NEXT",
   "basis": "Installed project slice at AIB12eed7e and read-only canonical session readiness assessment.",
   "authority": "Continuing delegated technical authority; no real data migration or external activation.",
   "outcome": "Declared draft-session create/list/detail/cancel/reload with principal isolation and atomic CAS; route-only capability remains.",
@@ -458,6 +458,37 @@
     "preserved": "Same feature89/RG4/36, pending markers, shared terminal helper, cancellation/uncertainty semantics, unchanged execution budget and runtime deadlines.",
     "next": "Finish existing source increment, strict RG36 and affected consumers, current documentation and independent source review. No SDK17/App consent or human acceptance."
   },
-  "handoff_frontier": "Resume the same RG source increment with exact oracle amendments. Preserve default automatic/Chat/pause/cancellation and all immutable artifacts; SoC executable definition and consent remain later.",
+  "recovery_gate_availability_fixture_decision": {
+    "authority": "Parent continuing technical delegation; fixture-only adaptation to the already approved real RuntimeSettings field",
+    "path": "packages/runtime/tests/test_sessions.py",
+    "function": "test_w2_availability_facade_reports_configured_model_and_backend_without_live_probe",
+    "exact_change": "settings=SimpleNamespace(limits=limits()) -> settings=SimpleNamespace(limits=limits(), task_dispatch_mode=\"automatic\")",
+    "basis": "Two original controls failed because the mock omits the new actual setting. Both state parameters and every assertion remain unchanged. This function is not a feature89 acceptance selector.",
+    "census": "Focused runtime tests search found one settings SimpleNamespace fixture and two direct AvailabilityFacade callers; the other caller exits at lifecycle/type guards before settings access.",
+    "forbidden": "No product getattr/default fallback, public contract change, weakened assertion or rerun of unaffected RG36 required for this fixture-only change.",
+    "evidence": "sdk-recovery-gate-source-qualification-1212/controls-01 retains original2FAIL/17PASS; strictRG36, callers56, capabilities8 and signature5 are retained scoped evidence."
+  },
+  "recovery_gate_source_result": {
+    "source_commit": "e4814cdbc871bce184b3afb84f20d4a312de821f",
+    "parent_receipt_sha256": "b0ecf1224b2fdf7561d85195b8afacbc13654c6692c0cacb504b7de995942e4d",
+    "repair_packet_sha256": "2dc2e77b9557c76a6003a044657e8b0d28144bd15724a085fb097256f9c5d223",
+    "independent_review_sha256": "f58e389befa3770573c12b9526bf6ce72d13df4bfa06e3dae1d6d545f62146be",
+    "acceptance": "Same feature89/RG4, strict36/scoped4of4. Final owner12/probes6/RG36/callers56/controls33=143PASS instances; independent latest50.",
+    "findings_closed": "RG-INDEPENDENT-1: accepted release survives committed-but-unregistered admission. RG-INDEPENDENT-2: expired cancel reclaims queued capacity once while keeping canceled=false and running uncertainty.",
+    "parent_verification": "6938 repair and3767 review file hashes verified, exact19 candidate paths and unchanged boundary files; source-only compute_done.",
+    "retained_timeout": "Independent initial parallel no-delay positive control reached a real claim then pre-intent deadline expiry:5PASS/1FAIL. Same probes serial6PASS. Full RCA unknown; load only a hypothesis. No all-executions-green, parallel performance or installed qualification claim.",
+    "docs": "AIB API-Schema-Plan and Runtime-Output-Contracts now describe source-only held/release, unchanged cancellation uncertainty and artifact/permission boundaries.",
+    "limits": "Runtime lint/type gate not configured/run; SDK16/all consumers unchanged. Controlled postcommit instrumentation is not natural race-frequency proof."
+  },
+  "post_recovery_source_replan": {
+    "authority": "Continuing technical delegation; one bounded SoC executable extraction contract/oracle readiness packet, not product activation",
+    "sdk_source": "e4814cdbc871bce184b3afb84f20d4a312de821f",
+    "artifact_decision": "Do not build SDK17 merely because source is ready. First freeze the actual SoC consumer contract and affected checks; later qualify immutable SDK/App together if selected. No source-import claim as installed qualification.",
+    "must_define": ["Executable snapshot-text profile instructions/output/refusal/citation/limits", "App model-purpose consent and actual receiver custody separate from local material leases", "Origin material scope to current workflow revision binding", "Held recovery observe/cancel and fresh release eligibility", "Authority lifetime through dispatch or undispatched terminal settlement; honest revoke/cancel races and UNKNOWN", "Result provenance/currentness validation without claiming independent verification"],
+    "scope": "Existing project/session/material/input ownership; one extraction only. No Chat/RAG/UI, verification/compliance/review/apply/ack, live provider/model or real data.",
+    "budget": "One acceptance-readiness packet plus independent owner review, then exact Checkpoint1. No further SDK prerequisite without a demonstrated new gap.",
+    "not_done": "SDK installed held qualification and timeout RCA; SoC later stages, W3.SHELL, legacy migration/removal, Dashboard Query/live/external, full accounting and humanCheckpoint2."
+  },
+  "handoff_frontier": "Prepare the bounded executable SoC consumer contract against exact SDK e4814cd source. Do not activate profiles/model use or create artifacts before that readiness decision.",
   "not_authorized_here": ["Real user database migration", "SDK changes", "AI/RAG/collateral/bridge/UI activation", "Existing installed upgrade", "Whole-topic closure"]
 }
