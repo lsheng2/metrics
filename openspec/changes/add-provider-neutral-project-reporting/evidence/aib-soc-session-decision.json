@@ -1,5 +1,5 @@
 {
-  "status": "INPUT_PREVIEW_SOURCE_INTEGRATED_EXECUTION_DEFINITION_PREPARATION_NEXT",
+  "status": "SDK_TASKS_ONLY_CHECKPOINT_APPROVED_INPUT_SOURCE_RETAINED",
   "basis": "Installed project slice at AIB12eed7e and read-only canonical session readiness assessment.",
   "authority": "Continuing delegated technical authority; no real data migration or external activation.",
   "outcome": "Declared draft-session create/list/detail/cancel/reload with principal isolation and atomic CAS; route-only capability remains.",
@@ -271,6 +271,44 @@
     "not_authorized_yet": "Registration/dispatch/model calls/new routes/SDK changes or real adapters without the next exact freeze; no blanket artifact refresh.",
     "external_boundary": "Real exporter/grants/properties and Designer/ack remain separate facts. Synthetic source-contract tests do not depend on W3.SHELL and do not close external gates."
   },
-  "handoff_frontier": "Prepare the smallest executable task definition/acceptance boundary from source57bf0bb; do not rebuild a preview artifact or treat historical receipt bytes as current dispatch permission.",
+  "tasks_only_sdk_preparation": {
+    "status": "SDK-only oracle/readiness authoring accepted; no product changes or Checkpoint1 yet.",
+    "proposal": "AIB soc/soc-sdk-tasks-only-20261211-proposed.md",
+    "proposal_sha256": "d5c0ffb2fa634d146db21525a5d4c4355b2edb01a805d85cfc3ba5f278e00dba",
+    "necessity": "Current AppPackage rejects agent-free task profiles and lifecycle/backend gates depend on agents. Do not add a dummy agent or open Chat to execute tasks.",
+    "proposed_contract": "Explicit tasks_only:bool=False; True admits only agent-free instructions-based profiles with no tools/context/host actions, optional App routes. Defaults and original RO-CATALOG remain closed and unchanged.",
+    "admission": "Existing runtime schema/lock/journal; early read-only task-only history/WAL/audit discrimination before writable/backend/recovery effects; no repair/downgrade or ordinary recovery changes.",
+    "next_gate": "Materialize six dedicated SDK pending stories, actual scripted-provider/control fixtures and bounded readiness, enumerate exact public signature/spec amendments and affected consumers; preserve active79.",
+    "budget": "One SDK prerequisite acceptance preparation, then exact checkpoint before one source increment.",
+    "not_granted": "SoC registration/dispatch, model-use consent or receiver authorization, workflow-version transition, live model or human acceptance.",
+    "app_followup": "Explicit model-purpose/receiver consent and pre-start recovered-work authorization are required beyond Host authentication; retain original input/definition/key/deadline and do not treat Core recovery as App permission."
+  },
+  "tasks_only_checkpoint_1": {
+    "approved_on": "2026-12-11",
+    "freeze_commit": "48cb31b4e1d18b118d929ed2e67ffab3f69cc18c",
+    "authority": "Continuing delegated technical authority; one SDK-only capability increment, no SoC/model-data/human acceptance.",
+    "features": 85,
+    "original_objects_unchanged_at_freeze": 79,
+    "appended_stories": 6,
+    "actual_nodes": 91,
+    "readiness_root": "D:\\AIGC\\m13-replacement-1210\\sdk-tasks-only-readiness-1211",
+    "receipt_sha256": "36fb8ebbb4482c509ef627b6ea24c2ddde539dee6f3d9525836d5df19463c0a9",
+    "manifest_sha256": "7245ae10f4a09f8a34411b0fb7291af0d08aaa0ca4b4ad02ff84a6fc9d021530",
+    "parent_verification": "6216artifact hashes,4oracle raw hashes,91exact pending JUnit identities; original79 objects plus6 exact objects retained.",
+    "readiness_result": "Final70real fixture controls +9unchanged regressions PASS;91xfail/91missing-keyword call-phase RED, no collection/setup/teardown errors. Original2audit-wait fixture failures retained;0/6businessGREEN.",
+    "public_amendment": "Exact trailing AppPackage.tasks_only:bool=False and descriptive capability paragraph from design-amendment.patch; no RunSubmit/facade/export/catalog DTO changes.",
+    "new_spec": "specs/tasks-only-runtime/spec.md, generic capability separated from monolithic spec; all six scenario/node bindings preserved.",
+    "exact_RO_supersession": {
+      "path": "C:\\Users\\lsheng2\\.copilot\\session-state\\8a06a019-8d22-4f14-bc7b-e2b6b483c88e\\files\\tasks-only-freeze-02\\exact-ro-supersession.json",
+      "sha256": "7d3f5ca0f0d2d6eef1eb557b1746f56b7d38cb332b37a11d22ec3e52d921f1ce",
+      "scope": "Only existing RO requirement description and RO-CATALOG.behavior qualify default tasks_only=False; IDs/scenario/selectors/oracle bodies unchanged. Short424char paragraph avoids OpenSpec length conflict.",
+      "activation": "With coherent SDK implementation, not preparation freeze."
+    },
+    "execution": "Explicit tasks_only=True instructions profiles, no agents/tools/context/hostactions; defaultRO and ordinary modes unchanged. Core remains sole journal/recovery owner; no schema migration or new auth framework.",
+    "state_fence": "Readonly under state lock before writable/provider/audit/recovery; actual owned task rows/tombstones bind permitted audits. Reject carriedChat/tool/approval/foreign/orphan/WAL-invalid state without rewriting.",
+    "budget": "One SDK source increment, exact91 plus affected defaultRO/ordinary tests, independent review, then artifact/App replan. No blanket historical-suite replay.",
+    "not_authorized": ["SoC task/profile/agent activation", "Data model-purpose consent or receiver approval", "Real models/providers/data migration", "SDK artifact overwrite or consumer upgrade", "Schema/recovery policy redesign", "Whole-topic closure"]
+  },
+  "handoff_frontier": "Implement only explicit SDK tasks_only and its frozen source proofs. Preserve all consumers and SoC preview; model-purpose/receiver/workflow/recovery App binding remains later.",
   "not_authorized_here": ["Real user database migration", "SDK changes", "AI/RAG/collateral/bridge/UI activation", "Existing installed upgrade", "Whole-topic closure"]
 }
