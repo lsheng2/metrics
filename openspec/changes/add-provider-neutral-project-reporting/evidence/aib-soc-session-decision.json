@@ -444,6 +444,20 @@
     "budget": "One SDK source increment; strict36 plus affected controls/default automatic/Chat/pause/recovery and independent review, then replan.",
     "not_authorized": ["SoC activation/model-purpose consent", "Durable release flags/new queue/status/payload schema", "Private journal operations or model-disable workaround", "SDK16 overwrite/consumer upgrade", "Live models/providers/data migration", "Whole-topic closure"]
   },
-  "handoff_frontier": "Implement only the exact frozen RG held/release source contract. Preserve default automatic/Chat/pause behavior and all immutable artifacts; SoC executable definition and consent remain later.",
+  "recovery_gate_oracle_amendment": {
+    "approved_on": "2026-12-12",
+    "freeze_commit": "71a5674700fae03d60e234b41bcd4283ce77a437",
+    "amends_checkpoint": "0554a1bc50a405c3191f753d5841027049c69d66",
+    "authority": "Continuing delegated technical decisions, after independent acceptance-owner validation; no product cancellation behavior change",
+    "evidence_root": "D:\\AIGC\\m13-replacement-1210\\sdk-recovery-gate-oracle-amendment-1212",
+    "manifest_sha256": "236275fd2e891651789051a1b2442c4538c59733f36c586521526a3d9c0ef1f2",
+    "amendments_sha256": "1753120d99fd6bad39edf3c2676361c934b70bd28801132ba207ff0971534c71",
+    "parent_verified_files": 2462,
+    "exact_changes": "Frozen local repeated() oracle separates pre-response canceled/unknown from eventual canceled/dispatched; old facade set adds only release with coherent implementation. Before/after hashes bound in AIB evidence/w3/recovery-gate-oracle-amendment-20261212.json.",
+    "independent_result": "Original three FAIL; exact amended three PASS; two automatic/held real-receiver controls PASS. All original failures retained.",
+    "preserved": "Same feature89/RG4/36, pending markers, shared terminal helper, cancellation/uncertainty semantics, unchanged execution budget and runtime deadlines.",
+    "next": "Finish existing source increment, strict RG36 and affected consumers, current documentation and independent source review. No SDK17/App consent or human acceptance."
+  },
+  "handoff_frontier": "Resume the same RG source increment with exact oracle amendments. Preserve default automatic/Chat/pause/cancellation and all immutable artifacts; SoC executable definition and consent remain later.",
   "not_authorized_here": ["Real user database migration", "SDK changes", "AI/RAG/collateral/bridge/UI activation", "Existing installed upgrade", "Whole-topic closure"]
 }
