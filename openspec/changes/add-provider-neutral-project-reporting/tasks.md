@@ -4,20 +4,18 @@ This is the sole execution authority; historical checkboxes are not current task
 
 ## Now / Next / Blockers
 
-Now: AIB9be753f material Appdev3/unchanged SDKdev15 pushed/remote verified: installed47+independent47,5510RECORD/120origins; old8lanes unchanged. Scoped16/73, not topic/human acceptance.
-Next: freeze a bounded material-to-task input contract before analysis: snapshot representation/profile version/citation identity and lease-held durable reservation; keep real producer facts and Designer/ack separate.
+Now: Material source/Appdev3 integrated. AIBb41550d freezes input6/24nodes appended to original73; targeted8/5/25 readiness,24pending/24RED verified,0inputGREEN.
+Next: one sealed-preview reservation source vertical under exact Checkpoint1; BOTH writers share retained quota, lease through COMMIT, explicit current8 migration. No execution-definition/profile/agent/model activation.
 Blockers: later SoC workflow/external/human gates remain. Old M13 is quarantined, not a prerequisite; burst-read observation retained.
 Active47 adds only approved PROTECTION-P1..P7 to original40; prior assertions unchanged. SUMMARY final binding remains open.
 Authority/assumptions: continuing approval2026-12-08T22:59:37.698+08:00; admitted dev12/de8c007, synthetic nonhost, Job300s/cleanup5s; no real providers/models/data migration.
 
 ## Current Owner Decisions
 
-- New AppPackages remain distinct from legacy engines; scoped dev2/dev13 App qualification and legacy safety repairs are integrated.
-  Old M13 stays unadmitted; independent replacement admitted after targeted finding closure; no rollback or Dashboard dev12 promotion.
-  Immutable dev13/dev2 evidence remains valid in its recorded scope, not a promise that new HTTP projections already exist.
+- New AppPackages remain distinct from legacy engines; prior dev2/dev13 and legacy repairs retain only their recorded evidence scope.
+  Old M13 remains quarantined; independent replacement is admitted. No rollback or Dashboard dev12 promotion; later HTTP/artifact receipts own their separate claims.
   SoC repair receipt: `evidence/aib-soc-truth-repair.json`,6PASS/root0/normal/complete-empty/no emergency.
-  Frozen oracle AST differs only by removed xfails; extraction unchanged, all5 families explicitly unverifiable.
-  Joined followup4 and actual SoC unavailable-summary browser PASS; independent checker/new SoC App remain open.
+  Legacy oracle changed only xfails; extraction unchanged/all5unverifiable, joined4/UI evidence retained. Independent checker remains open; new App qualification is recorded below.
   RCA readiness: `evidence/aib-legacy-rca-readiness.json`;120 wheels, producer1PASS, original setup/connectivity failures retained.
   Checkpoint 1: RCA approved under continuing owner authority2026-12-09T23:33:33+08:00 at AIB361d7b2; original44 unchanged.
 - [x] RCA.I1 - REVIEW-TRUTH13 qualified; exact full-input/current revision and durable latest attempt, no fabricated authority.
@@ -35,6 +33,8 @@ Authority/assumptions: continuing approval2026-12-08T22:59:37.698+08:00; admitte
 - [x] SOC.SESSION.ARTIFACT - AIBd7bea33 installed28+independent28 qualified; guard42, pip/RECORD/origin/raw-resource proof, no SDK rebuild or existing-consumer upgrade. Evidence/replan: `evidence/aib-soc-session-decision.json`.
 - [x] SOC.MATERIAL.SOURCE - Checkpoint 1: approved 2026-12-11 (6272e7b437177e507bfa2c3526f3730d04d3d8e7); source46c605e qualified6/6 with exact stage supersessions and independent lock-finding closure. Receipt holds scope; not Checkpoint2.
 - [x] SOC.MATERIAL.ARTIFACT - AIB9be753f Appdev3 installed47+independent47; parent5510RECORD/120origins/14App179SDK checked, old8lanes retained. Next input-contract readiness is not analysis activation; receipt holds replan.
+- Checkpoint 1: approved 2026-12-11 (b41550d55d7e354396fb28c6c1e903b58fa1389b), sealed-preview6/24nodes under continuing authority; exact candidate and stage/spec amendments in session decision receipt. No execution definition or Checkpoint2.
+- [ ] SOC.INPUT.SOURCE - One input reservation/history-read/current8 vertical; shared capture+input budget and real commit fences; preserve original73 except exact approved stage/spec shifts; independent review before replan.
 - Checkpoint 1: P approved under continuing owner authority2026-12-09T23:33:33+08:00
   atfc1ae39: exact P1-P7/22 nodes plus mandatoryQ8, <=3 increments, project-only offline scope.
 - [x] P.I1 - Protected control/default stopped-source owner, ordered fences and ordinary loose-Git project capsule; full restoration pending.

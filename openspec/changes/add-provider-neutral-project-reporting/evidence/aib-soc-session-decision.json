@@ -1,5 +1,5 @@
 {
-  "status": "SESSION_AND_MATERIAL_SOURCE_ARTIFACTS_INTEGRATED_TASK_INPUT_CONTRACT_NEXT",
+  "status": "INPUT_PREVIEW_CHECKPOINT_APPROVED_SESSION_MATERIAL_QUALIFICATIONS_RETAINED",
   "basis": "Installed project slice at AIB12eed7e and read-only canonical session readiness assessment.",
   "authority": "Continuing delegated technical authority; no real data migration or external activation.",
   "outcome": "Declared draft-session create/list/detail/cancel/reload with principal isolation and atomic CAS; route-only capability remains.",
@@ -209,6 +209,39 @@
     "do_not_repeat": "Completed session/material readiness, source, artifacts and C/D/E/F/G/H/P; refresh only genuinely invalidated dependencies.",
     "topic_open": "SoC analysis/verification/compliance/review/approval/apply/ack/UI, W3.SHELL, legacy migration/removal, DashboardQuery/live/external and humanCheckpoint2. Optionalassistant/scheduler remain disabled/deferred."
   },
-  "handoff_frontier": "Start from the task-input contract gates above, source9be753f and delivered Appdev3. Do not claim opaque captures are model inputs or reopen completed material/source/artifact loops.",
+  "task_input_preparation": {
+    "status": "Authoring/readiness only; no Checkpoint1, model definition or dispatch approval.",
+    "basis": "AIB9be753f; soc-task-input-20261211-proposed.md and acceptance/schema attachments.",
+    "accepted_local_scope": "Sealed immutable extraction-input preview/intent and historical lookup only, extending the existing material authority; no new runtime journal, routes, agents or tasks.",
+    "representation": "Explicit local-utf8-snapshot-text/1; preserve whole strict UTF8 text including BOM/CRLF, reject unsupported controls/binary without changing captured history.",
+    "target_identity": "Reserve2026-12-11.snapshot-text-v1 input target; execution instructions/output schema/profile definition remain unregistered and unfrozen.",
+    "atomicity": "Fresh current producer lease through final owned CAS and durable input COMMIT, never public read_current followed by an unrelated write.",
+    "required_refinement": "Shared retained quota must include material captures plus input/intent bytes at BOTH capture and reservation writers, in either write order; input-only accounting would leave a material-capture bypass.",
+    "next_gate": "New controlled candidate/reference/fixture/pending/RED readiness, exact next8/5/25 closure and old-stage patch; active73 and all frozen assertions unchanged until checkpoint.",
+    "budget": "Finish one input acceptance preparation; no execution-definition or product activation inferred."
+  },
+  "task_input_checkpoint_1": {
+    "approved_on": "2026-12-11",
+    "freeze_commit": "b41550d55d7e354396fb28c6c1e903b58fa1389b",
+    "authority": "Continuing delegated technical authority for one sealed-preview input-intent source increment; no executable definition/model approval or Checkpoint2.",
+    "features": 79,
+    "original_objects_unchanged": 73,
+    "appended_objects": 6,
+    "actual_nodes": 24,
+    "readiness": "D:\\AIGC\\m13-replacement-1210\\soc-input-readiness-1211",
+    "receipt_sha256": "588e3f2b05eb7992e0799a08260d52d74386fbb1b0add610088eaf67ec505089",
+    "manifest_sha256": "a7262a65860147e4979c002f67b7670c4c7bdb9095482b4ee21bfac38aae336b",
+    "parent_verified": "138artifacts,765actual executed snapshot files,54original current inputs and9proposal hashes; original73 exact plus six append objects/24nodes.",
+    "readiness_result": "24xfail/24call-phase missingAPI RED,zero collection/setup errors; current7/pinnedold7/reference8/5/25/provenanceSQLnegatives/65registrationnegatives pass. Business0/6.",
+    "canonical_reuse": "Old schemas/state/outcome inputs/routes/profiles/tools/DDL/validators byte-identical; affected new schema/field mapping/references and full registration digest validated. No full1466 rerun for readiness.",
+    "canonical_amendment": "checks-01/program/candidate-canonical.patch and candidate-registry-guard.json; exact new input/intent/citation metadata/schema/5DDL plus registration only.",
+    "stage_amendments": "checks-01/program/old-oracle.patch,old-oracle-AST-scope.json and literal postimages: fivefiles/sevenimports/tenstagecalls; current-spec-count.patch only approved count/current-target clauses. Old business assertions remain.",
+    "format_only": "Integrated SOC-INPUT-3's physical-byte/no-eviction and token-fit constraints as AND clauses in the same scenario to meet OpenSpec description length; semantics and tests unchanged.",
+    "writer_closure": "Capture AND reservation transactions count retained material+input+intent bytes; both write orders/exactfit/one-byte-over/duplicate-nocharge/recordcap frozen.",
+    "scope": "Strict explicit UTF8 snapshot preview, immutable citation/input/intent bytes and current lease through durable reservation; historical key observation without dispatch authority.",
+    "budget": "One coherent source increment; strict24 plus retained47 and necessary owner checks, targeted changed canonical consumers, independent review, then replan.",
+    "not_authorized": ["Task/agent/profile registration", "RunSubmit dispatch or executable definition", "New HTTP/create_app parameter", "AI/RAG/indexing/bridge/UI", "SDK changes or installed promotion", "Real data migration", "Whole-topic closure"]
+  },
+  "handoff_frontier": "Implement only the frozen sealed-preview input-intent source slice; enforce both-writer budget and live-lease commit, preserve all earlier source/artifact scopes. Dispatch remains a separate exact gate.",
   "not_authorized_here": ["Real user database migration", "SDK changes", "AI/RAG/collateral/bridge/UI activation", "Existing installed upgrade", "Whole-topic closure"]
 }
