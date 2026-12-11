@@ -7,12 +7,11 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: AIB8d9c098/origin integrated: RO source18/ordinary-agent9 PASS; independent18 rerun/no blocker, genuine WAL/recovery fence verified.
-Next: separately freeze real SoC project create/list/detail/reload/owner oracle against source8d9c098; no new SDK wheel or blanket upgrades yet.
+Now: Route-only8d9c098 integrated; SoC project oracle frozen463c52b, original57 retained,4missing-App RED/4pending, business not yet verified.
+Next: one approved SoC project create/list/detail/reload/owner source milestone, then replan; no installed SDK or blanket upgrades yet.
 Blockers: old M13 unadmitted; SoC/external/human/topic gates remain. Separate burst-read throttling observation retained, not fixed.
 Active47 adds only approved PROTECTION-P1..P7 to original40; prior assertions unchanged. SUMMARY final binding remains open.
 Assumptions: admitted dev12/de8c007, synthetic nonhost, original Job300s/cleanup5s; no real providers/models/data migration.
-Files: App candidate pins/current guides/paired evidence; next SoC acceptance only. Dashboard product and baseline62 unchanged.
 Authority: continuing approval2026-12-08T22:59:37.698+08:00 remains limited to the existing plan.
 
 ## Current Owner Decisions
@@ -34,7 +33,8 @@ Authority: continuing approval2026-12-08T22:59:37.698+08:00 remains limited to t
 - [x] HTTP-ADM.I2 - Immutable SDKdev14/Appdev3 installed56PASS plus2 browser error cases; no broad51 rerun or Dashboard promotion.
 - [x] SDK.ROUTE-ONLY.PREP - Checkpoint1 approved42122a4 under continuing authority; two increments. `evidence/aib-route-only-prerequisite.json`.
 - [x] SDK.ROUTE-ONLY.SOURCE - Integrated8d9c098:18/ordinary-agent9 PASS, independent18/no blocker; no installed/runtime promotion.
-- [ ] SOC.PROJECT.PREP - Freeze real minimal N1/N2 project vertical on route-only source; original57 preserved, no inert501/dummy agent.
+- [x] SOC.PROJECT.PREP - Checkpoint1 approved463c52b under continuing authority; `evidence/aib-soc-project-source.json`, one source milestone.
+- [ ] SOC.PROJECT.SOURCE - Implement four frozen real-project stories; no placeholders or source-as-installed/wholeSoC claim.
 - Checkpoint 1: P approved under continuing owner authority2026-12-09T23:33:33+08:00
   atfc1ae39: exact P1-P7/22 nodes plus mandatoryQ8, <=3 increments, project-only offline scope.
 - [x] P.I1 - Protected control/default stopped-source owner, ordered fences and ordinary loose-Git project capsule; full restoration pending.

@@ -1,0 +1,21 @@
+{
+  "status": "APPROVED_SOURCE_IMPLEMENTATION_PENDING",
+  "aib_freeze": "463c52b60eef18dbb8a1de7bb093cd618f638e08",
+  "runtime_source": "8d9c098978b79097a888bd0a03ad3bfe3fe95577",
+  "authority": "Continuing delegated technical approval; not human acceptance.",
+  "packet": "D:\\AIGC\\m13-replacement-1210\\soc-project-freeze-1211\\freeze-packet-01",
+  "receipt_sha256": "6a0f53cc865cf2c40e8ab144c6a7a28cff97a67db9a30c7954305ca0bde03b23",
+  "manifest_sha256": "cb9d8122d9af526e4fb32eb3201a6913caae31b72e0933efdd57b59f4e5e5c1f",
+  "verified_content_hashes": 313,
+  "oracle": "Four source stories; actual4missing-App RED and4pending, no setup errors or business assertions reached. Original57/18existing test files preserved.",
+  "binding_decisions": [
+    "Only three canonical project POST routes; agents and all other capabilities empty.",
+    "Create201 with server identity/version/UTC clock; list/detail200 canonical DTOs.",
+    "Principal-bound SQLite; project-id ascending cursor/positive limit, omission returns all owned rows.",
+    "Strict JSON/schema/query rejection422; absent and foreign404 identical; internal paths stay private.",
+    "Exact generated canonical resource; production never reads development OpenSpec paths.",
+    "Non-None host_port rejected before state creation or inspection."
+  ],
+  "budget": "One usable project source milestone, then replan.",
+  "not_claimed": ["Implemented App", "Installed SDK/App", "UI", "Sessions/collateral/AI/RAG", "Bridge or external mutation", "Full61 acceptance", "Whole-topic closure"]
+}
