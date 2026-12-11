@@ -1,5 +1,5 @@
 {
-  "status": "APPROVED_SOURCE_IMPLEMENTATION_PENDING",
+  "status": "SOURCE10_VERIFIED_INDEPENDENT_REVIEW_PENDING",
   "aib_freeze": "463c52b60eef18dbb8a1de7bb093cd618f638e08",
   "runtime_source": "8d9c098978b79097a888bd0a03ad3bfe3fe95577",
   "authority": "Continuing delegated technical approval; not human acceptance.",
@@ -16,6 +16,17 @@
     "Exact generated canonical resource; production never reads development OpenSpec paths.",
     "Non-None host_port rejected before state creation or inspection."
   ],
+  "source_increment": {
+    "packet": "D:\\AIGC\\m13-replacement-1210\\soc-project-source-1211\\review-packet-01\\review-packet.json",
+    "sha256": "9222ee844fae39ed12ddc92745178c3a6076e8f309d2dd855aa8f8233f0ea9c2",
+    "frozen_stories_pass": 4,
+    "focused_boundary_cases_pass": 6,
+    "strict_result": "10PASS, zero failures/errors/skips; root0/normal/complete-empty/no-emergency.",
+    "boundaries": "Actual SDK ASGI routes and App SQLite; fresh module/runtime reload, ownership and strict input. Extra checks cover foreign schema, noncanonical JSON and canceled worker commit/failure ownership.",
+    "resource": "Canonical registry bytes generated into package; check mode passes. No production development-path reads.",
+    "source_scope": "SDK unchanged; only SoC App source/helper/resource, four marker deletions, and current SoC documentation.",
+    "review": "Independent source review in progress; source-only qualification."
+  },
   "budget": "One usable project source milestone, then replan.",
-  "not_claimed": ["Implemented App", "Installed SDK/App", "UI", "Sessions/collateral/AI/RAG", "Bridge or external mutation", "Full61 acceptance", "Whole-topic closure"]
+  "not_claimed": ["Independent source signoff", "Installed SDK/App", "UI", "Sessions/collateral/AI/RAG", "Bridge or external mutation", "Full61 acceptance", "Whole-topic closure"]
 }
