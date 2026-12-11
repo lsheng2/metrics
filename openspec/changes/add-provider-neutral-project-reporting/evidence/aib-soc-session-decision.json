@@ -1,5 +1,5 @@
 {
-  "status": "SDK16_ARTIFACT_INTEGRATED_SOC_EXECUTABLE_CONTRACT_PREPARATION_NEXT",
+  "status": "SDK16_QUALIFIED_SOC_EXECUTION_BLOCKED_ON_PUBLIC_RECOVERY_CONTROL_CONTRACT",
   "basis": "Installed project slice at AIB12eed7e and read-only canonical session readiness assessment.",
   "authority": "Continuing delegated technical authority; no real data migration or external activation.",
   "outcome": "Declared draft-session create/list/detail/cancel/reload with principal isolation and atomic CAS; route-only capability remains.",
@@ -387,6 +387,21 @@
     "not_done": "SoC extraction and later verification/compliance/review/approval/apply/ack/UI, W3.SHELL, legacy migration/removal, Query/live/external, humanCheckpoint2.",
     "optional": "Assistant/scheduler remain disabled/deferred."
   },
-  "handoff_frontier": "Prepare the first real SoC extraction execution contract against SDKdev16, including purpose/receiver and recovery authority. Do not infer permission from SDK availability or sealed preview history.",
+  "recovery_control_gap": {
+    "observed_on": "2026-12-12",
+    "proposal_commit": "d49299f8b41820e52d5a8e7dd096460e5042ad29",
+    "origin_main_verified": true,
+    "proposal": "AIB soc/soc-extraction-recovery-gate-20261212-0056-proposed.md",
+    "proposal_sha256": "419e4bba577c198354a81568d8cd4c06e00b07698e14f02853fa5855ace3b031",
+    "evidence": "Static installed SDK16 producer-consumer trace;20selected hashes/15installed-wheel members. No runtime reproduction or unauthorized send claimed.",
+    "gap": "Core restores and schedules compatible undispatched tasks before RUNNING, selecting current receiver. Public lookup/cancel require RUNNING; pause_admission does not gate physical dispatch. No public sequence guarantees denied recovered work stays unsent while remaining observable/cancelable.",
+    "not_a_regression_claim": "SDK16 passed its declared automatic-recovery/task-only contracts; the missing control prevents the later revocable-consent App contract, not those prior qualifications.",
+    "proposed_minimal_seam": "Strict RuntimeSettings.task_dispatch_mode automatic(default)/held before startup; per-owned-original-request release plus blocking mirror; actual mode in availability. Runtime-instance-local release, no durable consent bit/second queue or changed automatic recovery.",
+    "proposed_oracles": "RG1..4: held startup with observation/cancel; exact authorized release and conflicts; crash/expiry/uncertainty; ordinary automatic/pause/RO compatibility.",
+    "safety": "Do not substitute model=None, disabled profiles, starvation, cached Core status, proxy filters or private journal edits for a dispatch gate.",
+    "status": "Proposal only; public control contract/oracles and new exact Checkpoint1 required. No SDK17 allocation, App activation, model-purpose consent or implementation approval inferred.",
+    "budget": "One focused control-contract/readiness preparation after explicit owner decision, not another unrelated artifact wave."
+  },
+  "handoff_frontier": "Address the named public recovery-control gap before freezing SoC executable extraction. Preserve SDK16 and all completed slices; the next gate is exact RG control/oracle agreement, not more preview construction.",
   "not_authorized_here": ["Real user database migration", "SDK changes", "AI/RAG/collateral/bridge/UI activation", "Existing installed upgrade", "Whole-topic closure"]
 }

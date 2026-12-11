@@ -4,9 +4,9 @@ This is the sole execution authority; historical checkboxes are not current task
 
 ## Now / Next / Blockers
 
-Now: AIB29c7f21 SDKdev16 private artifact pushed/remote verified: TO91/owner16/RO18/original9/focused37/signature2,173instances/165keys; independent70. Old9envs and all consumer pins unchanged.
-Next: one bounded SoC executable extraction contract: exact definition/output evidence, explicit model-use/receiver consent and workflow/recovery binding using public SDK16. No registration/dispatch before checkpoint.
-Blockers: later SoC/external/human and SUMMARY binding remain; Dashboard active47=original40+P1..P7 unchanged. Old M13 quarantined; burst-read observation retained.
+Now: SDKdev16 artifact29c7f21 qualified; AIBd49299f records installed-source recovery-control gap. SoC extraction freeze is blocked, not activated; existing source/artifact qualifications remain valid.
+Next: review/freeze SDK held-start + original-request per-run release prerequisite (RG1..4), with public observation/cancel while held; no private SQL, model-disable workaround or ordinary recovery change.
+Blockers: SDK16 can schedule recovered tasks before public lookup/cancel; pause is admission-only. Later SoC/external/human/SUMMARY gates remain; Dashboard47 unchanged and oldM13 quarantined.
 Authority/assumptions: continuing approval2026-12-08T22:59:37.698+08:00; admitted dev12/de8c007, synthetic nonhost, Job300s/cleanup5s; no real providers/models/data migration.
 
 ## Current Owner Decisions
