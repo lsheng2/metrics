@@ -1,19 +1,24 @@
 # 消费者与资格边界
 
-核对日期：2026-12-07。源码基线：Dashboard `85b81d5`、AIB `6738dc8`。
+更新日期：2026-12-11；AIB session source `6277399`。Dashboard 产品仍固定 dev12/de8c007。
 这是当前消费事实与证据边界，不是第二份执行计划；状态只由 [tasks](tasks.md) 管理。
-静态绑定与安装文件检查见 [核对记录](evidence/fast-convergence-inventory.json)。
+原 12-07 [核对记录](evidence/fast-convergence-inventory.json)及下方补证按各自时点保留；
+当前变更以 [HTTP 资格](evidence/aib-http-admission-amendment.json)、
+[project 制品](evidence/aib-soc-project-source.json)和
+[session 决策及 source 回执](evidence/aib-soc-session-decision.json)为准。
 
 ## 消费矩阵
 
 | 消费路径 | 执行引擎与身份 | 已建立的边界 | 尚未建立的资格 |
 | --- | --- | --- | --- |
 | Dashboard 产品 | `ai_host` 消费 embedded `ai-base-runtime`；manifest 固定 dev12 / `de8c007` | 所列174个安装文件匹配；G1和人工 ordinary serve 各有独立限定证据；`fullAibQualification=false` | 整体真实工作流、长期运行容量和多 App 资格；不消费 HEAD 的 M13 |
-| AIB runtime 源码 | HEAD仍声明 dev12，但 domain schema为v5，包含永久 task key及compaction | 可以静态确认实现变化；私有候选历史证据仍只属于其原资格范围 | 新不可变发布身份、目标消费者接入及迁移资格；不得覆盖已发布dev12 |
-| Sample AppPackage | `apps/sample_agent` 声明 runtime dev5 | 有独立 AppPackage 源码和声明 | 本轮未确认实际安装版本、当前制品或端到端资格 |
-| RCA AppPackage | `apps/report_creator` 声明 runtime dev5 | 同上；不等于同名旧profile | 同上；不能继承Dashboard证明 |
-| Sample/RCA 旧profile | `app-service` / `template_runtime` 自有backend registry | 配置和宿主接线存在；与AppPackage是不同消费链 | 本轮未资格化；不能由同名AppPackage依赖推导实际runtime版本 |
-| SoC 旧profile | `app-service` 挂接SoC routes和四阶段pipeline | 不是只有配置；所查extraction/verification仍明确为Phase 2 stub | 空collateral输入、启发式提取及confidence阈值不证明真实LLM/RAG或独立事实验证 |
+| AIB runtime | 已有不可变 dev13；HTTP 修复为 dev14；route-only 为 dev15 | 各自独立源码/制品和消费者证据；本次 sessions 未修改 SDK | 不能把新版本自动推广到 Dashboard 或所有 App；真实存量迁移仍单列 |
+| Sample AppPackage | 新 Appdev3 + SDKdev14，独立 chathttp1 lane | installed HTTP/App 检查及限定浏览器错误态；原正常旅程按依赖复用 | 不是所有真实模型、负载或默认 desktop 部署资格 |
+| RCA AppPackage | 新 Appdev3 + SDKdev14，独立 chathttp1 lane | 独立 RCA installed HTTP/App 检查及限定浏览器错误态 | 不继承 Sample 业务证明，不等于 legacy RCA 已迁移 |
+| Sample/RCA 旧profile | `app-service` / `template_runtime` 自有backend registry | legacy RCA 完整当前输入/最新 review 与 finalize 绑定修复，以及实际 mounted 失败旅程已资格化 | 不证明 legacy Sample 全面就绪；不是新 App 制品或真实用户部署迁移 |
+| SoC 旧profile | `app-service` 的 domain pipeline；不是新 task-profile 执行 | 缺独立 checker 时明确 `unverifiable`，五类属性与实际 UI unavailable 表达已有补证 | 独立验证器、真实分析/合规仍缺；extraction confidence 不再算验证事实 |
+| SoC 新 App：安装态 | SDKdev15 + SoCdev1，`socprojects1-env` | 不可变 project-only 三路由，installed15 项检查 | 不含 sessions，不原地 patch、不自动升级 |
+| SoC 新 App：源码态 | AIB `6277399`，public route-only SDK，七个 canonical POST | session6/6；strict28、完整 canonical/resource、独立24及修复后5项；显式 synthetic migration | 新 session wheel/install 资格仍待做；DECLARED snapshot 不证明材料存在，schema 不等于 AI/approval/apply/UI 功能 |
 | Dashboard Query 旧profile | `template_runtime`宿主、application SDK/UI入口 | 有测试入口；fake transport只能证明其局部协议/UI行为 | 不等于Dashboard embedded消费，不证明当前runtime任务持久化、恢复或真实模型链 |
 
 `services/app-service/pyproject.toml`没有声明`ai-base-runtime`依赖；
@@ -31,15 +36,40 @@ M13永久key/compaction仍是长期运行能力的独立开放项，不因本轮
 需要该能力的发布必须选择独立不可变候选，完成消费者检查，并单列真实state迁移。
 现有私有候选通过过的限定检查，不自动授权推广或实际数据迁移。
 
-SoC的`verified`来自输入confidence阈值，不是独立来源核验。
-在实现独立验证前，只能作为启发式结果解释，不能计入已验证事实或原生AI能力。
+旧 SoC 曾以 confidence 阈值生成 `verified`；当前已修复为无独立证据则 `unverifiable`。
+真实独立验证仍未实现，不能把诚实的 unavailable 展示计入已验证事实或原生AI能力。
 这里不评价AIB之外的SoC仓库，也不推断其他SoC路径都没有实现。
 
 中立后端的演进方向是统一Task/Attempt、事件、产物、权限、审计和恢复契约，
 不是强制统一Web宿主、进程或所有领域pipeline。本轮不新建远程服务或多租户架构，
 也不以公共exports缩面代替消费契约验证。
 
-## 剩余L2的处置
+## 当前架构判断与演进边界
+
+App 拥有项目/session、材料与 review/apply 业务真值；中立 runtime 拥有执行事实、
+预算、恢复和公共接口。七路由 draft vertical 不需要虚构 agent、第二套 task engine
+或 SDK 私有导入，说明这一所有权边界可以承载无 AI 的真实业务，不是能力声明空壳。
+factory admission 与显式迁移共用精确 schema/内容准入；旧库不会随启动被升级。
+
+本轮关闭两个真实实现/证据缺口：DDL 失败必须命中真实文件事务而非临时参考库；
+内部对象过滤必须匹配字面 `sqlite_`，不能用 LIKE 通配符隐藏任意表/trigger。
+原 RED、回归及独立 finding closure 均保留；并未削弱 owner、版本、P2 或历史断言。
+
+下一层不是“启用全部 canonical 表”：先资格化新的不可变 App，再定义材料生产者、
+实际字节/digest/scope 核验与不可变分析输入，之后才可推进真实分析/验证/合规。
+review/approval/apply/Designer ack、W3.SHELL、UI、legacy migration/removal、
+Dashboard Query/live/external 和最终人工门仍需各自证据。可选 assistant/scheduler
+继续 disabled-by-default/deferred，不成为启动前置。
+
+上述为证据限定的阶段评估，不是最终整体签合；后续限定 reviewer 与完整
+compute_done/Checkpoint2 未满足前，不得 archive 或声称整个主题只剩人工验收。
+
+## 历史与保留证据边界
+
+以下保留原补证过程；旧 M13 的后续污染事件已使其环境失去准入，
+不能根据这里的历史哈希匹配重新执行它。当前仅使用另行准入的 replacement lanes。
+
+### 剩余L2的处置
 
 以下全部为当前Windows路径的`NOT_RUN_L2`，不是通过、豁免或删除。
 对应测试文件哈希由`postaccept-lifecycle-selection.json`绑定。

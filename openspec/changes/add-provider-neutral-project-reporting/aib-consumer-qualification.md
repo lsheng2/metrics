@@ -1,6 +1,18 @@
 # Bounded AIB intended-consumer qualification contract
 
-Status: **LEGACY SAFETY REPAIRS QUALIFIED / new App qualification resumed in independent lanes**.
+Status: **BOUNDED APP QUALIFICATIONS INTEGRATED / SoC session source qualified**, 2026-12-11.
+Current consumer identities and evidence are in the
+[consumer matrix](consumer-qualification-matrix.md); the sole ledger remains `tasks.md`.
+Sample/RCA Appdev3 with SDKdev14 have scoped installed/HTTP/browser evidence.
+SDKdev15/SoCdev1 is installed project-only; SoC session source6277399 has28 strict
+checks and independent finding closure but no session wheel qualification.
+The [session decision](evidence/aib-soc-session-decision.json) records the bounded
+App-only artifact replan. No SDK rebuild, blanket upgrade or real migration is implied.
+The dev13 selection, missing-App and pending-wheel statements below describe the
+earlier preparation stage; they are superseded for those exact consumers, not new tasks.
+
+## Historical qualification preparation and retained constraints
+
 New-App installation misdirected51 distributions into the previously read-only M13
 base interpreter. [Incident evidence](evidence/aib-new-app-environment-incident.json)
 stopped use of that tree. [Replacement evidence](evidence/aib-independent-environment-replacement.json)

@@ -1,12 +1,11 @@
 # Provider-Neutral Reporting: Current Execution Ledger
 
-This is the sole execution authority. Historical checkboxes are not current tasks.
-Prior records: [original history](execution-history.md), [verbatim pre-directive volume](execution-history-2026-12-07-01.md), [completed G1/G2 execution](execution-history-2026-12-07-02.md).
+This is the sole execution authority; historical checkboxes are not current tasks. Prior: [original history](execution-history.md), [verbatim pre-directive volume](execution-history-2026-12-07-01.md), [completed G1/G2 execution](execution-history-2026-12-07-02.md).
 
 ## Now / Next / Blockers
 
-Now: AIB21f57e1 freezes67 features (original61 plus six session objects/eight nodes); exact Checkpoint1 recorded. Session business0/6; installed15 stays project-only.
-Next: implement one declared draft-session source vertical with exact canonical/oracle/metadata supersessions, strict8/project-P2/canonical gates and independent source review; then replan.
+Now: AIB6277399 source pushed/remote verified: session6/6, strict28, canonical1466/resource, independent24+finding5; exact admission P1 closed. SDKdev15/SoCdev1 stays project-only.
+Next: prepare one new immutable SoC session App artifact qualifier using unchanged SDKdev15; authenticate allocation, installed-only oracle binding and new-lane recipe before build/install. See session decision receipt/replan.
 Blockers: later SoC workflow/external/human gates remain. Old M13 is quarantined, not a prerequisite; burst-read observation retained.
 Active47 adds only approved PROTECTION-P1..P7 to original40; prior assertions unchanged. SUMMARY final binding remains open.
 Assumptions: admitted dev12/de8c007, synthetic nonhost, original Job300s/cleanup5s; no real providers/models/data migration.
@@ -34,7 +33,8 @@ Authority: continuing approval2026-12-08T22:59:37.698+08:00 remains limited to t
 - [x] SOC.PROJECT.ARTIFACT - Integrated12eed7e; SDKdev15/SoCdev1 installed15PASS, approved origin-only binding, no business assertion changes.
 - [x] SOC.SESSION.PREP - AIB21f57e1 freezes declared draft/cancel, owner-CAS and explicit synthetic migration; original61 retained, six objects/eight nodes appended exactly.
 - Checkpoint 1: approved 2026-12-11 (21f57e1e9585cfb8c3966c68eb585ffbacd1c786), continuing authority; one coherent six-story App source milestone. Exact supersessions/gates: `evidence/aib-soc-session-decision.json`; not Checkpoint2.
-- [ ] SOC.SESSION.SOURCE - Implement and qualify strict8 plus project/P2 and canonical/resource consumers; independent review, current docs, commit/push and bounded replan.
+- [x] SOC.SESSION.SOURCE - AIB6277399 source/guide/receipt integrated; strict28, independent24+5 and exact supersessions; P1literal-prefix repair and semantic-preserving OpenSpec layout reviewed. Source receipt SHAfc88c196.
+- [ ] SOC.SESSION.ARTIFACT - Replan: one private immutable App-only build/install qualifier after allocation/recipe admission, no SDK rebuild or existing-consumer upgrade; then replan material authority. Evidence/budget: `evidence/aib-soc-session-decision.json`.
 - Checkpoint 1: P approved under continuing owner authority2026-12-09T23:33:33+08:00
   atfc1ae39: exact P1-P7/22 nodes plus mandatoryQ8, <=3 increments, project-only offline scope.
 - [x] P.I1 - Protected control/default stopped-source owner, ordered fences and ordinary loose-Git project capsule; full restoration pending.

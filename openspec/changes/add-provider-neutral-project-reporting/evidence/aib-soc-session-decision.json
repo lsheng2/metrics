@@ -1,5 +1,5 @@
 {
-  "status": "EXACT_FREEZE_CHECKPOINT_SOURCE_AUTHORIZED",
+  "status": "SOURCE_INTEGRATED_REVIEWED_ARTIFACT_PREPARATION_NEXT",
   "basis": "Installed project slice at AIB12eed7e and read-only canonical session readiness assessment.",
   "authority": "Continuing delegated technical authority; no real data migration or external activation.",
   "outcome": "Declared draft-session create/list/detail/cancel/reload with principal isolation and atomic CAS; route-only capability remains.",
@@ -53,6 +53,49 @@
     "scope": "One coherent App-local source vertical; exact sealed canonical, two-function oracle and metadata supersessions only. No Checkpoint2.",
     "freeze_checks": "OpenSpec strict; scoped size/whitespace9; exact append/delta; original19 test files and six executable proposal inputs hash-identical."
   },
-  "handoff_frontier": "Implement one approved source vertical, then strict8/project-P2/canonical/resource checks and independent source review. Preserve readiness and failed attempts; replan before any new artifact qualification.",
-  "not_authorized_here": ["Real user database migration", "SDK changes", "AI/RAG/collateral/bridge/UI activation", "Installed upgrade", "Whole-topic closure"]
+  "spec_layout_clarification": {
+    "approved_on": "2026-12-11",
+    "authority": "Continuing delegated technical authority; independently reviewed as preserving every acceptance criterion.",
+    "reason": "The exact approved metadata paragraph exceeds the OpenSpec strict500-character requirement-description limit.",
+    "scope": "Keep the first227-character seven-route paragraph under the existing requirement. Move its remaining canonical/resource and absent-capability constraints to two AND clauses at the end of the existing surface scenario.",
+    "requirement_text": "The SoC App SHALL preserve the canonical project create/list/detail routes and\nexpose only the approved draft-session create/list/detail/cancel routes: exactly\nseven canonical POST routes through a strict route-only AppPackage.",
+    "scenario_append": [
+      "- **AND** the canonical SoC registry SHALL remain the schema/DDL authority; production SHALL consume its byte-identical generated package resource, not development checkout paths or a parallel schema",
+      "- **AND** AI, bridge and UI capabilities SHALL remain absent; no later workflow or installed qualification is implied"
+    ],
+    "unchanged": "All feature objects, test selectors, scenario names and business assertions; original metadata receipt retained unchanged.",
+    "reviewer": "a7f2faf7-3184-469a-8662-5908fdc2c9c9",
+    "not_checkpoint_2": true
+  },
+  "source_integration": {
+    "aib_commit": "627739905a6f8402aef802c3d0ccf57ec4cce708",
+    "origin_main_verified": true,
+    "receipt": "AIB openspec/changes/extract-embeddable-agent-runtime/evidence/w3/soc-session-source-20261211.json",
+    "receipt_sha256": "fc88c19663cd06c55fb57ab580cae073e5b6c4a2ff7bbf895859368bf566c044",
+    "raw_root": "D:\\AIGC\\m13-replacement-1210\\soc-session-source-1211",
+    "strict": "28PASS/no failures/errors/skips: session8, retained project4/P2eleven, rollback1/prefix4.",
+    "compute_done": "Session6/6; scoped JUnit10/67, not full67. Missing57 not reclassified as regressions.",
+    "canonical": "Full validator/registration/resource and1466state checks PASS; exact6tables/5views/17triggers.",
+    "review": "Independent24PASS; actual schema-prefix P1 found, main4RED then strict28PASS, narrow independent5PASS closed finding. No cross-vendor claim.",
+    "additional_failure": "Actual-file rollback regression found the initial failure injection hit an in-memory reference DB; preserved RED and removed preparatory DDL.",
+    "hygiene": "Final18portable size/24whitespace; six frozen/generated authority artifacts use exact amendment+canonical gates. Prior blanket foreign-cap probe flagged5 existing AIB artifacts; no cap/exemption changed.",
+    "input_binding": "210 App/SDK/test/canonical raw dependencies verified unchanged after strict02; Git blob and raw hashes kept separate.",
+    "post_commit_verification": "Parent checked23 committed file rawSHA256/Gitblob identities and93 retained artifact SHA256 values; clean AIB worktree and origin6277399 verified.",
+    "docs": "AIB SoC guide and stage supersession notes; Dashboard consumer matrix and qualification context synchronized.",
+    "installed": "Not changed; SDKdev15/SoCdev1 remains project-only."
+  },
+  "post_source_replan": {
+    "decision": "Source milestone complete. Select one private immutable App-only artifact qualification next, not more workflow implementation or all-consumer upgrade.",
+    "budget": "One readiness/allocation step and one bounded build/install/qualification increment, then replan. Original per-Job300s/cleanup5s unchanged; two equivalent failures stop.",
+    "source": "627739905a6f8402aef802c3d0ccf57ec4cce708",
+    "proposed_app_version_subject_to_uniqueness": "0.1.1.dev2+qualification.socsessions1",
+    "sdk": "Reuse immutable0.1.1.dev15+qualification.socprojects1, SHA99cb7c0c4a01a53ff06d683e2603a249ce141645caa9a0ec3d2bd399d0dcacda. Source SDK unchanged; no reason to mint another SDK.",
+    "readiness_gate": "Verify version/output/new-environment nonexistence; freeze App metadata-only change and exact source export; admit a narrowly extended existing guarded build/install recipe. No build from unchanged dev1 metadata.",
+    "installed_oracle": "Eight session cases plus retained project/P2 and five storage regressions, canonical resource and public import/origin checks. Only SOURCE's expected origin may bind to new site-packages; no product source injection or business assertion edit.",
+    "isolation": "Fresh leaf/env under admitted candidate-01 base; preserve socprojects1-env, old wheels and every other consumer. Offline resolved dependencies, RECORD/pip-check/origin checks, no --no-deps.",
+    "after_artifact": "Replan material producer/byte-digest-scope verification before analysis. No declared snapshot may be treated as verified material.",
+    "not_yet_done": "New version allocated, metadata frozen, recipe admitted, wheel built or installed. No installed-session PASS claimed."
+  },
+  "handoff_frontier": "Read source receipt and post_source_replan; do not rerun completed readiness/source or repaired canonical/oracles. Next bounded artifact readiness, not installed promotion or full-topic closure.",
+  "not_authorized_here": ["Real user database migration", "SDK changes", "AI/RAG/collateral/bridge/UI activation", "Existing installed upgrade", "Whole-topic closure"]
 }
