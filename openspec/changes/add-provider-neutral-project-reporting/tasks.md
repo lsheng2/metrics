@@ -7,8 +7,8 @@ Prior records: [original history](execution-history.md) and the
 
 ## Now / Next / Blockers
 
-Now: HTTP3ffcbfe integrated; route-only oracle frozen AIB42122a4, original51 intact;18constructorRED/18pendingxfail, not recovery proof.
-Next: approved bounded route-only SDK source/early read-only admission, then separately frozen SoC project vertical; no blanket upgrades.
+Now: RO auth correction06dff59 verified; source18 and ordinary-agent9 PASS, genuine WAL/recovery fence exercised; independent review pending.
+Next: finish independent source review/integration, then separately freeze SoC project vertical; no new SDK wheel or blanket upgrades yet.
 Blockers: old M13 unadmitted; SoC/external/human/topic gates remain. Separate burst-read throttling observation retained, not fixed.
 Active47 adds only approved PROTECTION-P1..P7 to original40; prior assertions unchanged. SUMMARY final binding remains open.
 Assumptions: admitted dev12/de8c007, synthetic nonhost, original Job300s/cleanup5s; no real providers/models/data migration.
@@ -33,7 +33,7 @@ Authority: continuing approval2026-12-08T22:59:37.698+08:00 remains limited to t
 - [x] HTTP-ADM.I1 - Source36PASS/docs, exact23-node identity erratum; HTTP-ADM5/5, scoped9/51. `evidence/aib-http-admission-amendment.json`.
 - [x] HTTP-ADM.I2 - Immutable SDKdev14/Appdev3 installed56PASS plus2 browser error cases; no broad51 rerun or Dashboard promotion.
 - [x] SDK.ROUTE-ONLY.PREP - Checkpoint1 approved42122a4 under continuing authority; two increments. `evidence/aib-route-only-prerequisite.json`.
-- [ ] SDK.ROUTE-ONLY.SOURCE - Turn frozen18 nodes green, verify actual recovery fence and ordinary-agent consumers; no installed/runtime promotion.
+- [ ] SDK.ROUTE-ONLY.SOURCE - Frozen18/ordinary-agent9 strictPASS; independent source review pending, no installed/runtime promotion.
 - [ ] SOC.PROJECT.PREP - Real minimal N1/N2 project vertical awaits route-only SDK contract; inert501 scaffold and dummy agent rejected.
 - Checkpoint 1: P approved under continuing owner authority2026-12-09T23:33:33+08:00
   atfc1ae39: exact P1-P7/22 nodes plus mandatoryQ8, <=3 increments, project-only offline scope.

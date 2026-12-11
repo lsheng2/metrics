@@ -1,5 +1,5 @@
 {
-  "status": "APPROVED_SOURCE_IMPLEMENTATION_PENDING",
+  "status": "SOURCE27_VERIFIED_INDEPENDENT_REVIEW_PENDING",
   "aib_freeze": "42122a4b9ee56e00dd196bfdbf355ae67f64d533",
   "authority": "Continuing delegated user technical authority; not human acceptance.",
   "scope": "Explicit route-only AppPackage as prerequisite to real SoC project routes, without dummy agents or temporary501 callbacks.",
@@ -16,12 +16,38 @@
     "errors": 0,
     "recovery_or_producer_assertions_reached": false
   },
+  "constructor_only_probe": {
+    "leaf": "D:\\AIGC\\m13-replacement-1210\\route-only-source-1211\\boundary-red-01",
+    "passed": 2,
+    "expected_ui_history_recovery_wal_failures": 15,
+    "invalid_auth_fixture_failure": 1,
+    "job": "root0/normal/complete-empty/no-emergency",
+    "finding": "HTTP authentication failures deliver directly to host.record_audit; the proposed durable auth-outbox producer does not exist. Acceptance owner is correcting that new assumption, not changing product authentication semantics.",
+    "source_scope": "This probe changed only strict AppPackage construction; later UI/model edits are not yet qualified."
+  },
+  "auth_supersession": {
+    "aib_commit": "06dff5921966fd95766a714f1587946b8322fa2d",
+    "receipt_sha256": "8406f894db4758556b2e867fe6240f8d43f850bf2f1fa8428813b4414c51a48d",
+    "scope": "One new test/RO-STORE corrected to real ephemeral audit delivery/drop/restart; reject any durable outbox history. Other17/original51 and helpers unchanged.",
+    "actual_result": "Corrected node1PASS through owned normal-empty Job; no product authentication changes."
+  },
+  "source_increment": {
+    "packet": "D:\\AIGC\\m13-replacement-1210\\route-only-source-1211\\review-packet-01\\review-packet.json",
+    "sha256": "4296b2b66d841112f06c7069cbdfc8bca4a3887a2b2e7ca53f12904a5283517b",
+    "acceptance_pass": 18,
+    "ordinary_agent_consumer_pass": 9,
+    "strict_result": "No failures/errors/skips; both Jobs root0/normal/complete-empty/no-emergency.",
+    "feature_status": "RO6/6; scoped9/57, not full57 acceptance.",
+    "source_boundary": "Real WAL-only and unpruned queued task/chat/executing approval images refuse before recovery and preserve durable bytes/identity.",
+    "preserved_failure": "First fence probe10PASS/8FAIL: mode=ro created absent empty WAL. Under state lock, use main-only immutable read only without WAL/journal; actual WAL always uses normal read-only.",
+    "review": "Independent Architect Planner Reviewer source gate in progress; no broader closure."
+  },
   "contract": [
     "One App/runtime; valid nonempty routes, explicit empty agents, no model-dependent declarations.",
     "No Chat/model dispatch; real async/blocking ASGI/WSGI App routes remain usable; Chat UI entry refuses404 before bootstrap.",
     "Under existing state lock, read-only admission precedes writable open and recovery; reject prior AI artifacts without mutation.",
-    "Authentication-only audit, route-only restart and later additive agent capability remain supported."
+    "Authentication audit remains ephemeral direct host delivery/drop; route-only restart and later additive agent capability remain supported."
   ],
   "budget": ["SDK source qualification", "Separately frozen SoC project consumer integration"],
-  "not_claimed": ["Implemented source", "Recovery protection verified", "New installed SDK", "SoC workflow", "Full57 acceptance", "Whole-topic closure"]
+  "not_claimed": ["Independent source signoff", "New installed SDK", "SoC workflow", "Full57 acceptance", "Whole-topic closure"]
 }
