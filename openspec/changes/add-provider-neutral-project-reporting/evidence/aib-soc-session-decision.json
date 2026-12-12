@@ -573,6 +573,22 @@
     "preserve": "Original key/deadline/budgets/uncertainty and owner/CAS/WAL/history/int64/VLNV rules; parsed-model F7 limit, full future guard closure; all prior artifacts and current consumers",
     "not_authorized": ["Real data/model/provider/credential use", "Real user database migration", "SDK17 or App artifact creation/consumer upgrade", "Chat/RAG/UI/bridge/full analysis/verification/compliance/review/apply/ack", "Human Checkpoint2 or topic closure"]
   },
-  "handoff_frontier": "Execute one coherent SoC source increment from approved92de8c4, with exact deferred patches and frozen644oracles; keep real consent, artifacts and later topic gates separate.",
+  "soc_execution_policy_amendment": {
+    "approved_on": "2026-12-12",
+    "freeze_commit": "91cf9e0cc789ef75000b09cf25ba7f7441569ce6",
+    "amends_checkpoint": "92de8c4a1e7ea959a99db299a604adaaa3393cd9",
+    "authority": "Continuing technical delegation after independent acceptance-owner verification; no product policy change",
+    "file": "apps/soc_ai_driver/tests/test_g2_identity.py",
+    "before_sha256": "955ad3299e3b4471ecec5c9ebeb07115fa0ca15fe4e029f9808188a2e02a8c19",
+    "after_sha256": "166cafbdcd1cb61ae3813641f72d31dfbdbbf00e922a3f015c24013ebf964ff6",
+    "manifest_sha256": "e62f13442137353ec8d0a53ebf6750efeade406d33eb5bb05241f1581dcade72",
+    "owner_verdict_sha256": "2079a0adbced9435edca0a5665a8be2e486c3fbc70ed7d67442291f9b12b31e4",
+    "parent_verified_files": 3096,
+    "changes": "changed-host-limits uses SDK-admissible4097 versus original4096 and still fails App intent equality. profile2048/host1024 expects exact public limit_exceeded during eager composition, before controller yield; no binding/task start/release/send.",
+    "preserve": "Same97features/644nodes/xfail markers, four other specialized parameter ASTs and all original assertion nodes. G1's stronger before-SDK effects guards unchanged.",
+    "independent": "Public SDK positive/negative controls zero sends; original2RED then amended2PASS, two normal complete-empty Jobs. No source signoff.",
+    "candidate_remaining": "Source36paths partial, old82PASS/35FAIL of117 and527unrun before amendment; genuine lease/context-cancellation defects remain. Complete same source increment and all gates before review."
+  },
+  "handoff_frontier": "Resume the same SoC candidate from amended91cf9e0; fix real ownership/cancellation defects and complete644/old/canonical gates without weakening other oracles.",
   "not_authorized_here": ["Real user database migration", "SDK changes", "AI/RAG/collateral/bridge/UI activation", "Existing installed upgrade", "Whole-topic closure"]
 }

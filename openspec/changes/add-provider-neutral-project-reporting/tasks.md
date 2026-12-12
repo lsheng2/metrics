@@ -4,8 +4,8 @@ This is the sole execution authority; historical checkboxes are not current task
 
 ## Now / Next / Blockers
 
-Now: AIB92de8c4 freezes SOC-EXEC8/644nodes after IR-1/2/3 closure and actual integrated644pending/RED+old80PASS;97features registered, business0/8.
-Next: one coherent SoC source increment under exact Checkpoint1, applying deferred current10 canonical/resource/old-stage amendments together; no SDK17 or live activation.
+Now: SoC source candidate remains partial; G2 boundary amendment91cf9e0 independently verified2RED->2PASS. Source lease/cancellation defects and527unrun nodes remain; no source acceptance.
+Next: repair candidate ownership/cancellation and complete remaining frozen644, oldApp and canonical/resource gates under amended checkpoint; no new SDK prerequisite.
 Blockers: SDK16 remains automatic-only; no installed held qualification or SoC execution grant. Later SoC/external/human/SUMMARY gates remain; Dashboard47 unchanged and oldM13 quarantined.
 Authority/assumptions: continuing approval2026-12-08T22:59:37.698+08:00; admitted dev12/de8c007, synthetic nonhost, Job300s/cleanup5s; no real providers/models/data migration.
 
@@ -34,7 +34,7 @@ Authority/assumptions: continuing approval2026-12-08T22:59:37.698+08:00; admitte
 - [x] SOC.INPUT.SOURCE - Checkpoint 1: approved 2026-12-11 (b41550d55d7e354396fb28c6c1e903b58fa1389b); source57bf0bb INPUT6/6 and independent71+9 qualified. Sealed preview is not dispatch authority; exact scope in receipt.
 - [x] SDK.TASKS-ONLY.SOURCE / SDK.TASKS-ONLY.ARTIFACT - Checkpoint 1: approved 2026-12-11 (48cb31b4e1d18b118d929ed2e67ffab3f69cc18c); sourcec4dd240/artifact29c7f21 qualified,173instances/165keys+independent70. Exact scope/limits/failures in receipt; no consumer upgrade.
 - [x] SDK.RECOVERY-GATE.SOURCE - Checkpoint 1: approved 2026-12-12 (71a5674700fae03d60e234b41bcd4283ce77a437), source e4814cd RG4/4; exact amendments/143checks/independent50 and retained timeout limits in receipt. No SDK17/consumer upgrade/Checkpoint2.
-- [ ] SOC.EXECUTION.SOURCE - Checkpoint 1: approved 2026-12-12 (92de8c4a1e7ea959a99db299a604adaaa3393cd9), continuing technical authority; one synthetic composition-only extraction increment, SOC-EXEC8/644, exact current10/54schemas and dual finite grants. Not real consent/Checkpoint2.
+- [ ] SOC.EXECUTION.SOURCE - Checkpoint 1: approved 2026-12-12 (91cf9e0cc789ef75000b09cf25ba7f7441569ce6), amends92de8c4 only for two G2 rejection boundaries; same SOC-EXEC8/644, current10/54schemas, dual finite grants and one source increment. Not real consent/Checkpoint2.
 - Checkpoint 1: P approved under continuing owner authority2026-12-09T23:33:33+08:00
   atfc1ae39: exact P1-P7/22 nodes plus mandatoryQ8, <=3 increments, project-only offline scope.
 - [x] P.I1 - Protected control/default stopped-source owner, ordered fences and ordinary loose-Git project capsule; full restoration pending.
