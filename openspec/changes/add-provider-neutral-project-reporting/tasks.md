@@ -4,8 +4,8 @@ This is the sole execution authority; historical checkboxes are not current task
 
 ## Now / Next / Blockers
 
-Now: AIB e4814cd RG source accepted; SoC execution proposal has5real controls/2schema checks/8pending-RED, but App negative vectors and current-schema policy remain unfrozen.
-Next: acceptance-owner completion/review of finite-drain consent, exact current schema and all named negative vectors; no App implementation, SDK17 or installed claims before checkpoint.
+Now: AIB92de8c4 freezes SOC-EXEC8/644nodes after IR-1/2/3 closure and actual integrated644pending/RED+old80PASS;97features registered, business0/8.
+Next: one coherent SoC source increment under exact Checkpoint1, applying deferred current10 canonical/resource/old-stage amendments together; no SDK17 or live activation.
 Blockers: SDK16 remains automatic-only; no installed held qualification or SoC execution grant. Later SoC/external/human/SUMMARY gates remain; Dashboard47 unchanged and oldM13 quarantined.
 Authority/assumptions: continuing approval2026-12-08T22:59:37.698+08:00; admitted dev12/de8c007, synthetic nonhost, Job300s/cleanup5s; no real providers/models/data migration.
 
@@ -24,8 +24,7 @@ Authority/assumptions: continuing approval2026-12-08T22:59:37.698+08:00; admitte
 - [x] HTTP-ADM.I2 - Immutable SDKdev14/Appdev3 installed56PASS plus2 browser error cases; no broad51 rerun or Dashboard promotion.
 - [x] SDK.ROUTE-ONLY.PREP - Checkpoint1 approved42122a4 under continuing authority; two increments. `evidence/aib-route-only-prerequisite.json`.
 - [x] SDK.ROUTE-ONLY.SOURCE - Integrated8d9c098:18/ordinary-agent9 PASS, independent18/no blocker; no installed/runtime promotion.
-- [x] SOC.PROJECT.PREP - Checkpoint1 approved463c52b under continuing authority; `evidence/aib-soc-project-source.json`, one source milestone.
-- [x] SOC.PROJECT.SOURCE - Integrated1e065a9: four stories+11 focused cases strictPASS; independent P2 closed, not installed/fullSoC.
+- [x] SOC.PROJECT.PREP / SOC.PROJECT.SOURCE - Checkpoint1 approved463c52b under continuing authority; integrated1e065a9 four stories+11focused strictPASS, independentP2 closed. Exact source scope: `evidence/aib-soc-project-source.json`; not fullSoC.
 - [x] SOC.PROJECT.ARTIFACT - Integrated12eed7e; SDKdev15/SoCdev1 installed15PASS, approved origin-only binding, no business assertion changes.
 - [x] SOC.SESSION.PREP - Checkpoint 1: approved 2026-12-11 (21f57e1e9585cfb8c3966c68eb585ffbacd1c786); original61+six/eight frozen under continuing authority. Exact scope: `evidence/aib-soc-session-decision.json`; not Checkpoint2.
 - [x] SOC.SESSION.SOURCE - AIB6277399 source/guide/receipt integrated; strict28, independent24+5 and exact supersessions; P1literal-prefix repair and semantic-preserving OpenSpec layout reviewed. Source receipt SHAfc88c196.
@@ -35,6 +34,7 @@ Authority/assumptions: continuing approval2026-12-08T22:59:37.698+08:00; admitte
 - [x] SOC.INPUT.SOURCE - Checkpoint 1: approved 2026-12-11 (b41550d55d7e354396fb28c6c1e903b58fa1389b); source57bf0bb INPUT6/6 and independent71+9 qualified. Sealed preview is not dispatch authority; exact scope in receipt.
 - [x] SDK.TASKS-ONLY.SOURCE / SDK.TASKS-ONLY.ARTIFACT - Checkpoint 1: approved 2026-12-11 (48cb31b4e1d18b118d929ed2e67ffab3f69cc18c); sourcec4dd240/artifact29c7f21 qualified,173instances/165keys+independent70. Exact scope/limits/failures in receipt; no consumer upgrade.
 - [x] SDK.RECOVERY-GATE.SOURCE - Checkpoint 1: approved 2026-12-12 (71a5674700fae03d60e234b41bcd4283ce77a437), source e4814cd RG4/4; exact amendments/143checks/independent50 and retained timeout limits in receipt. No SDK17/consumer upgrade/Checkpoint2.
+- [ ] SOC.EXECUTION.SOURCE - Checkpoint 1: approved 2026-12-12 (92de8c4a1e7ea959a99db299a604adaaa3393cd9), continuing technical authority; one synthetic composition-only extraction increment, SOC-EXEC8/644, exact current10/54schemas and dual finite grants. Not real consent/Checkpoint2.
 - Checkpoint 1: P approved under continuing owner authority2026-12-09T23:33:33+08:00
   atfc1ae39: exact P1-P7/22 nodes plus mandatoryQ8, <=3 increments, project-only offline scope.
 - [x] P.I1 - Protected control/default stopped-source owner, ordered fences and ordinary loose-Git project capsule; full restoration pending.

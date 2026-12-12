@@ -1,5 +1,5 @@
 {
-  "status": "RG_SCOPED_SOURCE_ACCEPTED_SOC_EXECUTION_READINESS_NEXT",
+  "status": "SOC_EXECUTION_ORACLES_FROZEN_SOURCE_CHECKPOINT_APPROVED",
   "basis": "Installed project slice at AIB12eed7e and read-only canonical session readiness assessment.",
   "authority": "Continuing delegated technical authority; no real data migration or external activation.",
   "outcome": "Declared draft-session create/list/detail/cancel/reload with principal isolation and atomic CAS; route-only capability remains.",
@@ -507,6 +507,72 @@
     "provenance": "For this synthetic bounded profile require exact reported model, single complete observation, one intent/response and prompted_schema planned/wire modes. No implicit aliases/multiple-attempt policy or remote endpoint attestation.",
     "next": "Author the complete exact negative vectors and coherent canonical/stage/old-oracle amendment packet in a fresh revision; independent readiness signoff and exact freeze remain required."
   },
-  "handoff_frontier": "Complete the corrected SoC oracle/canonical preparation under the explicit F1-F7 decisions, preserving active89 and all old business assertions until coherent approved implementation.",
+  "soc_execution_readiness_replan": {
+    "reason": "The single authoring packet did not fit its actual breadth: owner map369 vectors,51 pending nodes,306 unauthored and4partial. No partial freeze or product implementation.",
+    "retained_packet": "D:\\AIGC\\m13-replacement-1210\\soc-execution-readiness-1212-r2",
+    "manifest_sha256": "37232a01338ab0d366534ed4dc9c11eb935d905c1e0ca667631576df750499fe",
+    "measured": "78 unique reference checks,7 actual SDK controls, full54-schema canonical candidate plus18registration checks/resource equality;51xfail/51missingAPI CALL failures andzeroerrors. These are not App business acceptance.",
+    "budget": "Two sequential bounded authoring passes: G1-G5 lifecycle/authority/recovery, then G6-G8 output/currentness/storage plus reference audit. One merged readiness-owner review; same eight proposed features and one later coherent source increment.",
+    "history_rule": "Valid-schema results with structurally valid but eligibility-failing public wire/model observations may be stored as ineligible historical evidence. Require exact owned binding/run/input/profile linkage for every receipt; complete matching provenance is required for eligible, not for all history.",
+    "outcome_precedence": "Currentness/authority/provenance failure outranks refusal/eligibility. An ineligible receipt may carry a valid extracted or refused payload; refused requires its matching allowed refusal code and otherwise qualified observation. Foreign run/input/profile evidence is never adopted as this binding's result.",
+    "audit_rule": "Reference audit must check original capture/material/properties/constraints provenance and scalar timestamps/row equality, while allowing legitimate stale history. No auto-currentness assumption at reload, no weakening old guards.",
+    "preserve": "Current10-only, dual explicit finite grants, real fixed receiver custody, F7 parsed-output boundary, active89 and every old business assertion. All original partial/failure packets retained.",
+    "not_authorized": "Partial freeze, product code, real consent/provider/model, installed qualification or topic closure",
+    "remaining_authoring_replan": {
+      "reason": "The second concern pass completed most evidence/storage assertions but left43unauthored/4partial. This is measured unfinished authoring, not a product/SDK/environment blocker.",
+      "packet": "D:\\AIGC\\m13-replacement-1210\\soc-execution-readiness-1212-r4-evidence",
+      "reported": "564xfail/564CALLmissingAPI withzeroerrors; corrected full54-schema canonical/reference and18registration/resource checks. No business acceptance.",
+      "budget": "One narrow pass restricted to remaining-not-ready.json:28quota matrix cases and19other missing/partial records, history, lock, count and boundary cases. No new requirements, broader rewrite or partial freeze.",
+      "oracle_boundary": "Use public App/material/input operations and forwarding barriers around real SDK calls for future four-writer assertions; no new product writer API just for testing, no reference INSERT or sum helper substituted for App business acceptance.",
+      "gate": "Merged readiness review only after exact remaining counts reachzero and helper/API feasibility is honest; unresolved actual contract ambiguity must be named rather than hidden by missing-API xfail."
+    },
+    "merged_authoring_result": {
+      "packet": "D:\\AIGC\\m13-replacement-1210\\soc-execution-readiness-1212-r5-complete",
+      "manifest_sha256": "69cd9fbdac35bc5f936114e17cd9401659f2dffaa3b7d8099cb9a6dabda27ae9",
+      "receipt_sha256": "035023495d36818378898d66d4fcc442f6efca9f595c8aeb7159b0784b4eadc6",
+      "parent_verified_files": 11440,
+      "reported": "369vectors:366authored-pending,2reference-only,1explicitF7boundary.644collected nodes;564retained+80new xfail/CALL-RED,zeroerrors.49newfixturecontrols. No missing/partial authored vectors reported.",
+      "limits": "Actual future App bodies remain unexecuted beyond missing API import. Coverage map and fixture controls are not readiness signoff or App acceptance.",
+      "next": "One independent merged owner readiness review; no freeze until concrete findings close."
+    },
+    "lifecycle_authoring": {
+      "packet": "D:\\AIGC\\m13-replacement-1210\\soc-execution-readiness-1212-r3-lifecycle",
+      "manifest_sha256": "4952208a221b86756374c281d962fa24b73c1741675bcdc81c42c5c2c4808761",
+      "reported": "120 G1-G5 vectors mapped to122pending nodes;122xfail/122CALLmissingAPI,zeroerrors.54controls include6actualSDK execution/image scenarios and48fixture checks, not App acceptance.",
+      "remaining": "G6-G8 199unauthored/1partial, reference history/audit gaps; all prior packets unchanged. Two proposed private test seams require merged owner freeze.",
+      "next": "Second approved concern pass only: evidence/currentness/storage and full reference candidate; no independent review of known partial coverage."
+    }
+  },
+  "soc_execution_checkpoint_1": {
+    "approved_on": "2026-12-12",
+    "freeze_commit": "92de8c4a1e7ea959a99db299a604adaaa3393cd9",
+    "authority": "Continuing delegated technical authority for one coherent synthetic source increment, not real source/model-purpose consent or human acceptance",
+    "integration_root": "D:\\AIGC\\m13-replacement-1210\\soc-execution-freeze-integration-1212",
+    "manifest_sha256": "76abf32ff9b207b141db059944d35578b82da7ea23e9075b202ff30beaee761c",
+    "aib_receipt_sha256": "2bc0678f7bfe24b52a202d49ca37bd376ade0bac71896793eaac2a12a71d6f67",
+    "parent_verified": "10091sealed files/58exact paths,53same-byte oracle additions, original89objects preserved+8=97,644distinct selectors/654memberships,49Pythonfiles cap400",
+    "readiness": "Actual integrated repository paths:644collection/644xfail/644missingAPI CALL failures,zeroerrors; oldApp80PASS; no external helper shadows. Business0/8.",
+    "independent": "Merged owner review plus narrow IR-1/2/3 closure; followup manifest abcd6a4bf59ee9338a7976a4c55915a7ffd7e3add6e4188e577d690976e5387b. All original authoring/review failures retained.",
+    "spec_layout": "Mechanical OpenSpec headings/SHALL and GWT formatting only; same eight scenario IDs/clause contents and F7 body. Exact normalization receipt bound in AIB freeze evidence.",
+    "canonical_patch": {
+      "path": "D:\\AIGC\\m13-replacement-1210\\soc-execution-readiness-1212-r6-repaired\\canonical-complete.patch",
+      "sha256": "514de51f2205efa4356887c5e9bae8172ddb513c1beba504f780002b145ae1ec",
+      "targets": 12,
+      "timing": "Apply only with coherent current10 implementation; stale proposal excluded"
+    },
+    "old_stage_patch": {
+      "path": "D:\\AIGC\\m13-replacement-1210\\soc-execution-readiness-1212-r6-repaired\\old-oracle-supersession.patch",
+      "sha256": "d796b64886b4339fa01ed4f9ee0bfe02c8e5d2ea3b2f5a3f061be8b1b0c0a4c3",
+      "targets": 8,
+      "import_sites": 10,
+      "timing": "Apply only with current10; no old business assertion weakening"
+    },
+    "scope": "One composition-only snapshot extraction, exact immutable profile/intent, two independent finite-drain grants, fixed actual receiver custody, held public SDK execution/recovery, guarded binding/receipt facts and current evidence eligibility. Default seven routes/no AI.",
+    "schema": "One current10/5/33; exact54-schema canonical/resource/registration closure. Explicit synthetic1/6/7/8-to10 migrators only; no startup fallback or automatic upgrade.",
+    "gates": "Strict644/scopedSOC-EXEC8 accounting, affected oldApp80 plus findings, full canonical/registration/resource checks, all writers/quota/currentness, independent source review and current guides; then replan",
+    "preserve": "Original key/deadline/budgets/uncertainty and owner/CAS/WAL/history/int64/VLNV rules; parsed-model F7 limit, full future guard closure; all prior artifacts and current consumers",
+    "not_authorized": ["Real data/model/provider/credential use", "Real user database migration", "SDK17 or App artifact creation/consumer upgrade", "Chat/RAG/UI/bridge/full analysis/verification/compliance/review/apply/ack", "Human Checkpoint2 or topic closure"]
+  },
+  "handoff_frontier": "Execute one coherent SoC source increment from approved92de8c4, with exact deferred patches and frozen644oracles; keep real consent, artifacts and later topic gates separate.",
   "not_authorized_here": ["Real user database migration", "SDK changes", "AI/RAG/collateral/bridge/UI activation", "Existing installed upgrade", "Whole-topic closure"]
 }
