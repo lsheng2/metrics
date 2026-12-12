@@ -305,8 +305,9 @@ def main():
             stack.enter_context(patch.object(owner, name, replacement))
         settings.configure(**values)
         django.setup()
-        # Clock-only substitution for services without an injectable clock.
-        for module in ('services.capture_archive', 'services.summary_journal', 'storage.staging'):
+        # Admission owns deadline validation after its extraction from capture_archive.
+        for module in ('services.capture_admission', 'services.capture_archive',
+                       'services.summary_journal', 'storage.staging'):
             stack.enter_context(patch(f'project_management.{module}.datetime', BusinessDateTime))
         try:
             if phase == 'before':

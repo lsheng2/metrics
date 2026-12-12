@@ -240,7 +240,7 @@ def test_shouldReturnStructuredErrorForMalformedStoredStateTypes(assist_environm
         assert invalid.value.code == 'REPORT_ARTIFACT_INVALID'
 
 
-def unsupported_assist_stage(env, query_kind):
+def set_assist_query_kind(env, query_kind):
     env.archive.stage = replace(
         env.archive.stage, descriptor=replace(env.archive.stage.descriptor, query_kind=query_kind),
     )
@@ -264,7 +264,8 @@ def record_principal_calls(env):
     return calls
 
 
-@pytest.mark.parametrize('query_kind', ('frozen_work_items', 'unknown'))
+# LISTS-D admits frozen_work_items; refusal vectors must remain unsupported kinds.
+@pytest.mark.parametrize('query_kind', ('future_query_kind', 'unknown'))
 @pytest.mark.parametrize('state', ('unknown', 'observing'))
 def test_unsupported_stored_assist_observation_refuses_before_effects(assist_environment, query_kind, state):
     env = assist_environment
@@ -279,7 +280,7 @@ def test_unsupported_stored_assist_observation_refuses_before_effects(assist_env
     started = submit(env)
     assert started.state == state
     env.state.pop('response_hook', None)
-    unsupported_assist_stage(env, query_kind)
+    set_assist_query_kind(env, query_kind)
     args = (env.archive.actor, env.archive.project.id, env.archive.stage.id, env.draft.draft_id, started.assist_id)
     principal_calls = record_principal_calls(env)
     env.requests.clear()
@@ -300,12 +301,12 @@ def test_unsupported_stored_assist_observation_refuses_before_effects(assist_env
     assert assist_storage_bytes(env) == before
 
 
-@pytest.mark.parametrize('query_kind', ('frozen_work_items', 'unknown'))
+@pytest.mark.parametrize('query_kind', ('future_query_kind', 'unknown'))
 def test_unsupported_stored_assist_cancel_can_settle_through_observe(assist_environment, query_kind):
     env = assist_environment
     env.state['drop_submit'] = True
     started = submit(env)
-    unsupported_assist_stage(env, query_kind)
+    set_assist_query_kind(env, query_kind)
     args = (env.archive.actor, env.archive.project.id, env.archive.stage.id, env.draft.draft_id, started.assist_id)
     original_intent = ReportAssistStore(env.archive.repository).read(started.assist_id, 'intent')
 
@@ -333,13 +334,13 @@ def test_unsupported_stored_assist_cancel_can_settle_through_observe(assist_envi
     assert assist_storage_bytes(env) == before
 
 
-@pytest.mark.parametrize('query_kind', ('frozen_work_items', 'unknown'))
+@pytest.mark.parametrize('query_kind', ('future_query_kind', 'unknown'))
 def test_unsupported_stored_assist_candidate_and_status_remain_local(assist_environment, query_kind):
     env = assist_environment
     ready = submit(env)
     args = (env.archive.actor, env.archive.project.id, env.archive.stage.id, env.draft.draft_id, ready.assist_id)
     expected = env.service.candidate(*args)
-    unsupported_assist_stage(env, query_kind)
+    set_assist_query_kind(env, query_kind)
     principal_calls = record_principal_calls(env)
     env.requests.clear()
     before = assist_storage_bytes(env)
@@ -349,3 +350,32 @@ def test_unsupported_stored_assist_candidate_and_status_remain_local(assist_envi
     assert env.service.describe(*args[:4])['latest'].state == 'candidate_ready'
     assert principal_calls == env.requests == []
     assert assist_storage_bytes(env) == before
+
+
+@pytest.mark.parametrize('state', ('unknown', 'observing'))
+def test_frozen_query_kind_observation_reuses_original_assist_intent(assist_environment, state):
+    """Kind capability is not producer qualification; LISTS-D covers that boundary."""
+    env = assist_environment
+    if state == 'unknown':
+        env.state['drop_submit'] = True
+    else:
+        def result_unavailable(method, snapshot, result):
+            if method == 'result':
+                raise TaskRunError('admission_paused', retry='observe')
+            return snapshot
+        env.state['response_hook'] = result_unavailable
+    started = submit(env)
+    assert started.state == state
+    env.state.pop('response_hook', None)
+    args = (env.archive.actor, env.archive.project.id, env.archive.stage.id, env.draft.draft_id, started.assist_id)
+    original_intent = ReportAssistStore(env.archive.repository).read(started.assist_id, 'intent')
+    set_assist_query_kind(env, 'frozen_work_items')
+    env.requests.clear()
+
+    observed = env.service.observe(*args)
+
+    assert observed.state == 'candidate_ready'
+    assert [method for method, _ in env.requests] == (
+        ['lookup', 'result'] if state == 'unknown' else ['get', 'result']
+    )
+    assert ReportAssistStore(env.archive.repository).read(started.assist_id, 'intent') == original_intent

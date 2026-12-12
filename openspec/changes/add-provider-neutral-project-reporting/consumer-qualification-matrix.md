@@ -23,7 +23,7 @@
 | SoC 新 App：session 候选 | 源码 `6277399`，制品整合 `d7bea33`；Appdev2 + 原 SDKdev15；全新 `socsessions1-env` | 七个 POST；source6/6、strict28、完整 canonical/resource；installed28及独立28；5505RECORD/115origin；显式 synthetic migration | 不推广至旧消费者；DECLARED snapshot 不证明材料存在，schema 不等于 AI/approval/apply/UI 功能 |
 | SoC 新 App：材料候选 | 源码 `46c605e`、制品 `9be753f`；Appdev3 + 原 SDKdev15；全新 `socmaterial1-env` | MAT6/6、strict34/owner13及锁竞态复审；installed47+独立47、5510RECORD/120origin；7/5/21 存储 | 仅本地 trusted producer 合同，不证明真实 producer 或分析输入；旧8环境未升级 |
 | SoC 新 App：输入源码 | `57bf0bb`；8/5/25；sealed preview 与原 key 历史读取 | INPUT6/6、71+9及独立71+9；lease覆盖输入COMMIT，capture/input共享配额，精确UTF8与citation绑定 | 没有执行 definition、agent/profile 注册或dispatch；Appdev3仍是current7，暂不为内部preview另造制品 |
-| SoC 执行/恢复接入 | SDK16 原自动恢复缺口已有实际反例；新控制仅在 `e4814cd` source | held期间可真实观察/取消，逐run放行且重启需fresh release；没有第二任务引擎 | App consent/receiver/工作流绑定和执行 definition 尚待冻结，不能将 SDK 控制当 App 授权或已安装能力 |
+| SoC 执行/恢复接入 | held/release 源码 `e4814cd`；App extraction checkpoint 已由 `92de8c4` 冻结、`91cf9e0` 精确修订 | 冻结包含双授权、receiver/intent、恢复与引用边界；36-path working-tree 候选已保全，默认七路由不激活 AI | 候选尚未源码验收：346项跨修订诊断 PASS、298未跑，不是最终strict644；无SDK17/执行App安装资格，不能把freeze当执行授权 |
 | Dashboard Query 旧profile | `template_runtime`宿主、application SDK/UI入口 | 有测试入口；fake transport只能证明其局部协议/UI行为 | 不等于Dashboard embedded消费，不证明当前runtime任务持久化、恢复或真实模型链 |
 
 `services/app-service/pyproject.toml`没有声明`ai-base-runtime`依赖；
@@ -49,6 +49,36 @@ M13永久key/compaction仍是长期运行能力的独立开放项，不因本轮
 不是强制统一Web宿主、进程或所有领域pipeline。本轮不新建远程服务或多租户架构，
 也不以公共exports缩面代替消费契约验证。
 
+## 2026-12-12 接任证据绑定（FC4.1 局部）
+
+以下分别标明静态核对与已实际执行的新证明；FC4.1 的完成状态只见 `tasks.md`。
+
+| 条款／消费者 | 本次实际核对 | 可复用范围／精确待核项 |
+| --- | --- | --- |
+| SUMMARY-1..7；`SummaryJournal` → recovery/trust/history 消费者 | 后续G的c01-c07覆盖8个冻结case，三个实现与其最终绑定一致；现已在当前worktree重新执行完整21case，strict21PASS、10Job正常完整空清理，2772source/174runtime绑定未变 | `summary-current-report-01.json` SHA`b8229a3b…`绑定当前21case。原manifest计算为7/47，SUMMARY范围7/7，不代表其余40feature、RA68、mounted、live或人工验收；不重跑仅因后续文档更新而未失效的本轮证明。 |
+| Sample/RCA installed HTTP/App → UI错误态 | `aib-http-admission-amendment.json` 引用的installed/browser两个packet哈希匹配；SDKdev14及Sample/RCA Appdev3三个原wheel哈希均匹配 | 对精确不可变制品保留原限定证明，不重建wheel、不声称当前AIB HEAD全部合格；installed origins/fixture差集及正常旅程复用链仍须按实际消费边界核对。 |
+
+首轮SUMMARY静态比较仅覆盖三个实现、三个冻结测试文件和runtime manifest，不能单独证明全依赖闭包。
+后续已通过原仓库owned/no-dotenv runner运行完整SUMMARY21，并记录执行前后source/runtime稳定性；
+mounted Save、RA68及其他验收范围仍分开，不继承SUMMARY的PASS。
+原始proof/packet位置、完整哈希和边界见 `evidence/aib-soc-session-decision.json` 的
+`fc4_1_first_binding_20261212`、`fc4_1_current_summary_20261212` 和 `fc4_1_additional_binding_20261212`。
+
+### 当前消费者补证与夹具修复
+
+本轮没有修改生产权限策略或冻结manifest。首次mounted用例在浏览器启动前因共享
+`DraftArchive`缺少新增用途检查接口失败；夹具现复用生产`SummaryAuthority`，没有空实现。
+相关服务/HTTP55项及真实summary-only用途拒绝1项通过，原失败保留。
+LISTS-D已支持`frozen_work_items`，旧“不支持”参数改为真正不支持的kind，原负例断言保留，
+另加两个仅证明kind能力与原intent恢复的正例；不借此宣称真实provider已获资格。
+
+在绑定的Chrome159上，四个原mounted Save/连续性用例已实际通过。RA68首次刷新揭示
+时钟夹具漏掉提取后的`capture_admission`，导致模拟请求正确地被期限检查拒绝；
+修正两个时钟夹具后，原跨进程午夜与readonly/周末用例均通过，原日期/期限/业务断言未改。
+最终六个packet共62个不同case正常退出、complete-empty；不是完整topic或独立review PASS。
+完整命令、source绑定、四个原始失败及最终JUnit/Job哈希见session receipt的
+`fc4_2_consumer_fixture_repairs_20261212`。当前原manifest统计为8/47；余下39项仍需各自资格。
+
 ## 当前架构判断与演进边界
 
 App 拥有项目/session、材料与 review/apply 业务真值；中立 runtime 拥有执行事实、
@@ -63,14 +93,14 @@ factory admission 与显式迁移共用精确 schema/内容准入；旧库不会
 新的不可变 session App 已完成限定资格；材料源码已落实本地 producer lease 和
 实际字节/digest/scope 核验及独立材料制品资格，但尚未交付真实适配器或模型输入。
 严格UTF8输入表示、版本化 citation/intent 和持有 lease 到输入 reservation 已在源码落实。
-接下来必须冻结可执行 definition、输出引用验证、当前授权与推进中的 workflow scope、
-dispatch/UNKNOWN/result/cancel 边界，才可调用 runtime。不能把 sealed preview 当执行批准，
-不能把一次 extraction 称为完整 analysis，也不能把模型陈述本身称为独立事实验证。
+可执行 definition、输出引用验证、双授权、workflow scope 及 dispatch/UNKNOWN/result/cancel
+边界已在后续 source checkpoint 冻结；当前实现仍未完成最终资格。不能把 sealed preview
+或冻结测试当执行批准，不能把一次 extraction 称为完整 analysis，亦不能把模型陈述当独立验证。
 SDK16 的自动恢复会先于 public observation 调度已排队任务。因此在 source/purpose
 撤销或 receiver 改变后，不能用“启动后立刻 pause/cancel”证明零发送。该缺口已有
 受控真实 runtime 反例；`e4814cd` 的 held/release 源码及两项并发修复已限定验收，
-但 SDK16 不含新控制。先冻结 SoC 用途/receiver authority、执行 definition 与
-原 scope 到当前 workflow 的绑定，再选择不可变 SDK/App 制品；不得自动推广 HEAD。
+但 SDK16 不含新控制。未来恢复 extraction 时沿现有冻结候选与原验收门推进，不重做freeze；
+源码接受与不可变 SDK/App 安装资格仍是分开的结论，不得自动推广 HEAD。
 独立复审首次并行正向控制的 pre-intent timeout 保留，串行通过不等于完整 RCA。
 review/approval/apply/Designer ack、W3.SHELL、UI、legacy migration/removal、
 Dashboard Query/live/external 和最终人工门仍需各自证据。可选 assistant/scheduler

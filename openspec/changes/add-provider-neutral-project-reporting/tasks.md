@@ -4,13 +4,13 @@ This is the sole execution authority; historical checkboxes are not current task
 
 ## Now / Next / Blockers
 
-Now: SoC source candidate remains partial; G2 boundary amendment91cf9e0 independently verified2RED->2PASS. Source lease/cancellation defects and527unrun nodes remain; no source acceptance.
-Next: repair candidate ownership/cancellation and complete remaining frozen644, oldApp and canonical/resource gates under amended checkpoint; no new SDK prerequisite.
-Blockers: SDK16 remains automatic-only; no installed held qualification or SoC execution grant. Later SoC/external/human/SUMMARY gates remain; Dashboard47 unchanged and oldM13 quarantined.
-Authority/assumptions: continuing approval2026-12-08T22:59:37.698+08:00; admitted dev12/de8c007, synthetic nonhost, Job300s/cleanup5s; no real providers/models/data migration.
+Now: two bounded test-fixture repairs locally verified:55 service/HTTP+1 native-purpose negative+4 mounted Save+RA68+readonly midnight,62 final cases/6normal-empty Jobs. SUMMARY21 retained; manifest computation with its JUnits and G7 is8/47, not closure.
+Next: remaining39-feature/applicability qualification after this bounded packet satisfies native static review and the authorized local commit. Review evidence is D:/AIGC/reporting-convergence-20261212/native-review-01/state.json; inspect that gate before proceeding, no repeated old Next or SoC restart.
+Blockers: final acceptance and external/human gates remain; the packet's review condition is decided by its recorded gate, not this prose. Read-only reviewer cannot independently rerun tests; no cross-vendor or final R2 acceptance claim. All4 original failed packets retained.
+Authority/assumptions: user chose native GPT-6-astra review and permits the scoped local commit after review/verification, not push/main merge/real activation. Fixed-registry host uses fresh general-purpose with explicit read-only scope; custom model:inherit profile retained, no Shell permission added.
 
 ## Current Owner Decisions
-
+- Owner scope decision2026-12-12 (current user answer): original Dashboard+AIB delivery first; preserve SOC.EXECUTION.SOURCE as separate follow-up, not this delivery prerequisite. No frozen oracle/parent obligation removed, no source acceptance or archive.
 - New AppPackages remain distinct from legacy engines; prior dev2/dev13 and legacy repairs retain only their recorded evidence scope.
   Old M13 remains quarantined; independent replacement is admitted. No rollback or Dashboard dev12 promotion; later HTTP/artifact receipts own their separate claims.
   SoC repair receipt: `evidence/aib-soc-truth-repair.json`,6PASS/root0/normal/complete-empty/no emergency.
@@ -908,208 +908,143 @@ No product/browser rerun, new accepted feature, whole-topic closure or archive.
 
 ## Fast Convergence Milestones
 
-The ordinary serve startup/page/one-Ctrl+C slice retains scoped human acceptance.
-The failed platform fixture experiment remains rolled back and is not resumed.
-Existing unaffected evidence may be carried only with explicit source/dependency
-binding. Historical test counts are not added to current candidate totals.
+Completed FC1-FC3 investigation/diagnostic history is preserved verbatim in
+`2d26f13:openspec/changes/add-provider-neutral-project-reporting/tasks.md` under this heading.
+Its intermediate "Next" instructions are historical, not new execution authority.
+Original failures, commands, source bindings and raw receipts remain unchanged.
 
-- [x] FC1 - Incremental review of c9cbdcc against f252308, with current evidence
-  hashes and a disposition for each of the nine remaining L2 functions. Keep
-  NOT_RUN for native L2; do not change production stop paths to clear a metric.
-  Verify: read-only delta review, exact selector/hash reconciliation and retained
-  seven-case receipt check. Exit: no unresolved delta blocker; gaps remain explicit.
-  Result: independent Architect Planner Reviewer after endpoint recovery accepted
-  the bounded delta with no blocking code findings. Static review verified11
-  original function ASTs,13 family hashes,9 L2 dispositions and the retained7-case
-  receipt. It did not rerun tests and is not cross-vendor/full-family acceptance.
-  The prior failed invocations remain failures, not reviews.
-- [x] FC2 - Consumer/capability/artifact matrix for Dashboard, runtime HEAD,
-  Sample/RCA AppPackages and legacy SoC/Query profiles. Distinguish declared,
-  installed and qualified identities; record SoC stub/trust limitations.
-  Verify: static source and manifest hashes, package declarations and engine wiring.
-  Exit: each consumer has an actual path, evidence boundary and explicit missing
-  qualification. This does not promote M13 or qualify an application by inspection.
-  Result: [matrix](consumer-qualification-matrix.md) and
-  [source bindings](evidence/fast-convergence-inventory.json);174 listed installed
-  files match, declarations and legacy/new execution chains remain distinguished.
-- [x] FC3 - Bind RA01-RA72 to current implementation and evidence; use the existing
-  39-row parent map rather than reimplementing completed children. Select only
-  missing, applicable, safe synthetic proofs with the repository runner and exact
-  nodes; separate host/nonhost and released/private runtime lanes.
-  Verify: complete unique RA mapping, existing-node checks, evidence dependency
-  checks, then focused tests only where justified. Exit: implemented-but-unproven,
-  missing implementation, deferred and external-only requirements are distinct.
-  Result: current-frontier classification plus independently reviewed
-  `evidence/fast-convergence-readonly-proof.json`; no whole-parent acceptance.
-  Inventory: [72 requirements](evidence/authoring-current-coverage.json) and
-  [current families](evidence/authoring-current-families.json). All mapped files
-  exist; family existence/46 overlapping G1 cases are not72 acceptance results.
-  Current bounded proofs: history3, authoring contract10, recovery7, all L0 for
-  process control with synthetic local IO and no native/provider/model dispatch.
-  Receipts: `fast-convergence-history-proof.json`, `fast-convergence-authoring-proof.json`,
-  `fast-convergence-recovery-proof.json` under evidence. Original assertions unchanged.
-  Remaining: exact mounted/joined dependency and assertion reconciliation;2 external
-  and3 scheduler cases stay separately unqualified/deferred.
-  Next packet: unchanged
-  `ui_web/tests/test_report_daily_ui_browser.py::TestReportDailyUiBrowser::test_shouldCarryEditablePersistentReferenceIntoActualNextDay`.
-  Reviewed fixture: temporary history Git/database, source/reference SPI doubles,
-  manual task calls forbidden, owned Playwright Chrome and retained Git Popen.
-  Repository runner inside original owned Job;300-second total plus5-second
-  failure cleanup, pinned Chrome executable, whitelist environment, no frame timer.
-  No legacy launcher/PID/console path; no user browser or shared service control.
-  Evidence root: `.tmp/fast-convergence-20261207-1739/two-day-mounted`;
-  inputs remain fixed during execution. This is not full RA67/week/live acceptance.
-  Result:1 setup failure, no page workflow reached, root exit1 in6.54s; original
-  Job emergency cleanup complete-empty, not normal qualification. All source and
-  Chrome bindings unchanged. [Failure receipt](evidence/fast-convergence-two-day-failure.json).
-  Local re-plan: an outside-checkout temporary root is the missing environment
-  prerequisite, not a product bug. Proposed fresh root
-  `D:\AIGC\m13-1207\fast-ad9eab6-two-day-v2` passes static ancestor/path checks.
-  Finish this failed wave before another dispatch; retain300s/5s and exact node.
-  Re-planned packet result:1 pass,0 failures/errors/skips; root exit0 and normal
-  complete-empty in145.73s, no emergency cleanup. Unchanged source/Chrome bindings,
-  20 UI/result artifacts,0 task calls and1 reference lookup. See
-  [two-day proof](evidence/fast-convergence-two-day-proof.json).
-  This establishes actual manual edit/save/reopen/finalize and next-day editable
-  reference inheritance, not AI-to-new-week/three-day/restart or all RA acceptance.
-  Next mounted selectors, all in `TestReportAssistBrowser`:
-  `test_shouldApplyDailyCandidateThenSaveItsProvenanceThroughMountedEditor`,
-  `test_shouldRejectCandidateAfterPaintOnlyChange`, and
-  `test_shouldKeepManualEditingAvailableWhenAiIsUnavailableInChinese`.
-  Fixtures exercise real mounted editors/services with a fake task SPI and fake
-  archive Git SPI; they do not prove embedded runtime/model execution.
-  Next persistence selector: `test_report_history_persistence_chain.py::`
-  `test_should_preserve_three_day_and_nextweek_semantics_and_original_six_files`.
-  This uses real temporary Git/ORM and a synthetic source, with retained Popen
-  cleanup. It proves service-layer continuity, not mounted full-week or restart.
-  Both are process-control L1; same released interpreter, no-dotenv repository
-  runner and owned Job as the successful two-day packet. No new product behavior
-  or current reader-document change is introduced by this evidence-only wave.
-  Result: mounted3 passed in22.93s pytest/26.09s Job; next-week1 passed in54.12s
-  pytest/56.62s Job. Each root exit0, normal complete-empty, no emergency cleanup;
-  1345 source bindings stable per packet. See
-  [receipt](evidence/fast-convergence-assist-nextweek-proof.json).
-  A distinct read-only Validation Engineer review of remaining acceptance gaps
-  failed at the same model endpoint; no review result and no further blind retry.
-  Source inspection: the week driver calls `project_full_stack.restart_app` and
-  `stop`; its ServiceLifecycleEngine defaults remain L2 on Windows. Do not execute
-  it merely because browser fixtures passed or an outer Job is present.
-  Supplementary RA43: new separate `TestReportAssistContinuityBrowser` proves
-  mounted AI Apply -> human replacement/red paint -> Save/reopen/browser Finalize,
-  then real-Git day2/day3 exact-note inheritance with DOM checks and immutable
-  original publication bytes. Task execution is synthetic; later Finalize calls
-  are service-level. This does not close full RA67/new-week or RA68/restart.
-  Successful packet:4 passed in102.68s pytest/105.85s Job, root exit0, normal
-  complete-empty, no emergency cleanup. Original assist class AST unchanged.
-  [Complete evidence](evidence/fast-convergence-joined43-proof.json) retains four
-  failed diagnostic packets: duplicate fixture catalog, protected FK, fake-SPI
-  metadata mismatch, and redirect-body diagnostics. All exited1 and completed
-  owned emergency cleanup; no product defect is inferred from these failures.
-  v3 stdout decoding also failed on a non-UTF8 error page; original bytes remain,
-  and later packets explicitly use UTF8 output without changing test assertions.
-  Resumed supplements: RA67 joined reference/day/week case passed once; RA68
-  two-process/cross-midnight recovery passed after one wrapper-only correction.
-  The original RA68 packet's test passed but its all-files stability check failed
-  on three coordinator documents; preserved as failed, not normal qualification.
-  No executing source/test changed between attempts. Independent Validation
-  Engineer then reviewed and reran exactly RA67+RA68 in one stable packet:
-  2 passed,185.12s pytest/188.49s Job, normal complete-empty, no emergency cleanup,
-  2512 inputs stable. [Independent receipt](evidence/fast-convergence-independent-workflow-proof.json).
-  RA67 preparation uses service API; AI/source/reference are synthetic. RA68 is
-  controlled exit after unknown submit, not power-loss/torn-write or live runtime.
-  The reviewer found no blocking defect in these supplements but explicitly kept
-  parent verdict NEEDS_FIX for remaining acceptance/retained-contract gaps.
-  Follow-up source assessment maps all72/39 rows without launching another suite.
-  [Completed assertion review](evidence/fast-convergence-assertion-review.json):
-  45 implemented-needs-evidence,19 partial assertions,1 partial implementation,
-  2 scoped proofs,2 external and3 deferred. None is automatically whole-RA PASS.
-  RA12 default HSD reference path is not established by Jira-only tests; RA29's
-  unavailable-AI test creates its draft before the failure injection. Original
-  RA67 appendix still requires a complete five-day/next-week flow, not only the
-  successful joined supplement. Fix/prove these exact gaps without weakening scope.
-  [Owner-boundary andRA29 proof](evidence/fast-convergence-owner-boundary-proof.json):
-  19 cases/12.72s Job and2 cases/4.27s Job, both normal complete-empty, no network,
-  no production changes;174 admitted runtime files match their manifest. Original
-  failed packets remain: relative selectors under outside cwd exited4 before tests;
-  newRA29 assertion initially named nonexistent RenderedReport.html. Fresh packets
-  fixed only absolute selectors/the new assertion's existing html_fragment field.
-  RA29 creates after AI-unavailability injection; fake source/archive still bound it
-  to service behavior rather than new native Git or full HTTP/browser qualification.
-  HSD reference authority fetch was explicitly denied for private-address policy.
-  No alternate retrieval or invented HSD API was attempted. RA12 stays blocked.
-  Full-week browser's legacy PID-based stop/restart remains L2; do not execute it
-  under an outer Job and call it safe. A retained-handle harness or isolated host
-  must be selected and verified separately before the mandatory full-week proof.
-  [RA29 independent delta review](evidence/fast-convergence-manual-create-review.json)
-  found no scoped blocker, preserved11 original ASTs and reran the2 exact cases:
-  1.42s pytest/3.606s Job, normal complete-empty,2515 stable inputs/no network.
-  The earlier static report stays a historical pre-supplement snapshot, not an
-  instruction to rerun these now-proven cases. Parent remains NOT CLOSED.
-  Coordinator selects the safe-supervisor route forRA67 rather than requesting
-  unsafe shared-desktop execution: retain original creation handles through normal
-  StopFile/restart, fail on foreign ownership, preserve all existing week assertions,
-  and independently review the controller before running any full-week native flow.
-  Implementation Engineer delivered `project_week_owned.py`, minimal week-browser
-  lifecycle injection,29 L0 model tests and current guide changes. No app/runtime or
-  engine edits. It holds original model/old-app/new-app Popen handles, signals unique
-  StopFiles and checks exit0 before restart. Old full-week CLI refuses unsafe use.
-  Its focused tests/Django/module/size/whitespace/OpenSpec gates passed; native
-  readiness/restart/cleanup and300s whole-week feasibility remain unverified.
-  The coordinator authorizes one independent synthetic native attempt only AFTER
-  the reviewer confirms ownership, unchanged oracle and no unresolved blocker.
-  First native attempt: independent review accepted ownership/oracle and reran29
-  model cases; native failed after25.09s before any day checkpoint because isolated
-  LOCALAPPDATA made Playwright channel discovery miss installed Chrome. Model/app
-  StopFiles both exited0, worker exited1 and outer emergency cleanup was complete-empty.
-  Raw record: `D:\AIGC\m13-1207\independent-ra67-owned-20261207-2020-9b2f`.
-  This is a harness environment failure, not a business defect or full-week pass.
-  The implementer added explicit approved executable/SHA binding and actual launch
-  argument positive/negative tests (35 L0 pass), preserving isolation and deadlines.
-  Coordinator permits one new packet only after independent delta review; no
-  restoration of ambient environment, old channel fallback or changed oracle.
-  Second attempt: explicit Chrome launched, but180000ms handshake timed out with
-  the non-default-data-directory warning. No day checkpoints; app/model stopped0,
-  outer failure cleanup empty. Raw: `independent-ra67-chrome-20261207-2028-6c8d`
-  under `D:\AIGC\m13-1207`. A policy warning alone was not assigned as root cause.
-  Exact-version Chromium158 source showed fail-closed handling of unavailable
-  default-directory resolution. Three controlled Win32 probes then established:
-  original layout and nonexistent standard layout return0x80070003; creating owned
-  USERPROFILE/AppData/Local andRoaming givesS_OK. The environment now uses those
-  coherent paths; no policies/security flags/user-profile data were changed.
-  One minimal blank-page Chrome handshake passed4.734s normal complete-empty;
-  policy-signature warning persisted without blocking. This is not a full-week pass.
-  Raw diagnosis: `D:\AIGC\m13-1207\ra67-known-folder-20261207-2037-impl`.
-  Coordinator authorizes one new week attempt only after independent layout review.
-- [ ] FC4 - Select the release/acceptance packet from FC1-FC3 facts. Complete
-  authorized safe implementation and consumer checks for retained contracts;
-  stop only at a concrete live/data/human or newly required contract decision.
-  M13 promotion requires a distinct immutable artifact and consumer/migration
-  qualification, never overwriting dev12. No full-parent archive while retained
-  requirements or required independent/human acceptance are open.
-  Priority: current Dashboard joined user workflow first; M13 immutable consumer
-  qualification second; other AppPackages/profile convergence remains explicit.
-  Full close still needs independent delta signoff and retained live/human gates.
-  Do not repeat ordinary Ctrl+C or call the two-day fake-provider/manual flow live AI.
-  M13 read-only preflight did not establish HEAD equivalence: wheel ea372942
-  matched its recorded hash, but comparison stopped at source mismatch
-  `ai_base_runtime/testkit/host_support/_resource_observer.py` against AIB6738dc8.
-  Complete difference attribution remains open; no private candidate was executed,
-  installed, promoted or modified. Do not equate version or source ancestor with
-  identical testkit behavior, and do not reactivate the old bounded qualification.
-  Complete attribution now supersedes that provisional uncertainty: all178 wheel
-  and private installed files match the original manifest; only4 source files
-  differ byCRLF/LF, with normalized content equal and no runtime-source Git delta
-  fromcc42b7a to6738dc8. [Attribution](evidence/fast-convergence-m13-attribution.json).
-  This is source/artifact analysis only, not candidate activation or qualification.
+- [x] FC1 - Bounded independent delta review and nine explicit L2 dispositions;
+  native L2 stays NOT_RUN unless a selected consumer requires an isolated check.
+- [x] FC2 - Actual engine/artifact/consumer identities distinguished; see
+  [matrix](consumer-qualification-matrix.md) and `evidence/fast-convergence-inventory.json`.
+- [x] FC3 - RA72/parent39 classification, not whole-requirement acceptance. Later
+  `evidence/fast-convergence-current-frontier.json`, `fast-convergence-readonly-proof.json`,
+  `fast-convergence-complete-week.json` and `fast-convergence-summary-manifest.json`
+  supersede the original pending week/RA29/SUMMARY statements within their scopes.
+  SUMMARY21/7of7, composed synthetic week, four mounted Save and separate RA68
+  proofs exist; retain their actual source/fixture/runtime boundaries, not a sum of counts.
+  Old M13 attribution did not readmit the contaminated environment; replacement receipts govern.
+- [ ] FC4 - Original-delivery acceptance, decomposed below. Full-parent completion
+  remains distinct; no feature/oracle removal or automatic archive.
 
-FC1-FC3 evidence changes use strict OpenSpec validation, size and whitespace gates.
-Behavior changes additionally use their focused tests and module/Django gates.
-Do not rerun product/browser suites merely because the plan or matrix changed.
-First resumed increment: strict OpenSpec, size9, whitespace and module boundaries
-(1472 files;62 existing baseline entries) passed. Static receipt inspection first
-failed because the shell-side checker decoded UTF-8 JSON with Windows cp1252;
-JSON byte decoding corrected that inspection only. No test or evidence was altered,
-and the subsequent hash/72-ID/9-selector/20-case check passed.
+## Current Delivery Convergence
+
+2026-12-12 owner selected original Dashboard+AIB delivery first and authorized plan
+correction/worktree consolidation. This section supersedes the execution order in
+Post-C/Post-P and historical FC1-FC3, not their contracts or evidence. One coordinator,
+`main_executor_cc`, owns both repositories; this file remains the only execution ledger.
+
+### Standing Goal And Continuation Authority
+
+Owner directive2026-12-12: keep this plan current and continue executing it until the
+original Dashboard+AIB topic is closed. `main_executor_cc` is the primary executor;
+selected-delivery readiness, green packets and handoff completion are intermediate results.
+The earlier original-delivery-first decision still stands: preserved SoC extraction
+and its full product roadmap are not silently reactivated by this standing goal.
+
+Closure requires all of the following, not a percentage or an accumulated test count:
+1. Every retained original requirement/consumer has accepted evidence or an explicit
+   owner-approved scope disposition; an open requirement cannot disappear behind a summary.
+2. Applicable implementation, immutable-artifact/consumer and final strict acceptance
+   gates pass with the required freshness and source/fixture/runtime binding.
+3. Required independent review findings are resolved; unavailable review is a blocker,
+   not a substitute PASS. Actual external qualification and human Checkpoint2 are recorded.
+4. Only then perform authorized integration/publication and R2 truth-sync/archive;
+   code publication, data-Git export and runtime/data activation retain separate authority.
+
+Continue ordinary in-scope implementation, diagnosis and local isolated verification
+without routine permission questions. At each packet boundary update this ledger and
+select the next ready packet. Re-plan at the existing budget boundary; do not expand
+the topic or weaken frozen oracles to maintain activity. When blocked on an external
+reference, authorization, review or human outcome, name the precise input/owner needed
+and continue independent ready work. If none remains, report BLOCKED with the next
+resume condition; never claim closure or manufacture human approval. This is durable
+session-to-session execution policy, not a promise of a background process after exit.
+
+### Assessment And Exit Boundaries
+
+Keep the modular monolith and public task-run boundary. Dashboard owns source eligibility,
+trusted-summary adoption and editorial publication; AIB owns execution facts. Keep
+source/analysis/editorial baselines separate. Do not add another engine, unify hosts,
+upgrade every consumer to HEAD or build new SoC features to qualify existing reporting.
+
+Two exits prevent indefinite scope growth without inventing completion:
+- **Selected delivery ready:** exact selected consumer/journey/artifact identities,
+  applicable existing acceptance clauses, bounded independent review and required
+  external/human outcomes are established; list every exclusion beside that claim.
+- **Parent change closed:** all retained requirements plus full fresh acceptance and
+  Checkpoint2 satisfy the existing R2 policy. Selected delivery readiness cannot archive it.
+  Explicit external blockers or deferred product work are not engineering PASS.
+
+| Surface | Current disposition | Necessary next check, not a new product programme |
+| --- | --- | --- |
+| Dashboard reporting | dev12/de8c007; C/D/E/F/G/H/P technical scopes integrated | Reconcile final-source evidence for capture/summary/adoption/edit/Save/Finalize/reopen/continuity and original-key recovery; do not reimplement completed children. |
+| Sample/RCA new Apps | Appdev3+SDKdev14 scoped installed/HTTP/browser proof | Verify exact consumed artifacts and changed dependencies; rerun only invalidated App assertions, not all SDK capabilities. |
+| Legacy RCA/SoC safety | Latest-review/finalize binding and honest unverifiable qualified | Preserve scoped safety results; neither new-App installation nor independent SoC verification is implied. |
+| Query, M13 promotion, Shell/legacy removal | Retained separate consumer/deployment obligations | Identify exact retained clause and selected entry; never infer a dependency on the reporting journey from their shared AIB name. No silent waiver or unqualified support claim. |
+| HSD/RA12, live/Outlook/RA38/40, real migration | External/authority or human gates remain OPEN | Name the required reference, environment, actor and permission; do not substitute Jira/synthetic or retry forbidden access. |
+| SoC extraction/full pipeline, optional Chat/scheduler | Extraction preserved separately by owner decision; optional features remain disabled | No strict644 batch, new SDK/App artifact or downstream domain implementation on this delivery path. Existing frozen obligations remain. |
+
+### Bounded Execution Packets
+
+- [ ] FC4.1 - **Evidence difference, once.** Start from FC3 plus C/D/E/F/G/H/P and
+  current AIB receipts, not a new architecture sweep. For each selected journey,
+  record in the existing consumer matrix: retained clause/test id, actual producer
+  and consumer, source/test/fixture/runtime identity, reusable receipt and rationale,
+  exact missing observation or implementation, and its blocking/nonblocking disposition.
+  Verify current paths and receipt bindings; changed documentation alone does not
+  invalidate product evidence. Expensive runs require the smallest named gap first.
+  Exit: every selected clause has either usable proof or one concrete next action;
+  unresolved scope stays OPEN, never "probably complete". Budget: one reconciliation
+  session; after60 minutes on an unresolved boundary, report it rather than expanding scope.
+- [ ] FC4.2 - **Only demonstrated gaps.** One contract/consumer outcome per packet,
+  TDD for a real behavior defect; add missing proof without changing correct code.
+  Preserve frozen assertions, keys, grants, deadlines and artifact identities.
+  Run direct plus affected-consumer checks using the existing isolated recipes;
+  keep host/nonhost lanes separate and retain each lane's approved operation/cleanup
+  bounds. No ambient pytest, shared8017, rewritten runner platform or blanket L2 sweep.
+  Exit each packet at its exact acceptance ids and independent changed-boundary review.
+  Budget: at most two new implementation packets before mandatory re-plan; no packet
+  if FC4.1 finds no product gap. Two equivalent failures without new facts change the
+  hypothesis, not the oracle. SDK work needs a reproduced public-seam deficit first.
+- [ ] FC4.3 - **Bind the final selected candidate.** Freeze the final product/test/
+  fixture/runtime inputs after repairs. Stage no inherited SoC WIP. Run required
+  final acceptance with strict xfail, fresh per-lane JUnit and genuine cleanup proof.
+  The unchanged Dashboard manifest currently has47 features/189 distinct selector
+  strings (not collected instances), SHA256c74efdf0ac60431793117a287aabf82d25d5abdb4f13354486361d67ebc31cde.
+  Full-manifest claims require `scripts/compute_done.py <feature_list.json> <junit...>`
+  over every manifest selector; all shards must bind that same final candidate.
+  Scoped evidence stays scoped and cannot stand in for this gate or all RA72/parent39.
+  Reuse unaffected higher-layer receipts with explicit dependency rationale; refresh
+  invalidated mounted/joined consumers once after fixes, not after each docs edit.
+  Finish with one bounded independent release review, fixing only confirmed findings
+  and affected consumers. Do not claim exact-pass/cross-vendor review without its receipt.
+- [ ] FC4.4 - **External and human acceptance.** Present the selected candidate and
+  precise open HSD/live/Outlook/deployment/owner actions without waiting to disclose them
+  until engineering ends. Actual calls, migrations, exports and promotion require their
+  named authority. Record real human outcome, not a tool pass. No promised completion
+  date while those inputs or availability are unknown; no automatic parent archive.
+
+### Worktree Ownership And Integration
+
+| Role | Checkout | Branch / baseline |
+| --- | --- | --- |
+| Primary Dashboard writer | `C:/Users/lsheng2/orca/workspaces/scrum_dashboard/ponyfish` | `lsheng2/reporting-convergence`, renamed from `lsheng2/chore-hi`; baseline2d26f13 |
+| Clean AIB companion | `C:/Users/lsheng2/orca/workspaces/Report_creater_agent/aib-convergence` | `lsheng2/aib-convergence`; baseline91cf9e0; Orca child, no agent/setup activation |
+| Dashboard handoff source | `D:/AIGC/scrum_dashboard` | `main` at2d26f13; preserve dirty metadata/original feedback, no further execution-state writes |
+| AIB parked candidate | `D:/AIGC/Report_creater_agent` | `main` at91cf9e0 plus36 untouched SoC candidate paths; do not import into clean lane |
+
+The pause packet's `candidate_source` also matches all36 raw hashes. Branch refs alone
+cannot preserve untracked work; keep both candidate copies and the original sealed evidence.
+At takeover, dev12-consumer-unblock and f17/module-boundaries are clean ancestors of
+Dashboard main (403/405 commits behind, zero unique); both detached historical bases
+are also integrated. No merge is necessary. They are not new execution targets and are
+not deleted. Orca labels designate ownership; they neither stop an agent nor enforce OS read-only.
+For later integration, inspect divergence/dirty paths again, use an exact reviewed
+allowlist, and merge only qualified commits. Never reset/stash/clean the old main to
+make a merge convenient. This request allows necessary consolidation, not automatic
+push, data-Git export, real-state promotion or deleting original worktrees/evidence.
+No production commits were made during this assessment. Publication remains separate.
 
 ## G1: One Contract And Execution Package
 
