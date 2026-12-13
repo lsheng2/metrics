@@ -4,10 +4,10 @@ This is the sole execution authority; historical checkboxes are not current task
 
 ## Now / Next / Blockers
 
-Now: checkpoint18f9091 retained; qualification reached34/47 before frozenH32 found a quota/error regression. Narrow ObjectStore repair is locally green:direct9+unchangedH32+protected-budget4; independent static assessment found no issues, not an exact-pass/final acceptance gate.
-Next: bind and finish repaired-candidate H/P and affected/final acceptance after the authorized four-path local checkpoint. Evidence: evidence/object-read-quota-repair-2026-12-13.json. Do not resume the old18f9091 input inventory against modified bytes.
-Blockers: remaining acceptance and external/human gates; original H32 failure is retained. Before repair H31passed/H32failed/9unrun andP22unrun. Prior candidate proofs retain their source identity; no whole repaired-candidate PASS is inferred.
-Authority/assumptions: owner explicitly approved the four-path local production-repair commit2026-12-13 after scoped checks/review. No quota increase, IO bypass, budget refund, frozen-oracle edit or new platform; no push/main merge/activation or human acceptance.
+Now: authorized repair4376a3f has fresh frozen acceptance47/47,189 exact selectors/189 normal-empty Jobs, compute_done exit0; source2774/runtime174 unchanged through validation. Receipt: evidence/final-candidate-acceptance-2026-12-13.json. Original failures remain retained.
+Next: inspect D:/AIGC/reporting-convergence-20261212/native-release-review-02/state.json: complete its bounded quota/evidence review if open; when complete, continue remaining clause/consumer dispositions and owner/external gates, not another identical review. Independent14/3normal Jobs/six snapshots and W4 existing5 passed; packet01 remains preflight failure/0tests.
+Blockers: remaining selected-consumer dispositions and bounded release review, external HSD/live/Outlook/deployment qualifications and actual Checkpoint2. Independent execution above is focused, not all-RA72/parent39 acceptance or the whole project suite; FC4.1/3/4 remain open.
+Authority/assumptions: owner explicitly authorized current/future scoped commands, commits and code-origin pushes2026-12-13 without per-packet approval (early-stage, sole developer). Keep allowlists/gates/remote-SHA checks; main merge, data export/migration, live actions, activation and Checkpoint2/archive remain separate. This owner-directed metadata update follows the bounded review; no new product/test/runtime bytes.
 
 ## Current Owner Decisions
 - Owner scope decision2026-12-12 (current user answer): original Dashboard+AIB delivery first; preserve SOC.EXECUTION.SOURCE as separate follow-up, not this delivery prerequisite. No frozen oracle/parent obligation removed, no source acceptance or archive.

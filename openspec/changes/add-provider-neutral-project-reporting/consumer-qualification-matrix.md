@@ -49,6 +49,40 @@ M13永久key/compaction仍是长期运行能力的独立开放项，不因本轮
 不是强制统一Web宿主、进程或所有领域pipeline。本轮不新建远程服务或多租户架构，
 也不以公共exports缩面代替消费契约验证。
 
+## 2026-12-13 最终候选冻结验收
+
+Dashboard候选`4376a3f`维持dev12/de8c007。在同一冻结输入上实际运行原manifest的
+189个不同selector：SUMMARY21、LISTS31、INPUT-E/G41、IMPORT-F33、ATTACH-H41、PROTECTION-P22，
+全部strict通过；189个owned Job均正常退出、complete-empty、无emergency cleanup。
+`compute_done.py`读取这些原始JUnit返回`47/47 features done`、exit0；完整命令、每个JUnit/Job
+哈希与2774source/174runtime绑定见[当前验收回执](evidence/final-candidate-acceptance-2026-12-13.json)。
+没有混入旧候选结果；原H32失败保留。修复只区分合法超配额与损坏元数据，未放宽读前约束。
+
+此结果不覆盖整库测试、全部RA72/parent39、独立发布执行复审、真实provider/model、Outlook、
+真实迁移或人工Checkpoint2。下面的8/47及先前计数只属于各自12-12包，不是当前manifest状态。
+较高层消费者及保留义务仍按实际依赖、原始断言与明确处置判断，不能仅用上述计数关闭。
+
+### 保留要求处置（不代表父级验收）
+
+| 条款／消费者 | 当前证据与剩余边界 |
+| --- | --- |
+| W4.INDEX/DELTA/R | 当前`ArchiveReads`从固定Git head的manifest重建来源链并核验连续性，而不是计划早期的三个storage/index文件。新增执行五个既有检查，真实Git原字节、A/B/C分页、accepted累计delta、断链/不完整/超限及unchanged判断均通过；未新增“索引丢失后恢复且Git不变”的断言，不把这些检查计作完整W4。 |
+| W3.REPLAN/W4.IMPORT | F33已在最终候选通过，覆盖其支持格式、来源关闭与historical-only合同；不等于真实donor迁移、principal映射或adoption授权。 |
+| Sample/RCA新App及legacy安全 | 原不可变SDKdev14/Appdev3和legacy证据保留限定资格；正常旅程复用解释与历史digest链限制须随发布说明，不升级到当前AIB HEAD。 |
+| Query/W5.MIGRATE、M13/EXP-30–31 | Query现有legacy入口与Metrics-owned迁移目标须明确选择；M13须选择实际需要它的消费者和不可变候选。均无自动推广或真实state迁移授权。 |
+| W3.SHELL/W4.REMOVE/GATE.DATA | host入口、切换范围、旧状态保全及删除负例资格未获本次接受；不能把新App安装或legacy安全修复当作已退役。 |
+| W7.RUN/DEPLOY/PROTECTION | ordinary serve和项目级P22资格不覆盖整个安装、credentials/runtime恢复、remote、真实冷恢复或自动删除；所选安装、目的地、actor和操作权限仍须明确。 |
+| RA12/W3.HSD；RA38/40 | 分别需要允许使用的HSD权威合同、实际Outlook空草稿接收观察、单独授权的真实provider身份/字段验证；原访问限制不被绕过。 |
+| W5.CHAT/RA70–72/W7.SCHEDULE | 维持disabled/deferred，不阻塞未启用这些能力的手动交付；不是父级义务删除或已实现声明。 |
+
+W4五项证据：`D:/AIGC/reporting-convergence-20261212/w4-controls-verification-01.json`，
+单一owned Job正常退出、complete-empty，源码/运行时稳定；只属于列明的既有断言。
+其余W4.EVIDENCE、W5/W6具体条款与较高层消费者仍需逐项对应；旧“未复核”分类不是新产品缺陷。
+原生只读审查路线已由用户批准，先前外部CLI拒绝不等于它也被禁止。单独验证职责现实际重跑
+配额修复direct9/原冻结附件1/预算4，14PASS、3normal-empty Jobs；已核对24原始文件哈希和六个稳定快照。
+预检包01因验证器错误包含13个原本排除的`.claude`文件而0tests失败；新包02纠正检查并保留原失败。
+完整独立报告见当前验收回执；只读reviewer配置未变，不把此限定重跑当完整发布审查。执行状态仍只见`tasks.md`。
+
 ## 2026-12-12 接任证据绑定（FC4.1 局部）
 
 以下分别标明静态核对与已实际执行的新证明；FC4.1 的完成状态只见 `tasks.md`。

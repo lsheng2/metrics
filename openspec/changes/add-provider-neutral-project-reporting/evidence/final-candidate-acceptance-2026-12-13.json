@@ -1,0 +1,66 @@
+{
+  "kind": "final-selected-dashboard-frozen-acceptance",
+  "date": "2026-12-13",
+  "candidate": "4376a3fd68cafd4f855addf0cf365a049512eac2",
+  "manifest_sha256": "c74efdf0ac60431793117a287aabf82d25d5abdb4f13354486361d67ebc31cde",
+  "inputs": {
+    "path": "D:\\AIGC\\reporting-convergence-20261212\\final-candidate-4376a3f\\inputs.json",
+    "sha256": "a82719b125d8a521c9bef534e406814c35b84016ce01b17ffebdadf8d4f733a1",
+    "source_files": 2774,
+    "runtime_files": 174,
+    "runtime": "admitted dev12/de8c007, isolated D12 interpreter; not AIB HEAD promotion"
+  },
+  "raw_verification": {
+    "path": "D:\\AIGC\\reporting-convergence-20261212\\final-candidate-4376a3f\\full-manifest-verification.json",
+    "sha256": "798cc3010d597ac3b99676e8c37a12ac66cbac500ea57a6e60ceda82dcc4b417",
+    "commands_and_leaf_hashes": "Each leaf command, exact JUnit key and digest, Job digest and source/runtime identity checked; evidence rows in the external verification record"
+  },
+  "compute_done": {
+    "exit": 0,
+    "summary": "47/47 features done",
+    "stdout": "D:\\AIGC\\reporting-convergence-20261212\\final-candidate-4376a3f\\final-compute-done.stdout",
+    "stdout_sha256": "89fb3e14ba5a3b845a15b65436dc91ce170ffd354c2663d07ed2c46b9972404c"
+  },
+  "results": {
+    "features": 47,
+    "distinct_frozen_selectors": 189,
+    "passing_testcases": 189,
+    "normal_empty_jobs": 189,
+    "failed": 0,
+    "skipped": 0,
+    "emergency_cleanup": 0,
+    "families": {
+      "PROTECTION-P": 22,
+      "ATTACH-H": 41,
+      "SUMMARY": 21,
+      "LISTS": 31,
+      "INPUT": 41,
+      "IMPORT-F": 33
+    }
+  },
+  "timing": {
+    "sum_owned_job_seconds": 8870.821391999722,
+    "meaning": "Sum of per-Job elapsed observations, not whole-session wall time or performance improvement"
+  },
+  "independent_focused_execution": {
+    "report": "D:/AIGC/reporting-convergence-20261212/independent-quota-validation-02/report.json",
+    "report_sha256": "4bf65c1fa7b8a94999991fc7e387de67a304070bc93a004613cdcd4aee83afe4",
+    "results": "D:/AIGC/reporting-convergence-20261212/independent-quota-validation-02/results.json",
+    "results_sha256": "811a228652549c2dff5c570b720cd115b3e5fc811fa04937fc40ccb0d2b4511f",
+    "passed": 14,
+    "normal_empty_jobs": 3,
+    "parent_verification": "24 raw artifact hashes and six stable before/after source/runtime snapshots checked",
+    "scope": "Direct9, original frozen attachment-quota1, protected-budget4. Same-model native validation duty, not read-only reviewer test execution, cross-vendor review or whole-candidate release readiness.",
+    "retained_preflight_failure": "Packet01 executed0 tests: executor incorrectly compared full tracked paths with an inventory intentionally excluding13 unchanged committed .claude paths. Corrected packet02 preserves all packet01 bytes and original test/budget requirements."
+  },
+  "preservation": "Original18f9091 quota failure and earlier fixture/path failures remain immutable and outside this candidate aggregate. No oracle or resource-limit weakening.",
+  "limits": [
+    "full project suite",
+    "whole-candidate independent release review",
+    "all RA72/parent39",
+    "live qualification",
+    "human Checkpoint2",
+    "topic closure"
+  ],
+  "authority": "No new commit/push/main merge/live provider/model/data migration/export/activation/Checkpoint2/archival authorization."
+}
