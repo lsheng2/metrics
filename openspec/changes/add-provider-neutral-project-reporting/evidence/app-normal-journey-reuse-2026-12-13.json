@@ -1,0 +1,35 @@
+{
+  "kind": "Sample-RCA-selected-normal-journey-reuse-disposition",
+  "date": "2026-12-13",
+  "candidate": "Immutable SDKdev14+Sample/RCA Appdev3 qualification.chathttp1, not AIB HEAD",
+  "verification": {
+    "path": "D:\\AIGC\\reporting-convergence-20261212\\app-normal-journey-reuse-verification-01.json",
+    "sha256": "8db79e699a295e6d5929c3efd2a24d6138efd01e954f21d1e8ac7d6a8f71998b"
+  },
+  "product_members_compared": 208,
+  "scope": {
+    "runtime": "177/178 raw-identical; the remaining member differs only in eight named HTTP registry cells, with all other parsed code unchanged",
+    "sample": "10/10 product code/assets raw-identical",
+    "rca": "20/20 product code/assets raw-identical",
+    "excluded_identity": "Versioned dist-info differs deliberately; no whole-wheel equality asserted"
+  },
+  "supported_historical_journeys": [
+    "desktop Sample workflow approves through shared Runtime UI and reloads without duplicate writes",
+    "phone 375 shared Runtime denial leaves no draft",
+    "desktop RCA workflow can approve through embedded shared runtime UI",
+    "reload retains the pending shared approval entry without replay",
+    "exported artifact opens readable durable download content",
+    "actual shared Runtime UI cancellation through installed Sample App",
+    "actual shared Runtime UI cancellation through installed RCA App"
+  ],
+  "historical_packet_sha256": "5f591ef5b0bd6bfe1d89115385114f02d45e06dfb585f310db52e20cde8e0355",
+  "historical_input_manifests_rechecked": 4,
+  "current_test_executions": 0,
+  "disposition": "Reuse these seven old journeys only as dependency-scoped support for the selected immutable Apps. Changed HTTP error behavior has its distinct installed56/browser2 evidence in aib-http-admission-amendment.json. No new App rerun or environment upgrade is needed solely for this unchanged normal-path evidence.",
+  "limits": [
+    "No fresh current-SHA/full51 or all-model/load qualification",
+    "No re-admission of quarantined environments or automatic Dashboard promotion",
+    "Historical JUnit/Job/inventory digest-chain limitations remain as previously recorded",
+    "No default desktop/legacy migration, real deployment or human acceptance"
+  ]
+}
