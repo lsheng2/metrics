@@ -1,0 +1,56 @@
+{
+  "kind": "selected-metrics-workbench-consumer-qualification",
+  "date": "2026-12-13",
+  "base_head": "53d75b84713320827da6780c2528482efae9810e",
+  "candidate_delta": [
+    "ai_host/tests/test_workbench_browser_join.py",
+    "ui_web/tests/test_browser_launch_bindings.py"
+  ],
+  "product_behavior_changed": false,
+  "selected_consumer": {
+    "entry": "/workbench/",
+    "package": "ai_host/package.py:METRICS_APP",
+    "binding": "ai_host/pane.py:workbench_pane",
+    "runtime": "installed ai-base-runtime 0.1.1.dev12 / de8c007",
+    "meaning": "Host-derived Principal and validated ContextRef bind the dashboard agent's persistent keyed session; the runtime supplies embed assets. This is distinct from AIB's retained legacy Query profile."
+  },
+  "fixture_repair": {
+    "owner": "ui_web/tests/browser_launch_policy.py (unchanged)",
+    "change": "The Workbench test consumes the existing explicit executable/hash binding and restricts page routes to its owned origin before navigation. Unconfigured launch retains the bundled-browser default.",
+    "business_assertions_ast_unchanged": 25,
+    "red": {"failed": 3, "passed": 2, "root": "workbench-binding-red-01"},
+    "green": {"passed": 5, "root": "workbench-binding-green-01"},
+    "checks": ["qualified executable reaches launch", "partial binding refuses before Playwright startup", "ordinary bundled default retained", "metadata origin restriction retained", "Workbench origin restriction precedes navigation"]
+  },
+  "mounted": {
+    "selector": "ai_host/tests/test_workbench_browser_join.py::test_real_workbench_preserves_session_frame_and_uses_installed_embed_protocol",
+    "passed_cases": 1,
+    "evidence_root": "D:/AIGC/reporting-convergence-20261212/workbench-mounted-01",
+    "inputs_sha256": "610b28abafd603f6d9583f6a8172bc435a9d5aff0a7496e14f48ce7635abfbf7",
+    "junit_sha256": "0142ca878e583e2dccc88663b8bebc359334a31e7bb0917a5bc7d980cedcdc2f",
+    "job_sha256": "5911eea71dc0bb3409efb26b3de2f4723b7d45fd735e4267905d8f7cc64c5144",
+    "browser_observations_sha256": "f7fbfba2c45b981449e71f6a65d36afbb664a4dc9e6e463f81f5e4b04d83da6d",
+    "stop_sha256": "a31b996b5af52eda83f0eff6058ebc829aa5bbe2a05a6404212b222a91eacebe",
+    "browser_sha256": "7f26a37051ac798bbe82b870f1eb7743634ae79902c635f30235c96451b203d4",
+    "source_files_stable": 2781,
+    "runtime_files_stable": 174,
+    "job_seconds": 26.636626599996816,
+    "operation_budget_seconds": 300,
+    "cleanup_budget_seconds": 5,
+    "normal_exit": true,
+    "complete_empty": true,
+    "emergency_cleanup": false,
+    "host_stop_forced": false,
+    "browser_requests": 297,
+    "observed_request_origins": 1,
+    "cold_assets_http200": 5,
+    "observations": ["one scripted model request", "session/iframe identity retained across context changes and reload", "installed ai-base.embed/1 protocol", "dark theme propagation", "host actions cause only GET/HEAD navigation", "old host-action message ignored", "unresolved context hides iframe", "no page errors", "normal owned-host stop and closed listener"]
+  },
+  "limits": [
+    "Synthetic local consumer qualification, not real model/provider, publication approval, durable publish replay, complete W5.MIGRATE or all legacy retirement.",
+    "No runtime promotion, M13 activation, data migration, shared service access, global browser configuration or user browser profile.",
+    "Existing189-selector47/47 acceptance remains bound to its original candidate; unchanged product/runtime and test business assertions support reuse, not a new full-manifest run.",
+    "HSD/Outlook/deployment decisions and actual human Checkpoint2 remain open."
+  ],
+  "topic_closed": false
+}

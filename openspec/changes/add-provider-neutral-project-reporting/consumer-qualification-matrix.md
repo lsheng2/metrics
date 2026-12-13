@@ -71,7 +71,7 @@ Dashboard候选`4376a3f`维持dev12/de8c007。在同一冻结输入上实际运�
 | W5.APP及W5/W6真实本地接线 | 同一回执绑定profile/package5项和两个分离的host singleton：installed dev12＋真实归档＋loopback scripted模型完成单次摘要接受；authoring已入场响应丢失后原intent恢复、Save/人工颜色修改、Finalize和次日来源继承通过。四Job共21个不同case正常排空；实际usage审计、真实模型/来源及完整W5/W6仍分开。 |
 | W3.REPLAN/W4.IMPORT | F33已在最终候选通过，覆盖其支持格式、来源关闭与historical-only合同；不等于真实donor迁移、principal映射或adoption授权。 |
 | Sample/RCA新App及legacy安全 | [正常旅程复用](evidence/app-normal-journey-reuse-2026-12-13.json)已明确：208个产品成员比较，App代码/资源全同；SDK仅8个HTTP registry单元改变，其余AST不变。保留7个旧审批/重载/下载/取消旅程作为依赖限定支持，非fresh执行；变更错误态仍由installed56/browser2证明。历史digest链限制、默认部署及legacy迁移边界保留，不升级AIB HEAD。 |
-| Query/W5.MIGRATE、M13/EXP-30–31 | Query现有legacy入口与Metrics-owned迁移目标须明确选择；M13须选择实际需要它的消费者和不可变候选。均无自动推广或真实state迁移授权。 |
+| Query/W5.MIGRATE、M13/EXP-30–31 | 当前`/workbench/`已选择`METRICS_APP`＋host principal/ContextRef，不是待选择的legacy入口。[dev12 mounted证明](evidence/metrics-workbench-qualification-2026-12-13.json)通过会话/frame保持、单次scripted请求、embed协议与GET-only host actions；25个原断言未改。AIB旧Query profile、完整迁移/发布恢复仍分列；M13须另选实际消费者与不可变候选，无自动推广或真实state迁移授权。 |
 | W3.SHELL/W4.REMOVE/GATE.DATA | host入口、切换范围、旧状态保全及删除负例资格未获本次接受；不能把新App安装或legacy安全修复当作已退役。 |
 | W7.RUN/DEPLOY/PROTECTION | ordinary serve和项目级P22资格不覆盖整个安装、credentials/runtime恢复、remote、真实冷恢复或自动删除；所选安装、目的地、actor和操作权限仍须明确。 |
 | RA12/W3.HSD；RA38/40 | [HSDES CLI本地准备](evidence/hsdes-cli-local-readiness-2026-12-13.json)完成隔离安装/构建与4个离线命令Job，不是provider资格；原有限HSD读取权限已用尽，CLI重试/响应大小仍不符合原诊断边界。HSD权威合同/字段资格、实际Outlook空草稿接收观察及单独授权的真实provider验证仍开放。 |
