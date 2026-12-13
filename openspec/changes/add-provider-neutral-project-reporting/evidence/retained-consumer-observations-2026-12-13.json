@@ -1,0 +1,71 @@
+{
+  "kind": "retained-W4-W5-W6-selected-consumer-observations",
+  "date": "2026-12-13",
+  "base_head": "fc6e019c0ac74c37d2df8c664a340813819af0b7",
+  "production_test_runtime_changes": false,
+  "inputs": "2776 inventoried source and174 admitted runtime files per snapshot; only tasks metadata changed BETWEEN packets, never within a run. Host/nonhost processes stayed separate.",
+  "observations": {
+    "W4_EVIDENCE": "Known/unknown references, quote/owner/false-confirmation refusal, snapshot/profile/hash authority, native archive principal/rule and raw integrity; HTML evidence retains exact IDs/pointers/hashes/literal values.",
+    "W5_APP": "Metrics-owned versioned summary4/authoring1 data, strict schemas/hashes, immutable loaded data, unknown-profile refusal, exact App registration and check_app_package.",
+    "W5_CLIENT_ACCEPT": "Installed dev12 plus real local archive accepts one scripted summary, reopens original request/result identity, delivers the exact output schema and stops normally.",
+    "W6_PUBLICATION": "Installed-runtime authoring loses admitted reply then observes original intent without redispatch; Save keeps AI provenance, human colored revision survives native Finalize and next-day inheritance; original publication bytes stay unchanged."
+  },
+  "results": {
+    "distinct_cases": 21,
+    "normal_empty_jobs": 4,
+    "failed": 0,
+    "skipped": 0,
+    "emergency_cleanup": 0,
+    "packets": [
+      {
+        "packet": "w4-evidence-01",
+        "lane": "nonhost",
+        "passed": 14,
+        "verification": "D:\\AIGC\\reporting-convergence-20261212\\w4-evidence-verification-01.json",
+        "verification_sha256": "79f878cfee7d49290774ab54abc54a1a1a73917a8c41213b25eaeb72e898c02e",
+        "junit_sha256": "edb6fb6bfd67118384875b6a460fd725a0417bb3c16d7ff942978a345fcbbcac",
+        "job_sha256": "0aea6b841c49a4cb81b9c7f6270936f072033385c22e210f9b41fe9dfc8aaa61",
+        "job_seconds": 12.83665710000787
+      },
+      {
+        "packet": "w5-summary-join-01",
+        "lane": "ai_host-only",
+        "passed": 1,
+        "verification": "D:\\AIGC\\reporting-convergence-20261212\\w5-summary-join-verification-01.json",
+        "verification_sha256": "1e88cd9fbdc8510af62562202466797bb2d17848f40c4f49a5c9fdbd7c9bbb54",
+        "junit_sha256": "780a8693c9367d826f7429d75bc69c0c9247f8cca069fc5bb905b75966c7d8b3",
+        "job_sha256": "85ada211adcc7bf80ce5974d796f537ee3bc44aabe0a5b08e769046c404cc7a7",
+        "job_seconds": 37.77240029996028
+      },
+      {
+        "packet": "w6-authoring-join-01",
+        "lane": "ai_host-only",
+        "passed": 1,
+        "verification": "D:\\AIGC\\reporting-convergence-20261212\\w6-authoring-join-verification-01.json",
+        "verification_sha256": "eada4c204b3a6aeb104fcbafc88b1a815f4ffc4c5f5e2f0ab0a2b912869d511c",
+        "junit_sha256": "3f9e5ea43d3379d25558d5668a71a16e6f1236252a66292352c72ffa80ebb03f",
+        "job_sha256": "90281257b2e9dfecaa298445d655a93caee553d38a5f593858b809a41fe712fc",
+        "job_seconds": 29.157757000008132
+      },
+      {
+        "packet": "w5-profile-package-01",
+        "lane": "nonhost",
+        "passed": 5,
+        "verification": "D:\\AIGC\\reporting-convergence-20261212\\w5-profile-verification-01.json",
+        "verification_sha256": "8710958a36d4adbc30c39fa9583c587b3633cc9a6c45efd0ba38719e794f2ad6",
+        "junit_sha256": "24e7e79c531789e56608f4dc18e7538281aa3f0e892f7afe6e3b537b686d04a2",
+        "job_sha256": "dd9ce94c2b0a53fd63e0c9a195ddda065e576eed589c7dccae5f9350d2f655ee",
+        "job_seconds": 3.7734912000014447
+      }
+    ]
+  },
+  "limits": [
+    "Explicit existing assertions only, not all W4/W5/W6 or RA72/parent39",
+    "Synthetic TaskRun evidence and loopback scripted model, not provider/model factual qualification",
+    "No full runtime usage/billing audit or arbitrary model/tool behavior qualification",
+    "HTML artifact assertions are not Outlook or mounted UI acceptance",
+    "No Query/M13/Shell/installation promotion or real data operation",
+    "No independent execution or review claimed for this observation packet",
+    "Original frozen47/47 remains attributed to4376a3f"
+  ]
+}

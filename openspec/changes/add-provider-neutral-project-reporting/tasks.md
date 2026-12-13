@@ -4,8 +4,8 @@ This is the sole execution authority; historical checkboxes are not current task
 
 ## Now / Next / Blockers
 
-Now: frozen47/47 remains bound to4376a3f; evidence0755eb2 is pushed. New W4 fresh-service reconstruction proof and original pagination control both PASS/normal-empty,54.37s; no product/runtime/frozen-assertion edits. Receipt: evidence/w4-source-chain-reopen-2026-12-13.json. Original failures remain retained.
-Next: inspect D:/AIGC/reporting-convergence-20261212/w4-reopen-review-01/state.json; finish its test-only proof review if open, otherwise commit/push this bounded packet and continue the exact remaining W4.EVIDENCE/W5/W6 observations and consumer dispositions. Do not repeat the completed quota review or entire189 suite merely for this isolated added test.
+Now: selected W4/W5/W6 reconciliation21 distinct existing cases PASS across4 normal-empty Jobs: evidence14, installed summary1, authoring1, profile/package5. Receipt: evidence/retained-consumer-observations-2026-12-13.json; no product/test/runtime edits. Earlier frozen47/47 and fc6e019 proofs keep their exact identities.
+Next: publish this docs-only observation packet after its raw-evidence/hygiene checks, then resolve one remaining W5.CLIENT question: actual runtime usage observation versus synthetic metadata. Keep the lookup bounded and name an exact missing assertion before running more tests. Request permitted HSD contract material in parallel; do not guess or bypass the blocked reference.
 Blockers: broader W4/W5/W6 and selected-consumer dispositions, external HSD/live/Outlook/deployment qualifications and Checkpoint2 remain. Fresh service-instance proof is not process restart, lost/corrupt object recovery, complete W4 or all-RA72/parent39 acceptance.
 Authority/assumptions: owner explicitly authorized current/future scoped commands, commits and code-origin pushes2026-12-13 without per-packet approval (early-stage, sole developer). Keep allowlists/gates/remote-SHA checks; main merge, real-data migration/export, live actions, activation and Checkpoint2/archive remain separate.
 
