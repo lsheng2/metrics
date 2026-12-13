@@ -1,0 +1,48 @@
+{
+  "kind": "isolated-hsdes-cli-tooling-readiness",
+  "date": "2026-12-13",
+  "cli_version": "7.2.2",
+  "node_version": "26.13.1",
+  "npm_version": "11.21.3",
+  "owner_authorization": "Explicit local CLI build/install and sustained multi-node execution; independent subagent review on problems.",
+  "source_copy": {
+    "root": "D:/AIGC/hsdes-cli-local-20261213-02",
+    "bound_files": 615,
+    "bound_bytes": 7101146,
+    "original_and_copy_inputs_unchanged": true,
+    "inputs_sha256": "42fc7eea1177763f4534ea2826cc98a89affa647ede45c9b9d0252a59cb456cc",
+    "global_install": false,
+    "user_configuration_changed": false,
+    "dashboard_runtime_changed": false
+  },
+  "execution": {
+    "evidence_root": "D:/AIGC/reporting-convergence-20261212/hsdes-cli-local-build-02",
+    "install": {"passed": true, "job_seconds": 44.98628140002256},
+    "build": {"passed": true, "job_seconds": 2.1583468000171706},
+    "entry_bundle_sha256": "92ea84ad737c765c20a1b112e8d10ec00e3a64aa7e8c6908dde64a4d78622538",
+    "offline_checks": ["permission-control", "version", "query-help", "query-explain"],
+    "offline_normal_empty_jobs": 4,
+    "offline_verification": "offline-smoke-02/parent-verification.json",
+    "offline_verification_sha256": "77f664ae19aa25a2fef97f08f20d862731a3306994446a3653d013ce80b4f5a0",
+    "per_offline_command_seconds": 30,
+    "per_install_or_build_seconds": 300,
+    "cleanup_seconds": 5,
+    "offline_permissions": "Node --permission with only the isolated copy readable; no network, child-process, native-addon or filesystem-write grants. Negative control observed access denials, including the asynchronous loopback socket error.",
+    "offline_identity": "Synthetic environment-only identity, notices disabled; no real credentials or keyring access.",
+    "explain_observation": "Structured requests contains exactly one synthetic-id GET /query/MetaData plan; preview did not execute it.",
+    "native_binding": "One installed kerberos .node file hash recorded; no native authentication or binding load qualified."
+  },
+  "preserved_failures": [
+    "Build packet01 failed in the dependency lifecycle shell. Independent reviewer identified shell/path dispatch as the leading hypothesis; a local experiment confirmed forward-slash COMSPEC behavior differs. Packet02 changed only the helper-local native shell spelling and used a new source copy/output. Original root1/emergency-complete-empty receipt and npm cleanup warnings remain.",
+    "Offline control01 incorrectly expected net.connect to throw synchronously and stopped before CLI commands. A bounded asynchronous probe observed ERR_ACCESS_DENIED; control02 awaited the socket outcome. Independent reviewer confirmed the probe defect.",
+    "Smoke02's aggregate inspector rejected query-explain because optional --count explanatory prose mentions /query/execution. The actual CLI returned ok:true and root0/normal-empty. Separate parent verification checked structured data.requests, all four original Job/log hashes and all615 source hashes; original failed aggregate was not edited or relabeled."
+  ],
+  "qualification_limits": [
+    "Toolchain and offline command readiness only; no live HSD request, token operation, auth doctor, adapter change or provider acceptance.",
+    "Static inspection found default HTTP retries, per-attempt rather than whole-operation timeout, delegated redirects and no application response-byte cap. CLI output projection is not a transport budget.",
+    "Bare explain can consult credentials/skill notices; only the specifically isolated synthetic smoke was exercised.",
+    "All prior finite HSD live scopes remain consumed. Installation authorization does not renew them or expand the old64KiB diagnostic envelope.",
+    "Frozen47/47, installed dev12, retained consumer qualifications, external/human gates and deferred SoC remain separate."
+  ],
+  "topic_closed": false
+}

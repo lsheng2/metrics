@@ -74,7 +74,7 @@ Dashboard候选`4376a3f`维持dev12/de8c007。在同一冻结输入上实际运�
 | Query/W5.MIGRATE、M13/EXP-30–31 | Query现有legacy入口与Metrics-owned迁移目标须明确选择；M13须选择实际需要它的消费者和不可变候选。均无自动推广或真实state迁移授权。 |
 | W3.SHELL/W4.REMOVE/GATE.DATA | host入口、切换范围、旧状态保全及删除负例资格未获本次接受；不能把新App安装或legacy安全修复当作已退役。 |
 | W7.RUN/DEPLOY/PROTECTION | ordinary serve和项目级P22资格不覆盖整个安装、credentials/runtime恢复、remote、真实冷恢复或自动删除；所选安装、目的地、actor和操作权限仍须明确。 |
-| RA12/W3.HSD；RA38/40 | 分别需要允许使用的HSD权威合同、实际Outlook空草稿接收观察、单独授权的真实provider身份/字段验证；原访问限制不被绕过。 |
+| RA12/W3.HSD；RA38/40 | [HSDES CLI本地准备](evidence/hsdes-cli-local-readiness-2026-12-13.json)完成隔离安装/构建与4个离线命令Job，不是provider资格；原有限HSD读取权限已用尽，CLI重试/响应大小仍不符合原诊断边界。HSD权威合同/字段资格、实际Outlook空草稿接收观察及单独授权的真实provider验证仍开放。 |
 | W5.CHAT/RA70–72/W7.SCHEDULE | 维持disabled/deferred，不阻塞未启用这些能力的手动交付；不是父级义务删除或已实现声明。 |
 
 W4五项证据：`D:/AIGC/reporting-convergence-20261212/w4-controls-verification-01.json`，
