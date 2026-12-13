@@ -86,9 +86,12 @@ APP-01至05属于权威摘要首批必需；可选助手的APP-06至08在启用�
 获准的真实模型资格 -> 单项目手动闭环。项目UI/语言选择或助手成功均不能跳过最后的接受/发布验收；
 没有消费者回执不称已接入。
 
-## 6. W5.INPUT 大输入：待批准的有界契约准备（2026-12-14）
+## 6. W5.INPUT 大输入：已选择的有界契约准备（2026-12-14）
 
-这是原要求的候选细化，不是已批准接口、已冻结新oracle或实施授权；状态只在tasks.md。
+Owner于2026-12-14明确选择“批准有界分片”，基于a3968f4所含本节：新增两种profile、
+最多16片＋1次merge、原始输入上限1MiB、claim-ID-only merge及九个验收例；授权冻结新增验收后
+进行两个有界本地实现包。精确schema/可执行验收仍须先冻结；这不是已实施、运行资格或Checkpoint2。
+状态只在tasks.md；不授权真实provider/model、旧数据迁移或运行时激活。
 现有summary_input/summary_delta将完整输入限制为64条evidence和65,536字节，超限明确拒绝；
 13,000字符保留证明不等于分片能力。delivery-sequence第5节保留了更大输入的完整W5义务。
 报告编辑器的rich-text fragment不是摘要证据分片，不作为本节实现或验收。
@@ -96,7 +99,7 @@ APP-01至05属于权威摘要首批必需；可选助手的APP-06至08在启用�
 建议选择应用侧确定性分片＋一次最终合并，复用SummaryJournal、当前授权验证、accepted CAS和
 RuntimeTaskRunPort；不另建运行引擎、费用真相或存储根，不要求升级已准入的dev12。
 候选新增无tool的`metrics.project_summary_fragment@1`和`metrics.project_summary_merge@1`；
-这些名字只作提案，尚未注册。原summary@3/@4、历史请求及回执字节保持不变。
+这些候选名字已获owner选择，但尚未注册或资格化。原summary@3/@4、历史请求及回执字节保持不变。
 
 ### 候选输入／执行边界
 
@@ -145,6 +148,36 @@ RuntimeTaskRunPort；不另建运行引擎、费用真相或存储根，不要�
 | W5.FRAG-08 | fragment已消耗预算并完成，但完整merge输入超限／准备merge／保留所有结果和usage，零merge调用、零accepted推进，不丢内容或自动重新分片。 |
 | W5.FRAG-09 | 子调用之间发生取消、原deadline/预算耗尽或准入所需usage未知／继续推进／零新增fragment/merge调用，不续期、不把未知当0、不抹去已发生usage。 |
 
-批准前只做契约/验收准备，不修改现有feature_list或生产profile。建议预算为两个实现packet：
-先无模型的lossless plan/引用反例，再既有journal/端口/接受接线和scripted joined证明。
-每包走TDD及独立审查；任一关键接口、配额或profile选择尚未批准时停在该边界，不扩大为AIB改造。
+实现前先冻结精确schema和九个可执行验收；原47项行为/selector保持原义，新增项明确单列。
+Owner选择覆盖两个实现packet：先无模型的lossless plan/引用反例，再既有journal/端口/接受接线
+和scripted joined证明。每包走TDD及独立审查；超出已选接口语义、配额或profile范围须重新批准，
+不扩大为AIB引擎改造，也不将契约批准当作任何验收PASS。
+
+### 实现前必须冻结的具体接线（同一已选范围）
+
+- 新模式使用显式`summary_fragments_v1`应用recipe；原single-task默认调用和@3/@4上限保持不变。
+  现有summary公共入口及trusted-local CLI负责选择recipe，不在一次已拒绝/未知的旧请求之后
+  悄然改用另一组profile。项目operation/recovery必须携带真实recipe binding，不能伪造parent profile。
+- 新parent-attempt是独立frozen/slotted DTO及显式journal schema分支，不伪造或置空旧
+  `AnalysisAttempt.request`。复用`analysis_attempts/<parent>/intent.json`、原lock、quota及append机制；
+  子运行使用`runs/<key>/request.json`等事件，不用会被旧pending扫描误认的嵌套`intent.json`。
+  预定merge key与随后冻结的实际merge request明确分开。
+- Plan冻结顺序records、原canonical字节hash、各段UTF-8区间/hash及实际TaskRequest输入hash。
+  framing policy先按原source/binding/profile/schema/操作/预算身份得到稳定标识，再确定分片；
+  完整plan digest不循环包含一个自身又带plan digest的request hash。读取必须重建实际request，
+  不能只信任可重算的自报hash或在重开时用新切片覆盖旧请求。
+- 新accepted DTO分别保存recipe/plan/logical-input身份、原子运行receipts、原merge result及projection
+  digest。`report_sources`不得把projection hash冒充原merge `output_sha256`；新增的显式report引用
+  variant分别携带二者。历史reader按旧schema原样验证；新recipe reader从授权原文、计划、子结果及
+  merge选择重建候选后，才产生统一的review/report展示材料。
+- 跨recipe不自动继承可信叙述：只有已human-adopted且精确recipe/profile-pair/projection-schema匹配的
+  记录可作该模式的narrative baseline。其他历史候选仍可按原合同读取，candidate CAS revision继续
+  覆盖完整历史；不把“不采用其叙述”为理由丢弃中间source版本或复位revision。
+- 默认共享预算是原绝对deadline、最多17个dispatch槽及已选字节/片数界限；每个原key的dispatch
+  intent只扣一次槽，不因丢响应退款。可选的更低operator token上限只按原运行审计的provider-reported
+  `total_tokens`维度做后续准入；该维度缺失或来源不可作该预算事实时暂停，不推导、估算或覆盖原usage。
+  没有token上限不代表金额资格；所有unknown usage仍原样展示，不声称存在新的货币费用账本。
+- Supplemental材料必须分别满足fragment和merge这两种真实profile/definition/model的现有owner授权，
+  包括merge再次接收派生claim的用途；不能继承仅授给summary@4的旧grant。保留原授权服务与撤权链，
+  新recipe的report-purpose guard依据真实use lineage，而非旧`profile.version == 4`判断，以免@1绕过G7。
+  主来源、双profile授权和CAS的反例均在新mode自己的测试中冻结，不改写已有INPUT-G断言。

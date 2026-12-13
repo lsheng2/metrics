@@ -4,12 +4,13 @@ This is the sole execution authority; historical checkboxes are not current task
 
 ## Now / Next / Blockers
 
-Now: APP05 selected-summary privacy proof PASS1/normal-empty30.81s on installed dev12,2784source/174runtime stable: actual user-message payload preserves13k/Unicode evidence and excludes three synthetic host/config canaries; original request value and cleanup checked. Fixture SecretStr and immutable-wire observer failures are preserved, not product defects. Receipt evidence/summary-input-privacy-2026-12-14.json. Prior68f017a/5326ac5/53d75b8 and frozen47/47 keep their scopes.
-Next: finish the bounded test/evidence review and publish the APP05 proof. Continue only independent ready checks; W5.INPUT section6 remains a proposed nine-example profile/schema/quota choice requiring owner selection and acceptance freeze, not permission for production changes. No inferred profile/Checkpoint approval or exhausted HSD scope expansion.
-Blockers: unapproved W5.INPUT candidate interface/profiles/quotas and acceptance freeze; HSD principal/query/per-part qualification; selected native/desktop deployment and actual old-state/data-remote decisions; Outlook/live and human Checkpoint2. Shell/legacy removal is distinct from prior archive custody. No unqualified code/runtime promotion, real-data operation, new HSD request, token operation or activation.
+Now: APP05 a3968f4 published/remote-verified after independent review1/1PASS,0findings; proof1PASS/normal-empty30.81s, prior failed fixtures preserved. Owner2026-12-14 explicitly chose bounded fragments from application-integration section6: two newprofiles,16fragment+1merge,1MiB raw cap, claim-ID-only merge and nine acceptance examples, then two local implementation packets. Not execution/Checkpoint2 acceptance.
+Next: W5.FRAG.PREP freeze exact interfaces/schemas and nine executable acceptance cases, preserving original47 feature behaviors/selectors. One product writer; independent architectural mapping/review as needed. Then lossless-plan/refusal packet followed by existing journal/TaskRunPort/acceptance/reader wiring; no SDK promotion, extra runtime engine or real provider/model use.
+Blockers: W5.FRAG executable acceptance/schema freeze before implementation; HSD principal/query/per-part qualification; selected deployment and old-state/data-remote decisions; Outlook/live and actual human Checkpoint2. Contract selection resolves the prior W5 approval blocker only; exhausted HSD scope, live operations, data migration/export and runtime activation are not renewed.
 Authority/assumptions: owner explicitly authorized current/future scoped commands, commits and code-origin pushes2026-12-13 without per-packet approval (early-stage, sole developer). Keep allowlists/gates/remote-SHA checks; main merge, real-data migration/export, live actions, activation and Checkpoint2/archive remain separate.
 
 ## Current Owner Decisions
+- Checkpoint 1: W5.FRAG scope approved2026-12-14 againsta3968f4 application-integration.md section6: owner selected bounded fragments, two newprofiles,16+1runs,1MiB raw limit, claim-ID-only merge and nine proposed examples; freeze executable acceptance before two implementation packets. Original47 unchanged in meaning; no realprovider/model, data migration/export, runtime activation or Checkpoint2.
 - Owner scope decision2026-12-12 (current user answer): original Dashboard+AIB delivery first; preserve SOC.EXECUTION.SOURCE as separate follow-up, not this delivery prerequisite. No frozen oracle/parent obligation removed, no source acceptance or archive.
 - New AppPackages remain distinct from legacy engines; prior dev2/dev13 and legacy repairs retain only their recorded evidence scope.
   Old M13 remains quarantined; independent replacement is admitted. No rollback or Dashboard dev12 promotion; later HTTP/artifact receipts own their separate claims.
@@ -986,6 +987,10 @@ Two exits prevent indefinite scope growth without inventing completion:
 | SoC extraction/full pipeline, optional Chat/scheduler | Extraction preserved separately by owner decision; optional features remain disabled | No strict644 batch, new SDK/App artifact or downstream domain implementation on this delivery path. Existing frozen obligations remain. |
 
 ### Bounded Execution Packets
+
+- [ ] W5.FRAG.PREP - Owner-selected2026-12-14 scope: freeze exact schemas/interfaces and nine executable scenarios from application-integration section6 / specs/summary-fragment-input. Preserve all47 existing behaviors/selectors; new acceptance entries stay explicitly separate. Verify strict OpenSpec, scoped hygiene, nonvacuous expected-failure collection, and original47 equality before product implementation.
+- [ ] W5.FRAG.I1 - First implementation packet: deterministic lossless plan/reconstruction, bounded admission and fragment-scoped claim/provenance checks. Reuse profile/data owners; no runtime/model calls in the planner. TDD, exact new scenario gates and independent changed-boundary review.
+- [ ] W5.FRAG.I2 - Second implementation packet: existing journal/TaskRunPort sequencing, original-key/cancel/budget recovery, versioned acceptance and production-reader reconstruction, explicit dual-profile supplemental authority and purpose guards. Qualify installed dev12 scripted joins and affected original consumers. No third implementation packet without re-plan; no real model/provider/state action implied.
 
 - [ ] FC4.1 - **Evidence difference, once.** Start from FC3 plus C/D/E/F/G/H/P and
   current AIB receipts, not a new architecture sweep. For each selected journey,
