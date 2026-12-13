@@ -1,0 +1,59 @@
+{
+  "kind": "bounded-object-read-quota-classification-repair",
+  "date": "2026-12-13",
+  "base": "18f909103f1ce90e976d29f314f567a8fecc2a36",
+  "cause": "The P pre-read guard combined malformed reference size and valid size above current max_bytes as integrity failure. Frozen H quota case exposed the changed error classification during partial finalization.",
+  "fix": "Malformed/non-int/negative sizes remain integrity failures; valid nonnegative size above current limit is quota before any payload IO. Expected-size, digest and shared read-port checks remain unchanged.",
+  "source": "project_management/storage/objects.py:ObjectStore.read",
+  "production_scope": "No cap increase, read bypass, budget refund, caller catch/relabel, new SDK seam or frozen-oracle modification.",
+  "red": {
+    "root": "D:\\AIGC\\reporting-convergence-20261212\\object-quota-red-01",
+    "result": "1FAIL/8PASS: valid retained20000-byte object under reader8192 limit incorrectly reported integrity",
+    "frozen_original": "D:\\AIGC\\reporting-convergence-20261212\\final-candidate-18f9091\\h04\\case-032",
+    "preserved": true
+  },
+  "green": [
+    {
+      "root": "D:\\AIGC\\reporting-convergence-20261212\\object-quota-green-01",
+      "passed": 9,
+      "normal": true,
+      "scope": "complete-empty",
+      "emergency_cleanup": null,
+      "junit_sha256": "74a03d648b3bbc49957dbf93eec1ec3d488eb0ee2b577bdaea3dec6bfe93bad0",
+      "job_sha256": "d9a2ee817f4266a7c47876f123d49e8f67304e98a43df10864fcc0d02a73b061"
+    },
+    {
+      "root": "D:\\AIGC\\reporting-convergence-20261212\\attachment-quota-green-01",
+      "passed": 1,
+      "normal": true,
+      "scope": "complete-empty",
+      "emergency_cleanup": null,
+      "junit_sha256": "ba9744d72305423d063111a004e166784d2f9b239530af2f995253191c0549a9",
+      "job_sha256": "f36ae57213abca7b4610206b914abc0a322c1a07be0076c0c11e1e47ce8c9025"
+    },
+    {
+      "root": "D:\\AIGC\\reporting-convergence-20261212\\object-quota-budget-01",
+      "passed": 4,
+      "normal": true,
+      "scope": "complete-empty",
+      "emergency_cleanup": null,
+      "junit_sha256": "f169a8ffb88dc9e9b74bed7fbdd228dbe05bb691213e9c0c4013818819bcd3f8",
+      "job_sha256": "bc0d81f46d036eb4b5441b4375ec33e86fe09ac2c472636343b09ba5c8902be9"
+    }
+  ],
+  "static_review": {
+    "path": "D:\\AIGC\\reporting-convergence-20261212\\object-quota-static-review-01.txt",
+    "sha256": "897506d6a86492c58dc9d93ac44f79ed1c78c93e1f458be42408d6e5ba7b12b9",
+    "result": "No findings; read-only fresh-context assessment, not exact-pass gate or independent execution"
+  },
+  "gate": {
+    "module_files": 1675,
+    "baseline_violations": 62,
+    "module_passed": true,
+    "size_checked": 3,
+    "whitespace": "PASS",
+    "openspec_strict": "valid"
+  },
+  "qualification_boundary": "Pre-repair qualification remains bound to18f9091; do not promote it to a whole repaired-candidate PASS. Remaining H/P and affected-consumer/final acceptance still need qualified binding.",
+  "publication": "Current user explicitly approved the four-path local checkpoint on2026-12-13 after these checks and static review. Actual commit identity belongs to Git; no push/main merge/real-data/model action/activation or human acceptance."
+}

@@ -4,10 +4,10 @@ This is the sole execution authority; historical checkboxes are not current task
 
 ## Now / Next / Blockers
 
-Now: two bounded test-fixture repairs locally verified:55 service/HTTP+1 native-purpose negative+4 mounted Save+RA68+readonly midnight,62 final cases/6normal-empty Jobs. SUMMARY21 retained; manifest computation with its JUnits and G7 is8/47, not closure.
-Next: remaining39-feature/applicability qualification after this bounded packet satisfies native static review and the authorized local commit. Review evidence is D:/AIGC/reporting-convergence-20261212/native-review-01/state.json; inspect that gate before proceeding, no repeated old Next or SoC restart.
-Blockers: final acceptance and external/human gates remain; the packet's review condition is decided by its recorded gate, not this prose. Read-only reviewer cannot independently rerun tests; no cross-vendor or final R2 acceptance claim. All4 original failed packets retained.
-Authority/assumptions: user chose native GPT-6-astra review and permits the scoped local commit after review/verification, not push/main merge/real activation. Fixed-registry host uses fresh general-purpose with explicit read-only scope; custom model:inherit profile retained, no Shell permission added.
+Now: checkpoint18f9091 retained; qualification reached34/47 before frozenH32 found a quota/error regression. Narrow ObjectStore repair is locally green:direct9+unchangedH32+protected-budget4; independent static assessment found no issues, not an exact-pass/final acceptance gate.
+Next: bind and finish repaired-candidate H/P and affected/final acceptance after the authorized four-path local checkpoint. Evidence: evidence/object-read-quota-repair-2026-12-13.json. Do not resume the old18f9091 input inventory against modified bytes.
+Blockers: remaining acceptance and external/human gates; original H32 failure is retained. Before repair H31passed/H32failed/9unrun andP22unrun. Prior candidate proofs retain their source identity; no whole repaired-candidate PASS is inferred.
+Authority/assumptions: owner explicitly approved the four-path local production-repair commit2026-12-13 after scoped checks/review. No quota increase, IO bypass, budget refund, frozen-oracle edit or new platform; no push/main merge/activation or human acceptance.
 
 ## Current Owner Decisions
 - Owner scope decision2026-12-12 (current user answer): original Dashboard+AIB delivery first; preserve SOC.EXECUTION.SOURCE as separate follow-up, not this delivery prerequisite. No frozen oracle/parent obligation removed, no source acceptance or archive.
