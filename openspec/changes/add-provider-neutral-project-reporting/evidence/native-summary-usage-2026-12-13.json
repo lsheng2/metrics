@@ -1,0 +1,34 @@
+{
+  "kind": "W5-native-summary-usage-scoped-proof",
+  "date": "2026-12-13",
+  "base_head": "2b1e8d0bf2c7fc7b6b88da47d778d23300653047",
+  "test": "ai_host/tests/test_summary_usage_join.py::TestSummaryUsageJoin::test_provider_reported_usage_survives_acceptance_and_original_attempt_reopen",
+  "production_changed": false,
+  "frozen_assertions_changed": false,
+  "observed": {
+    "input_tokens": 101,
+    "output_tokens": 37,
+    "total_tokens": 138,
+    "source": "provider_reported",
+    "model_requests": 1,
+    "behavior": "A loopback scripted response passes through installed dev12, RuntimeTaskRunPort and native archive acceptance. Reopened service observes the original attempt and returns the same accepted summary and usage, with the original request preserved."
+  },
+  "results": {
+    "passed": 1,
+    "normal_empty_jobs": 1,
+    "job_seconds": 36.69671769998968,
+    "junit_sha256": "d2b12816580ca832e00643c1db0726b385ca6fc5ab2e45d9c9a9dedf9dc44c69",
+    "job_sha256": "327fb7980a574d42f93b1dde637fff24138b47ba60958271808c13b1b333d01b",
+    "inputs_sha256": "1f7d7096d26c778d0f6834acd32b5f7bdc06dee1e81418f235c5ed5789e9fa5f"
+  },
+  "evidence_root": "D:/AIGC/reporting-convergence-20261212/w5-native-usage-01",
+  "input_snapshot": "D:/AIGC/reporting-convergence-20261212/w5-usage-inputs-01.json",
+  "verification": "D:/AIGC/reporting-convergence-20261212/w5-native-usage-verification-01.json",
+  "persisted_read_boundary": "SummaryJournal.accept_analysis compares the original persisted run_result with the newly observed result on replay, then returns verified retained material. The reopened service still uses the active runtime observation port.",
+  "limits": [
+    "Not offline access after runtime loss, OS/process restart or arbitrary usage schemas",
+    "Not real provider/model billing or factual verification; scripted usage is reported input, not independently measured tokens",
+    "Not a production change, new SDK qualification, full W5 or parent acceptance",
+    "No independent review or execution claimed by this receipt"
+  ]
+}
