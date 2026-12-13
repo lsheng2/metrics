@@ -1,0 +1,46 @@
+{
+  "kind": "installed-summary-input-privacy-proof",
+  "date": "2026-12-14",
+  "base_head": "68f017a608bb32d97a5a664efdd7044eea6e9b92",
+  "selector": "ai_host/tests/test_summary_input_privacy_join.py::TestSummaryInputPrivacyJoin::test_model_input_preserves_long_evidence_without_host_secrets_or_private_paths",
+  "scope": "New proof of existing strict-summary behavior; no production/profile/runtime change or manufactured product RED.",
+  "evidence_root": "D:/AIGC/reporting-convergence-20261212/summary-input-privacy-03",
+  "inputs": {
+    "path": "D:/AIGC/reporting-convergence-20261212/summary-input-privacy-inputs-03.json",
+    "sha256": "0e3f81399f4abde0a119d66f6a6186701b2bedef8dad101ceff10b213c949d42",
+    "source_files": 2784,
+    "explicit_untracked_test_included": true,
+    "runtime_files": 174,
+    "runtime": "admitted installed dev12/de8c007",
+    "stable_during_execution": true
+  },
+  "result": {
+    "passed": 1,
+    "skipped": 0,
+    "job_seconds": 30.80888990004314,
+    "normal_empty": true,
+    "emergency_cleanup": false,
+    "operation_seconds": 300,
+    "cleanup_seconds": 5,
+    "junit_sha256": "88d01d60d0a4e595aa2466099dd6a3d91a29724a4bcfcb406db8fa42c8aa1987",
+    "job_sha256": "025288f10b24c38610a2de5df9903a8685b5fcedacbe2d79e4cf37d76690159b",
+    "test_sha256": "28906eaa2bfa78fc2f7b20f0c317708a54223886985ee67b5f53e4da0399a0d2"
+  },
+  "observed": [
+    "Real local archive and installed runtime accept exactly one scripted summary request.",
+    "Independently specified13000-character evidence plus sentinels/Unicode and the explicit owner-request text remain complete in prepared input; the exact decoded prepared payload reaches a user-role model message.",
+    "Synthetic tracker credential exists in environment and Django settings; synthetic model credential uses the existing SecretStr contract; a unique private runtime-state path marker is configured.",
+    "All three literal canaries are absent from prepared input and every captured model-request string key/value, traversing immutable Mapping/tuple containers without mutation.",
+    "Declared output schema reaches trusted model instructions; the persisted request value and its input string remain equal to the original; runtime stop completes and flushes, with no unclosed resources or surviving new threads."
+  ],
+  "preserved_failures": [
+    "Packet01 failed before runtime start because the new fixture supplied plain str instead of the production API's SecretStr. Original test bytes and failed Job/JUnit remain; this was not a product privacy leak or successful privacy observation.",
+    "Packet02 reached accepted and one captured request, then its observer failed serializing mappingproxy. Original snapshot/receipts remain. Packet03 inspects immutable containers and exact decoded JSON without changing runtime/testkit or privacy requirements. Independent read-only diagnosis distinguished both failures."
+  ],
+  "limits": [
+    "Request-body and prepared-input proof for these synthetic host/configuration canaries, not every profile, encoding, secret source, or arbitrary business-text redaction.",
+    "The model transport is configured with a synthetic credential; header contents were not inspected. This proof concerns model input, not credential-free authentication headers.",
+    "No real credential/provider/model access, new profile, fragment implementation, global settings change, frozen-oracle edit, full-suite rerun or human acceptance."
+  ],
+  "topic_closed": false
+}
