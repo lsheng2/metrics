@@ -66,7 +66,7 @@ Dashboard候选`4376a3f`维持dev12/de8c007。在同一冻结输入上实际运�
 
 | 条款／消费者 | 当前证据与剩余边界 |
 | --- | --- |
-| W4.INDEX/DELTA/R | 当前`ArchiveReads`从固定Git head的manifest重建来源链并核验连续性，而不是计划早期的三个storage/index文件。新增执行五个既有检查，真实Git原字节、A/B/C分页、accepted累计delta、断链/不完整/超限及unchanged判断均通过；未新增“索引丢失后恢复且Git不变”的断言，不把这些检查计作完整W4。 |
+| W4.INDEX/DELTA/R | 当前`ArchiveReads`从固定Git head的manifest重建来源链并核验连续性，而不是计划早期的三个storage/index文件。五个既有控制覆盖原字节、A/B/C分页、accepted累计delta及断链/不完整/超限。随后新增[服务重开证明](evidence/w4-source-chain-reopen-2026-12-13.json)：新服务/仓库实例重建三代来源链与catalog，HEAD/可达历史/tree/manifest字节不变；新旧两个检查通过。不是进程重启、删除Git/原始对象后的恢复或完整W4验收。 |
 | W3.REPLAN/W4.IMPORT | F33已在最终候选通过，覆盖其支持格式、来源关闭与historical-only合同；不等于真实donor迁移、principal映射或adoption授权。 |
 | Sample/RCA新App及legacy安全 | 原不可变SDKdev14/Appdev3和legacy证据保留限定资格；正常旅程复用解释与历史digest链限制须随发布说明，不升级到当前AIB HEAD。 |
 | Query/W5.MIGRATE、M13/EXP-30–31 | Query现有legacy入口与Metrics-owned迁移目标须明确选择；M13须选择实际需要它的消费者和不可变候选。均无自动推广或真实state迁移授权。 |
