@@ -85,3 +85,66 @@ APP-01至05属于权威摘要首批必需；可选助手的APP-06至08在启用�
 上线顺序：profile与`check_app_package` -> testkit脚本化模型 -> 已准入运行时版本且无真实模型 ->
 获准的真实模型资格 -> 单项目手动闭环。项目UI/语言选择或助手成功均不能跳过最后的接受/发布验收；
 没有消费者回执不称已接入。
+
+## 6. W5.INPUT 大输入：待批准的有界契约准备（2026-12-14）
+
+这是原要求的候选细化，不是已批准接口、已冻结新oracle或实施授权；状态只在tasks.md。
+现有summary_input/summary_delta将完整输入限制为64条evidence和65,536字节，超限明确拒绝；
+13,000字符保留证明不等于分片能力。delivery-sequence第5节保留了更大输入的完整W5义务。
+报告编辑器的rich-text fragment不是摘要证据分片，不作为本节实现或验收。
+
+建议选择应用侧确定性分片＋一次最终合并，复用SummaryJournal、当前授权验证、accepted CAS和
+RuntimeTaskRunPort；不另建运行引擎、费用真相或存储根，不要求升级已准入的dev12。
+候选新增无tool的`metrics.project_summary_fragment@1`和`metrics.project_summary_merge@1`；
+这些名字只作提案，尚未注册。原summary@3/@4、历史请求及回执字节保持不变。
+
+### 候选输入／执行边界
+
+- 在首次dispatch前冻结一个应用owned plan：原project/stage/source/principal/rule、baseline/target、
+  完整输入hash、顺序片段成员及hash、精确profile版本、原deadline和每次运行的固定key。
+  单记录超长也须按可验证UTF-8边界分片；记录ID、JSON pointer、原文区间和原对象hash均保留，
+  拼接须逐字节恢复原canonical输入，不能把截断或片段摘要当原文。
+- 候选配额为原始canonical输入最多1,048,576字节、最多16个fragment task及1个merge task；
+  单task仍不超过65,536输入字节，单片至多64个证据成员。封装开销也占单task配额；无法满足
+  所有边界时在dispatch前拒绝，不承诺每个1MiB输入都能装入16片，不放宽现有单次输入规则。
+  合并输入也受同一单task上限；超限保留结果并拒绝合并，不隐式丢弃内容或递归追加任务。
+- fragment结果不是accepted summary或human adoption。merge仅接收同一plan的完整、通过结构与引用
+  校验的候选claim集合；候选merge schema只允许选择/排序/去重已提供claim ID，不生成新自由文本。
+  应用按这些ID确定性组装最终候选，保留fragment运行→实际提供的原文区间→原对象的引用链。
+  这是可验证的继承引用，不宣称merge模型直接观察了原文；未知claim、跨plan、改hash或越界引用
+  均拒绝。结构与引用校验仍不证明自然语言事实正确；人工adoption不省略。
+  工单状态仍来自provider capture，不由fragment或merge模型改写。
+- 每个子运行沿现有端口持久保存精确request/key/profile/deadline；UNKNOWN只观察原key，
+  不重提、不换key、不刷新deadline。所有子运行和merge共享原业务操作的剩余预算；
+  usage逐运行保留实际来源，未知不当0，不以聚合值覆盖原运行审计。候选保守策略为顺序执行；
+  前序运行未决或其准入所需预算事实仍未知时暂停下一次dispatch。取消、原deadline/预算耗尽均
+  阻止新fragment/merge调用；原key结果观测继续遵守既有恢复语义，不冒充新执行额度。
+- 在分片派发、合并及最终接受处重验现有source/补充资料授权与accepted revision。
+  必需source coverage/结果集合不完整、失权或未决均不能推进accepted/editorial水位；
+  单个fragment有意只携带整体证据的一个子集，不被误当作上述不完整错误。
+  失败重开保留原计划与结果。只有一次最终语义/evidence/CAS接受，Save、Finalize和adoption不变。
+- 新接受记录在现有journal下采用显式新schema：绑定完整logical input hash、plan digest、
+  精确fragment/merge profile definition及output-schema digest、所有子运行receipt和原merge运行结果。
+  最终文本是应用的可重建组装投影，不伪装成merge模型原始输出；不覆盖原run_result/usage。
+  summary_material、补充资料验证及生产report reader必须从这些绑定重建并验证同一结果。
+  旧schema和@3/@4历史按原合同读取，不回写升级、不从无法验证的旧记录生成新模式的接受证明。
+- 不把环境凭据、私有路径或Chat历史纳入模型输入；仅用合成secret canary验证。
+  真实provider/model、旧state迁移、运行时激活和Checkpoint2仍需各自权限。
+
+### 待冻结的验收例（不是PASS或已存在测试）
+
+| 候选ID | Given / When / Then |
+| --- | --- |
+| W5.FRAG-01 | 单记录超长且含多字节Unicode／确定性规划和重组／完整原字节、顺序、范围与hash一致；无运行时调用。 |
+| W5.FRAG-02 | 相同source/plan及边界以内外样本／重开或规划／同plan/key不变；超总量、片数或单task大小在dispatch前明确拒绝。 |
+| W5.FRAG-03 | 某片dispatch响应丢失／重开推进／原key lookup、原deadline和usage不重置；未决片阻止merge。 |
+| W5.FRAG-04 | 合法继承claim及未知claim/区间、foreign plan、改hash／验证fragment或merge选择／合法继承保留原链且不冒充直接观察，其余拒绝，原accepted/editorial不变。 |
+| W5.FRAG-05 | 来源/补充资料撤权或CAS变化／后续dispatch、merge或接受／沿现有权限边界拒绝，不宣称撤回已发生模型观察。 |
+| W5.FRAG-06 | 全部片段及一次merge成功／真实journal＋installed dev12 scripted端口及重开后的生产report reader／一次最终接受和精确重建，原merge输出与逐运行usage可追溯，未知不当0。 |
+| W5.FRAG-07 | 旧profile请求/历史结果与合成secret canary／旧记录读取、原key恢复和新输入捕获／旧字节不改，凭据/私有路径不进入任务输入。 |
+| W5.FRAG-08 | fragment已消耗预算并完成，但完整merge输入超限／准备merge／保留所有结果和usage，零merge调用、零accepted推进，不丢内容或自动重新分片。 |
+| W5.FRAG-09 | 子调用之间发生取消、原deadline/预算耗尽或准入所需usage未知／继续推进／零新增fragment/merge调用，不续期、不把未知当0、不抹去已发生usage。 |
+
+批准前只做契约/验收准备，不修改现有feature_list或生产profile。建议预算为两个实现packet：
+先无模型的lossless plan/引用反例，再既有journal/端口/接受接线和scripted joined证明。
+每包走TDD及独立审查；任一关键接口、配额或profile选择尚未批准时停在该边界，不扩大为AIB改造。
