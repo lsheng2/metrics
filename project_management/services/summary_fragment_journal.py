@@ -12,6 +12,7 @@ from project_management.app.domain.summary_fragment_contracts import (
 )
 from project_management.app.domain.summary_fragment_plan import build_fragment_plan
 from project_management.app.domain.summary_fragment_claims import assemble_summary_projection, validate_fragment_claims
+from project_management.services.summary_dependencies import require_fragment_execution_identity
 from project_management.services.summary_fragment_records import (
     attempt_payload, child_request, contract_for_request, observed_fact, read_runs, run_prefix,
 )
@@ -19,7 +20,8 @@ from project_management.services.summary_fragment_records import (
 
 class FragmentJournal:
     def prepare_fragment_analysis(self, actor, project_id, stage_id, source_key, principal, deadline_at,
-                                  recipe, budget, *, cancel_requested=None, expected_capture_id=None):
+                                  recipe, budget, *, cancel_requested=None, expected_capture_id=None,
+                                  supplemental_uses=(), merge_supplemental_uses=(), model_identity=None):
         from project_management.services.summary_material import verified_accepted_material
         if recipe != load_fragment_recipe() or not isinstance(budget, FragmentBudget):
             raise AnalysisError('ANALYSIS_CONTRACT_INVALID')
@@ -29,9 +31,17 @@ class FragmentJournal:
                 raise AnalysisError('ANALYSIS_SOURCE_CHANGED')
             material = verified_accepted_material(self, repository, source_key, None, chain, snapshots)
             revision = material[-1].summary.revision if material else 0
-            baseline = self._trusted_analysis_baseline(repository, source_key, material, recipe=recipe)
+            baseline = self._trusted_analysis_baseline(repository, source_key, material, recipe=recipe,
+                                                       model_identity=model_identity)
             prepared = build_analysis_input(project_id, repository.stage, source_key, chain, snapshots,
                                             RECIPE, baseline, expected_revision=revision)
+            from project_management.services.summary_supplemental import append_fragment_supplemental
+
+            prepared = append_fragment_supplemental(
+                getattr(self, '_summary_authority', None), actor, project_id, stage_id, prepared,
+                supplemental_uses, merge_supplemental_uses, recipe=recipe, model_identity=model_identity,
+            )
+            self._require_fragment_current_use(repository, prepared, model_identity)
             attempt_id = str(uuid.uuid5(uuid.UUID(stage_id), prepared.input_hash))
             path = f'analysis_attempts/{attempt_id}/intent.json'
             if path in repository.list_files(f'analysis_attempts/{attempt_id}'):
@@ -59,8 +69,18 @@ class FragmentJournal:
         record_id = str(uuid.uuid5(uuid.UUID(attempt_id), path))
         self._commit_analysis_event(repository, record_id, 'analysis_attempts', path, envelope)
 
-    def _fragment_current(self, repository, attempt):
+    def _require_fragment_current_use(self, repository, prepared, model_identity):
+        from project_management.app.domain.summary_use import SummaryUseError
+
+        dependencies = self._summary_dependencies(repository, prepared)
+        if dependencies and model_identity is None:
+            raise SummaryUseError('INPUT_MODEL_USE_SCOPE_MISMATCH')
+        self._require_summary_current(repository, dependencies, model_identity=model_identity)
+        return dependencies
+
+    def _fragment_current(self, repository, attempt, *, model_identity=None):
         from project_management.services.summary_material import verified_accepted_material
+        from project_management.services.summary_dependencies import historical_supplemental
         chain, snapshots = self._analysis_source(repository, attempt.source_key)
         if (chain[-1].capture_id != attempt.prepared.target_capture_id
                 or chain[-1].source_hash != attempt.prepared.source_hash):
@@ -69,13 +89,15 @@ class FragmentJournal:
         revision = material[-1].summary.revision if material else 0
         if revision != attempt.prepared.expected_revision:
             raise AnalysisError('ANALYSIS_ACCEPTANCE_CONFLICT')
-        baseline = self._trusted_analysis_baseline(repository, attempt.source_key, material, recipe=load_fragment_recipe())
+        dependencies = self._require_fragment_current_use(repository, attempt.prepared, model_identity)
+        baseline = self._trusted_analysis_baseline(repository, attempt.source_key, material, recipe=load_fragment_recipe(),
+                                                   model_identity=model_identity)
         rebuilt = build_analysis_input(repository.project.id, repository.stage, attempt.source_key, chain, snapshots,
                                        RECIPE, baseline, expected_revision=revision)
+        rebuilt = historical_supplemental(self, repository, rebuilt, attempt.prepared)
         if rebuilt != attempt.prepared:
             raise AnalysisError('ANALYSIS_ACCEPTANCE_CONFLICT')
-        self._require_summary_current(repository, self._summary_dependencies(repository, rebuilt))
-        return material
+        return dependencies
 
     def read_analysis_receipts(self, actor, project_id, stage_id, attempt_id):
         with self._summary_boundary(actor, project_id):
@@ -83,8 +105,11 @@ class FragmentJournal:
             attempt = self._analysis_attempt(repository, attempt_id)
             if not isinstance(attempt, FragmentAnalysisAttempt):
                 raise AnalysisError('ANALYSIS_INVALID')
-            self._require_summary_current(repository, self._summary_dependencies(repository, attempt.prepared))
-            return read_runs(self, repository, attempt)[0]
+            dependencies = self._summary_dependencies(repository, attempt.prepared)
+            self._require_summary_current(repository, dependencies)
+            receipts = read_runs(self, repository, attempt)[0]
+            require_fragment_execution_identity(dependencies, receipts)
+            return receipts
 
     def _fragment_progress(self, actor, project_id, stage_id, attempt_id, principal):
         repository = self._read_repository(actor, project_id, stage_id)
@@ -99,7 +124,8 @@ class FragmentJournal:
         receipts, active = read_runs(self, repository, attempt)
         return attempt, receipts, active, None
 
-    def claim_fragment_dispatch(self, actor, project_id, stage_id, attempt_id, principal, *, cancel_requested=None):
+    def claim_fragment_dispatch(self, actor, project_id, stage_id, attempt_id, principal, *, cancel_requested=None,
+                                model_identity=None):
         with self._analysis_repository(actor, project_id, stage_id) as repository:
             attempt = self._analysis_attempt(repository, attempt_id)
             if attempt.principal != principal:
@@ -111,7 +137,8 @@ class FragmentJournal:
                 raise AnalysisError('ANALYSIS_CANCELED')
             self._cancel_if_requested(cancel_requested)
             self._analysis_deadline(attempt.deadline_at)
-            self._fragment_current(repository, attempt)
+            dependencies = self._fragment_current(repository, attempt, model_identity=model_identity)
+            require_fragment_execution_identity(dependencies, receipts)
             if len(receipts) >= attempt.budget.max_starts:
                 raise AnalysisError('ANALYSIS_INPUT_LIMIT')
             ceiling = attempt.budget.max_total_tokens
@@ -175,22 +202,26 @@ class FragmentJournal:
             self._append_fragment(repository, attempt_id, 'fragment_receipt', receipt,
                                   run_prefix(attempt, request.client_run_key) + '/receipt.json')
 
-    def accept_fragment_analysis(self, actor, project_id, stage_id, attempt_id, principal, *, cancel_requested=None):
+    def accept_fragment_analysis(self, actor, project_id, stage_id, attempt_id, principal, *, cancel_requested=None,
+                                 model_identity=None):
         with self._analysis_repository(actor, project_id, stage_id) as repository:
             attempt = self._analysis_attempt(repository, attempt_id)
             if attempt.principal != principal:
                 raise AnalysisError('ANALYSIS_PRINCIPAL_MISMATCH')
             for accepted, record in self._analysis_accepted_history(repository, attempt.source_key):
                 if record['attempt_id'] == attempt_id:
-                    return self._verified_summary_by_id(repository, accepted.summary_id)[0].summary
+                    item, _ = self._verified_summary_by_id(repository, accepted.summary_id)
+                    self._require_summary_current(repository, item.dependencies, model_identity=model_identity)
+                    return item.summary
             if attempt.cancel_requested:
                 raise AnalysisError('ANALYSIS_CANCELED')
             self._cancel_if_requested(cancel_requested)
             self._analysis_deadline(attempt.deadline_at)
-            self._fragment_current(repository, attempt)
+            dependencies = self._fragment_current(repository, attempt, model_identity=model_identity)
             receipts, active = read_runs(self, repository, attempt)
             if active is not None or len(receipts) != len(attempt.plan.fragments) + 1:
                 raise AnalysisError('ANALYSIS_RESULT_INVALID')
+            require_fragment_execution_identity(dependencies, receipts)
             claims = tuple(claim for row in receipts[:-1] for claim in validate_fragment_claims(
                 attempt.plan, row.request.client_run_key, decode_json(row.result.content_json.encode()),
             ))

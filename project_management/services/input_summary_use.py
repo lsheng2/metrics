@@ -45,7 +45,12 @@ def grant_summary_use(service, actor, project_id, stage_id, request, *, expected
         replay = repository.replay(actor, project_id, request.request_id, digest)
         if replay is not None:
             return replay
-        if (request.profile_revision != PROFILE or request.profile_definition_sha256 != DIGEST):
+        allowed = {
+            (PROFILE, DIGEST),
+            ('metrics.project_summary_fragment@1', 'b9f54e7c1212473159b9f9d8e70da474ad6a339e1f95338d4770bba44feb0c7e'),
+            ('metrics.project_summary_merge@1', '2777544431deb485e72fd795f2d07b1b1b3b7f9af7ef358d8d811cb1edb659d2'),
+        }
+        if (request.profile_revision, request.profile_definition_sha256) not in allowed:
             raise AnalysisError('ANALYSIS_CONTRACT_INVALID')
         for label in (request.model_provider, request.model_name):
             if (type(label) is not str or not label.strip() or len(label) > 160

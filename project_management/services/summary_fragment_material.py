@@ -28,11 +28,19 @@ def verify_fragment_material(archive, repository, source_key, attempt, accepted,
             raise AnalysisError('ANALYSIS_RESULT_INVALID')
     rebuilt = build_analysis_input(repository.project.id, repository.stage, source_key, chain, sources,
                                    RECIPE, baseline.summary if baseline else None, expected_revision=revision)
+    from project_management.services.summary_dependencies import (
+        historical_supplemental, merge_dependencies, require_fragment_execution_identity,
+    )
+
+    rebuilt = historical_supplemental(archive, repository, rebuilt, attempt.prepared)
     if rebuilt != attempt.prepared:
         raise AnalysisError('ANALYSIS_RESULT_INVALID')
+    dependencies = merge_dependencies(decode_json(rebuilt.input_content.encode()),
+                                      baseline.dependencies if baseline else ())
     receipts, active = read_runs(archive, repository, attempt)
     if active is not None or len(receipts) != len(attempt.plan.fragments) + 1:
         raise AnalysisError('ANALYSIS_RESULT_INVALID')
+    require_fragment_execution_identity(dependencies, receipts)
     claims = tuple(claim for row in receipts[:-1] for claim in validate_fragment_claims(
         attempt.plan, row.request.client_run_key, decode_json(row.result.content_json.encode()),
     ))
@@ -43,4 +51,5 @@ def verify_fragment_material(archive, repository, source_key, attempt, accepted,
             or accepted.projection_schema_sha256 != projection.projection_schema_sha256
             or canonical_bytes(accepted.inherited_lineage) != canonical_bytes(projection.inherited_lineage)):
         raise AnalysisError('ANALYSIS_RESULT_INVALID')
-    return VerifiedSummaryMaterial(accepted, attempt, decode_json(canonical_bytes(receipts[-1].snapshot)), rebuilt, ())
+    return VerifiedSummaryMaterial(accepted, attempt, decode_json(canonical_bytes(receipts[-1].snapshot)),
+                                   rebuilt, dependencies)

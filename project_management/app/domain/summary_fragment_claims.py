@@ -36,11 +36,13 @@ def validate_fragment_claims(plan, fragment_key, output):
         pieces = decode_json(fragment.input_json.encode())['records']
         source, records = logical_records(_source(plan))
         evidence = {f'/evidence/{index}': row for index, row in enumerate(source['evidence'])}
-        if source['supplemental'] or any(row['ref_id'].startswith('supplemental:') for row in evidence.values()):
-            raise AnalysisError('ANALYSIS_EVIDENCE_INVALID')
+        # The journal reconstructs and authorizes the retained manifests; here each
+        # claim still has to cite an evidence row actually delivered in this fragment.
+        supplemental = tuple(f"supplemental:{row['grant_id']}:{row['capture_id']}:"
+                             for row in source['supplemental'])
         for row in evidence.values():
             if (row['source_hash'] != content_hash(row['value'])
-                    or not _valid_evidence_identity(row, source['target_capture_id'])):
+                    or not _valid_evidence_identity(row, source['target_capture_id'], supplemental)):
                 raise ValueError
         if len({row['ref_id'] for row in evidence.values()}) != len(evidence):
             raise ValueError

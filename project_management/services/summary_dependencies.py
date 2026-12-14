@@ -19,40 +19,78 @@ def merge_dependencies(value, inherited=()):
 def historical_supplemental(archive, repository, primary, original):
     from project_management.services.summary_supplemental import project_supplemental
 
-    rows = decode_json(original.input_content.encode()).get('supplemental', ())
+    from project_management.app.api.ai_profiles import load_fragment_recipe
+    from project_management.app.domain.summary_fragment_contracts import RECIPE
+    from project_management.services.summary_supplemental import validate_fragment_pair
+
+    value = decode_json(original.input_content.encode())
+    rows = value.get('supplemental', ())
+    fragmented = value.get('recipe') == RECIPE
+    if fragmented:
+        validate_fragment_pair(rows, load_fragment_recipe())
     if not rows:
         return primary
     actor = ProjectActor(repository.owner_subject)
-    manifests, evidence = [], []
+    manifests, evidence, retained = [], [], {}
     for row in rows:
         capture_id = row['capture_id']
         if capture_id != primary.target_capture_id:
             raise AnalysisError('ANALYSIS_SOURCE_CHANGED')
-        manifest = archive._read_manifest(repository, capture_id)
-        index = decode_json(repository.read_file(f'captures/{capture_id}/supplemental.json'))
-        grants = archive._validate_dependency_index(manifest.intent, index)
-        grant = next((g for g in grants if g.grant_id == row['grant_id']), None)
-        if grant is None:
-            raise AnalysisError('ANALYSIS_EVIDENCE_INVALID')
+        material_key = (capture_id, row['grant_id'])
+        if material_key not in retained:
+            manifest = archive._read_manifest(repository, capture_id)
+            index = decode_json(repository.read_file(f'captures/{capture_id}/supplemental.json'))
+            grants = archive._validate_dependency_index(manifest.intent, index)
+            grant = next((g for g in grants if g.grant_id == row['grant_id']), None)
+            if grant is None:
+                raise AnalysisError('ANALYSIS_EVIDENCE_INVALID')
+            snapshot = archive.read_dependency_snapshot(
+                actor, repository.project.id, repository.stage.id, capture_id, grant,
+            )
+            retained[material_key] = grant, snapshot
+        grant, snapshot = retained[material_key]
         use = OrmSummaryUseRepository().historical(
             actor, repository.project.id, row['use_id'], row['use_revision'],
         )
         if (use.state != 'active' or use.grant_id != grant.grant_id or use.grant_revision != grant.revision
-                or use.stage_id != repository.stage.id
-                or (use.profile_revision, use.profile_definition_sha256) != (PROFILE, DIGEST)):
+                or use.stage_id != repository.stage.id or use.owner_subject != repository.owner_subject
+                or (use.profile_revision, use.profile_definition_sha256) != (
+                    (row['profile_revision'], row['profile_definition_sha256']) if fragmented else (PROFILE, DIGEST))):
             raise AnalysisError('ANALYSIS_EVIDENCE_INVALID')
-        snapshot = archive.read_dependency_snapshot(
-            actor, repository.project.id, repository.stage.id, capture_id, grant,
-        )
         key = SourceChainKey(grant.provider_id, grant.endpoint_id, grant.target_stable_id,
                              grant.principal_id, grant.stage_definition_hash)
         projected, items = project_supplemental(grant, use, capture_id, key, snapshot)
+        if fragmented:
+            parent = SourceChainKey(grant.provider_id, grant.endpoint_id, grant.parent_stable_id,
+                                    grant.principal_id, grant.stage_definition_hash)
+            if parent != primary.source_key:
+                raise AnalysisError('ANALYSIS_EVIDENCE_INVALID')
+            projected.update(profile_revision=use.profile_revision,
+                             profile_definition_sha256=use.profile_definition_sha256)
         if canonical_bytes(projected) != canonical_bytes(row):
             raise AnalysisError('ANALYSIS_EVIDENCE_INVALID')
         manifests.append(projected)
-        evidence.extend(items)
+        if not fragmented or not evidence:
+            evidence.extend(items)
     from project_management.services.summary_supplemental import extend_input
     return extend_input(primary, manifests, evidence)
+
+
+def require_fragment_execution_identity(dependencies, receipts):
+    """Historical identity proof, not permission to use the material currently."""
+    if not dependencies:
+        return
+    for receipt in receipts:
+        request = receipt.request
+        selected = [row for row in dependencies if (
+            row.get('profile_revision'), row.get('profile_definition_sha256')) == (
+                f'{request.profile_id}@{request.profile_version}', request.profile_definition_sha256)]
+        if not selected:
+            raise SummaryUseError('INPUT_MODEL_USE_SCOPE_MISMATCH')
+        for dispatch in (receipt.snapshot.dispatch, receipt.result.dispatch):
+            if any((dispatch.provider, dispatch.model) != (row['model_provider'], row['model_name'])
+                   for row in selected):
+                raise SummaryUseError('INPUT_MODEL_USE_SCOPE_MISMATCH')
 
 
 def require_current_dependencies(archive, actor, project_id, stage_id, dependencies, *, model_identity=None):
@@ -61,13 +99,21 @@ def require_current_dependencies(archive, actor, project_id, stage_id, dependenc
     authority = getattr(archive, '_summary_authority', None)
     if authority is None:
         raise SummaryUseError('INPUT_MODEL_USE_REQUIRED')
+    from project_management.app.api.ai_profiles import load_fragment_recipe
+
+    recipe = load_fragment_recipe()
+    allowed = {(PROFILE, DIGEST), *((f'{profile.id}@{profile.version}', profile.definition_sha256)
+                                   for profile in (recipe.fragment, recipe.merge))}
     for row in dependencies:
+        profile = (row.get('profile_revision', PROFILE), row.get('profile_definition_sha256', DIGEST))
+        if profile not in allowed:
+            raise SummaryUseError('INPUT_MODEL_USE_SCOPE_MISMATCH')
         model = {'provider': row['model_provider'], 'model': row['model_name']}
         if model_identity is not None and model != dict(model_identity):
             raise SummaryUseError('INPUT_MODEL_USE_SCOPE_MISMATCH')
         use = authority.require_current_summary_use(
             actor, project_id, stage_id, row['use_id'], expected_revision=row['use_revision'],
-            profile_revision=PROFILE, profile_definition_sha256=DIGEST,
+            profile_revision=profile[0], profile_definition_sha256=profile[1],
             model_provider=model['provider'], model_name=model['model'],
         )
         grant = authority.repository.current(actor, project_id, use.grant_id)

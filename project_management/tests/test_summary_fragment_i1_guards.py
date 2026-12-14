@@ -15,7 +15,7 @@ from project_management.tests.supplemental_input_proposal_support import source 
 
 
 @pytest.mark.parametrize('selection', ['supplemental_uses', 'merge_supplemental_uses'])
-def test_i1_supplemental_selection_is_refused_before_any_journal_or_runtime_start(selection):
+def test_malformed_fragment_selection_is_refused_before_any_journal_or_runtime_start(selection):
     case = scenario()
     with case.archive_service() as (root, archive):
         key = capture_large(case, archive)
@@ -23,11 +23,13 @@ def test_i1_supplemental_selection_is_refused_before_any_journal_or_runtime_star
         service = SummaryAnalysisService(archive, case.contract, port)
         repository = archive._read_repository(*arguments(case))
         before = repository.head()
-        with pytest.raises(AnalysisError) as denied:
+        from project_management.app.domain.summary_use import SummaryUseError
+
+        with pytest.raises(SummaryUseError) as denied:
             service.prepare(*arguments(case), key, principal=case.principal(),
                             deadline_at=datetime.now(UTC) + timedelta(seconds=240),
                             recipe=load_fragment_recipe(), budget=FragmentBudget(), **{selection: (object(),)})
-        assert denied.value.code == 'ANALYSIS_PART_UNSUPPORTED'
+        assert denied.value.code == 'INPUT_MODEL_USE_SCOPE_MISMATCH'
         assert port.starts == [] and port.results == {}
         assert repository.head() == before
         assert repository.list_files('analysis_attempts') == ()

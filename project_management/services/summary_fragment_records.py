@@ -52,8 +52,10 @@ def read_attempt(repository, attempt_id, envelope):
                 or type(attempt.prepared.expected_revision) is not int or attempt.prepared.expected_revision < 0):
             raise ValueError
         source = decode_json(attempt.prepared.input_content.encode())
-        if (source['supplemental'] or any(row['ref_id'].startswith('supplemental:') for row in source['evidence'])
-                or source['target_capture_id'] != attempt.prepared.target_capture_id
+        from project_management.services.summary_supplemental import validate_fragment_pair
+
+        validate_fragment_pair(source['supplemental'], load_fragment_recipe())
+        if (source['target_capture_id'] != attempt.prepared.target_capture_id
                 or source['baseline']['summary_id'] != attempt.prepared.base_summary_id):
             raise ValueError
         paths = tuple(repository.list_files(f'analysis_attempts/{attempt_id}'))

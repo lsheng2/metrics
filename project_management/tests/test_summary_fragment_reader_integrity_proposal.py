@@ -201,7 +201,6 @@ def rules_for(fault_name, attempt, accepted, port, committed):
 
 @pytest.mark.parametrize('reader_kind', ['review', 'report'])
 @pytest.mark.parametrize('fault_name', FAULTS)
-@pytest.mark.xfail(reason='W5.FRAG-06: real accepted fragment material must be reconstructed by guarded readers')
 def test_guarded_reader_rejects_corrupted_real_fragment_acceptance_without_mutation(reader_kind, fault_name):
     from project_management.app.api.ai_profiles import load_fragment_recipe
     from project_management.app.domain.summary_fragment_contracts import FragmentBudget

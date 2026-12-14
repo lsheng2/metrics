@@ -81,12 +81,63 @@ def append_current_supplemental(authority, actor, project_id, stage_id, prepared
     return result
 
 
+def append_fragment_supplemental(authority, actor, project_id, stage_id, prepared,
+                                 fragment_uses, merge_uses, *, recipe, model_identity):
+    for selections in (fragment_uses, merge_uses):
+        if (not isinstance(selections, (tuple, list)) or len(selections) > 1
+                or any(not isinstance(row, SummaryUseSelection) for row in selections)):
+            raise SummaryUseError('INPUT_MODEL_USE_SCOPE_MISMATCH')
+    if len(fragment_uses) != len(merge_uses):
+        raise SummaryUseError('INPUT_MODEL_USE_SCOPE_MISMATCH')
+    if not fragment_uses:
+        return prepared
+    if authority is None:
+        raise SummaryUseError('INPUT_MODEL_USE_REQUIRED')
+    if (not isinstance(model_identity, Mapping)
+            or any(type(model_identity.get(key)) is not str or not model_identity[key].strip()
+                   for key in ('provider', 'model'))):
+        raise SummaryUseError('INPUT_MODEL_USE_SCOPE_MISMATCH')
+    manifests, evidence = [], []
+    for selections, profile in ((fragment_uses, recipe.fragment), (merge_uses, recipe.merge)):
+        contract = load_task_contract(profile.id, version=profile.version,
+                                      definition_sha256=profile.definition_sha256,
+                                      output_schema_sha256=profile.output_schema_sha256)
+        row, items = _selected(authority, actor, project_id, stage_id, prepared,
+                               selections[0], contract, model_identity)
+        row.update(profile_revision=contract.profile_ref, profile_definition_sha256=contract.definition_hash)
+        manifests.append(row)
+        if not evidence:
+            evidence.extend(items)
+    validate_fragment_pair(manifests, recipe)
+    return extend_input(prepared, manifests, evidence)
+
+
+def validate_fragment_pair(rows, recipe):
+    if not isinstance(rows, (list, tuple)) or len(rows) not in (0, 2):
+        raise SummaryUseError('INPUT_MODEL_USE_SCOPE_MISMATCH')
+    if not rows:
+        return
+    material_keys = ('grant_id', 'grant_revision', 'grant_revision_hash', 'capture_id',
+                     'parent_stable_id', 'source_key', 'snapshot_sha256', 'model_provider', 'model_name')
+    for row, profile in zip(rows, (recipe.fragment, recipe.merge), strict=True):
+        if (row['profile_revision'], row['profile_definition_sha256']) != (
+                f'{profile.id}@{profile.version}', profile.definition_sha256):
+            raise SummaryUseError('INPUT_MODEL_USE_SCOPE_MISMATCH')
+    if canonical_bytes({key: rows[0][key] for key in material_keys}) != canonical_bytes(
+            {key: rows[1][key] for key in material_keys}):
+        raise SummaryUseError('INPUT_MODEL_USE_SCOPE_MISMATCH')
+
+
 def extend_input(prepared, manifests, evidence):
     value = decode_json(prepared.input_content.encode())
     value['supplemental'] = manifests
     value['evidence'].extend(evidence)
     payload = canonical_bytes(value)
-    if len(value['evidence']) > MAX_EVIDENCE or len(payload) > MAX_INPUT_BYTES:
+    from project_management.app.domain.summary_fragment_contracts import RECIPE, MAX_LOGICAL_BYTES
+
+    fragmented = value.get('recipe') == RECIPE
+    if ((not fragmented and len(value['evidence']) > MAX_EVIDENCE)
+            or len(payload) > (MAX_LOGICAL_BYTES if fragmented else MAX_INPUT_BYTES)):
         raise AnalysisError('ANALYSIS_INPUT_LIMIT')
     return replace(prepared, input_content=payload.decode(), input_hash=content_hash(value))
 

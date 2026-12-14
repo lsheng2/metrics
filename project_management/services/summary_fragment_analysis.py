@@ -46,13 +46,17 @@ def advance_fragment(service, arguments, principal, *, cancel_requested=None, ob
         if active is None and len(receipts) == len(attempt.plan.fragments) + 1:
             if attempt.deadline_at <= service.clock():
                 raise AnalysisError('ANALYSIS_DEADLINE_EXPIRED')
-            accepted = service.archive.accept_fragment_analysis(*arguments, principal, cancel_requested=cancel_requested)
+            accepted = service.archive.accept_fragment_analysis(
+                *arguments, principal, cancel_requested=cancel_requested, **service._authority_arguments(),
+            )
             return AnalysisStep('accepted', attempt.attempt_id, accepted)
         if active is None:
             if attempt.deadline_at <= service.clock():
                 raise AnalysisError('ANALYSIS_DEADLINE_EXPIRED')
             remaining()
-            request, claimed = service.archive.claim_fragment_dispatch(*arguments, principal, cancel_requested=cancel_requested)
+            request, claimed = service.archive.claim_fragment_dispatch(
+                *arguments, principal, cancel_requested=cancel_requested, **service._authority_arguments(),
+            )
             snapshot = call(service.task_run_port.start if claimed else service.task_run_port.lookup,
                             principal, request, operation_name='submit' if claimed else 'lookup')
         else:
@@ -74,7 +78,9 @@ def advance_fragment(service, arguments, principal, *, cancel_requested=None, ob
         remaining()
         if attempt.deadline_at <= service.clock():
             raise AnalysisError('ANALYSIS_DEADLINE_EXPIRED')
-        accepted = service.archive.accept_fragment_analysis(*arguments, principal, cancel_requested=cancel_requested)
+        accepted = service.archive.accept_fragment_analysis(
+            *arguments, principal, cancel_requested=cancel_requested, **service._authority_arguments(),
+        )
         return AnalysisStep('accepted', attempt.attempt_id, accepted)
     except TaskRunError as error:
         observation = FragmentRunError(operation, error.code, error.runtime_code, error.retry)

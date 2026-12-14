@@ -63,12 +63,11 @@ class SummaryAnalysisService:
         self._require_capture_source(actor, project_id, stage_id)
         validate_principal(principal, actor.subject)
         if recipe is not None:
-            if supplemental_uses or merge_supplemental_uses:
-                raise AnalysisError('ANALYSIS_PART_UNSUPPORTED')
             return self.archive.prepare_fragment_analysis(
                 actor, project_id, stage_id, source_key, principal, deadline_at, recipe,
                 FragmentBudget() if budget is None else budget, cancel_requested=cancel_requested,
-                expected_capture_id=expected_capture_id,
+                expected_capture_id=expected_capture_id, supplemental_uses=supplemental_uses,
+                merge_supplemental_uses=merge_supplemental_uses, **self._authority_arguments(),
             )
         if budget is not None or merge_supplemental_uses:
             raise AnalysisError('ANALYSIS_CONTRACT_INVALID')

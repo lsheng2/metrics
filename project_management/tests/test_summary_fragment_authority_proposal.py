@@ -113,7 +113,6 @@ def setup(example, recipe, fragment_use, merge_use, *, port_type=SupplementalFra
 
 
 @pytest.mark.parametrize('missing', ['fragment', 'merge', 'legacy-v4-only'])
-@pytest.mark.xfail(reason='W5.FRAG-05: both actual model profiles require explicit current grants')
 def test_collection_or_legacy_use_never_authorizes_the_two_new_profile_uses(source, missing):
     from project_management.app.api.ai_profiles import load_fragment_recipe, load_task_profile
 
@@ -139,7 +138,6 @@ def test_collection_or_legacy_use_never_authorizes_the_two_new_profile_uses(sour
 
 @pytest.mark.parametrize('profile', [FRAGMENT_PROFILE, MERGE_PROFILE])
 @pytest.mark.parametrize('window', ['before-start', 'before-merge', 'during-merge-result'])
-@pytest.mark.xfail(reason='W5.FRAG-05: revocation fences actual-profile fragment and merge windows')
 def test_revoked_actual_profile_use_fences_remaining_work_without_recalling_old_observation(source, profile, window):
     from project_management.app.api.ai_profiles import load_fragment_recipe, load_task_profile
 
@@ -175,7 +173,6 @@ def test_revoked_actual_profile_use_fences_remaining_work_without_recalling_old_
             archive.read_analysis_receipts(*actor_arguments(example), attempt.attempt_id)
 
 
-@pytest.mark.xfail(reason='W5.FRAG-05/07: new @1 profiles cannot bypass the existing persistent-use fence')
 def test_dual_profile_summary_consent_still_cannot_create_persistent_report_copies(source):
     from project_management.app.api.ai_profiles import load_fragment_recipe, load_task_profile
     from project_management.app.api.reports import ReportDraftService, ReportError, ReportRenderer, ReportSelection
@@ -206,7 +203,6 @@ def test_dual_profile_summary_consent_still_cannot_create_persistent_report_copi
         archive.read_analysis_review(*actor_arguments(example), accepted.summary_id)
 
 
-@pytest.mark.xfail(reason='W5.FRAG-05/07: original uncited input lineage fences every persistent consumer')
 def test_uncited_supplemental_lineage_fences_persistent_and_secondary_entries(source):
     from project_management.app.api.ai_profiles import load_fragment_recipe, load_task_contract, load_task_profile
     from project_management.app.api.reports import ReportDraftService, ReportError, ReportRenderer, ReportSelection

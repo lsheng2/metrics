@@ -38,8 +38,8 @@ class PrimaryFragmentPort(FragmentPort):
 
 class AcceptSuccessorAfterRead:
     """A scheduling seam: always return the real reader's unchanged A material."""
-    def __init__(self, reader, callback):
-        self.reader, self.callback = reader, callback
+    def __init__(self, reader, callback, before_read):
+        self.reader, self.callback, self.before_read = reader, callback, before_read
         self.material = None
 
     def __getattr__(self, name):
@@ -47,13 +47,13 @@ class AcceptSuccessorAfterRead:
 
     def read(self, *args, **kwargs):
         assert self.material is None, 'One real material observation, not a canned replay.'
+        self.before_read()
         self.material = self.reader.read(*args, **kwargs)
         self.callback(self.material)
         return self.material
 
 
 @pytest.mark.django_db(transaction=True)
-@pytest.mark.xfail(reason='W5.FRAG-05/07: referenced old recipe material cannot inherit a clean successor purpose')
 def test_continuity_persistence_rejects_actual_a_material_after_real_clean_b_acceptance(source):
     from project_management.app.api import reports
     from project_management.app.api.ai_profiles import load_fragment_recipe, load_task_profile
@@ -89,11 +89,16 @@ def test_continuity_persistence_rejects_actual_a_material_after_real_clean_b_acc
     case, _, service_a, port_a, attempt_a = setup(
         example, recipe, fragment, merge, port_type=UncitedSupplementalFragmentPort,
     )
-    accepted_a = drive(case, service_a, attempt_a)
-    assert accepted_a.revision == 1
-    assert not any(ref.startswith('supplemental:') for ref in accepted_a.candidate['evidence'])
-    assert archive.read_analysis_review(*args, accepted_a.summary_id).trust_level == 'system_validated'
+    accepted_a, calls_a = None, None
     state = {}
+
+    def accept_a_before_read():
+        nonlocal accepted_a, calls_a
+        accepted_a = drive(case, service_a, attempt_a)
+        assert accepted_a.revision == 1
+        assert not any(ref.startswith('supplemental:') for ref in accepted_a.candidate['evidence'])
+        assert archive.read_analysis_review(*args, accepted_a.summary_id).trust_level == 'system_validated'
+        calls_a = list(port_a.calls)
 
     def accept_b(material):
         assert material.rows[0].summary_ref.summary_id == accepted_a.summary_id
@@ -107,9 +112,8 @@ def test_continuity_persistence_rejects_actual_a_material_after_real_clean_b_acc
         assert current.rows[0].summary_ref.summary_id == accepted_b.summary_id
         state.update(accepted_b=accepted_b, port_b=port_b, calls_b=list(port_b.calls), inventory=source.inventory())
 
-    race_reader = AcceptSuccessorAfterRead(ReportSourceReader(archive, service_a.contract), accept_b)
+    race_reader = AcceptSuccessorAfterRead(ReportSourceReader(archive, service_a.contract), accept_b, accept_a_before_read)
     continuity.source_reader = race_reader
-    calls_a = list(port_a.calls)
     with pytest.raises(reports.ReportError) as denied:
         continuity.prepare_context(
             *args, preparation_id=preparation_id, create_command_id=command_id,

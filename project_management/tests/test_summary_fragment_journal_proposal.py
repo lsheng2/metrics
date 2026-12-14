@@ -175,7 +175,6 @@ def test_all_fragments_and_one_merge_accept_once_and_reopen_through_production_r
         assert not repository.list_files('analysis_adoptions')
 
 
-@pytest.mark.xfail(reason='W5.FRAG-08: draft paid fragment results survive actual complete merge overflow')
 def test_merge_overflow_retains_each_paid_result_and_never_starts_merge():
     from project_management.app.api.ai_profiles import load_fragment_recipe
     from project_management.app.domain.summary_fragment_contracts import FragmentBudget
