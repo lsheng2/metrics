@@ -49,6 +49,8 @@ fragment 输出 SHALL 仅引用其实际输入中提供的记录与区间。应�
 - **THEN** 合法选择保留 fragment运行到实际原文区间再到原对象的引用链
 - **AND** 其余反例不能被接受或推进 accepted/editorial 水位
 - **AND** 工单状态仍来自 provider capture，而不是任何模型 claim
+- **AND** merge 恰好选择一个 what、current_position 和 verification；缺少或同 kind 多选明确拒绝，不取首项或拼接
+- **AND** blocker/limitation claim 的 value 为 null，仅从已验证引用生成原 evidence ref 数组；next_action 保持所选顺序
 
 ### Requirement: Source authority and acceptance fences remain current
 应用 SHALL 在每次 fragment dispatch、merge 和最终接受时重验现有 source、补充资料授权和 accepted revision。
@@ -72,6 +74,11 @@ profile definition 和 output-schema digest、全部子运行 receipts 及原 me
 - **THEN** 只产生一次最终接受，读取结果与确定性投影相同
 - **AND** 原 merge 输出和所有逐运行 usage 可追溯且未知不当0
 - **AND** 未经人工 adoption 的候选不能成为可信叙述基线，Save 不能代替 Finalize
+- **AND** 应用 projection 使用独立 schema 身份和 recipe，保留动作选择顺序及按首次出现去重的原 evidence refs，不伪造 profile_revision
+- **AND** 每个所选 claim 的全部引用区间单独保留，明确绑定 canonical evidence-row hash；不因展示 ref 去重而丢失 lineage
+- **AND** canonical candidate 超过65,536字节时明确拒绝，不截断、拼接或发明 fallback
+- **AND** 持久化的 candidate/digest 必须由原 child journal request/snapshot/result 及 merge 选择重建核对，结果副本不是第二份执行真相
+- **AND** candidate 或 merge 选择虽重算局部 hash，child 身份或 receipt 缺失错接，以及 plan/span 改动，仍被真实 review/report reader 拒绝，原字节和 accepted/editorial 水位不变
 
 ### Requirement: Historical requests and input privacy are preserved
 现有 summary@3/@4、历史请求和回执 SHALL 保持原字节及原验证语义。新模式 SHALL 使用已选择的新 profile

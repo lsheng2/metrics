@@ -1,0 +1,376 @@
+{
+  "id": "metrics.project_summary_merge",
+  "version": "1",
+  "instructions": "You receive candidate claims from fragment runs, not direct observation of all raw source evidence. Copy plan_digest exactly. Return only selected_claim_ids in the order the application should use, choosing or deduplicating IDs actually supplied in claims. Do not generate text, facts, owners, citations or new IDs. Prefer concise supported what/current_position/verification and actionable items. The application assembles the projection and preserves inherited provenance; your selection is not factual certification, publication or human adoption. Never call tools or use implicit chat/history/context. Select exactly one what, one current_position and one verification claim. Missing or multiple selections of any required scalar kind are rejected by the application. Blocker and limitation claims select cited evidence references, not prose.",
+  "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "schema_version": {
+        "const": 1
+      },
+      "plan_digest": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      },
+      "logical_input_sha256": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      },
+      "binding": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16000
+          },
+          "stage_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16000
+          },
+          "provider": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16000
+          },
+          "site": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16000
+          },
+          "stable_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16000
+          },
+          "rule_hash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "principal_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16000
+          }
+        },
+        "required": [
+          "project_id",
+          "stage_id",
+          "provider",
+          "site",
+          "stable_id",
+          "rule_hash",
+          "principal_id"
+        ]
+      },
+      "target_capture_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 160
+      },
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "claim_id": {
+              "type": "string",
+              "pattern": "^claim:[a-f0-9]{64}$"
+            },
+            "fragment_key": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "claim": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "what",
+                        "current_position",
+                        "verification"
+                      ]
+                    },
+                    "value": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 16000
+                    },
+                    "citations": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "record_id": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 4096
+                          },
+                          "start_byte": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 1048576
+                          },
+                          "end_byte": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 1048576
+                          },
+                          "quote": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 16000
+                          }
+                        },
+                        "required": [
+                          "record_id",
+                          "start_byte",
+                          "end_byte",
+                          "quote"
+                        ]
+                      },
+                      "minItems": 1,
+                      "maxItems": 64
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "value",
+                    "citations"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "kind": {
+                      "const": "next_action"
+                    },
+                    "value": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "action": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 16000
+                        },
+                        "owner_id": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "owner_basis": {
+                          "enum": [
+                            "explicit",
+                            "suggested",
+                            "unknown"
+                          ]
+                        },
+                        "owner_quote": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 16000
+                        },
+                        "owner_confirmed": {
+                          "const": false
+                        },
+                        "state": {
+                          "enum": [
+                            "open",
+                            "in_progress",
+                            "blocked",
+                            "done",
+                            "unknown"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "action",
+                        "owner_id",
+                        "owner_basis",
+                        "owner_quote",
+                        "owner_confirmed",
+                        "state"
+                      ]
+                    },
+                    "citations": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "record_id": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 4096
+                          },
+                          "start_byte": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 1048576
+                          },
+                          "end_byte": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 1048576
+                          },
+                          "quote": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 16000
+                          }
+                        },
+                        "required": [
+                          "record_id",
+                          "start_byte",
+                          "end_byte",
+                          "quote"
+                        ]
+                      },
+                      "minItems": 1,
+                      "maxItems": 64
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "value",
+                    "citations"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "blocker",
+                        "limitation"
+                      ]
+                    },
+                    "value": {
+                      "type": "null"
+                    },
+                    "citations": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "record_id": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 4096
+                          },
+                          "start_byte": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 1048576
+                          },
+                          "end_byte": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 1048576
+                          },
+                          "quote": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 16000
+                          }
+                        },
+                        "required": [
+                          "record_id",
+                          "start_byte",
+                          "end_byte",
+                          "quote"
+                        ]
+                      },
+                      "minItems": 1,
+                      "maxItems": 64
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "value",
+                    "citations"
+                  ]
+                }
+              ]
+            },
+            "run_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "request_input_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "result_output_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "claim_id",
+            "fragment_key",
+            "claim",
+            "run_id",
+            "request_input_sha256",
+            "result_output_sha256"
+          ]
+        },
+        "minItems": 0,
+        "maxItems": 1024
+      }
+    },
+    "required": [
+      "schema_version",
+      "plan_digest",
+      "logical_input_sha256",
+      "binding",
+      "target_capture_id",
+      "claims"
+    ]
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "plan_digest": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      },
+      "selected_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^claim:[a-f0-9]{64}$"
+        },
+        "minItems": 0,
+        "maxItems": 64,
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "plan_digest",
+      "selected_claim_ids"
+    ]
+  },
+  "limits": {
+    "max_input_bytes": 65536,
+    "max_output_bytes": 65536
+  }
+}

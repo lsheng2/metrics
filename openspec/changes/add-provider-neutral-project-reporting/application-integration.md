@@ -148,12 +148,18 @@ RuntimeTaskRunPort；不另建运行引擎、费用真相或存储根，不要�
 | W5.FRAG-08 | fragment已消耗预算并完成，但完整merge输入超限／准备merge／保留所有结果和usage，零merge调用、零accepted推进，不丢内容或自动重新分片。 |
 | W5.FRAG-09 | 子调用之间发生取消、原deadline/预算耗尽或准入所需usage未知／继续推进／零新增fragment/merge调用，不续期、不把未知当0、不抹去已发生usage。 |
 
-实现前先冻结精确schema和九个可执行验收；原47项行为/selector保持原义，新增项明确单列。
-Owner选择覆盖两个实现packet：先无模型的lossless plan/引用反例，再既有journal/端口/接受接线
-和scripted joined证明。每包走TDD及独立审查；超出已选接口语义、配额或profile范围须重新批准，
-不扩大为AIB引擎改造，也不将契约批准当作任何验收PASS。
+实现前完成最小完整冻结：九个业务场景、必要profile/schema及身份/授权/恢复/预算/接受/读取语义；
+原47项行为/selector保持原义。内部类名、文件拆分和缓存组织不再各自成为冻结/审批前提；
+补充开发反例可随实现增加，但不得改掉已冻结业务断言，所有适用审查发现仍须验证关闭。
+Owner于2026-12-14进一步要求按[tasks的快速收敛重排](tasks.md)调整同一两个实现packet顺序：
+I1先完成primary-only的>64KiB合成工单→两个fragment→claim选择merge→一次接受→重开→生产reader，
+使用installed dev12/scripted模型；planner仍纯函数，身份/一次dispatch/原key/预算/不可变记录的基础保护
+从第一片实现；新fragment recipe未支持的supplemental输入在任何dispatch前拒绝，旧@4路径不变。
+I2再闭合同一交付的双profile授权/撤权、
+未知/预算、历史用途与篡改反例，不豁免这些义务。每包TDD及聚焦独立审查；不升级SDK或另建运行系统，
+不把契约批准、XFAIL或结构校验当验收PASS。累计预算及外部/人工门只在唯一tasks台账管理。
 
-### 实现前必须冻结的具体接线（同一已选范围）
+### 参考接线决定（保持已选语义，不逐项增设冻结审批）
 
 - 新模式使用显式`summary_fragments_v1`应用recipe；原single-task默认调用和@3/@4上限保持不变。
   现有summary公共入口及trusted-local CLI负责选择recipe，不在一次已拒绝/未知的旧请求之后
@@ -181,3 +187,79 @@ Owner选择覆盖两个实现packet：先无模型的lossless plan/引用反例�
   包括merge再次接收派生claim的用途；不能继承仅授给summary@4的旧grant。保留原授权服务与撤权链，
   新recipe的report-purpose guard依据真实use lineage，而非旧`profile.version == 4`判断，以免@1绕过G7。
   主来源、双profile授权和CAS的反例均在新mode自己的测试中冻结，不改写已有INPUT-G断言。
+
+### PREP中的精确接线补充（尚未完成验收冻结）
+
+- 公共选择为`load_fragment_recipe()`及现有`SummaryAnalysisService.prepare(..., recipe=..., budget=...)`；
+  `FragmentBudget`由`domain.summary_fragment_contracts`拥有。原single默认不变，无自动fallback。
+  每次`advance`最多发起一个新的runtime start，先前调用的观测/结果持久化与后续dispatch分开；
+  多片不把既有单次推进变为一个长时间循环，下一次入口仍重验当前principal/owner和原预算。
+  纯领域入口为`summary_fragment_plan.build_fragment_plan/read_fragment_plan/restore_fragment_input`
+  和`summary_fragment_claims.validate_fragment_claims/select_merge_claims`。
+- Framing按canonical顶层key顺序：普通顶层member的完整canonical value作为一个record；
+  `evidence`/`supplemental`的每个数组元素分别作为record，按数值index排序。
+  `record_id == json_pointer`是原logical input的escaped RFC6901 pointer（如`/evidence/0`），
+  不是provider原pointer。原row的`ref_id/source_hash/capture_id/json_pointer`保留在record文本中。
+  `record_sha256`绑定完整pointed value；piece区间是该value的UTF-8 byte区间。
+  Plan的`array_lengths`明确记录这两个数组的长度，包括0；不把缺失数组等同空数组。
+  重建须验证允许的logical-input形状、完整连续index、完整有序无重叠区间、record hash及原input hash。
+  最小非循环序列化为`{schema_version,core,plan_digest,merge_key,fragments,array_lengths}`：core绑定recipe、
+  parent/principal/deadline、精确profiles/schema、canonical logical输入及hash、record manifest及有序
+  piece-only fragment_specs，不包含派生key或request hash。`plan_digest=SHA256(canonical(core))`；
+  key为UUID5(parent,`fragment:<digest>:<index>`或`merge:<digest>`)，随后派生实际有界输入envelope。
+  core中的array_lengths是绑定值，外层镜像及所有派生key/input/hash须相等；存储的logical输入只是副本，
+  journal/reader仍须将它绑定到独立重建的已授权retained source。存储重复开销不授权提高现有quota。
+  context/binding等普通record不能作为provider evidence引用；超限metadata/escaping不得被裁剪。
+- Merge必须恰好选择一个`what`、一个`current_position`和一个`verification` claim；缺少、空选择或
+  同kind多个选择均为`ANALYSIS_RESULT_INVALID`。无first-wins、拼接、fallback或自动发明文本。
+  选择顺序保持；所选`next_action`按该顺序形成`next_actions`（最多64），重复或未知ID拒绝。
+  `blocker`/`limitation` claim的value只能为null，由已验证引用映射原evidence `ref_id`生成对应数组，
+  不向现有reader的ref数组塞模型文字；继承的fragment/span lineage由新recipe绑定单独保留。
+- Claim ID固定为`claim:`加canonical `{plan_digest,fragment_key,ordinal,claim}`的SHA256；
+  不依赖运行时run ID，实际run/request/result receipts另行绑定。
+  `FragmentAnalysisAttempt`有`.prepared/.plan/.deadline_at`而没有伪造`.request`；
+  新accepted有`.candidate/.projection_sha256/.merge_result:TaskRunResult/.child_receipts`，
+  child receipts只含fragments，不提供伪聚合`.run_result/.profile_definition_hash`。
+  `archive.read_analysis_receipts(actor,project,stage,parent)`按实际顺序返回已settled receipts，
+  merge仅实际存在时返回；公开内容读取受当前权限保护，撤权后的原key内部恢复另走原有路径。
+- 显式`merge_supplemental_uses`与fragment的`supplemental_uses`分别绑定同一资料的实际profile授权。
+  Token ceiling只是基于provider-reported total的后续准入预算，不是in-flight cap；
+  TaskRequest仍仅携带profile原byte limits，不能发明runtime `max_total_tokens`。
+- 当前唯一候选schema资产在`project_management/tests/fixtures/summary_fragments/`，仅供测试和契约核对；
+  旧外部draft是历史输入，不再是当前schema authority。不得从OpenSpec/测试目录导入生产runtime配置，
+  不在PREP注册profile。fragment canonical definition SHA256为
+  `b9f54e7c1212473159b9f9d8e70da474ad6a339e1f95338d4770bba44feb0c7e`；merge为
+  `2777544431deb485e72fd795f2d07b1b1b3b7f9af7ef358d8d811cb1edb659d2`。
+  模型schema不定义应用projection，生产reader篡改反例仍待补齐；以上不是PREP完成或feature PASS。
+- 纯`summary_fragment_claims.assemble_summary_projection(plan, validated_claims, merge_output)`返回
+  frozen/slotted值：`candidate/projection_sha256/projection_schema_sha256/inherited_lineage`。
+  Candidate严格只有`kind='summary',recipe='summary_fragments_v1',binding,target_capture_id,
+  base_summary_id,input_hash,output_language='en',what,current_position,verification,next_actions,
+  blockers,limitations,evidence`；无伪`profile_revision`。binding/target/baseline来自已验证logical input，
+  input_hash是完整logical SHA；projection hash是canonical candidate字节SHA256。
+  每个action是原claim.value加该claim引用的evidence ref数组。所有ref数组按所选claim/citation的首次
+  出现顺序去重；总evidence取全部所选claims，blockers/limitations各取对应kind。拒绝超限，不截断。
+  保留现有16k文本、64actions/refs及action字段约束，并独立拒绝canonical candidate超过65,536字节，
+  返回`ANALYSIS_RESULT_INVALID`，不用schema-valid冒充byte准入。
+- `summary_projection.schema.json`是应用schema的测试契约资产，身份
+  `urn:metrics:summary-fragment-projection:1`，canonical SHA256为
+  `7c0f67d1d588c5f54fdae0bb3872de26dbb91c546efc807d6fed019eb1159757`；
+  与fragment/merge两份实际模型output-schema digest分开。运行时不得从测试目录加载它。
+- `inherited_lineage`是按selectedclaim顺序的tuple，每项恰好含`claim_id,fragment_key,kind,citations`；
+  citations保留全部原顺序和重复，不随展示ref去重，每项含`record_id,record_sha256,ref_id,capture_id,
+  source_hash,json_pointer,start_byte,end_byte,quote`。record_id是logical pointer；json_pointer是
+  provider evidence row的原pointer；区间是完整canonical evidence-row UTF-8字节，不是provider原对象
+  的raw byte offsets。record_sha256绑定完整row，source_hash仍绑定row原source object，二者不混淆。
+  `/supplemental/N`的grant/capture元数据不可引用；真正supplemental来源行仍从`/evidence/N`映射其
+  `supplemental:...` ref_id。实际运行ID由receipts另行绑定，不构造聚合runtime结果。
+- 新recipe的canonical candidate及projection digest作为不可变接受材料实际持久化，不是只在读时
+  临时派生。Accepted metadata按identity/digest绑定原child journal的request/snapshot/result；
+  接受记录中的结果副本不能变成第二份执行真相，不要求把整个public accepted DTO重复内嵌存储。
+  review/report读取必须验证原child bindings并重建候选，与持久projection逐字节核对。
+  自行重算candidate/merge-output hash不能跳过这一检查；缺失或错接child receipt、request/result
+  identity改变、合法但不同的merge选择、plan/span不一致均拒绝，不推进accepted/editorial水位。
+- Reader负例通过真实新recipe接受后重开真实journal，先证明review/report在pass-through storage SPI下
+  可读，再对实际读到的durable leaf值注入故障并要求hit witness。单条read、batched read及pinned
+  read view都经过同一storage wrapper；不猜新event后缀，不修改business reader/verifier。
+  原Git head/committed bytes、逐运行事实、接受与adoption/publication水位必须保持不变；
+  故障撤除后的干净重开仍读原候选。没有实际命中目标的拒绝不能算该负例通过。

@@ -4,13 +4,19 @@ This is the sole execution authority; historical checkboxes are not current task
 
 ## Now / Next / Blockers
 
-Now: APP05 a3968f4 published/remote-verified after independent review1/1PASS,0findings; proof1PASS/normal-empty30.81s, prior failed fixtures preserved. Owner2026-12-14 explicitly chose bounded fragments from application-integration section6: two newprofiles,16fragment+1merge,1MiB raw cap, claim-ID-only merge and nine acceptance examples, then two local implementation packets. Not execution/Checkpoint2 acceptance.
-Next: W5.FRAG.PREP freeze exact interfaces/schemas and nine executable acceptance cases, preserving original47 feature behaviors/selectors. One product writer; independent architectural mapping/review as needed. Then lossless-plan/refusal packet followed by existing journal/TaskRunPort/acceptance/reader wiring; no SDK promotion, extra runtime engine or real provider/model use.
-Blockers: W5.FRAG executable acceptance/schema freeze before implementation; HSD principal/query/per-part qualification; selected deployment and old-state/data-remote decisions; Outlook/live and actual human Checkpoint2. Contract selection resolves the prior W5 approval blocker only; exhausted HSD scope, live operations, data migration/export and runtime activation are not renewed.
+Now: 2026-12-14T12:26+08最小契约收口：9场景/53映射断言＋7补充开发用例，分离59nonhost+1host均按预期XFAIL、正常排空；原47对象/顺序/selector相等。接口/身份/授权/预算/投影/读取语义已记录，无已知待owner选择的业务契约。验证回执D:/AIGC/reporting-convergence-20261212/w5-minimal-freeze-verification-01.json；新功能仍0/9、真实闭环0。
+Next: I1立即进入primary-only真实纵向实现：>64KiB合成工单→两个fragment→claim选择merge→一次接受→重开→生产report reader。installed dev12/scripted-only；新recipe的supplemental选择零dispatch拒绝，旧@4不变。冻结业务断言不再改写；夹具/API绑定只作不削弱断言的修正，补充反例随实现验证。
+Blockers: 实现与验证由main_executor_cc负责；适用审查发现仍open直到实际验证，未以最小冻结冒充关闭。HSD有限范围、部署/数据根、旧state/data-remote、Outlook/live及Checkpoint2仍由owner提供各自决定/结果。无真实provider/model/data/activation扩权。
 Authority/assumptions: owner explicitly authorized current/future scoped commands, commits and code-origin pushes2026-12-13 without per-packet approval (early-stage, sole developer). Keep allowlists/gates/remote-SHA checks; main merge, real-data migration/export, live actions, activation and Checkpoint2/archive remain separate.
 
 ## Current Owner Decisions
 - Checkpoint 1: W5.FRAG scope approved2026-12-14 againsta3968f4 application-integration.md section6: owner selected bounded fragments, two newprofiles,16+1runs,1MiB raw limit, claim-ID-only merge and nine proposed examples; freeze executable acceptance before two implementation packets. Original47 unchanged in meaning; no realprovider/model, data migration/export, runtime activation or Checkpoint2.
+- W5.FRAG.PREP2026-12-14 remains DRAFT: independent native general-purpose/gpt-6-astra preparation review found6 blockers, no exact-pass gate. Verbatim review and preserved original manifest in `D:/AIGC/reporting-convergence-20261212/w5-fragment-freeze-01/`; original SHA`c74efdf0ac60431793117a287aabf82d25d5abdb4f13354486361d67ebc31cde`, draft56-feature SHA`0fce23252bcf1e8af263e7c39382ef3a4fe905199eb200ac180e607f8854a939`.
+  Owned `w5-fragment-freeze-nonhost-03`/`host-03` preserve36+1 strictXFAIL JUnit/Job receipts, not behavioral PASS. Original31 cases retained; profile identity,3required-coverage,estimated-total and uncited-purpose cases add6. No production/profile registration, marker removal, commit or push.
+  Coordinator clarified canonical record framing/array lengths, required single scalar selection and null-valued blocker/limitation refs. Drafts strengthen independent piece coverage, retained-history claim selection, missing/ambiguous selections, current profile hashes, uncited persistent consumers and coverage/budget negatives; these fixes are not yet independently closed.
+  Subsequent projection-only20min packet: coordinator chose exact candidate fields, separate projection schema digest and ordered retained lineage with distinct record/source hashes. Two new pure projection cases bring39 total; scoped claims file3XFAIL/normal-empty4.013s, schema+literal golden1positive/8negative structural checks only. `D:/AIGC/reporting-convergence-20261212/w5-fragment-projection-prep-01/receipt.json` binds manifest SHA`a006e29b77e9bf661f5856c5ba84b558c6ae8d26b7b4d23cc97e6712d3795bd1`; collection raw evidence is sibling`w5-fragment-projection-collection-01`. No formal review or PREP completion.
+  Subsequent reader-only25min packet:7faults×review/report=14 new cases use real future acceptance, pass-through first, storage-SPI read/view/batch injection and mandatory hit witness, then clean original readback. Canonical candidate/digest persistence and original-child journal receipt validation are selected seams, not a monolithic accepted DTO layout. `D:/AIGC/reporting-convergence-20261212/w5-fragment-reader-prep-01/receipt.json` binds manifest SHA`27cbf52ca1646af1451e5b62bf0186f65a1b2a4ac54373413ee40cf03ded8b34`; raw14XFAIL/normal-empty3.227s in sibling`w5-fragment-reader-collection-02`. Adapter preflight proves plumbing only, not business acceptance; no new formal review.
+  Remaining before freeze: independent review of projection/reader/authority oracles; pure self-rehashed plan/range negatives; referenced historical purpose after clean successor; registration/check of coordinator's separate primary-authority cases. No implementation until these are executable and checked; no extra implementation packet or SoC roadmap started.
 - Owner scope decision2026-12-12 (current user answer): original Dashboard+AIB delivery first; preserve SOC.EXECUTION.SOURCE as separate follow-up, not this delivery prerequisite. No frozen oracle/parent obligation removed, no source acceptance or archive.
 - New AppPackages remain distinct from legacy engines; prior dev2/dev13 and legacy repairs retain only their recorded evidence scope.
   Old M13 remains quarantined; independent replacement is admitted. No rollback or Dashboard dev12 promotion; later HTTP/artifact receipts own their separate claims.
@@ -986,11 +992,46 @@ Two exits prevent indefinite scope growth without inventing completion:
 | HSD/RA12, live/Outlook/RA38/40, real migration | External/authority or human gates remain OPEN | Name the required reference, environment, actor and permission; do not substitute Jira/synthetic or retry forbidden access. |
 | SoC extraction/full pipeline, optional Chat/scheduler | Extraction preserved separately by owner decision; optional features remain disabled | No strict644 batch, new SDK/App artifact or downstream domain implementation on this delivery path. Existing frozen obligations remain. |
 
+### 快速收敛重排（owner指令2026-12-14）
+
+本节取代此前“所有补充反例齐备才进入I1”的执行顺序；不删原9场景或原47断言，不把任何适用发现延期为“已解决”。此前PREP过程记录及失败回执保留为历史，不再另设相互竞争的执行前沿。
+- 准备扩张立即停止。此前45/20/25/30分钟子包不构成可反复重置的阶段预算；不再因换节点、换包名或多写XFAIL续期。
+- 最后一次最小冻结收口的累计窗口固定为2026-12-14T11:58:47+08:00至12:28:47+08:00，包含核对、审查、修正和记录。到点按实际结果判断：满足最小冻结则进入I1；否则仅报告具体未决业务契约及最小处理动作，不另开广泛准备包、放宽断言或假称冻结。
+- 冻结前只解决身份/权限/恢复/预算/接受与读取语义，以及九场景可执行业务断言和必要profile/schema。内部类名、文件拆分、缓存/DTO装配属于实现绑定，不再成为新审批事项；其变更须保持冻结业务断言和接口语义。
+- 现有补充反例保留并按对应实现边界执行；可增加开发测试，但不能修改冻结业务断言。XFAIL只表示待实现，不进入完成分子。
+- I1先连通纵向路径，I2完成同一交付的剩余权限/恢复/预算/篡改义务。I1不实现的入口须fail-closed；不得把等待中的安全问题变成可执行旁路。
+- 准备或实现节点不能自行宣布审查关闭。每个适用发现须有修复及验证，或有明确依据的“不适用”判定；未验证的草案修正仍为open。
+- 首个实现包从第一次生产编辑开始计累计180分钟，含实现、诊断、验证、审查和回执；这是检查/重排上限，不是完成承诺。I2在I1实际结果基础上冻结自身预算；同一假设两次等价失败立即换证据/切片，不提高测试超时。
+
+| 收敛指标 | 本次重排基线 | 下一次更新条件 |
+| --- | --- | --- |
+| 新分片已关闭必需要求 | 0/9；旧47及其他限定证明另列，不混算 | 满足对应冻结断言及消费者/审查出口才增加 |
+| 已识别未决业务契约决定 | 0；已确定范围内的身份、授权、预算、投影与读取选择不再反复议案化 | 新发现真实业务歧义才增加；缺代码/补充测试不算新的owner决定 |
+| 新分片真实连通路径 | 0 | I1的primary-only installed-dev12完整闭环实际通过后记1 |
+| 阻塞分类及责任 | 实现/验证：main_executor_cc；外部/人工：owner | 只更新具体阻塞及解除证据，不按测试/节点数量记进度 |
+
+| 准备审查问题 | 处置及必需验证出口（不是关闭声明） |
+| --- | --- |
+| 历史同文引用／夹具误拒绝 | 保留全部历史与来源身份，修正夹具；I1连通后跑历史消费者反例 |
+| lossless覆盖及重算hash | 完整输入、实际发送区间和source绑定契约保留；基本覆盖在I1，补充破坏反例在I2 |
+| 投影与真实运行结果混淆 | schema/单值选择/refs映射已选；I1必须以原merge结果＋独立投影完成真实读回 |
+| reader信任自报候选/hash | 原始子journal绑定及重建是I1机制；篡改反例为I2必需出口，不能标为已修复 |
+| 新profile用途／历史材料旁路 | I1新fragment recipe的supplemental选择零dispatch拒绝，旧@4行为不变；I2完成双profile及历史/uncited用途证明才开放 |
+| primary权限／coverage/CAS | 入口和每次新dispatch/final-accept的基础拒绝从I1保留；所有适用窗口在I2闭合 |
+
+| 外部／人工门 | owner需要提供的最小决定或结果 | main可做但不越权的准备 |
+| --- | --- | --- |
+| HSD | 新的明确有限读取范围，或允许使用的小型metadata/身份语义材料；原额度已用尽 | 复用CLI离线准备；不因换工具重试或扩大字节/请求额度 |
+| 实际部署 | Dashboard及AIB的目标入口、安装/数据根、生命周期owner和健康/冷恢复适用范围 | 绑定已选制品/消费者；不启动8017或假设desktop/service目标 |
+| 旧state／数据remote | 各store保留/导出/重建方式、目的地和actor；不继承代码origin | 列清cutover/回退依据；不删除、迁移或导出实际数据 |
+| Outlook／live | 指定客户端与空草稿接收观察；真实provider/model另给账户/范围/成本边界 | 合成HTML/原生链路资格保持限定，不发送邮件或实模请求 |
+| Checkpoint2 | owner对明确候选和保留限制的实际接受结果 | 交付一页候选/证据/限制清单；不代替人工签核或自动归档 |
+
 ### Bounded Execution Packets
 
-- [ ] W5.FRAG.PREP - Owner-selected2026-12-14 scope: freeze exact schemas/interfaces and nine executable scenarios from application-integration section6 / specs/summary-fragment-input. Preserve all47 existing behaviors/selectors; new acceptance entries stay explicitly separate. Verify strict OpenSpec, scoped hygiene, nonvacuous expected-failure collection, and original47 equality before product implementation.
-- [ ] W5.FRAG.I1 - First implementation packet: deterministic lossless plan/reconstruction, bounded admission and fragment-scoped claim/provenance checks. Reuse profile/data owners; no runtime/model calls in the planner. TDD, exact new scenario gates and independent changed-boundary review.
-- [ ] W5.FRAG.I2 - Second implementation packet: existing journal/TaskRunPort sequencing, original-key/cancel/budget recovery, versioned acceptance and production-reader reconstruction, explicit dual-profile supplemental authority and purpose guards. Qualify installed dev12 scripted joins and affected original consumers. No third implementation packet without re-plan; no real model/provider/state action implied.
+- [x] W5.FRAG.PREP - 2026-12-14最小契约冻结完成（59+1预期XFAIL、原47相等、OpenSpec/size/whitespace/module gates；非feature PASS、非审查发现关闭）：原9业务场景、profile输入输出与身份、原key/deadline/预算、授权边界、接受投影与原执行事实分离、读取重建。保留原47行为/selector；核对已写断言与场景映射、最低必要schema/接口和original47 equality。内部类名/文件拆分/缓存组织不再单独阻塞冻结；补充开发反例随实现增加，不改已冻结业务断言。累计收口时限和发现处置见下方重排。
+- [ ] W5.FRAG.I1 - 第一实现包改为真实primary-only纵向切片：一个>64KiB合成工单→两个fragment→claim-ID选择merge→一次接受→重开→生产report reader，installed dev12＋scripted模型。planner仍纯函数；复用现有journal/TaskRunPort。原身份/权限/一次dispatch/原key恢复/预算与不可变记录的基础保护必须同片实现；新fragment recipe尚未支持的supplemental输入在任何dispatch前明确拒绝，旧@4行为不变。TDD及聚焦独立审查后发布限定可运行包，不宣称9项或topic完成。
+- [ ] W5.FRAG.I2 - 第二实现包在已连通路径上完成同一9场景的全部适用义务：双profile补充资料授权/撤权/用途、未知提交与预算、重算hash/读取篡改、历史与原记录兼容边界及相应消费者回归。I1拒绝的supplemental路径须在本包获得正向及拒绝证明后才支持。所有适用审查发现须实际验证关闭；无第三实现包或放宽范围，除非按台账重新评估。真实provider/model/state及Checkpoint2仍独立。
 
 - [ ] FC4.1 - **Evidence difference, once.** Start from FC3 plus C/D/E/F/G/H/P and
   current AIB receipts, not a new architecture sweep. For each selected journey,
