@@ -1,0 +1,111 @@
+{
+  "qualification": "W5.FRAG.I1 primary-only candidate",
+  "date": "2026-12-15",
+  "base_commit": "f783e8bf603e3f4f80ca109c402786132b974ad5",
+  "runtime": "ai-base-runtime 0.1.1.dev12",
+  "review": {
+    "status": "complete",
+    "clean_passes": 1,
+    "required_passes": 1,
+    "pending_issues": 0,
+    "gate_sha256": "4f20c6f1cae63379dba27768adb346bb65a8f307de239bb3421e6b3194c95bd3",
+    "transcript_sha256": "0fd2c0baba6d9259e9c3c7880b21bf871e0fa71fdb866cb8482bfd35bbd7b23e",
+    "attempts": 3,
+    "pass_events": 1,
+    "fail_events": 2,
+    "unique_findings": 2,
+    "closure_events": 3
+  },
+  "reviewed_product_files": {
+    "ai_host/tests/test_summary_fragment_i1_native.py": "1c1171ad726251f11ad4a214da5d98127f50a642da8a17e4f2c71d8c3fc305eb",
+    "ai_host/tests/test_summary_fragment_runtime_join_proposal.py": "be61cc1dd1c5b2553758574486e53f592df86da1fab98660a0a36e6ae742d2ba",
+    "project_management/ai_profiles/project_summary_fragment.json": "51bfea34e4d34944d5c74bcb63716515b1680351a3e0e28528e8c0b03f648d8b",
+    "project_management/ai_profiles/project_summary_merge.json": "809de81f40f69e39e0f5b4b23f188b6509aeb41e7d2f4edb042a1a50242b5c99",
+    "project_management/ai_profiles/summary_projection.schema.json": "dbdd705cd562953c83fb2f2775780c821948e2900750e849b69f072e43288d6e",
+    "project_management/app/api/ai_profiles.py": "aa47a8e5d5e9634d94819722385585249e7edcd519a49b008f5e3e27393fd6af",
+    "project_management/app/domain/ai_profiles.py": "08f51796a685bf93b1597bd5c3347d12dc95990dea2f112d10e59b40579e46cb",
+    "project_management/app/domain/report_continuity_context.py": "787ad7606213028802df22ead3e7d149aa6e63123ea99237ffd7e9deb07f51f1",
+    "project_management/app/domain/report_contracts.py": "ebeba3b61f26602230cf089462e35d5e4b41a97aa710b26b7fee4e2a7d79f338",
+    "project_management/app/domain/report_draft_values.py": "185cbad1816d75ea537598beee2d33890b89d14c39903ec6774ce17c62932efa",
+    "project_management/app/domain/report_summary_reference.py": "af5429748d8bf36d575b66d3645ada75cebe5637e9b0f5f4ef8aa3f623e19ce6",
+    "project_management/app/domain/summary_contracts.py": "bc2b9cff4b48df88ee6befbfc7c68be04ed4393853da95db9cce340e1f98197b",
+    "project_management/app/domain/summary_delta.py": "e09eb72e41137be57eafa4ea2e20123fa12ebad3ff0e4dd2b184bd7150f5fb66",
+    "project_management/app/domain/summary_fragment_claims.py": "0140723eff26893e4d11f6a209f5ac83237673035f7f7cd4d459d38c36c31214",
+    "project_management/app/domain/summary_fragment_contracts.py": "7f255bff7d78f9c1fdc35805f306be7aac9de7597da1efb93de11de29e3d8d99",
+    "project_management/app/domain/summary_fragment_plan.py": "d5acae3c9664d96825288eda217ab3e55e11f677ac40c671dd2f44bf3f666f62",
+    "project_management/app/domain/summary_input.py": "6259a9617fa6b236a0a57bbac5961833c201cf013715e595db051e5dff16dde7",
+    "project_management/management/commands/_summary_run.py": "a5698a027278a0fae4bd6498848291e2220f55db5be41b6f3c60abf953d548eb",
+    "project_management/out/dashboard_scope_catalog.py": "e8b8f011bac13e35d55a6fceb933db087117e215506939f547de7e364ba12f8b",
+    "project_management/services/project_run_recovery.py": "c758c5799d38ae296d5d9b73defcb9afb2df7de3b268e9691571e46602331cb7",
+    "project_management/services/project_run_worker.py": "7cffd425fbbae4b6d8c93dde0c4f598faf4bbe0b157f074456914737a6931380",
+    "project_management/services/report_sources.py": "99e507dabc4dfd73737e3296d9915249d4e891a51fbdcc17ffd388f2ef87a7c2",
+    "project_management/services/summary_adoption.py": "a4266c3e4783eddcebea3685b981925e9023fa820ca95df24b5bd507627a1ed6",
+    "project_management/services/summary_analysis.py": "78e35c9c85c6b62617a89e37916fa251e691f0551c46de1e2d3dc6ada82734fe",
+    "project_management/services/summary_authority.py": "443fb81b12a44d3ddb2f8017396c936188c383351f763c59f8f563d47a110dd3",
+    "project_management/services/summary_fragment_analysis.py": "d7c1fadcbe080490f40875f80e59a6c1e37aa2f22419c9a9e4d26262972213a7",
+    "project_management/services/summary_fragment_journal.py": "689607602c13d21155166f841628480d6547a8d5b88fe241d6bde3f82c108f9b",
+    "project_management/services/summary_fragment_material.py": "81f4e3cf8beae4b9110d922f72b7cdb267f374d64e65f46caf421ebcf14c63bb",
+    "project_management/services/summary_fragment_records.py": "3e4e6efed0c2b31601093a9a164cdf08bfeb1efda11ba5a082b572f2ee83b963",
+    "project_management/services/summary_journal.py": "1204ae34a3e03253415aa70cd7252448f627663897d7c5e05c79c40ac527b5e5",
+    "project_management/services/summary_journal_reads.py": "ca31a866c422e7eb7dfef5aeb30299db141f3c4842cb88e767f7c34847ea0b95",
+    "project_management/services/summary_material.py": "6f1cc740852e268a72fc942c288c065cadf491f84c3e6fdd32d53ffda68b7717",
+    "project_management/storage/paths.py": "d6d76ad905cd24cda90cce7a0d9d5e2bb7aa3b8da06d7ab55a5aac7723966377",
+    "project_management/storage/repository.py": "673442e1da9bfa244a207a4531f4a16255299211951f6b63532e3d44c9038006",
+    "project_management/tests/test_ai_profiles.py": "c43a0570fe81507e441e0b34099efc1134badb1165abbae6073c0f5c864be6fb",
+    "project_management/tests/test_summary_fragment_cancel_recovery.py": "b02d049eb8c5f86145e2af39fc234af567c2ee1b26bad31058082e3ba69c38b9",
+    "project_management/tests/test_summary_fragment_cas_proposal.py": "2723cd3b0b5b61df655cea98268a7acfa9f7ef5e603156affecf2c397227e132",
+    "project_management/tests/test_summary_fragment_claims_proposal.py": "97de68fa0ea0ec339c53b9097bd110657ee1a601892f9d2c739fcc4a223ee6bc",
+    "project_management/tests/test_summary_fragment_execution_facts.py": "898425aaffdb6c7ab47ac206755d624240ebf52ff0a2c1d1619ab05629fde766",
+    "project_management/tests/test_summary_fragment_history_proposal.py": "6dd4381cebded89cde1db5c14d98da08873c26d8b5f8ca19aeab3c057b9031f5",
+    "project_management/tests/test_summary_fragment_i1_guards.py": "5a7e29d002e06d043d173c2145a1bbaed662ac6f1a7bcf2549d66e87b8ef42b2",
+    "project_management/tests/test_summary_fragment_journal_proposal.py": "25d6e9f81ca19d0bbab4d65d012ed672c6a1fd35e481998d18c8e22d1adc3ec8",
+    "project_management/tests/test_summary_fragment_plan_proposal.py": "37b26773e43f929b1def129d0d63816e6eedb843945fe3d4440b1f003d39aed7",
+    "project_management/tests/test_summary_fragment_primary_authority_proposal.py": "770f3bf198ea25a50a3eaa70785e381b5717f2733b94a4b868ed8727a561f1b6",
+    "project_management/tests/test_summary_fragment_review_repairs.py": "4b59ae4e7c3e9376ebf2815fc224fe07600ab41de90ed14fff07e4a8dba16540",
+    "project_management/tests/test_summary_fragment_submit_order.py": "e7f36d80b881421a0edb4f45720d3515b54cde72bd104e4d008c43f484b3bf5c",
+    "project_management/tests/test_summary_profile_history.py": "d4f5ed744c8bdd03be71cbf92522790fa47d1fdec3bafa3dc4033c940835397d"
+  },
+  "evidence_root": "D:/AIGC/reporting-convergence-20261212",
+  "executed_evidence": [
+    {
+      "packet": "w5-order-fragment-green-01",
+      "passed": 2
+    },
+    {
+      "packet": "w5-order-merge-green-01",
+      "passed": 1
+    },
+    {
+      "packet": "w5-facts-focused-green-01",
+      "passed": 8
+    },
+    {
+      "packet": "w5-facts-merge-green-01",
+      "passed": 2
+    },
+    {
+      "packet": "w5-facts-negative-green-01",
+      "passed": 2
+    },
+    {
+      "packet": "w5-facts-get-green-01",
+      "passed": 1
+    },
+    {
+      "packet": "w5-facts-native-green-01",
+      "passed": 1
+    }
+  ],
+  "reuse": {
+    "native": "w5-facts-native-green-01 is fresh after snapshot persistence; later pure ordering extraction leaves normal runtime calls and persistence count unchanged",
+    "exact_two": "w5-i1-native-exact-two-01: 65536/31231 fragment bytes and4122 merge bytes; planner/resources unchanged",
+    "installed_runtime": "174 files verified in retained complete review; no runtime changes"
+  },
+  "scope_limits": [
+    "supplemental recipe entrances remain fail-closed until I2 qualification",
+    "not all nine fragment features or fresh full-manifest compute_done",
+    "not Checkpoint2, live/provider, migration/export or activation approval",
+    "push success is established separately by matching remote SHA"
+  ],
+  "timing": "final gate record at16:05:02Z was later than the16:03:46Z implementation/review window; original publication approval16:16:01Z-16:36:01Z remains historical. At local2026-12-15 00:30 the owner authorized autonomous sleep-time continuation and evidence/neutral-review/architecture-justified time adjustments. Current publication supervisory target is2026-12-14T17:06:01Z after a preserved metadata-receipt protocol rejection; no product/test/runtime deadline or acceptance change. Actual publication completion is recorded separately, not presumed."
+}

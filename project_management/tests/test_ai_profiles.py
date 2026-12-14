@@ -12,9 +12,13 @@ def test_profiles_are_metrics_owned_versioned_data_without_sdk_wire_pack():
     profiles = load_task_profiles()
     assert {profile.id for profile in profiles} == {
         'metrics.project_summary', 'metrics.report_authoring',
+        'metrics.project_summary_fragment', 'metrics.project_summary_merge',
     }
     for profile in profiles:
-        assert profile.version == {'metrics.project_summary': '4', 'metrics.report_authoring': '1'}[profile.id]
+        assert profile.version == {
+            'metrics.project_summary': '4', 'metrics.report_authoring': '1',
+            'metrics.project_summary_fragment': '1', 'metrics.project_summary_merge': '1',
+        }[profile.id]
         assert profile.instructions
         assert profile.output_schema_sha256 == content_hash(profile.output_schema)
         assert profile.definition_sha256 == content_hash(profile.definition)
@@ -57,7 +61,8 @@ def test_metrics_package_registers_the_owned_profiles():
     from ai_host.settings import build_runtime_settings
 
     declared = {profile.id: profile for profile in METRICS_APP.task_profiles}
-    assert set(declared) == {'metrics.project_summary', 'metrics.report_authoring'}
+    assert set(declared) == {'metrics.project_summary', 'metrics.report_authoring',
+                             'metrics.project_summary_fragment', 'metrics.project_summary_merge'}
     for profile in load_task_profiles():
         actual = declared[profile.id]
         assert actual.version == profile.version

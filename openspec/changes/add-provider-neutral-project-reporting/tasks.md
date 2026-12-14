@@ -4,9 +4,9 @@ This is the sole execution authority; historical checkboxes are not current task
 
 ## Now / Next / Blockers
 
-Now: 2026-12-14T12:26+08最小契约收口：9场景/53映射断言＋7补充开发用例，分离59nonhost+1host均按预期XFAIL、正常排空；原47对象/顺序/selector相等。接口/身份/授权/预算/投影/读取语义已记录，无已知待owner选择的业务契约。验证回执D:/AIGC/reporting-convergence-20261212/w5-minimal-freeze-verification-01.json；新功能仍0/9、真实闭环0。
-Next: I1立即进入primary-only真实纵向实现：>64KiB合成工单→两个fragment→claim选择merge→一次接受→重开→生产report reader。installed dev12/scripted-only；新recipe的supplemental选择零dispatch拒绝，旧@4不变。冻结业务断言不再改写；夹具/API绑定只作不削弱断言的修正，补充反例随实现验证。
-Blockers: 实现与验证由main_executor_cc负责；适用审查发现仍open直到实际验证，未以最小冻结冒充关闭。HSD有限范围、部署/数据根、旧state/data-remote、Outlook/live及Checkpoint2仍由owner提供各自决定/结果。无真实provider/model/data/activation扩权。
+Now: I1 primary-only可运行候选已完成限定TDD/原生资格与独立审查：>64KiB→2fragment+1merge→一次接受→重开→生产reader；3项顺序回归、13项执行事实回归及1项新native证明保持绑定。原w5-r1-review-state.json已complete，1/1 clean pass、0 pending；REFUSAL/SETTLEMENT及旧coverage blocker真实关闭。登记16:05:02Z晚于原16:03:46Z窗口，不回填为窗口内完成。证据摘要见evidence/w5-fragment-i1-qualification-2026-12-15.json。
+Next: 完成纯发布收口：同步台账/资格摘要、复核元数据及allowlist/未变产品字节，依长期授权形成scoped checkpoint并核验code-origin远端SHA。原20分钟窗口16:16:01Z–16:36:01Z保留为历史；owner本地12-15 00:30另明确授权睡眠期间自主推进、依中立审查和架构理由调整执行时限。基于元数据审查无产品问题但回执协议拒收的实际情况，当前发布监督目标为2026-12-14T17:06:01Z，调整记录w5-publication-budget-extension-01/02.json。此步不改生产/测试或启动I2；实际完成时间按Git/远端核验记录，不重写原期限。
+Blockers: 当前I1已审产品候选无未关闭审查发现；发布收口不等于全9场景或topic关闭。I2补充资料授权/用途/完整负例与消费者资格仍未完成，入口保持关闭；原47历史证据不冒充新候选全量compute_done。HSD、部署/数据根、旧state/data-remote、Outlook/live、人工Checkpoint2仍独立。所有失败及未计数审查回执保留。
 Authority/assumptions: owner explicitly authorized current/future scoped commands, commits and code-origin pushes2026-12-13 without per-packet approval (early-stage, sole developer). Keep allowlists/gates/remote-SHA checks; main merge, real-data migration/export, live actions, activation and Checkpoint2/archive remain separate.
 
 ## Current Owner Decisions
@@ -1030,7 +1030,7 @@ Two exits prevent indefinite scope growth without inventing completion:
 ### Bounded Execution Packets
 
 - [x] W5.FRAG.PREP - 2026-12-14最小契约冻结完成（59+1预期XFAIL、原47相等、OpenSpec/size/whitespace/module gates；非feature PASS、非审查发现关闭）：原9业务场景、profile输入输出与身份、原key/deadline/预算、授权边界、接受投影与原执行事实分离、读取重建。保留原47行为/selector；核对已写断言与场景映射、最低必要schema/接口和original47 equality。内部类名/文件拆分/缓存组织不再单独阻塞冻结；补充开发反例随实现增加，不改已冻结业务断言。累计收口时限和发现处置见下方重排。
-- [ ] W5.FRAG.I1 - 第一实现包改为真实primary-only纵向切片：一个>64KiB合成工单→两个fragment→claim-ID选择merge→一次接受→重开→生产report reader，installed dev12＋scripted模型。planner仍纯函数；复用现有journal/TaskRunPort。原身份/权限/一次dispatch/原key恢复/预算与不可变记录的基础保护必须同片实现；新fragment recipe尚未支持的supplemental输入在任何dispatch前明确拒绝，旧@4行为不变。TDD及聚焦独立审查后发布限定可运行包，不宣称9项或topic完成。
+- [ ] W5.FRAG.I1 - 原累计实现窗口2026-12-14T04:46:45Z至07:46:45Z（180min，包含诊断/验证/审查/证据；外部原始记录`D:/AIGC/reporting-convergence-20261212/w5-i1-original-budget.json`，重试不重置）。第一实现包改为真实primary-only纵向切片：一个>64KiB合成工单→两个fragment→claim-ID选择merge→一次接受→重开→生产report reader，installed dev12＋scripted模型。planner仍纯函数；复用现有journal/TaskRunPort。原身份/权限/一次dispatch/原key恢复/预算与不可变记录的基础保护必须同片实现；新fragment recipe尚未支持的supplemental输入在任何dispatch前明确拒绝，旧@4行为不变。TDD及聚焦独立审查后发布限定可运行包，不宣称9项或topic完成。
 - [ ] W5.FRAG.I2 - 第二实现包在已连通路径上完成同一9场景的全部适用义务：双profile补充资料授权/撤权/用途、未知提交与预算、重算hash/读取篡改、历史与原记录兼容边界及相应消费者回归。I1拒绝的supplemental路径须在本包获得正向及拒绝证明后才支持。所有适用审查发现须实际验证关闭；无第三实现包或放宽范围，除非按台账重新评估。真实provider/model/state及Checkpoint2仍独立。
 
 - [ ] FC4.1 - **Evidence difference, once.** Start from FC3 plus C/D/E/F/G/H/P and

@@ -9,10 +9,11 @@ from project_management.app.domain.report_contracts import (
     ReportSelection,
     ReportSourceError,
     ReportSourceSnapshot,
-    SummaryReference,
+    SummaryReference, FragmentSummaryReference,
 )
 from project_management.app.domain.report_values import report_hash
 from project_management.app.domain.summary_contracts import AnalysisError
+from project_management.app.domain.summary_fragment_contracts import FragmentAcceptedSummary
 from project_management.app.domain.contracts import ProjectActor, ProjectError
 from project_management.app.domain.summary_input import SUMMARY_INPUT_SCOPE_NOTICE, complete_source, unchanged_since
 from project_management.services.summary_material import verified_accepted_material
@@ -244,15 +245,7 @@ class ReportSourceReader:
             source_url=safe_source_url(stage.descriptor, identity),
             source_hash=source_ref.source_hash,
             coverage=json_copy(source.coverage),
-            summary_ref=SummaryReference(
-                accepted.summary_id,
-                accepted.revision,
-                accepted.target_capture_id,
-                accepted.source_hash,
-                accepted.input_hash,
-                accepted.run_result['output_sha256'],
-                repository.commit_for_path(summary_path),
-            ),
+            summary_ref=self._summary_reference(accepted, repository.commit_for_path(summary_path)),
             what=candidate['what'],
             current_position=candidate['current_position'],
             verification=candidate['verification'],
@@ -263,6 +256,14 @@ class ReportSourceReader:
             summary_as_of=None,
             pending_reason=None,
         )
+
+    def _summary_reference(self, accepted, owning_commit):
+        common = (accepted.summary_id, accepted.revision, accepted.target_capture_id,
+                  accepted.source_hash, accepted.input_hash)
+        if isinstance(accepted, FragmentAcceptedSummary):
+            return FragmentSummaryReference(*common, accepted.merge_result.output_sha256,
+                                            owning_commit, accepted.projection_sha256)
+        return SummaryReference(*common, accepted.run_result['output_sha256'], owning_commit)
 
     def _accepted_material(self, repository, source_key, chain, accepted, current_reference, current_source):
         from contextlib import nullcontext

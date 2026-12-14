@@ -25,7 +25,12 @@ from project_management.app.domain.summary_use import SummaryUseSelection, Summa
 from project_management.storage.admission import admit, finalize_growth
 
 
-class SummaryJournal(SummaryAuthority, SummaryAdoptions, SummaryJournalReads):
+from project_management.services.summary_fragment_journal import FragmentJournal
+from project_management.services.summary_fragment_records import blocks_new_input as fragment_blocks_new_input
+from project_management.app.domain.summary_fragment_contracts import FragmentAnalysisAttempt, FragmentAcceptedSummary
+
+
+class SummaryJournal(FragmentJournal, SummaryAuthority, SummaryAdoptions, SummaryJournalReads):
     @contextmanager
     def _analysis_repository(self, actor, project_id, stage_id, *, observation=False):
         access = self._stage_for_read if observation else self._stage_for_write
@@ -69,7 +74,8 @@ class SummaryJournal(SummaryAuthority, SummaryAdoptions, SummaryJournalReads):
                 current_uses = decode_json(selected.input_content.encode()).get('supplemental', [])
             if accepted is not None:
                 previous_uses = decode_json(material[-1].prepared.input_content.encode()).get('supplemental', [])
-                if (accepted.profile_definition_hash == contract.definition_hash
+                if (not isinstance(accepted, FragmentAcceptedSummary)
+                        and accepted.profile_definition_hash == contract.definition_hash
                         and previous_uses == current_uses
                         and unchanged_since(accepted.target_capture_id, accepted.source_hash, chain)):
                     start = next(index for index, row in enumerate(chain) if row.capture_id == accepted.target_capture_id)
@@ -286,8 +292,19 @@ class SummaryJournal(SummaryAuthority, SummaryAdoptions, SummaryJournalReads):
             if path.endswith('/intent.json'):
                 attempt = self._analysis_attempt(repository, path.split('/')[1])
                 if attempt.source_key == source_key:
+                    if isinstance(attempt, FragmentAnalysisAttempt):
+                        if fragment_blocks_new_input(self, repository, attempt,
+                                                     accepted_attempt_ids=accepted_ids,
+                                                     target_capture_id=target_capture_id):
+                            raise AnalysisError('ANALYSIS_ATTEMPT_PENDING')
+                        continue
                     observations = self._analysis_observations(repository, attempt.attempt_id)
-                    if attempt_blocks_new_input(attempt, observations, contract,
+                    historical = load_task_contract(
+                        attempt.request.profile_id, version=attempt.request.profile_version,
+                        definition_sha256=attempt.profile_definition_hash,
+                        output_schema_sha256=attempt.output_schema_hash,
+                    )
+                    if attempt_blocks_new_input(attempt, observations, historical,
                                                 accepted_attempt_ids=accepted_ids,
                                                 target_capture_id=target_capture_id):
                         raise AnalysisError('ANALYSIS_ATTEMPT_PENDING')

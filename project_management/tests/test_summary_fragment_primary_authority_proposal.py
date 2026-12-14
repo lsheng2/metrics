@@ -42,12 +42,12 @@ class PrimaryFragmentPort(FragmentPort):
 
 @pytest.mark.parametrize('window', ['before-start', 'after-fragment'])
 @pytest.mark.parametrize('change', ['profile-disabled', 'project-archived', 'runtime-principal'])
-@pytest.mark.xfail(reason='W5.FRAG-05: real primary owner and bound-principal admission fences')
 def test_current_primary_authority_and_principal_are_rechecked_without_business_mocks(source, window, change):
     from project_management.app.api.ai_profiles import load_fragment_recipe, load_task_contract
     from project_management.app.domain.summary_fragment_contracts import FragmentBudget
 
     recipe = load_fragment_recipe()
+    source.issues[0]['fields']['status'] = {'name': 'Closed'}
     s = prepare_source(source)
     archive = s.pipeline_value.archive
     port = PrimaryFragmentPort(archive.config.root)

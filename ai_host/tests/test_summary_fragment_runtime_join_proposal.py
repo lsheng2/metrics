@@ -81,7 +81,6 @@ class RecordingNativePort:
         return self.native.cancel(principal, run_id, timeout=timeout)
 
 
-@pytest.mark.xfail(reason='W5.FRAG-06/07: draft installed-dev12 fragmented journal and privacy join')
 def test_installed_dev12_accepts_one_reopenable_projection_and_excludes_host_secrets():
     from ai_base_runtime import start_blocking
     from ai_base_runtime.spi import HostConfig, LifecycleLimits, PROVIDER_OPENAI_COMPATIBLE

@@ -11,6 +11,8 @@ from project_management.app.domain.task_runs import TaskPrincipal, TaskRunError
 from project_management.app.domain.validation import supports_capture_query_kind
 from project_management.services.summary_journal_reads import validate_principal
 from project_management.app.domain.summary_use import SummaryUseError, SummaryUseSelection
+from project_management.app.domain.summary_fragment_contracts import FragmentAnalysisAttempt, FragmentBudget
+from project_management.services.summary_fragment_analysis import advance_fragment, cancel_fragment
 
 
 class SummaryAnalysisService:
@@ -43,6 +45,9 @@ class SummaryAnalysisService:
             raise AnalysisError('ANALYSIS_PRINCIPAL_MISMATCH')
         if not attempt.dispatched:
             raise AnalysisError('ANALYSIS_ATTEMPT_PENDING')
+        if isinstance(attempt, FragmentAnalysisAttempt):
+            return advance_fragment(self, (actor, project_id, stage_id, attempt_id), principal,
+                                    observation_budget=observation_budget)
         contract = load_task_contract(
             attempt.request.profile_id, version=attempt.request.profile_version,
             definition_sha256=attempt.profile_definition_hash, output_schema_sha256=attempt.output_schema_hash,
@@ -53,9 +58,20 @@ class SummaryAnalysisService:
                                 observation_budget=observation_budget)
 
     def prepare(self, actor, project_id, stage_id, source_key, *, principal, deadline_at, cancel_requested=None,
-                supplemental_uses=(), expected_capture_id=None):
+                supplemental_uses=(), expected_capture_id=None, recipe=None, budget=None,
+                merge_supplemental_uses=()):
         self._require_capture_source(actor, project_id, stage_id)
         validate_principal(principal, actor.subject)
+        if recipe is not None:
+            if supplemental_uses or merge_supplemental_uses:
+                raise AnalysisError('ANALYSIS_PART_UNSUPPORTED')
+            return self.archive.prepare_fragment_analysis(
+                actor, project_id, stage_id, source_key, principal, deadline_at, recipe,
+                FragmentBudget() if budget is None else budget, cancel_requested=cancel_requested,
+                expected_capture_id=expected_capture_id,
+            )
+        if budget is not None or merge_supplemental_uses:
+            raise AnalysisError('ANALYSIS_CONTRACT_INVALID')
         if (not isinstance(supplemental_uses, (tuple, list)) or len(supplemental_uses) > 1
                 or any(not isinstance(row, SummaryUseSelection) for row in supplemental_uses)):
             raise SummaryUseError('INPUT_MODEL_USE_SCOPE_MISMATCH')
@@ -78,7 +94,8 @@ class SummaryAnalysisService:
         attempt = self._read_attempt(arguments, principal)
         if not isinstance(principal, TaskPrincipal) or attempt.principal != principal:
             raise AnalysisError('ANALYSIS_PRINCIPAL_MISMATCH')
-        self.contract.validate_request(attempt.request)
+        if not isinstance(attempt, FragmentAnalysisAttempt):
+            self.contract.validate_request(attempt.request)
         return attempt
 
     def _observations(self, arguments, attempt):
@@ -142,6 +159,9 @@ class SummaryAnalysisService:
 
         arguments = (actor, project_id, stage_id, attempt_id)
         attempt = self._attempt(arguments, principal)
+        if isinstance(attempt, FragmentAnalysisAttempt):
+            return advance_fragment(self, arguments, principal, cancel_requested=cancel_requested,
+                                    observation_budget=observation_budget)
         snapshot, _ = self._observations(arguments, attempt)
         dispatched = attempt.dispatched
         operation = 'observe'
@@ -225,6 +245,9 @@ class SummaryAnalysisService:
 
         arguments = (actor, project_id, stage_id, attempt_id)
         attempt = self._attempt(arguments, principal)
+        if isinstance(attempt, FragmentAnalysisAttempt):
+            return cancel_fragment(self, arguments, principal, timeout_seconds=timeout_seconds,
+                                   observation_budget=observation_budget)
         attempt = self.archive.request_analysis_cancel(*arguments)
         if not attempt.dispatched:
             return AnalysisCancellation('canceled', attempt_id, None, None)

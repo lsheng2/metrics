@@ -1,4 +1,12 @@
 from dataclasses import dataclass
+from functools import lru_cache
+from importlib.resources import files
+
+from jsonschema import Draft202012Validator
+from jsonschema.exceptions import SchemaError
+
+from .captures import ArchiveError
+from .summary_contracts import AnalysisError
 
 from .capture_values import canonical_bytes, content_hash, decode_json, sha256_bytes
 
@@ -53,3 +61,85 @@ class TaskProfileDefinition:
     @property
     def output_schema_sha256(self):
         return content_hash(self.output_schema)
+
+
+CURRENT_PROFILE_VERSIONS = {
+    'metrics.project_summary': '4', 'metrics.report_authoring': '1',
+    'metrics.project_summary_fragment': '1', 'metrics.project_summary_merge': '1',
+}
+PROFILE_FILES = {
+    ('metrics.project_summary_fragment', '1'): (
+        'project_summary_fragment.json', 'b9f54e7c1212473159b9f9d8e70da474ad6a339e1f95338d4770bba44feb0c7e',
+    ),
+    ('metrics.project_summary_merge', '1'): (
+        'project_summary_merge.json', '2777544431deb485e72fd795f2d07b1b1b3b7f9af7ef358d8d811cb1edb659d2',
+    ),
+    ('metrics.project_summary', '4'): (
+        'project_summary_v4.json', '8e5c9ab8b85e0a6c1e68d1239e936befe66ebf3848cb8acabf2bdc83552563e4',
+    ),
+    ('metrics.project_summary', '3'): (
+        'project_summary.json', '328c72f3e47dbf647e792d680c0d088c353d6e5fdf050f0d275e1aa0e5814fd6',
+    ),
+    ('metrics.report_authoring', '1'): (
+        'report_authoring.json', '021bd0461c3a127f6ad989d32d9baa2b8557303f09a5078824466cdda7a511f0',
+    ),
+}
+
+
+def _contains_reference(value):
+    if isinstance(value, dict):
+        return bool({'$ref', '$dynamicRef', '$recursiveRef'} & value.keys()) or any(
+            _contains_reference(item) for item in value.values()
+        )
+    if isinstance(value, list):
+        return any(_contains_reference(item) for item in value)
+    return False
+
+
+@lru_cache(maxsize=16)
+def _check_schema(schema_bytes):
+    schema = decode_json(schema_bytes)
+    if _contains_reference(schema):
+        raise ValueError('Profile schemas must be self-contained')
+    Draft202012Validator.check_schema(schema)
+
+
+def load_task_profile(profile_id, *, version=None, definition_sha256=None):
+    try:
+        if (version is None) != (definition_sha256 is None):
+            raise ValueError('Exact profile identity is incomplete')
+        selected_version = CURRENT_PROFILE_VERSIONS[profile_id] if version is None else version
+        name, digest = PROFILE_FILES[profile_id, selected_version]
+        if definition_sha256 is not None and definition_sha256 != digest:
+            raise ValueError('Profile definition differs')
+        raw = files('project_management.ai_profiles').joinpath(name).read_bytes()
+        if len(raw) > 1024 * 1024:
+            raise ValueError('Profile is too large')
+        value = decode_json(raw)
+        if value['id'] != profile_id or value['version'] != selected_version:
+            raise ValueError('Profile identity differs')
+        for key in ('input_schema', 'output_schema'):
+            _check_schema(canonical_bytes(value[key]))
+        profile = TaskProfileDefinition(canonical_bytes(value).decode('utf-8'))
+        if profile.definition_sha256 != digest:
+            raise ValueError('Immutable profile definition differs')
+        return profile
+    except (KeyError, TypeError, ValueError, OSError, SchemaError, ArchiveError):
+        raise AnalysisError('ANALYSIS_CONTRACT_INVALID') from None
+
+
+def load_task_profiles():
+    return tuple(load_task_profile(profile_id) for profile_id in CURRENT_PROFILE_VERSIONS)
+
+
+def load_fragment_recipe():
+    from .summary_fragment_contracts import FragmentRecipe
+
+    schema = canonical_bytes(decode_json(
+        files('project_management.ai_profiles').joinpath('summary_projection.schema.json').read_bytes(),
+    ))
+    digest = '7c0f67d1d588c5f54fdae0bb3872de26dbb91c546efc807d6fed019eb1159757'
+    if sha256_bytes(schema) != digest:
+        raise AnalysisError('ANALYSIS_CONTRACT_INVALID')
+    return FragmentRecipe(load_task_profile('metrics.project_summary_fragment'),
+                          load_task_profile('metrics.project_summary_merge'), schema.decode(), digest)

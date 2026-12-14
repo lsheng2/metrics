@@ -13,11 +13,11 @@ from project_management.app.domain.report_contracts import (
     ReportRow,
     ReportSelection,
     ReportSourceSnapshot,
-    SummaryReference,
 )
 from project_management.app.domain.report_authoring import AUTHORING_SCHEMA, AuthoredEdit, authored_edit_from_mapping, validate_template_snapshot
 from project_management.app.domain.report_authoring_revision import validate_revision_authoring_context
 from project_management.app.domain.report_presentation import ReportEdit, TemplateDefinition, TemplateSelection
+from project_management.app.domain.report_summary_reference import summary_ref_from_mapping
 
 
 MAX_COLLECTION = 10000
@@ -277,19 +277,6 @@ def day_from_mapping(value) -> ReportDay:
         _json_mapping(value['coverage']),
         tuple(row_from_mapping(item) for item in _list(value['rows'])),
         tuple(event_from_mapping(item) for item in _list(value['events'])),
-    )
-
-
-def summary_ref_from_mapping(value) -> SummaryReference:
-    _keys(value, {'summary_id', 'revision', 'target_capture_id', 'source_hash', 'input_hash', 'result_hash', 'owning_commit'})
-    return SummaryReference(
-        _str(value['summary_id']),
-        _positive_int(value['revision']),
-        validate_uuid_text(value['target_capture_id']),
-        validate_hash_text(value['source_hash']),
-        validate_hash_text(value['input_hash']),
-        validate_hash_text(value['result_hash']),
-        validate_git_commit_text(value['owning_commit']),
     )
 
 

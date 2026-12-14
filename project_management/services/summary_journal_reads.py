@@ -17,6 +17,8 @@ from project_management.app.domain.task_runs import TaskPrincipal
 from project_management.app.spi.archive_reads import ArchiveBlobRequest
 from project_management.app.api.ai_profiles import load_task_contract
 from project_management.services.summary_material import verified_accepted_material
+from project_management.services.summary_fragment_records import read_attempt as read_fragment_attempt, accepted_from_record
+from project_management.app.domain.summary_fragment_contracts import FragmentAnalysisAttempt
 
 
 def validate_principal(principal, owner_subject):
@@ -31,7 +33,7 @@ class SummaryJournalReads:
     def _decode_analysis_envelope(self, data, kind):
         value = decode_json(data)
         if (not isinstance(value, dict) or type(value.get('schema_version')) is not int
-                or value['schema_version'] != 2 or value.get('kind') != kind
+                or value['schema_version'] not in (2, 3) or value.get('kind') != kind
                 or not isinstance(value.get('payload'), dict)):
             raise AnalysisError('ANALYSIS_INVALID')
         validate_uuid(value.get('attempt_id'))
@@ -79,6 +81,12 @@ class SummaryJournalReads:
         validate_uuid(attempt_id)
         path = f'analysis_attempts/{attempt_id}/intent.json'
         envelope = self._analysis_envelope(repository, path, 'intent')
+        if envelope['schema_version'] == 3:
+            attempt = read_fragment_attempt(repository, attempt_id, envelope)
+            paths = tuple(repository.list_files(f'analysis_attempts/{attempt_id}')) if reuse_paths else None
+            if self._analysis_cancel_requested(repository, attempt_id, envelope, paths=paths):
+                attempt = replace(attempt, cancel_requested=True)
+            return attempt, envelope, paths
         try:
             data = dict(envelope['payload'])
             data['source_key'] = SourceChainKey(**data['source_key'])
@@ -156,7 +164,8 @@ class SummaryJournalReads:
         source_hash = content_hash(source_key)
         value = self._analysis_envelope(repository, path, 'accepted')
         try:
-            summary = AcceptedSummary(**value['payload']['summary'])
+            summary = (accepted_from_record(value['payload']['summary']) if value['schema_version'] == 3
+                       else AcceptedSummary(**value['payload']['summary']))
             if (value.get('source_key_hash') != source_hash or type(value.get('revision')) is not int
                     or value['revision'] != revision or type(summary.revision) is not int
                     or summary.revision != revision
@@ -195,12 +204,14 @@ class SummaryJournalReads:
             if value.get('summary_id') != summary_id:
                 continue
             attempt = self._analysis_attempt(repository, envelope['attempt_id'])
-            request = attempt.request
-            contract = load_task_contract(
-                request.profile_id, version=request.profile_version,
-                definition_sha256=request.profile_definition_sha256,
-                output_schema_sha256=request.output_schema_sha256,
-            )
+            contract = None
+            if not isinstance(attempt, FragmentAnalysisAttempt):
+                request = attempt.request
+                contract = load_task_contract(
+                    request.profile_id, version=request.profile_version,
+                    definition_sha256=request.profile_definition_sha256,
+                    output_schema_sha256=request.output_schema_sha256,
+                )
             chain = tuple(self._source_chain(repository, attempt.source_key, repository.head()))
             material = verified_accepted_material(
                 self, repository, attempt.source_key, contract, chain, through_revision=value.get('revision'),

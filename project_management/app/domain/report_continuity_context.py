@@ -1,4 +1,7 @@
 from datetime import date, datetime
+from dataclasses import asdict
+
+from project_management.app.domain.report_summary_reference import summary_ref_from_mapping
 from typing import Mapping
 
 from project_management.app.domain.capture_values import canonical_bytes, sha256_bytes
@@ -275,6 +278,8 @@ def _required_publication_ref(value):
 def _summary_ref(value):
     if value is None:
         return None
+    if isinstance(value, Mapping) and ('recipe' in value or 'projection_sha256' in value):
+        return asdict(summary_ref_from_mapping(value))
     expected = {'summary_id', 'revision', 'target_capture_id', 'source_hash', 'input_hash', 'result_hash', 'owning_commit'}
     if not isinstance(value, Mapping) or set(value) != expected:
         raise ReportError('REPORT_ARTIFACT_INVALID')

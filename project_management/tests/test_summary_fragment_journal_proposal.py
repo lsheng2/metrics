@@ -51,7 +51,6 @@ def assert_retained_receipts(case, archive, attempt, port):
     return receipts
 
 
-@pytest.mark.xfail(reason='W5.FRAG-03: draft original-key parent/child journal acceptance')
 def test_lost_fragment_start_reopens_original_request_without_later_dispatch():
     from project_management.app.api.ai_profiles import load_fragment_recipe
     from project_management.app.domain.summary_fragment_contracts import FragmentBudget
@@ -90,7 +89,6 @@ def test_lost_fragment_start_reopens_original_request_without_later_dispatch():
         assert not any(row.profile_id == MERGE_PROFILE for row in port.starts)
 
 
-@pytest.mark.xfail(reason='W5.FRAG-05: draft current-capture fence after an actual fragment result')
 def test_new_capture_fences_the_next_child_without_erasing_the_completed_receipt():
     from project_management.app.api.ai_profiles import load_fragment_recipe
     from project_management.app.domain.summary_fragment_contracts import FragmentBudget
@@ -111,7 +109,6 @@ def test_new_capture_fences_the_next_child_without_erasing_the_completed_receipt
         assert_retained_receipts(case, reopen(archive), attempt, port)
 
 
-@pytest.mark.xfail(reason='W5.FRAG-06: draft real-journal projection and production-reader acceptance')
 def test_all_fragments_and_one_merge_accept_once_and_reopen_through_production_reader():
     from project_management.app.api.ai_profiles import load_fragment_recipe
     from project_management.app.domain.summary_fragment_contracts import FragmentBudget
@@ -210,7 +207,6 @@ def test_merge_overflow_retains_each_paid_result_and_never_starts_merge():
 
 
 @pytest.mark.parametrize('condition', ['cancel', 'deadline', 'tokens-exhausted', 'total-unknown', 'estimated-total'])
-@pytest.mark.xfail(reason='W5.FRAG-09: draft inter-child admission barriers preserve runtime usage')
 def test_inter_child_barrier_stops_new_calls_but_keeps_completed_receipt(condition):
     from project_management.app.api.ai_profiles import load_fragment_recipe
     from project_management.app.domain.summary_fragment_contracts import FragmentBudget
@@ -252,7 +248,6 @@ def test_inter_child_barrier_stops_new_calls_but_keeps_completed_receipt(conditi
 
 
 @pytest.mark.parametrize('part', ['facts', 'comments', 'history'])
-@pytest.mark.xfail(reason='W5.FRAG-05: required primary coverage remains mandatory for explicit recipes')
 def test_incomplete_required_primary_coverage_refuses_before_any_dispatch(part):
     from project_management.app.api.ai_profiles import load_fragment_recipe
     from project_management.app.domain.summary_fragment_contracts import FragmentBudget
@@ -274,7 +269,6 @@ def test_incomplete_required_primary_coverage_refuses_before_any_dispatch(part):
         assert_no_acceptance(case, archive, key)
 
 
-@pytest.mark.xfail(reason='W5.FRAG-09: draft receipt-derived subsequent admission, not runtime token cap')
 def test_positive_remaining_budget_admits_second_call_then_actual_total_blocks_third():
     from project_management.app.api.ai_profiles import load_fragment_recipe, load_task_profile
     from project_management.app.domain.summary_fragment_contracts import FragmentBudget
@@ -316,7 +310,6 @@ def test_positive_remaining_budget_admits_second_call_then_actual_total_blocks_t
         assert_no_acceptance(case, reopened, key)
 
 
-@pytest.mark.xfail(reason='W5.FRAG-02/09: insufficient original start budget refuses before dispatch')
 def test_plan_cannot_expand_a_lower_original_start_budget():
     from project_management.app.api.ai_profiles import load_fragment_recipe
     from project_management.app.domain.summary_fragment_contracts import FragmentBudget

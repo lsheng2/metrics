@@ -18,7 +18,7 @@ from project_management.storage.paths import (
     ensure_empty_or_identity_root,
     read_bytes,
     safe_relative_path,
-    validate_uuid,
+    validate_uuid, validate_analysis_path,
     write_bytes,
 )
 
@@ -288,17 +288,7 @@ class CaptureArchiveRepository(StageRepository):
             if type(data) is not bytes:
                 raise ArchiveError('ARCHIVE_MANIFEST_INVALID')
             if namespace == 'analysis_attempts':
-                if len(parts) < 3:
-                    raise ArchiveError('UNSAFE_PATH')
-                validate_uuid(parts[1])
-                valid = (len(parts) == 3 and parts[2] in {
-                    'intent.json', 'dispatch.json', 'cancel.json', 'settlement.json',
-                }) or (
-                    len(parts) == 4 and parts[2] == 'observations'
-                    and re.fullmatch('[0-9]{8}\\.json', parts[3]) and int(parts[3][:8]) > 0
-                )
-                if not valid:
-                    raise ArchiveError('UNSAFE_PATH')
+                validate_analysis_path(parts)
             if namespace in {'accepted_summaries', 'analysis_adoptions'} and not (
                 len(parts) == 3 and re.fullmatch('[a-f0-9]{64}', parts[1])
                 and re.fullmatch('[0-9]{8}\\.json', parts[2]) and int(parts[2][:8]) > 0

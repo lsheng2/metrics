@@ -7,6 +7,7 @@ from project_management.app.domain.run_admission_values import original_operatio
 from project_management.app.domain.run_contracts import RunError
 from project_management.app.domain.run_values import TERMINAL_STATES, validate_uuid_text
 from project_management.app.domain.summary_contracts import AnalysisError
+from project_management.app.domain.summary_fragment_contracts import FragmentAnalysisAttempt
 from project_management.storage.project_operation_discovery import (
     list_operation_locations,
     read_operation_recovery_candidate,
@@ -36,6 +37,9 @@ class ProjectRunRecoveryService:
         if analysis is None:
             raise RunError('RUN_UNAVAILABLE')
         attempt = self.run_service.archive.read_analysis_attempt(*arguments, attempt_id)
+        if isinstance(attempt, FragmentAnalysisAttempt):
+            # Existing project operations carry a single-profile binding, not a fragment recipe.
+            raise AnalysisError('ANALYSIS_CONTRACT_INVALID')
         if not attempt.dispatched:
             raise AnalysisError('ANALYSIS_ATTEMPT_PENDING')
         if item.source_key_hash != content_hash(attempt.source_key):

@@ -70,7 +70,6 @@ def prepare_plan(raw, *, parent_key=PARENT):
                                principal=PRINCIPAL, deadline_at=DEADLINE)
 
 
-@pytest.mark.xfail(reason='W5.FRAG-01: approved lossless planner not implemented')
 def test_unicode_single_record_reconstructs_exactly_with_bounded_task_payloads():
     from project_management.app.domain.summary_fragment_plan import restore_fragment_input
 
@@ -118,7 +117,6 @@ def test_unicode_single_record_reconstructs_exactly_with_bounded_task_payloads()
     assert {pointer: bytes(raw) for pointer, raw in delivered.items()} == records
 
 
-@pytest.mark.xfail(reason='W5.FRAG-02: approved plan identity and budget guards not implemented')
 def test_plan_identity_reopens_without_budget_expansion_and_refuses_unrepresentable_input():
     from project_management.app.domain.summary_fragment_plan import read_fragment_plan
 
@@ -149,7 +147,6 @@ def test_plan_identity_reopens_without_budget_expansion_and_refuses_unrepresenta
         read_fragment_plan(canonical_bytes(forged).decode('utf-8'))
 
 
-@pytest.mark.xfail(reason='W5.FRAG-02: exact fragment and merge contracts are not registered')
 def test_explicit_recipe_profiles_match_frozen_contract_assets():
     from project_management.app.api.ai_profiles import load_task_profile
 

@@ -1,0 +1,228 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "base_summary_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "binding": {
+      "additionalProperties": false,
+      "properties": {
+        "principal_id": {
+          "maxLength": 16000,
+          "minLength": 1,
+          "type": "string"
+        },
+        "project_id": {
+          "maxLength": 16000,
+          "minLength": 1,
+          "type": "string"
+        },
+        "provider": {
+          "maxLength": 16000,
+          "minLength": 1,
+          "type": "string"
+        },
+        "rule_hash": {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "site": {
+          "maxLength": 16000,
+          "minLength": 1,
+          "type": "string"
+        },
+        "stable_id": {
+          "maxLength": 16000,
+          "minLength": 1,
+          "type": "string"
+        },
+        "stage_id": {
+          "maxLength": 16000,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "project_id",
+        "stage_id",
+        "provider",
+        "site",
+        "stable_id",
+        "rule_hash",
+        "principal_id"
+      ],
+      "type": "object"
+    },
+    "blockers": {
+      "description": "Exact ref_id values copied from input.evidence only. Use an empty array when none. Never include prose, labels, explanations, or bracket citations.",
+      "items": {
+        "maxLength": 16000,
+        "minLength": 1,
+        "pattern": "^(?:(?:archived:[^:]+:)?(?:fields|comment:.+|history:.+)|supplemental:[a-f0-9-]{36}:[a-f0-9-]{36}:(?:fields|comment:.+|history:.+))$",
+        "type": "string"
+      },
+      "maxItems": 64,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "current_position": {
+      "maxLength": 16000,
+      "minLength": 1,
+      "type": "string"
+    },
+    "evidence": {
+      "description": "Exact ref_id values copied from input.evidence that support the summary. Reference IDs only, without prose or bracket citations.",
+      "allOf": [
+        {
+          "items": {
+            "maxLength": 16000,
+            "minLength": 1,
+            "pattern": "^(?:(?:archived:[^:]+:)?(?:fields|comment:.+|history:.+)|supplemental:[a-f0-9-]{36}:[a-f0-9-]{36}:(?:fields|comment:.+|history:.+))$",
+            "type": "string"
+          },
+          "maxItems": 64,
+          "type": "array",
+          "uniqueItems": true
+        }
+      ],
+      "minItems": 1
+    },
+    "kind": {
+      "const": "summary"
+    },
+    "limitations": {
+      "description": "Exact ref_id values copied from input.evidence only. Use an empty array when none. Never include prose, labels, explanations, or bracket citations; the application supplies the input-scope notice.",
+      "items": {
+        "maxLength": 16000,
+        "minLength": 1,
+        "pattern": "^(?:(?:archived:[^:]+:)?(?:fields|comment:.+|history:.+)|supplemental:[a-f0-9-]{36}:[a-f0-9-]{36}:(?:fields|comment:.+|history:.+))$",
+        "type": "string"
+      },
+      "maxItems": 64,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "next_actions": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "maxLength": 16000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "evidence": {
+            "description": "Exact ref_id values copied from input.evidence that support this action. Reference IDs only, without prose or bracket citations.",
+            "allOf": [
+              {
+                "items": {
+                  "maxLength": 16000,
+                  "minLength": 1,
+                  "pattern": "^(?:(?:archived:[^:]+:)?(?:fields|comment:.+|history:.+)|supplemental:[a-f0-9-]{36}:[a-f0-9-]{36}:(?:fields|comment:.+|history:.+))$",
+                  "type": "string"
+                },
+                "maxItems": 64,
+                "type": "array",
+                "uniqueItems": true
+              }
+            ],
+            "minItems": 1
+          },
+          "owner_basis": {
+            "enum": [
+              "explicit",
+              "suggested",
+              "unknown"
+            ]
+          },
+          "owner_confirmed": {
+            "const": false
+          },
+          "owner_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "owner_quote": {
+            "maxLength": 16000,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "state": {
+            "enum": [
+              "open",
+              "in_progress",
+              "blocked",
+              "done",
+              "unknown"
+            ]
+          }
+        },
+        "required": [
+          "action",
+          "owner_id",
+          "owner_basis",
+          "owner_quote",
+          "owner_confirmed",
+          "state",
+          "evidence"
+        ],
+        "type": "object"
+      },
+      "maxItems": 64,
+      "type": "array"
+    },
+    "output_language": {
+      "const": "en"
+    },
+    "target_capture_id": {
+      "maxLength": 16000,
+      "minLength": 1,
+      "type": "string"
+    },
+    "verification": {
+      "maxLength": 16000,
+      "minLength": 1,
+      "type": "string"
+    },
+    "what": {
+      "maxLength": 16000,
+      "minLength": 1,
+      "type": "string"
+    },
+    "recipe": {
+      "const": "summary_fragments_v1"
+    },
+    "input_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  },
+  "required": [
+    "kind",
+    "binding",
+    "recipe",
+    "base_summary_id",
+    "target_capture_id",
+    "output_language",
+    "what",
+    "current_position",
+    "verification",
+    "next_actions",
+    "blockers",
+    "limitations",
+    "evidence",
+    "input_hash"
+  ],
+  "title": "Application-owned summary_fragments_v1 candidate projection",
+  "type": "object",
+  "$id": "urn:metrics:summary-fragment-projection:1",
+  "$comment": "Application additionally rejects canonical candidate bytes above 65536; this is not a model output schema."
+}

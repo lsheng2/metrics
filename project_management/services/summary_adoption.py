@@ -5,6 +5,7 @@ from project_management.app.domain.capture_values import canonical_bytes, conten
 from project_management.app.domain.captures import ArchiveError
 from project_management.app.domain.summary_contracts import AnalysisError
 from project_management.app.domain.contracts import ProjectError
+from project_management.app.domain.summary_fragment_contracts import FragmentAcceptedSummary
 
 
 class SummaryAdoptions:
@@ -13,14 +14,16 @@ class SummaryAdoptions:
 
     def _adoption_binding(self, repository, item):
         summary = item.summary
+        identity = ({'recipe': summary.recipe, 'projection_schema_sha256': summary.projection_schema_sha256,
+                     'plan_digest': summary.plan_digest} if isinstance(summary, FragmentAcceptedSummary)
+                    else {'profile_definition_sha256': summary.profile_definition_hash})
         return {
-            'project_id': repository.project.id, 'stage_id': repository.stage.id,
+            **identity, 'project_id': repository.project.id, 'stage_id': repository.stage.id,
             'owner_subject': repository.owner_subject,
             'source_key_hash': content_hash(item.attempt.source_key),
             'summary_id': summary.summary_id, 'revision': summary.revision,
             'candidate_sha256': content_hash(summary.candidate),
             'target_capture_id': summary.target_capture_id, 'source_hash': summary.source_hash,
-            'profile_definition_sha256': summary.profile_definition_hash,
         }
 
     def _validate_adoption(self, repository, item, path):
@@ -41,7 +44,8 @@ class SummaryAdoptions:
         self._validate_adoption(repository, item, path)
         return True
 
-    def _trusted_analysis_baseline(self, repository, source_key, material, *, contract=None, model_identity=None):
+    def _trusted_analysis_baseline(self, repository, source_key, material, *, contract=None, model_identity=None,
+                                   recipe=None):
         items = {self._adoption_path(item): item for item in material}
         adopted = []
         for path in repository.list_files(f'analysis_adoptions/{content_hash(source_key)}'):
@@ -49,7 +53,12 @@ class SummaryAdoptions:
                 raise AnalysisError('ANALYSIS_INVALID')
             item = items[path]
             self._validate_adoption(repository, item, path)
-            if contract is not None and item.summary.profile_definition_hash != contract.definition_hash:
+            fragmented = isinstance(item.summary, FragmentAcceptedSummary)
+            if recipe is not None:
+                if (not fragmented or item.summary.recipe != recipe.name
+                        or item.summary.projection_schema_sha256 != recipe.projection_schema_sha256):
+                    continue
+            elif fragmented or contract is not None and item.summary.profile_definition_hash != contract.definition_hash:
                 continue
             try:
                 self._require_summary_current(repository, item.dependencies, model_identity=model_identity)

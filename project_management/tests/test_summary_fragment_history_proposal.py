@@ -52,7 +52,6 @@ class LegacyPort:
 
 
 @pytest.mark.parametrize('version', ['3', '4'])
-@pytest.mark.xfail(reason='W5.FRAG-07: draft unchanged legacy acceptance beside an explicit new recipe')
 def test_legacy_accepted_bytes_and_adoption_survive_new_recipe_without_trusted_baseline_promotion(monkeypatch, version):
     from project_management.app.api.ai_profiles import CURRENT_PROFILE_VERSIONS, load_fragment_recipe
     from project_management.app.domain.summary_fragment_contracts import FragmentBudget
@@ -129,7 +128,6 @@ def test_legacy_accepted_bytes_and_adoption_survive_new_recipe_without_trusted_b
 
 
 @pytest.mark.parametrize('version', ['3', '4'])
-@pytest.mark.xfail(reason='W5.FRAG-07: draft unresolved legacy request retains its own recovery path')
 def test_unknown_legacy_request_never_becomes_a_fragment_fallback(monkeypatch, version):
     from project_management.app.api.ai_profiles import CURRENT_PROFILE_VERSIONS, load_fragment_recipe
     from project_management.app.domain.summary_fragment_contracts import FragmentBudget

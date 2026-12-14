@@ -8,6 +8,7 @@ from project_management.app.domain.report_contracts import ReportError, ReportSe
 from project_management.app.domain.run_contracts import ItemRunResult, RunError
 from project_management.app.domain.run_values import draft_command_id, parse_instant
 from project_management.app.domain.summary_contracts import AnalysisError
+from project_management.app.domain.summary_fragment_contracts import FragmentAnalysisAttempt
 from project_management.app.domain.summary_input import complete_source
 from project_management.services.project_run_daily_worker import (
     draft_daily,
@@ -195,6 +196,8 @@ class ProjectRunWorker:
             attempt = self.run_service.archive.read_analysis_attempt(
                 actor, project_id, stage_id, current_result.attempt_id,
             )
+            if isinstance(attempt, FragmentAnalysisAttempt):
+                raise AnalysisError('ANALYSIS_CONTRACT_INVALID')
         except AnalysisError as error:
             return self._record_item(actor, project_id, stage_id, operation, key_hash,
                                      ItemRunResult(key_hash, 'pending', current_result.attempt_id,

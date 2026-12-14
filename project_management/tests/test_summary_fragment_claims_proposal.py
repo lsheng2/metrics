@@ -11,7 +11,6 @@ from project_management.app.domain.summary_contracts import AnalysisError
 from project_management.tests.test_summary_fragment_plan_proposal import logical_input, prepare_plan
 
 
-@pytest.mark.xfail(reason='W5.FRAG-04: approved fragment claim authority not implemented')
 def test_valid_inherited_claims_preserve_lineage_and_unseen_or_forged_claims_are_refused():
     from project_management.app.domain.summary_fragment_claims import (
         select_merge_claims, validate_fragment_claims,
@@ -140,7 +139,6 @@ def unknown_action(text):
             'owner_quote': None, 'owner_confirmed': False, 'state': 'open'}
 
 
-@pytest.mark.xfail(reason='W5.FRAG-06: exact app-owned projection and inherited lineage are not implemented')
 def test_projection_matches_literal_golden_and_retains_every_selected_span_in_order():
     from jsonschema import Draft202012Validator
     from project_management.app.domain.summary_fragment_claims import assemble_summary_projection
@@ -232,7 +230,6 @@ def test_projection_matches_literal_golden_and_retains_every_selected_span_in_or
     assert not hasattr(result, 'run_result')
 
 
-@pytest.mark.xfail(reason='W5.FRAG-06: canonical projection byte overflow must refuse without truncation')
 def test_projection_byte_overflow_refuses_even_when_individual_claims_fit():
     from project_management.app.domain.summary_fragment_claims import assemble_summary_projection
 
@@ -257,7 +254,7 @@ def test_projection_byte_overflow_refuses_even_when_individual_claims_fit():
         ('verification', {'kind': 'verification', 'value': 'The supplied record requests validation.',
                           'citations': [actions[0][1]]}),
     ]
-    long_action = 'Rerun validation. ' * 900
+    long_action = 'Rerun validation. ' * 880
     assert len(long_action) <= 16000
     for index, (_, citation) in enumerate(actions[:5]):
         claims.append((f'action-{index}', {'kind': 'next_action', 'value': unknown_action(long_action),

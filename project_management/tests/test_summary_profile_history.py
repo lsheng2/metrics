@@ -3,7 +3,7 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 
-from project_management.app.api import ai_profiles
+from project_management.app.domain import ai_profiles
 from project_management.app.domain.ai_profiles import TaskProfileDefinition
 from project_management.app.domain.capture_values import canonical_bytes, decode_json
 from project_management.app.domain.summary_contracts import AnalysisError

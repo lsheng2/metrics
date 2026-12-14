@@ -11,7 +11,6 @@ from project_management.tests.test_summary_fragment_journal_proposal import stop
 
 
 @pytest.mark.parametrize('window', ['before-first-start', 'before-merge', 'during-merge-result'])
-@pytest.mark.xfail(reason='W5.FRAG-05: recipe-aware accepted-revision dispatch and acceptance fences')
 def test_late_real_acceptance_moves_cas_without_changing_capture_or_mocking_business_logic(window):
     from project_management.app.api.ai_profiles import load_fragment_recipe
     from project_management.app.domain.summary_fragment_contracts import FragmentBudget
