@@ -53,6 +53,8 @@ class SupplementalInputService:
             raise InputGrantError('INPUT_GRANT_SCOPE_MISMATCH')
         if stage.descriptor.provider_id != 'jira':
             raise InputGrantError('INPUT_PART_UNQUALIFIED')
+        if stage.source_status == 'unavailable':
+            raise ProjectError('SOURCE_UNAVAILABLE')
         if stage.source_status != 'current':
             raise ProjectError('SOURCE_CHANGED')
         # Frozen-list descriptors preserve provenance, not current profile eligibility.
