@@ -63,11 +63,12 @@ class FragmentJournal:
             self._append_fragment(repository, attempt_id, 'intent', attempt_payload(attempt), path)
             return AnalysisPreparation('ready', self._analysis_attempt(repository, attempt_id))
 
-    def _append_fragment(self, repository, attempt_id, kind, payload, path):
+    def _append_fragment(self, repository, attempt_id, kind, payload, path, *, expected_head=...):
         envelope = self._analysis_event(attempt_id, kind, payload)
         envelope['schema_version'] = 3
         record_id = str(uuid.uuid5(uuid.UUID(attempt_id), path))
-        self._commit_analysis_event(repository, record_id, 'analysis_attempts', path, envelope)
+        self._commit_analysis_event(repository, record_id, 'analysis_attempts', path, envelope,
+                                    expected_head=expected_head)
 
     def _require_fragment_current_use(self, repository, prepared, model_identity):
         from project_management.app.domain.summary_use import SummaryUseError
@@ -127,6 +128,7 @@ class FragmentJournal:
     def claim_fragment_dispatch(self, actor, project_id, stage_id, attempt_id, principal, *, cancel_requested=None,
                                 model_identity=None):
         with self._analysis_repository(actor, project_id, stage_id) as repository:
+            expected_head = repository.head()
             attempt = self._analysis_attempt(repository, attempt_id)
             if attempt.principal != principal:
                 raise AnalysisError('ANALYSIS_PRINCIPAL_MISMATCH')
@@ -153,11 +155,13 @@ class FragmentJournal:
             intent = self._analysis_envelope(repository, prefix + '/intent.json', 'intent')
             self._append_fragment(repository, attempt_id, 'fragment_request',
                                   {'intent_hash': content_hash(intent), 'request': request},
-                                  run_prefix(attempt, request.client_run_key) + '/request.json')
+                                  run_prefix(attempt, request.client_run_key) + '/request.json',
+                                  expected_head=expected_head)
             return request, True
 
     def record_fragment_observation(self, actor, project_id, stage_id, attempt_id, principal, request, snapshot):
         with self._analysis_repository(actor, project_id, stage_id, observation=True) as repository:
+            expected_head = repository.head()
             attempt = self._analysis_attempt(repository, attempt_id)
             if attempt.principal != principal:
                 raise AnalysisError('ANALYSIS_PRINCIPAL_MISMATCH')
@@ -182,10 +186,11 @@ class FragmentJournal:
                 raise AnalysisError('ANALYSIS_OBSERVATION_LIMIT')
             self._append_fragment(repository, attempt_id, 'fragment_observation',
                                   {'request_hash': content_hash(request), kind: snapshot},
-                                  prefix + f'/{count + 1:08d}.json')
+                                  prefix + f'/{count + 1:08d}.json', expected_head=expected_head)
 
     def record_fragment_receipt(self, actor, project_id, stage_id, attempt_id, principal, request, snapshot, result):
         with self._analysis_repository(actor, project_id, stage_id, observation=True) as repository:
+            expected_head = repository.head()
             attempt = self._analysis_attempt(repository, attempt_id)
             if attempt.principal != principal:
                 raise AnalysisError('ANALYSIS_PRINCIPAL_MISMATCH')
@@ -200,11 +205,13 @@ class FragmentJournal:
             if request.client_run_key != attempt.plan.merge_key:
                 validate_fragment_claims(attempt.plan, request.client_run_key, output)
             self._append_fragment(repository, attempt_id, 'fragment_receipt', receipt,
-                                  run_prefix(attempt, request.client_run_key) + '/receipt.json')
+                                  run_prefix(attempt, request.client_run_key) + '/receipt.json',
+                                  expected_head=expected_head)
 
     def accept_fragment_analysis(self, actor, project_id, stage_id, attempt_id, principal, *, cancel_requested=None,
                                  model_identity=None):
         with self._analysis_repository(actor, project_id, stage_id) as repository:
+            expected_head = repository.head()
             attempt = self._analysis_attempt(repository, attempt_id)
             if attempt.principal != principal:
                 raise AnalysisError('ANALYSIS_PRINCIPAL_MISMATCH')
@@ -237,5 +244,6 @@ class FragmentJournal:
             envelope.update(schema_version=3, source_key_hash=key_hash, revision=accepted.revision)
             record_id = str(uuid.uuid5(uuid.UUID(stage_id), f'accepted:{key_hash}:{accepted.revision:08d}'))
             self._commit_analysis_event(repository, record_id, 'accepted_summaries',
-                                        f'accepted_summaries/{key_hash}/{accepted.revision:08d}.json', envelope)
+                                        f'accepted_summaries/{key_hash}/{accepted.revision:08d}.json', envelope,
+                                        expected_head=expected_head)
             return accepted

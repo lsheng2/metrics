@@ -188,6 +188,8 @@ def drive(case, service, attempt):
         step = advance(case, service, attempt)
         if step.state == 'accepted':
             return step.accepted
+        if step.state == 'unknown' and step.error_code == 'runtime_call_timeout':
+            continue
         assert step.state in {'queued', 'running'}, (step.state, step.error_code)
     raise AssertionError('The bounded scripted task sequence did not reach acceptance.')
 

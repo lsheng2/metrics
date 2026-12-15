@@ -330,9 +330,10 @@ class SummaryJournal(FragmentJournal, SummaryAuthority, SummaryAdoptions, Summar
         record_id = str(uuid.uuid5(uuid.UUID(attempt_id), event_name or kind))
         self._commit_analysis_event(repository, record_id, 'analysis_attempts', path, envelope)
 
-    def _commit_analysis_event(self, repository, record_id, namespace, path, envelope):
+    def _commit_analysis_event(self, repository, record_id, namespace, path, envelope, *, expected_head=...):
         payload = canonical_bytes(envelope)
         admit(self.config.root, repository.stage_root, repository.archive / namespace,
               self.config.limits, finalize_growth(1, len(payload)))
-        repository.append_record(record_id, namespace, {path: payload}, expected_head=repository.head(),
+        head = repository.head() if expected_head is ... else expected_head
+        repository.append_record(record_id, namespace, {path: payload}, expected_head=head,
                                  record_fingerprint=content_hash(envelope))

@@ -10,7 +10,7 @@ from project_management.app.api.ai_profiles import load_fragment_recipe, load_ta
 from project_management.tests.supplemental_ai_proposal_support import (
     capture_example, revoke_use, source,  # noqa: F401
 )
-from project_management.tests.summary_fragment_support import advance
+from project_management.tests.summary_fragment_support import advance, drive
 from project_management.tests.test_summary_fragment_authority_proposal import (
     FRAGMENT_PROFILE, MERGE_PROFILE, actor_arguments, setup, use_for,
 )
@@ -146,3 +146,53 @@ def test_shared_fence_driver_preserves_acceptance_refusal_and_iteration_bound(st
     with pytest.raises(AssertionError):
         stop_without_acceptance(case, service, attempt)
     assert service.calls == (1 if state == 'accepted' else 80)
+
+
+def test_success_driver_reaches_actual_model_fence_after_recoverable_unknown():
+    case = SimpleNamespace(actor='actor', project=SimpleNamespace(id='project'),
+                           stage=SimpleNamespace(id='stage'), principal=lambda: 'principal')
+    attempt = SimpleNamespace(attempt_id='original-attempt')
+
+    class PendingThenDenied:
+        calls = 0
+
+        def advance(self, actor, project_id, stage_id, attempt_id, *, principal):
+            assert (actor, project_id, stage_id, attempt_id, principal) == (
+                'actor', 'project', 'stage', 'original-attempt', 'principal',
+            )
+            self.calls += 1
+            if self.calls == 1:
+                return AnalysisStep('unknown', attempt_id, error_code='runtime_call_timeout')
+            raise SummaryUseError('INPUT_MODEL_USE_SCOPE_MISMATCH')
+
+    service = PendingThenDenied()
+    with pytest.raises(ProjectError) as denied:
+        drive(case, service, attempt)
+    assert denied.value.code == 'INPUT_MODEL_USE_SCOPE_MISMATCH'
+    assert service.calls == 2
+
+
+@pytest.mark.parametrize(('state', 'code', 'calls'), [
+    ('unknown', 'runtime_call_timeout', 80),
+    ('unknown', None, 1),
+    ('rejected', 'runtime_call_timeout', 1),
+])
+def test_success_driver_preserves_failure_and_iteration_bounds(state, code, calls):
+    case = SimpleNamespace(actor='actor', project=SimpleNamespace(id='project'),
+                           stage=SimpleNamespace(id='stage'), principal=lambda: 'principal')
+    attempt = SimpleNamespace(attempt_id='original-attempt')
+
+    class RepeatingObservation:
+        count = 0
+
+        def advance(self, actor, project_id, stage_id, attempt_id, *, principal):
+            assert (actor, project_id, stage_id, attempt_id, principal) == (
+                'actor', 'project', 'stage', 'original-attempt', 'principal',
+            )
+            self.count += 1
+            return AnalysisStep(state, attempt_id, error_code=code)
+
+    service = RepeatingObservation()
+    with pytest.raises(AssertionError):
+        drive(case, service, attempt)
+    assert service.count == calls

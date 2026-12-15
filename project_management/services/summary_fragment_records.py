@@ -1,4 +1,5 @@
 """Codecs and exact child bindings for the explicit fragment journal variant."""
+from contextlib import nullcontext
 from dataclasses import replace
 from datetime import datetime
 import uuid
@@ -174,9 +175,16 @@ def run_prefix(attempt, key):
 def read_runs(archive, repository, attempt):
     """Execution truth comes from original child records, never accepted copies."""
     prefix = f'analysis_attempts/{attempt.attempt_id}'
-    paths = set(repository.list_files(prefix))
-    ordered = sorted(paths)
-    contents = repository.read_files(tuple(ArchiveBlobRequest(repository.head(), path) for path in ordered))
+    # Preserve the existing per-batch quota and lifetime: only load bytes in
+    # this pinned view; replay and historical validation happen after closure.
+    # Report readers already carry a fixed commit and expose the read batch
+    # without a view factory; do not unwrap them or move their pinned head.
+    open_view = getattr(repository, 'open_read_view', None)
+    with open_view() if open_view is not None else nullcontext(repository) as view:
+        paths = set(view.list_files(prefix))
+        ordered = sorted(paths)
+        head = view.head()
+        contents = view.read_files(tuple(ArchiveBlobRequest(head, path) for path in ordered))
     stored_bytes = dict(zip(ordered, contents, strict=True))
 
     def envelope_at(path, kind):
