@@ -28,6 +28,8 @@ def stop_without_acceptance(case, service, attempt, **kwargs):
         except AnalysisError as error:
             return error.code
         assert step.state != 'accepted', 'A fenced parent cannot advance accepted revision.'
+        if step.state == 'unknown' and step.error_code == 'runtime_call_timeout':
+            continue
         if step.state not in {'queued', 'running'}:
             return step.error_code or step.state
     raise AssertionError('The bounded advance loop never reported a stopping condition.')
