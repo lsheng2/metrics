@@ -4,10 +4,10 @@ This is the sole execution authority; historical checkboxes are not current task
 
 ## Now / Next / Blockers
 
-Now: F1仅_stage两行修复，原失败＋新adoption测试2PASS；同入口/实际消费者130PASS。owner批准的无观测包装复测＋18未执行项本段19/19PASS、0新失败、0未执行，全部300s/5s自有Job正常complete-empty、无紧急清理，10s read-view限制未改；与已核验同源3项合为protection22项资格支持，不冒称本段fresh22。2833源码/174runtime及原环境绑定未变，上述定向跑次身份为a03fd24＋当时未提交F1补丁/测试，不回写成clean HEAD。权威回执f1-protection-resume-01/final-verification.json SHA4a52a90baff09eb23ceaa3c6770bafa6b432c2643ab55bc2aa4353a9bc2b476b；11:31:28起，12:15:51执行结束、12:18:00核验完成（46.538min/60min），Job累计2377.722s。原REPORT_STORAGE_UNAVAILABLE/view_deadline_expired失败回执保留且根因未明，不被此次PASS解释或删除；F1独立review已complete1/1（1次PASS、0FAIL/发现/修复轮，P0–P3/BLOCKER均0；f1-review-state-01.json，静态未重跑测试），两文件代码提交509387e；最终完整242及compute_done仍待执行。
+Now: owner批准的helper-only修复已提交fe44b8e：仅对unknown/runtime_call_timeout在原80次循环中继续原key观察，所有既有Assert/其余模块AST与manifest未变，生产代码未改。影响驱动定向资格30PASS（17冻结消费者＋3未映射＋9纯guard＋1真实恢复），22个normal/complete-empty Job，2834源码/174runtime绑定不变；独立静态gate complete1/1、零P0–P3/BLOCKER，1次PASS、0发现/修复轮，review过程计时n/a。15:40:08起、16:28:05执行结束、16:30:05核验完成（49.957min/60min）；fence-helper-regression-02/final-verification.json SHA50ee06474880aa130d25ed2e486b56b486124f94d4484d53cff6152b1ded5bce。F1代码509387e及其历史资格不重做。旧101ff26的8PASS/1FAIL/233未执行、Git10s失败和新测试double构造错误均保留，未用新PASS回写旧成绩；最终fresh242/compute_done仍待新冻结候选。
 Diagnostic: owner批准的一次透明计时Job已完成（f1-readview-diag-01），exact原case在观测下1PASS，147.673s Job，normal/complete-empty；不是资格重验或原失败关闭。记录52个read-view、1113事件无截断，原预算均10s，最长观测view0.747s，未复现过期；两次finalize总体20.146s/55.344s包含多个阶段，不能与单view预算混比或叠加嵌套时间。2833受测源码前后hash不变，生产/fixture未改，原失败保留；尚不能归因为宿主偶发或声称没有性能问题。
-Next: F1产品审查已通过；元数据独立提交后从干净HEAD冻结最终候选，完整fresh242，不在例行阶段边界再停。最终段270min从2026-12-15T13:14:09.830452Z到17:44:09.830452Z（含冻结/核验/compute_done），预算final-f1-budget-01.json；旧实测约208.1min Job＋61.9min余量，独立预检认为合理但非完成承诺。运行final-f1-tools-01/final_f1_qualification.py，单例原300s/5s、view10s、host隔离、0重试、最终预留180s。四项控制器预检问题及分类反例已修正、8项合成自检通过；不属于产品修改/资格。允许仅明确普通断言失败且自有清理已证实排空时继续收集，整体仍FAIL；漂移/基础设施/清理/预算异常立即停。原超时证据及外部/人工边界保留。
-Engineering gates: F1映射/adoption回归、同入口/消费者资格及protection支持、一次独立改动类审查已完成；代码/元数据已分开allowlist。剩余最终候选完整242fresh＋compute_done及发布回执/远端核验；旧219和定向资格仅作依赖限定支持，不冒称最终fresh。
+Next: 依owner睡眠自主执行与impact-first决定，完成元数据独立提交/推送/远端核验后冻结fe44b8e工程候选，完整fresh242一次；不是旧233尾部续跑或复写旧失败。新候选最终段270min：2026-12-15T16:38:16.887973Z–21:08:16.887973Z，final-helper-budget-01.json保留旧阶段起止/失败身份；更新17个实际耗时后，历史Job约215.26min＋绑定约20.17min，余约34.58min覆盖准备/核验/波动，不承诺完成时间。原单Job300s/5s、30s观察/10sview、0重试和最终180s预留不变；严格失败分类/漂移/清理/预算停止。脚本final-helper-tools-01/final_f1_qualification.py保留原校验机制，只更新已通过30项的源码基线/clean review前置条件及独立输出命名。历史第9项实际返回码和Git log10.010783s超时根因仍未证实，不由helper修复关闭。
+Engineering gates: 已执行根因类证明→242逐项影响处置→owner批准helper差异→定向30资格/独立复核；没有先扫233再修复。矩阵覆盖17直接消费者（含5已PASS、1FAIL、11未跑）＋3未映射；另222未跑项没有该helper调用路径，但不冒称fresh或证明所有旧F1依赖无影响。余下新冻结候选完整242、compute_done及发布差异核验；保留部署/真实provider/数据及Checkpoint2独立门。
 External dependencies: HSD受限授权、部署/数据根、旧state/data-remote、Outlook/live及单独授权的真实provider验证继续单列，不因本轮修复或睡眠自决扩权。
 Human decisions: summary_adoption unavailable策略已由owner确认；是否增加fragment操作入口、Checkpoint2、archive和main合并仍为单独人工决定。当前交付范围明确service-API-only，worker/recovery拒绝fragment；SoC、SDK路线图及统一两套reducer不是本轮收口阻塞项。
 Authority/assumptions: owner explicitly authorized current/future scoped commands, commits and code-origin pushes2026-12-13 without per-packet approval (early-stage, sole developer). Keep allowlists/gates/remote-SHA checks; main merge, real-data migration/export, live actions, activation and Checkpoint2/archive remain separate.
@@ -25,6 +25,8 @@ Authority/assumptions: owner explicitly authorized current/future scoped command
 - **停止**：定向层遇独立新失败类先重评；最终层可汇总安全断言失败但整体仍FAIL。源码漂移、清理不完整、基础设施/所有权或安全异常立即停止；不边跑边改、不放宽断言，不把复测PASS当作原失败根因。
 
 ## Current Owner Decisions
+- 2026-12-16 00:04 CST owner再次明确睡眠期间持续长执行至原topic真实收口、问题由executor自行作最佳决定、设计判断交独立subagent复核，不在中间例行停工；保留全部失败与预算历史，工程/外部/人工门分开，不据此伪造Checkpoint2或暗改既有断言、原请求期限、真实provider/data-export边界。
+- Checkpoint 1: helper-only amendment approved2026-12-15 against101ff26：owner选择“批准仅helper修复”，仅允许test_summary_fragment_journal_proposal.py::stop_without_acceptance对unknown/runtime_call_timeout继续原key观察；保留80次上限、全部既有业务断言及原期限，不改生产代码。限定60min定向验证/独立复核，原Git10s超时不被此修复关闭；不批准全量续跑或额外90min。
 - 2026-12-15 19:31 CST owner明确“请继续”：批准最多60分钟、原条件无观测包装复测失败protection项一次，通过后执行18未运行项；任何失败/漂移/清理异常即停，禁止改产品/fixture或放宽10s/300s/5s。该段19PASS、原失败保留，回执f1-protection-resume-01/final-verification.json；不替代F1独立review、最终fresh或人工验收。
 - 2026-12-15 owner明确选择“确认并恢复执行”：summary_adoption遇来源unavailable时fail-closed，SOURCE_UNAVAILABLE向上传播，停止本次新的准备/接受，保留已采纳baseline及记录，不静默退为空baseline。按外部review单点修复/同入口/22unrun/独立复核/最终fresh路径恢复；不授权操作UI接线、catch元组放宽或外部数据操作。
 - Checkpoint 1: W5.FRAG scope approved2026-12-14 againsta3968f4 application-integration.md section6: owner selected bounded fragments, two newprofiles,16+1runs,1MiB raw limit, claim-ID-only merge and nine proposed examples; freeze executable acceptance before two implementation packets. Original47 unchanged in meaning; no realprovider/model, data migration/export, runtime activation or Checkpoint2.
@@ -1073,8 +1075,8 @@ Two exits prevent indefinite scope growth without inventing completion:
 - [ ] FC4.3 - **Bind the final selected candidate.** Freeze the final product/test/
   fixture/runtime inputs after repairs. Stage no inherited SoC WIP. Run required
   final acceptance with strict xfail, fresh per-lane JUnit and genuine cleanup proof.
-  The unchanged Dashboard manifest currently has47 features/189 distinct selector
-  strings (not collected instances), SHA256c74efdf0ac60431793117a287aabf82d25d5abdb4f13354486361d67ebc31cde.
+  The owner-amended Dashboard manifest has56 features/242 distinct selectors,
+  SHA25627cbf52ca1646af1451e5b62bf0186f65a1b2a4ac54373413ee40cf03ded8b34; its original47/189 remain unchanged.
   Full-manifest claims require `scripts/compute_done.py <feature_list.json> <junit...>`
   over every manifest selector; all shards must bind that same final candidate.
   Scoped evidence stays scoped and cannot stand in for this gate or all RA72/parent39.
