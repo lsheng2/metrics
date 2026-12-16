@@ -1,0 +1,30 @@
+{
+  "kind": "synthetic new-Outlook receiving-client preparation, NOT native acceptance",
+  "prepared_utc": "2026-12-16T13:07:50.438962+00:00",
+  "root": "D:\\AIGC\\new-outlook-paste-20261216-02",
+  "installed_package_version": "1.2026.1201.200",
+  "actual_running_client_WebView_versions": "pending user observation",
+  "producer": "current production ReportRenderer with owned synthetic fixtures only",
+  "source_head": "503b354952c4ff8173559fd2a91092c1ffef571a",
+  "html_fragment_bytes": 15230,
+  "html_fragment_sha256": "cc913a939ca594dcdd328395c0747e88d5ec809c68f1a9cf6919825c9b9b1b1b",
+  "sample_receipt_sha256": "c74a83065380408804f568bcfa79fe1aa7bb13ce74f998ccc2c974007fbc262b",
+  "browser_copy_receipt_sha256": "7018419841cb0d74161cbe9faf42610be56e7b3bfe3e48df7ea6369d90640842",
+  "browser_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+  "browser_version_evidence": "UA reduced-version observation, not binary-build attestation",
+  "real_clipboard_write_promise": "resolved on explicit click",
+  "previous_clipboard_read": false,
+  "native_Outlook_accessed": false,
+  "mailbox_or_existing_draft_reads": 0,
+  "messages_sent": 0,
+  "browser_space": "reporting-new-outlook-paste-20261216",
+  "browser_control": "handed to user",
+  "guide": "D:\\AIGC\\new-outlook-paste-20261216-02\\README.md",
+  "native_paste_status": "NOT_RUN / pending recipient-free HTML-mode draft observation",
+  "HT30_complete": false,
+  "new_saved_revision_UI_copy_qualification": false,
+  "preserved_preparation_errors": [
+    "ReportEdit positional fixture error; corrected with keyword arguments only",
+    "Browser.getVersion unsupported in Ego task CDP; switched to documented navigator UA read without retry or new taskspace"
+  ]
+}
