@@ -100,6 +100,12 @@ It does not grant permissions beyond the current user request or higher-level in
   claim done without fresh evidence: name the command run and the test ids that passed. The pinned
   `test-driven-development`, `systematic-debugging` and `verification-before-completion` skills
   hold the long form; load them on demand.
+- After a failure-related fix, complete the mandatory
+  [impact-first resumption gates](.github/ai-governance/impact-first-test-resumption.md)
+  before post-fix qualification and before resuming the remainder. Bind the actual diff to
+  all scoped passed/failed/unrun selectors and shared or unmapped consumers; unknown is not
+  unaffected. Reopen the gates after execution-relevant edits. Keep the agreed final fresh
+  acceptance unchanged; this is coordinator workflow, not a claim that automatic hooks exist.
 - Test observable business contracts. One test may use several assertions for one user story or
   invariant. Mock external/SPI boundaries, not the business logic being qualified.
 - HTTP/CSRF/owner validation, template coverage, schema/nullable values, dependency wiring and

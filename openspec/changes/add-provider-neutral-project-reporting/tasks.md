@@ -23,8 +23,8 @@ Authority/assumptions: owner explicitly authorized current/future scoped command
 - **身份**：Git归一化blob/tree不替代受测工作区一致性检查；raw hash只证明运行稳定性。metadata提交不可混入程序变化；旧a03fd24跑次含未提交ledger变体，非clean tree，LF/CRLF差异未证实。4376a3f只作历史参照，归因须查实际owner差分。
 - **证据**：旧219PASS/22未跑是历史跑次；静态影响数量不是执行证明，修复后的结果见Now。carried-forward仅支持迭代，不替代最终fresh。
 - **停止**：定向层遇独立新失败类先重评；最终层可汇总安全断言失败但整体仍FAIL。源码漂移、清理不完整、基础设施/所有权或安全异常立即停止；不边跑边改、不放宽断言，不把复测PASS当作原失败根因。
-
 ## Current Owner Decisions
+- 2026-12-16 owner选择继续完整FC4.4（尚未提供实际部署/数据目标），随后要求复盘并正式化impact-first测试恢复流程。已将G1实际diff/全范围分类、G2定向证据后续跑、变更失效及最终fresh要求写入AI_CONTRACT与validation BKM；记忆只作提醒，自动runner/hook阻断为明确的后续实现提案、未安装。本轮仅流程文档，不改运行代码、不重跑242、不把新文档提交冒称重新资格化的产品候选。
 - 2026-12-16 00:04 CST owner再次明确睡眠期间持续长执行至原topic真实收口、问题由executor自行作最佳决定、设计判断交独立subagent复核，不在中间例行停工；保留全部失败与预算历史，工程/外部/人工门分开，不据此伪造Checkpoint2或暗改既有断言、原请求期限、真实provider/data-export边界。
 - Checkpoint 1: helper-only amendment approved2026-12-15 against101ff26：owner选择“批准仅helper修复”，仅允许test_summary_fragment_journal_proposal.py::stop_without_acceptance对unknown/runtime_call_timeout继续原key观察；保留80次上限、全部既有业务断言及原期限，不改生产代码。限定60min定向验证/独立复核，原Git10s超时不被此修复关闭；不批准全量续跑或额外90min。
 - 2026-12-15 19:31 CST owner明确“请继续”：批准最多60分钟、原条件无观测包装复测失败protection项一次，通过后执行18未运行项；任何失败/漂移/清理异常即停，禁止改产品/fixture或放宽10s/300s/5s。该段19PASS、原失败保留，回执f1-protection-resume-01/final-verification.json；不替代F1独立review、最终fresh或人工验收。
