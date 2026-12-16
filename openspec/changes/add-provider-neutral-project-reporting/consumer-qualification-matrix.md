@@ -1,6 +1,6 @@
 # 消费者与资格边界
 
-更新日期：2026-12-12；AIB held-dispatch source `e4814cd`。Dashboard 产品仍固定 dev12/de8c007。
+矩阵起始日期：2026-12-12；最新差异见2026-12-16小节。AIB held-dispatch source `e4814cd`；Dashboard仍固定 dev12/de8c007。
 这是当前消费事实与证据边界，不是第二份执行计划；状态只由 [tasks](tasks.md) 管理。
 原 12-07 [核对记录](evidence/fast-convergence-inventory.json)及下方补证按各自时点保留；
 当前变更以 [HTTP 资格](evidence/aib-http-admission-amendment.json)、
@@ -49,7 +49,48 @@ M13永久key/compaction仍是长期运行能力的独立开放项，不因本轮
 不是强制统一Web宿主、进程或所有领域pipeline。本轮不新建远程服务或多租户架构，
 也不以公共exports缩面代替消费契约验证。
 
-## 2026-12-13 最终候选冻结验收
+## 2026-12-16 最终冻结 manifest 验收
+
+受测候选 `336d5d6`（工程 `8e81589`）的 **56 feature／242 distinct selector 全部 fresh PASS**；
+242 个 singleton owned Job 正常退出、complete-empty，无失败、错误、跳过或 emergency cleanup。
+`compute_done.py` 为 `56/56 features done`、exit0；原47 feature／189 selector逐项结构未变。
+[本次验收摘要](evidence/final-candidate-acceptance-2026-12-16.json)绑定完整原始回执、
+2836 source／174 runtime／环境、Git commit/tree/blob及实际受测字节，含执行后独立核验。
+使用原 dev12、原300s/5s/10s/30s和native60s，不拼接旧PASS，不把诊断计资格。
+
+历史Git期限/清理失败及未知根因保留，不能称重启修复了根因。外层detached shell退出码未知，
+与逐项记录且核实的242个测试Job/compute_done exit0分列。此证明不覆盖整库、RA72/parent39、
+真实provider/Outlook/部署/数据迁移或Checkpoint2；独立发布审查和下面的保留消费者对账各有自己的门。
+
+### 2026-12-16 保留消费者的依赖限定处置（FC4.1）
+
+以下不是新增测试计数，也不是“测试文件未变所以全依赖可复用”。当前工程身份均为336d5d6／dev12；
+独立只读对账全文为 `D:/AIGC/reporting-convergence-20261212/final-release-planning-01.txt`。
+原始14＋1＋1＋5回执的身份列表见 `fc41-retained-receipt-recheck-20261216-01.json`；
+新profile子集和修复后mounted fixture由 `final-release-retained-binding-01.json`
+（SHA `f65c7b5c05da379a5c306213a81ea5a1a35288e48ce86a1cc2d8e9ff1337adb7`）再次核对。
+
+| 条款／实际producer→consumer | 适用证据与变更处置 | 精确剩余动作／边界 |
+| --- | --- | --- |
+| PROFILE／APP01–05：profile loader/API/assets→METRICS_APP registration | **旧两profile精确集合证明已被替代**。`w5-i2-handoff-01.json`绑定`w5-i2-strict-final-01`中的当前5个`test_ai_profiles.py`用例；其command/Job/JUnit/log哈希及normal退出已复核，12个相关owner/assets/package/test文件匹配`w5-i2-source-final.json`。仅复用这5项，不把同包其他已变消费者升级为当前证明。 | 新4-profile集合有现存有效证明，无新执行缺口；不声称SDK升级或全部App资格。 |
+| W5 native单任务summary：default@4/schema2→原生接受及reopen | `w5-summary-join-verification-01.json`的`TestSummaryRuntimeJoin::test_real_archive_and_installed_runtime_accept_one_summary_without_legacy_wire`保留其primary-only断言。显式recipe/FragmentAnalysisAttempt/schema3分支不被该夹具进入；无supplemental依赖；共享event helper省略expected_head仍在原位置取head，原profile/contract和legacy路径校验保留。 | 不扩为fragment或任意补充依赖证明；新增分支使用本次fresh242。 |
+| W6 native authoring：authoring@1/TaskRunPort→Save、颜色修改、Finalize、继承 | `w6-authoring-join-verification-01.json`的`test_installed_runtime_recovers_authoring_and_preserves_native_archive_provenance`使用StaticSourceReader，不创建fragment accepted记录；report assist/draft owner与旧7字段reference含义未变。新recipe/projection分支另有新证明。 | 保留实际原生恢复/出版断言，不宣称fragment到编辑器的新操作旅程。 |
+| Mounted Save与continuity：合成source/task SPI→真实mounted editor及原生report archive | 下列4个`test_report_assist_browser.py`原case依赖已修复DraftArchive/StaticSourceReader；采用`fixture-inputs-03.json`（SHA `109f234a3afe7378c8fc6687eb7d65ad32961e6b6d27a47887062da70f07eec7`），而不是修复前consumer-inputs-02。当前fixture字节相同；夹具无accepted fragment，新增purpose/reference分支不被偷偷算入旧断言。 | 已有4case的Apply/Save/手改/跨日断言可限定复用；不证明实模、Outlook或fragment操作界面。 |
+| Workbench／APP09：METRICS_APP agent/session/embed→现有host pane | `metrics-workbench-qualification-2026-12-13.json`的`test_real_workbench_preserves_session_frame_and_uses_installed_embed_protocol`保留。test、browser policy、serve/pane/context/host-action/tool owner及174runtime身份未变；真实变更的profile enumeration由上述I2 package5及新installed fragment用例单列覆盖，不忽略间接依赖。 | 当前没有runtime升级，因此不触发APP09的升级重跑；不等于完整W5.MIGRATE或mounted fragment调用。 |
+| W4 evidence/index/delta/reopen：legacy validator/capture authority/HTML/source-chain→原14项及重开控制 | `retained-consumer-observations-2026-12-13.json`、`w4-source-chain-reopen-2026-12-13.json`保留原边界。非recipe输入继续走同一@4内容/限额；profile loader迁移由新profile证明覆盖；capture principal/rule和HTML cells不消费fragment records；来源链重建不因analysis-attempt路径扩展而替换。 | 不扩为任意provider、进程/对象丢失恢复或全部W4；这些需要另给目标/观察。 |
+| Selected AIB Sample/RCA／Query | 精确不可变App/SDK身份仍依`app-normal-journey-reuse-2026-12-13.json`等原回执；Dashboard维持dev12，clean AIB companion仍91cf9e0，不推广其HEAD或导入36个SoC WIP。 | 旧Query/真实迁移与实际部署仍OPEN；按既有目标/操作权限决策，不重开SoC实现。 |
+| HSD、host/deployment、旧state/data-remote、Outlook/live、Checkpoint2 | 原有限HSD权限已耗尽；本轮没有新增调用、迁移、导出、发送或人工接受。具体owner动作仍见tasks外部门表及FC4.4。 | 提供有限HSD范围或metadata合同；选择host/安装/数据根/生命周期owner；逐store给出保留与迁移目的地；指定Outlook空草稿观察；实际接受明确候选。全部仍OPEN，不能以56/56代签。 |
+
+四个保留mounted selector（同一文件 `ui_web/tests/test_report_assist_browser.py`）：
+- `TestReportAssistBrowser::test_shouldApplyDailyCandidateThenSaveItsProvenanceThroughMountedEditor`
+- `TestReportAssistBrowser::test_shouldKeepManualEditingAvailableWhenAiIsUnavailableInChinese`
+- `TestReportAssistContinuityBrowser::test_shouldCarryEditedAiReferenceThroughNextDayAndNewWeek`
+- `TestReportAssistContinuityBrowser::test_shouldRetainHumanReplacementOfAiAcrossThreeDaysWithRealGit`
+
+对账的出口是每个所选条款有适用证明或一个明确动作，不是把外部OPEN条款标为完成。
+未发现必须追加的产品实现或执行selector；独立发布审查仍是单独条件。
+
+## 2026-12-13 历史候选冻结验收
 
 Dashboard候选`4376a3f`维持dev12/de8c007。在同一冻结输入上实际运行原manifest的
 189个不同selector：SUMMARY21、LISTS31、INPUT-E/G41、IMPORT-F33、ATTACH-H41、PROTECTION-P22，
@@ -68,8 +109,8 @@ Dashboard候选`4376a3f`维持dev12/de8c007。在同一冻结输入上实际运�
 | --- | --- |
 | W4.INDEX/DELTA/R | 当前`ArchiveReads`从固定Git head的manifest重建来源链并核验连续性，而不是计划早期的三个storage/index文件。五个既有控制覆盖原字节、A/B/C分页、accepted累计delta及断链/不完整/超限。随后新增[服务重开证明](evidence/w4-source-chain-reopen-2026-12-13.json)：新服务/仓库实例重建三代来源链与catalog，HEAD/可达历史/tree/manifest字节不变；新旧两个检查通过。不是进程重启、删除Git/原始对象后的恢复或完整W4验收。 |
 | W4.EVIDENCE/W5.ACCEPT/W6证据展示 | [本轮实际观察](evidence/retained-consumer-observations-2026-12-13.json)中的14项既有检查覆盖reference成员、owner/quote/虚假确认拒绝、snapshot/profile/hash归属、真实归档principal/rule/原文完整性，以及HTML精确ID/pointer/hash/value单元格。不是任意provider或Outlook验收。 |
-| W5.APP及W5/W6真实本地接线 | 同一回执绑定profile/package5项和两个分离的host singleton：installed dev12＋真实归档＋loopback scripted模型完成单次摘要接受；authoring已入场响应丢失后原intent恢复、Save/人工颜色修改、Finalize和次日来源继承通过。四Job共21个不同case正常排空；实际usage审计、真实模型/来源及完整W5/W6仍分开。 |
-| W5.INPUT／APP02、APP09准入 | 现有操作入口仍使用64 evidence／65,536字节的单任务summary路径。I1 `303a5cf`、I2 `a03fd24` 已发布显式 `summary_fragments_v1` 的 **service-API-only** 实现与限定资格：1MiB逻辑输入、至多16 fragment＋1 merge、每任务65,536字节、双profile授权及重开读取；见[第6节](application-integration.md)和[I1资格摘要](evidence/w5-fragment-i1-qualification-2026-12-15.json)。现有project worker/recovery仍拒绝fragment attempt，没有已核实的生产操作/UI调用方选择此recipe；早于I1的mounted证据不覆盖fragment操作入口。是否接入操作界面是单列人工范围决定。候选a03fd24那轮完整fresh验收在selector220停止（219PASS／1FAIL／22未跑）；其后F1及helper定向资格不替代最终候选整套fresh，最新状态见[tasks的Now/Next](tasks.md)，不能据局部结果称全部56feature或交付关闭；旧[限定补证](evidence/retained-input-and-open-gates-2026-12-14.json)仅保留其历史范围。 |
+| W5.APP及W5/W6真实本地接线 | 历史同一回执绑定profile/package5项和两个分离的host singleton：installed dev12＋真实归档＋loopback scripted模型完成单次摘要接受；authoring已入场响应丢失后原intent恢复、Save/人工颜色修改、Finalize和次日来源继承通过。四Job共21个不同case正常排空，但旧两profile精确集合不能作为当前注册证明；当前改用上方I2五项profile子集，native两项按已写出的分支/fixture依据复用。实际usage审计、真实模型/来源及完整W5/W6仍分开。 |
+| W5.INPUT／APP02、APP09准入 | 现有操作入口仍使用64 evidence／65,536字节的单任务summary路径。I1 `303a5cf`、I2 `a03fd24` 已发布显式 `summary_fragments_v1` 的 **service-API-only** 实现与限定资格：1MiB逻辑输入、至多16 fragment＋1 merge、每任务65,536字节、双profile授权及重开读取；见[第6节](application-integration.md)和[I1资格摘要](evidence/w5-fragment-i1-qualification-2026-12-15.json)。现有project worker/recovery仍拒绝fragment attempt，没有已核实的生产操作/UI调用方选择此recipe；早于I1的mounted证据不覆盖fragment操作入口。是否接入操作界面是单列人工范围决定。历史a03fd24跑次219PASS／1FAIL／22未跑保持原状；最终336d5d6的242/242和56/56已由本页新回执独立绑定，非F1/helper局部证明拼接。它仍不证明生产fragment操作入口或整个原始交付关闭；最新执行状态见[tasks](tasks.md)，旧[限定补证](evidence/retained-input-and-open-gates-2026-12-14.json)仅保留其历史范围。 |
 | W3.REPLAN/W4.IMPORT | F33已在最终候选通过，覆盖其支持格式、来源关闭与historical-only合同；不等于真实donor迁移、principal映射或adoption授权。 |
 | Sample/RCA新App及legacy安全 | [正常旅程复用](evidence/app-normal-journey-reuse-2026-12-13.json)已明确：208个产品成员比较，App代码/资源全同；SDK仅8个HTTP registry单元改变，其余AST不变。保留7个旧审批/重载/下载/取消旅程作为依赖限定支持，非fresh执行；变更错误态仍由installed56/browser2证明。历史digest链限制、默认部署及legacy迁移边界保留，不升级AIB HEAD。 |
 | Query/W5.MIGRATE、M13/EXP-30–31 | 当前`/workbench/`已选择`METRICS_APP`＋host principal/ContextRef，不是待选择的legacy入口。[dev12 mounted证明](evidence/metrics-workbench-qualification-2026-12-13.json)通过会话/frame保持、单次scripted请求、embed协议与GET-only host actions；25个原断言未改。AIB旧Query profile、完整迁移/发布恢复仍分列；M13须另选实际消费者与不可变候选，无自动推广或真实state迁移授权。 |
@@ -80,7 +121,7 @@ Dashboard候选`4376a3f`维持dev12/de8c007。在同一冻结输入上实际运�
 
 W4五项证据：`D:/AIGC/reporting-convergence-20261212/w4-controls-verification-01.json`，
 单一owned Job正常退出、complete-empty，源码/运行时稳定；只属于列明的既有断言。
-其余W4.EVIDENCE、W5/W6具体条款与较高层消费者仍需逐项对应；旧“未复核”分类不是新产品缺陷。
+所选W4.EVIDENCE、W5/W6与较高层消费者的逐项复用/剩余动作见上方2026-12-16对账；旧“未复核”分类不是新产品缺陷，未选或外部条款仍不继承完成。
 原生只读审查路线已由用户批准，先前外部CLI拒绝不等于它也被禁止。单独验证职责现实际重跑
 配额修复direct9/原冻结附件1/预算4，14PASS、3normal-empty Jobs；已核对24原始文件哈希和六个稳定快照。
 预检包01因验证器错误包含13个原本排除的`.claude`文件而0tests失败；新包02纠正检查并保留原失败。

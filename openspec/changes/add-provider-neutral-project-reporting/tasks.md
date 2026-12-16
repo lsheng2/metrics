@@ -4,10 +4,10 @@ This is the sole execution authority; historical checkboxes are not current task
 
 ## Now / Next / Blockers
 
-Now: batch-only读取/CAS修正已提交8e81589（三生产文件＋四测试/support文件）：单批次列目录/head/blob合并，纯验证在owned view关闭后执行；既有pinned reader不解包/不换commit；原append/CAS及legacy省略参数语义不变。FRP-01 P1已在同一gate以fresh PASS关闭：2个有效审查事件(1FAIL/1PASS)、1唯一发现/1修复轮、clean1/1、0pending，计时1h51m31s不是CPU时间；格式拒绝原文保留不计pass。当前15个不同selector均有normal/root0/complete-empty通过回执，主已复核身份/hash；证明fragment-quota-final-qualification-02.json SHAacc60937c5c795ec42e985079733fc3e347037ef278508667d0ed95e8befdc36。此前byte失败仍单列，所有旧成绩不回写。新9d3f75a完整验收于22:30:45Z停止：10PASS/1FAIL/231未执行，失败在uncited用途检查读accepted材料的Git cat-file；wait9.792s/原剩余9.783s、内部cleanup5.001s失败，外层Job179.868s/root1紧急排空不抹去内部失败。2836源码/174runtime/环境未变，stopped-verification.json SHA21d16f4428688659bf1aab10eb7cc16e2ec1b7ffe0fba206da89a63bcba5b3b5；compute_done未跑，最终资格未完成。
-Diagnostic: 睡眠自主授权下的一次原限透明计时已重现native60s失败（native-fragment-timing-diag-01），Job90.926s，498事件无截断，源码/runtime未变。5次advance耗67.723s、merge仅queued；循环内384次Git占61.008s，7次native端口调用仅0.130s；全case459次Git（rev-parse110/ls-tree91/show64），最慢单次0.671s。已证明本次窗口主要耗在应用归档重复进程往返，不是慢模型或SDK升级需求；嵌套时间不能叠加，旧单Git10s异常仍未解释。诊断20min登记17:13:47–17:33:47Z，17:20:40执行完、17:33:35核验完，不计资格。FRP对象聚合受控mutation后来实际复现（仅有效历史setup后替换原宽view目标claim，精确旧SHA；不是早先fixture/infra失败）。最新byte诊断1207事件/671Git/36view，maxGit0.256s/maxview0.881s，未复现expiry且无跨纯验证保留view；随后仅1次正常无observer资格PASS130.672s。它们不解释原10.760s迟延、不证明宿主/AV/电源原因，历史byte FAIL保留。
-Next: owner明确PC重启后继续；仓库/源文件/runtime已核对，旧PID/Job不复用。重启后一次原限诊断于00:49:54Z结束，Job159.683s正常排空；1110Git、124输入调用均观察到退出前关闭stdin，无kill/wait异常，maxGit0.501s，源码2836/runtime174不变。原stall未复现，非根因修复/资格。依继续授权做新一次无observer完整fresh242，原失败uncited用例排第一、通过才继续其余241，不拼旧PASS、不自动重试；final-postreset-budget-01.json登记00:55:38.537967–05:25:38.537967Z(270min)。现有控制器仅重排同一242集合并更换独立输出名，8自检通过；原300s/5s、30s/10s及全部断言不变。再次infra/清理/输入漂移或预算不足立即停；所有旧失败/微探针/故意EOF实验仍保留，外部/人工门不变。
-Engineering gates: 已按根因→影响→定向回归→独立复核推进。早期helper-only的17消费者矩阵不替代本次生产read_runs/共享event helper变化的影响处置；旧依赖通过证据不升级为当前fresh。当前15项覆盖新增读/CAS/pinned边界、native、模型拒绝、配额/期限、legacy、腐败及历史对象/字节；未映射开发项与manifest242分列。剩余新冻结候选完整242、compute_done、保留条款逐项绑定与bounded release review；真实provider/部署/数据及Checkpoint2仍独立。
+Now: clean候选336d5d6（工程8e81589）完整fresh242/242 PASS、242个normal/root0/complete-empty Job，无fail/error/skip/emergency；compute_done为56/56、exit0。2026-12-16T04:42:54Z独立核验全部JUnit/Job/命令及2836源码/174runtime/环境、commit/tree/blob和实际受测字节；原47feature/189selector结构相等。回执[evidence/final-candidate-acceptance-2026-12-16.json](evidence/final-candidate-acceptance-2026-12-16.json)，外部完整核验SHA23e7b9abec5c89f996d46dbf190b996afebe58f946f3ab895b3484a8425c2fc9。FC4.1对账、FC4.2限定修复和FC4.3已闭合：独立发布gate final-release-review-state-01.json为complete1/1，1PASS/0FAIL、0发现/0修复轮、P0–P3/BLOCKER均0。仅本台账状态按已审条件更新，capsule/matrix审查字节未变。不是整库/allRA72/parent39或topic完成。
+Diagnostic: 旧native性能失败、phase-wide配额反例、byte/Git期限及内部cleanup失败均保留原回执，不因当前通过回写。旧Git停顿根因未查明，不把PC重启称为修复；重启后1110次Git诊断无异常也不计资格。本次外层shell回执仅有“exited while detached; exit code unknown”，不冒称normal；242个owned测试Job及compute_done独立记录的exit0、正常排空另有原始证明。
+Next: FC4.4真实外部/人工门。本次三文件元数据增量为工程发布包，code-origin推送回执按实际SHA另存；不再自动起产品实现、全套重跑或扩大权限。需owner给出HSD有限范围/合同、实际host与安装/数据根及生命周期owner、各store切换/保留和data-remote目的地、指定Outlook/live观察边界及实际Checkpoint2。收口对账/审查窗口04:43–05:43Z(60min)与最终资格原270min分列，最终workload/compute04:41:46Z结束、含独立核验227.26min；不重置旧时限或失败。
+Engineering gates: 根因→影响→定向回归→独立复核后冻结并完成fresh242；15项开发回归及FRP-01旧gate保留原限定范围，不代替本次独立发布门。当前profile5、旧native/mounted/Workbench已按实际依赖分别处置，发布审查完成；本次产品代码0改动，仅三份元数据。真实provider/部署/数据及Checkpoint2仍独立，FC4.4保持OPEN。
 External dependencies: HSD受限授权、部署/数据根、旧state/data-remote、Outlook/live及单独授权的真实provider验证继续单列，不因本轮修复或睡眠自决扩权。
 Human decisions: summary_adoption unavailable策略已由owner确认；是否增加fragment操作入口、Checkpoint2、archive和main合并仍为单独人工决定。当前交付范围明确service-API-only，worker/recovery拒绝fragment；SoC、SDK路线图及统一两套reducer不是本轮收口阻塞项。
 Authority/assumptions: owner explicitly authorized current/future scoped commands, commits and code-origin pushes2026-12-13 without per-packet approval (early-stage, sole developer). Keep allowlists/gates/remote-SHA checks; main merge, real-data migration/export, live actions, activation and Checkpoint2/archive remain separate.
@@ -1052,7 +1052,7 @@ Two exits prevent indefinite scope growth without inventing completion:
 - [x] W5.FRAG.I1 - 限定primary-only checkpoint已于303a5cfe1b764bc16b443fdeb438c7a493a3ce47提交并推送，2026-12-14T17:18:13Z核验远端同SHA；产品及元数据独立gate各1/1、0pending，资格与复用边界见evidence/w5-fragment-i1-qualification-2026-12-15.json。原窗口未完成，后续经owner逐次批准的修复/审查与睡眠期间自主授权收口，不回写原窗口成绩。原累计实现窗口2026-12-14T04:46:45Z至07:46:45Z（180min，包含诊断/验证/审查/证据；外部原始记录`D:/AIGC/reporting-convergence-20261212/w5-i1-original-budget.json`，重试不重置）。第一实现包改为真实primary-only纵向切片：一个>64KiB合成工单→两个fragment→claim-ID选择merge→一次接受→重开→生产report reader，installed dev12＋scripted模型。planner仍纯函数；复用现有journal/TaskRunPort。原身份/权限/一次dispatch/原key恢复/预算与不可变记录的基础保护必须同片实现；新fragment recipe尚未支持的supplemental输入在任何dispatch前明确拒绝，旧@4行为不变。TDD及聚焦独立审查后发布限定可运行包，不宣称9项或topic完成。
 - [x] W5.FRAG.I2 - 限定实现/聚焦资格/独立审查checkpoint a03fd2470fc069931189fcab49195d928940a43c已提交并推送，2026-12-14T23:11:20Z核验code-origin远端同SHA；同一I2gate complete1/1、0pending，两个授权P1真实关闭。之后的fresh56 compute_done及外部/人工门仍单列，不冒充本checkpoint。工作候选已实现同一retained grant/revision/capture/source/snapshot的精确fragment@1＋merge@1/profile-definition/model授权、历史重建、完整direct/inherited依赖及prepare/每次新dispatch/finalaccept当前检查；复用既有purpose owners，未新增运行引擎。真实producer RED→完整正向及installed dev12原生正向、双授权撤权/uncited、历史A→B、reader十四例、overflow和必要旧消费者已获限定证明，见D:/AIGC/reporting-convergence-20261212/w5-i2-handoff-01.json；首轮独立2个P1的同类修复和新限定资格另绑定w5-i2-authfix-handoff-01.json，实际fresh changed-class复核已关闭两类发现，不仅凭测试通过勾选。历史夹具仅经独立依据修正调度，四个冻结oracle文件全部Assert AST保持相等。I1未知/settlement/cancel/order未变分支按明确依赖复用。独立changed-authority gate及publication已实际收口；这不等于全九场景/topic或fresh56完成。所有适用审查发现须实际验证关闭；无第三实现包或放宽范围，除非按台账重新评估。真实provider/model/state及Checkpoint2仍独立。
 
-- [ ] FC4.1 - **Evidence difference, once.** Start from FC3 plus C/D/E/F/G/H/P and
+- [x] FC4.1 - **Evidence difference, once.** 2026-12-16：consumer matrix已逐项绑定当前profile5、新旧分支/fixture及外部具体动作；独立只读planning不是counted review，FC4.3审查仍独立。 Start from FC3 plus C/D/E/F/G/H/P and
   current AIB receipts, not a new architecture sweep. For each selected journey,
   record in the existing consumer matrix: retained clause/test id, actual producer
   and consumer, source/test/fixture/runtime identity, reusable receipt and rationale,
@@ -1062,7 +1062,7 @@ Two exits prevent indefinite scope growth without inventing completion:
   Exit: every selected clause has either usable proof or one concrete next action;
   unresolved scope stays OPEN, never "probably complete". Budget: one reconciliation
   session; after60 minutes on an unresolved boundary, report it rather than expanding scope.
-- [ ] FC4.2 - **Only demonstrated gaps.** One contract/consumer outcome per packet,
+- [x] FC4.2 - **Only demonstrated gaps.** F1/helper/batch-only读取与CAS修正各有直接证明及独立门；最终8e81589工程候选已fresh242通过。当前对账未发现必须追加的产品实现或selector，不为纯元数据再起新实现包。 One contract/consumer outcome per packet,
   TDD for a real behavior defect; add missing proof without changing correct code.
   Preserve frozen assertions, keys, grants, deadlines and artifact identities.
   Run direct plus affected-consumer checks using the existing isolated recipes;
@@ -1072,7 +1072,7 @@ Two exits prevent indefinite scope growth without inventing completion:
   Budget: at most two new implementation packets before mandatory re-plan; no packet
   if FC4.1 finds no product gap. Two equivalent failures without new facts change the
   hypothesis, not the oracle. SDK work needs a reproduced public-seam deficit first.
-- [ ] FC4.3 - **Bind the final selected candidate.** Freeze the final product/test/
+- [x] FC4.3 - **Bind the final selected candidate.** 2026-12-16：fresh242/56、输入及正常owned清理核验完成；独立发布gate complete1/1、零发现。外层detached shell退出未知保留，非owned测试Job结果替代。Freeze the final product/test/
   fixture/runtime inputs after repairs. Stage no inherited SoC WIP. Run required
   final acceptance with strict xfail, fresh per-lane JUnit and genuine cleanup proof.
   The owner-amended Dashboard manifest has56 features/242 distinct selectors,
