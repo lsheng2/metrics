@@ -1,8 +1,11 @@
 # Proposed finite HSD metadata read scope
 
-**Status: proposal only, not authorized for execution.** The owner requested this proposal
-on 2026-12-16. All earlier finite HSD scopes remain consumed. This document grants no
-network, credential, provider or data-export permission; execution state belongs to `tasks.md`.
+**Scope reference, not a standing execution grant.** The owner first requested this proposal
+on 2026-12-16, later authorized real transport/native authentication, and explicitly approved
+the Kerberos-only compatibility trial and its ordinary system-cache/UNKNOWN effects.
+That single observation is now recorded in `evidence/hsd-bounded-metadata-observation-2026-12-16.json`;
+it does not establish complete provider readiness or authorize another operation. Current
+execution state belongs only to `tasks.md`; this document itself grants no permission.
 The local Dashboard instance remains stopped under the owner's separate decision.
 
 ## Goal and highest possible conclusion
