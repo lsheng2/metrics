@@ -6,9 +6,9 @@ This is the sole execution authority; historical checkboxes are not current task
 
 Now: clean候选336d5d6（工程8e81589）完整fresh242/242 PASS、242个normal/root0/complete-empty Job，无fail/error/skip/emergency；compute_done为56/56、exit0。2026-12-16T04:42:54Z独立核验全部JUnit/Job/命令及2836源码/174runtime/环境、commit/tree/blob和实际受测字节；原47feature/189selector结构相等。回执[evidence/final-candidate-acceptance-2026-12-16.json](evidence/final-candidate-acceptance-2026-12-16.json)，外部完整核验SHA23e7b9abec5c89f996d46dbf190b996afebe58f946f3ab895b3484a8425c2fc9。FC4.1对账、FC4.2限定修复和FC4.3已闭合：独立发布gate final-release-review-state-01.json为complete1/1，1PASS/0FAIL、0发现/0修复轮、P0–P3/BLOCKER均0。仅本台账状态按已审条件更新，capsule/matrix审查字节未变。不是整库/allRA72/parent39或topic完成。
 Diagnostic: 旧native性能失败、phase-wide配额反例、byte/Git期限及内部cleanup失败均保留原回执，不因当前通过回写。旧Git停顿根因未查明，不把PC重启称为修复；重启后1110次Git诊断无异常也不计资格。本次外层shell回执仅有“exited while detached; exit code unknown”，不冒称normal；242个owned测试Job及compute_done独立记录的exit0、正常排空另有原始证明。
-Next: FC4.4真实外部/人工门。本次三文件元数据增量为工程发布包，code-origin推送回执按实际SHA另存；不再自动起产品实现、全套重跑或扩大权限。需owner给出HSD有限范围/合同、实际host与安装/数据根及生命周期owner、各store切换/保留和data-remote目的地、指定Outlook/live观察边界及实际Checkpoint2。收口对账/审查窗口04:43–05:43Z(60min)与最终资格原270min分列，最终workload/compute04:41:46Z结束、含独立核验227.26min；不重置旧时限或失败。
+Next: FC4.4所选本机实例D:/AIGC/reporting-deployment-20261216已安装并完成限定HTTP/认证/静态资源及两次正常启停复验，当前安全停止，不是正在运行的服务。工程发布b3ab516/原dev12、2839canonical源码、空业务数据；原8017/旧数据未触碰。owner在自动模式阻断后明确批准仅本实例private/instance-config.json保存本地Secret/Basic密码，文件ACL已核对仅owner与SYSTEM，值不入日志/Git。bootstrap normal；serve02/03各130HTTP检查、122引用资产/275清单成员、exit0且complete-empty；同DB/runtime/config冷启动不重建数据。共用4个owned工作负载（含serve01的错误120资产上限FAIL），原件和G1纠正均保留；07:38:23Z核验，90min窗仍按06:19:54–07:49:54Z。详见[evidence/local-deployment-2026-12-16.json](evidence/local-deployment-2026-12-16.json)及实例README；手动会话helper仅检查help、未新增启动。下一步是实际人工观察和HSD/Outlook/live授权，FC4.4/Checkpoint2仍OPEN；HTTP本地目标保留4项TLS/HSTS/secure-cookie警告，不冒称互联网部署资格。
 Engineering gates: 根因→影响→定向回归→独立复核后冻结并完成fresh242；15项开发回归及FRP-01旧gate保留原限定范围，不代替本次独立发布门。当前profile5、旧native/mounted/Workbench已按实际依赖分别处置，发布审查完成；本次产品代码0改动，仅三份元数据。真实provider/部署/数据及Checkpoint2仍独立，FC4.4保持OPEN。
-External dependencies: HSD受限授权、部署/数据根、旧state/data-remote、Outlook/live及单独授权的真实provider验证继续单列，不因本轮修复或睡眠自决扩权。
+External dependencies: 本机部署/新数据根已明确且获限定证明；实际用户观察、HSD受限授权、Outlook/live、单独授权的真实provider验证及任何后续旧state/data-remote变更仍单列，不因安装或睡眠自决扩权。
 Human decisions: summary_adoption unavailable策略已由owner确认；是否增加fragment操作入口、Checkpoint2、archive和main合并仍为单独人工决定。当前交付范围明确service-API-only，worker/recovery拒绝fragment；SoC、SDK路线图及统一两套reducer不是本轮收口阻塞项。
 Authority/assumptions: owner explicitly authorized current/future scoped commands, commits and code-origin pushes2026-12-13 without per-packet approval (early-stage, sole developer). Keep allowlists/gates/remote-SHA checks; main merge, real-data migration/export, live actions, activation and Checkpoint2/archive remain separate.
 
@@ -24,7 +24,7 @@ Authority/assumptions: owner explicitly authorized current/future scoped command
 - **证据**：旧219PASS/22未跑是历史跑次；静态影响数量不是执行证明，修复后的结果见Now。carried-forward仅支持迭代，不替代最终fresh。
 - **停止**：定向层遇独立新失败类先重评；最终层可汇总安全断言失败但整体仍FAIL。源码漂移、清理不完整、基础设施/所有权或安全异常立即停止；不边跑边改、不放宽断言，不把复测PASS当作原失败根因。
 ## Current Owner Decisions
-- 2026-12-16 owner选择继续完整FC4.4（尚未提供实际部署/数据目标），随后要求复盘并正式化impact-first测试恢复流程。已将G1实际diff/全范围分类、G2定向证据后续跑、变更失效及最终fresh要求写入AI_CONTRACT与validation BKM；记忆只作提醒，自动runner/hook阻断为明确的后续实现提案、未安装。独立只读流程设计评审未发现阻塞问题（非exact-pass/发布门）；原文D:/AIGC/reporting-convergence-20261212/impact-first-design-review-01.md，已采纳便携prompt明确SKIPPED及环境/依赖变化的可选措辞建议。本轮仅流程文档，不改运行代码、不重跑242、不把新文档提交冒称重新资格化的产品候选。
+- 2026-12-16 owner选择继续完整FC4.4，随后选择本机新独立部署、空数据、保留8017及全部旧数据不动（目录/端口由main安全选择），随后要求复盘并正式化impact-first测试恢复流程。已将G1实际diff/全范围分类、G2定向证据后续跑、变更失效及最终fresh要求写入AI_CONTRACT与validation BKM；记忆只作提醒，自动runner/hook阻断为明确的后续实现提案、未安装。独立只读流程设计评审未发现阻塞问题（非exact-pass/发布门）；原文D:/AIGC/reporting-convergence-20261212/impact-first-design-review-01.md，已采纳便携prompt明确SKIPPED及环境/依赖变化的可选措辞建议。本轮仅流程文档，不改运行代码、不重跑242、不把新文档提交冒称重新资格化的产品候选。
 - 2026-12-16 00:04 CST owner再次明确睡眠期间持续长执行至原topic真实收口、问题由executor自行作最佳决定、设计判断交独立subagent复核，不在中间例行停工；保留全部失败与预算历史，工程/外部/人工门分开，不据此伪造Checkpoint2或暗改既有断言、原请求期限、真实provider/data-export边界。
 - Checkpoint 1: helper-only amendment approved2026-12-15 against101ff26：owner选择“批准仅helper修复”，仅允许test_summary_fragment_journal_proposal.py::stop_without_acceptance对unknown/runtime_call_timeout继续原key观察；保留80次上限、全部既有业务断言及原期限，不改生产代码。限定60min定向验证/独立复核，原Git10s超时不被此修复关闭；不批准全量续跑或额外90min。
 - 2026-12-15 19:31 CST owner明确“请继续”：批准最多60分钟、原条件无观测包装复测失败protection项一次，通过后执行18未运行项；任何失败/漂移/清理异常即停，禁止改产品/fixture或放宽10s/300s/5s。该段19PASS、原失败保留，回执f1-protection-resume-01/final-verification.json；不替代F1独立review、最终fresh或人工验收。
@@ -1041,8 +1041,8 @@ Two exits prevent indefinite scope growth without inventing completion:
 | 外部／人工门 | owner需要提供的最小决定或结果 | main可做但不越权的准备 |
 | --- | --- | --- |
 | HSD | 新的明确有限读取范围，或允许使用的小型metadata/身份语义材料；原额度已用尽 | 复用CLI离线准备；不因换工具重试或扩大字节/请求额度 |
-| 实际部署 | Dashboard及AIB的目标入口、安装/数据根、生命周期owner和健康/冷恢复适用范围 | 绑定已选制品/消费者；不启动8017或假设desktop/service目标 |
-| 旧state／数据remote | 各store保留/导出/重建方式、目的地和actor；不继承代码origin | 列清cutover/回退依据；不删除、迁移或导出实际数据 |
+| 已选本机部署／人工观察 | 已选D:/AIGC/reporting-deployment-20261216与空业务数据；限定启停/冷启动已验证，仍需真实用户操作及后续持续运行owner决定 | 当前安全停止，实例README提供明确持有SLE所有权的限时手动入口；其help已检查、未新增运行，不安装常驻服务/启动8017 |
+| 旧state／数据remote | 本次owner选择新空数据、旧store保留不动且不导出；后续任何迁移/remote目的地与actor仍须单独明确，不继承代码origin | 不删除、迁移或导出实际旧数据；本次限定新根操作不能证明任意旧store的恢复/退役 |
 | Outlook／live | 指定客户端与空草稿接收观察；真实provider/model另给账户/范围/成本边界 | 合成HTML/原生链路资格保持限定，不发送邮件或实模请求 |
 | Checkpoint2 | owner对明确候选和保留限制的实际接受结果 | 交付一页候选/证据/限制清单；不代替人工签核或自动归档 |
 

@@ -596,9 +596,14 @@ Linux/container definitions remain deferred and unqualified.
    ```powershell
    & $reportingPython manage.py migrate
    & $reportingPython manage.py collectstatic --noinput
-   & $reportingPython manage.py compress
    & $reportingPython manage.py check --deploy
    ```
+
+   This candidate uses committed vendor/editor bundles and ordinary static tags;
+   its exported templates contain no compression nodes. Do not require a successful
+   `manage.py compress` when there is nothing to compress. Reintroduce that step only
+   for a candidate whose templates actually use compressor blocks. Keep any
+   `check --deploy` warnings visible; a loopback HTTP check is not TLS/public-hosting qualification.
 2. **Start The Owned Host**
 
    ```powershell
