@@ -47,6 +47,9 @@ not another129 distinct tests. The saved-HTTP sample preparation is one separate
    its two affected source files were rechecked against that commit. No automatic upgrade,
    private-config change or startup occurred. Its README now warns that the old manual command
    does not run the newer fix. Previous installation evidence is not current-code deployment proof.
+   A [source-only sibling candidate](evidence/staged-source-candidate-2026-12-17.json) is now ready:
+   publication5ed7bf7/engineering2e72927,2849 canonical Git-verified files. This preparation changed
+   neither the active source/config/data nor its manual entry, and did not activate or qualify an upgrade.
 3. **HSD:** the approved single metadata operation is consumed. Application principal,
    query execution/paging/part coverage and any additional live scope remain separate.
 4. **Human closure:** Checkpoint2, main merge and archive have not occurred. Native/deployment
