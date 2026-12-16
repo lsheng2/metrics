@@ -158,9 +158,10 @@ These measured case counts and Windows bounds are examples, not defaults for ano
 > execution ledger, acceptance rules and safety limits; do not create a parallel plan/runner
 > or copy another project's counts, commands, timeouts or platform assumptions.
 >
-> After a failure-related fix, block post-fix qualification until an impact review is bound
-> to the actual diff and test universe. Classify every previously passed, failed and unrun
-> selector as direct, indirect, supported-unaffected or unknown, with evidence and a next
+> After a failure-related code, fixture, runner, dependency or environment change, block
+> post-fix qualification until an impact review binds the actual diff, execution inputs and test universe.
+> Classify every previously passed, failed, unrun and skipped selector as direct, indirect,
+> supported-unaffected or unknown, with evidence and a next
 > action; identify relevant unmapped consumers. Inspect shared fixtures/helpers, alternative
 > implementations/wrappers, similar rules, history/recovery, authority and resource lifetimes.
 > Unknown is not unaffected, and a missing graph edge is not proof of independence.
@@ -168,8 +169,9 @@ These measured case counts and Windows bounds are examples, not defaults for ano
 > Run the smallest sufficient direct/sibling regressions, affected old passes and affected
 > unrun cases. Permit bounded diagnostics to resolve unknowns while broad resume stays blocked.
 > Resume only after required checks pass, cleanup is verified and inputs remain unchanged.
-> Any new execution-relevant edit invalidates the decision. Preserve original failures;
-> do not weaken assertions, reset request deadlines or retry until green.
+> Any new execution-relevant code, fixture, configuration, dependency or environment change
+> invalidates the decision. Preserve original failures; do not weaken assertions, reset
+> request deadlines or retry until green.
 >
 > Keep analysis proportional to avoided execution cost; group exact selectors and conservatively
 > rerun cheap cases instead of over-investigating them. After engineering freeze, retain this
