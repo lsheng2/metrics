@@ -40,8 +40,10 @@ not another129 distinct tests. The saved-HTTP sample preparation is one separate
 
 1. **Current Outlook:** the [saved-path synthetic preparation](evidence/current-outlook-saved-preparation-2026-12-17.json)
    uses authored schema2, saved revision2 and the Clipboard/Render HTTP routes. Four note groups
-   should each show three lines. The old browser task space was unavailable; no replacement
-   space or new copy was performed. Native paste and actual running versions remain unverified.
+   should each show three lines. The initial attempt stopped when the old browser space was unavailable.
+   The owner subsequently explicitly allowed reopening; [the new copy receipt](evidence/current-outlook-copy-2026-12-17.json)
+   records a successful click-triggered HTML/plain write and user handoff. The page/payload stayed unchanged.
+   Native paste and actual running versions remain unverified; copy success is not HT30 acceptance.
    The old v1 sample's line-collapse observation is retained, not declared repaired or passed.
 2. **Local installation:** the user-deferred instance remains the earlierb3ab516 export;
    its two affected source files were rechecked against that commit. No automatic upgrade,
