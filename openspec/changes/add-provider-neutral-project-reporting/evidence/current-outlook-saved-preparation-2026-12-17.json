@@ -1,0 +1,35 @@
+{
+  "recorded_utc": "2026-12-16T16:31:10.789066+00:00",
+  "source_commit": "2e72927ae8578cf3cb46983d1d58bfb19ef72403",
+  "source_tree": "19a1d0d37bc54d27fe4257e4736a3be261991322",
+  "source_was_clean_for_preparation": true,
+  "source_blobs": {
+    "project_management/reporting/fragment_renderers.py": "bdaa50d1328453bf57b491d89fd2921d46ffaac7",
+    "project_management/reporting/view_model.py": "ad4793e4f907b956df5e3a19e5d85c32ef70f5c0",
+    "project_management/tests/test_report_multiline_html.py": "6df3527bceb82cb503cebea49d753db360e6cc4a"
+  },
+  "sample_root": "D:\\AIGC\\new-outlook-current-saved-20261217",
+  "producer": "Synthetic HTTP create/schema2 save/explicit revision clipboard and render routes",
+  "authoring_schema": "report-authoring/2",
+  "template_version": "2",
+  "saved_revision": 2,
+  "saved_revision_hash": "5cc113cae66525b14d58e331a89aea54d729bf43b5705537b07d6340a154adcc",
+  "fragment_sha256": "532df8248f43f2790d7bf00ebbcca9ad9e59c8017a0180bc1201e9d6e73ff82f",
+  "plain_sha256": "c73e56c30b2fa23c969d0aa1f805649cbb1ee3192dd8d100b7dfa05ecb955451",
+  "copy_page_sha256": "ae8302e11e28d6513911077adb265dbbeda28957baef8cf62e795aa93dcf0873",
+  "preparation_check": {
+    "passed": 1,
+    "normal_empty": true,
+    "job_seconds": 5.961549999999988,
+    "job_sha256": "8e50d8c955f6836b13641c64da74680f8f29a7347d7440f1eac46454228a8419",
+    "junit_sha256": "8cb8f54b3235549bf53c679c2a451742872c055e2b45fc928e6e6017ae6d9656"
+  },
+  "expected": "Four named note groups, each three lines; report/issue/action literal-LF notes plus explicit-break control.",
+  "browser_attempt": "Existing task space reporting-new-outlook-paste-20261216 not found; stopped without navigation, copy, replacement space or another browser.",
+  "new_sample_copied_by_agent": false,
+  "native_Outlook_observation": "NOT_RUN",
+  "HT30_pass": false,
+  "manual_entry": "D:\\AIGC\\new-outlook-current-saved-20261217\\copy-current-sample.html",
+  "safety": "Do not paste old clipboard. Click copy and require success first; blank HTML draft, no recipients, no Send. Body-only screenshot; no account or session identifier.",
+  "unchanged_boundaries": "User-deferred deployment remains stopped. HSD metadata grant remains consumed. No mailbox/provider/model access or Checkpoint2."
+}
