@@ -111,7 +111,7 @@ def _actions(row, row_hash, edit_state):
     for index, action in enumerate(row.next_actions):
         action_key = ('action', row_hash, summary_id, index, 'action')
         owner_key = ('action', row_hash, summary_id, index, 'owner_display')
-        note_key = ('action', row_hash, summary_id, index)
+        note_key = (row_hash, summary_id, index)
         actions.append({
             'index': index,
             'action': _value_with_override(_string_or_empty(action.get('action')), edit_state['overrides'].get(action_key)),

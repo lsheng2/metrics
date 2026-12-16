@@ -60,7 +60,8 @@ def _inline_html(inline):
         if inline.get('reference_id'):
             reference = f' data-reference-id="{escape(inline["reference_id"], quote=True)}"'
         return f'<a href="{escape(inline["href"], quote=True)}"{reference}>{_inlines_html(inline["content"])}</a>'
-    text = escape(inline['text'])
+    # Mail receivers may discard whitespace CSS; only text-node line endings become markup.
+    text = escape(inline['text']).replace('\r\n', '\n').replace('\r', '\n').replace('\n', '<br>')
     marks = inline['marks']
     style = _style(inline)
     if not marks:
