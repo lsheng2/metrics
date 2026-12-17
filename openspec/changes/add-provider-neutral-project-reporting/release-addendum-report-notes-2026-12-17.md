@@ -50,13 +50,18 @@ not another129 distinct tests. The saved-HTTP sample preparation is one separate
    [HT30 is now qualified](evidence/current-outlook-qualification-2026-12-17.json) for this sample/client combination;
    no account/session identifiers are retained, and whole-topic Checkpoint2 remains separate.
    The old v1 sample's line-collapse observation is retained, not declared repaired or passed.
-2. **Local installation:** the user-deferred instance remains the earlierb3ab516 export;
-   its two affected source files were rechecked against that commit. No automatic upgrade,
-   private-config change or startup occurred. Its README now warns that the old manual command
-   does not run the newer fix. Previous installation evidence is not current-code deployment proof.
-   A [source-only sibling candidate](evidence/staged-source-candidate-2026-12-17.json) is now ready:
-   publication5ed7bf7/engineering2e72927,2849 canonical Git-verified files. This preparation changed
-   neither the active source/config/data nor its manual entry, and did not activate or qualify an upgrade.
+2. **Local installation:** the earlier [source-only staging](evidence/staged-source-candidate-2026-12-17.json)
+   remains historical. The owner later explicitly authorized upgrade and one <=10-minute validation.
+   [The new upgrade receipt](evidence/local-upgrade-2026-12-17.json) now qualifies selected5ed7bf7/engineering2e72927:
+   2849 source files,275 generated static assets,130 HTTP checks and122 referenced assets; one service cycle,
+   normal exit0/complete-empty, no emergency cleanup, and the server left stopped. The operation took25.311s
+   within its original600s ceiling; its service cycle was9.310s. Private configuration is byte-identical;
+   original/staged source and data paths were preserved, with no migration or dependency installation.
+   One public release descriptor owns selected code; the private source field is explicitly original provisioning
+   identity, not a conflicting active-code selector. The manual operator's UI observation remains separate.
+   Auto mode refused an optional historical-bootstrap edit; that file stayed unchanged and was never invoked.
+   A later README receipt-index edit was also initially blocked; the owner then explicitly authorized only
+   that exact README, and its historical/current receipt links were updated. Neither denial was bypassed.
 3. **HSD:** the approved single metadata operation is consumed. Application principal,
    query execution/paging/part coverage and any additional live scope remain separate.
 4. **Human closure:** Checkpoint2, main merge and archive have not occurred. Native/deployment
