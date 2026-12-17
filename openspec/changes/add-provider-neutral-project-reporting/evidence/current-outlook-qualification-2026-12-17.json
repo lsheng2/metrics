@@ -1,0 +1,50 @@
+{
+  "scope": "HT30 qualification of the current saved authored sample in the owner's selected new Windows Outlook; not all mail clients or whole-topic acceptance",
+  "status": "PASS",
+  "product_commit": "2e72927ae8578cf3cb46983d1d58bfb19ef72403",
+  "fresh_engineering_candidate": "0ae1d2cee1ba33d2cdeb30c48d55e898849e30cc",
+  "visual_evidence": "current-outlook-native-observation-2026-12-17.json",
+  "copy_evidence": "current-outlook-copy-2026-12-17.json",
+  "preparation_evidence": "current-outlook-saved-preparation-2026-12-17.json",
+  "saved_revision": 2,
+  "saved_revision_hash": "5cc113cae66525b14d58e331a89aea54d729bf43b5705537b07d6340a154adcc",
+  "html_payload_sha256": "532df8248f43f2790d7bf00ebbcca9ad9e59c8017a0180bc1201e9d6e73ff82f",
+  "actual_receiver_versions_reported_by_owner": {
+    "Microsoft_Outlook_for_Windows": "1.2026.1201.200",
+    "Client": "20261207005.06",
+    "WebView2": "159.0.4402.55 (Stable)"
+  },
+  "version_provenance": "Owner supplied the current instance's About version fields in response to the execution-version question; not inferred from historical About or installed-package metadata.",
+  "source_browser": {
+    "observed_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "version_precision": "Reduced UA as observed, not a claim of an exact Chromium binary build",
+    "receipt": "current-outlook-copy-2026-12-17.json"
+  },
+  "owner_procedure_confirmation": {
+    "only_pasted": true,
+    "manual_body_reformatting": false,
+    "font_or_text_size_changed": false,
+    "display_zoom_reduced_for_capture": true,
+    "zoom_percentage": null,
+    "owner_confirmation_summary": "Only pasted, with no format or text-size changes; display zoom reduced before capture."
+  },
+  "compose_observation": "Open rich/HTML draft; To/Cc fields visibly blank in Image7. No agent Send action; the requested procedure was recipient-free and no Send.",
+  "visual_checks": {
+    "report_note_three_lines": true,
+    "explicit_break_control_three_lines": true,
+    "action_note_three_lines": true,
+    "issue_note_three_lines": true,
+    "action_issue_row_association": true,
+    "headings_tables_borders_status_chinese_links_visible": true,
+    "long_evidence_wraps_in_its_cell": true
+  },
+  "capture_method": "Three overlapping partial screenshots (Image7/Image8/Image9) on a small screen; display zoom does not change document formatting. Body-only local crops retained; no pixel-identical scaling claim.",
+  "automatic_formatting_scope": "Visible spacing and rendering remained readable without manual body formatting. This is the observed sample/client combination, not universal Outlook fidelity.",
+  "privacy": "Only the three version fields were transcribed. Account and session identifiers are excluded from this receipt and repository evidence; original UI screenshots and input-method avatars were not published.",
+  "programmatic_native_Outlook_or_mailbox_access": false,
+  "agent_sent_messages": 0,
+  "prior_failures": "The old legacy-v1 newline collapse and initial current blank-paste report remain preserved; this success does not establish the earlier blank-paste cause or rewrite the old fixture.",
+  "HT30_closed": true,
+  "Checkpoint2": false,
+  "other_authority": "No deployment activation, additional HSD operation, main merge, archive or whole-topic acceptance is authorized by this qualification."
+}

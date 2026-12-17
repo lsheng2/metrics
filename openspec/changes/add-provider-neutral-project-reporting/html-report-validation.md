@@ -88,7 +88,7 @@ HT03-08 production-adapter coverage depends on W4.DELTA/EVIDENCE; pure rendering
 fixtures do not satisfy those dependencies. The initial HTML lane can qualify
 first-baseline and same-source authoring without claiming multi-day operation.
 
-HT30 target is confirmed by the user's 2026-11-02 About Outlook screenshot:
+Historical HT30 environment reference from the user's 2026-11-02 About Outlook screenshot:
 
 | Component | User-observed version |
 | --- | --- |
@@ -96,15 +96,29 @@ HT30 target is confirmed by the user's 2026-11-02 About Outlook screenshot:
 | Client | `20261023003.06` |
 | WebView2 | `156.0.4314.50 (Stable)` |
 
-The screenshot establishes the environment only, not HTML compose mode or paste
-compatibility. Do not copy its Session ID into evidence. HT30 records actual
-versions and compose mode at execution, Chrome/Ego version, synthetic screenshot
-evidence and any automatic formatting differences. If Outlook has updated,
-record and test the actual version without downgrading or silently attributing
-results to the screenshot's version. Classic Outlook and other mail clients are
-not an added first-release matrix. HT30 is pending implementation/execution,
-not pending client identification; unrelated local work need not wait for it.
-Do not access mailboxes, existing drafts or recipients just to discover it.
+That historical screenshot establishes its environment only, not paste compatibility.
+The current saved authored sample was qualified on 2026-12-17 using Image7/8/9,
+current version fields supplied by the owner, and confirmation of paste-only operation.
+The owner reduced display zoom for capture, without changing body format or text size.
+
+| Component | Current executed qualification |
+| --- | --- |
+| Microsoft Outlook for Windows | `1.2026.1201.200` |
+| Client | `20261207005.06` |
+| WebView2 | `159.0.4402.55 (Stable)` |
+
+[Current HT30 qualification](evidence/current-outlook-qualification-2026-12-17.json)
+binds the actual saved revision/payload and body-only visual evidence. All four note
+groups retain three lines; headings, rows, borders, status labels, Chinese, links and
+evidence wrapping remain readable without manual body reformatting. This closes HT30
+for that sample/client combination, not every mail client or whole-topic Checkpoint2.
+
+Do not retain account or session identifiers. HT30 records actual versions and compose
+mode at execution, the observed source-browser version/precision, synthetic screenshot
+evidence and formatting differences. Updated clients must not be silently attributed
+to historical versions. Classic Outlook and other clients are not an added first-release
+matrix. Unrelated local work need not wait for this receiver qualification. Do not access
+mailboxes, existing drafts or recipients just to discover versions.
 
 ## 4. Commands And Resource Ownership
 
