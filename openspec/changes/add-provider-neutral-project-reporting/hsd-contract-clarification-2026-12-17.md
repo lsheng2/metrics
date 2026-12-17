@@ -118,6 +118,59 @@ The earlier live observation remains unchanged: only `user` was publicly named, 
 names were discarded, and their values were strings. We cannot retroactively identify
 those withheld names with the five names above or count this source lookup as live proof.
 
+## Offline CLI query schema and request boundaries
+
+A bounded follow-up inspected five more source files at the same CLI commit above,
+with no tracked changes in these files. No query, count, metadata request or CLI command
+was executed. This is consumer implementation evidence, not qualification of the documented
+query GET operation or permission to switch methods.
+
+| Source | Git blob | SHA256 of inspected file bytes |
+| --- | --- | --- |
+| `src/core/types/hsdes/query-execution.ts:32–43` | `46b73279e437143be9e0e0b7d50d27c28db36bca` | `5e7e947aef9c56ade51e3ac8e4afec449e05c700e0fb924045298dcd98ae5ad1` |
+| `src/features/query/commands/run.ts:423–460` | `fc05eabb63d9fa8097cde87f20b096f5a6695a35` | `0e18d64adc2d85585b9d7468ae288103d426c6af14d2bea00c3dd68ddcb635d0` |
+| `src/features/query/commands/show.ts:59–74` | `8031921dbc99574f2bd020cf5e4df24e883b8797` | `c2150057da9080381932c2b48ceefac0a170c1101a28293062dedd2dfee81f3b` |
+| `src/features/query/projections/result.ts:218–235` | `115c3170f4c8850a2638a6661b0f0b77e76356a7` | `f85c6cefbbe2cbfe18c81706ae706b6f7eb27a35ae3a518502c6e60a08913321` |
+| `src/core/paging.ts:16–26` | `99b807183b425749f5fdb8ddb0275312be2b3bc4` | `7e72c55c61fc0e479b707f9fd4335c5d6b35916b507e9a204fadce9d6e8aa878` |
+
+The declared client envelope is:
+
+```typescript
+type HsdQueryExecutionCandidate = {
+  data: Array<Record<string, unknown>>;
+  total?: number;
+  expand?: string;
+  start_at?: number;
+  max_results?: number;
+};
+```
+
+- The declaration requires a `data` array but permits `total` to be absent. It does not
+  constrain `total` to a nonnegative integer or specify individual business row fields.
+  It therefore does not prove a mandatory count, row identity or selected-part coverage.
+- The inspected native saved-query planning branches use **POST** `/query/execution/{id}`
+  with an empty object body and default `start_at=1`. The ordinary branch first plans
+  GET `/article/{id}` for query metadata. This is not a single metadata GET or a direct
+  implementation of the previously inspected query GET contract; other execution paths
+  were not exhaustively reviewed.
+- `query show` plans GET `/query/MetaData`; `--count` additionally plans a query execution
+  **POST** with `start_at=1,max_results=1`. The flag is not a metadata-only inspection and
+  supplies no authority for a count probe.
+- With a supplied start position, `pagingFields` generates `next_page` locally through
+  `computeNextStartAt`. Empty results stop; otherwise next is `startAt + returned`. With
+  a known total it continues only when next is at most total; without a total it suggests
+  continuation when the returned count reaches the page size passed by the wrapper.
+  That size is `effectiveMaxResults ?? SERVER_DEFAULT_MAX_RESULTS`, so the CLI can suggest
+  continuation without a caller-supplied total or page size by using its own default.
+  This lookup does not establish the default constant's numeric value or server validity.
+  The continuation is client-derived, not a server-returned cursor or completeness proof.
+
+These sources reinforce the documented count-style usage but do not settle the GET/POST
+contract relationship, the conflicting “End Row” description, server limits, ordering or
+snapshot stability. Neither an empty page nor an absent client `next_page` alone is promoted
+here to proof of complete, permission-correct provider coverage. No donor implementation
+was copied into Dashboard and no acceptance criteria, provider admission or grants changed.
+
 ## Minimum material needed
 
 A provider-maintainer contract excerpt or current authoritative schema should specify:
