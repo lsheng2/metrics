@@ -190,14 +190,55 @@ snapshot stability. Neither an empty page nor an absent client `next_page` alone
 here to proof of complete, permission-correct provider coverage. No donor implementation
 was copied into Dashboard and no acceptance criteria, provider admission or grants changed.
 
+## Actual Dashboard capture requirements
+
+A bounded independent source review checked the selected production factory, capture entry,
+principal DTO, final consistency check and existing refusal acceptance. The inspected source,
+spec and feature manifest are unchanged from engineering commit `2e72927` at documentation
+HEAD `09c2ffd`; this was checked with an exact-path Git diff, not a new test run.
+
+- `provider_sync/app/api/access_contracts.py:157–163` defines a principal as provider,
+  endpoint, principal ID, verification time and an optional evidence-page reference.
+- `provider_sync/app/api/access.py:65–91` admits an available adapter, checks the selected
+  profile/provider/endpoint, verifies its connection identity and rejects a changed retained
+  source resolution. `provider_sync/services/capture_lease.py:125–148` rechecks identity
+  before completion and compares exactly `(provider_id, endpoint_id, principal_id)`.
+- The needed identifier is sufficiently distinguishing and stable **within that scoped
+  retained binding**. These inspected contracts do not demand a globally immutable UUID,
+  rename-transparent continuity, unchanged timestamps/evidence references or full expanded
+  profiles. A changed identity may fail closed rather than silently rebind. The earlier
+  request for invariance across account rename was broader than this consumer requires;
+  keep the owner's answer as reported information, not an additional acceptance gate.
+- The meaning of the selected principal field still matters. A known string field or a
+  displayed username alone does not establish whose authority applies to that connection.
+  Nothing here chooses `user`, `original_user` or `uuid` by guesswork.
+- `provider_sync/app/api/access_factory.py:21–29` registers only Jira in this production
+  factory. HSD is not one field mapping away from activation. An admitted HSD adapter must
+  implement the existing `verify/resolve/enumerate/capture` SPI (`provider_sync/app/spi/capture.py:79–83`),
+  with qualified query resolution, paging, item/part decoding and truthful coverage.
+- Existing LISTS-D-6 acceptance and `provider_sync/tests/test_provider_capture_gateway.py:48–55` preserve
+  refusal of unqualified HSD or missing adapters before connection resolution. They do not
+  prove an HSD positive path, nor require permanently rejecting a subsequently qualified
+  adapter. This is an identified readiness gap, not a newly failing test or a scope waiver.
+
+The dedicated official **User Apis** Wiki document (page3016990262) was also opened under
+existing documentation-only authority. Initial navigation committed but hit its15s load
+wait; the same Page subsequently showed complete state and the expected document identity,
+without a reload. A restricted field-name scan found no `original_user`, `whoAmI`,
+`impersonation`, `principal` or `uuid` mention in the inspected prose projection; code,
+examples and tables were excluded. This was not exhaustive semantic review and supplied
+no principal-field proof. No business link or API action was executed; the task finished
+with only the documentation result Page retained for the owner.
+
 ## Minimum material needed
 
 A provider-maintainer contract excerpt or current authoritative schema should specify:
 
-1. For integrated Kerberos with no impersonation/app-key header, which `/user` response
-   field identifies the **effective authorization principal**, its type and stability,
-   and how human/app/impersonated identities are distinguished. A query owner, Windows
-   label, schema-valid body or HTTP200 alone is not the required identity proof.
+1. For the selected endpoint and integrated Kerberos with no impersonation/app-key header,
+   which `/user` field identifies the **effective authorization principal**, what distinguishes
+   `user` from `original_user`, and what scoped stability/reuse rules support the retained
+   binding. Global UUID permanence and unselected app/impersonation modes are not added gates.
+   A query owner, Windows label, schema-valid body or HTTP200 alone is not that identity proof.
 2. The owner has confirmed the five base field names; do not request that same confirmation
    again. The client string-type candidate above remains distinct from a formal server
    required/optional/null contract. Clarify any such remaining rule only when needed for
