@@ -5,6 +5,14 @@ operation is consumed. This is a contract request, not another execution ledger 
 `tasks.md` remains the execution owner. It does not authorize another metadata, identity,
 query/count/page, token, impersonation or model operation.
 
+The owner later separately authorized one bounded `GET /user` structure observation.
+[Its receipt](evidence/hsd-user-structure-observation-2026-12-17.json) records one successful
+send and normal cleanup: the observed root is an object with `user: string`; remaining
+withheld-name properties also had string values. No raw values or unknown names were
+retained/exported. This supplies a candidate structural observation, not a complete
+field contract or effective-principal proof. That new single-operation grant is also
+consumed; neither this document nor the observation authorizes another request.
+
 ## Checked local references
 
 The supplied CLI repository contains two cached representations; neither was refreshed

@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "sends": 1,
+  "header_bytes": 1197,
+  "body_bytes": 151,
+  "job_seconds": 4.185382199997548,
+  "normal_empty": true,
+  "raw_values_retained": false,
+  "private_streams_empty": true,
+  "operation_consumed": true,
+  "candidate_structure_only": true,
+  "application_principal_proved": false,
+  "provider_qualified": false,
+  "observed_structure": {
+    "kind": "object",
+    "properties": {
+      "user": {
+        "kind": "string"
+      }
+    },
+    "other_property_names_withheld": true,
+    "other_property_value_kinds": [
+      "string"
+    ]
+  },
+  "job_sha256": "340e0edbb486a3b041127b5dd4f129aa721ade1842d4c5149c42de7f522cf1d2",
+  "result_sha256": "0829b2aead885d365c854681f2d9c19132bddddade846ebff025c7216ac99c1f",
+  "inputs_sha256": "6eac6aa5e829e97354d830d6d8554c4839a3451d351280a9902fa978cbc5b882",
+  "recorded_utc": "2026-12-17T11:04:45.145963+00:00",
+  "operation": "GET /user; no query parameters or caller-supplied application/impersonation headers",
+  "authority": "Owner explicitly approved only this one bounded user-structure probe",
+  "limits": {
+    "HTTP_sends": 2,
+    "operation_seconds": 30,
+    "cleanup_seconds": 5,
+    "body_bytes": 65536,
+    "header_bytes": 16384
+  },
+  "offline_checks": {
+    "structure_privacy": 7,
+    "exact_target_transport": 3,
+    "one_shot_worker_admission": 3
+  },
+  "observation_time_utc": "2026-12-17T10:42:01.684881+00:00",
+  "unknown_property_names": "Withheld, not hashed or retained; their observed value types were string",
+  "inference_limit": "One observed response shape; mandatory fields, other variants, stable/effective authorization identity and paging semantics are not proved",
+  "privacy": "No personal field values, raw response/header bodies, session identifiers or unknown attribute names exported",
+  "live_repeat_authorized": false,
+  "verification_receipt": "D:\\AIGC\\hsd-user-structure-20261217\\public\\live\\verified-result.json",
+  "verification_sha256": "793e3e628674785aeaccbb97f3cfef04d4a9c20fbfb272cf49ef50c0a0fa65d0"
+}

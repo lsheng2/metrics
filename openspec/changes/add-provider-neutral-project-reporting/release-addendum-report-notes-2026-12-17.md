@@ -62,8 +62,12 @@ not another129 distinct tests. The saved-HTTP sample preparation is one separate
    Auto mode refused an optional historical-bootstrap edit; that file stayed unchanged and was never invoked.
    A later README receipt-index edit was also initially blocked; the owner then explicitly authorized only
    that exact README, and its historical/current receipt links were updated. Neither denial was bypassed.
-3. **HSD:** the approved single metadata operation is consumed. Application principal,
-   query execution/paging/part coverage and any additional live scope remain separate.
+3. **HSD:** the single metadata grant remains consumed. A later separately approved
+   [single user-structure observation](evidence/hsd-user-structure-observation-2026-12-17.json)
+   succeeded with one GET,151 body bytes and normal cleanup; it observed a flat string-valued
+   object, publicly identifying only the safe `user` field. That grant is now consumed too.
+   Effective-principal semantics, query execution/paging/part coverage and further live scope
+   remain separate; structural inference is not complete provider qualification.
 4. **Human closure:** Checkpoint2, main merge and archive have not occurred. Native/deployment
    observations and other remaining FC4.4 qualifications cannot be supplied by this engineering run.
 
