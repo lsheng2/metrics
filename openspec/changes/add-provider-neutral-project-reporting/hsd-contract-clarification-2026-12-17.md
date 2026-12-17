@@ -118,6 +118,25 @@ The earlier live observation remains unchanged: only `user` was publicly named, 
 names were discarded, and their values were strings. We cannot retroactively identify
 those withheld names with the five names above or count this source lookup as live proof.
 
+## Owner clarification — 2026-12-17
+
+The owner has now supplied the requested information, rather than only selecting an option:
+
+- Confirmed that the current server adopts the five base field names `expand`,
+  `original_user`, `user`, `host` and `uuid`.
+- Reported that the identity identifier remains stable across re-login and account rename.
+  This is owner-reported stability, not a new runtime experiment or a field-specific
+  immutable-identifier guarantee.
+- Explicitly remained unsure about the meanings of `user` and `original_user`, suggesting
+  that they probably represent the enterprise username. Keep that uncertainty; the reply
+  does not identify which field is the effective authorization principal.
+
+Field names are therefore owner-confirmed; the string types and client-requiredness still
+come from the inspected CLI schema. The earlier sanitized live observation keeps its own
+narrow scope. The supplied account example is omitted from these records, not copied,
+hashed or used as a new request target. This reply grants no additional provider operation,
+impersonation, deployment activation, data export or human Checkpoint2 acceptance.
+
 ## Offline CLI query schema and request boundaries
 
 A bounded follow-up inspected five more source files at the same CLI commit above,
@@ -179,11 +198,10 @@ A provider-maintainer contract excerpt or current authoritative schema should sp
    field identifies the **effective authorization principal**, its type and stability,
    and how human/app/impersonated identities are distinguished. A query owner, Windows
    label, schema-valid body or HTTP200 alone is not the required identity proof.
-2. Confirm or correct the five-field client candidate above against the current server
-   contract, including required/optional/null rules. The owner chose to supply field and
-   identity material; this source lookup reduces that request, rather than replacing it.
-   Clarify verbosity only if needed; do not request personal/manager/group expansion merely
-   to discover a principal.
+2. The owner has confirmed the five base field names; do not request that same confirmation
+   again. The client string-type candidate above remains distinct from a formal server
+   required/optional/null contract. Clarify any such remaining rule only when needed for
+   admission; do not request personal/manager/group expansion merely to discover a principal.
 3. Whether query row positions are zero/one-based, whether the end row is inclusive,
    omitted/invalid-bound behavior and hard maxima. Supply the result schema and a reliable
    completion/continuation indicator. Default `start_at=1` does not by itself settle all of this.
