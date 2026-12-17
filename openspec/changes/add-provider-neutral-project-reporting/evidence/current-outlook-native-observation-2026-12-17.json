@@ -1,0 +1,85 @@
+{
+  "recorded_utc": "2026-12-16T23:56:50.312990+00:00",
+  "source": "Actual owner report that Outlook now displays content, followed by Image7/Image8/Image9 partial screenshots of that synthetic draft.",
+  "inspection_method": "Visual inspection of all three supplied images and body-only crops; not OCR or a pixel-identical comparison.",
+  "product_commit": "2e72927ae8578cf3cb46983d1d58bfb19ef72403",
+  "draft_id": "4fb29abe-3428-5fb2-b581-d84fc635e0e5",
+  "saved_revision": 2,
+  "saved_revision_hash": "5cc113cae66525b14d58e331a89aea54d729bf43b5705537b07d6340a154adcc",
+  "html_payload_sha256": "532df8248f43f2790d7bf00ebbcca9ad9e59c8017a0180bc1201e9d6e73ff82f",
+  "plain_payload_sha256": "c73e56c30b2fa23c969d0aa1f805649cbb1ee3192dd8d100b7dfa05ecb955451",
+  "sample_association": "Visible synthetic project title, draft id/revision2 and the four distinct note labels match the prepared saved-path sample. Screenshots are not a byte-for-byte payload hash.",
+  "visual_result": "PASS_FOR_OBSERVED_CURRENT_SAMPLE",
+  "observed_note_lines": {
+    "REPORT NOTE": 3,
+    "EXPLICIT BREAK CONTROL": 3,
+    "ACTION NOTE": 3,
+    "ISSUE NOTE": 3
+  },
+  "observed_preserved": [
+    "Headings, table structure, borders and pale header fills",
+    "DEMO-101 and DEMO-102 remain distinct rows with their status/assignee text",
+    "Action and issue notes remain in the DEMO-101 narrative/action cell",
+    "Chinese text, visible link styling and literal markup text",
+    "Coverage section and long literal evidence wrapping inside its cell"
+  ],
+  "compose_observation": "Formatted rich/HTML body is visible in an open compose draft; To and Cc fields are visibly blank in Image7.",
+  "formatting_limits": "Small-screen partial captures are accepted as overlapping evidence, not treated as lost rows. No pixel-scale/zoom comparison or clipboard byte readback is claimed. Manual-restyling absence is not independently established by pixels alone.",
+  "client_identification": "User-selected new Windows Outlook; actual running version fields are not visible in these images.",
+  "actual_versions": {
+    "outlook": null,
+    "client": null,
+    "webview2": null
+  },
+  "source_browser_ua_receipt": "D:\\AIGC\\new-outlook-current-saved-20261217\\browser-copy-result-01.json",
+  "HT30": "VISUAL_PASS_VERSION_BINDING_PENDING",
+  "HT30_fully_closed": false,
+  "remaining": "Actual Outlook/Client/WebView2 version fields at execution; confirm the requested no-manual-reformat procedure when supplying them. No need to repeat or combine the body screenshots.",
+  "prior_events": {
+    "legacy_v1_line_collapse": "Preserved; different old fixture, not rewritten by this success.",
+    "initial_current_blank_paste": "Owner reported no visible Ctrl+V content; cause remains unestablished, not erased by later success.",
+    "controlled_copy": "Same unchanged payload copied again; Windows metadata changed from no Unicode text format to text available and stayed unchanged after handoff. Clipboard content was not read."
+  },
+  "retained_body_crops": [
+    {
+      "source_label": "Image7",
+      "path": "D:\\AIGC\\new-outlook-current-saved-20261217\\native-observation-01\\report-and-control.png",
+      "rectangle": [
+        45,
+        108,
+        1789,
+        555
+      ],
+      "sha256": "921d721241fba3f1e82ac35c42d595ade7889e07228e07b66625857340367255"
+    },
+    {
+      "source_label": "Image8",
+      "path": "D:\\AIGC\\new-outlook-current-saved-20261217\\native-observation-01\\issue-and-action.png",
+      "rectangle": [
+        30,
+        0,
+        1790,
+        390
+      ],
+      "sha256": "a4e1a9fcd6cdb00f8cf27098f00bb84a7b1b430712c8bcae95e6963fde4da6ec"
+    },
+    {
+      "source_label": "Image9",
+      "path": "D:\\AIGC\\new-outlook-current-saved-20261217\\native-observation-01\\evidence-wrap.png",
+      "rectangle": [
+        22,
+        14,
+        1789,
+        340
+      ],
+      "sha256": "a987a30cd8943efa3d49af307a7a05373d4824ba17cedab4b0e97b49eef18a9e"
+    }
+  ],
+  "privacy": "Original attachments unchanged; compose chrome and IME avatar/toolbars excluded from retained crops. Original image bytes, source paths and source hashes are not exported to code Git.",
+  "agent_actions": {
+    "native_Outlook_or_mailbox_access": false,
+    "sent_messages": 0,
+    "clipboard_content_read": false
+  },
+  "other_gates": "No new HSD permission, deployment activation or Checkpoint2 is implied."
+}

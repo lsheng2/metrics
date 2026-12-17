@@ -43,7 +43,10 @@ not another129 distinct tests. The saved-HTTP sample preparation is one separate
    should each show three lines. The initial attempt stopped when the old browser space was unavailable.
    The owner subsequently explicitly allowed reopening; [the new copy receipt](evidence/current-outlook-copy-2026-12-17.json)
    records a successful click-triggered HTML/plain write and user handoff. The page/payload stayed unchanged.
-   Native paste and actual running versions remain unverified; copy success is not HT30 acceptance.
+   The owner's later Image7/8/9 now provide [positive native visual evidence](evidence/current-outlook-native-observation-2026-12-17.json):
+   all four note groups retain three lines; row association, tables, Chinese, links and evidence wrapping remain visible.
+   Partial small-screen captures suffice; original UI images are not exported. Actual running version fields and
+   confirmation of the requested no-manual-reformat procedure remain pending, so HT30 is not yet fully closed.
    The old v1 sample's line-collapse observation is retained, not declared repaired or passed.
 2. **Local installation:** the user-deferred instance remains the earlierb3ab516 export;
    its two affected source files were rechecked against that commit. No automatic upgrade,
