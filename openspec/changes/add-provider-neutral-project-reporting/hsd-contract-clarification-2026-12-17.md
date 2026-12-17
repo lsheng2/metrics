@@ -73,6 +73,51 @@ The Wiki supplies more information than the earlier cached-only lookup. The requ
 below is now specifically for resolving the remaining inconsistencies and identity/schema
 rules, not for rediscovering the documented default and example progression.
 
+## Offline CLI consumer schema—not another live observation
+
+A subsequent source-only check found a concrete client-side schema that the two cached
+API documents did not supply. This narrows the request for owner material; the earlier
+claim of insufficient documentation was not an exhaustive search of the CLI implementation.
+No CLI command, authentication, provider request or response-capture read was performed.
+
+The downloaded CLI checkout is at `e7506b1a6efca9dab5df240f1b1d6cbfa10a0fcb`.
+The three inspected source files have no tracked working-tree changes:
+
+| Source | Git blob | SHA256 of inspected file bytes |
+| --- | --- | --- |
+| `src/core/types/hsdes/auth.ts:54–64` | `f9eb3b315a2996a90bc95baed7661a6cac1b8f1e` | `fa3e9e1ab84ba757f44737467ea34de577431dbf293aa1c2802ddb14f995fc95` |
+| `src/features/auth/projections/user.ts:86–88` | `0a0e7f4e8278f4441612b820d6b91661128c47a6` | `a83050f59bf7aeede84d02dd2135f4ce066d2651e9f9315b3d604413b3289c96` |
+| `src/features/auth/commands/whoami.ts:28–99` | `386fe371e16e9d60625f5639a300cee8b1ad9a70` | `57b8b3a65ff4fe3383cafac0540483fbec6bff57eb4830b0ee773c2f49e2d5b8` |
+
+`unwrapWhoAmIResponse` applies `WhoAmIResponseSchema` to the primary `GET /user` result.
+The validator requires these five string fields; this is a **client expectation**, not a
+newly verified server guarantee of requiredness, completeness, nullability or stability:
+
+```typescript
+type HsdWhoAmIBaseCandidate = {
+  expand: string;
+  original_user: string;
+  user: string;
+  host: string;
+  uuid: string;
+};
+```
+
+The same schema additionally declares optional `manager`, `personal` and `groups` arrays.
+Those expansions were not requested or observed in our authorized bare-user operation.
+The command maps `whoAmI.user` to its output `idsid`; that output name is not an additional
+response field. It takes `via` from local CLI identity context, not the response body.
+Do not infer that `uuid` is a stable person ID, or that `user` is the effective authorization
+principal, from these names or the mapping alone.
+
+The CLI `whoami` command also performs a secondary `GET /security/user`, independently
+of the primary call. Running it is therefore **not** equivalent to the approved single
+`GET /user` operation. It was not run; neither endpoint gains a new grant from this lookup.
+
+The earlier live observation remains unchanged: only `user` was publicly named, other
+names were discarded, and their values were strings. We cannot retroactively identify
+those withheld names with the five names above or count this source lookup as live proof.
+
 ## Minimum material needed
 
 A provider-maintainer contract excerpt or current authoritative schema should specify:
@@ -81,9 +126,11 @@ A provider-maintainer contract excerpt or current authoritative schema should sp
    field identifies the **effective authorization principal**, its type and stability,
    and how human/app/impersonated identities are distinguished. A query owner, Windows
    label, schema-valid body or HTTP200 alone is not the required identity proof.
-2. The exact `/user` response schema and required/optional fields. Clarify the verbosity
-   type/encoding only if that parameter is needed; do not request personal/manager/group
-   expansion merely to discover a principal.
+2. Confirm or correct the five-field client candidate above against the current server
+   contract, including required/optional/null rules. The owner chose to supply field and
+   identity material; this source lookup reduces that request, rather than replacing it.
+   Clarify verbosity only if needed; do not request personal/manager/group expansion merely
+   to discover a principal.
 3. Whether query row positions are zero/one-based, whether the end row is inclusive,
    omitted/invalid-bound behavior and hard maxima. Supply the result schema and a reliable
    completion/continuation indicator. Default `start_at=1` does not by itself settle all of this.
