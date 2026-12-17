@@ -1,6 +1,6 @@
 # HSD next-step contract clarification
 
-Status: **documentation-only; no live operation admitted**. The prior single metadata
+Status: **documentation-only; no business/data operation admitted**. The prior single metadata
 operation is consumed. This is a contract request, not another execution ledger or grant;
 `tasks.md` remains the execution owner. It does not authorize another metadata, identity,
 query/count/page, token, impersonation or model operation.
@@ -30,6 +30,40 @@ start default and explicit `/user` status descriptions. It still does not fill t
 schema/identity/range gaps. These are observations about the inspected cached materials,
 not a universal assertion that HSD has no authoritative contract elsewhere. Research files,
 private response captures, private targets and credential files were not used for this lookup.
+
+## Authorized live Wiki consultation
+
+The owner subsequently explicitly authorized opening the official Wiki in ego lite,
+for documentation/schema lookup only. The Wiki opened without a login prompt. No
+business API link, token operation or executable example was invoked.
+
+- [HSD-ES API](https://wiki.ith.intel.com/spaces/HSDESWIKI/pages/954011548/HSD-ES+API)
+  confirms integrated Kerberos on Windows as the preferred authentication option.
+- [Intro to REST API](https://wiki.ith.intel.com/spaces/HSDESWIKI/pages/1601554698/Intro+to+REST+API),
+  section **Paging through the Query results**, states a default of100 results and
+  a default `max_results` threshold of150K records. These are documentation facts,
+  not permission to retrieve that volume or a guarantee of bounded server work.
+- Its Python example uses `page_size=50`, places that value in `max_results`, computes
+  `start_page=1 + page_size * page_index`, appends that start to each request, and
+  reads `total` and `data` response fields. The sample was parsed as data, not executed.
+  Only paging arithmetic was extracted; raw URLs, example query identifiers, auth
+  values and response bodies were not exported to chat or code Git.
+- This is concrete **count-style paging usage** despite the cached “End Row” wording.
+  It narrows the gap, but does not silently establish a complete response schema,
+  effective-principal contract, all boundary cases or ordering/completeness guarantees.
+- The Wiki-linked [REST documentation](https://hsdes-api.intel.com/rest/doc/) and its
+  displayed [Swagger document](https://hsdes-api.intel.com/rest/swagger.json) were then
+  read, with28 known business/auth route prefixes blocked in the documentation page;
+  no Execute/Authorize control or business endpoint was invoked. The narrowly projected
+  documentation receipt is `D:/AIGC/hsd-contract-docs-20261217/current-spec-projection-01.json`
+  (observed2026-12-17T07:31:45.312Z). The current document identifies query GET as
+  `executeByID_1`, still describes `max_results` as End Row, still has the boolean/Y-N
+  verbosity inconsistency, and supplies no response schema for either operation.
+  Therefore these remaining gaps are not explained merely by an outdated local Markdown.
+
+The Wiki supplies more information than the earlier cached-only lookup. The request
+below is now specifically for resolving the remaining inconsistencies and identity/schema
+rules, not for rediscovering the documented default and example progression.
 
 ## Minimum material needed
 
