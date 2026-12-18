@@ -1,0 +1,43 @@
+{
+  "kind": "owner-scope-and-bounded-live-authorization-not-execution-proof",
+  "approval_answer_recorded_utc": "2026-12-17T23:20:18.824Z",
+  "live_window_deadline_utc": "2026-12-18T07:20:18.824Z",
+  "live_window_deadline_local": "2026-12-18T15:20:18.824+08:00",
+  "authority": "Actual owner answers to the scoped questions, not a goal hook or agent message",
+  "owner_choices": [
+    "Include the fragment entrypoint",
+    "Allow the complete bounded live verification package"
+  ],
+  "implementation_scope": {
+    "datasource": "Jira; HSD-ES remains temporarily parked",
+    "goal": "Existing manual reporting workflow plus explicit fragment support in ordinary project Run, recovery and necessary UI",
+    "acceptance_before_implementation": true,
+    "preserve_original_assertions_input_limits_and_budgets": true,
+    "scheduling_and_optional_project_assistant": "Remain deferred"
+  },
+  "live_scope": {
+    "target_selection": "Reuse the most recently explicitly authorized Jira demonstration scope and existing credentials; select at most five tickets as an explicit fixed list",
+    "maximum_selected_tickets": 5,
+    "maximum_jira_http_requests_cumulative": 200,
+    "maximum_jira_response_bytes_cumulative": 33554432,
+    "maximum_existing_enterprise_model_calls_cumulative": 20,
+    "maximum_wall_clock_hours_from_approval": 8,
+    "counters_shared_across_retries_scripts_and_packets": true,
+    "inner_application_limits": "Remain enforced; this outer ceiling does not relax them",
+    "instance": "Independent local instance; controlled configuration, start and stop allowed",
+    "scope_or_model_ambiguous_expired_or_unavailable": "Stop live verification; do not guess or substitute",
+    "model_data_permission": "Selected Jira content may be processed by the existing configured enterprise model",
+    "model_cost": "Billed under existing enterprise configuration; no unverified monetary ceiling promised"
+  },
+  "prohibitions": [
+    "No HSD requests or activation",
+    "No writes to Jira",
+    "No email sending or automatic scheduling",
+    "Do not touch shared port8017 or unrelated services",
+    "No raw records, credentials or private account values in development chat or code Git",
+    "No automatic main merge, archive or fabricated human Checkpoint2",
+    "No reset or refund of cumulative live counters or the original live deadline"
+  ],
+  "at_recording": "No live request dispatched under this grant; exact private target and model binding plus owned admission must precede dispatch",
+  "execution_owner": "tasks.md"
+}
