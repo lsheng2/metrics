@@ -1,0 +1,62 @@
+{
+  "kind": "fragment-project-run-implementation-qualified",
+  "base_commit": "58d13f797f33a818bdb8e8c0e1026831f5690277",
+  "scope": "Explicit ordinary Stage Run fragment request, actual dual-profile admission, worker/recovery, cancellation association and bilingual UI; legacy request identity retained",
+  "source_binding": {
+    "receipt_sha256": "0871d86ce75df11a38d1e411c83a48933b0b9972f28826f6025869434cf6be0b",
+    "bound_files": 2096,
+    "commit_identity": "Bound by the implementation commit and later clean final-freeze receipt, not by a self-referential SHA"
+  },
+  "selected_validation": {
+    "unique_cases": 135,
+    "case_executions": 166,
+    "normal_empty_jobs": 15,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "installed_runtime": {
+    "version": "0.1.1.dev12",
+    "kind": "ordinary Run through public native task port and synthetic loopback model; original60s native oracle",
+    "provider_model_live_qualification": false
+  },
+  "review": {
+    "type": "authority-boundary-review",
+    "coverage": "planning-artifact",
+    "status": "complete",
+    "clean_passes": 1,
+    "attempts": 4,
+    "pass_events": 1,
+    "fail_events": 3,
+    "unique_findings": 5,
+    "closure_events": 5,
+    "fix_rounds": 3,
+    "latest_counts": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 0,
+      "P3": 0
+    },
+    "state_sha256": "fb23292942cc3d60af89ce0d664d54c40b4eb8b81186ddfa28703821471e47d0",
+    "transcript_sha256": "d5f2ed09aafe69de110498e368f9519dd711e74bff2bd69b1ca2a9f1d9109659",
+    "process_report_sha256": "8f908632b861434f215b9a91f853e995ee4463d524e012f06719fc20515277db"
+  },
+  "construction_fix": "Single and fragment attempts share one immutable operation-association gate before effects; original capture is fenced before preparation. Historical pinned profiles, no_work reuse, original keys and shared cancellation allowance remain separate from new admission.",
+  "fixture_adjustment": "One non-acceptance regression setup uses the real source hash; every existing assertion is unchanged. All3 feature manifests checked; original56/242 and frozen files unchanged.",
+  "remaining": [
+    "fresh full242 on clean committed engineering candidate",
+    "bounded real Jira/enterprise-model qualification",
+    "final human acceptance"
+  ],
+  "real_jira_requests": 0,
+  "real_model_calls": 0,
+  "hsd": "parked by owner",
+  "old_live_window": "expired; no implicit renewal",
+  "not_claimed": [
+    "whole topic closure",
+    "main merge",
+    "archive",
+    "scheduling",
+    "email or data-Git remote publication"
+  ]
+}

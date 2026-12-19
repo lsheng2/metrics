@@ -1,6 +1,7 @@
 from django import forms
+from django.utils.translation import gettext_lazy as _
 
-from project_management.app.api.project_runs import RunRequest
+from project_management.app.api.project_runs import FRAGMENT_RECIPE, FragmentBudget, FragmentRunRequest, RunRequest
 from project_management.app.api.reports import TemplateSelection
 from ui_web.report_forms import new_command_id
 
@@ -11,9 +12,14 @@ class ProjectRunSubmitForm(forms.Form):
     template_id = forms.ChoiceField(choices=(('daily-standup', 'Daily standup'),))
     template_version = forms.ChoiceField(choices=(('1', '1'),), widget=forms.HiddenInput)
     timezone = forms.CharField(max_length=128)
+    analysis_recipe = forms.ChoiceField(
+        label=_('Summary processing'), required=False,
+        choices=(('', _('Standard (single task)')), (FRAGMENT_RECIPE, _('Bounded fragments (large input)'))),
+        help_text=_('No automatic fallback; bounded fragments use up to 16 fragments and one merge per item.'),
+    )
 
     def request(self):
-        return RunRequest(
+        arguments = (
             str(self.cleaned_data['command_id']),
             self.cleaned_data['expected_stage_hash'],
             TemplateSelection(
@@ -23,6 +29,9 @@ class ProjectRunSubmitForm(forms.Form):
             ),
             self.cleaned_data['timezone'],
         )
+        if self.cleaned_data['analysis_recipe'] == FRAGMENT_RECIPE:
+            return FragmentRunRequest(*arguments, recipe=FRAGMENT_RECIPE, budget=FragmentBudget())
+        return RunRequest(*arguments)
 
 
 class ProjectRunRevisionForm(forms.Form):
@@ -36,4 +45,5 @@ def run_submit_form(stage, data=None):
         'template_id': 'daily-standup',
         'template_version': '1',
         'timezone': 'Asia/Shanghai',
+        'analysis_recipe': '',
     })

@@ -35,6 +35,15 @@
                         <label class="label" for="{{ run.run_form.timezone.id_for_label }}">{{ run.run_form.timezone.label }}</label>
                         <input class="input" id="{{ run.run_form.timezone.id_for_label }}" name="{{ run.run_form.timezone.html_name }}" value="{{ run.run_form.timezone.value|default:'Asia/Shanghai' }}">
                     </div>
+                    <div class="dashboard-form-field">
+                        <label class="label" for="{{ run.run_form.analysis_recipe.id_for_label }}">{{ run.run_form.analysis_recipe.label }}</label>
+                        <div class="select is-fullwidth"><select id="{{ run.run_form.analysis_recipe.id_for_label }}" name="{{ run.run_form.analysis_recipe.html_name }}" aria-describedby="run-recipe-help">
+                            {% for value, label in run.run_form.fields.analysis_recipe.choices %}
+                                <option value="{{ value }}" {% if run.run_form.analysis_recipe.value == value %}selected{% endif %}>{{ label }}</option>
+                            {% endfor %}
+                        </select></div>
+                        <p class="help" id="run-recipe-help">{{ run.run_form.analysis_recipe.help_text }}</p>
+                    </div>
                     <div class="dashboard-action-group">
                         <button class="button is-primary" type="submit"{% if not run.runtime_ready or not source_capture_supported %} disabled aria-disabled="true"{% endif %}>
                             <span class="icon is-small"><i class="iconoir-play-solid" aria-hidden="true"></i></span>

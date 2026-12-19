@@ -8,6 +8,7 @@ from project_management.app.domain.run_contracts import RunError
 from project_management.app.domain.run_values import TERMINAL_STATES, validate_uuid_text
 from project_management.app.domain.summary_contracts import AnalysisError
 from project_management.app.domain.summary_fragment_contracts import FragmentAnalysisAttempt
+from project_management.services.project_run_analysis_bindings import analysis_principal, operation_attempt_deadline
 from project_management.storage.project_operation_discovery import (
     list_operation_locations,
     read_operation_recovery_candidate,
@@ -37,22 +38,18 @@ class ProjectRunRecoveryService:
         if analysis is None:
             raise RunError('RUN_UNAVAILABLE')
         attempt = self.run_service.archive.read_analysis_attempt(*arguments, attempt_id)
-        if isinstance(attempt, FragmentAnalysisAttempt):
-            # Existing project operations carry a single-profile binding, not a fragment recipe.
-            raise AnalysisError('ANALYSIS_CONTRACT_INVALID')
+        fragment = isinstance(attempt, FragmentAnalysisAttempt)
+        if fragment:
+            request, _, binding, _, _ = self.run_service.operation_request(*arguments, operation_id)
+            operation_attempt_deadline(operation, request, binding, attempt, item.source_key_hash)
+            analysis_principal(self.run_service, binding)
         if not attempt.dispatched:
             raise AnalysisError('ANALYSIS_ATTEMPT_PENDING')
         if item.source_key_hash != content_hash(attempt.source_key):
             raise RunError('RUN_STORAGE_INVALID')
-        binding = self.run_service.operation_request(*arguments, operation_id)[2]
-        if binding is None or (
-            binding.profile_id, binding.profile_version,
-            binding.profile_definition_sha256, binding.output_schema_sha256,
-        ) != (
-            attempt.request.profile_id, attempt.request.profile_version,
-            attempt.profile_definition_hash, attempt.output_schema_hash,
-        ):
-            raise AnalysisError('ANALYSIS_CONTRACT_INVALID')
+        if not fragment:
+            request, _, binding, _, _ = self.run_service.operation_request(*arguments, operation_id)
+            operation_attempt_deadline(operation, request, binding, attempt, item.source_key_hash)
         with self.run_service.execution_lock(*arguments):
             if self.run_service.get(*arguments, operation_id) != operation:
                 raise RunError('RUN_REVISION_CONFLICT')

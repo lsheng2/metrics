@@ -93,7 +93,7 @@ def test_FS05_canceling_analyzing_operation_records_attempt_intent_before_return
         capturing,
         state='analyzing',
         revision=3,
-        item_results=(ItemRunResult('a' * 64, 'running', prepared.attempt.attempt_id, None, None),),
+        item_results=(ItemRunResult(content_hash(source_key), 'running', prepared.attempt.attempt_id, None, None),),
     )
     store.transition(analyzing, expected_revision=capturing.revision)
 
