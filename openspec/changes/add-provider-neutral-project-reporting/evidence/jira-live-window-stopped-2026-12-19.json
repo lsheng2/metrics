@@ -1,0 +1,31 @@
+{
+  "kind": "bounded-live-window-stopped-without-admission",
+  "approval_timestamp": "2026-12-19T06:26:41.454Z",
+  "deadline_utc": "2026-12-19T14:26:41.454Z",
+  "state": "EXPIRED_NOT_ADMITTED",
+  "jira_read_requests": 0,
+  "jira_response_bytes": 0,
+  "enterprise_model_calls": 0,
+  "real_worker_started": false,
+  "real_reservation_ledger_created": false,
+  "app_started": false,
+  "preparation_completed": [
+    "Original scope manifest matched its historical pin and contained one fixed item",
+    "Existing application configuration chain, original enterprise model endpoint and shared CA mapped without exposing values",
+    "Current Jira origin matched retained capture metadata",
+    "New empty private directory restricted to existing owner and SYSTEM without changing owner",
+    "Private binding stored without copying application API-token values",
+    "External egress guard independently passed27 socket-free synthetic checks",
+    "Opaque TLS-reference comparison replaced atomically by actual session CA-path verification;3 synthetic CA controls passed"
+  ],
+  "uncompleted": [
+    "Real offline application preflight",
+    "Owned live admission",
+    "Jira/model execution",
+    "Final human acceptance"
+  ],
+  "last_failure": "The parent owned-wrapper argument parser rejected forwarded --preflight/--binding options before launching the worker; exit2. No application or network work occurred.",
+  "constraint": "Do not retry live or reset this deadline. Preserve private binding and failed preparation artifacts. Prove the offline recipe before requesting any future real window.",
+  "scope_note": "Engineering34a4a52 remains qualified by135 selected cases and fresh242/56; none of this is real provider/model acceptance.",
+  "parent_argument_forwarding_fix": "After the failed launch,3 synthetic parser controls passed; no worker or private binding was executed by those checks. Offline application preflight remains unrun."
+}
