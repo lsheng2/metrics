@@ -1,0 +1,76 @@
+{
+  "kind": "jira-fixed-scope-source-capture-with-offline-archive-readback",
+  "verified_utc": "2026-12-20T22:01:06.848715+00:00",
+  "engineering_commit": "34a4a52caa600b0c82df35772717e923a625812d",
+  "companion_commit": "91cf9e0cc789ef75000b09cf25ba7f7441569ce6",
+  "product_or_runtime_code_changed": false,
+  "scope": {
+    "original_fixed_items": 1,
+    "jira_writes": false,
+    "model_calls": 0,
+    "run_operation_submitted_by_source_capture": false,
+    "attachments_and_dependencies": "metadata only; no supplemental body reads",
+    "enterprise_content_location": "existing ACL-private local archive only",
+    "raw_content_or_identifiers_in_this_receipt": false
+  },
+  "source_result": {
+    "complete": true,
+    "membership_complete": true,
+    "members": 1,
+    "snapshots": 1,
+    "snapshot_consistent": true,
+    "required_parts_complete": ["facts", "comments", "history"],
+    "original_stable_id_and_snapshot_display_key_match": true,
+    "raw_pages_verified": 7,
+    "raw_bytes_verified": 453683,
+    "receipt_and_manifest_match_public_git_readback": true,
+    "active_capture_absent": true,
+    "readback_job": "root0 / normal / complete-empty",
+    "readback_job_seconds": 13.749738399987109,
+    "readback_new_network_calls": 0
+  },
+  "retained_failures": [
+    "Earlier manual recovery submitted a Run which ended RUN_INTERRUPTED; its original one-request charge and terminal state remain unchanged.",
+    "External transport wrapper rejected a completed small gzip stream; a later chunked gzip stream exposed remaining decoded bytes after wire closure. Both failures and separate corrected tool generations remain retained.",
+    "First source-only capture left a prepared capture after external GuardRefused. A second capture correctly refused ARCHIVE_BUSY; its identity-read charge remains spent.",
+    "Offline owner finalize_partial settled the original capture with JIRA_READ_TIMEOUT_UNBOUND, two pages and zero snapshots; original intent/pages unchanged, no new network call. Job root0 / normal / complete-empty, 7.747274399996968 seconds.",
+    "Third source-only capture completed and persisted its CaptureReceipt. The external result reporter then treated that receipt as a manifest and raised AttributeError. Its Job remains root1 / emergency complete-empty, 16.96364459997858 seconds, not a normal-success Job.",
+    "First offline readback incorrectly equated fixed-list display labels with captured Jira keys. Job remains root1 / emergency complete-empty, 3.60437339998316 seconds. A separate verifier checks provider/endpoint/stable-id identity, the original numeric fixed-list label and the exact captured key; no product assertion or frozen test changed."
+  ],
+  "cumulative_accounting": {
+    "owner": "existing cumulative-mission-01",
+    "jira_reserved_requests": 15,
+    "jira_reserved_decoded_bytes": 15728640,
+    "model_reserved_calls": 0,
+    "imported_original_jira_requests": 1,
+    "new_ledger_jira_requests": 14,
+    "jira_request_ceiling": 200,
+    "jira_decoded_byte_ceiling": 33554432,
+    "model_call_ceiling": 20,
+    "remaining_one_mib_jira_reservations": 17,
+    "meaning": "Reservations, not completed-request count or actual total wire bytes; errors and uncertainty are never refunded.",
+    "authority": "Owner explicitly delegated routine execution intervals and cancelled segmented budget approvals on 2026-12-20; fixed source/model/data scope and cumulative caps remain. Old admissions, consumed capabilities, requests and deadlines are not rewritten."
+  },
+  "impact_and_resumption": {
+    "changed_surface": "external qualification instrumentation and evidence only",
+    "transport_prequalification": "Previously executed four gzip cases, 27 original guard controls and 20 cumulative-ledger cases; unchanged latest wrapper then completed this real capture.",
+    "readback_correction": "Identity presentation assumptions only; reran complete snapshot/coverage/page-integrity/receipt/active-slot readback with socket and native-runtime constructors refused.",
+    "unchanged_engineering_evidence": "Existing fresh242/242 and compute_done56/56 remain bound to their original candidate; no redundant product-suite rerun or new engineering claim."
+  },
+  "evidence": {
+    "local_root": "D:/AIGC/jira-fragment-entry-20261218",
+    "independent_verification": "source-capture-verification-20261221.json",
+    "durable_external_sources": "source-readback-tools-04",
+    "readback_result_sha256": "55698346cb7b508363c80107c982eebe2c1b5a437b14106098ae1e4529826f0c",
+    "readback_job_sha256": "fa2c3435e051659d4f60f358c7d83f32fe9bf732c1a89b2d69d5f392e7a4ab0c"
+  },
+  "remaining": {
+    "enterprise_model_qualification": "not run; earlier tool-policy denials remain a blocker, not overridden by task autonomy",
+    "current_live_summary_and_report_journey": "not complete; source-only success is not ordinary Run or model acceptance",
+    "human_checkpoint_2": "open",
+    "main_merge_and_archive": "not performed",
+    "topic_closed": false,
+    "owned_runtime_left_running": false,
+    "next_action": "Resolve the actual tool-permission boundary before model transmission; retain original failed Run and cumulative accounting, with no alternate-tool or agent bypass."
+  }
+}
