@@ -9,8 +9,10 @@ from project_management.app.domain.task_run_observations import execution_is_set
 from project_management.app.domain.summary_delta import build_analysis_input
 from project_management.app.domain.summary_fragment_contracts import (
     FragmentAnalysisAttempt, FragmentBudget, FragmentReceipt, FragmentAcceptedSummary, FragmentRunError, RECIPE,
+    MAX_TASK_BYTES,
 )
 from project_management.app.domain.summary_fragment_plan import build_fragment_plan
+from project_management.app.domain.task_input_budget import escaped_task_size
 from project_management.app.domain.summary_fragment_claims import assemble_summary_projection, validate_fragment_claims
 from project_management.services.summary_dependencies import require_fragment_execution_identity
 from project_management.services.summary_fragment_records import (
@@ -151,6 +153,8 @@ class FragmentJournal:
                 if sum(usage.total_tokens for usage in usages) >= ceiling:
                     raise AnalysisError('ANALYSIS_BUDGET_EXHAUSTED')
             request = child_request(attempt, len(receipts), receipts)
+            if escaped_task_size(decode_json(request.input_json.encode('utf-8'))) > MAX_TASK_BYTES:
+                raise AnalysisError('ANALYSIS_INPUT_LIMIT')
             prefix = f'analysis_attempts/{attempt_id}'
             intent = self._analysis_envelope(repository, prefix + '/intent.json', 'intent')
             self._append_fragment(repository, attempt_id, 'fragment_request',

@@ -11,6 +11,7 @@ from project_management.app.domain.summary_contracts import AnalysisError
 from project_management.app.domain.summary_fragment_contracts import (
     FragmentPlan, FragmentRecipe, PlannedFragment, RECIPE, MAX_LOGICAL_BYTES, MAX_TASK_BYTES,
 )
+from project_management.app.domain.task_input_budget import escaped_task_size
 from project_management.app.domain.task_run_codec import principal_from_record
 from project_management.app.domain.task_runs import TaskPrincipal
 
@@ -55,7 +56,8 @@ def _piece(pointer, raw, start, text):
             'text': text, 'piece_sha256': sha256_bytes(data)}
 
 
-def _frame(value, records, logical_hash):
+def _frame(value, records, logical_hash, *, native_budget):
+    measure = escaped_task_size if native_budget else lambda value: len(canonical_bytes(value))
     fragments, current = [], []
     for pointer, raw in records:
         text, start = raw.decode(), 0
@@ -63,7 +65,7 @@ def _frame(value, records, logical_hash):
             def fits(count):
                 piece = _piece(pointer, raw, start, text[:count])
                 wire = _envelope(value, logical_hash, '0' * 64, str(uuid.UUID(int=0)), [*current, piece])
-                return len(canonical_bytes(wire)) <= MAX_TASK_BYTES
+                return measure(wire) <= MAX_TASK_BYTES
 
             low, high = 0, min(len(text), MAX_TASK_BYTES)
             while low < high:
@@ -94,6 +96,11 @@ def _frame(value, records, logical_hash):
 
 
 def build_fragment_plan(raw, *, recipe, parent_key, principal, deadline_at):
+    return _build_fragment_plan(raw, recipe=recipe, parent_key=parent_key, principal=principal,
+                                deadline_at=deadline_at, native_budget=True)
+
+
+def _build_fragment_plan(raw, *, recipe, parent_key, principal, deadline_at, native_budget):
     try:
         if not isinstance(recipe, FragmentRecipe) or recipe.name != RECIPE:
             raise AnalysisError('ANALYSIS_CONTRACT_INVALID')
@@ -108,7 +115,7 @@ def build_fragment_plan(raw, *, recipe, parent_key, principal, deadline_at):
         value, records = logical_records(raw)
         logical_hash = sha256_bytes(raw.encode('utf-8'))
         lengths = {key: len(value[key]) for key in ('evidence', 'supplemental')}
-        specs = _frame(value, records, logical_hash)
+        specs = _frame(value, records, logical_hash, native_budget=native_budget)
         core = {
             'recipe': recipe.name, 'parent_key': parent_key, 'principal': principal,
             'deadline_at': deadline_at.isoformat(), 'fragment_profile': _identity(recipe.fragment),
@@ -125,7 +132,8 @@ def build_fragment_plan(raw, *, recipe, parent_key, principal, deadline_at):
             wire = _envelope(value, logical_hash, digest, key, pieces)
             Draft202012Validator(recipe.fragment.input_schema).validate(wire)
             payload = canonical_bytes(wire)
-            if len(payload) > MAX_TASK_BYTES:
+            if (len(payload) > MAX_TASK_BYTES
+                    or native_budget and escaped_task_size(wire) > MAX_TASK_BYTES):
                 raise AnalysisError('ANALYSIS_INPUT_LIMIT')
             fragments.append(PlannedFragment(key, payload.decode(), sha256_bytes(payload)))
         merge_key = str(uuid.uuid5(parent, f'merge:{digest}'))
@@ -145,13 +153,22 @@ def read_fragment_plan(raw):
     try:
         value = decode_json(raw.encode())
         core = value['core']
-        rebuilt = build_fragment_plan(
-            core['logical_input'], recipe=load_fragment_recipe(), parent_key=core['parent_key'],
-            principal=principal_from_record(core['principal']), deadline_at=datetime.fromisoformat(core['deadline_at']),
-        )
-        if rebuilt.canonical_json != raw:
-            raise ValueError
-        return rebuilt
+        # Historical source-budget plans retain their exact keys and failed requests.
+        # Both strategies reconstruct the full source; neither trusts rehashed mirrors.
+        for native_budget in (True, False):
+            try:
+                rebuilt = _build_fragment_plan(
+                    core['logical_input'], recipe=load_fragment_recipe(), parent_key=core['parent_key'],
+                    principal=principal_from_record(core['principal']),
+                    deadline_at=datetime.fromisoformat(core['deadline_at']), native_budget=native_budget,
+                )
+            except AnalysisError:
+                if native_budget:
+                    continue
+                raise
+            if rebuilt.canonical_json == raw:
+                return rebuilt
+        raise ValueError
     except (ValueError, KeyError, TypeError, AttributeError, ArchiveError):
         raise AnalysisError('ANALYSIS_INVALID') from None
 
