@@ -3,20 +3,22 @@
 This is the sole execution authority; historical checkboxes are not current tasks. Prior: [original history](execution-history.md), [verbatim pre-directive volume](execution-history-2026-12-07-01.md), [completed G1/G2 execution](execution-history-2026-12-07-02.md). [2026-12-23 history](execution-history-2026-12-23-01.md).
 
 ## Now / Next / Blockers
-Now: STOP — v2.2离线准备的唯一修复后仍失败：ACL探测器找不到隔离PATH中的powershell.exe；executor按规则请求RC3批次边界停止（不是新的owner暂停指令），13:36:22Z已正常收口、无自有运行任务。
+Now: STOP RC3主轨道 — v2.3续跑新增8PASS后，installed-runtime consumer的原60s native计时断言在result返回后超出2.1611784s；15:04:11Z已停止，无自有运行任务。这次不是准备轨道故障或executor主动暂停。
 Candidate: 工程SHA d4011217220de313dd71f2b7db817c1b133fdfde未变；代码/测试/fixture/仓库runner均未改，冻结后仅metadata变动；未push。合格C保留D:/AIGC/rcq-v22-l1/C。
 Capacity: Jira29/39MiB为条件性目标，A4未激活、有效上限仍32MiB；model0/20，新增真实调用0；原账本/257个归档及DB文件hash未变。
 RC0: PASS；591行逐字搬移SHA相等、unchecked44→44；size11/whitespace/boundary1727/isolated-Django全部fresh，29.441s；root0/normal/complete-empty。
 RC1: PASS；纯Git及DTO/reader，N=2、UTF8=[65502,62756]、escaped=[65536,62790]；旧plan/首request逐byte一致；原observation input_too_large保持，无SQLite/actor service调用，不证明merge。
 RC2: PASS；L1 B3/3、C3/3；最大view中位数B8.039424s/C7.573028s，差-0.466396s；978.438s，未用L2/扩展，B已clean移除；环境manifest SHAb1b4fd32b7005049d45439f2ec3bec526d733bd2ae19ecd9d2e861f8ed775190。
-RC3: STOP；选择183=(220−52)+6+9，67PASS/0FAIL/116未跑；已完成27个normal/root0/complete-empty Job，43.372min；fresh242及compute_done56均未启动。start/end 2887文件fence通过。
-Preparation: A4六项＋观察器四项L0共10PASS；RC4共享DTO/路径/实际Run至来源和任务SPI桩4PASS、零socket/HTTP；旧stage2观察器HTTP200及两个normal-empty Job通过，但完整live runner/RC4数据绑定和真实编辑器验收未完成。
-Blockers: 配置预检先因错误禁止registry SELECT失败；唯一修复限定mode=ro后遇PowerShell路径错误，再次失败故硬停止；不是ACL拒绝或产品回归。另Auto有效规则仍32MiB，已发owner待办，未改Auto；RC4/A5未执行。
-Next: 等待限定离线工具修正及恢复决定；不自动再试准备门、不重跑RC0–RC2、不另开采集。保留所有原失败和已通过的同候选逐项证据；新执行不得续写旧请求期限或退款。
+RC3: STOP；同一C/d401121、selection SHA3f24be84e3d47ef504c09b088ae1c31cba0b58e54306dc3ae9d7c1641df6946b；承接67PASS，现75PASS/1FAIL/107未跑；35个normal-empty Job，失败Job root1/emergency complete-empty/error-free；fresh242/compute_done56未启动。
+Resume identity: python/git/runtime artifact及RC2参考worker/controller hash逐项一致，活跃RC3控制器单独绑定；摘要SHA962efe11c7ecbed2d14647d952ffd5bc3c1a782cda5618b47456d3992c1bae7f；stale lock在确认旧controller结束、27 Job排空及非阻塞独占成功后移除；start/end 2887文件fence通过。
+Preparation: v2.3已用绝对PowerShell路径修复，先验证二进制SHA95ce2acbc6cd9d7f4a22759d39a8d40fc2a53ceeecf068ef856849f0d2076961；ponyfish＋批准私有目录的配置/目录/ACL/同principal/29单位承接校验PASS，4.601s normal-empty，原数据hash未变。准备失败未停止RC3，60min未超时。
+Prepared proof scope: A4/观察器L0共10PASS、共享Run DTO/路径/SPI桩4PASS、旧stage2 HTTP200及正常停止保持原范围；rc4_live.py已起草但完整driver干跑尚未完成，未创建新资格stage、未启动RC4/A5或真实编辑器验收。
+Blockers: ai_host/tests/test_project_fragment_entry_runtime.py:41，time.monotonic()459253.2245984不小于native_deadline459251.06342；这是用例原60s窗口，不是65536字节准入拒绝，根因未定，不改测试/时钟/限额。owner报告Auto已更新条件39；独立CLI查询仍返回旧32条目，不等同当前会话已发生工具拒绝，未修改Auto或执行RC4动作。
+Next: 保留本次真实失败，等待原样用例的有界计时归因/恢复决定；不得把RC2哨兵通过当作此用例通过，不盲重跑或放宽60s，不启动fresh242/live，不续旧请求期限或退款。
 Review disposition: 0.352s仅否定单独充分性，间接因果未排除；原3次FAIL保留；未Finalize/publication、Checkpoint2、main merge或archive；无软上限超时。
 Deferred P2 summary: 单次summary native字节计量候选问题，未完整核实、不在本R0范围。
 Deferred P2 report-assist: report-assist native字节计量候选问题，未完整核实、不在本R0范围。
-Evidence: D:/AIGC/jira-fragment-entry-20261218/fast-closure-v22-20261223-02；rc1.json、rc2/rc2.json、rc3/rc3.json、stop-verification.json、rc5-owner-checklist.md；RC3 SHA785f726d34835803e4410c2ab2d194ca1671bc4954154cfa5f75c7d8629eaa79。
+Evidence: D:/AIGC/jira-fragment-entry-20261218/fast-closure-v22-20261223-02；rc3-resume-v23/rc3.json、environment-identity.json、consumer-036/{stdout.log,junit.xml,job.json}、v23-main-stop.json、v23-bindings-readiness/receipt.json；旧rc3/rc3.json及全部原失败不回写。
 
 ### RC2 Environment Preregistration — v2.2
 - L1=D:/AIGC/rcq-v22-l1；备选L2=D:/AIGC/rcq-v22-l2；各下B、C均以git worktree add --detach创建；B=d0efa17，C=d4011217220de313dd71f2b7db817c1b133fdfde。
