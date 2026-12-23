@@ -3,7 +3,7 @@
 This is the sole execution authority; historical checkboxes are not current tasks. Prior: [original history](execution-history.md), [verbatim pre-directive volume](execution-history-2026-12-07-01.md), [completed G1/G2 execution](execution-history-2026-12-07-02.md). [2026-12-23 history](execution-history-2026-12-23-01.md).
 
 ## Now / Next / Blockers
-Now: STOP RC3主轨道 — v2.3续跑新增8PASS后，installed-runtime consumer的原60s native计时断言在result返回后超出2.1611784s；15:04:11Z已停止，无自有运行任务。这次不是准备轨道故障或executor主动暂停。
+Now: A的有界诊断完成（原15:24:16.946Z–16:24:16.946Z窗内）；B,C,C,B四次原用例均PASS/normal-empty，仅为诊断，不撤销原FAIL；RC3仍75PASS/1FAIL/107未跑，未恢复尾项/fresh/live。自建B-native60已clean移除，C保留。
 Candidate: 工程SHA d4011217220de313dd71f2b7db817c1b133fdfde未变；代码/测试/fixture/仓库runner均未改，冻结后仅metadata变动；未push。合格C保留D:/AIGC/rcq-v22-l1/C。
 Capacity: Jira29/39MiB为条件性目标，A4未激活、有效上限仍32MiB；model0/20，新增真实调用0；原账本/257个归档及DB文件hash未变。
 RC0: PASS；591行逐字搬移SHA相等、unchecked44→44；size11/whitespace/boundary1727/isolated-Django全部fresh，29.441s；root0/normal/complete-empty。
@@ -14,11 +14,13 @@ Resume identity: python/git/runtime artifact及RC2参考worker/controller hash�
 Preparation: v2.3已用绝对PowerShell路径修复，先验证二进制SHA95ce2acbc6cd9d7f4a22759d39a8d40fc2a53ceeecf068ef856849f0d2076961；ponyfish＋批准私有目录的配置/目录/ACL/同principal/29单位承接校验PASS，4.601s normal-empty，原数据hash未变。准备失败未停止RC3，60min未超时。
 Prepared proof scope: A4/观察器L0共10PASS、共享Run DTO/路径/SPI桩4PASS、旧stage2 HTTP200及正常停止保持原范围；rc4_live.py已起草但完整driver干跑尚未完成，未创建新资格stage、未启动RC4/A5或真实编辑器验收。
 Blockers: ai_host/tests/test_project_fragment_entry_runtime.py:41，time.monotonic()459253.2245984不小于native_deadline459251.06342；这是用例原60s窗口，不是65536字节准入拒绝，根因未定，不改测试/时钟/限额。owner报告Auto已更新条件39；独立CLI查询仍返回旧32条目，不等同当前会话已发生工具拒绝，未修改Auto或执行RC4动作。
-Next: 保留本次真实失败，等待原样用例的有界计时归因/恢复决定；不得把RC2哨兵通过当作此用例通过，不盲重跑或放宽60s，不启动fresh242/live，不续旧请求期限或退款。
+Diagnostic: native窗口B1/C1/C2/B2=56.313/57.675/58.044/58.140s；每次294个Git调用占43.712–45.290s（77.6–78.3%），journal append/commit内120次占18.29–18.97s；阻塞native API合计0.102–0.135s，plan重建1.741–1.987s；C转义计量0.609–0.636s已包含在plan内、不重复加和。
+Diagnosis boundary: 原失败/本轮均3请求、6次queued→succeeded观察；原仅2receipt，在merge结果返回处被60s断言中断。首对C−B=+1.363s，反序=-0.095s；仅支持新增计量成本未构成原超时的充分解释，不排除间接影响。原62.161s失败未复现、当时分段耗时缺失，不能据4PASS宣称根因修复或排除SDK后台变化。
+Next: 建议保持代码和60s/300s/5s不变，先仅用原命令、无观测包装复验失败selector，再据结果决定107尾项/fresh242/compute_done56的恢复；不以本轮诊断PASS抵扣正式资格，不为此R0顺带重构Git存储或放宽阈值。
 Review disposition: 0.352s仅否定单独充分性，间接因果未排除；原3次FAIL保留；未Finalize/publication、Checkpoint2、main merge或archive；无软上限超时。
 Deferred P2 summary: 单次summary native字节计量候选问题，未完整核实、不在本R0范围。
 Deferred P2 report-assist: report-assist native字节计量候选问题，未完整核实、不在本R0范围。
-Evidence: D:/AIGC/jira-fragment-entry-20261218/fast-closure-v22-20261223-02；rc3-resume-v23/rc3.json、environment-identity.json、consumer-036/{stdout.log,junit.xml,job.json}、v23-main-stop.json、v23-bindings-readiness/receipt.json；旧rc3/rc3.json及全部原失败不回写。
+Evidence: D:/AIGC/jira-fragment-entry-20261218/native60-diagnostic-v23-01/{diagnosis.json,diagnosis.md,pair1/receipt.json,pair2/receipt.json,journal-shapes.json}；原失败仍在fast-closure-v22-20261223-02/rc3-resume-v23/consumer-036，原主轨道回执及所有历史失败不回写。
 
 ### RC2 Environment Preregistration — v2.2
 - L1=D:/AIGC/rcq-v22-l1；备选L2=D:/AIGC/rcq-v22-l2；各下B、C均以git worktree add --detach创建；B=d0efa17，C=d4011217220de313dd71f2b7db817c1b133fdfde。
