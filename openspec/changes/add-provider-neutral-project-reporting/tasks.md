@@ -3,17 +3,28 @@
 This is the sole execution authority; historical checkboxes are not current tasks. Prior: [original history](execution-history.md), [verbatim pre-directive volume](execution-history-2026-12-07-01.md), [completed G1/G2 execution](execution-history-2026-12-07-02.md). [2026-12-23 history](execution-history-2026-12-23-01.md).
 
 ## Now / Next / Blockers
-Now: STOP RC1 — 2026-12-23T11:57:57Z；外部驱动的SQLite mode=ro与read_analysis_attempt所需项目行锁UPDATE冲突，OperationalError；不是已证明的R0产品回归，不属于机械卫生重试范围。
-Candidate: 工程SHA d4011217220de313dd71f2b7db817c1b133fdfde；9个allowlist路径已冻结提交；台账/逐字历史拆分单独metadata，未push，无自有运行Job。
-Capacity: Jira29/39MiB为条件性目标；A4未激活，当前有效上限仍32MiB；model0/20，本包新增调用0；旧账本/资格数据hash未变。
-RC0 checks: 591行逐字搬移SHA相等、unchecked44→44、拆分后tasks612行；size11/whitespace/boundary1727/isolated-Django全部fresh PASS，29.441s；root0/normal/complete-empty。
-RC1 checks: start/end fence均通过2887文件；驱动9.649s，Job4.717s/root1/emergency complete-empty/error-free；未完成N/大小/历史请求一致性证明，不记PASS。
-Next: owner选择RC1外部只读驱动的接口修正后再恢复；不改三个生产文件、不绕过权限锁、不将mode=ro放宽；RC2–RC5/部署均NOT_RUN。
-Blockers: 资格驱动读路径选择错误；公开Run.get已返回并通过partial/单attempt断言，随后read_analysis_attempt在input_grants.py:164执行revision=F('revision')锁写时失败；不是额度或merge拒绝。
-Review disposition: 0.352s仅否定单独充分性，间接因果未排除；原3次FAIL保留，RC2未执行，RC1不证明merge；Checkpoint2/main merge/archive均未执行。
+Now: STOP — v2.2离线准备的唯一修复后仍失败：ACL探测器找不到隔离PATH中的powershell.exe；executor按规则请求RC3批次边界停止（不是新的owner暂停指令），13:36:22Z已正常收口、无自有运行任务。
+Candidate: 工程SHA d4011217220de313dd71f2b7db817c1b133fdfde未变；代码/测试/fixture/仓库runner均未改，冻结后仅metadata变动；未push。合格C保留D:/AIGC/rcq-v22-l1/C。
+Capacity: Jira29/39MiB为条件性目标，A4未激活、有效上限仍32MiB；model0/20，新增真实调用0；原账本/257个归档及DB文件hash未变。
+RC0: PASS；591行逐字搬移SHA相等、unchecked44→44；size11/whitespace/boundary1727/isolated-Django全部fresh，29.441s；root0/normal/complete-empty。
+RC1: PASS；纯Git及DTO/reader，N=2、UTF8=[65502,62756]、escaped=[65536,62790]；旧plan/首request逐byte一致；原observation input_too_large保持，无SQLite/actor service调用，不证明merge。
+RC2: PASS；L1 B3/3、C3/3；最大view中位数B8.039424s/C7.573028s，差-0.466396s；978.438s，未用L2/扩展，B已clean移除；环境manifest SHAb1b4fd32b7005049d45439f2ec3bec526d733bd2ae19ecd9d2e861f8ed775190。
+RC3: STOP；选择183=(220−52)+6+9，67PASS/0FAIL/116未跑；已完成27个normal/root0/complete-empty Job，43.372min；fresh242及compute_done56均未启动。start/end 2887文件fence通过。
+Preparation: A4六项＋观察器四项L0共10PASS；RC4共享DTO/路径/实际Run至来源和任务SPI桩4PASS、零socket/HTTP；旧stage2观察器HTTP200及两个normal-empty Job通过，但完整live runner/RC4数据绑定和真实编辑器验收未完成。
+Blockers: 配置预检先因错误禁止registry SELECT失败；唯一修复限定mode=ro后遇PowerShell路径错误，再次失败故硬停止；不是ACL拒绝或产品回归。另Auto有效规则仍32MiB，已发owner待办，未改Auto；RC4/A5未执行。
+Next: 等待限定离线工具修正及恢复决定；不自动再试准备门、不重跑RC0–RC2、不另开采集。保留所有原失败和已通过的同候选逐项证据；新执行不得续写旧请求期限或退款。
+Review disposition: 0.352s仅否定单独充分性，间接因果未排除；原3次FAIL保留；未Finalize/publication、Checkpoint2、main merge或archive；无软上限超时。
 Deferred P2 summary: 单次summary native字节计量候选问题，未完整核实、不在本R0范围。
 Deferred P2 report-assist: report-assist native字节计量候选问题，未完整核实、不在本R0范围。
-Evidence: D:/AIGC/jira-fragment-entry-20261218/fast-closure-v2-20261223-02/rc0.json SHA184bbb54d1a6022780597b0bee50a628a4d14cb61d992d6132c3bc475455820e；rc1.json SHA44cc435eb48f9f9c6cc4c19508ecab0179095eb27bc80f268a3b55b63472c79e；旧失败不回写。
+Evidence: D:/AIGC/jira-fragment-entry-20261218/fast-closure-v22-20261223-02；rc1.json、rc2/rc2.json、rc3/rc3.json、stop-verification.json、rc5-owner-checklist.md；RC3 SHA785f726d34835803e4410c2ab2d194ca1671bc4954154cfa5f75c7d8629eaa79。
+
+### RC2 Environment Preregistration — v2.2
+- L1=D:/AIGC/rcq-v22-l1；备选L2=D:/AIGC/rcq-v22-l2；各下B、C均以git worktree add --detach创建；B=d0efa17，C=d4011217220de313dd71f2b7db817c1b133fdfde。
+- 哨兵project_management/tests/test_summary_fragment_actual_authority.py::test_reopened_review_and_report_reject_consistently_changed_actual_execution；B,C,B,C,B,C串行，原no-dotenv run_tests入口，dev12解释器，Job300s/cleanup5s，archive10s/断言不改。
+- 仅进程内包装GitArchiveReadView构造/exit、GitRunner.run时间戳；PASS/FAIL对称保存每view全寿命、每Git墙钟、binary hash/cwd；生成环境manifest。
+- 阈值：每轮最大view耗时的C中位数减B中位数>=1.0s视为候选相关。B/C各3PASS且未达阈值则L1合格；B任何FAIL则“非候选引入，原因未定”，L2重复一次，仍不可用即停。
+- B全PASS而C至少2FAIL或达到阈值，最多60min定向诊断后按原规则处理；C恰1FAIL且未达阈值，预登记再扩3对，合计6对按同一规则判断，不改变阈值。
+- RC2软60min、零风险本地步骤最多2倍；总RC0–RC3上限沿本次RC0原12h；只移除自建且clean的B，合格C留给RC3。
 
 ## External Review Closure Path — 2026-12-15
 
