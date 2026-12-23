@@ -3,7 +3,7 @@
 This is the sole execution authority; historical checkboxes are not current tasks. Prior: [original history](execution-history.md), [verbatim pre-directive volume](execution-history-2026-12-07-01.md), [completed G1/G2 execution](execution-history-2026-12-07-02.md). [2026-12-23 history](execution-history-2026-12-23-01.md).
 
 ## Now / Next / Blockers
-Now: RC3 consumer183/183已通过；fresh第154项发生Git cat-file --batch期限失败，153PASS/1FAIL/88未跑，compute_done未执行。19:51:15Z停止，失败Job排空；随后中立只读审查和一次kill前管道观测探针未复现停顿，不将诊断PASS替换fresh失败；无自有运行任务。
+Now: RC3仍consumer183PASS、fresh153PASS/1FAIL/88未跑；继续debug已把真实超时缩到1个合成Git blob、41字节stdin/3902字节stdout，标准communicate在221次成功后9.767s仍未退出。此轮带进程内观测背景，保留混杂因素；随后完全无观测、同字节环境的PIPE/文件stdin各1000次均成功，未复现，不能判定stdin因果或宣布根因。所有自有任务已结束，原仓库未变。
 Candidate: 工程SHA d4011217220de313dd71f2b7db817c1b133fdfde未变；代码/测试/fixture/仓库runner均未改，冻结后仅metadata变动；未push。合格C保留D:/AIGC/rcq-v22-l1/C。
 Capacity: Jira29/39MiB为条件性目标，A4未激活、有效上限仍32MiB；model0/20，新增真实调用0；原账本/257个归档及DB文件hash未变。
 RC0: PASS；591行逐字搬移SHA相等、unchecked44→44；size11/whitespace/boundary1727/isolated-Django全部fresh，29.441s；root0/normal/complete-empty。
@@ -22,7 +22,7 @@ Next: 保持fresh153PASS/1FAIL/88未跑，不拼接诊断PASS伪造242；当前�
 Review disposition: 0.352s仅否定单独充分性，间接因果未排除；全部历史FAIL保留；未Finalize/publication、Checkpoint2、main merge或archive。soft记录仅consumer>3h（含owner暂停/诊断），仍在原最多2倍范围；失败不是次数配额停止，次数配额取消不改变期限/输入/清理/实际通过要求。
 Deferred P2 summary: 单次summary native字节计量候选问题，未完整核实、不在本R0范围。
 Deferred P2 report-assist: report-assist native字节计量候选问题，未完整核实、不在本R0范围。
-Evidence: D:/AIGC/jira-fragment-entry-20261218/fast-closure-v22-20261223-02/{rc3-resume-v25/rc3.json,rc3-resume-v25/fresh-154,fresh154-stop.json,helper-review-sweep-20261224.json}；fresh154-pipe-diagnostic-01/{receipt.json,pipes.json,summary.json,disposition.json}；所有历史失败、诊断及consumer复验原件保持。
+Evidence: D:/AIGC/jira-fragment-entry-20261218/fast-closure-v22-20261223-02/{rc3-resume-v25/rc3.json,fresh154-stop.json,helper-review-sweep-20261224.json}；minimal-git-repro-20261224-01/receipt.json记录标准communicate真实超时；git-stdin-control-20261224-02/verified-summary.json记录严格同环境对照。此前control-01各Job环境不同，只作非复现记录，不作为严格单变量证据；原失败/诊断均不回写。
 
 ### RC2 Environment Preregistration — v2.2
 - L1=D:/AIGC/rcq-v22-l1；备选L2=D:/AIGC/rcq-v22-l2；各下B、C均以git worktree add --detach创建；B=d0efa17，C=d4011217220de313dd71f2b7db817c1b133fdfde。
