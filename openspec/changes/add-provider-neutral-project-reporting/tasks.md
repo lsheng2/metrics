@@ -3,24 +3,26 @@
 This is the sole execution authority; historical checkboxes are not current tasks. Prior: [original history](execution-history.md), [verbatim pre-directive volume](execution-history-2026-12-07-01.md), [completed G1/G2 execution](execution-history-2026-12-07-02.md). [2026-12-23 history](execution-history-2026-12-23-01.md).
 
 ## Now / Next / Blockers
-Now: A的有界诊断完成（原15:24:16.946Z–16:24:16.946Z窗内）；B,C,C,B四次原用例均PASS/normal-empty，仅为诊断，不撤销原FAIL；RC3仍75PASS/1FAIL/107未跑，未恢复尾项/fresh/live。自建B-native60已clean移除，C保留。
+Now: RC3 consumer183/183已通过；fresh第154项发生Git cat-file --batch期限失败，153PASS/1FAIL/88未跑，compute_done未执行。19:51:15Z停止，失败Job排空；随后中立只读审查和一次kill前管道观测探针未复现停顿，不将诊断PASS替换fresh失败；无自有运行任务。
 Candidate: 工程SHA d4011217220de313dd71f2b7db817c1b133fdfde未变；代码/测试/fixture/仓库runner均未改，冻结后仅metadata变动；未push。合格C保留D:/AIGC/rcq-v22-l1/C。
 Capacity: Jira29/39MiB为条件性目标，A4未激活、有效上限仍32MiB；model0/20，新增真实调用0；原账本/257个归档及DB文件hash未变。
 RC0: PASS；591行逐字搬移SHA相等、unchecked44→44；size11/whitespace/boundary1727/isolated-Django全部fresh，29.441s；root0/normal/complete-empty。
 RC1: PASS；纯Git及DTO/reader，N=2、UTF8=[65502,62756]、escaped=[65536,62790]；旧plan/首request逐byte一致；原observation input_too_large保持，无SQLite/actor service调用，不证明merge。
 RC2: PASS；L1 B3/3、C3/3；最大view中位数B8.039424s/C7.573028s，差-0.466396s；978.438s，未用L2/扩展，B已clean移除；环境manifest SHAb1b4fd32b7005049d45439f2ec3bec526d733bd2ae19ecd9d2e861f8ed775190。
-RC3: STOP；同一C/d401121、selection SHA3f24be84e3d47ef504c09b088ae1c31cba0b58e54306dc3ae9d7c1641df6946b；承接67PASS，现75PASS/1FAIL/107未跑；35个normal-empty Job，失败Job root1/emergency complete-empty/error-free；fresh242/compute_done56未启动。
+RC3: 同一C/d401121及selection SHA3f24be84e3d47ef504c09b088ae1c31cba0b58e54306dc3ae9d7c1641df6946b；consumer183PASS，76个normal-empty Job；fresh153PASS＋1FAIL，153个normal-empty Job及失败Job emergency complete-empty/error-free；此前两份consumer FAIL保持历史原件。consumer原墙钟16702.592s（含暂停/诊断）超过软3h但未到6h；不重置原12h。
 Resume identity: python/git/runtime artifact及RC2参考worker/controller hash逐项一致，活跃RC3控制器单独绑定；摘要SHA962efe11c7ecbed2d14647d952ffd5bc3c1a782cda5618b47456d3992c1bae7f；stale lock在确认旧controller结束、27 Job排空及非阻塞独占成功后移除；start/end 2887文件fence通过。
-Preparation: v2.3已用绝对PowerShell路径修复，先验证二进制SHA95ce2acbc6cd9d7f4a22759d39a8d40fc2a53ceeecf068ef856849f0d2076961；ponyfish＋批准私有目录的配置/目录/ACL/同principal/29单位承接校验PASS，4.601s normal-empty，原数据hash未变。准备失败未停止RC3，60min未超时。
+Preparation: v2.3绝对PowerShell路径修复及4.601s normal-empty旧预检原件保留、原数据hash未变；后续中立审查确认ACL探测可在读取错误后fail-open，因此该旧PASS不足以建立RC4隐私门。另有工程/产物绑定、UNKNOWN观察、完整干跑绑定、旧RC3回执指向四类缺口；均未冒称已修复，准备原60min窗不续期。
 Prepared proof scope: A4/观察器L0共10PASS、共享Run DTO/路径/SPI桩4PASS、旧stage2 HTTP200及正常停止保持原范围；rc4_live.py已起草但完整driver干跑尚未完成，未创建新资格stage、未启动RC4/A5或真实编辑器验收。
-Blockers: ai_host/tests/test_project_fragment_entry_runtime.py:41，time.monotonic()459253.2245984不小于native_deadline459251.06342；这是用例原60s窗口，不是65536字节准入拒绝，根因未定，不改测试/时钟/限额。owner报告Auto已更新条件39；独立CLI查询仍返回旧32条目，不等同当前会话已发生工具拒绝，未修改Auto或执行RC4动作。
+Blockers: fresh test_history_import_proposal.py::test_all_retained_consumers_recheck_owner[get]已完成foreign-owner拒绝断言，但unchanged→source_chain→manifest批读失败；cat-file获得9.738535s，spawn0.014915s、wait9.750092s后被原deadline终止。不同于此前只余0.051s的capture失败；没有证明管道/协议根因，未修复或放宽10s。RC4/RC5仍有五类已审入场缺口，完整live driver干跑未完成。
 Diagnostic: native窗口B1/C1/C2/B2=56.313/57.675/58.044/58.140s；每次294个Git调用占43.712–45.290s（77.6–78.3%），journal append/commit内120次占18.29–18.97s；阻塞native API合计0.102–0.135s，plan重建1.741–1.987s；C转义计量0.609–0.636s已包含在plan内、不重复加和。
 Diagnosis boundary: 原失败/本轮均3请求、6次queued→succeeded观察；原仅2receipt，在merge结果返回处被60s断言中断。首对C−B=+1.363s，反序=-0.095s；仅支持新增计量成本未构成原超时的充分解释，不排除间接影响。原62.161s失败未复现、当时分段耗时缺失，不能据4PASS宣称根因修复或排除SDK后台变化。
-Next: 建议保持代码和60s/300s/5s不变，先仅用原命令、无观测包装复验失败selector，再据结果决定107尾项/fresh242/compute_done56的恢复；不以本轮诊断PASS抵扣正式资格，不为此R0顺带重构Git存储或放宽阈值。
-Review disposition: 0.352s仅否定单独充分性，间接因果未排除；原3次FAIL保留；未Finalize/publication、Checkpoint2、main merge或archive；无软上限超时。
+Capture disposition: 失败发生在补充采集fixture、fragment setup之前；中立复核未见三个R0生产owner在此前执行。计时探针PASS，捕获阶段view约0.43s而非10s，未复现原9.95s消耗，不作环境归因。另发现GitRunner将spawn/管道启动放在wait相对deadline之前的独立计量弱点，不能解释本次FAIL，不顺带改共享runner。
+Fresh disposition: 原fresh窗17:31:22.856Z–22:01:22.856Z不续期；中立复核未见缺分隔符、漏stdin close或顺序读写死锁。原日志管道finished值来自kill/join之后，不能推断kill前状态。新增外部探针记录写入/关闭/读EOF时间、字节数及既有kill前线程位置，不含payload/locals；本次PASS，589个Git调用、58个cat-file、最慢0.222s、无timeout kill，未解释原失败。
+Next: 保持fresh153PASS/1FAIL/88未跑，不拼接诊断PASS伪造242；当前原窗口和RC0–RC3总12h均不重置，未通过RC3不得push/live/升级。准备缺口及同类搜索见helper-review-sweep-20261224.json；不存在已批准的期限扩展，不绕过或降低任何门禁。
+Review disposition: 0.352s仅否定单独充分性，间接因果未排除；全部历史FAIL保留；未Finalize/publication、Checkpoint2、main merge或archive。soft记录仅consumer>3h（含owner暂停/诊断），仍在原最多2倍范围；失败不是次数配额停止，次数配额取消不改变期限/输入/清理/实际通过要求。
 Deferred P2 summary: 单次summary native字节计量候选问题，未完整核实、不在本R0范围。
 Deferred P2 report-assist: report-assist native字节计量候选问题，未完整核实、不在本R0范围。
-Evidence: D:/AIGC/jira-fragment-entry-20261218/native60-diagnostic-v23-01/{diagnosis.json,diagnosis.md,pair1/receipt.json,pair2/receipt.json,journal-shapes.json}；原失败仍在fast-closure-v22-20261223-02/rc3-resume-v23/consumer-036，原主轨道回执及所有历史失败不回写。
+Evidence: D:/AIGC/jira-fragment-entry-20261218/fast-closure-v22-20261223-02/{rc3-resume-v25/rc3.json,rc3-resume-v25/fresh-154,fresh154-stop.json,helper-review-sweep-20261224.json}；fresh154-pipe-diagnostic-01/{receipt.json,pipes.json,summary.json,disposition.json}；所有历史失败、诊断及consumer复验原件保持。
 
 ### RC2 Environment Preregistration — v2.2
 - L1=D:/AIGC/rcq-v22-l1；备选L2=D:/AIGC/rcq-v22-l2；各下B、C均以git worktree add --detach创建；B=d0efa17，C=d4011217220de313dd71f2b7db817c1b133fdfde。
@@ -42,6 +44,7 @@ Evidence: D:/AIGC/jira-fragment-entry-20261218/native60-diagnostic-v23-01/{diagn
 - **证据**：旧219PASS/22未跑是历史跑次；静态影响数量不是执行证明，修复后的结果见Now。carried-forward仅支持迭代，不替代最终fresh。
 - **停止**：定向层遇独立新失败类先重评；最终层可汇总安全断言失败但整体仍FAIL。源码漂移、清理不完整、基础设施/所有权或安全异常立即停止；不边跑边改、不放宽断言，不把复测PASS当作原失败根因。
 ## Current Owner Decisions
+- 2026-12-24 owner睡前追加授权：自主继续、取消离线执行/修复/验证的次数配额；不确定的技术问题交中立subagent独立只读review。今后的每次修复先全仓库搜索相同/类似问题，形成完整同类修复包与影响范围，再进行下一轮回归；不边跑被冻结的工程输入边改代码。既有时间边界、冻结断言、费用/数据/一次采集以及Finalize/main merge/archive边界不因此解除；不把失败次数当停止理由，但不得盲目等价重跑或绕过工具拒绝。
 - 2026-12-18 owner实际选择“包含分片入口”及“允许完整验证包”：普通Run/恢复/必要UI接入已有分片语义，先明确新增验收再实现，不放宽原断言/上限；真实验证沿最近明确授权Jira演示范围和既有凭据，最多5票固定列表、累计200 Jira请求/32MiB、20次既有企业模型调用，独立实例可配置/受控启停，无Jira写入/邮件/8017/HSD。答复UTC2026-12-17T23:20:18.824Z，原8h截至2026-12-18T07:20:18.824Z；不按脚本/重试续期或重置额度，范围/模型不唯一或失效则停止实测。见[evidence/jira-fragment-entry-owner-scope-2026-12-18.json](evidence/jira-fragment-entry-owner-scope-2026-12-18.json)；非Checkpoint2/main/archive批准。
 - 2026-12-16 owner选择继续完整FC4.4，随后选择本机新独立部署、空数据、保留8017及全部旧数据不动（目录/端口由main安全选择），随后要求复盘并正式化impact-first测试恢复流程。已将G1实际diff/全范围分类、G2定向证据后续跑、变更失效及最终fresh要求写入AI_CONTRACT与validation BKM；记忆只作提醒，自动runner/hook阻断为明确的后续实现提案、未安装。独立只读流程设计评审未发现阻塞问题（非exact-pass/发布门）；原文D:/AIGC/reporting-convergence-20261212/impact-first-design-review-01.md，已采纳便携prompt明确SKIPPED及环境/依赖变化的可选措辞建议。本轮仅流程文档，不改运行代码、不重跑242、不把新文档提交冒称重新资格化的产品候选。
 - 2026-12-16 00:04 CST owner再次明确睡眠期间持续长执行至原topic真实收口、问题由executor自行作最佳决定、设计判断交独立subagent复核，不在中间例行停工；保留全部失败与预算历史，工程/外部/人工门分开，不据此伪造Checkpoint2或暗改既有断言、原请求期限、真实provider/data-export边界。
