@@ -3,7 +3,7 @@
 This is the sole execution authority; historical checkboxes are not current tasks. Prior: [original history](execution-history.md), [verbatim pre-directive volume](execution-history-2026-12-07-01.md), [completed G1/G2 execution](execution-history-2026-12-07-02.md). [2026-12-23 history](execution-history-2026-12-23-01.md).
 
 ## Now / Next / Blockers
-Now: RC3仍consumer183PASS、fresh153PASS/1FAIL/88未跑；继续debug已把真实超时缩到1个合成Git blob、41字节stdin/3902字节stdout，标准communicate在221次成功后9.767s仍未退出。此轮带进程内观测背景，保留混杂因素；随后完全无观测、同字节环境的PIPE/文件stdin各1000次均成功，未复现，不能判定stdin因果或宣布根因。所有自有任务已结束，原仓库未变。
+Now: 2026-12-24 owner明确要求继续并推进整个topic；新的有界离线工作包不续写旧fresh/总窗口。真实失败workload原ROOT纠正对照已完成并核验：589 Git/58 cat-file、最慢0.208824s、无慢样本/网络尝试，normal-empty，2888 tracked hash前后相同；这是非复现而非fresh资格。外部helper同类修复仍在独立工作包测试，尚未接纳；工程d401121及原consumer183PASS/fresh153PASS/1FAIL/88未跑保持。
 Candidate: 工程SHA d4011217220de313dd71f2b7db817c1b133fdfde未变；代码/测试/fixture/仓库runner均未改，冻结后仅metadata变动；未push。合格C保留D:/AIGC/rcq-v22-l1/C。
 Capacity: Jira29/39MiB为条件性目标，A4未激活、有效上限仍32MiB；model0/20，新增真实调用0；原账本/257个归档及DB文件hash未变。
 RC0: PASS；591行逐字搬移SHA相等、unchecked44→44；size11/whitespace/boundary1727/isolated-Django全部fresh，29.441s；root0/normal/complete-empty。
@@ -11,14 +11,14 @@ RC1: PASS；纯Git及DTO/reader，N=2、UTF8=[65502,62756]、escaped=[65536,6279
 RC2: PASS；L1 B3/3、C3/3；最大view中位数B8.039424s/C7.573028s，差-0.466396s；978.438s，未用L2/扩展，B已clean移除；环境manifest SHAb1b4fd32b7005049d45439f2ec3bec526d733bd2ae19ecd9d2e861f8ed775190。
 RC3: 同一C/d401121及selection SHA3f24be84e3d47ef504c09b088ae1c31cba0b58e54306dc3ae9d7c1641df6946b；consumer183PASS，76个normal-empty Job；fresh153PASS＋1FAIL，153个normal-empty Job及失败Job emergency complete-empty/error-free；此前两份consumer FAIL保持历史原件。consumer原墙钟16702.592s（含暂停/诊断）超过软3h但未到6h；不重置原12h。
 Resume identity: python/git/runtime artifact及RC2参考worker/controller hash逐项一致，活跃RC3控制器单独绑定；摘要SHA962efe11c7ecbed2d14647d952ffd5bc3c1a782cda5618b47456d3992c1bae7f；stale lock在确认旧controller结束、27 Job排空及非阻塞独占成功后移除；start/end 2887文件fence通过。
-Preparation: v2.3绝对PowerShell路径修复及4.601s normal-empty旧预检原件保留、原数据hash未变；后续中立审查确认ACL探测可在读取错误后fail-open，因此该旧PASS不足以建立RC4隐私门。另有工程/产物绑定、UNKNOWN观察、完整干跑绑定、旧RC3回执指向四类缺口；均未冒称已修复，准备原60min窗不续期。
-Prepared proof scope: A4/观察器L0共10PASS、共享Run DTO/路径/SPI桩4PASS、旧stage2 HTTP200及正常停止保持原范围；rc4_live.py已起草但完整driver干跑尚未完成，未创建新资格stage、未启动RC4/A5或真实编辑器验收。
-Blockers: fresh test_history_import_proposal.py::test_all_retained_consumers_recheck_owner[get]已完成foreign-owner拒绝断言，但unchanged→source_chain→manifest批读失败；cat-file获得9.738535s，spawn0.014915s、wait9.750092s后被原deadline终止。不同于此前只余0.051s的capture失败；没有证明管道/协议根因，未修复或放宽10s。RC4/RC5仍有五类已审入场缺口，完整live driver干跑未完成。
+Preparation: 独立helper-repair-20261224-01完成ACL fail-closed、RC5工程/父产物绑定、原key/deadline只观察及显式gate选择；parent-check-01复跑36PASS、normal-empty、12个封存source hash相等。中立delta审查仍发现RC3仅内部计数、未绑定冻结selector全集/combined XML/compute输出，父执行器源码确认；旧预检PASS不冒充当前入场。
+Prepared proof scope: 新helper-rehearsal-20261224-02有界60min，修复证据同类缺口并完成exact-driver synthetic DI/零网络干跑；尚未完成，真实入口拒绝、A4未激活。仓库ACL片段在WinPS5上缺失目标exit0，但实际测试用pwsh7且同一负例PASS；仅新增marker预期FAIL，不证明原测试缺陷。中立复核撤回修复建议，临时测试改动已逐byte还原（SHA9d9096d5e19093e7c36ac09af95026f6a184d4420c09660fc917fa35926a7ddc）；同类阻塞解除，新fresh回到原预登记入场检查，历史/失败样本均保留。
+Blockers: 旧fresh test_history_import_proposal.py::test_all_retained_consumers_recheck_owner[get]在foreign-owner拒绝之后的unchanged→source_chain→manifest批读失败；cat-file获得9.738535s，spawn0.014915s、wait9.750092s后被原deadline终止，根因仍未知、10s未放宽。新fresh尚待完整入场/执行证据；external helper的冻结selector/combined/compute绑定修复及完整driver干跑仍未接纳，修复后RC5不能沿用旧prototype stage2 HTTP200当作当前证明。
 Diagnostic: native窗口B1/C1/C2/B2=56.313/57.675/58.044/58.140s；每次294个Git调用占43.712–45.290s（77.6–78.3%），journal append/commit内120次占18.29–18.97s；阻塞native API合计0.102–0.135s，plan重建1.741–1.987s；C转义计量0.609–0.636s已包含在plan内、不重复加和。
 Diagnosis boundary: 原失败/本轮均3请求、6次queued→succeeded观察；原仅2receipt，在merge结果返回处被60s断言中断。首对C−B=+1.363s，反序=-0.095s；仅支持新增计量成本未构成原超时的充分解释，不排除间接影响。原62.161s失败未复现、当时分段耗时缺失，不能据4PASS宣称根因修复或排除SDK后台变化。
 Capture disposition: 失败发生在补充采集fixture、fragment setup之前；中立复核未见三个R0生产owner在此前执行。计时探针PASS，捕获阶段view约0.43s而非10s，未复现原9.95s消耗，不作环境归因。另发现GitRunner将spawn/管道启动放在wait相对deadline之前的独立计量弱点，不能解释本次FAIL，不顺带改共享runner。
 Fresh disposition: 原fresh窗17:31:22.856Z–22:01:22.856Z不续期；中立复核未见缺分隔符、漏stdin close或顺序读写死锁。原日志管道finished值来自kill/join之后，不能推断kill前状态。新增外部探针记录写入/关闭/读EOF时间、字节数及既有kill前线程位置，不含payload/locals；本次PASS，589个Git调用、58个cat-file、最慢0.222s、无timeout kill，未解释原失败。
-Next: 保持fresh153PASS/1FAIL/88未跑，不拼接诊断PASS伪造242；当前原窗口和RC0–RC3总12h均不重置，未通过RC3不得push/live/升级。准备缺口及同类搜索见helper-review-sweep-20261224.json；不存在已批准的期限扩展，不绕过或降低任何门禁。
+Next: 按owner最新继续/关闭指令及中立入场复核，预登记独立final-fresh-20261224-01；先核验原C的raw源码、runner、python/Git/runtime及环境身份和owned清理，再无诊断仪表执行全部242原selector＋compute_done56，前瞻窗270min、Job300s/cleanup5s、原10s/60s断言不变；任一新失败即停，不自动重复全量。旧fresh153PASS/1FAIL/88未跑及旧270min/12h窗口保留且不续期，不拼接旧PASS；实际工程diff空，Git时序原因未知，保守全量覆盖而非虚构fix或G2。helper独立修复不导入RC3执行环境；push仍须RC3 PASS，live另须完整干跑及全部原入场条件，升级仍须RC4 PASS。
 Review disposition: 0.352s仅否定单独充分性，间接因果未排除；全部历史FAIL保留；未Finalize/publication、Checkpoint2、main merge或archive。soft记录仅consumer>3h（含owner暂停/诊断），仍在原最多2倍范围；失败不是次数配额停止，次数配额取消不改变期限/输入/清理/实际通过要求。
 Deferred P2 summary: 单次summary native字节计量候选问题，未完整核实、不在本R0范围。
 Deferred P2 report-assist: report-assist native字节计量候选问题，未完整核实、不在本R0范围。
