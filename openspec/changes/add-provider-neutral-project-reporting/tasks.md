@@ -3,17 +3,17 @@
 This is the sole execution authority; historical checkboxes are not current tasks. Prior: [original history](execution-history.md), [verbatim pre-directive volume](execution-history-2026-12-07-01.md), [completed G1/G2 execution](execution-history-2026-12-07-02.md). [2026-12-23 history](execution-history-2026-12-23-01.md).
 
 ## Now / Next / Blockers
-Now: STOP；final-fresh-20261224-01/corrected-01于2026-12-24T05:35:46.489Z结束，226 PASS / 0 FAIL / 16 NOT_RUN，compute_done NOT_RUN；不是242/56资格PASS。所有自有测试Job、控制器和监视器已结束，未自动重跑或拼接余项。
+Now: RC3整体PASS：原冻结consumer183（76 normal Jobs）＋同轮fresh226保留/16续接＝精确242 PASS，compute_done56/56；父逐项重核并独立重跑compute相同stdout。完整gate proof SHAb607a604976fde61fecd4b6de0421c580a140aff5ddb8e4da905ab9934b3e129，父RC3核验SHA8b566873db0622212394d7492f4ada6e065b4691e3bbbd5c56f3c124a2ba1a1d。旧STOP/失败不回写，明确续执行；按A2准备code-origin分支push，真实RC4尚未启动。
 Candidate: 工程d4011217220de313dd71f2b7db817c1b133fdfde及D:/AIGC/rcq-v22-l1/C保留；实际执行diff空，冻结后仅metadata提交，未push。所有旧失败/诊断/首次入场错误原件保持不变。
 Engineering: RC0–RC2 PASS、同候选consumer183 PASS原证据保留；RC1 N=2、escaped=[65536,62790]，旧plan/request逐byte一致，不证明merge。旧fresh153 PASS/1 FAIL/88未跑不回写；本轮历史失败selector154已fresh PASS，但旧Git超时根因仍未知。
 Stop and cost: 原>495s准入余量在第227项拒绝启动，无fresh-227 Job；首个未跑为test_protection_proposal.py::test_p2_authority_and_target_refusal_precede_copy[not-quiescent]。原05:41:34.537Z截止未变，总墙钟15851.935s，其中锁等待1331.729s；这些包含性计时不相加，270min及旧12h窗口均不续期。
-Proof: 父执行器逐项核验226个当前JUnit精确selector/hash、无failure/error/skip，226 Job全部normal/complete-empty、无emergency；末尾MAIN2887/C2888 raw、174 runtime、658 environment及reference hash均通过，C clean。parent-terminal-verification.json SHA6f27045b09d30ce14ac0cecff1e339b923069d3a3790dae87235b95b13dbb7d7。
-Preparation: helper-wiring-03入场语义/descriptor修复独立审查无具体残留发现；父fresh复跑75＋1 PASS、两Job normal-empty、23 source hash不变。G1共84＝当前76＋02的8项按依赖复用，非fresh84；parent-verification-v2.json SHAa128f40a5984e0a782168497fca92721ee4e61b9e8d3e3e5959bbb04d9ec818d。
-Scope and blockers: 实际配置/stage/provider/runtime合成接线只证明显式IPv4-only环境，socket/HTTP=0；socket.has_ipv6恢复但urllib3 HAS_IPV6仍缓存false，非原生传输等价。Auto拒绝Write readonly_metadata_proof.py，脚本未写、私有输入未读；metadata/ACL/registry轨道停止。历史RC5缺工程身份，旧prototype HTTP200不能替代当前证明。
-Capacity: 已知累计Jira29请求/29MiB、model0/20，本轮新增真实调用0；A4未激活、有效上限仍32MiB，39MiB仅条件性目标。旧257文件物理hash证明保留，本轮私有复核被拒，无新物理hash证明。
-Next: 保持STOP；不自动续期、重跑全量、补跑拼接或启动真实RC4。后续仍需完整242/56资格和合法私有准备入场；push须RC3 PASS，A5须RC4 PASS。不得换工具/路径/代理重试被拒动作或改Auto权限。
-Assumptions: 最新继续指令允许已登记的有界离线工作，不替代真实权限、实际通过或人类验收；未Finalize/publication、Checkpoint2、main merge、archive，整个topic未关闭。
-Files: 仓库只改tasks.md；外部诊断/修复/回执均在本机独立目录，旧封存产物及产品/测试/fixture/runner/profile/runtime未改。临时ACL测试探针已恢复原bytes，pwsh7负例证明该特定错误非WinPS5同类，不作普遍安全断言。
+Proof: resume-short-fixture-01/parent-acceptance-verification.json SHAde15b1c02e386316d1cf92a6194de2a3f3c142bfdd0509f195ce9e7e2c2a232b；242精确selector/原JUnit bytes/Job hash均匹配，无failure/error/skip/重复/遗漏；combined SHA7c48c99cce634d929daa5069fd9a9fdcc9f4efd379c9b2970d3d9808fbf030ed。MAIN2887/C2888 raw、174 runtime、658 environment再核验通过，C clean；旧终态及失败227原件不改。
+Preparation: helper-wiring-03父75＋1 PASS及23 source hash不变；G1共84＝当前76＋前版8按依赖复用，非fresh84（父proof SHAa128f40a5984e0a782168497fca92721ee4e61b9e8d3e3e5959bbb04d9ec818d）。独立observer02已关闭消费端双读及parent写后重读竞态，单buffer绑定、historical/current分离；父25 PASS/2 normal HTTP Jobs，限定delta clean。真实retained-stage2观察尚待实际结果，不拿合成或旧HTTP200代替。
+Scope and blockers: 合成接线仅证明显式IPv4-only环境，非原生传输等价。私有只读准备现已PASS：owner另授权精确源→helper-private-readiness-20261224-01脚本/脱敏回执目的地的用户级Auto.environment说明，默认/拒绝/其他设置均未变，正常权限已接受；260输入前后相同、1次mode=ro SELECT、ACL通过、0网络/runtime，父核验SHA2479936c402526636b420ef9c6073461b4e76eb3b6e4f97b6ed31f3b22fcb89e。仅证实retained identity，不是实时认证；旧拒绝原件保留。RC5执行身份/历史producer分离修正已过合成验证，实际历史自测进行中；不伪造旧来源或改旧bytes。
+Capacity: 新只读证明再次核验Jira29请求/30408704 bytes(29MiB)/model0；260个获准输入前后hash相同，前驱仍1ba51240035343a9ee37d2b47d634d17b751a9dcfaffa3386390b0ae1ba54f9b。本轮新增真实调用0，A4未激活、有效上限32MiB，39MiB仍须全部原条件；旧257文件证明及两次拒绝原件均保留。
+Next: 按已满足的A2条件提交/非force push工程及metadata到lsheng2/reporting-convergence并核对远端SHA，不push main。完成RC5同buffer身份修正的独立复核/实际历史只读自测，并严格装配真实RC4所有入场证明和≤10行说明后才可启动唯一采集；A5仍须RC4 PASS。新私有精确授权/环境说明之外不扩大权限、额度或数据去向。
+Assumptions: 时间指令仅取消资格批次墙钟门，不改持久化请求deadline、Job300s/cleanup5s、Git10s/native60或真实额度；私有检查/精确信任说明来自另行明确授权，不由时间豁免推导。实际通过与人类验收仍独立；未Finalize/publication、Checkpoint2、main merge、archive，整个topic未关闭。
+Files: 仓库仅tasks.md；另经owner单独明确同意，在用户级autoMode.environment新增1条精确私有源→指定脚本/脱敏回执目的地说明，既有environment、默认allow/soft/hard拒绝规则及其他settings核验不变。外部工具分目录、旧产物不改；产品/测试/fixture/仓库runner/profile/runtime未改，ACL探针原bytes已还原。
 Deferred P2 summary: 单次summary native字节计量候选问题，未完整核实、不在本R0范围。
 Deferred P2 report-assist: report-assist native字节计量候选问题，未完整核实、不在本R0范围。
 Evidence: D:/AIGC/jira-fragment-entry-20261218/final-fresh-20261224-01/corrected-01/{receipt.json,terminal-verification.json,parent-terminal-verification.json}（receipt SHAb6e033a6e44da170d29c7a3881c5374eeea5880d72565b3ed2b033b841a3189e）；helper-wiring-20261224-03/{packet-receipt.json,parent-g1-v2.json,parent-verification-v2.json,blocked-private-track.json}；原fast-closure-v22-20261223-02/rc3-resume-v25及诊断原件不变，详细历程保留于先前提交。
