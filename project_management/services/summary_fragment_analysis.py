@@ -67,6 +67,9 @@ def advance_fragment(service, arguments, principal, *, cancel_requested=None, ob
             return AnalysisStep('unknown', attempt.attempt_id)
         contract_for_request(request).validate_snapshot(request, snapshot)
         service.archive.record_fragment_observation(*arguments, principal, request, snapshot)
+        # Active execution remains observable without certifying dispatch or accepting output.
+        if snapshot.status in {'queued', 'running'}:
+            return AnalysisStep(snapshot.status, attempt.attempt_id, error_code=snapshot.error_code)
         if canceled or snapshot.status != 'succeeded' or snapshot.dispatch.uncertainty == 'unknown':
             state = 'unknown' if snapshot.dispatch.uncertainty == 'unknown' else snapshot.status
             return AnalysisStep(state, attempt.attempt_id, error_code=snapshot.error_code)
