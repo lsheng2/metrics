@@ -88,6 +88,10 @@ APP-01至05属于权威摘要首批必需；可选助手的APP-06至08在启用�
 
 ## 6. W5.INPUT 大输入：已选择的有界契约准备（2026-12-14）
 
+本节保留2026-12-14/15的`@1`设计与PREP边界；其中“尚未注册／资格化”是当时状态，不是当前状态。
+后续已实现的`@1`资产和冻结契约保持不变；2026-12-25新增的版本化候选见
+[fragment profile alignment](fragment-profile-alignment-2026-12-25.md)，当前资格／部署状态以tasks.md为准。
+
 Owner于2026-12-14明确选择“批准有界分片”，基于a3968f4所含本节：新增两种profile、
 最多16片＋1次merge、原始输入上限1MiB、claim-ID-only merge及九个验收例；授权冻结新增验收后
 进行两个有界本地实现包。精确schema/可执行验收仍须先冻结；这不是已实施、运行资格或Checkpoint2。
@@ -98,8 +102,8 @@ Owner于2026-12-14明确选择“批准有界分片”，基于a3968f4所含本�
 
 建议选择应用侧确定性分片＋一次最终合并，复用SummaryJournal、当前授权验证、accepted CAS和
 RuntimeTaskRunPort；不另建运行引擎、费用真相或存储根，不要求升级已准入的dev12。
-候选新增无tool的`metrics.project_summary_fragment@1`和`metrics.project_summary_merge@1`；
-这些候选名字已获owner选择，但尚未注册或资格化。原summary@3/@4、历史请求及回执字节保持不变。
+2026-12-14的候选新增无tool的`metrics.project_summary_fragment@1`和`metrics.project_summary_merge@1`；
+这些名字当时已获owner选择、尚未注册或资格化。后续实现未改其冻结身份；原summary@3/@4、历史请求及回执字节保持不变。
 
 ### 候选输入／执行边界
 
@@ -225,12 +229,14 @@ I2再闭合同一交付的双profile授权/撤权、
 - 显式`merge_supplemental_uses`与fragment的`supplemental_uses`分别绑定同一资料的实际profile授权。
   Token ceiling只是基于provider-reported total的后续准入预算，不是in-flight cap；
   TaskRequest仍仅携带profile原byte limits，不能发明runtime `max_total_tokens`。
-- 当前唯一候选schema资产在`project_management/tests/fixtures/summary_fragments/`，仅供测试和契约核对；
-  旧外部draft是历史输入，不再是当前schema authority。不得从OpenSpec/测试目录导入生产runtime配置，
-  不在PREP注册profile。fragment canonical definition SHA256为
-  `b9f54e7c1212473159b9f9d8e70da474ad6a339e1f95338d4770bba44feb0c7e`；merge为
+- PREP冻结的`@1`schema契约保留在`project_management/tests/fixtures/summary_fragments/`，仅供测试和核对；
+  生产资产由`project_management/ai_profiles/`及`app/domain/ai_profiles.py`的精确版本／hash索引拥有。
+  旧外部draft不是生产schema authority，不得从OpenSpec/测试目录导入生产runtime配置。
+  历史fragment`@1` canonical definition SHA256仍为
+  `b9f54e7c1212473159b9f9d8e70da474ad6a339e1f95338d4770bba44feb0c7e`；merge`@1`仍为
   `2777544431deb485e72fd795f2d07b1b1b3b7f9af7ef358d8d811cb1edb659d2`。
-  模型schema不定义应用projection，生产reader篡改反例仍待补齐；以上不是PREP完成或feature PASS。
+  模型schema不定义应用projection；PREP时生产reader篡改反例尚待补齐，后续资格状态只在tasks.md记录。
+  新fragment`@2`候选不覆盖这些`@1`资产、原请求或冻结fixture，也不把旧资格自动算作新版本PASS。
 - 纯`summary_fragment_claims.assemble_summary_projection(plan, validated_claims, merge_output)`返回
   frozen/slotted值：`candidate/projection_sha256/projection_schema_sha256/inherited_lineage`。
   Candidate严格只有`kind='summary',recipe='summary_fragments_v1',binding,target_capture_id,
@@ -241,7 +247,7 @@ I2再闭合同一交付的双profile授权/撤权、
   出现顺序去重；总evidence取全部所选claims，blockers/limitations各取对应kind。拒绝超限，不截断。
   保留现有16k文本、64actions/refs及action字段约束，并独立拒绝canonical candidate超过65,536字节，
   返回`ANALYSIS_RESULT_INVALID`，不用schema-valid冒充byte准入。
-- `summary_projection.schema.json`是应用schema的测试契约资产，身份
+- 生产`project_management/ai_profiles/summary_projection.schema.json`与冻结测试fixture保留同一应用schema身份
   `urn:metrics:summary-fragment-projection:1`，canonical SHA256为
   `7c0f67d1d588c5f54fdae0bb3872de26dbb91c546efc807d6fed019eb1159757`；
   与fragment/merge两份实际模型output-schema digest分开。运行时不得从测试目录加载它。

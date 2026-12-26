@@ -16,10 +16,9 @@ def merge_dependencies(value, inherited=()):
     return tuple(rows.values())
 
 
-def historical_supplemental(archive, repository, primary, original):
+def historical_supplemental(archive, repository, primary, original, *, recipe=None):
     from project_management.services.summary_supplemental import project_supplemental
 
-    from project_management.app.api.ai_profiles import load_fragment_recipe
     from project_management.app.domain.summary_fragment_contracts import RECIPE
     from project_management.services.summary_supplemental import validate_fragment_pair
 
@@ -27,7 +26,9 @@ def historical_supplemental(archive, repository, primary, original):
     rows = value.get('supplemental', ())
     fragmented = value.get('recipe') == RECIPE
     if fragmented:
-        validate_fragment_pair(rows, load_fragment_recipe())
+        if recipe is None:
+            raise AnalysisError('ANALYSIS_CONTRACT_INVALID')
+        validate_fragment_pair(rows, recipe)
     if not rows:
         return primary
     actor = ProjectActor(repository.owner_subject)
@@ -99,15 +100,21 @@ def require_current_dependencies(archive, actor, project_id, stage_id, dependenc
     authority = getattr(archive, '_summary_authority', None)
     if authority is None:
         raise SummaryUseError('INPUT_MODEL_USE_REQUIRED')
-    from project_management.app.api.ai_profiles import load_fragment_recipe
+    from project_management.app.api.ai_profiles import load_task_profile
 
-    recipe = load_fragment_recipe()
-    allowed = {(PROFILE, DIGEST), *((f'{profile.id}@{profile.version}', profile.definition_sha256)
-                                   for profile in (recipe.fragment, recipe.merge))}
     for row in dependencies:
         profile = (row.get('profile_revision', PROFILE), row.get('profile_definition_sha256', DIGEST))
-        if profile not in allowed:
-            raise SummaryUseError('INPUT_MODEL_USE_SCOPE_MISMATCH')
+        if profile != (PROFILE, DIGEST):
+            # Historical consent remains exact; it never becomes consent for today's profile.
+            supported = {'metrics.project_summary_fragment@1', 'metrics.project_summary_fragment@2',
+                         'metrics.project_summary_merge@1'}
+            if profile[0] not in supported:
+                raise SummaryUseError('INPUT_MODEL_USE_SCOPE_MISMATCH')
+            profile_id, version = profile[0].split('@')
+            try:
+                load_task_profile(profile_id, version=version, definition_sha256=profile[1])
+            except AnalysisError:
+                raise SummaryUseError('INPUT_MODEL_USE_SCOPE_MISMATCH') from None
         model = {'provider': row['model_provider'], 'model': row['model_name']}
         if model_identity is not None and model != dict(model_identity):
             raise SummaryUseError('INPUT_MODEL_USE_SCOPE_MISMATCH')

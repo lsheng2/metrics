@@ -185,7 +185,8 @@ class TestReportSourceReader(ReportSourceScenario, unittest.TestCase):
         )
         disclosure = next(message for message in snapshot.key_messages if message.message_id == 'summary_input_scope')
         self.assertIn('fields, comments and history', disclosure.text)
-        self.assertIn('Attachment and linked-item bodies were not supplied', disclosure.text)
+        self.assertIn('Supplemental linked-item evidence requires explicit current summary-use consent', disclosure.text)
+        self.assertIn('attachment bodies are not supplied', disclosure.text)
         self.assertIn(disclosure.text, snapshot.coverage['limitations'])
         row = snapshot.rows[0]
         self.assertEqual(('comment:202',), row.blocker_refs)

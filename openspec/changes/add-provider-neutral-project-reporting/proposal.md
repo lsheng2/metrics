@@ -8,6 +8,11 @@ Chiplet只是一个项目实例，不能作为生产模块名、默认范围、p
 
 ## What Changes
 
+- 2026-12-25 owner approved autonomous continuation through the
+  [versioned fragment citation alignment](fragment-profile-alignment-2026-12-25.md):
+  preserve immutable fragment `@1` and evidence-only/lossless frozen contracts,
+  select a new explicit profile for fresh plans, and retain exact historical
+  profile identities rather than rebuilding old requests against the new default.
 - 2026-12-06 owner approved preparing the [explicit hosted-owner design](service-owner-lifetime.md)
   to preserve service survival after a short-lived client exits without PID control.
   The first proposed gate is StopFile owner policy only; exact contract approval,

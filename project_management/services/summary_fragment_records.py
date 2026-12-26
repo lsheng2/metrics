@@ -6,7 +6,8 @@ import uuid
 
 from project_management.app.api.ai_profiles import load_fragment_recipe, load_task_contract
 from project_management.app.domain.capture_values import canonical_bytes, content_hash, decode_json
-from project_management.app.domain.captures import SourceChainKey
+from project_management.app.domain.captures import ArchiveError, SourceChainKey
+from project_management.storage.paths import validate_uuid
 from project_management.app.spi.archive_reads import ArchiveBlobRequest
 from project_management.app.domain.summary_contracts import AnalysisError, PreparedAnalysis
 from project_management.app.domain.summary_fragment_contracts import (
@@ -27,6 +28,15 @@ def attempt_payload(attempt):
 
 
 def read_attempt(repository, attempt_id, envelope):
+    try:
+        attempt = _decode_attempt(repository, attempt_id, envelope)
+        paths = tuple(repository.list_files(f'analysis_attempts/{attempt_id}'))
+        return replace(attempt, dispatched=any(path.endswith('/request.json') for path in paths)), paths
+    except (ValueError, KeyError, TypeError, AttributeError):
+        raise AnalysisError('ANALYSIS_INVALID') from None
+
+
+def _decode_attempt(repository, attempt_id, envelope):
     try:
         data = dict(envelope['payload'])
         data['source_key'] = SourceChainKey(**data['source_key'])
@@ -55,12 +65,11 @@ def read_attempt(repository, attempt_id, envelope):
         source = decode_json(attempt.prepared.input_content.encode())
         from project_management.services.summary_supplemental import validate_fragment_pair
 
-        validate_fragment_pair(source['supplemental'], load_fragment_recipe())
+        validate_fragment_pair(source['supplemental'], load_fragment_recipe(plan_json=attempt.plan.canonical_json))
         if (source['target_capture_id'] != attempt.prepared.target_capture_id
                 or source['baseline']['summary_id'] != attempt.prepared.base_summary_id):
             raise ValueError
-        paths = tuple(repository.list_files(f'analysis_attempts/{attempt_id}'))
-        return replace(attempt, dispatched=any(path.endswith('/request.json') for path in paths))
+        return attempt
     except (ValueError, KeyError, TypeError, AttributeError):
         raise AnalysisError('ANALYSIS_INVALID') from None
 
@@ -96,7 +105,7 @@ def contract_for_request(request):
 
 
 def child_request(attempt, index, receipts):
-    recipe = load_fragment_recipe()
+    recipe = load_fragment_recipe(plan_json=attempt.plan.canonical_json)
     if index < len(attempt.plan.fragments):
         part = attempt.plan.fragments[index]
         profile, key, payload = recipe.fragment, part.client_run_key, part.input_json
@@ -174,7 +183,34 @@ def run_prefix(attempt, key):
 
 def read_runs(archive, repository, attempt):
     """Execution truth comes from original child records, never accepted copies."""
-    prefix = f'analysis_attempts/{attempt.attempt_id}'
+    return _replay_runs(archive, attempt, _read_run_bytes(repository, attempt.attempt_id))
+
+
+def read_observation_material(archive, repository, attempt_id, principal):
+    validate_uuid(attempt_id)
+    stored_bytes = _read_run_bytes(repository, attempt_id)
+    prefix = f'analysis_attempts/{attempt_id}'
+    if prefix + '/intent.json' not in stored_bytes:
+        raise ArchiveError('ARCHIVE_MANIFEST_INVALID')
+    intent = archive._decode_analysis_envelope(stored_bytes[prefix + '/intent.json'], 'intent')
+    attempt = _decode_attempt(repository, attempt_id, intent)
+    cancel_path = prefix + '/cancel.json'
+    canceled = False
+    if cancel_path in stored_bytes:
+        cancel = archive._decode_analysis_envelope(stored_bytes[cancel_path], 'cancel')
+        canceled = archive._decode_analysis_cancel(attempt_id, intent, cancel)
+    attempt = replace(attempt, cancel_requested=canceled,
+                      dispatched=any(path.endswith('/request.json') for path in stored_bytes))
+    # Archive access is already checked; full execution identity still precedes
+    # child replay or any mutation. No permission result survives this call.
+    if attempt.principal != principal:
+        raise AnalysisError('ANALYSIS_PRINCIPAL_MISMATCH')
+    receipts, active = _replay_runs(archive, attempt, stored_bytes)
+    return attempt, receipts, active
+
+
+def _read_run_bytes(repository, attempt_id):
+    prefix = f'analysis_attempts/{attempt_id}'
     # Preserve the existing per-batch quota and lifetime: only load bytes in
     # this pinned view; replay and historical validation happen after closure.
     # Report readers already carry a fixed commit and expose the read batch
@@ -185,7 +221,12 @@ def read_runs(archive, repository, attempt):
         ordered = sorted(paths)
         head = view.head()
         contents = view.read_files(tuple(ArchiveBlobRequest(head, path) for path in ordered))
-    stored_bytes = dict(zip(ordered, contents, strict=True))
+    return dict(zip(ordered, contents, strict=True))
+
+
+def _replay_runs(archive, attempt, stored_bytes):
+    prefix = f'analysis_attempts/{attempt.attempt_id}'
+    paths = set(stored_bytes)
 
     def envelope_at(path, kind):
         return archive._decode_analysis_envelope(stored_bytes[path], kind)

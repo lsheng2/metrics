@@ -48,6 +48,8 @@ fragment 输出 SHALL 仅引用其实际输入中提供的记录与区间。应�
 - **WHEN** 应用校验 fragment 结果或 merge 的 claim 选择
 - **THEN** 合法选择保留 fragment运行到实际原文区间再到原对象的引用链
 - **AND** 其余反例不能被接受或推进 accepted/editorial 水位
+- **AND** 只有实际交付的 `/evidence/<index>` 记录可支持业务引用；其他已交付记录仅供上下文，即使区间与 quote 字节正确也不能作为 citation
+- **AND** 新选择的 fragment profile 指令与输出 schema SHALL 明确这一静态资格边界，empty claims 仍合法，应用继续校验真实成员、区间及来源权限
 - **AND** 工单状态仍来自 provider capture，而不是任何模型 claim
 - **AND** merge 恰好选择一个 what、current_position 和 verification；缺少或同 kind 多选明确拒绝，不取首项或拼接
 - **AND** blocker/limitation claim 的 value 为 null，仅从已验证引用生成原 evidence ref 数组；next_action 保持所选顺序
@@ -88,6 +90,7 @@ profile definition 和 output-schema digest、全部子运行 receipts 及原 me
 - **GIVEN** 旧 profile 的请求/结果以及环境、配置和私有路径中的合成 secret canary
 - **WHEN** 旧记录被读取、原 key 被恢复或新模式输入被捕获
 - **THEN** 旧字节不被重写或悄然升级，原 key/deadline 不变
+- **AND** 当前 fragment profile 版本改变时，旧 fragment 计划、child request 和 claims 仍按持久化的精确 profile/version/definition/schema 身份验证，而不是使用新的默认版本重建；未知或错配身份拒绝
 - **AND** canary 不进入任务输入；该证明不冒充对任意业务原文内秘密的普遍脱敏
 
 ### Requirement: Merge admission cannot discard paid fragment work

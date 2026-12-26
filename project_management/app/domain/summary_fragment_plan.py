@@ -153,12 +153,13 @@ def read_fragment_plan(raw):
     try:
         value = decode_json(raw.encode())
         core = value['core']
+        recipe = load_fragment_recipe(plan_json=raw)
         # Historical source-budget plans retain their exact keys and failed requests.
         # Both strategies reconstruct the full source; neither trusts rehashed mirrors.
         for native_budget in (True, False):
             try:
                 rebuilt = _build_fragment_plan(
-                    core['logical_input'], recipe=load_fragment_recipe(), parent_key=core['parent_key'],
+                    core['logical_input'], recipe=recipe, parent_key=core['parent_key'],
                     principal=principal_from_record(core['principal']),
                     deadline_at=datetime.fromisoformat(core['deadline_at']), native_budget=native_budget,
                 )

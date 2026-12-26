@@ -10,9 +10,9 @@ from project_management.app.domain.summary_fragment_plan import logical_records,
 from project_management.app.domain.summary_validation import _owner, _people, _valid_evidence_identity, validate_generated_narrative
 
 
-def _recipe():
+def _recipe(plan):
     from project_management.app.domain.ai_profiles import load_fragment_recipe
-    return load_fragment_recipe()
+    return load_fragment_recipe(plan_json=plan.canonical_json)
 
 
 def _source(plan):
@@ -26,7 +26,7 @@ def claim_wire(claim):
 def validate_fragment_claims(plan, fragment_key, output):
     try:
         plan = read_fragment_plan(plan.canonical_json)
-        recipe = _recipe()
+        recipe = _recipe(plan)
         Draft202012Validator(recipe.fragment.output_schema).validate(output)
         if output['plan_digest'] != plan.plan_digest or output['fragment_key'] != fragment_key:
             raise ValueError
@@ -82,7 +82,7 @@ def validate_fragment_claims(plan, fragment_key, output):
 
 def select_merge_claims(plan, claims, output):
     try:
-        Draft202012Validator(_recipe().merge.output_schema).validate(output)
+        Draft202012Validator(_recipe(plan).merge.output_schema).validate(output)
         if output['plan_digest'] != plan.plan_digest:
             raise ValueError
         provided = {claim.claim_id: claim for claim in claims}
@@ -114,7 +114,7 @@ def assemble_summary_projection(plan, claims, output):
     selected = select_merge_claims(plan, claims, output)
     source, records = logical_records(_source(plan))
     records = dict(records)
-    recipe = _recipe()
+    recipe = _recipe(plan)
     candidate = {
         'kind': 'summary', 'recipe': recipe.name, 'binding': source['binding'],
         'target_capture_id': source['target_capture_id'], 'base_summary_id': source['baseline']['summary_id'],

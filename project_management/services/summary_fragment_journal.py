@@ -16,7 +16,7 @@ from project_management.app.domain.task_input_budget import escaped_task_size
 from project_management.app.domain.summary_fragment_claims import assemble_summary_projection, validate_fragment_claims
 from project_management.services.summary_dependencies import require_fragment_execution_identity
 from project_management.services.summary_fragment_records import (
-    attempt_payload, child_request, contract_for_request, observed_fact, read_runs, run_prefix,
+    attempt_payload, child_request, contract_for_request, observed_fact, read_observation_material, read_runs, run_prefix,
 )
 
 
@@ -43,14 +43,15 @@ class FragmentJournal:
                 getattr(self, '_summary_authority', None), actor, project_id, stage_id, prepared,
                 supplemental_uses, merge_supplemental_uses, recipe=recipe, model_identity=model_identity,
             )
-            self._require_fragment_current_use(repository, prepared, model_identity)
+            self._require_fragment_current_use(repository, prepared, model_identity, recipe)
             attempt_id = str(uuid.uuid5(uuid.UUID(stage_id), prepared.input_hash))
             path = f'analysis_attempts/{attempt_id}/intent.json'
             if path in repository.list_files(f'analysis_attempts/{attempt_id}'):
                 existing = self._analysis_attempt(repository, attempt_id)
                 if not isinstance(existing, FragmentAnalysisAttempt) or existing.principal != principal:
                     raise AnalysisError('ANALYSIS_PRINCIPAL_MISMATCH')
-                if existing.budget != budget:
+                if (existing.budget != budget
+                        or load_fragment_recipe(plan_json=existing.plan.canonical_json) != recipe):
                     raise AnalysisError('ANALYSIS_CONTRACT_INVALID')
                 return AnalysisPreparation('ready', existing)
             self._require_no_pending_analysis(repository, source_key, None, material, chain[-1].capture_id)
@@ -72,11 +73,15 @@ class FragmentJournal:
         self._commit_analysis_event(repository, record_id, 'analysis_attempts', path, envelope,
                                     expected_head=expected_head)
 
-    def _require_fragment_current_use(self, repository, prepared, model_identity):
+    def _require_fragment_current_use(self, repository, prepared, model_identity, recipe):
         from project_management.app.domain.summary_use import SummaryUseError
 
         dependencies = self._summary_dependencies(repository, prepared)
-        if dependencies and model_identity is None:
+        profiles = {(f'{profile.id}@{profile.version}', profile.definition_sha256)
+                    for profile in (recipe.fragment, recipe.merge)}
+        if dependencies and (model_identity is None or any(
+                (row.get('profile_revision'), row.get('profile_definition_sha256')) not in profiles
+                for row in dependencies)):
             raise SummaryUseError('INPUT_MODEL_USE_SCOPE_MISMATCH')
         self._require_summary_current(repository, dependencies, model_identity=model_identity)
         return dependencies
@@ -92,12 +97,13 @@ class FragmentJournal:
         revision = material[-1].summary.revision if material else 0
         if revision != attempt.prepared.expected_revision:
             raise AnalysisError('ANALYSIS_ACCEPTANCE_CONFLICT')
-        dependencies = self._require_fragment_current_use(repository, attempt.prepared, model_identity)
-        baseline = self._trusted_analysis_baseline(repository, attempt.source_key, material, recipe=load_fragment_recipe(),
+        recipe = load_fragment_recipe(plan_json=attempt.plan.canonical_json)
+        dependencies = self._require_fragment_current_use(repository, attempt.prepared, model_identity, recipe)
+        baseline = self._trusted_analysis_baseline(repository, attempt.source_key, material, recipe=recipe,
                                                    model_identity=model_identity)
         rebuilt = build_analysis_input(repository.project.id, repository.stage, attempt.source_key, chain, snapshots,
                                        RECIPE, baseline, expected_revision=revision)
-        rebuilt = historical_supplemental(self, repository, rebuilt, attempt.prepared)
+        rebuilt = historical_supplemental(self, repository, rebuilt, attempt.prepared, recipe=recipe)
         if rebuilt != attempt.prepared:
             raise AnalysisError('ANALYSIS_ACCEPTANCE_CONFLICT')
         return dependencies
@@ -166,10 +172,7 @@ class FragmentJournal:
     def record_fragment_observation(self, actor, project_id, stage_id, attempt_id, principal, request, snapshot):
         with self._analysis_repository(actor, project_id, stage_id, observation=True) as repository:
             expected_head = repository.head()
-            attempt = self._analysis_attempt(repository, attempt_id)
-            if attempt.principal != principal:
-                raise AnalysisError('ANALYSIS_PRINCIPAL_MISMATCH')
-            receipts, active = read_runs(self, repository, attempt)
+            attempt, receipts, active = read_observation_material(self, repository, attempt_id, principal)
             if active is None or active[0] != request:
                 if any(row.request == request and row.snapshot == snapshot for row in receipts):
                     return

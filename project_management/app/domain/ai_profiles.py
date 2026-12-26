@@ -65,9 +65,12 @@ class TaskProfileDefinition:
 
 CURRENT_PROFILE_VERSIONS = {
     'metrics.project_summary': '4', 'metrics.report_authoring': '1',
-    'metrics.project_summary_fragment': '1', 'metrics.project_summary_merge': '1',
+    'metrics.project_summary_fragment': '2', 'metrics.project_summary_merge': '1',
 }
 PROFILE_FILES = {
+    ('metrics.project_summary_fragment', '2'): (
+        'project_summary_fragment_v2.json', 'a50e104ccc32c805d14d11b95b7c63d0f5e6aa7ed3c9aa162db21dd0437a8223',
+    ),
     ('metrics.project_summary_fragment', '1'): (
         'project_summary_fragment.json', 'b9f54e7c1212473159b9f9d8e70da474ad6a339e1f95338d4770bba44feb0c7e',
     ),
@@ -132,14 +135,57 @@ def load_task_profiles():
     return tuple(load_task_profile(profile_id) for profile_id in CURRENT_PROFILE_VERSIONS)
 
 
-def load_fragment_recipe():
-    from .summary_fragment_contracts import FragmentRecipe
+def _recorded_fragment_profiles(fragment, merge, projection_schema_sha256, projection_digest):
+    try:
+        if ((fragment['version'], merge['version']) not in {('1', '1'), ('2', '1')}
+                or projection_schema_sha256 != projection_digest):
+            raise ValueError
+        profiles = []
+        for identity, profile_id in ((fragment, 'metrics.project_summary_fragment'),
+                                     (merge, 'metrics.project_summary_merge')):
+            if (set(identity) != {'id', 'version', 'definition_sha256', 'output_schema_sha256'}
+                    or identity['id'] != profile_id):
+                raise ValueError
+            profile = load_task_profile(profile_id, version=identity['version'],
+                                        definition_sha256=identity['definition_sha256'])
+            if identity['output_schema_sha256'] != profile.output_schema_sha256:
+                raise ValueError
+            profiles.append(profile)
+        return profiles
+    except (KeyError, TypeError, ValueError, AttributeError, ArchiveError):
+        raise AnalysisError('ANALYSIS_CONTRACT_INVALID') from None
 
+
+def _fragment_projection():
     schema = canonical_bytes(decode_json(
         files('project_management.ai_profiles').joinpath('summary_projection.schema.json').read_bytes(),
     ))
     digest = '7c0f67d1d588c5f54fdae0bb3872de26dbb91c546efc807d6fed019eb1159757'
     if sha256_bytes(schema) != digest:
         raise AnalysisError('ANALYSIS_CONTRACT_INVALID')
+    return schema.decode(), digest
+
+
+def resolve_fragment_recipe(fragment, merge, projection_schema_sha256):
+    """Resolve one supported immutable pair, independently of current admission."""
+    from .summary_fragment_contracts import FragmentRecipe
+
+    schema, digest = _fragment_projection()
+    fragment, merge = _recorded_fragment_profiles(fragment, merge, projection_schema_sha256, digest)
+    return FragmentRecipe(fragment, merge, schema, digest)
+
+
+def load_fragment_recipe(*, plan_json=None):
+    from .summary_fragment_contracts import FragmentRecipe
+
+    if plan_json is not None:
+        try:
+            core = decode_json(plan_json.encode('utf-8'))['core']
+            identities = core['fragment_profile'], core['merge_profile'], core['projection_schema_sha256']
+        except (KeyError, TypeError, ValueError, AttributeError, ArchiveError):
+            raise AnalysisError('ANALYSIS_CONTRACT_INVALID') from None
+        return resolve_fragment_recipe(*identities)
+    # Selection governs new work; retained records name their own immutable pair.
+    schema, digest = _fragment_projection()
     return FragmentRecipe(load_task_profile('metrics.project_summary_fragment'),
-                          load_task_profile('metrics.project_summary_merge'), schema.decode(), digest)
+                          load_task_profile('metrics.project_summary_merge'), schema, digest)

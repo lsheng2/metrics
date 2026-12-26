@@ -82,11 +82,10 @@ class SummaryJournalReads:
         path = f'analysis_attempts/{attempt_id}/intent.json'
         envelope = self._analysis_envelope(repository, path, 'intent')
         if envelope['schema_version'] == 3:
-            attempt = read_fragment_attempt(repository, attempt_id, envelope)
-            paths = tuple(repository.list_files(f'analysis_attempts/{attempt_id}')) if reuse_paths else None
+            attempt, paths = read_fragment_attempt(repository, attempt_id, envelope)
             if self._analysis_cancel_requested(repository, attempt_id, envelope, paths=paths):
                 attempt = replace(attempt, cancel_requested=True)
-            return attempt, envelope, paths
+            return attempt, envelope, paths if reuse_paths else None
         try:
             data = dict(envelope['payload'])
             data['source_key'] = SourceChainKey(**data['source_key'])
@@ -129,6 +128,9 @@ class SummaryJournalReads:
         if path not in (repository.list_files(f'analysis_attempts/{attempt_id}') if paths is None else paths):
             return False
         cancel = self._analysis_envelope(repository, path, 'cancel')
+        return self._decode_analysis_cancel(attempt_id, intent, cancel)
+
+    def _decode_analysis_cancel(self, attempt_id, intent, cancel):
         try:
             if (cancel['attempt_id'] != attempt_id
                     or cancel['payload']['intent_hash'] != content_hash(intent)

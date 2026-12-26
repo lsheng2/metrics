@@ -17,7 +17,7 @@ def test_profiles_are_metrics_owned_versioned_data_without_sdk_wire_pack():
     for profile in profiles:
         assert profile.version == {
             'metrics.project_summary': '4', 'metrics.report_authoring': '1',
-            'metrics.project_summary_fragment': '1', 'metrics.project_summary_merge': '1',
+            'metrics.project_summary_fragment': '2', 'metrics.project_summary_merge': '1',
         }[profile.id]
         assert profile.instructions
         assert profile.output_schema_sha256 == content_hash(profile.output_schema)

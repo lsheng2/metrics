@@ -135,8 +135,9 @@ class ReportSourceReader:
 
     def read_from_repository(self, actor, project, stage, repository, selection, head):
         timezone = validated_selection(selection)
+        records = self._manifest_records(repository, head)
         pinned = PinnedReadRepository(self.archive, repository, head)
-        snapshot = self._snapshot(actor, project, stage, pinned, selection, timezone, head)
+        snapshot = self._snapshot(actor, project, stage, pinned, selection, timezone, head, records)
         if selection.purpose != 'standup':
             self.archive._require_report_material_purpose(pinned, snapshot)
         snapshot = ReportPublicationResolver(self.archive).same_source_baseline(
@@ -149,12 +150,22 @@ class ReportSourceReader:
     def membership(self, actor, project_id, stage_id, snapshot) -> ScopeMembershipSnapshot:
         return self.archive.read_report_membership(actor, project_id, stage_id, snapshot)
 
-    def _snapshot(self, actor, project, stage, repository, selection, timezone, head):
-        manifest_paths = [path for path in repository.list_files('captures') if path.endswith('/manifest.json')]
-        if len(manifest_paths) > self.limits.max_captures:
-            raise ReportSourceError('REPORT_LIMIT')
-        manifests = self.archive._manifests(repository, head)
-        selected = self.archive._read_manifest(repository, selection.capture_id)
+    def _manifest_records(self, repository, head):
+        # The immutable transport budget must end before semantic replay,
+        # independent dependency reads and current SQL authority checks.
+        with repository.open_read_view() as view:
+            paths = tuple(path for path in view.list_files('captures', head) if path.endswith('/manifest.json'))
+            if len(paths) > self.limits.max_captures:
+                raise ReportSourceError('REPORT_LIMIT')
+            data = view.read_files(tuple(ArchiveBlobRequest(head, path) for path in paths))
+        return self.archive._decode_manifest_records(repository, paths, data)
+
+    def _snapshot(self, actor, project, stage, repository, selection, timezone, head, records):
+        manifests = tuple(value for _, value in records)
+        selected_path = f'captures/{selection.capture_id}/manifest.json'
+        selected = next((value for path, value in records if path == selected_path), None)
+        if selected is None:
+            raise ArchiveError('ARCHIVE_MANIFEST_INVALID')
         self._validate_manifest_identity(stage, selected)
         if not manifests or selected != manifests[-1]:
             raise ReportSourceError('REPORT_SOURCE_CHANGED')
@@ -165,7 +176,7 @@ class ReportSourceReader:
         rows = []
         row_bytes = 0
         for identity in sorted(selected.membership.items, key=item_key):
-            row = self._row(repository, project, stage, selected, identity)
+            row = self._row(repository, project, stage, selected, identity, manifests)
             row_bytes += len(canonical_bytes(row))
             if row_bytes > self.limits.max_snapshot_bytes:
                 raise ReportSourceError('REPORT_LIMIT')
@@ -204,7 +215,7 @@ class ReportSourceReader:
             days=(),
         )
 
-    def _row(self, repository, project, stage, manifest, identity):
+    def _row(self, repository, project, stage, manifest, identity, manifests):
         source_key = self.archive._source_key(manifest.intent, identity)
         source_ref = self._snapshot_ref(manifest, identity)
         if source_ref is None:
@@ -218,7 +229,7 @@ class ReportSourceReader:
             raise ArchiveError('ARCHIVE_RAW_PAGE_INTEGRITY_FAILED')
         if not complete_source(source):
             return self._pending_row(stage, source_key, identity, source_ref.source_hash, source, 'source_incomplete')
-        chain = tuple(self.archive._source_chain(repository, source_key, repository.head()))
+        chain = tuple(self.archive._source_chain_from_manifests(manifests, source_key))
         accepted, _ = self.archive._analysis_accepted(repository, source_key)
         if accepted is None:
             return self._pending_row(stage, source_key, identity, source_ref.source_hash, source, 'summary_pending')

@@ -1,11 +1,13 @@
 from uuid import UUID, uuid5
 
+from project_management.app.api.ai_profiles import load_fragment_recipe
 from project_management.app.domain.capture_values import canonical_bytes, decode_json
 from project_management.app.domain.summary_contracts import AnalysisError
 from project_management.app.domain.summary_delta import build_analysis_input
 from project_management.app.domain.summary_fragment_contracts import FragmentAcceptedSummary, FragmentAnalysisAttempt, RECIPE
 from project_management.app.domain.summary_fragment_claims import assemble_summary_projection, validate_fragment_claims
 from project_management.services.summary_fragment_records import read_runs
+from project_management.services.summary_adoption import matches_fragment_baseline
 
 
 def verify_fragment_material(archive, repository, source_key, attempt, accepted, chain, sources, verified):
@@ -23,8 +25,9 @@ def verify_fragment_material(archive, repository, source_key, attempt, accepted,
             or accepted.source_hash != attempt.prepared.source_hash
             or accepted.input_hash != attempt.prepared.input_hash or accepted.plan_digest != attempt.plan.plan_digest):
         raise AnalysisError('ANALYSIS_RESULT_INVALID')
+    recipe = load_fragment_recipe(plan_json=attempt.plan.canonical_json)
     if baseline is not None:
-        if not isinstance(baseline.summary, FragmentAcceptedSummary) or not archive._analysis_is_adopted(repository, baseline):
+        if not matches_fragment_baseline(baseline, recipe) or not archive._analysis_is_adopted(repository, baseline):
             raise AnalysisError('ANALYSIS_RESULT_INVALID')
     rebuilt = build_analysis_input(repository.project.id, repository.stage, source_key, chain, sources,
                                    RECIPE, baseline.summary if baseline else None, expected_revision=revision)
@@ -32,7 +35,10 @@ def verify_fragment_material(archive, repository, source_key, attempt, accepted,
         historical_supplemental, merge_dependencies, require_fragment_execution_identity,
     )
 
-    rebuilt = historical_supplemental(archive, repository, rebuilt, attempt.prepared)
+    rebuilt = historical_supplemental(
+        archive, repository, rebuilt, attempt.prepared,
+        recipe=recipe,
+    )
     if rebuilt != attempt.prepared:
         raise AnalysisError('ANALYSIS_RESULT_INVALID')
     dependencies = merge_dependencies(decode_json(rebuilt.input_content.encode()),

@@ -1,11 +1,21 @@
 from datetime import UTC, datetime
 import uuid
 
+from project_management.app.api.ai_profiles import load_fragment_recipe
 from project_management.app.domain.capture_values import canonical_bytes, content_hash
 from project_management.app.domain.captures import ArchiveError
 from project_management.app.domain.summary_contracts import AnalysisError
 from project_management.app.domain.contracts import ProjectError
-from project_management.app.domain.summary_fragment_contracts import FragmentAcceptedSummary
+from project_management.app.domain.summary_fragment_contracts import FragmentAcceptedSummary, FragmentAnalysisAttempt
+
+
+def matches_fragment_baseline(item, recipe):
+    """A shared recipe/projection label does not authorize reuse across profile pairs."""
+    return (isinstance(item.summary, FragmentAcceptedSummary)
+            and isinstance(item.attempt, FragmentAnalysisAttempt)
+            and item.summary.recipe == recipe.name
+            and item.summary.projection_schema_sha256 == recipe.projection_schema_sha256
+            and load_fragment_recipe(plan_json=item.attempt.plan.canonical_json) == recipe)
 
 
 class SummaryAdoptions:
@@ -55,8 +65,7 @@ class SummaryAdoptions:
             self._validate_adoption(repository, item, path)
             fragmented = isinstance(item.summary, FragmentAcceptedSummary)
             if recipe is not None:
-                if (not fragmented or item.summary.recipe != recipe.name
-                        or item.summary.projection_schema_sha256 != recipe.projection_schema_sha256):
+                if not matches_fragment_baseline(item, recipe):
                     continue
             elif fragmented or contract is not None and item.summary.profile_definition_hash != contract.definition_hash:
                 continue

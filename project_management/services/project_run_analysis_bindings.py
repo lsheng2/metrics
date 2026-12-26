@@ -1,4 +1,5 @@
 """Typed operation/attempt checks shared by execution and terminal recovery."""
+from project_management.app.api.ai_profiles import load_fragment_recipe
 from project_management.app.domain.capture_values import content_hash
 from project_management.app.domain.run_fragment_contracts import FragmentRunBinding, FragmentRunRequest
 from project_management.app.domain.run_fragment_values import fragment_recipe_for_binding
@@ -59,8 +60,9 @@ def operation_attempt_deadline(operation, request, binding, attempt, source_key_
         if actual != expected or attempt.deadline_at > parse_instant(operation.deadline_at):
             raise ValueError
         if fragment:
-            fragment_recipe_for_binding(binding)
-            if (attempt.recipe != request.recipe or attempt.recipe != binding.recipe
+            recipe = fragment_recipe_for_binding(binding)
+            if (recipe != load_fragment_recipe(plan_json=attempt.plan.canonical_json)
+                    or attempt.recipe != request.recipe or attempt.recipe != binding.recipe
                     or attempt.budget != request.budget
                     or attempt.plan != read_fragment_plan(attempt.plan.canonical_json)
                     or attempt.plan.deadline_at != attempt.deadline_at):
