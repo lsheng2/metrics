@@ -1,33 +1,15 @@
 ---
 name: dashboard-debugger
-description: Use when Codex should act as the project's Dashboard Debugger for Jira, Azure, Django, htmx, forecast, velocity, PR review gate, or runtime diagnosis work.
-argument-hint: failure symptom, failing command, broken URL, dashboard page, provider issue, or incident
+description: Use when Codex needs a focused causal diagnosis of a Dashboard provider, Django, UI, calculation or runtime failure.
+argument-hint: observed failure and relevant evidence
 ---
 
 # Dashboard Debugger Adapter
 
-## Codex-Only Adapter Layer
+Codex-only adapter; canonical role: `.github/agents/dashboard-debugger.agent.md`.
+Load it for the relevant boundary and evidence constraints; do not duplicate or mirror this adapter
+into `.github/skills/`.
 
-This adapter is for Codex only. It does not change Copilot custom-agent behavior and must not be copied into `.github/skills/`.
-
-The canonical role definition remains:
-
-`.github/agents/dashboard-debugger.agent.md`
-
-Load that file before acting in this role. Treat it as the source of truth for domain registry, evidence order, secret handling, output shape, and change participation.
-
-## Use In Codex
-
-Use this adapter when Codex needs the Dashboard Debugger role directly, or when a Codex subagent/task should be prompted with this role.
-
-Default ownership:
-
-- debug or incident work;
-- reproduced failures;
-- runtime symptoms;
-- external-service issues;
-- htmx partial bugs;
-- chart/evidence mismatches;
-- validation failures that require root-cause diagnosis before implementation.
-
-Do not use this role for normal planning, implementation, validation signoff, or final review.
+Return a cause or bounded hypothesis and the next discriminating check. This is not a mandatory
+incident stage or a reason to resume paused execution, call a real provider, or require another
+agent to implement an ordinary in-scope fix.

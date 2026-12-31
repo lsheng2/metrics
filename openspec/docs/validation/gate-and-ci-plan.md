@@ -2,22 +2,26 @@
 
 ## Gate Classes
 
-The gate classes below are the concrete command layer for the AI-assisted operating model in [ai-validation-operating-model.md](ai-validation-operating-model.md). New AI-assisted changes should first classify the change, then run the matching gate profile.
+This catalogue distinguishes repository-wide completion claims from Jira/Grafana domain examples.
+Use [ai-validation-operating-model.md](ai-validation-operating-model.md) to choose evidence for the
+actual owner/consumer, then resolve its current interpreter and isolation. A `governance` or
+`runtime` label does not authorize or require the Jira/Grafana suites for an unrelated task.
+The Full Local Gate specification remains binding; focused documentation checks are not that gate.
 
 | Gate Class | When To Run | Required Commands | Blocks Merge |
 | --- | --- | --- | --- |
-| Focused owner gate | After every code change in a module or script. | The smallest relevant `pytest` command for touched owner paths. | Yes. |
-| Jira/Grafana MVP governance gate | Before claiming MVP closure or pushing governance changes. | Focused suite listed below, Grafana validator, `manage.py check`. | Yes. |
+| Focused owner gate | Changed behavior or contract in the named owner. | Relevant checks through its selected environment/entry. | Yes for that behavior claim. |
+| Jira/Grafana MVP governance gate | Claiming closure of that domain, not generic instruction cleanup. | Its current scoped suites, Grafana validator and isolated Django check. | Yes for that domain claim. |
 | Browser gate | For chart, htmx, template, evidence interaction, or visual rendering changes. | `ui_web/tests/test_browser_bug_trend_dashboard.py`. | Yes when UI behavior changed. |
 | Runtime evidence gate | When claiming local C0/C1 runtime closure. | C0/C1 checker scripts after evidence docs are updated. | Yes for runtime closure claims. |
 | Full local gate | Before broad local closure claims. | Plain pytest lane, no-dotenv runner lane, Django check, hygiene scripts. | Yes. |
-| Release gate | Before merge to default branch or release branch. | Full local gate plus Grafana artifact, browser, and runtime evidence gates. | Yes. |
-| Exact-pass review gate | For architecture/governance-heavy changes or explicit user request. | `lsheng2-coding-review` gate with required clean passes. | Yes when requested or declared in plan. |
+| Release gate | For product/release claims when merging to default or release branches, or claiming broad release readiness. | Full local gate plus applicable Grafana artifact, browser, and runtime evidence gates for the declared release scope. | Yes for that product/release claim. |
+| Exact-pass review gate | Explicitly selected by the user/approved workflow or required safety policy. | `lsheng2-coding-review` with its unchanged pass contract. | Yes when selected; ordinary review is different. |
 
 ## Owner-Approved Windows Convergence Gate
 
 For the Dashboard/AIB Windows convergence directed on 2026-12-07, use the
-[current Windows merge profile](../../../.github/ai-governance/validation-lane-policy.md#current-windows-merge-profile)
+[recorded Windows merge profile](../../../.github/ai-governance/references/reporting-windows-qualification.md#recorded-windows-merge-profile)
 and its separate process-control L0/L1/L2 classification. This named profile replaces
 whole historical test-count sweeps for that work, not its changed-product regression
 obligations. The sole task ledger and G1 selector inventory define the exact scope.
@@ -36,9 +40,14 @@ their command examples are not automatic permission to run unsafe tests locally.
 
 ## Local MVP Governance Gate
 
-Run this before saying the Jira/Grafana MVP governance plan is still green. The first command covers the `bug_metrics`/`ui_web` governance slice; the second command covers additional MVP roots that `pytest.ini` does not include by default.
+For this domain, validate its producer/consumer, artifact and runtime claims with current applicable
+commands. Resolve `ui_web` through the selected no-dotenv lane in
+[reporting validation](../../../docs/development/reporting-delivery.md); keep host isolation.
+The following block records the 2026-08-21 selection/result only. Its legacy interpreter and mixed
+UI command are not current execution instructions and must not override the selected lanes.
 
 ```powershell
+# Historical 2026-08-21 evidence only — do not execute this legacy block as a current gate.
 & .venv\Scripts\python.exe -m pytest bug_metrics\tests\test_api_bug_trend_contracts.py bug_metrics\tests\test_api_scope_config.py bug_metrics\tests\test_api_scope_audit.py bug_metrics\tests\test_api_bug_trend_data_health.py bug_metrics\tests\test_bug_trend_page_query_state.py bug_metrics\tests\test_api_evidence_export.py bug_metrics\tests\test_api_chart_catalog.py bug_metrics\tests\test_api_ai_chart_governance.py bug_metrics\tests\test_grafana_data_surface_contract.py ui_web\tests\test_bug_trend_views.py ui_web\tests\test_bug_trend_scope_config_views.py ui_web\tests\test_bug_trend_scope_audit_views.py ui_web\tests\test_bug_trend_fact_table_ui.py ui_web\tests\test_bug_trend_chart_selector_views.py ui_web\tests\test_bug_trend_api_contracts.py ui_web\tests\test_data_health_views.py ui_web\tests\test_api_bug_trend_facade.py -q
 & .venv\Scripts\python.exe -m pytest jira_history\tests\test_api_scope_audit_facts.py jira_sync\tests\test_api_jira_sync_data_health.py jira_sync\tests\test_sync_jira_scope_command.py bug_metrics\tests\test_c0_validation_evidence_checker.py bug_metrics\tests\test_c1_evidence_link_checker.py bug_metrics\tests\test_grafana_bug_trend_parity.py -q
 & .venv\Scripts\python.exe scripts\validate_grafana_artifacts.py --artifact-root ops\grafana --allowlist openspec/docs/current-baseline/grafana-approved-data-surfaces.json
@@ -100,7 +109,10 @@ general permission to import other tools from a frozen source tree.
 
 ## Release Gate
 
-Use this before merge to the default branch, release branches, or broad release-readiness claims. Run the complete [Full Local Gate](#full-local-gate) first, then run:
+Use this for product/release claims when merging to the default or release branches, or claiming
+broad release readiness. Pure governance docs-only changes use their declared static/mirror
+validation; a focused PASS is never a Full Local Gate. For the declared product/release scope,
+run the complete [Full Local Gate](#full-local-gate) first, then the applicable gates below:
 
 ```powershell
 & $reportingPython -I scripts\validate_grafana_artifacts.py --artifact-root ops\grafana --allowlist openspec\docs\current-baseline\grafana-approved-data-surfaces.json
@@ -199,7 +211,10 @@ Commands:
 
 ## Exact-Pass Review Gate
 
-Use the `lsheng2-coding-review` skill for architecture-heavy changes. A clean pass means:
+Use this protocol when explicitly selected by the user/current approved workflow or required safety
+policy, not merely because a task is architectural or called governance. Ordinary independent review
+may close blockers and disclose justified residuals; it is not an exact-pass result. In this strict
+protocol, a clean pass still means:
 
 - configured reviewer agent returns `VERDICT: PASS`;
 - P0/P1/P2/P3 counts are all zero;

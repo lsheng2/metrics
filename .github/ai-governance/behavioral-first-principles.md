@@ -1,18 +1,17 @@
 # Behavioral First Principles
 
-Status: active BKM.
+Use these principles to exercise judgment, not as a separate checklist to complete.
 
-## Principles
+- Work toward a usable user outcome inside the approved scope. Resolve ambiguity when it changes
+  the outcome or crosses a real boundary; ordinary reversible choices belong to the executor.
+- Prefer the owning API/library and the smallest complete change over bypasses or new machinery.
+- Test the real producer/consumer boundary early. A larger green suite is not a substitute for
+  the consumer that matters, and a guessed precondition is not part of the contract.
+- Gather a discriminating failure or observation, then change the relevant cause. Preserve unknowns
+  and original failures rather than forcing a convenient story.
+- Keep verification proportional to change and claim. Reuse valid unchanged evidence and perform
+  the required final acceptance; do not repeat work just to change a phase label.
+- Preserve unrelated work and scope. Escalate unresolved architecture/authority decisions, not
+  every local packet. A user pause overrides an old goal's automatic continuation.
 
-1. Think before coding: state assumptions and resolve critical ambiguity before editing.
-2. Architecture before patching: prefer the owner boundary over local bypasses.
-3. Reuse before reinvention: search existing module APIs, facades, utilities, and `sd-metrics-lib` before adding custom machinery.
-4. Simplicity first: implement the smallest complete behavior the request needs.
-5. Surgical changes: touch only the files required by the task and preserve surrounding style.
-6. Goal-driven execution: define success criteria and run a check that can reject the change.
-7. Single authority before convenience: name the module, API, facade, or config object that owns the truth being changed.
-8. Validate transitions: for regressions, test the boundary where data moves between tracker adapter, domain service, facade, view, template, and htmx partial.
-
-## Practical Interpretation
-
-For small fixes, keep this lightweight. Pick the lane in `AI_CONTRACT.md` §1; multi-owner (R2) work runs as an OpenSpec change with the `r2-change-loop` skill and custom agents.
+The risk lanes and safety boundaries are in [AI_CONTRACT](../../AI_CONTRACT.md).

@@ -6,7 +6,7 @@ Status: active BKM.
 
 This is a Django modular monolith for software delivery metrics. It integrates Jira, Azure DevOps, Bitbucket/Azure Repos, and `sd-metrics-lib` to render task, forecast, velocity, and pull-request dashboards.
 
-Current MVP goal: Intel Jira bug trend indicator dashboard for saved Jira scopes. Normative baseline requirements live in `openspec/specs/`; supporting history and architecture notes live under `openspec/docs/`.
+The product includes provider-neutral project/reporting and embedded-runtime work as well as metrics dashboards. Use README and the relevant task frontier for current goals/qualification state; a module's presence does not mean its whole workflow is qualified. Normative behavior lives in `openspec/specs/`, with current guides and history under `openspec/docs/`.
 
 ## Modules
 
@@ -18,9 +18,12 @@ Current MVP goal: Intel Jira bug trend indicator dashboard for saved Jira scopes
 | `pull_requests/` | PR discovery, review conversion, reviewer policy gates |
 | `ui_web/` | Django views, facades, templates, htmx partials, UI data federation |
 | `metrics/` | Django settings, URLs, middleware, deployment settings |
-| `project_management/` | Provider-neutral projects, immutable stage source definitions and local project_catalog CLI; report/UI work continues in add-provider-neutral-project-reporting |
+| `project_management/` | Provider-neutral projects/stages, accepted analysis, reporting/editorial state and publication |
+| `provider_sync/` | Provider connection/access, capture/sync and adapter-specific external behavior |
+| `ai_host/` | Dashboard's admitted embedded-runtime host and ordinary service lifecycle |
+| `service_lifecycle_engine/` | Generic public owned-process/service primitives, not product-specific policy |
 
-Planned MVP owner additions:
+Other current module owners:
 
 | Module | Owner Boundary |
 | --- | --- |
@@ -46,18 +49,19 @@ Planned MVP owner additions:
 
 ## Common Validation
 
-```powershell
-python -m pytest path\to\test_file.py::TestClass::test_method -q
-python manage.py check
-python scripts/check_file_size_limits.py --include-untracked
-python scripts/check_diff_whitespace.py --include-untracked
-git fetch origin; python -I scripts/check_module_boundaries.py --root . --gate --output <new.json>
-npm --prefix ui_web/frontend run check   # UI changes: token/vendor drift, Stylelint, WCAG contrast
-```
+Resolve the interpreter, explicit test paths and fixture lane before choosing a command. Use the
+current tool's shell syntax. Common check entrypoints are:
+
+- `scripts/check_file_size_limits.py --include-untracked` and
+  `scripts/check_diff_whitespace.py --include-untracked` for scoped hygiene;
+- `scripts/check_module_boundaries.py --root . --gate --output <new.json>` for applicable boundary
+  changes, following the authorized fetch and the existing shrinking baseline;
+- `npm --prefix ui_web/frontend run check` for changed UI assets/design contracts.
 
 Reporting and embedded-host tests use the selected runtime interpreter and the
 no-dotenv runner in [reporting validation](../../docs/development/reporting-delivery.md),
-not plain pytest. The explicit consumer conformance lane is:
+not ambient plain pytest. Keep `ai_host` in its own process. Pure document/skill changes use
+relevant static/mirror checks, not the business suites. The explicit consumer conformance lane is:
 
 ```powershell
 & $reportingPython -I scripts/validation/run_report_authoring_tests.py ai_host/tests/conformance_suite.py ai_host/tests/conformance_host_cases.py ai_host/tests/conformance_http_cases.py ai_host/tests/conformance_order_cases.py ai_host/tests/conformance_process_cases.py -p ai_base_runtime.testkit.pytest_plugin -p ai_host.tests.conformance_fixtures -o ai_host_modes=blocking_wsgi -q --tb=short -p no:cacheprovider -o asyncio_default_fixture_loop_scope=function

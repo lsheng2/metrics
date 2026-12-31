@@ -1,5 +1,23 @@
 # 大模型编码 BKM：从五层流程到“终点 · 护栏 · 节拍”
 
+## 当前入口（2026-12-31）
+
+本页以下保留此前流程演进与机器状态记录，**不是当前执行协议**。当前规则以
+[AI_CONTRACT](../../AI_CONTRACT.md)、[按需索引](../../.github/ai-governance/README.md) 和
+[R2 skill](../../.agents/skills/r2-change-loop/SKILL.md) 为准；
+[治理 proposal](../../openspec/changes/archive/2026-12-31-streamline-ai-development-governance/proposal.md) 与
+[design](../../openspec/changes/archive/2026-12-31-streamline-ai-development-governance/design.md) 说明当前项目层候选范围。
+
+- R2由实际合同/数据/安全/跨项目影响决定，不因跨会话或多Agent自动升级。
+- 默认一个执行者闭环；角色是按需视角，不是固定交接链。
+- docs/tooling的 `skip_specs: true` 不制造产品spec或feature oracle；产品冻结验收仍保留。
+- 中途 aggregate `OPEN` 是进度；最终close才要求完整验收。证据按输入有效性复用。
+- 只能撤销自己的delta；下文的整文件restore示例不能用于混有既有修改的文件。
+- 不按固定context百分比强制交接；当前frontier短写，历史按需查。
+- 模型/插件/客户端的历史可用性和安装命令需要重新核验；本次未修改全局设置或运行模型试点。
+
+## 历史流程记录（以下内容保留为背景）
+
 > - **读者**：人。agent 不需要加载本文。agent 遵守的规则在 [`AI_CONTRACT.md`](../../AI_CONTRACT.md)（Dashboard）、AIB 的 `docs/common/AI-Agent-Contract.md`、各入口文件和 [`r2-change-loop`](../../.agents/skills/r2-change-loop/SKILL.md) skill 中。本文与它们不一致时，以它们为准，并修正本文。
 > - **范围**：Dashboard（本仓库）与 AIB（`D:\AIGC\Report_creater_agent`，中立 AI 后端 / SDK）。两个仓库用同一套流程，差异见 §4.6 和 §6。
 > - **状态**：2026-11-30。新流程已在两个仓库和三类工具（Copilot CLI、Codex CLI / Desktop、Claude Code）中落地；2–4 周的试点还没有开始（§8、§9）。

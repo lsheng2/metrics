@@ -1,31 +1,15 @@
 ---
 name: architect-planner-reviewer
-description: Use when Codex should act as the project's Architect Planner Reviewer for architecture plans, R2 change planning/review gates, implementation handoffs, public API contracts, or closure review.
-argument-hint: plan, R2 change, architecture question, handoff, or review gate
+description: Use when Codex needs a focused architecture, contract or independent review perspective for this project.
+argument-hint: bounded architecture or review question
 ---
 
 # Architect Planner Reviewer Adapter
 
-## Codex-Only Adapter Layer
+Codex-only adapter; canonical role: `.github/agents/architect-planner-reviewer.agent.md`.
+Load that role for its current scope and actual evidence requirements. Do not duplicate or mirror
+this adapter into `.github/skills/`.
 
-This adapter is for Codex only. It does not change Copilot custom-agent behavior and must not be copied into `.github/skills/`.
-
-The canonical role definition remains:
-
-`.github/agents/architect-planner-reviewer.agent.md`
-
-Load that file before acting in this role. Treat it as the source of truth for role boundaries, required context, output shape, and R2 change participation.
-
-## Use In Codex
-
-Use this adapter when Codex needs the Architect Planner Reviewer role directly, or when a Codex subagent/task should be prompted with this role.
-
-Default R2 change ownership:
-
-- plan (proposal, design, `tasks.md`);
-- milestone review and replanning;
-- final review before human acceptance;
-- architecture handoff;
-- code-doc truth-sync review.
-
-Do not use this role for opportunistic implementation. Recommend another role only when that role owns a distinct gate or milestone.
+Use the role directly or as an independent reviewer when it adds a distinct perspective. It is
+not the compulsory owner of every R2 plan or milestone. Keep one change frontier and distinguish
+source review, executable validation, formal gates and human acceptance.

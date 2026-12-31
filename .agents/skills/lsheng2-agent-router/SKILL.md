@@ -1,34 +1,22 @@
 ---
 name: lsheng2-agent-router
-description: Use when Codex needs to choose a project-local role adapter, map existing Copilot custom agents to Codex role skills, or route work among Architect Planner Reviewer, Implementation Engineer, Validation Engineer, and Dashboard Debugger.
-argument-hint: R2 milestone, handoff, incident, validation gate, or role-selection request
+description: Use when Codex needs to select an existing focused project role; not a default orchestration step.
+argument-hint: independent question or delegated scope
 ---
 
-# Lsheng2 Agent Router
+# Project Role Routing
 
-## Codex-Only Adapter Layer
+This is a Codex-only adapter. Canonical roles remain in `.github/agents/*.agent.md` and
+`.github/custom-agents.md`; do not mirror these adapters into `.github/skills/`.
 
-This adapter is for Codex only. It must not be treated as a Copilot custom agent, and it should not be mirrored into `.github/skills/`.
+| Need | Role adapter |
+| --- | --- |
+| Architecture/contract or fresh source review | `architect-planner-reviewer` |
+| Scoped implementation through verification | `implementation-engineer` |
+| Unclear evidence, test ownership or isolation | `validation-engineer` |
+| Concrete failure needing causal diagnosis | `dashboard-debugger` |
 
-Copilot remains the owner of canonical role definitions in `.github/agents/*.agent.md` and `.github/custom-agents.md`.
-
-Use this skill only to help Codex select or delegate to existing project-local roles.
-
-## Routing
-
-Read `.github/custom-agents.md` first, then load only the role file that matches the current work.
-
-| Work Type | Codex Adapter | Canonical Role File |
-| --- | --- | --- |
-| Architecture, R2 change plan review, handoff review, closure review | `architect-planner-reviewer` | `.github/agents/architect-planner-reviewer.agent.md` |
-| Approved milestones or scoped code/test/doc/config changes | `implementation-engineer` | `.github/agents/implementation-engineer.agent.md` |
-| Validation architecture, gate selection, stale/wrong-owner test risk | `validation-engineer` | `.github/agents/validation-engineer.agent.md` |
-| Reproduced failures, runtime symptoms, htmx/Jira/Azure/Django/debug evidence | `dashboard-debugger` | `.github/agents/dashboard-debugger.agent.md` |
-
-Agents are routing defaults, not mandatory participants. Use one only when it owns a distinct gate, milestone, evidence question, or failure mode.
-
-## Codex Delegation
-
-When delegating to a Codex subagent or separate task, include the selected role name, canonical role file path, user request or milestone, owner paths, out-of-scope paths, required project rules from `AGENTS.md`, expected output shape from the canonical role file, and validation commands or evidence requirements.
-
-Do not pass the entire chat history when a focused prompt is enough. Preserve existing `.github/agents/*.agent.md` files unless the user explicitly asks to change Copilot custom agents.
+Use one executor by default. Load only the role relevant to a distinct question; role names are
+not a compulsory pipeline or R2 trigger. A delegated brief names scope, needed inputs, exclusions
+and expected result, not the whole history. Preserve the current frontier and actual tool/model
+policy; no role or handback can supply user authorization.
