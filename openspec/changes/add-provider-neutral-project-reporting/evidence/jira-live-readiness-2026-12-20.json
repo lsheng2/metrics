@@ -1,0 +1,16 @@
+{
+  "kind": "overnight-live-ready-but-permission-blocked",
+  "recorded_utc": "2026-12-19T18:21:13.946957+00:00",
+  "deadline_utc": "2026-12-20T00:07:00Z",
+  "offline_preflight": "PASS normal/root0/complete-empty",
+  "egress_synthetic_checks": 27,
+  "ca_checks": 3,
+  "offline_expiry_isolation_checks": 1,
+  "fixed_items": 1,
+  "jira_requests": 0,
+  "model_calls": 0,
+  "admission_created": false,
+  "reason": "Auto mode denied actual launch as Data Exfiltration: the existing enterprise model endpoint is not in its trusted destination list. No alternative tool, agent or permission-setting change was used to bypass this decision.",
+  "next_required": "Direct user review of the exact bounded launch outside auto mode; old/new declared deadlines remain unchanged",
+  "historical_profile_correction": "Original profile was managed configuration, not a bundled profile; exact original definition restored privately through its existing public owner"
+}

@@ -57,7 +57,8 @@ class TestReportDailyReadonlyBrowser(StaticLiveServerTestCase):
 
         # These existing archive owners lack constructor clock injection. No global
         # datetime, browser clock, Django clock, OS clock or scheduler is replaced.
-        for module in ('services.capture_archive', 'services.summary_journal', 'storage.staging'):
+        for module in ('services.capture_admission', 'services.capture_archive',
+                       'services.summary_journal', 'storage.staging'):
             self.monkeypatch.setattr(f'project_management.{module}.datetime', ServiceDateTime)
         for service in (fixture.template_service, fixture.continuity, fixture.draft_service):
             service.clock = clock

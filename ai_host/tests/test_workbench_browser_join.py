@@ -13,6 +13,7 @@ import pytest
 from playwright.sync_api import sync_playwright
 
 from ai_base_runtime.testkit import scripted_model_endpoint
+from ui_web.tests.browser_launch_policy import browser_launch_options, route_owned_origin
 
 
 @contextmanager
@@ -75,9 +76,11 @@ def test_real_workbench_preserves_session_frame_and_uses_installed_embed_protoco
         'usage': {'prompt_tokens': 10, 'completion_tokens': 5, 'total_tokens': 15},
     }
     with scripted_model_endpoint([completion]) as endpoint, running_workbench(tmp_path, endpoint) as (base, scopes):
+        launch_options = browser_launch_options(default_channel=None)
         with sync_playwright() as playwright:
-            browser = playwright.chromium.launch(headless=True)
+            browser = playwright.chromium.launch(**launch_options)
             page = browser.new_page(viewport={'width': 1440, 'height': 900})
+            route_owned_origin(page, base)
             page.set_default_timeout(10000)
             errors = []
             requests = []

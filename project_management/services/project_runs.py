@@ -8,6 +8,9 @@ from project_management.app.domain.contracts import ProjectActor, ProjectError
 from project_management.app.domain.validation import supports_capture_query_kind
 from project_management.app.domain.report_contracts import ReportError, ReportSelection
 from project_management.app.domain.run_contracts import ItemRunResult, RunError, RunOperation, RunPolicy
+from project_management.app.domain.run_fragment_contracts import FragmentRunRequest
+from project_management.app.domain.run_fragment_values import create_fragment_binding
+from project_management.app.domain.summary_contracts import AnalysisError
 from project_management.app.domain.task_runs import (
     TaskPrincipal, TaskRunAdmissionMetadata, TaskRunBinding, TaskRunError,
 )
@@ -32,6 +35,7 @@ from project_management.app.domain.run_values import (
     validate_request,
     validate_uuid_text,
 )
+from project_management.services.project_run_analysis_bindings import operation_attempt_deadline
 from project_management.services.project_run_recovery import ProjectRunRecoveryService
 from provider_sync.app.api.access_contracts import AccessContext, CaptureLimits
 
@@ -249,11 +253,17 @@ class ProjectRunService:
         target = getattr(request, 'target', None)
         if target is not None and target.analysis_mode == 'manual_only':
             return None
-        if self.task_profile is None or not callable(self.principal_resolver):
+        fragment = isinstance(request, FragmentRunRequest)
+        if (self.task_profile is None and not fragment) or not callable(self.principal_resolver):
             raise RunError('RUN_UNAVAILABLE')
         principal = self.principal_resolver(actor, project_id, stage_id)
         if not isinstance(principal, TaskPrincipal) or principal.subject != actor.subject:
             raise RunError('RUN_INVALID')
+        if fragment:
+            try:
+                return create_fragment_binding(principal, **self._task_run_binding_metadata())
+            except (AnalysisError, TypeError, ValueError):
+                raise RunError('RUN_UNAVAILABLE') from None
         return TaskRunBinding(
             principal=principal, profile_id=self.task_profile.id, profile_version=self.task_profile.version,
             profile_definition_sha256=self.task_profile.definition_sha256,
@@ -278,6 +288,10 @@ class ProjectRunService:
             if result.attempt_id is None or result.state in {'accepted', 'no_work', 'canceled'}:
                 continue
             try:
+                request, _, binding, _, _ = self.operation_request(
+                    actor, project_id, stage_id, operation.operation_id)
+                attempt = self.archive.read_analysis_attempt(actor, project_id, stage_id, result.attempt_id)
+                operation_attempt_deadline(operation, request, binding, attempt, result.source_key_hash)
                 self.archive.request_analysis_cancel(actor, project_id, stage_id, result.attempt_id)
             except Exception:
                 raise RunError('RUN_STORAGE_INVALID') from None

@@ -1,5 +1,5 @@
 {
-  "status": "SOC_EXECUTION_ORACLES_FROZEN_SOURCE_CHECKPOINT_APPROVED",
+  "status": "USER_PAUSED_PARTIAL_SOC_SOURCE_NOT_ACCEPTED",
   "basis": "Installed project slice at AIB12eed7e and read-only canonical session readiness assessment.",
   "authority": "Continuing delegated technical authority; no real data migration or external activation.",
   "outcome": "Declared draft-session create/list/detail/cancel/reload with principal isolation and atomic CAS; route-only capability remains.",
@@ -589,6 +589,195 @@
     "independent": "Public SDK positive/negative controls zero sends; original2RED then amended2PASS, two normal complete-empty Jobs. No source signoff.",
     "candidate_remaining": "Source36paths partial, old82PASS/35FAIL of117 and527unrun before amendment; genuine lease/context-cancellation defects remain. Complete same source increment and all gates before review."
   },
-  "handoff_frontier": "Resume the same SoC candidate from amended91cf9e0; fix real ownership/cancellation defects and complete644/old/canonical gates without weakening other oracles.",
+  "user_pause": {
+    "requested_on": "2026-12-12",
+    "instruction": "Pause after a relatively coherent implementation wave at a safe point; provide convergence retrospective, blocker classification and qualified ETA. Do not resume automatically.",
+    "packet": "D:\\AIGC\\m13-replacement-1210\\soc-execution-source-completion-1212\\pause-result-packet.json",
+    "packet_sha256": "282dff4ae39aa46642663eed5bfd9592032c3de9026231eb8db616b55a921d75",
+    "sealed_at": "2026-12-12T03:23:05.460053+00:00",
+    "parent_verified": "16255 pause artifact hashes and36 current candidate paths",
+    "source_state": "AIB91cf9e0 plus36uncommitted candidate paths; this wave changed4. No new commit/push.",
+    "validation": "346distinct nodes latest diagnostic PASS across source revisions,298unrun. Final storage edit only1freshPASS; no final strict644/compute_done/source acceptance.",
+    "resources": "All11 owned Jobs normal/root0/complete-empty, no emergency cleanup; agent idle. Existing shared services/artifacts untouched.",
+    "timing": "First Job through last close1207.45s; cumulative ownedJob764.87s, pytest514.07s. Not a whole-task throughput forecast.",
+    "remaining": "Full migration/history/quota matrices, final strict644/oldApp80/canonical18/resource checks, bounded cleanup and synchronous I/O review, current docs and independent source review.",
+    "classification": "Observed defects are implementation/oracle issues; no demonstrated new SDK seam or fundamental architecture blocker. Real integrations/human acceptance remain independent unknowns.",
+    "resume_rule": "Wait for explicit user resume. Do not activate further implementation, validation batches, commits/pushes or artifacts from the old autopilot objective."
+  },
+  "claude_handoff": {
+    "requested_on": "2026-12-12",
+    "document": "openspec/changes/add-provider-neutral-project-reporting/handoff-claude-2026-12-12.md",
+    "role": "Transfer prompt and point-in-time evidence index, not another execution ledger",
+    "latest_direction": "User challenged why work moved to SoC before Dashboard+AIB overall completion. Successor must first reconcile original closure scope, not automatically continue the entire SoC roadmap.",
+    "first_step": "Read-only classification of currently required implementation, specific consumer/evidence gaps, independent product follow-ups, and external/human gates; reuse completed evidence and select the shortest necessary packet.",
+    "preservation": "36 candidate paths reverified against pause hashes. Existing heads remain Dashboard2d26f13/AIB91cf9e0; no product changes, commit/push or environment activation during handoff preparation.",
+    "authority": "The user can transfer this prompt as a new continuation request; existing technical checkpoints do not silently authorize expanded product scope or real external/data actions."
+  },
+  "claude_takeover": {
+    "verified_on": "2026-12-12",
+    "session": "main_executor_cc",
+    "execution_checkout": "C:/Users/lsheng2/orca/workspaces/scrum_dashboard/ponyfish",
+    "donor_checkout": "D:/AIGC/scrum_dashboard",
+    "dashboard_head": "2d26f13e1cf07bf4e43fc77e97f5dfdbb720edee",
+    "aib_head": "91cf9e0cc789ef75000b09cf25ba7f7441569ce6",
+    "verified": "Pause packet SHA256 matches; all36 candidate raw SHA256 values match, with no missing/extra dirty paths. All11 raw Job records show root0/normal/complete-empty/no emergency;22 Job/JUnit hashes match the sealed manifest.",
+    "not_repeated": "No product tests, full16255-artifact rehash, remote verification, environment admission or runtime activation.",
+    "donor_metadata_import": "Only tasks.md, this receipt and handoff-claude-2026-12-12.md copied into the previously clean same-HEAD worktree; donor files and original user review feedback unchanged.",
+    "contract": "Reuse existing shared AI_CONTRACT.md and thin CLAUDE.md/AGENTS.md loaders; no separate Claude policy or global configuration change.",
+    "scope_assessment": "Completed C/D/E/F/G/H/P and selected App receipts are not new implementation work. Dashboard narrow user qualification does not require the full SoC roadmap. Retained parent obligations, selected-consumer/SUMMARY closure and external/human gates are not waived.",
+    "owner_scope_decision": {
+      "date": "2026-12-12",
+      "selection": "Original Dashboard+AIB delivery first",
+      "source": "Current user explicitly selected the recommended original-delivery-first option in the scope question.",
+      "effect": "Preserve SoC extraction as separate follow-up, not a prerequisite for this selected delivery. All36 candidates, frozen oracles and retained parent obligations remain; no completion or archive inferred.",
+      "next_boundary": "Bind original delivery consumers to their actual artifacts and precise missing/invalidated assertions; reuse completed Dashboard, Sample/RCA and legacy safety evidence. Keep Query, SUMMARY and external/human gaps explicit."
+    },
+    "authority": "Current request and scope answer authorize takeover and original-delivery priority, not commit/push, real provider/model/data actions or Checkpoint2. No product execution occurred in this takeover packet."
+  },
+  "convergence_assessment_20261212": {
+    "request": "Current user requested overall architecture/method/execution assessment, direct plan corrections, primary-executor takeover and necessary branch/worktree consolidation.",
+    "method": "Coordinator static source/contract/evidence assessment plus local Git/Orca inventory; not a whole-code audit, new product test run, independent release review or exact-pass closure.",
+    "architecture": "Keep Dashboard modular-monolith/source-business-publication ownership and AIB public execution boundary. Legacy AgentRuntimeService/AgentBackendRegistry is a separate chain. No demonstrated need for a second engine, blanket runtime upgrade or full SoC product prerequisite.",
+    "source_anchors": [
+      "ai_host/task_runs.py:RuntimeTaskRunPort",
+      "project_management/services/summary_journal.py:SummaryJournal.accept_analysis",
+      "project_management/services/report_publication.py:ReportPublicationMixin.finalize_and_commit",
+      "D:/AIGC/Report_creater_agent/services/app-service/template_runtime/services/agent_runtime.py:AgentRuntimeService"
+    ],
+    "plan_corrections": [
+      "Separate selected-delivery readiness from full-parent closure without cancelling retained obligations.",
+      "Replace historical FC1-FC3 intermediate Next instructions with an evidence summary and exact Git history locator; retain original receipts.",
+      "FC4.1 bounded evidence difference, FC4.2 only demonstrated gaps with a two-packet replan bound, FC4.3 final bound acceptance/review, FC4.4 genuine external/human outcomes.",
+      "Correct current consumer documents: SoC execution is already frozen but its candidate is not source-accepted or installed; original-delivery priority parks it separately.",
+      "Mark delivery-sequence.md as historical rather than restarting already-completed initial/delta/editor work."
+    ],
+    "frozen_dashboard_manifest": {
+      "sha256": "c74efdf0ac60431793117a287aabf82d25d5abdb4f13354486361d67ebc31cde",
+      "features": 47,
+      "distinct_selector_strings": 189,
+      "meaning": "Static inventory only, not collected instances, newly passed tests or whole-product completion. Feature file and acceptance tests unchanged."
+    },
+    "formal_review_limit": "Configured review preflight exited1 before initialization: ensure_project_config.py under selected -I -B interpreter could not import sibling review_type_profiles. No gate PASS, reviewer transcript, fallback-model review or project-config change claimed."
+  },
+  "worktree_consolidation_20261212": {
+    "dashboard": {
+      "primary": "C:/Users/lsheng2/orca/workspaces/scrum_dashboard/ponyfish",
+      "old_branch": "lsheng2/chore-hi",
+      "branch": "lsheng2/reporting-convergence",
+      "head": "2d26f13e1cf07bf4e43fc77e97f5dfdbb720edee",
+      "orca_name": "main_executor_cc",
+      "donor": "D:/AIGC/scrum_dashboard",
+      "donor_branch": "main",
+      "integration": "Same HEAD,0/0 divergence; no merge needed. Imported handoff metadata is owned here; donor metadata and original feedback remain untouched."
+    },
+    "aib": {
+      "primary": "C:/Users/lsheng2/orca/workspaces/Report_creater_agent/aib-convergence",
+      "branch": "lsheng2/aib-convergence",
+      "head": "91cf9e0cc789ef75000b09cf25ba7f7441569ce6",
+      "creation": "Orca companion of Dashboard primary from exact HEAD; setup skip, no agent launch; clean0/0 against local main.",
+      "donor": "D:/AIGC/Report_creater_agent",
+      "donor_branch": "main",
+      "candidate_disposition": "All36 paused SoC paths remain dirty in donor, not imported into clean convergence worktree or accepted.",
+      "second_raw_copy": "D:/AIGC/m13-replacement-1210/soc-execution-source-completion-1212/pause-storage-fix-01/program/candidate",
+      "second_raw_copy_matches": 36
+    },
+    "other_local_worktrees": [
+      {"branch": "lsheng2/dev12-consumer-unblock", "head": "7e4c151495fd5ac20b22379240725e3da6908188", "behind_main": 403, "unique_commits": 0, "dirty": false, "action": "retained; no merge or new execution"},
+      {"branch": "f17/module-boundaries", "head": "cb5f32c9c285d962dc9728a1a42c7de0639bd570", "behind_main": 405, "unique_commits": 0, "dirty": false, "action": "retained; no merge or new execution"},
+      {"path": "D:/AIGC/metrics-f2-publication-20261208", "head": "2c276372ce300564949bb1a4176124b68a3c1917", "detached": true, "contained_in_main": true, "dirty": false, "action": "retained historical evidence"},
+      {"path": "C:/Users/lsheng2/AppData/Local/Temp/aib-base-5c6891f", "head": "fe66f1cf8e16c6e4a83386c2f4fb925e7d32dc3a", "detached": true, "contained_in_main": true, "dirty": false, "action": "retained historical base"}
+    ],
+    "retirement_boundary": "Orca comments designate former main checkouts as HANDOFF/PARKED sources, not active write targets. No agent/process was stopped, no filesystem read-only attribute applied, and no directory/branch/evidence deleted.",
+    "limits": "Local Git ancestry only; remote refs were not refreshed. No merge commit, product commit, push, environment setup/install, runtime activation or data migration. Future integration rechecks dirty paths and ancestry."
+  },
+  "standing_goal_20261212": {
+    "source": "Current user instructed the primary executor to keep the execution plan updated and continue according to it until the entire topic is closed.",
+    "goal": "Original Dashboard+AIB topic closure with retained-requirement disposition, bound acceptance evidence, necessary independent review, genuine external qualification and human Checkpoint2, then authorized R2 closure.",
+    "preserved_scope": "Original-delivery first; SoC extraction remains separate follow-up, not silently resumed or removed. No approval for real provider/model/data operations, automatic push or invented human acceptance.",
+    "execution_policy": "Continue ready in-scope work and update the sole tasks.md at packet boundaries. Name external/authority blockers and continue independent ready work; report BLOCKED when none remains. No unattended-process-after-session claim."
+  },
+  "fc4_1_first_binding_20261212": {
+    "kind": "partial-static-evidence-binding-not-acceptance",
+    "dashboard_head": "2d26f13e1cf07bf4e43fc77e97f5dfdbb720edee",
+    "summary": {
+      "receipt": "evidence/fast-convergence-summary-manifest.json",
+      "qualified_source": "4e6a766185df0af0d2318207c6c400b7c3794b50",
+      "report_sha256_verified": "8ead35e817126b3d6e319ccf7f683c5abecc9a45ccac632e9cbf0c90ab91cf08",
+      "junit_sha256_verified": "1684ad2e8387bda01895f5757e6b9ba783b2f02b6218fbe220ef1da2bb9e502e",
+      "input_manifest_sha256_verified": "3e6ba7676de00db77690dc5ffaca8f63b3b22f83a354ed3a937cbec3336db88a",
+      "changed_git_blobs_and_original_raw_hashes": ["project_management/services/summary_analysis.py", "project_management/services/summary_journal.py", "project_management/services/summary_journal_reads.py"],
+      "unchanged_git_blobs_and_original_raw_hashes": ["project_management/tests/test_summary_recovery_proposal.py", "project_management/tests/test_summary_trust_proposal.py", "project_management/tests/test_summary_legacy_proposal.py", "ai_host/runtime_artifact.json"],
+      "limit": "Seven named paths only, not the full dependency closure. Historical21PASS retained, not current-source acceptance; later G/consumer evidence must be reconciled before choosing refresh selectors. No defect inferred from changed bytes alone."
+    },
+    "apps": {
+      "receipt": "evidence/aib-http-admission-amendment.json",
+      "installed_packet_sha256_verified": "b887eec3cb50da9b8b5ef279b3f65bbee2bd1c4cbc93e299c507737671c417ca",
+      "browser_packet_sha256_verified": "197f05a6eb747d8d0742ba8af035f9970a2309ba77bb8f47f4602fe17d877d1f",
+      "runtime_wheel_sha256_verified": "05d3fbd703bf2c6199e647865c6dcf84ea07cea2383b869c64bc0d3cbb95c8c2",
+      "sample_wheel_sha256_verified": "b910083c23bffbcd689f340574d9156b254dc5732abd3d6d870838a5f2d15073",
+      "rca_wheel_sha256_verified": "1408c303a79dc9d0f4cc0de4b0a8c949298180755a4a9aec8ee880d2606c1906",
+      "versions": "SDK0.1.1.dev14+qualification.chathttp1; Apps0.1.1.dev3+qualification.chathttp1",
+      "limit": "Immutable wheel/packet integrity only; no new installation, installed-origin requalification, browser/test run or current-HEAD qualification. Preserve original scoped checks and explicit reuse rationale."
+    }
+  },
+  "fc4_1_current_summary_20261212": {
+    "report": "D:/AIGC/reporting-convergence-20261212/summary-current-report-01.json",
+    "report_sha256": "b8229a3bd21c3c3b92e3485f254ebd95be4dd926046e631d0c82280fa0fefc38",
+    "product_head": "2d26f13e1cf07bf4e43fc77e97f5dfdbb720edee",
+    "result": "21 exact frozen SUMMARY cases passed with strict xfail, zero failures/errors/skips;10 sequential owned Jobs normal/root0/complete-empty/no emergency.",
+    "binding": "2772 selected source files and174 admitted dev12 runtime files unchanged throughout the packets; commands/JUnit/Job hashes retained in the report.",
+    "scoped_features": "SUMMARY1..7:7/7",
+    "full_manifest_compute_done": "Exit1,7/47 features done; other40 not evaluated by these JUnits, not newly failing.",
+    "job_seconds_total": 953.0980182000203,
+    "timing_limit": "Cumulative owned Job durations only, not whole-turn wall time or a performance improvement claim; each operation300s/cleanup5s.",
+    "later_g_reconciliation": "G3 c01-c07 had8 frozen SUMMARY cases and bound current versions of the3changed summary implementations. Full fresh21 removes the outstanding full-summary evidence gap without changing tests or product code.",
+    "other_governance": "After git fetch origin, origin/main andHEAD have0/0 divergence; module gate passed over1675 files with62 baseline/exception-governed violations.",
+    "not_claimed": "RA68 cross-process recovery, mounted Save, all47 features, external/live/human acceptance, independent review, publication or topic closure."
+  },
+  "fc4_1_additional_binding_20261212": {
+    "app_verification": "Read-only delegated verification:386 selected installed product members and712 recorded origin entries/246unique files matched; original installed56 andbrowser2 JUnit cases have zero failures/errors/skips. Six original Jobs show normal/root0/complete-empty/no emergency; no new tests/installation/process scan.",
+    "app_binding_limits": "Installed packet did not bind JUnit/Job digests; browser packet referenced its inventory without binding that inventory digest. Current original-file contents and selected child digests matched, but no complete historical tamper-proof chain, full environment re-admission or current-HEAD qualification is inferred.",
+    "legacy_safety": "No services/app-service/apps/desktop/packages/template-ui/config-app-profiles Git delta from repairedee746d3 toAIB91cf9e0. Seventeen exact repair/review/mounted artifact hashes matched; preserve their scoped legacy safety claims only.",
+    "save_ra68": "Original reviewed four-Save andRA68 input manifests match their recorded hashes. Current test/helper/editor-JS bytes match the tested dirty candidate, not merely its oldHEAD; report_archive/report_authoring_drafts/report_drafts/report_sources changed and require precise dependency disposition or fresh selected consumers.",
+    "browser_change": "Current Chrome159.0.8154.59 SHA2567f26a37051ac798bbe82b870f1eb7743634ae79902c635f30235c96451b203d4 differs from original b0e30c8a3b531dee8f5688da8dac56c8d3beef311d45ad4f304830f47dfc6ce7. D12/base Python executable andDLL hashes still match. Prepared one-case current-browser smoke is not execution/acceptance."
+  },
+  "independent_review_gate_20261212": {
+    "config_preflight": "Resolved the tool-only isolated-import issue by explicitly adding the trusted skill script directory before runpy. Existing project config is ready and unchanged; no global setting or product import workaround.",
+    "attempt": "Configured Architect Planner Reviewer / Intel GenAI GPT-5.5 (azure), one-shot read-only review-planning invocation through Copilot CLI.",
+    "outcome": "Permission denied before execution because repository reads would be externalized to an untrusted destination. No reviewer result, no counted pass and no fallback invocation.",
+    "resume_condition": "Explicit user approval for this external review action or an explicitly approved review route; do not bypass the denial with another agent, model or tool. Continue independent local qualification in the meantime."
+  },
+  "fc4_2_consumer_fixture_repairs_20261212": {
+    "report": "D:/AIGC/reporting-convergence-20261212/fixture-consumer-repair-report-01.json",
+    "report_sha256": "6826b1a4d152cf26f53cf85df2a204ba02c42c43b240854f1f58ec229cc110a4",
+    "scope": "Four test-only files; no production or frozen47 manifest modification. Local verification, not independent signoff.",
+    "failure_classes": [
+      "Shared DraftArchive omitted the new material-purpose API, blocking real report services before browser launch. It now reuses production SummaryAuthority, not a no-op guard.",
+      "Three unsupported-kind regression families still labelled approved frozen_work_items unsupported after LISTS-D. Their negative assertions remain unchanged with truly unsupported values; two kind-only original-intent positive cases were added.",
+      "Capture deadline validation moved to capture_admission atec896e7, but RA68 and readonly fake-clock fixtures patched only the old module. Capture correctly refused the expired simulated request. Both fixtures now cover the current owner, preserving original dates/deadlines and oracle bodies."
+    ],
+    "final_checks": "55 service/HTTP,1 actual summary-purpose refusal,4 mounted Save/continuity,1 RA68 cross-process midnight and1 readonly/midnight/weekend case passed;62 distinct final cases,6 normal/root0/complete-empty Jobs, no emergency in these final packets.",
+    "failures_preserved": "mounted-manual-smoke-01, draft-fixture-red-01, draft-fixture-consumers-01 and cross-midnight-01 remain failed; each owned emergency cleanup was complete-empty, not normal acceptance.",
+    "clock_red_evidence": "cross-midnight-01 before-phase had only capture in spi.jsonl; persisted operation was partial/RUN_CAPTURE_UNCERTAIN and capture manifest was ARCHIVE_DEADLINE_EXPIRED. No dispatch boundary was reached.",
+    "oracle_preservation": "AST comparison preserves RA68 run_phase, the readonly test body and all original assertions in the three unsupported-kind families. The47-feature manifest SHA256 remains c74efdf0ac60431793117a287aabf82d25d5abdb4f13354486361d67ebc31cde.",
+    "current_manifest_accounting": "Original compute_done with SUMMARY21 and the native-purpose JUnit returns exit1,8/47 done (SUMMARY1..7 andINPUT-G-7). Other39 are not newly failed or waived; no broad RA72/parent39 claim.",
+    "budget_replan": "Two bounded fixture-repair packets consumed. Next boundary is independent delta review/explicit permission and final remaining qualification, not a third unplanned implementation packet.",
+    "publication": "Not committed or pushed. Configured external review was denied before execution and remains a separate permission gate."
+  },
+  "native_reviewer_selection_20261212": {
+    "source": "Current user explicitly requested the reviewer on Intel GenAI GPT-6-astra, the main agent model, through Claude Code rather than the previous Copilot route; also approved the scoped local commit after review and verification.",
+    "profile": ".claude/agents/architecture-reviewer.md",
+    "model_policy": "Explicit model:inherit; current main runtime is gpt-6-astra. No per-call Opus/Sonnet/Haiku model alias, no fork, no alternate CLI/provider.",
+    "environment_overrides": "CLAUDE_CODE_SUBAGENT_MODEL and CLAUDE_CODE_SUBAGENT_MODEL_FORCE were both unset.",
+    "permission_boundary": "An initial attempt to add Bash to a custom reviewer was denied. The written custom profile exposes only Read/Glob/Grep; no persistent Bash or global permission grant was added.",
+    "host_limitation": "Native Agent rejected the new architecture-reviewer name as unregistered in this host. Project config therefore selects the available built-in general-purpose, which inherits the main model under the verified unset-override/no-per-call-model conditions.",
+    "active_config": {"reviewer_agent": "general-purpose", "preferred_model": "gpt-6-astra", "max_review_rounds": 20},
+    "invocation": "A fresh general-purpose read-only review-planning pass completed without a model override. It received a bounded brief, not the coordinator conversation. Its author corrected a single-authority row-format issue and the canonical lint passed; planning is not a counted review PASS.",
+    "review_gate": "D:/AIGC/reporting-convergence-20261212/native-review-01/state.json owns the bounded static-review result; this dated planning receipt does not predict that result.",
+    "readonly_compatibility": "The built-in may expose broader tools, but its task explicitly allows inspection/read-only graph queries only and forbids shell, writes, test execution, delegation and network tools. This is a task restriction, not a claimed host tool mask.",
+    "limits": "Same-model independent context is not cross-vendor review or verified endpoint telemetry. No independent test rerun may be claimed by this read-only reviewer. The old denied Copilot/Azure action was not retried.",
+    "publication_authority": "Current user permits the bounded local allowlist commit after review/verification. No push, main merge, original donor/SoC candidate changes, real data/model operation or human Checkpoint2."
+  },
+  "handoff_frontier": "Standing goal active; native main-model read-only reviewer configured and planning invocation started. Scoped local commit conditionally authorized; remaining manifest, independent-execution, external and human gates remain OPEN.",
   "not_authorized_here": ["Real user database migration", "SDK changes", "AI/RAG/collateral/bridge/UI activation", "Existing installed upgrade", "Whole-topic closure"]
 }

@@ -21,6 +21,8 @@ from project_management.app.domain.run_values import (
 )
 from project_management.app.domain.task_run_codec import binding_from_record
 from project_management.app.domain.task_runs import TaskRunBinding
+from project_management.app.domain.run_fragment_contracts import FragmentRunBinding, FragmentRunRequest
+from project_management.app.domain.run_fragment_values import fragment_binding_from_record
 
 
 def capture_limits_payload(limits):
@@ -54,11 +56,13 @@ def capture_limits_from_mapping(value: Mapping):
     return {key: int_value(value[key]) for key in expected}
 
 
-def stored_request_payload(operation: RunOperation, request, policy, binding: TaskRunBinding | None,
+def stored_request_payload(operation: RunOperation, request, policy,
+                           binding: TaskRunBinding | FragmentRunBinding | None,
                            request_hash_value: str, capture_limits=None):
     request_body = request_payload(request)
+    fragment = isinstance(request, FragmentRunRequest)
     payload = {
-        'schema_version': 3,
+        'schema_version': 4 if fragment else 3,
         'operation_id': operation.operation_id,
         'project_id': operation.project_id,
         'stage_id': operation.stage_id,
@@ -71,7 +75,7 @@ def stored_request_payload(operation: RunOperation, request, policy, binding: Ta
         'created_at': operation.created_at,
         'deadline_at': operation.deadline_at,
         'capture_id': operation.capture_id,
-        'task_binding': json_value(binding),
+        'analysis_binding' if fragment else 'task_binding': json_value(binding),
         'capture_limits': capture_limits_payload(capture_limits) if capture_limits is not None else None,
         'stage_hash': operation.stage_hash,
     }
@@ -81,6 +85,10 @@ def stored_request_payload(operation: RunOperation, request, policy, binding: Ta
 
 
 def validate_stored_request(value: Mapping):
+    version = value.get('schema_version')
+    if type(version) is not int or version not in (3, 4):
+        raise RunError('RUN_STORAGE_INVALID')
+    binding_key = 'analysis_binding' if version == 4 else 'task_binding'
     expected = {
         'schema_version',
         'operation_id',
@@ -95,17 +103,18 @@ def validate_stored_request(value: Mapping):
         'created_at',
         'deadline_at',
         'capture_id',
-        'task_binding',
+        binding_key,
         'capture_limits',
         'stage_hash',
         'admission_hash',
     }
-    if (set(value) != expected or type(value['schema_version']) is not int
-            or value['schema_version'] != 3):
+    if set(value) != expected:
         raise RunError('RUN_STORAGE_INVALID')
     request = request_from_mapping(mapping_value(value['request']))
+    if isinstance(request, FragmentRunRequest) != (version == 4):
+        raise RunError('RUN_STORAGE_INVALID')
     policy = policy_from_mapping(mapping_value(value['policy']))
-    binding = _binding_from_record(value['task_binding'], request, value['actor_subject'])
+    binding = _binding_from_record(value[binding_key], request, value['actor_subject'])
     capture_limits = capture_limits_from_mapping(mapping_value(value['capture_limits']))
     request_hash_value = validate_hash_text(value['request_hash'])
     admission_hash_value = validate_hash_text(value['admission_hash'])
@@ -134,7 +143,8 @@ def _binding_from_record(value, request, actor_subject):
     if manual and value is None:
         return None
     try:
-        binding = binding_from_record(value)
+        binding = (fragment_binding_from_record(value) if isinstance(request, FragmentRunRequest)
+                   else binding_from_record(value))
         if manual or binding.principal.subject != actor_subject:
             raise ValueError
         return binding

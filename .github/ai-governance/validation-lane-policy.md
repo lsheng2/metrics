@@ -67,6 +67,20 @@ it. After three unsuccessful repairs of one failure, stop and reconsider the app
 this does not authorize blind identical retries. New prerequisites default to
 post-merge unless their omission demonstrably regresses main.
 
+## Failure / Fix / Resume Gate
+
+Follow [impact-first test resumption](impact-first-test-resumption.md) after a
+failure-related product, test/helper, fixture, profile, runner or environment change.
+G1 binds the actual fix and full scoped selector classification before selected post-fix
+regression. G2 requires passing affected-consumer evidence and stable inputs before
+broad resume. Include invalidated earlier PASS and not-yet-run cases; unknown impact
+cannot be silently reused. Bounded reproducers/diagnostics remain possible while broad
+resume is blocked. New execution-relevant changes invalidate the previous decision.
+Record the decision in the existing ledger; do not create another approval workflow.
+The current automated runner boundary below enforces lane isolation, not this semantic
+impact gate. Automatic admission/hook integration is a separately described proposal;
+never claim policy text or memory installs enforcement.
+
 ## Environment Is Part Of The Test Contract
 
 Tests that pass separately are not necessarily safe to combine. Session-scoped

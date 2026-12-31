@@ -1,0 +1,51 @@
+{
+  "kind": "sanitized bounded-HSD-metadata compatibility observation",
+  "date": "2026-12-16",
+  "scope_reference": "../hsd-read-scope-proposal-2026-12-16.md",
+  "authority": "Owner explicitly authorized real transport/native authentication and then the precise Kerberos-only compatibility trial with ordinary system ticket/cache effects and UNKNOWN timeout settlement; no fallback or shared-auth-service control.",
+  "outcome": "one bounded metadata observation succeeded; not full HSD qualification",
+  "HTTP_sends": 1,
+  "header_budget_bytes_used": 1205,
+  "body_budget_bytes_used": 16329,
+  "parent_operation_seconds": 30,
+  "cleanup_seconds": 5,
+  "job_elapsed_seconds": 4.448955100000603,
+  "normal_empty_owned_job": true,
+  "JSON_syntax_valid": true,
+  "single_matching_record_id_observed": true,
+  "SSPI_completion_and_required_flags_verified": true,
+  "application_principal_proved": false,
+  "provider_qualified": false,
+  "verification": {
+    "path": "D:\\AIGC\\hsd-metadata-qualification-20261216\\public\\live-trial-verified-01.json",
+    "sanitized_receipt_sha256": "ac730e3c3362d6ec7b69921f5e1cfa9e98757fd96e579f60fbe0df5510a8f496"
+  },
+  "offline_support": {
+    "receiver_cases": 25,
+    "wire_integration_cases_after_correction": 23,
+    "source_framework_context_preflight": "normal, zero sends/native initializations before actual trial",
+    "limits": "synthetic SPI/certificate fixture coverage is not universal native or provider qualification"
+  },
+  "preserved_history": [
+    "unbounded-reference RED controls",
+    "initial public-factory import-context ERROR",
+    "missing identity-header RED",
+    "original packet clocks and job counts",
+    "parent verifier initially confused original parent deadline with shorter remaining Job interval; corrected without another live operation"
+  ],
+  "privacy": {
+    "raw_target_ids_headers_body_auth_data": "not included in code Git/model/public logs",
+    "raw_target_or_content_digests_public": false,
+    "private_worker_streams_empty": true,
+    "only_sanitized_receipt_digest_published": true
+  },
+  "remaining": [
+    "service-authenticated HSD application-principal evidence",
+    "query execution/paging/part coverage under a separately authorized scope",
+    "full provider/live ingestion qualification",
+    "Outlook and actual human Checkpoint2"
+  ],
+  "no_second_live_operation_implied": true,
+  "local_Dashboard_remains_stopped": true,
+  "full_FC4_4_closed": false
+}

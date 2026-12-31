@@ -113,7 +113,7 @@ def run(actor, options, contexts):
         attempt = prepared.attempt
         if prepared.kind == 'no_work':
             return SummaryCommandResult(attempt.attempt_id, 'accepted', prepared.accepted.summary_id,
-                                        attempt.request.deadline_at)
+                                        attempt.deadline_at)
     else:
         attempt = archive._read_analysis_for_observation(*args, options['attempt_id'], principal=principal)
     # Admission/CAS/Git use the service's existing exchange budget. The CLI wait
@@ -123,7 +123,7 @@ def run(actor, options, contexts):
     operation_end = time.monotonic() + wait
 
     def remaining():
-        return min(operation_end - time.monotonic(), (attempt.request.deadline_at - datetime.now(UTC)).total_seconds())
+        return min(operation_end - time.monotonic(), (attempt.deadline_at - datetime.now(UTC)).total_seconds())
 
     while step.state in {'queued', 'running'} and remaining() > 0:
         time.sleep(min(0.1, max(0, remaining())))
@@ -131,4 +131,4 @@ def run(actor, options, contexts):
             step = service.recover(*args, attempt.attempt_id, principal=principal, observation_budget=remaining)
     return SummaryCommandResult(attempt.attempt_id, step.state,
                                 None if step.accepted is None else step.accepted.summary_id,
-                                attempt.request.deadline_at)
+                                attempt.deadline_at)

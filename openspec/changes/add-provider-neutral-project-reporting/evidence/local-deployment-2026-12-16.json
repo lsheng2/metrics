@@ -1,0 +1,53 @@
+{
+  "kind": "bounded-new-local-deployment-qualification",
+  "source_commit": "b3ab51699fd34cff8325a5a198f943347d43b59a",
+  "runtime": "unchanged admitteddev12/de8c007",
+  "root": "D:\\AIGC\\reporting-deployment-20261216",
+  "status": "installed, qualified within stated local scope, safely stopped",
+  "verification": {
+    "path": "D:\\AIGC\\reporting-deployment-20261216\\evidence\\local-deployment-verification-01.json",
+    "sha256": "e29fdfafdcd4af7faace721537b1e506e3e94df211bf1a34eca69732b2048826"
+  },
+  "source_export": {
+    "files": 2839,
+    "canonical_git_blob_match": true,
+    "receipt": "D:\\AIGC\\reporting-deployment-20261216\\evidence\\source-export-02.json",
+    "sha256": "1c6833d5602150ba5468b22659889c09ef7d2afa9f8bb339f90444c3ccef669a"
+  },
+  "results": {
+    "bootstrap": "migrate/collectstatic/check/check--deploy exit0; normal owned Job",
+    "normal_server_cycles": 2,
+    "http_checks_per_cycle": 130,
+    "referenced_assets_per_cycle": 122,
+    "admitted_collected_assets": 275,
+    "same_source_catalog_runtime_private_config": true,
+    "owned_workloads_total": 4,
+    "failed_first_server_cycle_retained": true,
+    "normal_exit_and_empty_scope_for_successful_cycles": true,
+    "server_left_running": false
+  },
+  "security": {
+    "binding": "127.0.0.1 only, never8017",
+    "private_configuration_acl": "current operator and SYSTEM only; verified after creation",
+    "local_credentials_authority": "owner explicitly approved generation/storage in this instance after auto-mode denial; no values committed or displayed",
+    "provider_model_run_activation": false,
+    "old_user_data": "untouched; no import/migration/deletion/data-remote export"
+  },
+  "limitations": {
+    "deploy_warnings": [
+      "security.W004",
+      "security.W008",
+      "security.W012",
+      "security.W016"
+    ],
+    "warning_scope": "HTTP loopback only; not LAN/internet/TLS qualification",
+    "compress": "not applicable;118templates,0nodes",
+    "manual_operator_helper": "provided; --help only, no extra server launch in this four-workload packet",
+    "historical_failures": "original CRLF-export rejection, mistaken initial symlink label, PowerShell ACL-module error and120-asset harness bound retained; corrections and G1 decisions outsideGit",
+    "HSD_Outlook_live_Checkpoint2": "OPEN",
+    "whole_FC4_4_closed": false
+  },
+  "operator_guide": "D:\\AIGC\\reporting-deployment-20261216\\README.md",
+  "manual_entry": "D:\\AIGC\\reporting-deployment-20261216\\operations\\open_local_session.py",
+  "manual_entry_sha256": "244b8bf395fc72661f143383138551b2d6c00fbf72604b865c3608035d5a7725"
+}

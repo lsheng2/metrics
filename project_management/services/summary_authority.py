@@ -4,6 +4,7 @@ from project_management.app.domain.capture_values import canonical_bytes, decode
 from project_management.app.domain.contracts import ProjectActor
 from project_management.app.domain.report_contracts import ReportError
 from project_management.app.domain.summary_contracts import AnalysisError
+from project_management.app.domain.summary_fragment_contracts import FragmentAnalysisAttempt
 from project_management.services.summary_dependencies import merge_dependencies, require_current_dependencies
 
 
@@ -43,7 +44,7 @@ class SummaryAuthority:
         for path in latest.values():
             record = self._analysis_envelope(repository, path, 'accepted')
             attempt = self._analysis_attempt(repository, record['attempt_id'])
-            if attempt.request.profile_version != '4':
+            if not isinstance(attempt, FragmentAnalysisAttempt) and attempt.request.profile_version != '4':
                 continue
             item, _ = self._verified_summary_by_id(repository, record['payload']['summary']['summary_id'])
             if item.dependencies:
@@ -74,7 +75,7 @@ class SummaryAuthority:
             if summary_id not in identities:
                 continue
             attempt = self._analysis_attempt(repository, record['attempt_id'])
-            if attempt.request.profile_version == '4':
+            if isinstance(attempt, FragmentAnalysisAttempt) or attempt.request.profile_version == '4':
                 item, _ = self._verified_summary_by_id(repository, summary_id)
                 if item.dependencies:
                     raise ReportError('REPORT_SUPPLEMENTAL_USE_UNSUPPORTED')

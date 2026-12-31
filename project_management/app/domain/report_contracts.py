@@ -103,6 +103,16 @@ class SummaryReference:
 
 
 @dataclass(frozen=True, slots=True)
+class FragmentSummaryReference(SummaryReference):
+    projection_sha256: str
+    recipe: Literal['summary_fragments_v1'] = 'summary_fragments_v1'
+
+    @property
+    def output_sha256(self):
+        return self.result_hash
+
+
+@dataclass(frozen=True, slots=True)
 class ReportMessage:
     message_id: str
     text: str

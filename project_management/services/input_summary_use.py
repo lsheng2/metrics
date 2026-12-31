@@ -45,8 +45,15 @@ def grant_summary_use(service, actor, project_id, stage_id, request, *, expected
         replay = repository.replay(actor, project_id, request.request_id, digest)
         if replay is not None:
             return replay
-        if (request.profile_revision != PROFILE or request.profile_definition_sha256 != DIGEST):
-            raise AnalysisError('ANALYSIS_CONTRACT_INVALID')
+        identity = request.profile_revision, request.profile_definition_sha256
+        if identity != (PROFILE, DIGEST):
+            from project_management.app.domain.ai_profiles import load_fragment_recipe
+
+            recipe = load_fragment_recipe()
+            allowed = {(f'{profile.id}@{profile.version}', profile.definition_sha256)
+                       for profile in (recipe.fragment, recipe.merge)}
+            if identity not in allowed:
+                raise AnalysisError('ANALYSIS_CONTRACT_INVALID')
         for label in (request.model_provider, request.model_name):
             if (type(label) is not str or not label.strip() or len(label) > 160
                     or any(ord(char) < 32 for char in label)):

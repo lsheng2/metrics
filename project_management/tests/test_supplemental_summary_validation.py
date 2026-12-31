@@ -13,10 +13,10 @@ from project_management.tests.supplemental_ai_schema_support import altered, pro
 DIGEST = '8e5c9ab8b85e0a6c1e68d1239e936befe66ebf3848cb8acabf2bdc83552563e4'
 
 
-def test_explicit_v4_is_immutable_but_default_is_not_promoted():
+def test_explicit_v4_is_immutable_and_matches_selected_default():
     profile = load_task_profile('metrics.project_summary', version='4', definition_sha256=DIGEST)
     assert profile.output_schema_sha256 == 'df523f6cb02a2a5e96f810853097271a3435cc4a1cc6683ce2f74b425f0c0cf4'
-    assert load_task_profile('metrics.project_summary').version == '3'
+    assert load_task_profile('metrics.project_summary').version == '4'
     prepared, output = projected_example()
     assert validate_candidate(prepared, output)['input_hash'] == prepared.input_hash
 

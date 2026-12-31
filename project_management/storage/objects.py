@@ -18,8 +18,10 @@ class ObjectStore:
 
     def read(self, reference: RawPageRef) -> bytes:
         validate_hash(reference.sha256)
-        if type(reference.size_bytes) is not int or not 0 <= reference.size_bytes <= self.max_bytes:
+        if type(reference.size_bytes) is not int or reference.size_bytes < 0:
             raise ArchiveError('ARCHIVE_RAW_PAGE_INTEGRITY_FAILED')
+        if reference.size_bytes > self.max_bytes:
+            raise ArchiveError('ARCHIVE_QUOTA_EXCEEDED')
         data = read_bytes(self.root, self._relative(reference.sha256), limit=self.max_bytes,
                           expected_size=reference.size_bytes)
         if len(data) != reference.size_bytes or sha256_bytes(data) != reference.sha256:

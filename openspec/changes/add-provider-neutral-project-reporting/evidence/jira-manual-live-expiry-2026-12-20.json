@@ -1,0 +1,22 @@
+{
+  "kind": "manual-live-window-expired-after-local-startup-failure",
+  "recorded_utc": "2026-12-20T09:21:56.412065+00:00",
+  "approval_timestamp": "2026-12-20T01:12:04.002Z",
+  "deadline_utc": "2026-12-20T09:12:04.002Z",
+  "state": "EXPIRED_NOT_SUBMITTED",
+  "user_manual_launch_occurred": true,
+  "worker_exit": 1,
+  "owned_failed_job_cleanup": "emergency complete-empty",
+  "startup_failure": "Configured private archive directory absent; RUN_UNAVAILABLE before submit",
+  "local_prerequisite_fix": "Directory created; network/native-runtime-disabled project start/stop diagnostic passed",
+  "jira_requests": 0,
+  "model_calls": 0,
+  "reservation_rows": 0,
+  "original_capability_consumed": true,
+  "recovery_file_created": false,
+  "recovery_attempted": false,
+  "tool_policy_block": "Auto mode denied recovery-script creation as data transfer to a non-trusted enterprise model destination; no alternate tool/agent bypass",
+  "original_records": "Request, command, admission, consumed capability, ledger, deadlines and failure receipts retained unchanged",
+  "watcher": "Read-only watcher exited0 on original window expiry",
+  "topic_closed": false
+}

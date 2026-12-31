@@ -2,6 +2,7 @@ from dataclasses import replace
 
 from project_management.app.domain.capture_values import canonical_bytes, content_hash, sha256_bytes
 from project_management.app.domain.summary_contracts import AnalysisError, PreparedAnalysis
+from project_management.app.domain.summary_fragment_contracts import RECIPE, MAX_LOGICAL_BYTES
 from project_management.app.domain.summary_input import (
     MAX_CHAIN, MAX_EVIDENCE, MAX_INPUT_BYTES, REQUIRED_PARTS, build_initial_input, require_complete_source,
 )
@@ -32,7 +33,7 @@ def build_analysis_input(project_id, stage, source_key, chain, snapshots, profil
     for _, source in segment:
         require_complete_source(source)
     count = sum(1 + len(source.comments_by_id) + len(source.history_by_id) for _, source in segment)
-    if count > MAX_EVIDENCE:
+    if profile_revision != RECIPE and count > MAX_EVIDENCE:
         raise AnalysisError('ANALYSIS_INPUT_LIMIT')
     target = chain[-1]
     value = {
@@ -50,10 +51,14 @@ def build_analysis_input(project_id, stage, source_key, chain, snapshots, profil
         'evidence': [row for reference, source in segment
                      for row in _evidence(reference, source, target.capture_id)],
     }
-    if profile_revision == 'metrics.project_summary@4':
+    if profile_revision in ('metrics.project_summary@4', RECIPE):
         value['supplemental'] = []
+    if profile_revision == RECIPE:
+        value.pop('fixture_version')
+        value.pop('profile_revision')
+        value['recipe'] = RECIPE
     payload = canonical_bytes(value)
-    if len(payload) > MAX_INPUT_BYTES:
+    if len(payload) > (MAX_LOGICAL_BYTES if profile_revision == RECIPE else MAX_INPUT_BYTES):
         raise AnalysisError('ANALYSIS_INPUT_LIMIT')
     return PreparedAnalysis(source_key, target.capture_id, target.source_hash,
                             revision, value['baseline']['summary_id'],
@@ -82,7 +87,7 @@ def _baseline_start(baseline, chain, binding, profile_revision):
     positions = [index for index, row in enumerate(chain) if row.capture_id == baseline.target_capture_id]
     if (len(positions) != 1 or type(baseline.revision) is not int or baseline.revision < 1
             or not baseline.summary_id or baseline.candidate.get('binding') != binding
-            or baseline.candidate.get('profile_revision') != profile_revision
+            or baseline.candidate.get('recipe' if profile_revision == RECIPE else 'profile_revision') != profile_revision
             or chain[positions[0]].source_hash != baseline.source_hash):
         raise AnalysisError('ANALYSIS_SOURCE_CHANGED')
     return positions[0]

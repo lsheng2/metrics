@@ -1,0 +1,41 @@
+{
+  "kind": "W4-source-chain-reopen-scoped-proof",
+  "date": "2026-12-13",
+  "base_head": "0755eb2ae341e0172fd617d63fb320d7be93e0f1",
+  "contract": "W4.INDEX current manifest-derived source-chain reconstruction without rewriting Git history",
+  "production_changed": false,
+  "frozen_manifest_changed": false,
+  "test_file": "project_management/tests/test_capture_archive_pagination.py",
+  "test_file_sha256": "bcaf244999551de7c03d3fe87c71377994848f53d07c3f3a5692599dbcfa293b",
+  "test_change": "One added assertion scenario; original pagination test AST preserved. Existing-behavior proof under AI_CONTRACT section4, not a product fix or manufactured RED.",
+  "observed": "Fresh CaptureArchiveService and LocalArchiveRepositoryFactory reconstruct all three retained capture IDs, sequence1/2/3 and predecessor links; capture catalog agrees; no continuation remains; HEAD, complete reachable history, tree and original manifest bytes remain unchanged.",
+  "discriminating_regressions": [
+    "Fresh reader loses an intermediate retained version or uses a newest-only view",
+    "A read appends/rewrites reachable Git history, changes the current tree or modifies original manifest bytes"
+  ],
+  "raw_verification": {
+    "path": "D:\\AIGC\\reporting-convergence-20261212\\w4-reopen-verification-01.json",
+    "sha256": "bb3aae3af84a8a51a8ce28c64e30baebf5ae86c40bd2a742a1834c4814aec5b5"
+  },
+  "inputs": {
+    "path": "D:\\AIGC\\reporting-convergence-20261212\\w4-reopen-inputs-01.json",
+    "sha256": "e2a4ff10a07548163d9bd1b748bc4b8be4a9495fc0f4c6b370ab0afd616cb503",
+    "source_files": 2775,
+    "runtime_files": 174
+  },
+  "results": {
+    "passed": 2,
+    "new_proof": 1,
+    "original_pagination_control": 1,
+    "normal_empty_jobs": 1,
+    "job_seconds": 54.37480560003314,
+    "junit_sha256": "dbc472a033f2665e7aaad207608eaac346e621d7c799bc1884e3551bab68d4e6",
+    "job_sha256": "6af9ffaec8730a20afc61990287858aebe1babebfd63d65d4e62ac4cb2d5ed4b"
+  },
+  "limits": [
+    "Fresh service instances, not a process/OS restart",
+    "No deletion, corruption or recovery of Git/raw objects or runtime state",
+    "No universal W4/provider/RA/parent or human acceptance",
+    "Frozen47/47 still belongs to4376a3f, not relabeled as a new full run"
+  ]
+}

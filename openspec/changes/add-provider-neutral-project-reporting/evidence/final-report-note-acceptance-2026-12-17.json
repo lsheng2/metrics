@@ -1,0 +1,81 @@
+{
+  "recorded_utc": "2026-12-16T20:57:38.153894+00:00",
+  "scope": "Fresh final engineering acceptance of the unchanged56-feature/242-selector reporting manifest, not allRA72/parent39 or human/external acceptance",
+  "tested_candidate": "0ae1d2cee1ba33d2cdeb30c48d55e898849e30cc",
+  "product_commit": "2e72927ae8578cf3cb46983d1d58bfb19ef72403",
+  "git_tree": "d5e57a86130758f758bd74aafa1be678252aa8c4",
+  "whole_tree_clean_at_freeze": true,
+  "runtime_progress_metadata": "Only excluded tasks.md changed during execution; HEAD and bound source/runtime/helpers stayed fixed.",
+  "source_files": 2845,
+  "runtime_files": 174,
+  "inputs_sha256": "13ce3991c1728d92ed7410c8e8a1b4eb29fd0bb1a90a847489c0d1c09b03b240",
+  "manifest_sha256": "27cbf52ca1646af1451e5b62bf0186f65a1b2a4ac54373413ee40cf03ded8b34",
+  "selectors_passed": 242,
+  "normal_empty_jobs": 242,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "emergency_cleanup_jobs": 0,
+  "compute_done_features": "56/56",
+  "compute_done_exit": 0,
+  "outer_controller_exit": 0,
+  "outer_exit_evidence": "Background task completed notification and captured [exited with code 0]; prior postreset shell UNKNOWN remains historical, not rewritten.",
+  "original_oracle": {
+    "features_structurally_unchanged": 47,
+    "selectors_preserved": 189,
+    "frozen_manifest_test_files_unchanged_since_336d5d6": 27
+  },
+  "independent_verification": {
+    "path": "D:\\AIGC\\reporting-convergence-20261212\\final-candidate-report-notes-2e72927\\final-verification.json",
+    "sha256": "250ff1e69451758ee01819f0bf994b5131d81d1cf51ecb2716dc18c0055b0dcc",
+    "script_sha256": "1a4ff6939f8cdc6c26a8dafeb602187222443d332d7ffcaa83b3d4c57474a0c2",
+    "verified_utc": "2026-12-16T20:51:57.737634+00:00"
+  },
+  "junit_sha256": "7c31e0c7e61978a348a7c98e4c1c8ced232258258aa6cef1a3d4d13762c23317",
+  "compute_done_stdout_sha256": "451862dcfe92ec530189ec82f57e2e6f7d7fb009c05adc48421e9f785e7ca62d",
+  "compute_done_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "phase": {
+    "started_utc": "2026-12-16T17:27:48.478651+00:00",
+    "deadline_utc": "2026-12-16T21:57:48.478651+00:00",
+    "workload_and_compute_end": "2026-12-16T20:48:09.733131+00:00",
+    "minutes_through_verification": 204.15431638333334,
+    "job_seconds_sum": 10785.169803899968,
+    "controller_seconds_including_jobs": 10882.710132199994,
+    "per_job_hash_seconds_sum": 868.7509988999373,
+    "note": "These timers overlap; do not add them. No causal performance-improvement or old-timeout root-cause claim."
+  },
+  "bounds": {
+    "phase_minutes": 270,
+    "job_seconds": 300,
+    "cleanup_seconds": 5,
+    "archive_view_seconds": 10,
+    "host_nonhost_separate": true,
+    "strict_xfail": true,
+    "retries": 0
+  },
+  "impact_gate": {
+    "all242_conservatively_selected": true,
+    "current_old_PASS_reuse": false,
+    "direct_regressions": "Fresh129 (127 source/HTTP plus2 mounted browser), explicitly input/command/before-after bound; earlier129 are the same cases, not an extra129 distinct tests.",
+    "bound_inputs_sha256": "35c5dbe69b00d94d56d98ff3979bb9ab6ff89345b4c54e1941b4217f3984d77a",
+    "bound_result_sha256": "df40de39fc3ecd0c506fbc5f54e36e2d63eb950ee800eade36556b651052e833",
+    "G2": "Selected direct and all242 conservative/final checks passed; no remaining manifest selector is missing.",
+    "G3": "Any subsequent execution-relevant change invalidates applicability; metadata-only publication does not claim a new product run."
+  },
+  "code_review": {
+    "receipt": "report-note-projection-repair-2026-12-17.json",
+    "clean_passes": 1,
+    "scope": "Two internal projection owners and their new tests; no whole-system or upgraded planning-artifact review claim"
+  },
+  "external_status": {
+    "current_saved_Outlook_sample": "Ready, not agent-copied or native-observed; existing browser task space unavailable.",
+    "legacy_v1_Outlook_observation": "Line-collapse discrepancy retained; not repaired or passed by this receipt.",
+    "local_deployment": "The stopped instance remains the earlierb3ab516 export. No automatic installation promotion to2e72927; manual session remains user-deferred.",
+    "HSD": "One approved metadata operation consumed; principal/query execution/paging/part qualification still open.",
+    "Checkpoint2": "Not given",
+    "main_merge_archive": "Not performed"
+  },
+  "historical_failures_preserved": true,
+  "historical_git_timeout_root_cause_established": false,
+  "safety": "No original account-bearing screenshot, credentials, HSD response content, mailbox data or real-provider/model calls included."
+}

@@ -11,6 +11,8 @@ MESSAGES = {
     'ANALYSIS_SOURCE_INCOMPLETE': 'The source is not complete and consistent.',
     'ANALYSIS_SOURCE_CHANGED': 'The analysis source has changed.',
     'ANALYSIS_INPUT_LIMIT': 'The complete analysis input exceeds this profile limit.',
+    'ANALYSIS_BUDGET_UNKNOWN': 'Required provider-reported total usage is unavailable.',
+    'ANALYSIS_BUDGET_EXHAUSTED': 'The original analysis admission budget is exhausted.',
     'ANALYSIS_CHAIN_LIMIT': 'The retained source chain exceeds this analysis limit.',
     'ANALYSIS_DELTA_REQUIRED': 'This source requires cumulative delta analysis.',
     'ANALYSIS_PART_UNSUPPORTED': 'This analysis profile cannot consume the requested source parts.',
@@ -64,6 +66,10 @@ class AnalysisAttempt:
     def __post_init__(self):
         if not isinstance(self.principal, TaskPrincipal) or not isinstance(self.request, TaskRunRequest):
             raise ValueError('Typed analysis principal and request are required')
+
+    @property
+    def deadline_at(self):
+        return self.request.deadline_at
 
 
 @dataclass(frozen=True, slots=True)

@@ -153,14 +153,17 @@ class ArchiveReads:
         paths = repository.list_files('captures', head)
         selected = tuple(path for path in paths if path.endswith('/manifest.json'))
         data = repository.read_files(tuple(ArchiveBlobRequest(head, path) for path in selected))
+        return tuple(value for _, value in self._decode_manifest_records(repository, selected, data))
+
+    def _decode_manifest_records(self, repository, paths, data):
         values = []
-        for path, content in zip(selected, data):
+        for path, content in zip(paths, data):
             value = manifest_from_bytes(content)
             if (value.intent.capture_id != path.split('/')[1] or value.intent.project_id != repository.project.id
                     or value.intent.stage_id != repository.stage.id):
                 raise ArchiveError('ARCHIVE_IDENTITY_MISMATCH')
-            values.append(value)
-        return tuple(sorted(values, key=lambda row: (row.finalized_at, row.intent.capture_id)))
+            values.append((path, value))
+        return tuple(sorted(values, key=lambda row: (row[1].finalized_at, row[1].intent.capture_id)))
 
     def _receipt_from_manifest(self, repository, manifest, head=None):
         path = f'captures/{manifest.intent.capture_id}/manifest.json'

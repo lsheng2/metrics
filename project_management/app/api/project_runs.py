@@ -8,6 +8,8 @@ from project_management.app.domain.run_contracts import (
     RunRequest,
     RuntimeStopResult,
 )
+from project_management.app.domain.run_fragment_contracts import FragmentRunRequest
+from project_management.app.domain.summary_fragment_contracts import FragmentBudget, RECIPE as FRAGMENT_RECIPE
 from project_management.services.project_run_worker import ProjectRunWorker
 from project_management.services.project_runs import ProjectRunService
 from project_management.runtime import (
@@ -26,6 +28,9 @@ def get_report_preparation_service():
 
 
 __all__ = [
+    'FRAGMENT_RECIPE',
+    'FragmentBudget',
+    'FragmentRunRequest',
     'ItemRunResult',
     'DailyRunRequest',
     'DailyRunTarget',

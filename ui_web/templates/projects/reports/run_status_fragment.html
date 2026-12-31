@@ -12,9 +12,11 @@
                 <dt>{% trans "Created" %}</dt><dd>{{ operation.created_at|timestamp }}</dd>
                 <dt>{% trans "Deadline" %}</dt><dd>{{ operation.deadline_at|timestamp }}</dd>
                 <dt>{% trans "Revision" %}</dt><dd>{{ operation.revision }}</dd>
+                {% if fragment_mode %}<dt>{% trans "Summary processing" %}</dt><dd>{% trans "Bounded fragments (large input)" %}</dd>{% endif %}
                 <dt>{% trans "Cancel requested" %}</dt><dd>{% if operation.cancel_requested %}{% trans "Yes" %}{% else %}{% trans "No" %}{% endif %}</dd>
                 {% if operation.error_code %}<dt>{% trans "Error" %}</dt><dd><code>{{ operation.error_code }}</code></dd>{% endif %}
             </dl>
+            {% if fragment_mode %}<p class="help">{% trans "Recovery may continue planned fragments within the original deadline and budget." %}</p>{% endif %}
             <div class="buttons">
                 {% if links.produced_revision_url %}
                     <a class="button is-primary" href="{{ links.produced_revision_url }}">
@@ -80,7 +82,7 @@
                                             <form method="post" action="{% url 'ui_web:project_run_recover_attempt' detail.project.id stage.id operation.operation_id item.attempt_id %}" class="dashboard-action-form">
                                                 {% csrf_token %}
                                                 <input type="hidden" name="expected_revision" value="{{ operation.revision }}">
-                                                <button class="button" type="submit">{% trans "Recover AI outcome" %}</button>
+                                                <button class="button" type="submit">{% if fragment_mode %}{% trans "Continue bounded analysis" %}{% else %}{% trans "Recover AI outcome" %}{% endif %}</button>
                                             </form>
                                         {% endif %}
                                     {% else %}{{ item.attempt_id|or_dash }}{% endif %}

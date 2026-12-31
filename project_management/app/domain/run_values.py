@@ -1,4 +1,4 @@
-from dataclasses import fields
+from dataclasses import fields, replace
 from datetime import UTC, datetime, timedelta
 import re
 import uuid
@@ -21,6 +21,8 @@ from project_management.app.domain.run_contracts import (
     RunRequest,
 )
 from project_management.app.domain.run_item_values import validate_item_progress
+from project_management.app.domain.run_fragment_contracts import FragmentRunRequest
+from project_management.app.domain.summary_fragment_contracts import FragmentBudget, RECIPE
 
 
 RUN_STATES = {
@@ -74,7 +76,10 @@ def validate_request(request):
         validate_timezone(request.timezone)
         validate_daily_target(request.target)
         return request
-    if not isinstance(request, RunRequest):
+    if not isinstance(request, (RunRequest, FragmentRunRequest)):
+        raise RunError('RUN_INVALID')
+    if isinstance(request, FragmentRunRequest) and (
+            request.recipe != RECIPE or not isinstance(request.budget, FragmentBudget)):
         raise RunError('RUN_INVALID')
     validate_uuid_text(request.command_id)
     validate_hash_text(request.expected_stage_hash)
@@ -92,11 +97,11 @@ def normalize_template(renderer, template: TemplateSelection) -> TemplateSelecti
     return TemplateSelection(template.template_id, template.version, definition.options)
 
 
-def normalized_request(request: RunRequest, template: TemplateSelection) -> RunRequest:
-    return RunRequest(request.command_id, request.expected_stage_hash, template, request.timezone)
+def normalized_request(request: RunRequest | FragmentRunRequest, template: TemplateSelection):
+    return replace(request, template=template)
 
 
-def request_hash(request: RunRequest) -> str:
+def request_hash(request: RunRequest | DailyRunRequest | FragmentRunRequest) -> str:
     return content_hash(request_payload(request))
 
 

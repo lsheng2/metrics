@@ -1,0 +1,60 @@
+{
+  "kind": "retained-input-observations-and-open-contract-dispositions",
+  "date": "2026-12-14",
+  "base_head": "5326ac508bede3b560b011ecf8928d268ed99c38",
+  "product_changes": false,
+  "observations": {
+    "root": "D:/AIGC/reporting-convergence-20261212/retained-input-admission-01",
+    "result_sha256": "2c6d94fb67722d3641efdc93d03f84c1679114fdc5fb5de8677410c76762fcef",
+    "inputs_sha256": "4bd30c53c524e10774a607e4ca880722720adef6a650e373d56bffe9d79646e5",
+    "source_files_stable_during_execution": 2782,
+    "runtime_files_stable_during_execution": 174,
+    "input": {
+      "passed": 2,
+      "job_seconds": 2.6318073000293225,
+      "junit_sha256": "8fd47afdec63077c6505dd92360251a1f24d44961e7ca35ba49112d3545cd85f",
+      "job_sha256": "432fa200b5a560a03b97443752b4c34fb67bd32526481db8fbf0ff3a8d5bcd55",
+      "scope": "Existing TestSummaryInput long-original-text completeness and incomplete/unstable/oversized refusal cases, not a fragment implementation."
+    },
+    "admission": {
+      "passed": 10,
+      "job_seconds": 2.843743000004906,
+      "junit_sha256": "327bd68f1708e943f27115f1bb94cb8d8709e50ac5b14a4882b545e1b6bf0159",
+      "job_sha256": "4ad9f3a4dd51594cb90967b4fbf9a9a7d8327a51ce3b8ac3f14cda4a1c9a4ed8",
+      "scope": "Installed dev12 identity without importing runtime, tampered version, incomplete/rebound artifact and generic-capability refusal. Admission boundary only, not every downstream APP09 consumer."
+    },
+    "normal_empty_jobs": 2,
+    "host_nonhost_separate": true,
+    "operation_seconds_each": 60,
+    "cleanup_seconds_each": 5,
+    "emergency_cleanup": false
+  },
+  "input_contract_gap": {
+    "retained_obligation": "W5.INPUT / MIG03-04 / APP02-05 lossless larger-input fragments and merge",
+    "current_path": [
+      "project_management/app/domain/summary_input.py:build_initial_input",
+      "project_management/app/domain/summary_delta.py:build_analysis_input",
+      "project_management/services/summary_journal.py:prepare_analysis/accept_analysis",
+      "project_management/services/summary_supplemental.py:build_retained_supplemental_input"
+    ],
+    "current_behavior": "Single canonical input is bounded by64 evidence records and65536 bytes; over-limit input is refused rather than truncated. Cumulative accepted-baseline delta exists; this path does not implement lossless fragment/merge execution.",
+    "authority": ["application-integration.md sections3-4", "delivery-sequence.md section5, retained large-input exclusion", "integration-execution.md W5.INPUT", "tasks.md Current Delivery Convergence"],
+    "independent_assessment": "Bounded read-only contract/source assessment confirmed a retained missing capability, not a regression in the deliberately bounded slice. No tests rerun or counted exact-pass claimed by that assessor.",
+    "next_boundary": "Proposed versioned fragment/merge contract and nine acceptance examples are in application-integration.md section6. Draft review identified citation inheritance, accepted-result reconstruction, merge overflow and shared-budget admission questions; the proposal now makes those candidate choices explicit. Not approved, registered, implemented or frozen into feature_list. Existing summary@3/@4 and dev12 remain unchanged."
+  },
+  "deployment_dispositions": {
+    "AIB_W3_SHELL": "Retained entry/session/401/port0/ingress obligation; selected desktop/native/service host and exact evidence must be bound before inferring an implementation deficit. New App test hosts do not establish desktop deployment.",
+    "AIB_W4_REMOVE_GATE_DATA": "Cutover inventory and actual old-state retention/export/reinitialization decision remain required. Do not delete retained consumers or equate new App installation with retirement.",
+    "Dashboard_W7_DEPLOY_MIG15": "Requires selected installation/lifecycle owner, data root/Git and applicable cold-recovery target. Existing ordinary-serve and project restore proofs are bounded, not whole-installation acceptance.",
+    "MIG16_17": "Project P22 proof does not activate scheduling/off-machine backup/data remote. Owner-selected destinations/actors remain separate from code-origin push authority.",
+    "distinct_retirement": "November8 chiplet_programmgr archival custody/recovery did not delete its source directory or retire AIB runtime producers. It does not close AIB W4.REMOVE/GATE.DATA.",
+    "review": "Independent document-only disposition; no deployment/source execution, raw archive or credential access. No whole-topic blocked/done verdict inferred from these clauses alone."
+  },
+  "limits": [
+    "No live HSD/Jira/model/Outlook request, runtime activation, old-data operation or full-suite rerun.",
+    "No new profile selection, acceptance-oracle amendment or human Checkpoint1/2 inferred from overnight continuation authority.",
+    "Documentation changes after observation do not relabel the bound original source snapshot or preceding review scope.",
+    "SoC extraction remains separately deferred; retained obligations are not silently waived."
+  ],
+  "topic_closed": false
+}

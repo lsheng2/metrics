@@ -20,8 +20,10 @@ SDK16 tasks-only is separately qualified; held/release exists only in source
 `e4814cd` (RG4/4, strict36, final143 checks and independent finding follow-up50).
 No SDK17 or consumer upgrade follows. An initial parallel positive-control
 pre-intent timeout is retained with unresolved full RCA; serial success is not
-universal performance proof. Next freeze the actual SoC execution/consent
-consumer before selecting an immutable combined SDK/App qualification.
+universal performance proof. The SoC execution/consent consumer is now frozen at
+92de8c4 with the exact91cf9e0 amendment, but the36-path extraction candidate has no
+final source acceptance or combined installed qualification. The owner's original-delivery
+priority preserves it as separate follow-up; current execution order is only in `tasks.md`.
 
 ## Historical qualification preparation and retained constraints
 

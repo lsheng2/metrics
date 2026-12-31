@@ -1,0 +1,100 @@
+{
+  "kind": "final-selected-dashboard-frozen-acceptance",
+  "date": "2026-12-16",
+  "candidate": "336d5d698485e213d6d4e97c6555e0e23c0687c4",
+  "code_commit": "8e81589e28b10f413a7a16677b5e216d4f50c8a0",
+  "git_tree": "d0e75e24ff4e024ea6bf5e8789e43503d36b5b05",
+  "manifest_sha256": "27cbf52ca1646af1451e5b62bf0186f65a1b2a4ac54373413ee40cf03ded8b34",
+  "inputs": {
+    "path": "D:\\AIGC\\reporting-convergence-20261212\\final-candidate-postreset-8e81589\\inputs.json",
+    "sha256": "a25a30f33b08c091f4e6b69d1668874c406cc6ae526bfcae82b3e7630d94fdd3",
+    "source_files": 2836,
+    "runtime_files": 174,
+    "runtime": "admitted dev12/de8c007, isolated D12 CPython3.13.7; no AIB HEAD promotion",
+    "binding": "Canonical commit/tree/blob plus actual tested worktree/runtime/environment hashes; post-compute stability independently rechecked"
+  },
+  "raw_verification": {
+    "path": "D:\\AIGC\\reporting-convergence-20261212\\final-candidate-postreset-8e81589\\final-verification.json",
+    "sha256": "23e7b9abec5c89f996d46dbf190b996afebe58f946f3ab895b3484a8425c2fc9",
+    "checker": "C:/Users/lsheng2/.claude/jobs/8324b290/tmp/verify_final_postreset_candidate.py",
+    "checker_sha256": "4446dbf1639b34a1566a4a5538891d768ec568d61d782d15b6e971c2a5c7ea0a",
+    "scope": "242 exact singleton JUnit identities/commands, all Job verdicts/deadlines and hashes, combined JUnit,56 feature statuses and source/runtime/environment bindings"
+  },
+  "compute_done": {
+    "command": [
+      "D:\\AIGC\\d12-1202\\venv-r2\\Scripts\\python.exe",
+      "-I",
+      "-B",
+      "scripts/compute_done.py",
+      "C:\\Users\\lsheng2\\orca\\workspaces\\scrum_dashboard\\ponyfish\\openspec\\changes\\add-provider-neutral-project-reporting\\feature_list.json",
+      "D:\\AIGC\\reporting-convergence-20261212\\final-candidate-postreset-8e81589\\fresh-combined.xml"
+    ],
+    "exit": 0,
+    "summary": "56/56 features done",
+    "stdout_sha256": "451862dcfe92ec530189ec82f57e2e6f7d7fb009c05adc48421e9f785e7ca62d",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined_junit_sha256": "b7a45b04b2dddc47fe8e8b8ccc3b5fe529d280e0a01121a8165d98f5c6df2dec"
+  },
+  "results": {
+    "features": 56,
+    "distinct_frozen_selectors": 242,
+    "passing_testcases": 242,
+    "normal_empty_jobs": 242,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "emergency_cleanup": 0,
+    "execution": "serial, uninstrumented; strict xfail; host/nonhost separate singleton processes"
+  },
+  "original_acceptance_preservation": {
+    "baseline": "4376a3f",
+    "features": 47,
+    "distinct_selectors": 189,
+    "each_original_feature_structurally_equal": true,
+    "original_manifest_commit_blob_sha256": "a67feb8489b4a5721ffe3495535ac6bcdda37298bfdc8ad13751f6818cc102b7"
+  },
+  "bounds": {
+    "job_seconds": 300,
+    "cleanup_seconds": 5,
+    "archive_view_seconds": 10,
+    "observation_seconds": 30,
+    "frozen_native_loop_seconds": 60,
+    "phase_minutes": 270,
+    "retry_count": 0
+  },
+  "phase": {
+    "start": "2026-12-16T00:55:38.537967+00:00",
+    "deadline": "2026-12-16T05:25:38.537967+00:00",
+    "workload_and_compute_end": "2026-12-16T04:41:46.209997+00:00",
+    "independent_verification_utc": "2026-12-16T04:42:54.129208+00:00",
+    "elapsed_minutes_through_verification": 227.25985401666668,
+    "job_seconds_sum": 11887.218661400002,
+    "controller_seconds_sum_includes_jobs": 11998.218876499985,
+    "per_job_hash_seconds_sum": 1004.3539218999931,
+    "timing_note": "Controller time contains Job time; do not add them. These are not CPU time or a promised speedup."
+  },
+  "control_plane_caveat": {
+    "detached_shell_exit": "unknown",
+    "transport_notification_exit": -1,
+    "retained_message": "process exited while detached; exit code unknown",
+    "distinction": "Not claimed normal. The controller final record reports complete; all242 owned test Job exits and compute_done exit were recorded and independently verified0."
+  },
+  "preservation": {
+    "historical_failed_attempts_immutable": true,
+    "prior_batch_run": "10PASS/1FAIL/231unrun on9d3f75a retained outside this aggregate",
+    "postreset_diagnostic": "git-stall-postreset-01,1110Gitcalls,not qualification",
+    "git_stall_root_cause_established": false,
+    "pc_reset_is_not_claimed_as_fix": true
+  },
+  "limits": [
+    "Not the full repository suite",
+    "Not all RA72/parent39 obligations",
+    "Not whole-topic completion",
+    "Higher-layer retained evidence requires separate clause-specific disposition in the consumer matrix",
+    "Independent release review is a separate gate, not asserted by this capsule",
+    "External HSD/provider/model/Outlook/deployment/data-cutover qualification remains separate",
+    "Actual human Checkpoint2 remains required",
+    "No merge, archive, activation or data export authorization"
+  ],
+  "authority": "Scoped code-origin evidence publication only; no real provider/model call, actual state migration/export, scheduling activation or substituted human acceptance."
+}

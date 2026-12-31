@@ -11,6 +11,7 @@ Use these files as small, focused references rather than loading every policy fo
 | `shell-execution-policy.md` | Running terminal commands, especially on Windows |
 | `closure-verification-policy.md` | Claiming a class of work is complete or review-ready |
 | `validation-lane-policy.md` | Selecting test processes, fixture environments and long-run preflight gates |
+| `impact-first-test-resumption.md` | Required failure/fix impact review, targeted regression and resumption gates; portable adoption prompt |
 | `code-comment-policy.md` | Adding, removing, or reviewing production comments |
 | `backlog-management-policy.md` | Capturing deferred work, backlog triage, and promotion to planned work |
 | `repo-context.md` | Needing a short machine-facing project summary |

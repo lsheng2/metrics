@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from django.urls import reverse
 
 from project_management.app.api import ProjectError
-from project_management.app.api.project_runs import RunError, build_run_read_service, get_project_runtime
+from project_management.app.api.project_runs import FragmentRunRequest, RunError, build_run_read_service, get_project_runtime
 from project_management.app.api.report_queries import ReportOperationsRead
 from ui_web.project_run_forms import ProjectRunRevisionForm, run_submit_form
 
@@ -72,7 +72,9 @@ class ProjectRunFacade:
     def status_context(self, actor, project_id, stage_id, operation_id):
         detail, stage = self._project_stage(actor, project_id, stage_id)
         operation = self._service().get(actor, project_id, stage_id, operation_id)
+        stored_request = self._service().operation_request(actor, project_id, stage_id, operation_id)[0]
         return {
+            'fragment_mode': isinstance(stored_request, FragmentRunRequest),
             'detail': detail,
             'stage': stage,
             'operation': operation,

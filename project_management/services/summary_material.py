@@ -8,6 +8,8 @@ from project_management.app.domain.summary_input import MAX_CHAIN
 from project_management.app.domain.task_run_codec import result_from_record, snapshot_from_record
 from project_management.app.api.ai_profiles import load_task_contract
 from project_management.services.summary_dependencies import historical_supplemental, merge_dependencies
+from project_management.app.domain.summary_fragment_contracts import FragmentAnalysisAttempt
+from project_management.services.summary_fragment_material import verify_fragment_material
 
 
 @dataclass(frozen=True, slots=True)
@@ -44,6 +46,15 @@ def verified_accepted_material(archive, repository, source_key, contract, chain,
     for accepted, envelope in history:
         attempt = archive._analysis_attempt(repository, envelope['attempt_id'])
         try:
+            if isinstance(attempt, FragmentAnalysisAttempt):
+                index = positions[accepted.target_capture_id]
+                if index < previous_index or any(item.summary.input_hash == accepted.input_hash for item in verified):
+                    raise AnalysisError('ANALYSIS_RESULT_INVALID')
+                verified.append(verify_fragment_material(
+                    archive, repository, source_key, attempt, accepted, chain[:index + 1], snapshots[:index + 1], verified,
+                ))
+                previous_index = index
+                continue
             request = attempt.request
             historical_contract = load_task_contract(
                 request.profile_id, version=request.profile_version,

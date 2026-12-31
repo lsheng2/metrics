@@ -19,6 +19,7 @@ from project_management.app.domain.contracts import (
 )
 from project_management.app.domain.report_contracts import ReportSelection
 from project_management.app.spi.archive import CommitReceipt
+from project_management.services.summary_authority import SummaryAuthority
 from project_management.storage.locks import CombinedLocks
 from project_management.storage.paths import read_bytes, safe_relative_path, write_bytes
 from project_management.storage.staging import active_capture_path
@@ -194,7 +195,9 @@ class StageDraftRepository:
         return self._publication_source_chain(source_key)
 
 
-class DraftArchive:
+class DraftArchive(SummaryAuthority):
+    """Keep purpose checks real; stored-summary scenarios use the native archive fixture."""
+
     def _capture_read_requests(self, view, after):
         return ()
 

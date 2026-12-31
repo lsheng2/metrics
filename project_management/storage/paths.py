@@ -39,6 +39,26 @@ def validate_hash(value: str) -> str:
     return value
 
 
+def validate_analysis_path(parts):
+    if len(parts) < 3:
+        raise ArchiveError('UNSAFE_PATH')
+    validate_uuid(parts[1])
+    valid = (len(parts) == 3 and parts[2] in {
+        'intent.json', 'dispatch.json', 'cancel.json', 'settlement.json',
+    }) or (
+        len(parts) == 4 and parts[2] == 'observations'
+        and re.fullmatch('[0-9]{8}\\.json', parts[3]) and int(parts[3][:8]) > 0
+    )
+    if len(parts) in (5, 6) and parts[2] == 'runs':
+        validate_uuid(parts[3])
+        valid = (len(parts) == 5 and parts[4] in {'request.json', 'receipt.json'}) or (
+            len(parts) == 6 and parts[4] == 'observations'
+            and re.fullmatch('[0-9]{8}\\.json', parts[5]) and 1 <= int(parts[5][:8]) <= 17
+        )
+    if not valid:
+        raise ArchiveError('UNSAFE_PATH')
+
+
 def safe_relative_path(relative: str) -> tuple[str, ...]:
     if type(relative) is not str or not relative or len(relative) > 512 or '\\' in relative or ':' in relative:
         raise ArchiveError('UNSAFE_PATH')

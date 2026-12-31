@@ -1,5 +1,6 @@
 from project_management.app.domain.capture_values import canonical_bytes, content_hash, sha256_bytes
 from project_management.app.domain.summary_contracts import AnalysisError, PreparedAnalysis
+from project_management.app.domain.summary_fragment_contracts import RECIPE, MAX_LOGICAL_BYTES
 
 
 REQUIRED_PARTS = ('facts', 'comments', 'history')
@@ -23,7 +24,8 @@ def build_initial_input(project_id, stage, source_key, reference, snapshot, prof
             != (snapshot.identity.provider_id, snapshot.identity.endpoint_id, snapshot.identity.stable_id)
             or snapshot.identity != reference.identity):
         raise AnalysisError('ANALYSIS_SOURCE_CHANGED')
-    if 1 + len(snapshot.comments_by_id) + len(snapshot.history_by_id) > MAX_EVIDENCE:
+    if (profile_revision != RECIPE
+            and 1 + len(snapshot.comments_by_id) + len(snapshot.history_by_id) > MAX_EVIDENCE):
         raise AnalysisError('ANALYSIS_INPUT_LIMIT')
     evidence = [_evidence('fields', 'field', 'fields', '/fields', snapshot.facts, reference.capture_id)]
     for kind, collection, values in (
@@ -47,10 +49,14 @@ def build_initial_input(project_id, stage, source_key, reference, snapshot, prof
                   'added_ids': sorted(snapshot.comments_by_id), 'updated_ids': [], 'deleted_ids': []},
         'evidence': evidence,
     }
-    if profile_revision == 'metrics.project_summary@4':
+    if profile_revision in ('metrics.project_summary@4', RECIPE):
         value['supplemental'] = []
+    if profile_revision == RECIPE:
+        value.pop('fixture_version')
+        value.pop('profile_revision')
+        value['recipe'] = RECIPE
     payload = canonical_bytes(value)
-    if len(payload) > MAX_INPUT_BYTES:
+    if len(payload) > (MAX_LOGICAL_BYTES if profile_revision == RECIPE else MAX_INPUT_BYTES):
         raise AnalysisError('ANALYSIS_INPUT_LIMIT')
     return PreparedAnalysis(source_key, reference.capture_id, reference.source_hash, 0, None,
                             payload.decode('utf-8'), sha256_bytes(payload))

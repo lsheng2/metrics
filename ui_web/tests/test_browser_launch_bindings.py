@@ -23,7 +23,9 @@ def is_launch(node):
 
 def launches():
     programs = []
-    for path in sorted(ROOT.glob("*.py")):
+    paths = [*ROOT.glob("*.py"),
+             ROOT.parents[1] / "ai_host/tests/test_workbench_browser_join.py"]
+    for path in sorted(paths):
         if path.name == "report_authoring_browser_support.py":
             continue
         tree = ast.parse(path.read_bytes())
@@ -176,3 +178,52 @@ def test_metadata_consumers_restrict_routes_before_navigation():
             "route_owned_origin": browser_launch_policy.route_owned_origin,
         }
         exec(compile(ast.Module(body=deepcopy(statements), type_ignores=[]), str(path), "exec"), namespace)
+
+
+def test_workbench_consumer_restricts_routes_before_navigation():
+    path = ROOT.parents[1] / "ai_host/tests/test_workbench_browser_join.py"
+    tree = ast.parse(path.read_bytes())
+    block = next(node for node in ast.walk(tree) if isinstance(node, ast.With)
+                 and isinstance(node.items[0].context_expr, ast.Call)
+                 and isinstance(node.items[0].context_expr.func, ast.Name)
+                 and node.items[0].context_expr.func.id == "sync_playwright")
+    statements = []
+    for statement in block.body[1:]:
+        if isinstance(statement, ast.Try):
+            statements.append(statement.body[0])
+            break
+        statements.append(statement)
+    origin = "http://127.0.0.1:54321"
+    routes = []
+
+    def route(pattern, callback):
+        assert pattern == "**/*"
+        routes.append(callback)
+
+    def goto(url):
+        assert url == origin + "/workbench/?scope_id=1&begin=2026-08-03&end=2026-08-09"
+        assert len(routes) == 1
+        for address, expected in (
+            (origin + "/ai/assets/chat.js", "continue"),
+            ("http://127.0.0.1:8017/", "abort"),
+            ("http://127.0.0.1:54321.evil.invalid/", "abort"),
+            ("http://127.0.0.1:54321@evil.invalid/", "abort"),
+            ("https://external.invalid/", "abort"),
+            ("data:text/plain,owned", "continue"),
+            (f"blob:{origin}/owned", "continue"),
+        ):
+            actions = []
+            routes[0](SimpleNamespace(
+                request=SimpleNamespace(url=address),
+                continue_=lambda: actions.append("continue"),
+                abort=lambda: actions.append("abort"),
+            ))
+            assert actions == [expected], address
+        return SimpleNamespace(status=200)
+
+    page = SimpleNamespace(route=route, goto=goto,
+                           set_default_timeout=lambda timeout: None, on=lambda *args: None)
+    namespace = {"browser": SimpleNamespace(new_page=lambda **kwargs: page),
+                 "base": origin, "scopes": {"scope": 1},
+                 "route_owned_origin": browser_launch_policy.route_owned_origin}
+    exec(compile(ast.Module(body=deepcopy(statements), type_ignores=[]), str(path), "exec"), namespace)

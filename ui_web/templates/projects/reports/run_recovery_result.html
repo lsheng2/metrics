@@ -1,7 +1,7 @@
 {% load i18n %}
 <section class="message is-info" aria-labelledby="run-recovery-title" role="status">
     <div class="message-body">
-        <h3 id="run-recovery-title">{% trans "AI recovery observation" %}</h3>
+        <h3 id="run-recovery-title">{% if fragment_mode %}{% trans "Continue bounded analysis" %}{% else %}{% trans "AI recovery observation" %}{% endif %}</h3>
         <p>{% trans "Attempt" %}: <code>{{ recovery_attempt_id }}</code></p>
         {% if recovery_error %}
             <p>{% trans "The original deadline has expired. No summary was accepted." %}</p>
@@ -19,6 +19,11 @@
             {% if recovery_step.error_code %}<p>{% trans "Error" %}: <code>{{ recovery_step.error_code }}</code></p>{% endif %}
         {% endif %}
         <p>{% trans "The original run history and deadline are unchanged." %}</p>
-        <p>{% trans "Recovery does not start another task. An unresolved execution is not proof that risk has been cleared." %}</p>
+        {% if fragment_mode %}
+            <p>{% trans "Recovery may continue planned fragments within the original deadline and budget." %}</p>
+            <p>{% trans "An unresolved execution is not proof that risk has been cleared." %}</p>
+        {% else %}
+            <p>{% trans "Recovery does not start another task. An unresolved execution is not proof that risk has been cleared." %}</p>
+        {% endif %}
     </div>
 </section>

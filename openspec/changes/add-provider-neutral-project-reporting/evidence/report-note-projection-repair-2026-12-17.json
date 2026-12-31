@@ -1,0 +1,98 @@
+{
+  "recorded_utc": "2026-12-16T16:15:05.163087+00:00",
+  "scope": "Two internal reporting projection repairs; scoped development proof, not final acceptance",
+  "tested_base_head": "48bf91ae89c8993d920db3ca6a2e65685e6ce38c",
+  "tested_with_explicit_uncommitted_patch": true,
+  "tested_files_sha256": {
+    "project_management/reporting/fragment_renderers.py": "79f7396210ad2e8130d96324a2a72e212b6f90b907aada2dc57a8ee0eb77e4b3",
+    "project_management/reporting/view_model.py": "9ad803a058acc5e563dd8acb36ff587d52b5c1aa8628e6377d5e96cb9cc8b316",
+    "project_management/tests/test_report_multiline_html.py": "309a2a128684c9d5e827f91e5d438bef0b2e8158f16d0763e84265504deb70cd"
+  },
+  "repairs": [
+    {
+      "owner": "project_management/reporting/fragment_renderers.py::_inline_html",
+      "behavior": "Escaped rich text LF/CRLF/CR becomes structural br; explicit breaks/code blocks and canonical/plain input unchanged."
+    },
+    {
+      "owner": "project_management/reporting/view_model.py::_actions",
+      "behavior": "Action-note lookup uses its producer three-part key; override keys and source/summary/action association retained."
+    }
+  ],
+  "tdd": {
+    "newline_reds": 7,
+    "baseline_controls": 2,
+    "separate_action_note_red": 1,
+    "initial_fixture_attribute_error_and_all_failed_runs_retained": true
+  },
+  "g1": {
+    "receipt": "D:\\AIGC\\new-outlook-rich-repair-20261216-02\\impact-g1.json",
+    "sha256": "0c7d3e4d4fe9db51989801e0bb6c2d9bbb0ee725c30a8afea1a84413332c0f22",
+    "all_frozen_selectors_accounted_for": 242,
+    "all242_current_result": "NOT_RUN",
+    "broad_resumption": false,
+    "note": "All242 retained as conservatively unknown for the changed candidate; historical PASS is not current proof."
+  },
+  "focused": {
+    "testcases": 127,
+    "junit_aggregate_tests_attribute": [
+      "130"
+    ],
+    "count_note": "127 unique testcase elements and pytest127 passed; XML aggregate attribute says130. Count uses exact testcase identities, not the aggregate. Discrepancy not silently repaired.",
+    "normal_empty": true,
+    "job_seconds": 61.2647907999999,
+    "junit_sha256": "c56aead0687abe32c3466dc6c9426f30108922bb4fb0a3b6b80edbfdbf2f62c7",
+    "job_sha256": "1abb9031b4b58fdb81d80baa295e5351c288347f502dddd2b8085d379f2199b1"
+  },
+  "mounted_browser": {
+    "testcases": 2,
+    "junit_aggregate_tests_attribute": [
+      "2"
+    ],
+    "normal_empty": true,
+    "job_seconds": 20.965848600004392,
+    "junit_sha256": "7b032eef16f9a722375549fff88c68efbff87f4fbf8a2d558fed6622f1e6d827",
+    "job_sha256": "f8e01528f0cb234fdce9bc612fa5cec33f49f71707522b12a6b47b0cfe556b07",
+    "explicit_installed_browser_binding": true,
+    "native_Outlook_qualification": false
+  },
+  "frontend": {
+    "initial_checkout_check": "Blocked before execution by absent @radix-ui/colors; retained",
+    "isolated_offline_export_check": "PASS",
+    "source_files_verified": 572,
+    "lockfile_install": "npm ci --offline --ignore-scripts --no-audit",
+    "checks": "tokens/vendor/editor bundle, stylelint,152 contrast pairs; zero failures/warnings",
+    "result_sha256": "7298b4de1f1affaa8a7d20c4542b653ae0a6dd00a31fc2e5506af7900acb3ea0",
+    "existing_admitted_environment_changed": false
+  },
+  "review": {
+    "state": "D:\\AIGC\\new-outlook-rich-repair-20261216-02\\review-state.json",
+    "sha256": "160cfffa369039ca77c3ba208b8471dc4de40b335568a7b77382cb704cc94e6b",
+    "mode": "legacy-exact-pass; no upgraded planning-artifact coverage",
+    "clean_passes": 1,
+    "events_pass": 1,
+    "events_fail": 0,
+    "findings": 0,
+    "fix_rounds_in_review": 0,
+    "P0": 0,
+    "P1": 0,
+    "P2": 0,
+    "P3": 0,
+    "BLOCKER": 0,
+    "transcript_sha256": "251f2ae5bcbad4f12faca93956f2c1d86ec3e91733d3eba9bd162f30f2bc296e",
+    "note": "Verbatim review mentions then-open npm gate and literal130 XML aggregate; later parent checks are separate, not a rewritten review."
+  },
+  "preserved": [
+    "Template/renderer protocol identities",
+    "Stored fragment/revision bytes",
+    "Existing publication downloads and frozen finalization packet bytes",
+    "Frozen242 selectors and all pre-existing assertions",
+    "All failed/diagnostic receipts"
+  ],
+  "still_open": [
+    "New current saved-path native Outlook paste and actual running versions",
+    "Observed legacy-v1 CSS-dependent newline limitation",
+    "Final fresh242 after engineering freeze",
+    "Other FC4.4 external qualifications and Checkpoint2"
+  ],
+  "privacy": "Only synthetic/source evidence; no original account-bearing screenshot, credentials, HSD content or mailbox data published"
+}

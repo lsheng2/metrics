@@ -557,6 +557,135 @@
       "acceptance_tests": [
         "project_management/tests/test_protection_proposal.py::test_p7_retention_never_deletes_original_unfinished_or_only_backup"
       ]
+    },
+    {
+      "id": "W5.FRAG-01",
+      "behavior": "Lossless Unicode single-record fragmentation reconstructs exact canonical input within per-task bounds.",
+      "spec": "openspec/specs/summary-fragment-input/spec.md",
+      "scenario": "Unicode and oversized single-record reconstruction",
+      "acceptance_tests": [
+        "project_management.tests.test_summary_fragment_plan_proposal::test_unicode_single_record_reconstructs_exactly_with_bounded_task_payloads"
+      ]
+    },
+    {
+      "id": "W5.FRAG-02",
+      "behavior": "Explicit immutable profile contracts and deterministic plans reopen identically or refuse complete admission before dispatch.",
+      "spec": "openspec/specs/summary-fragment-input/spec.md",
+      "scenario": "Deterministic identity and complete admission refusal",
+      "acceptance_tests": [
+        "project_management.tests.test_summary_fragment_plan_proposal::test_plan_identity_reopens_without_budget_expansion_and_refuses_unrepresentable_input",
+        "project_management.tests.test_summary_fragment_plan_proposal::test_explicit_recipe_profiles_match_frozen_contract_assets",
+        "project_management.tests.test_summary_fragment_journal_proposal::test_plan_cannot_expand_a_lower_original_start_budget"
+      ]
+    },
+    {
+      "id": "W5.FRAG-03",
+      "behavior": "An unknown fragment submission retains its original request/key/deadline and cannot dispatch later work.",
+      "spec": "openspec/specs/summary-fragment-input/spec.md",
+      "scenario": "Unknown fragment submission recovers by its original key",
+      "acceptance_tests": [
+        "project_management.tests.test_summary_fragment_journal_proposal::test_lost_fragment_start_reopens_original_request_without_later_dispatch"
+      ]
+    },
+    {
+      "id": "W5.FRAG-04",
+      "behavior": "Only claims supported by actually supplied fragment spans and same-plan merge IDs retain verifiable inherited provenance.",
+      "spec": "openspec/specs/summary-fragment-input/spec.md",
+      "scenario": "Valid inherited claims and refused unseen references",
+      "acceptance_tests": [
+        "project_management.tests.test_summary_fragment_claims_proposal::test_valid_inherited_claims_preserve_lineage_and_unseen_or_forged_claims_are_refused"
+      ]
+    },
+    {
+      "id": "W5.FRAG-05",
+      "behavior": "Current source, dual-profile supplemental authority and accepted revision fence every remaining dispatch and final acceptance.",
+      "spec": "openspec/specs/summary-fragment-input/spec.md",
+      "scenario": "Revocation and CAS changes fence remaining work",
+      "acceptance_tests": [
+        "project_management.tests.test_summary_fragment_authority_proposal::test_collection_or_legacy_use_never_authorizes_the_two_new_profile_uses[fragment]",
+        "project_management.tests.test_summary_fragment_authority_proposal::test_collection_or_legacy_use_never_authorizes_the_two_new_profile_uses[merge]",
+        "project_management.tests.test_summary_fragment_authority_proposal::test_collection_or_legacy_use_never_authorizes_the_two_new_profile_uses[legacy-v4-only]",
+        "project_management.tests.test_summary_fragment_authority_proposal::test_revoked_actual_profile_use_fences_remaining_work_without_recalling_old_observation[before-start-metrics.project_summary_fragment]",
+        "project_management.tests.test_summary_fragment_authority_proposal::test_revoked_actual_profile_use_fences_remaining_work_without_recalling_old_observation[before-start-metrics.project_summary_merge]",
+        "project_management.tests.test_summary_fragment_authority_proposal::test_revoked_actual_profile_use_fences_remaining_work_without_recalling_old_observation[before-merge-metrics.project_summary_fragment]",
+        "project_management.tests.test_summary_fragment_authority_proposal::test_revoked_actual_profile_use_fences_remaining_work_without_recalling_old_observation[before-merge-metrics.project_summary_merge]",
+        "project_management.tests.test_summary_fragment_authority_proposal::test_revoked_actual_profile_use_fences_remaining_work_without_recalling_old_observation[during-merge-result-metrics.project_summary_fragment]",
+        "project_management.tests.test_summary_fragment_authority_proposal::test_revoked_actual_profile_use_fences_remaining_work_without_recalling_old_observation[during-merge-result-metrics.project_summary_merge]",
+        "project_management.tests.test_summary_fragment_authority_proposal::test_dual_profile_summary_consent_still_cannot_create_persistent_report_copies",
+        "project_management.tests.test_summary_fragment_authority_proposal::test_uncited_supplemental_lineage_fences_persistent_and_secondary_entries",
+        "project_management.tests.test_summary_fragment_journal_proposal::test_new_capture_fences_the_next_child_without_erasing_the_completed_receipt",
+        "project_management.tests.test_summary_fragment_journal_proposal::test_incomplete_required_primary_coverage_refuses_before_any_dispatch[facts]",
+        "project_management.tests.test_summary_fragment_journal_proposal::test_incomplete_required_primary_coverage_refuses_before_any_dispatch[comments]",
+        "project_management.tests.test_summary_fragment_journal_proposal::test_incomplete_required_primary_coverage_refuses_before_any_dispatch[history]",
+        "project_management.tests.test_summary_fragment_cas_proposal::test_late_real_acceptance_moves_cas_without_changing_capture_or_mocking_business_logic[before-first-start]",
+        "project_management.tests.test_summary_fragment_cas_proposal::test_late_real_acceptance_moves_cas_without_changing_capture_or_mocking_business_logic[before-merge]",
+        "project_management.tests.test_summary_fragment_cas_proposal::test_late_real_acceptance_moves_cas_without_changing_capture_or_mocking_business_logic[during-merge-result]"
+      ]
+    },
+    {
+      "id": "W5.FRAG-06",
+      "behavior": "All fragments plus one merge yield one reconstructable accepted projection with actual per-run receipts and guarded production readback.",
+      "spec": "openspec/specs/summary-fragment-input/spec.md",
+      "scenario": "Successful merge yields one readable verified candidate",
+      "acceptance_tests": [
+        "project_management.tests.test_summary_fragment_journal_proposal::test_all_fragments_and_one_merge_accept_once_and_reopen_through_production_reader",
+        "ai_host.tests.test_summary_fragment_runtime_join_proposal::test_installed_dev12_accepts_one_reopenable_projection_and_excludes_host_secrets",
+        "project_management.tests.test_summary_fragment_claims_proposal::test_projection_matches_literal_golden_and_retains_every_selected_span_in_order",
+        "project_management.tests.test_summary_fragment_claims_proposal::test_projection_byte_overflow_refuses_even_when_individual_claims_fit",
+        "project_management.tests.test_summary_fragment_reader_integrity_proposal::test_guarded_reader_rejects_corrupted_real_fragment_acceptance_without_mutation[candidate-rehashed-review]",
+        "project_management.tests.test_summary_fragment_reader_integrity_proposal::test_guarded_reader_rejects_corrupted_real_fragment_acceptance_without_mutation[candidate-rehashed-report]",
+        "project_management.tests.test_summary_fragment_reader_integrity_proposal::test_guarded_reader_rejects_corrupted_real_fragment_acceptance_without_mutation[child-request-identity-review]",
+        "project_management.tests.test_summary_fragment_reader_integrity_proposal::test_guarded_reader_rejects_corrupted_real_fragment_acceptance_without_mutation[child-request-identity-report]",
+        "project_management.tests.test_summary_fragment_reader_integrity_proposal::test_guarded_reader_rejects_corrupted_real_fragment_acceptance_without_mutation[child-result-identity-review]",
+        "project_management.tests.test_summary_fragment_reader_integrity_proposal::test_guarded_reader_rejects_corrupted_real_fragment_acceptance_without_mutation[child-result-identity-report]",
+        "project_management.tests.test_summary_fragment_reader_integrity_proposal::test_guarded_reader_rejects_corrupted_real_fragment_acceptance_without_mutation[missing-child-receipt-review]",
+        "project_management.tests.test_summary_fragment_reader_integrity_proposal::test_guarded_reader_rejects_corrupted_real_fragment_acceptance_without_mutation[missing-child-receipt-report]",
+        "project_management.tests.test_summary_fragment_reader_integrity_proposal::test_guarded_reader_rejects_corrupted_real_fragment_acceptance_without_mutation[detached-child-receipt-review]",
+        "project_management.tests.test_summary_fragment_reader_integrity_proposal::test_guarded_reader_rejects_corrupted_real_fragment_acceptance_without_mutation[detached-child-receipt-report]",
+        "project_management.tests.test_summary_fragment_reader_integrity_proposal::test_guarded_reader_rejects_corrupted_real_fragment_acceptance_without_mutation[merge-selection-rehashed-review]",
+        "project_management.tests.test_summary_fragment_reader_integrity_proposal::test_guarded_reader_rejects_corrupted_real_fragment_acceptance_without_mutation[merge-selection-rehashed-report]",
+        "project_management.tests.test_summary_fragment_reader_integrity_proposal::test_guarded_reader_rejects_corrupted_real_fragment_acceptance_without_mutation[plan-span-mismatch-review]",
+        "project_management.tests.test_summary_fragment_reader_integrity_proposal::test_guarded_reader_rejects_corrupted_real_fragment_acceptance_without_mutation[plan-span-mismatch-report]"
+      ]
+    },
+    {
+      "id": "W5.FRAG-07",
+      "behavior": "Legacy requests and histories stay immutable while new input excludes host secrets and new profiles cannot widen material purpose.",
+      "spec": "openspec/specs/summary-fragment-input/spec.md",
+      "scenario": "Historical bytes and synthetic configuration secrets remain isolated",
+      "acceptance_tests": [
+        "project_management.tests.test_summary_fragment_authority_proposal::test_dual_profile_summary_consent_still_cannot_create_persistent_report_copies",
+        "project_management.tests.test_summary_fragment_authority_proposal::test_uncited_supplemental_lineage_fences_persistent_and_secondary_entries",
+        "project_management.tests.test_summary_fragment_history_proposal::test_legacy_accepted_bytes_and_adoption_survive_new_recipe_without_trusted_baseline_promotion[3]",
+        "project_management.tests.test_summary_fragment_history_proposal::test_legacy_accepted_bytes_and_adoption_survive_new_recipe_without_trusted_baseline_promotion[4]",
+        "project_management.tests.test_summary_fragment_history_proposal::test_unknown_legacy_request_never_becomes_a_fragment_fallback[3]",
+        "project_management.tests.test_summary_fragment_history_proposal::test_unknown_legacy_request_never_becomes_a_fragment_fallback[4]",
+        "ai_host.tests.test_summary_fragment_runtime_join_proposal::test_installed_dev12_accepts_one_reopenable_projection_and_excludes_host_secrets"
+      ]
+    },
+    {
+      "id": "W5.FRAG-08",
+      "behavior": "Complete merge overflow retains paid fragment results and usage without merge, truncation, retries or acceptance.",
+      "spec": "openspec/specs/summary-fragment-input/spec.md",
+      "scenario": "Merge overflow retains results without another model call",
+      "acceptance_tests": [
+        "project_management.tests.test_summary_fragment_journal_proposal::test_merge_overflow_retains_each_paid_result_and_never_starts_merge"
+      ]
+    },
+    {
+      "id": "W5.FRAG-09",
+      "behavior": "Original start/deadline/cancellation and provider-reported total admission budgets stop later work without inventing runtime caps or erasing usage.",
+      "spec": "openspec/specs/summary-fragment-input/spec.md",
+      "scenario": "Shared deadline budget and cancellation stop later dispatch",
+      "acceptance_tests": [
+        "project_management.tests.test_summary_fragment_journal_proposal::test_inter_child_barrier_stops_new_calls_but_keeps_completed_receipt[cancel]",
+        "project_management.tests.test_summary_fragment_journal_proposal::test_inter_child_barrier_stops_new_calls_but_keeps_completed_receipt[deadline]",
+        "project_management.tests.test_summary_fragment_journal_proposal::test_inter_child_barrier_stops_new_calls_but_keeps_completed_receipt[tokens-exhausted]",
+        "project_management.tests.test_summary_fragment_journal_proposal::test_inter_child_barrier_stops_new_calls_but_keeps_completed_receipt[total-unknown]",
+        "project_management.tests.test_summary_fragment_journal_proposal::test_inter_child_barrier_stops_new_calls_but_keeps_completed_receipt[estimated-total]",
+        "project_management.tests.test_summary_fragment_journal_proposal::test_positive_remaining_budget_admits_second_call_then_actual_total_blocks_third",
+        "project_management.tests.test_summary_fragment_journal_proposal::test_plan_cannot_expand_a_lower_original_start_budget"
+      ]
     }
   ]
 }

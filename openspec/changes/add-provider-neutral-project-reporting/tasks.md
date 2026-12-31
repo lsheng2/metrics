@@ -1,16 +1,178 @@
 # Provider-Neutral Reporting: Current Execution Ledger
 
-This is the sole execution authority; historical checkboxes are not current tasks. Prior: [original history](execution-history.md), [verbatim pre-directive volume](execution-history-2026-12-07-01.md), [completed G1/G2 execution](execution-history-2026-12-07-02.md).
+This is the selected-delivery execution ledger. The current frontier supersedes historical status text.
+
+## Current Frontier — Selected Delivery Accepted, PR Handoff Authorized (2026-12-31)
+
+Owner's earlier answer to the pending REAL existing-target amendment question was
+“先保存现场，我要重启一下机器”, a pause and **not approval of that amendment**.
+The owner has now explicitly said “请继续”, then separately approved the REAL existing-target
+READONLY_REQUALIFICATION amendment and one new bounded episode through an actual interactive
+answer. The exact decision is `owner-real-existing-target-requalification-authorization-01.json`;
+this is new authority, not renewal of a consumed claim or authority inferred from Goal reminders.
+Selected Python/SQLite and candidate/frozen source hashes were rechecked unchanged. The packet's
+new actual installed-target readonly admission is parent-verified normal219.396s, with original
+config/catalog/selector hashes,3182 target members,plan0 and empty native work/audit. It created no
+runtime/episode and has no Job1/2 credit. A host reboot itself has not been independently established.
+The new33py canonical assembly is parent-verified at
+seal3003c9041c183f2918103f41afab06111fb0246dc67008591a4b0a174364b845: final-source focused22,
+gate4, separate PUBLIC3 and cold1 are normal/complete-empty. The first focused22 preceded a
+real_episode gate delta and is preserved, not reused as current proof; parent-final-focused-01
+reran only that affected group. Independent source review is SCOPED_AGREE. The packet's
+standalone `readonly-run-01` completed normal/complete-empty/no emergency under original300/cleanup5;
+its receipt49f2feda7beb38af256bebafa8675b3331d5f4fe5e04f74676dd9ac656eb7d56 and raw Job
+055233961253219e8f14281cadfc31830cc5fa1696de2584e6e2427b789e5011 are parent-joined. Exact parent
+records and preexecution-source-01 are preserved. New episode1e7e41aeb1514b26988411b222ee6abd
+completed with both outer Jobs parent-verified normal/complete-empty/no emergency: readonlyJob1
+227.338s and Job2 198.009s; episode-start to final Job settlement426.092s within600. The reported
+HTTP counts are OLD1×401 and target3×401+127×200. Original-guard parent verification now confirms
+both inner normal captures, child source/network/exit facts, OLD drain, current e2 selector and
+target profile active_dirty/epoch6, five empty domain tables/audit0 and unchanged config/catalog.
+The corrected readonly verifier was normal13.577s, with guard/readers closed; no service was replayed.
+Its first failed9.229s verifier and source are retained: the parent had added an invalid PID-equality
+condition whereas the original owner requires both PIDs in its observed scope. That prestop
+observation was enforced by the original caller, not reconstructed from the final empty capture.
+**RESUME.2.REAL and the owner-amended conditional A5 scope are verified.** Consolidated proof:
+`real-existing-target-requalification-01/actual-episode-01/parent-normal-episode-verification-01.json`,
+SHA64732ee05df63548e9e698660f99296e801a71906a647aa76bfbd9ae5839e386. No new installation/publication
+or inherited Job1 credit; RC4 remains conditional TIMEOUT rather than normal business PASS.
+
+- **Current deployment:** e2f99df is selected; native target profile is active_dirty/epoch6,
+  domain/audit0, catalog/config unchanged, verification processes normally stopped. This native
+  state is the target's ordinary-stop contract, not evidence of a remaining process. No persistent
+  service was left running; existing8017 and shared Python/dev12 installations were not changed.
+- **Preserved history:** REAL03 normally installed3182 members, then failed before OLD launch;
+  its pre-requalification point was OLD/active4. The new successful requalification did not
+  reinstall/reset target or reinterpret that failed episode as success.
+- **Fixed-component qualification:** `real-fixed-endpoint-consumer-fix-01`, source-pins
+  `5987bac7ca860dd04ab9b4ca4274a6580f9deeea2847d6a8746faa4ed503a90c`;
+  final37 components, separate PUBLIC2/cold1 are parent-verified normal; independent source-only
+  SCOPED_AGREE is preserved in `parent-source-review-01.json`. Not an assembled episode.
+- **Actual authority:** the three failed REAL attempts and the successful requalification
+  one-shot are consumed. NewJob1 states installation_performed=false, publication_performed=false,
+  NOT_INSTALLED_THIS_EPISODE; historical installation remains provenance only. No new runtime,
+  capture/model call, persistent service or automatic retry follows from these successful receipts.
+- **Owner closure decisions:** the actual owner accepted e2f99df with the disclosed limitations
+  as the selected-delivery Checkpoint2, approved independent tracking of unfinished parent
+  obligations, and authorized a reporting-only branch commit/push and PR to main. The exact
+  selections are in [the acceptance record](evidence/selected-delivery-acceptance-2026-12-31.json).
+- **Handoff boundary:** prepare the scoped PR, then leave main merge and archive to the owner.
+  Neither action is authorized. Finalize/data publication, persistent service, new provider/model
+  calls and parked HSD/SoC/assistant/scheduler work remain outside this decision.
+- **Retained obligations:** [the independent follow-up register](../../docs/reporting-retained-followups-2026-12-31.md)
+  keeps Query/W5.MIGRATE, full Shell/host, retirement/data, M13/EXP and the single live
+  fragment-to-editor proof OPEN. This is an owner-approved delivery-scope amendment, not a claim
+  that those obligations were implemented or that separate seams form one live workflow.
+  Technical consensus uses installed target+PUBLIC full trees in readonly Job1, with OLD full
+  inventory fresh-verified and inventory+12 consumed OLD sources held; Job2 uses full OLD+installed
+  target plus PUBLIC72/cache3/schema3/common owners. PUBLIC72 is not the memory-probe closure.
+- **Settlement:** the standalone readonly, successful episode and final guarded verification
+  are settled; no owned execution remains running. No stash/reset/deletion or unrelated governance publication is authorized; the selected
+  reporting-only commit/push/PR handoff is the current publication task. Existing dirty governance files, immutable candidates, installed
+  target, all failures and consumed claims remain preserved.
+- **Pause/resume evidence:** `owner-pause-before-reboot-20261231-01.json` and
+  `owner-resume-after-pause-20261231-01.json` in the existing A5 helper root. Selected-delivery Checkpoint2
+  is now accepted; the full original obligations remain tracked separately. Main/Finalize/archive
+  are not authorized by the selected PR-only handoff.
+
+## Selected Delivery Acceptance And Handoff
+
+- [x] RESUME.1 — Genuine OLD SYN owner/lifecycle qualification, within its recorded scope.
+- [x] RESUME.2 — SYN and owner-amended REAL A5 verified; e2 selected, normal bounded shutdown.
+- [x] RESUME.3 — Selected consumers reconciled and unfinished obligations explicitly transferred
+  to the independent follow-up register by the owner; no new live-fragment PASS is claimed.
+- [x] RESUME.4 — Actual selected-delivery Checkpoint2 and scope disposition recorded.
+- **Authorized publication:** one reporting-only commit on `lsheng2/reporting-convergence`, push
+  and PR to `main`. This document is the submission record; GitHub records the actual PR identity.
+- **Not authorized:** automatic main merge, archive, Finalize/data publication or persistent serve.
+
+See [delivery acceptance](delivery-acceptance-2026-12-31.md). Historical unchecked requirements
+below are not silently completed; retained work is OPEN in the follow-up register.
+
+## Previously Committed Execution Record (Historical)
+
+
+This is the sole execution authority; historical checkboxes are not current tasks. Prior: [original history](execution-history.md), [verbatim pre-directive volume](execution-history-2026-12-07-01.md), [completed G1/G2 execution](execution-history-2026-12-07-02.md). [2026-12-23 history](execution-history-2026-12-23-01.md).
 
 ## Now / Next / Blockers
+Now: 2026-12-29当前empty-file SYN初始化已实际normal完成：catalog-init-03 outer20.699258s/inner10.178688s、同一原deadline、complete-empty/emergency=null、guard_denials0、完整system checks与migration-plan0；父ab7aa74ef592ea7fb2199d2713a604038083c8510e55863eb3858627387db489。当前普通catalog由0增长为843776 bytes且device/file identity保持，未delete/replace/truncate/reset；原selector合法选择OLD5ed7bf7，成功setup回执已落盘。原合成config/九份失败history hashes不变，source仍原old2849+275，cache目录空、无sidecar/native；没有native/HTTP/provider/model启动或真实部署变更。此操作使用新明确授权e8f909062c8ee9294d3c798f0651a463577c21021c17933e273e9b2968302bd6，仅认本次fresh身份，不追认未记录的历史inode。其56-source/fresh354父2322379e1808e14e50bd1a47438418455487bc3d4662ae3be9e3edb22fd9a2e0、SOURCE复核、readonly input point和10-input seal均保留；并非Job1/2/600 episode资格。先前native-full-check-02在声明IPv4配置下实际normal（父c195745803d6a55b9a06cf7c70bccea7e27ffc2cf3050f26ff901d2440d50fc9），两次单次check和03许可均已消耗，失败原件不改。临时socket flag恢复但urllib3持久IPv4派生能力/native_equivalence=false、四个selected源/入口及cooperative guard限制仍披露；不声称早前09确切caller归因。工程e2f99df及644/原242/compute56不变，真实部署仍old5ed7bf7且未升级/维护；最近metadata e8742b3。原RC4 raw300.0144199s TIMEOUT、有条件接受及Jira50/50MiB/model5不变，Topic尚未关闭。
+Candidate: 当前合格工程为已发布e2f99df564d48b150d1f8ebb96f56d0ff97b2b4e，产品源码未再变；仅外部v6 helper修正与tasks metadata推进。以下旧工作树描述为历史：在已发布f4cc基础上推进新profile@2与历史精确身份对齐，未冒称复用旧资格；以下为f4cc历史：原工程d4011217220de313dd71f2b7db817c1b133fdfde及合格C保持不动；MAIN现有明确授权的离线active-state修正：summary_fragment_analysis.py新增3行（SHA54be3f4a7d18ebe247f16377650591d5b1d161787ba3dbb2215e0975bc32a8da）＋独立新9-case回归（当前fixture SHA02f540f91daf70fbafc69b355bc49f48d37434098d8cde0286df4ddc21b40e53；旧0f6fe5版本失败原件保留），资格执行时尚未commit，该精确working-tree snapshot已fresh434全PASS（新9＋consumer183＋冻结242），434 normal Jobs＋compute56/56；父全量逐项核验SHA0bc896ed9572f610a029e924f9c3199761552c571c97d4e05a9d16b2defdefc2，最终限定review clean。未借用旧PASS，不归给旧d401；新commit绑定及远端SHA由本包publication回执核验。A2首次非force push至既有origin/lsheng2/reporting-convergence，已核验历史远端c208e2c4a9c01d5b719875d97569da3d18717ae4；publication SHA8ff34cdbd0f298bd02ef97ec9d27642d5d42ca7145bade112ccace308a685432。11个发布路径严格在原allowlist内，未push main/数据Git；此前metadata commit的Auto Sensitive-Source Provenance拒绝原件保留；owner另行明确授权三文件及两个私有来源→台账的限定状态流后，已完成f4cc6ac97b243f397df6bd8f72f407df5c8f6dfc提交/非force分支推送、远端同SHA及受测bytes绑定（publication SHA6d8a696dd04b959779bc124670cbd95fdb2aca4f7be91de8acc6743a0ec27ff2）；未授权其它发布。
+Engineering: RC0–RC2 PASS、同候选consumer183 PASS原证据保留；RC1 N=2、escaped=[65536,62790]，旧plan/request逐byte一致，不证明merge。旧fresh153 PASS/1 FAIL/88未跑不回写；本轮历史失败selector154已fresh PASS，但旧Git超时根因仍未知。
+Stop and cost: 真实RC4 worker77.425s、exit1，emergency cleanup complete-empty、errors=[]；不是normal Job PASS。project_runtime_stopped=true、native_context_returned=true、unresolved_count=0不是业务接受。Job SHA3ef33826d5f21c6478139e73fa635f27c9e117e52851d1b38a9cf71157fcae0d，rc4 receipt SHA9ed6f75ad117ffcb735cebb20e88e1b640a2a594aac39634f2d283fbb8ea6ef0；所有旧停止/失败及额度原件保留。
+Proof: resume-short-fixture-01/parent-acceptance-verification.json SHAde15b1c02e386316d1cf92a6194de2a3f3c142bfdd0509f195ce9e7e2c2a232b；242精确selector/原JUnit bytes/Job hash均匹配，无failure/error/skip/重复/遗漏；combined SHA7c48c99cce634d929daa5069fd9a9fdcc9f4efd379c9b2970d3d9808fbf030ed。MAIN2887/C2888 raw、174 runtime、658 environment再核验通过，C clean；旧终态及失败227原件不改。
+Preparation: helper-wiring-03父75＋1 PASS及23 source hash不变；G1共84＝当前76＋前版8按依赖复用，非fresh84（父proof SHAa128f40a5984e0a782168497fca92721ee4e61b9e8d3e3e5959bbb04d9ec818d）。独立observer02已关闭消费端双读及parent写后重读竞态，单buffer绑定、historical/current分离；父25 PASS/2 normal HTTP Jobs，限定delta clean。真实retained-stage2新鲜自测已PASS：HTTP200/raw-body hash、原3文件不变、owner/observer两Job normal-empty，父核验SHA43cb11a76bfcc6487c9c734024765ae9f647f4d8f7b369690d134568594adc9c。仅historical/producer UNKNOWN，不是当前RC4或人工验收。
+Scope and blockers: 私有只读准备PASS：260输入不变、1次mode=ro SELECT、ACL通过、0网络/runtime，父核验SHA2479936c402526636b420ef9c6073461b4e76eb3b6e4f97b6ed31f3b22fcb89e；仅retained identity，非实时认证。新native-v4三场景＋只读回读6 PASS/4 normal-empty Jobs，父核验SHA8682c51d912952e153153ed1f9a982e2fabc809fbfc393143f3420504a711ab1：happy starts3/accepted1；真实UNKNOWN原key/input/deadline各1、observer2/新增start0、native settled而业务partial；merge拒绝starts2/observer0/不接受。16依赖＋4源码hash匹配，260原输入不变；raw socket2/bind1/connect1/hostname1，3对象/1闭合IPC组，外联/DNS/真实HTTP0。新native限定独立delta review clean（3场景＋3回读，terminal仅merge准备INPUT_LIMIT）；controller v4已限定review clean及父24项复跑（父proof SHA6cf70d514609184d8ecebec8c17c99bb6522a4b23af3d34127157a00a3d313aa）；真实准入validate已PASS、execute仅一次，运行结果另按Now/Capacity记录。IPv4-only import和合成认证/传输/CA明确保留，不冒称真实传输等价；旧strictsocket0/中间失败不回写。
+Capacity: 最新实际累计为50 Jira/50MiB/model5；本次新增capture1、7 Jira/7MiB/model3后在原300s停止。授权本次capture1/model3已用完，累计53MiB剩余3MiB不是再次执行授权；不退费、不reset、不续旧window。真实STOP及只读计数见Now；以下均为启动前资格与历史记录：2026-12-27 v6最终离线313已封存并父核验（manifest03 SHAcc855a4f1f655ea43b1bbd9f8b389ac59138f28dc5463bc34e087a0528f15a7c），随后独立helper review实际FAIL/P1=1：RC4V6-01确认公共prospective creation_intent仅28hex，原storage/catalog契约均需32；原review全文SHA2f460cde31291373dfd6853a659c32551f4a4f6573d4c44059463a4904ce629d、旧描述符d72deb及旧313原件保留。父先1例真实EXPECTED_RED（CREATION_INTENT_INVALID/normal Job），新增prospective-paths-02 SHA0cbf192ccbeaabe721dd43f205d1c6e55b3827dc3b78ecd2f93ad635309c5b9e仅改尚未激活的creation_intent，output/project/owner等全不变；admission精确pin/path同步，原32hex规则不改，完整8字段synthetic fixture及17新负例加入。G1实际2修改文件＋1新测试/313旧＋17新逐selector分类，G2已51/51 normal（2.174s）父核验，随后唯一fresh330现已全PASS/0failure/error/skip/未跑，Job149.927s normal complete-empty/emergency=null。manifest04 SHA49eafec2f3ecf41ee7e5bff0845cb0348b74a2bf03bdd56e8a514905bec4036c，controller11 SHAa4d2a8318b62dbe296a60baa149b0eb93cc38c9c91a7f93eb3f94ba7ebded1de；父核验42执行source及runner66全文件、原155→154 distinct＋176 additions、v5原测试不变。不是313＋330重复计数，也不是实际私有准入；fresh独立复审现已正式record PASS：active gate complete/clean1/1/零pending，state_sha57f81a673d47ab73f24dd33365b37b376d43c8bbd9d891e8eb7c27167c80a181；两轮1FAIL/1PASS、1P1/1closure/1fix、17m44s，原审查及closure/class expansion均保留。审查者另51/51 normal（2.018s）及42source已父核验，不叠加330 case数。随后已授权当前private readonly baseline在normal Job11.177s完成：260 physical inputs、catalog25 rows、ACL/retained history/原三ledger carry复核不变，无network/runtime；baseline SHA481a5a3f3be72391724daaed56ee60dcb5328ed5b40f32d147d3e167f7ea5bc9，Job SHAc9d7f5cc1d7e45ee435d7ca138f6aa644dc11b5c1218d50a78d387246f0d4e55。父首次schema核验误用jira/jira_bytes/model简写，已按实际jira_requests/jira_reserved_bytes/model_calls及owner carry纠正，仅父assertion修正、不改原件/不重跑private Job；此不证明实时认证。新window/entry/真实调用/A5仍NOT_RUN，下一步单次准入；实耗43MiB/43Jira/model2。原297/8-case及准备STOP以下保留；本轮仅metadata同步不改产品2906/已发布e2资格，当前entry ledger待实际入场fresh绑定。以下历史授权/过程不覆盖上述当前状态：2026-12-27 owner通过真实AskUserQuestion另行明确选择“批准53 MiB新上限（推荐）”：新一次同原source/principal/model、全新隔离space/window的真实资格，累计bytes46→53MiB（55574528），累计requests200/models20不变，本次≤10MiB/capture1/model3，失败即停、无第二采集/旧key或deadline续期/退款；A5只在新RC4实际PASS后，不含Finalize/send/schedule/8017/main/人工Checkpoint2。原文与数值记录于外部followup-rc4-e2f99df-20261227-01/owner-authorization.json；它不是execution receipt，新window/调用仍0，当前实耗仍43MiB/43Jira/model2。v6仅离线hermetic TDD准备：当前e2/644/profile2 facts、三段旧ledger各原header及29→36→43/model0→1→2carry、原worker/bootstrap/native/catalog/audit边界；未改v5/旧grant。父已只读验证三份旧ledger原hash、在memory-only SQLite解析各自header/window/capture/reservations并复核文件不变，公共descriptor SHA6a57edb767b5c930714ec0e3c287a9a98e703eff00c224ff9ca35297be4bfe2a；current-evidence-anchors SHA91e8c9737547d5782000dc08a257d77c844be613be9bc2ccf1194e10e027e9c3明确绑定fomr02/compute实际路径，不由首个旧prefix推导。v6曾在历史publication37路径snapshot停于唯一tasks.md后续metadata变更，其余36 raw仍匹配；原preparation STOP保留。父以e2 committed内容＋保留mixed EOL恢复原published tasks raw，只有精确匹配旧e1c120...SHA及clean-filter blob才接纳（644CRLF/10LF；先前uniformCRLF尝试无输出即拒绝），不覆盖current tasks或旧回执；独立published-ledger-binding SHAc3b5546ba0cd5032515568736187cd800d8f56a82689c815072db1a1872dc69e限定该唯一历史metadata路径。已准入继续v6离线TDD，当前ledger新hash在实际entry另行fresh绑定；不得放宽其余36/2906 raw匹配或忽略任意更改。149 broad与14 focused及后续61/13/29等仅重叠中间执行证据，v6主链/完整155映射/最终source回归与review尚未封存，仍不能真实准入。其后green09命令误写runner路径导致Python exit2、零Job/测试，原STOP02保留并仅修正正确已有路径，不改runner逻辑或预算。另行fresh current-RC1 proof01在新增uppercase-only error-code输出guard处STOP（原plan/request已重建、current2计划未跑），非产品缺陷或工具权限拒绝；旧01原件不变。新版本02先10项合成hash-only输出/type控制，再唯一只读Git/DTO证明均normal-empty，父核验descriptor SHA8158619c91e72de5571cfd44ad90570d706a34a287119c2afe7c3d8732194ed9、receipt SHA57464287adceb08ad0e116b3a3d85da58b760892ec4e024d4380bd034e9a5aff、parent SHA9adb0d192b41085d1aef9a344068bcdb59e1739a160f741bdd7ec4790891665a。当前e2/profile2 exacta50e＋merge1，N2/escaped[65536,62790]、utf8[65502,62756]；旧profile1 plan/firstrequest逐byte保持，原parent/principal/deadline仅memory诊断不续期/持久化。source2906/runtime174/env658及archive256不变，无SQLite/network/credentials/actor-service/runtime/capture/model；此为当前适用性新证据，不重标旧d401 RC1，不证明新capture/merge/实时认证。v6最终源码首次297-case运行已实际STOP：296 testcase PASS/1 FAIL/errors0/skips0，outer Job120.249s/root1/emergency complete-empty，不计最终通过。失败test_public_candidate_descriptors为QUALIFICATION_CASE_IDENTITY_INVALID；只读定位全部644原JUnit hash仍匹配，helper仅split一次错把Class::method放入name，51处错配，而完整module/class/method转换0错配。combined242共享同类转换；要求独立class/nested/parameterized RED、单一精确decoder、无aliases/弱化、原XML不变。另PYTEST_ADDOPTS=-x未透传：第270例失败后27例仍跑，credit0；必须直接pytest argv fail-fast并证明后续marker不执行，保留显式multi-RED行为。原STOP03/源稳定/cleanup证据已保留，新actual-diff G1和fresh whole-source回归必须重做；v6仍unqualified，不可真实准入。window/calls仍0。以下旧46MiB资格为历史：新授权A4后继已实际激活并STOP；只读核验本次新增7 Jira reservations/7MiB/1 model、captures恰1，累计Jira43/45088768 bytes(43MiB)/model2；新ledger SHAf1b4cc7c46cdbdf7b54aad652779f6e2f65f5a003888c1f2160fb10e1f203efd。原root1ba51240及前次tipda3a2ab1完整hash均未变，费用不退/不重置；46MiB累计上限剩余空间不是又一次采集或重试授权。新native1 succeeded/0session/0pending；owned Job后只读catalog/audit回读SHA44b9df2a3db713a7fac9452e5164ba72f14566ec6b625a6be4e0a49c0f8a506f证明旧catalog rows不变、精确新row ownership及audit3 delivered/0pending，状态仅OBSERVED_NOT_END_TO_END_PASS。不重开runtime、换key/store/deadline或追加执行。
+Deployment: 当前明确获准的条件性A5目标为工程e2f99df；仍未安装/启动。最新owner准入例外已取代本次“必须真实RC4技术PASS”前置，未取代机器migration0/配置不变/非激活边界/有界清理。已父核验2907 code＋275 static＝3182，inventory SHA8c1350d84907b30944af93378803146933b5127092b101503cd62e94c60c7271，preparation SHA61443d9529b3fbc1776fd4c577e9d9f0ada8e68f65a2bd5e07aea7fcbc9d5e4e；仅未安装包。offline核心131不是机器migration0或实际服务资格；下一步限定启动/GET路径review及原owner接线，未读私有实例配置/DB。以下旧f4cc准备为历史，不是当前可安装候选：当时授权A5目标为f4cc6ac；其未安装代码包已独立准备并逐文件核验2890 code＋275 static＝3165，inventory SHA85ac31287f660781eb053fe1748e5d816b09c60f0c48924406dd20ff2d68e399，receipt SHA41de3dc102c2965e363a63e8d13cefd21c4b93c9c4580a3ab651a2445a96f939。部署/配置/DB未变、未启动，仍须新RC4 PASS及机器migration0。以下d401准备为历史：receipt SHAe9e554df08fb22bd90b2e619ea2a675a93ebf4f1143e0888449f2bd7a777e481；当前5ed7bf7→目标d401121的migration声明/runtime pin/lifecycle/static及列明依赖声明无delta，不是机器DB migration0。已在独立准备目录导出2888代码文件＋275已核验静态资源，inventory SHA37ba3afbde59a76856c3c137ef4673def162a8b635c2b50762492aa089422aca，未安装。未读私有部署配置/DB、未升级/启动；未安装工具副本同buffer绑定及post-stop cleanup回执修复已RED→9 PASS/normal-empty、限定独立review clean（父proof SHA2ee8af36324d97a1d7733b8d601684e4bdf79ef08bd1baa245d2097c633599ce）；内层HTTP/lifecycle明确合成，非实际服务/完整rollback资格。目标/entry/migration准入仍未适配，历史工具不改，执行仍以真实RC4 PASS为前置。
+Next: 转入最小genuine OLD native/ordinary-serve SYN切片的来源/准入/effect/readiness/正常drain-stop接线。新中立SOURCE评估正在确认原SLE CaptureContext.authorize/WorkloadScope/StopFile、原guarded_runtime身份生成和safe_transition、既有native IPC例外及Waitress内部需求与owned127.0.0.1:18473边界的适用性；评估不启动runtime，不从既有planning MaterialPin或DISARMED flags制造执行权限，不伪造native/profile/历史receipts。只补下一消费者所需薄绑定，任何新effect或权限缺口先明确，因果RED/G1→G2→冻结资格/父核验/独立复核后才可能实际SYN启动。当前catalog就绪不等于native/store/HTTP就绪；target未安装，fresh两Job600与真实A5原来源/migration0/配置不变/零新增业务调用/正常清理门仍待完成。03和两次diagnostic动作不重放、不借旧episode/deadline。每包及同题60min检查方向，未知消费者unrun/unmapped；Finalize/Checkpoint2/main/archive边界不变。
+Assumptions: 时间指令仅取消资格批次墙钟门，不改持久化请求deadline、Job300s/cleanup5s、Git10s/native60或真实额度；私有检查/精确信任说明来自另行明确授权，不由时间豁免推导。实际通过与人类验收仍独立；未Finalize/publication、Checkpoint2、main merge、archive，整个topic未关闭。
+Files: 仓库仅tasks.md；经owner分别明确同意，在用户级autoMode.environment新增2条精确说明：私有只读检查流及独立native合成沙箱流，既有environment/默认allow-soft-hard规则/其他settings均核验不变。native runner Write及随后Self-Modification拒绝均保留；仅在独立review与新明确设置授权后补齐第二条，不绕过。已封存外部旧产物、冻结fixture/仓库runner/profile/runtime不改；f4cc历史产品delta为另行明确授权的summary_fragment_analysis.py active映射及独立回归；owner最新授权后，新packet拥有ai_profiles.py、新fragment_v2资产、fragment plan/claims/records/journal/material/dependencies、input_summary_use、run_fragment_values及project_run_analysis_bindings的精确身份/当前grant/association边界，以及独立新测试/本change文档；冻结旧资产和验收文件不动。重复提问的指令诊断确认r2-change-loop的粗粒度stop/approval规则与旧scope禁令被过度套用；改为复用最新真实授权、由内部packet和中立review推进，不改Auto/defaults/hooks、不伪造Checkpoint2。
+Deferred P2 summary: 单次summary native字节计量候选问题，未完整核实、不在本R0范围。
+Deferred P2 report-assist: report-assist native字节计量候选问题，未完整核实、不在本R0范围。
+Evidence: D:/AIGC/jira-fragment-entry-20261218/helper-private-readiness-20261224-01/real-admission-20261225-01/{admission.json,invocation.json,readonly-counts.json,original-key-readonly.json,runtime-audit-readonly.json}；admission SHAfc82819089a27f4331b2c9099a4b528bcb33cb3d718ea8e7f3effb8117968e70，invocation SHA0eed5c3a2c7822135d49d2acf64fb465e5b6978f2c2fc37f85cd14564cd683ae。原绑定台账逐byte保存在entry-ledger-at-admission.md，SHAd5b3053a22a8e09089520318429829b30bfa429f36527226f93c2c289eae44a6；8行entry及原900s window不回写/续期。
 
-Now: SoC source candidate remains partial; G2 boundary amendment91cf9e0 independently verified2RED->2PASS. Source lease/cancellation defects and527unrun nodes remain; no source acceptance.
-Next: repair candidate ownership/cancellation and complete remaining frozen644, oldApp and canonical/resource gates under amended checkpoint; no new SDK prerequisite.
-Blockers: SDK16 remains automatic-only; no installed held qualification or SoC execution grant. Later SoC/external/human/SUMMARY gates remain; Dashboard47 unchanged and oldM13 quarantined.
-Authority/assumptions: continuing approval2026-12-08T22:59:37.698+08:00; admitted dev12/de8c007, synthetic nonhost, Job300s/cleanup5s; no real providers/models/data migration.
+### RC4 Entry — One Conditional Execution
+RC4 entry: engineering d4011217220de313dd71f2b7db817c1b133fdfde; admitted dev12 unchanged; RC1/RC2/RC3 PASS (183 consumers, exact242 acceptance, compute56/56).
+Controller v4/source691c7aed; parent24 plus retained v3 parent99 verified; independent scoped review4b5a31bb; all original failures retained.
+One fresh qualification project/stage, archive and native store at live-private-20261219-01/rc4-1225-01; retained source/principal scope unchanged; old archive/native never recovered/copied.
+Carry29 Jira reservations/30408704 bytes/model0 from predecessor1ba51240; conditional A4 total200 requests/39MiB/20 models, this run at most3 model calls and one capture for N=2 plus merge.
+Owner accepted merge residual risk; failure stops; UNKNOWN observes only original store/key/input/deadline, no resubmit/new deadline/second capture.
+Catalog may add only the declared new qualification/audit rows; old rows protected. Output raw data remains private; public evidence only safe statuses/counts/hashes.
+Original window 2026-12-24T21:45:02.917075+00:00 through 2026-12-24T22:00:02.917075+00:00; no renewal; worker Job<=300s/cleanup5s; audit durable coverage and delivery are distinct after owned exit.
+Finalize/report publication, Checkpoint2 and main merge/archive remain unapproved. A5 stays separately conditional on actual RC4 PASS; no gate is deemed complete.
 
+### RC2 Environment Preregistration — v2.2
+- L1=D:/AIGC/rcq-v22-l1；备选L2=D:/AIGC/rcq-v22-l2；各下B、C均以git worktree add --detach创建；B=d0efa17，C=d4011217220de313dd71f2b7db817c1b133fdfde。
+- 哨兵project_management/tests/test_summary_fragment_actual_authority.py::test_reopened_review_and_report_reject_consistently_changed_actual_execution；B,C,B,C,B,C串行，原no-dotenv run_tests入口，dev12解释器，Job300s/cleanup5s，archive10s/断言不改。
+- 仅进程内包装GitArchiveReadView构造/exit、GitRunner.run时间戳；PASS/FAIL对称保存每view全寿命、每Git墙钟、binary hash/cwd；生成环境manifest。
+- 阈值：每轮最大view耗时的C中位数减B中位数>=1.0s视为候选相关。B/C各3PASS且未达阈值则L1合格；B任何FAIL则“非候选引入，原因未定”，L2重复一次，仍不可用即停。
+- B全PASS而C至少2FAIL或达到阈值，最多60min定向诊断后按原规则处理；C恰1FAIL且未达阈值，预登记再扩3对，合计6对按同一规则判断，不改变阈值。
+- RC2软60min、零风险本地步骤最多2倍；总RC0–RC3上限沿本次RC0原12h；只移除自建且clean的B，合格C留给RC3。
+
+## P0 Consumer Handoff — 2026-12-29
+
+This finite checklist is part of this sole ledger, not a second plan. P0's consumer checklist and minimal acceptance slice are recorded; phase-entry gaps below remain explicit, not READY. One source-metadata observation completed normally in3.158960s through the original registered guard and owned300/cleanup5 (Job10fb0a877720adb37f2fee6370383fe453934862dc2e32725bb2d5cbf2990883/JUnit33aa8a3bef4c804893fa1af666fb092cd80b6e541f0bc664e5e6c0e904897c6f; parent proof a377fc391cb3f59e14c2a7aad8afbbb66e9a794e91515b085529d036a6c0e168). That first point read no config/DB/credentials or release member bodies and performed no copy/runtime. A subsequent original-owner byte observation completed normally in24.270879s (Jobd7c4bb8181838f9201660205567294d8862ccf76d40b5651bbfdd7fd2cc77bb9/JUnitc311f7b036ccdd00afecb23bd3ad7a99faf69e672dbc305c2952183a55a87550; parent proof1df5961901c7b5bcb223fc2653dc984a963032da1bf107bc7f40e0669c83a4c2), verifying old3124/target3182 members through unchanged owners. Both guards released; neither point authorizes copies, native launch, future live admission or a hostile/atomic snapshot claim. External references below are under `D:/AIGC/jira-fragment-entry-20261218/helper-private-readiness-20261224-01/`.
+
+| Input / consumer | Verified source requirement | Current evidence / exact remaining action |
+| --- | --- | --- |
+| Old code / material admission | service-capability-04 provides the source-bound old MaterialPin and qualifies both DISARMED command preparations (270 cases); installed SYN execution admission is still missing. Never substitute e2 with an old profile. | Original release owner names `releases/5ed7bf7/source`. Guarded observation read the actual admitted inventory and verified SHA e32a68501e2acf9751ccc1628acac9dec37260221ad92ec5b1c380cbc54cf161,2849 code entries and old selector. Original owner's subsequent full verification checked exact old2849 code+275 static membership, sizes and hashes while guarded. Material availability/current-byte observation is established; launch suitability, dependencies and scoped SYN binding remain unverified. No alternative exporter is selected by default. |
+| Target code / actual command | Current planning MaterialPin points at candidate-03 public source; execution must bind the intended installed destination, not relabel preparation as installation. | Exact e2 package3182 and historical full SYN Job1 are qualified; original verify_inventory has now freshly checked the existing prepared package's2907 code+275 static bytes. Future installed-destination binding and fresh same-episode Job1 proof remain required. |
+| Static / role-specific HTTP | Old PURE flow requests readiness only; target must cover original v5 pages/APIs and reachable HTML/CSS asset closure, not `/static/unit.css`. Both roles still obey actual startup and original inventory obligations. | Guarded original e32a inventory has275 static entries; their exact names/byte-count/hash mapping equals the pinned public e2 inventory's275 entries. Original inventory lineage/metadata equality and the subsequent original-owner member-byte checks are established for those observation points. They do not establish a build transcript, startup compatibility, copy authority or future freshness. Prefer these verified existing candidates over an unnecessary static rebuild; retain actual startup and target static acceptance. |
+| Interpreter / dependencies / schema | Interpreter hash alone is not dependency compatibility. Original machine migration-plan0 and admitted runtime/import dependencies remain gates. | The unchanged SDK admission/effect fences and selected import-source pins now support an actually normal full OLD check under the explicitly declared IPv4-only synthetic configuration (parent c195745803d6a55b9a06cf7c70bccea7e27ffc2cf3050f26ff901d2440d50fc9). This is not native equivalence or migration proof. The separately authorized catalog-init-03 has now initialized the current empty SYN file normally through original migrate/full checks: same device/file identity,843776 bytes, plan0, empty application cache and original OLD selector; all three failed histories and configuration preserved (parent ab7aa74ef592ea7fb2199d2713a604038083c8510e55863eb3858627387db489). Native state remains absent. This neither replays the failed fresh-absent action nor qualifies the real deployment's migration0 gate. No dependency installation or real deployment migration. |
+| Disabled configuration / credentials | Service capability requires model fields empty, project/report/live-sync disabled, no PYTHONPATH/PYTHONHOME; original config checker/ACL precedes private configuration body. | The explicitly authorized SYN now has generated synthetic-only disabled configuration; original deployment configuration was not copied or changed. SYN checks hold its exact bytes. Real configuration/ACL admission and memory-only credential ports remain independent gates. |
+| Material producer → admission | Complete role-appropriate MaterialPins must be accepted by both command preparations; code-only facts are intermediate. | Old planning identity is qualified in capability04; target installed-destination mapping and exact native SYN root binding remain open. Authorized setup staged old public members only; target has not been installed there. No unconditional activation or generic importer redesign. |
+| Native/process execution | Original SLE Session.start calls its authorization port before WorkloadScope.open; current ServiceCapability is planning-root-only, PreparedCommand.start/run_real remain disarmed. | Reuse original SLE capture/StopFile and registered guard; add only the necessary qualified SYN composition/admission to the already-authorized native sandbox. Do not change the planning lane or set flags to manufacture execution authority. |
+| Receiver / selector / evidence | Original serve performs drain and authorize_receiver_transition; only original guarded runtime may persist safe_transition. Host stdout, original binding bytes, command/result and same root PID join are required. | The actual binding reader and service execution remain disarmed. HTTP transport02 has35 UNIT/real-parser synthetic-I/O cases; it is not yet connected to an actual owned service. Existing PURE probes use placeholders and are not executable native/HTTP qualification. Bind real ports without calling old v5.main/cycle or harness.run. |
+| Clocks / authority / settlement | Fresh Job1+Job2 same-episode overall600, each original300/cleanup5; normal and emergency remain distinct. | Historical SYN clock is expired. Existing one bounded maintenance grant is retained; no real window has started, no old business request/key/deadline renews. |
+
+Minimal acceptance slice: within the approved isolated native sandbox, fresh Job1 installs/verifies exact target and returns genuine receipt; fresh Job2 revalidates under the original registered guard, closes native holders before writer startup, starts exact old code, observes owned anonymous `/projects/` readiness, drains/stops normally and joins genuine safe_transition; closes selector/binding holders at their original writer boundaries; selects exact target through original owner, starts installed target, performs original required auth/page/API/static-closure checks with ownership-before-credentials, then normal stop/empty settlement and original owner receipt. Expected outputs are real command/result/stdout/binding/HTTP metadata and source identities, not UNIT summaries. No private response bodies or credentials enter ledger/evidence. Missing phase-entry inputs remain BLOCKED.
+
+## External Review Closure Path — 2026-12-15
+
+步骤1–3的实际修复、同入口/消费者和protection证据见Now及其回执；不再保留已被实际耗时取代的预算估计。保留modular-monolith/AIB执行所有权；fragment应用reducer/v3 journal统一延后。
+4. **独立审查（0.5–0.75h参考）**：只审F1改动类及实际消费者，附图/源码否定证据；FAIL不计clean，不重开全系统审查。不得放宽冻结oracle/catch元组；修复超过_stage＋2消费者或新增业务约定则停。
+5. **提交与冻结（0.3–0.5h参考）**：代码候选使用commit/tree/blob；ledger/文档/回执分离，单向引用证据。保留service-API-only表述，不改变runner、环境或权限边界。
+6. **最终完整资格（约208min Job时间参考）**：冻结全部工程改动后fresh重跑242；同入口/纠正类回归单列，不改feature_list补映射。只把最终候选新JUnit交compute_done。
+7. **发布回执（0.3–0.5h参考）**：scoped提交/push并核验远端SHA；工程、外部与人工状态分开，review/push/compute_done不替代Checkpoint2。
+- **运行fence**：可排除不参与执行的tasks/docs/history/.agents/进度证据；必须保留provider_sync、存储/生命周期库、scripts/validation/compute_done及实际读取的配置/fixtures。公开依赖allowlist，不机械按目录漏项。
+- **身份**：Git归一化blob/tree不替代受测工作区一致性检查；raw hash只证明运行稳定性。metadata提交不可混入程序变化；旧a03fd24跑次含未提交ledger变体，非clean tree，LF/CRLF差异未证实。4376a3f只作历史参照，归因须查实际owner差分。
+- **证据**：旧219PASS/22未跑是历史跑次；静态影响数量不是执行证明，修复后的结果见Now。carried-forward仅支持迭代，不替代最终fresh。
+- **停止**：定向层遇独立新失败类先重评；最终层可汇总安全断言失败但整体仍FAIL。源码漂移、清理不完整、基础设施/所有权或安全异常立即停止；不边跑边改、不放宽断言，不把复测PASS当作原失败根因。
 ## Current Owner Decisions
-
+- 2026-12-25 owner明确新增一次真实RC4授权：工程f4cc6ac97b243f397df6bd8f72f407df5c8f6dfc、原固定Jira/principal/企业模型，新隔离project/stage/archive/native置于原live-private根；承接36 reservations/36MiB/model1，累计上限39→46MiB/200requests/20models，本次新增至多10MiB预留、3model calls、capture1，失败即停。旧requests/keys/deadlines/STOP/数据不动且不退费；无邮件/调度/8017/Finalize/Checkpoint2/main merge/archive，新RC4 PASS后才可沿原A5条件升级。须先重新完成真实准入绑定；未因此启动执行。
+- 2026-12-25 owner明确授权本次三文件commit/push：summary_fragment_analysis.py、新非冻结active-observation回归及tasks.md到既有origin/lsheng2/reporting-convergence；明确命名manual-live-20261220-02与同级rc4-1225-01派生状态/计数/错误码/hash→本仓库台账，不含正文/凭据/私有端点。不push main/merge/发布报告/恢复真实调用；旧metadata权限拒绝保留，此新授权仅覆盖所列操作。
+- 2026-12-25 owner通过明确问答授权新增限定离线TDD包：允许修改summary_fragment_analysis.py的active queued/running映射，新增独立非冻结回归、影响分析及重新资格验证；不改冻结验收/profile/runtime/原key/deadline/真实额度，不授权恢复旧run、再采集、真实模型调用或A5。此项是对原三生产文件R0 allowlist的明确增补，不由泛化自主指令推导。
+- 2026-12-25 owner再次要求睡眠期间自主推进至topic收口、不逐项请示；不确定处与中立subagent往返review后继续，重大价格问题暂停。延续既有费用/数据/工具权限及人工验收边界，不以自主执行指令代替Checkpoint2或Finalize/main merge/archive授权；新native及LIVE资格按实际证据逐门推进。
+- 2026-12-24 owner睡前追加授权：自主继续、取消离线执行/修复/验证的次数配额；不确定的技术问题交中立subagent独立只读review。今后的每次修复先全仓库搜索相同/类似问题，形成完整同类修复包与影响范围，再进行下一轮回归；不边跑被冻结的工程输入边改代码。既有时间边界、冻结断言、费用/数据/一次采集以及Finalize/main merge/archive边界不因此解除；不把失败次数当停止理由，但不得盲目等价重跑或绕过工具拒绝。
+- 2026-12-18 owner实际选择“包含分片入口”及“允许完整验证包”：普通Run/恢复/必要UI接入已有分片语义，先明确新增验收再实现，不放宽原断言/上限；真实验证沿最近明确授权Jira演示范围和既有凭据，最多5票固定列表、累计200 Jira请求/32MiB、20次既有企业模型调用，独立实例可配置/受控启停，无Jira写入/邮件/8017/HSD。答复UTC2026-12-17T23:20:18.824Z，原8h截至2026-12-18T07:20:18.824Z；不按脚本/重试续期或重置额度，范围/模型不唯一或失效则停止实测。见[evidence/jira-fragment-entry-owner-scope-2026-12-18.json](evidence/jira-fragment-entry-owner-scope-2026-12-18.json)；非Checkpoint2/main/archive批准。
+- 2026-12-16 owner选择继续完整FC4.4，随后选择本机新独立部署、空数据、保留8017及全部旧数据不动（目录/端口由main安全选择），随后要求复盘并正式化impact-first测试恢复流程。已将G1实际diff/全范围分类、G2定向证据后续跑、变更失效及最终fresh要求写入AI_CONTRACT与validation BKM；记忆只作提醒，自动runner/hook阻断为明确的后续实现提案、未安装。独立只读流程设计评审未发现阻塞问题（非exact-pass/发布门）；原文D:/AIGC/reporting-convergence-20261212/impact-first-design-review-01.md，已采纳便携prompt明确SKIPPED及环境/依赖变化的可选措辞建议。本轮仅流程文档，不改运行代码、不重跑242、不把新文档提交冒称重新资格化的产品候选。
+- 2026-12-16 00:04 CST owner再次明确睡眠期间持续长执行至原topic真实收口、问题由executor自行作最佳决定、设计判断交独立subagent复核，不在中间例行停工；保留全部失败与预算历史，工程/外部/人工门分开，不据此伪造Checkpoint2或暗改既有断言、原请求期限、真实provider/data-export边界。
+- Checkpoint 1: helper-only amendment approved2026-12-15 against101ff26：owner选择“批准仅helper修复”，仅允许test_summary_fragment_journal_proposal.py::stop_without_acceptance对unknown/runtime_call_timeout继续原key观察；保留80次上限、全部既有业务断言及原期限，不改生产代码。限定60min定向验证/独立复核，原Git10s超时不被此修复关闭；不批准全量续跑或额外90min。
+- 2026-12-15 19:31 CST owner明确“请继续”：批准最多60分钟、原条件无观测包装复测失败protection项一次，通过后执行18未运行项；任何失败/漂移/清理异常即停，禁止改产品/fixture或放宽10s/300s/5s。该段19PASS、原失败保留，回执f1-protection-resume-01/final-verification.json；不替代F1独立review、最终fresh或人工验收。
+- 2026-12-15 owner明确选择“确认并恢复执行”：summary_adoption遇来源unavailable时fail-closed，SOURCE_UNAVAILABLE向上传播，停止本次新的准备/接受，保留已采纳baseline及记录，不静默退为空baseline。按外部review单点修复/同入口/22unrun/独立复核/最终fresh路径恢复；不授权操作UI接线、catch元组放宽或外部数据操作。
+- Checkpoint 1: W5.FRAG scope approved2026-12-14 againsta3968f4 application-integration.md section6: owner selected bounded fragments, two newprofiles,16+1runs,1MiB raw limit, claim-ID-only merge and nine proposed examples; freeze executable acceptance before two implementation packets. Original47 unchanged in meaning; no realprovider/model, data migration/export, runtime activation or Checkpoint2.
+- Historical W5.FRAG.PREP draft/failed-control notes are preserved verbatim in [execution-history-2026-12-18-01.md](execution-history-2026-12-18-01.md); completed PREP/I1/I2 and current execution remain below.
+- Owner scope decision2026-12-12 (current user answer): original Dashboard+AIB delivery first; preserve SOC.EXECUTION.SOURCE as separate follow-up, not this delivery prerequisite. No frozen oracle/parent obligation removed, no source acceptance or archive.
 - New AppPackages remain distinct from legacy engines; prior dev2/dev13 and legacy repairs retain only their recorded evidence scope.
   Old M13 remains quarantined; independent replacement is admitted. No rollback or Dashboard dev12 promotion; later HTTP/artifact receipts own their separate claims.
   SoC repair receipt: `evidence/aib-soc-truth-repair.json`,6PASS/root0/normal/complete-empty/no emergency.
@@ -315,801 +477,190 @@ Authority/assumptions: continuing approval2026-12-08T22:59:37.698+08:00; admitte
   implementation proceeds; independent/human, live/data and publication gates
   are not waived by this instruction.
 
-## Approved W3.LISTS.C Milestones
-
-- [x] C1 / LISTS-C-1: projection, parser/B binding, owned persistence and review fixes qualified.
-- [x] C2 / LISTS-C-2: exact owner-bound replay without current-source IO qualified.
-- [x] C3 / LISTS-C-3: transactional failure and independent-connection convergence qualified.
-  Exact owned paths, commands, native-cleanup amendment, input hashes, counts and original failures:
-  `df13084:openspec/changes/add-provider-neutral-project-reporting/tasks.md`, this section.
-  C1 header149 versus88 actual nodes remains unresolved attribution, not extra coverage;
-  C3 cleanup-only oracle amendment is not mislabeled globally marker-only. No evidence deleted.
-- [x] C4 / LISTS-C-4: exact codec, reader integrity and compact catalog binding.
-  Depends on C1; verify both C4 nodes and affected serialized/signature consumers.
-  Final independent delta signoff: no blocker; oversized stored approval is isolated
-  as FROZEN_LIST_INVALID/unavailable, while new-input LIST_METADATA_LIMIT is retained.
-  Earlier awaiting-review statements below describe packet handoff, not current status.
-  Implemented PM actor/project-bound catalog with verified stored-list metadata,
-  shared compact descriptor construction and current/unavailable list status.
-  Owners:out/dashboard_scope_catalog.py,out/provider_lists.py,app/spi/catalog.py,
-  app/domain/{service,validation,provider_list_values}.py; no cross-module writer.
-  Updated exact PM fake/callback/direct-catalog signatures; no legacy overload.
-  Baseline30 pass/2 xfail; --runxfail exposed2 missing-resolve-signature failures.
-  After fix2 actual strict XPASS; only then removed2 C4 markers. C3 cleanup intact.
-  Initial consumer packet exit4:wrong HTTP test class selector,0 executed nodes;
-  retained unchanged, then corrected only selector in a fresh bounded packet.
-  Final95 unique/95 stdout passed; JUnit header103 is inconsistent,not count authority.
-  Baseline32 actual nodes/header36 similarly differs;2562 inputs stable,empty stderr.
-  Original300s/5s Job normal complete-empty in27.885s; all failures safely settled.
-  Exact shared-fake consumers plus C1-C4/foundation/catalog/scope/CLI/signed HTTP
-  and locale descriptor-byte regression qualified; no browser/SUMMARY/C5 run.
-  Django/migration consistency and module1492/62 baseline/0 new passed.
-  Scoped compute_done:LISTS-C1..4 done; exit1 for missing SUMMARY/C5 only.
-  Evidence:D:/AIGC/lists-c4-20261208-0739/run-report.json and .md.
-  Parent owns architecture/API truth-sync and independent signoff; checkbox open.
-  Review cd6be56b delta:stored projection >1MiB leaked LIST_METADATA_LIMIT;
-  real ORM regression RED proved reader/catalog/detail failure without rehash.
-  Normalize only stored decode to FROZEN_LIST_INVALID; new-input limit unchanged.
-  Files:app/domain/provider_list_values.py,tests/test_provider_list_foundation.py.
-  Regression1 GREEN,then52 unique/stdout passed(header56 discrepancy retained);
-  Job normal complete-empty in11.813s,2562 stable inputs,empty stderr.
-  RED exit1 retained with owned emergency complete-empty/error-free.
-  Prior95 proof remains historical; only unchanged dynamic CLI/HTTP/other consumer
-  paths carried,not a blanket current95 claim. C3 cleanup/C4 markers unchanged.
-  Delta Django/module1492/62 baseline/0 new passed; C5 plan preserved,not executed.
-  Evidence:D:/AIGC/lists-c4-fix-20261208-0754/run-report.json and .md.
-  Current list status is not capture permission; C5 credential guards remain open.
-- [x] C5 / LISTS-C-5: operation-specific admission and retained local configuration.
-  Depends on C1/C4; split PM, provider_sync and UI consumer subpackets before coding.
-  Serial owner split, not parallel writers or new acceptance criteria:
-  Backend execution owns PM app/domain/{validation,captures,summary_contracts,
-  report_contracts}.py,app/api/__init__.py,management/commands/project_run.py;
-  services/{project_runs,report_preparation,capture_archive,source_resolution,
-  summary_analysis,report_assists,report_completion}.py and private
-  services/capture_admission.py for existing archive intent/admission extraction.
-  Provider subpacket owns only provider_sync/app/api/access.py; no UI writes.
-  Test-fake ownership will be refined from actual admission consumers before edits;
-  frozen backend nodes only, third C5 workspace node remains pending.
-  Exact nonfrozen test owners:tests/test_project_cli_runtime_port.py;
-  tests/test_summary_analysis.py MemoryJournal and its direct consumers
-  tests/{test_analysis_cancellation,test_dev12_admission,test_summary_observation_budget}.py.
-  New tests/test_provider_list_admission.py qualifies predicate/local manual bounds.
-  Historical pre-edit blocker:exact --runxfail packet had2 failures.
-  CLI reaches get_project_runtime before admission; source-operations cannot enter
-  its call table because frozen support:308 constructs kw-only TaskPrincipal
-  positionally. Requires acceptance-owner frozen-byte correction,not DTO fallback.
-  That packet preceded product/helper/marker edits; parent then authorized the
-  support constructor-only amendment recorded in Current Owner Decisions.
-  Original300s/5s Job exit1,emergency complete-empty/error-free in7.087s;
-  2563 stable inputs. Evidence:D:/AIGC/lists-c5-backend-20261208-0803.
-  Resume source --runxfail reached real owner RED; CLI and both backend nodes then
-  strict XPASS before removal of exactly their2 markers. No other oracle edits.
-  Predicate/operation guards and coherent capture_admission extraction implemented.
-  Completed packets:38 backend/provider/CLI/archive,43 summary fake consumers and
-  2 frozen worker-deadline nodes passed; all83 unique,normal Job complete-empty.
-  Combined64-node SUMMARY packet timed out at300s; narrowing historical settlement
-  to4 parameters also reached300s. Both retained,emergency complete-empty/error-free;
-  no JUnit/no credited passes from either timeout,2565 inputs unchanged throughout.
-  Stopped without an equivalent retry; coordinator subsequently identified
-  overpacked execution groups from original JUnit, as recorded above.
-  Remaining SUMMARY and run/report consumers,
-  isolated Django check and independent backend signoff remain unqualified.
-  Evidence:D:/AIGC/lists-c5-backend-resume-20261208-0810/run-report.json.
-  Third workspace marker/UI packet and whole C5 acceptance remain open.
-  Follow-up timing re-plan is recorded in Current Owner Decisions; prior timeouts
-  remain failures, not product hangs. Prepared measured shards are not executed.
-  Reviewer cd6be56b assist-continuation delta owns only services/report_assists.py
-  and nonfrozen tests/test_report_assist_recovery.py; no fixture/oracle amendment.
-  Ordinary stored unknown/observing continuation now refuses before principal,
-  exchange reservation or runtime IO; owner refusal,settle_cancel and local reads remain.
-  RED:4 failed/4 control passes,11.334s emergency complete-empty; first32 green retained.
-  Corrected new regression's noncanonical frozen_list input to frozen_work_items;
-  final32 unique assist consumers passed,30.012s normal complete-empty.
-  All native packets retained2565 stable inputs; no assertions weakened.
-  Evidence:D:/AIGC/lists-c5-assist-fix-cd6be56b/run-report.json.
-  Independent delta review cd6be56b accepted the four-line fix; original P1 closed.
-  Coordinator verified raw final32 JUnit/normal Job and exact source diff; this
-  is scoped assist evidence, not full backend signoff or canonical-input RED.
-  Approved next execution:19 missing SUMMARY nodes in8 sequential shards and
-  71 PM consumers in6, then isolated Django check. Exact selectors and original
-  timing/source pins:D:/AIGC/lists-c5-prepared-20261208-0840/preparation.py.
-  Estimated test work2276.390s plus startup/cleanup; largest shard213.250s.
-  Each keeps300s/5s original creator Job; no input edits while any shard runs.
-  Stop at the first failure/drift; do not retry, extend bounds or start UI.
-  Prior83 and final32 remain dependency-qualified separately; do not repeat them.
-  All remaining14 shards and check were NOT_RUN at authorization. C5 stays unchecked.
-  Authorized missing coverage now settled:19 SUMMARY/8 shards+71 PM/6 shards passed;
-  isolated Django check passed separately. All15 original300s/5s Jobs normal
-  complete-empty,2567 stable inputs; aggregate Job elapsed2210.134s,max214.870s.
-  Actual unique union205=90 newly qualified+83 dependency-reused+32 canonical assist;
-  no timeout/RED/duplicate counts credited. New JUnit headers agree with90 actual nodes.
-  Evidence:D:/AIGC/lists-c5-prepared-20261208-0840/run-report.json.
-  Prior failures remain preserved; no production/test/fixture/oracle edits in this
-  execution packet. Workspace/UI,whole C5 acceptance and parent truth-sync remain open.
-  PM predicate/API and CLI: app/domain/validation.py, app/api/__init__.py,
-  management/commands/project_run.py; preflight before every runtime lookup/composition.
-  Provider: provider_sync/app/api/access.py; reject unsupported query kinds after
-  owned Stage admission and before credential/adapter work.
-  PM services: project_runs,report_preparation,capture_archive,source_resolution,
-  summary_analysis,report_assists,report_completion; guard source operations only.
-  Keep archive bootstrap, series/policy, reads and stored cancellation semantics.
-  capture_archive.py is at400 lines: split its admission concern if needed,
-  never raise caps or compress unrelated code. Refine exact helper paths before edits.
-  First backend packet verifies frozen CLI/source-operations nodes plus affected
-  provider/PM consumers; workspace node remains pending, so C5 stays unchecked.
-  UI packet: ui_web facades project_reports/report_controls/report_daily, views
-  report_daily, stage_run/daily_preparation/preparation templates and report_daily.js.
-  Derive top-level capability facts from owned Stage, separate runtime readiness.
-  Carry facts through partial/error contexts; JS must not re-enable unsupported
-  choices after a bound refresh/changed_items error. Local series controls stay usable.
-  The same JS initializes reprepare forms: preparation.html must receive the
-  owned-Stage facts too, preserving supported dynamic-source reprepare behavior.
-  UI writer may add focused ui_web/tests/test_provider_list_workspace.py
-  and test_provider_list_workspace_browser.py; update only directly dependent
-  daily/query/run test fixtures if the required context contract needs them.
-  New visible copy owns locale/zh_Hans/LC_MESSAGES/django.po and compiled .mo.
-  Parent retains current-doc truth-sync and final ego-browser visual review.
-  Native UI/HTTP/browser/QA groups stay sequential300s/5s; size each from measured
-  costs, keep source frozen per group, and preserve existing frontend/.qa evidence.
-  Backend205-node proof is not repeated for UI-only edits without changed dependencies.
-  Owner directive2026-12-08 09:49: converge one complete visible UI slice with
-  capability/bound-error/dynamic-source/browser/QA proof; no style or architecture
-  expansion,no backend205 rerun absent dependency change. Preserve300s/5s ownership.
-  UI technical closure targets Dec8 without deadline extension or guarantee.
-  Deliver stopped reusable preview recipe for parent's ego review,then one focused
-  delta review/local commit and mandatory five-group replan; no automatic D/live work.
-  UI RED exposed existing CSRF multipart stream reread in daily_request_data;
-  refine UI owner to ui_web/report_daily_responses.py, consumed by daily create/
-  reprepare and meeting skip. Preserve64KiB admission; qualify those consumers.
-  First browser launch failed because isolated USERPROFILE lacked AppData shell
-  directories; test-owned Chrome environment will follow existing owned_ui_launch
-  layout,without runner/policy/deadline changes. Failed packet remains retained.
-  UI implemented owned-Stage facts in full/control contexts; daily and reprepare
-  retain dynamic selected-value behavior but hard-disable unsupported capture/AI.
-  Frozen workspace strict XPASS preceded its sole marker removal; C3 cleanup and
-  C5 constructor exception remain byte-unchanged. All10 C nodes pass normally.
-  Focused UI/consumer/design union55 pass; Chrome actual bound-error/htmx/dynamic
-  reprepare checks pass. Isolated Django and manifest static collection pass.
-  Read-only real-response preview QA:20 checks,light/dark1440/390,zero failures;
-  original QA retained,server/browser stopped normally. Parent owns ego review.
-  Evidence/preview recipe:D:/AIGC/lists-c5-ui-20261208-0948/run-report.json and README.md.
-  Final npm/i18n/assets/interface/OpenSpec/size/whitespace gates pass; fetched module
-  graph1496 files,62existing/0new. Composed compute_done12/12 uses freshC10 plus
-  unchanged qualifiedSUMMARY21; it is not visual or whole-program closure.
-  Final disposition2026-12-08 supersedes the pending statements above:
-  independent cd6be56b UI review found no blocking delta; coordinator verified197
-  artifact/13 source hashes,55 raw unique cases,C10 and9 normal/5 failed Job outcomes.
-  Coordinator viewed10 original Chrome screenshots across all five routes,
-  light/dark and desktop/390px,plus the independent ego desktop image.
-  Ego390px screenshot failed twice with PageUnresponsiveError; stopped without
-  a third retry,using verified Chrome rendering evidence rather than claiming ego PASS.
-  Parent read-only preview StopFile exited0 normally at160.003s,complete-empty;
-  TaskSpace3 finished with keep:[],no owned server/browser left running.
-  Current reporting guide and frontend recipe12.1 now describe the shipped behavior.
-  Final receipt:evidence/provider-list-c5-ui-proof.json; whole C technical group done.
-  No list-upload UI, D capture or live activation is authorized by this split.
-  Verify three C5 nodes, each owner regression set and required rendered UI gates.
-
-All use the approved ten frozen nodes/support, not rewritten assertions.
-Native packets retain explicit original ownership/bounds and synthetic-only state.
-Five-group budget ends in independent scoped review and re-plan, not automatic
-parent closure. Record each verified commit in this ledger; no second plan.
-
 ## Post-C Budget Replan: Fastest Credible Closure
-
-Recorded2026-12-08 after f8ba135. This replaces the open-ended execution sequence,
-not the retained requirements. Source: existing FC3's72RA/39parent classification,
-current-frontier deltas, the consumer matrix and C1-C5 receipts. No new repository-wide
-audit or native run was required. FC3's historical missing-C finding is superseded;
-its other unreviewed clauses are neither new defects nor passes.
-
-### External F1-F3 Disposition,2026-12-08
-
-Source: review-feedback-2026-12-08-dashboard-aib.md, unchanged. This is the
-coordinator's bounded source/contract review, not another independent signoff.
-No application imports, native tests, credentials or user database inspection.
-
-**F1: conditional control-flow finding accepted; current reachable-product
-classification not established. No speculative fix.**
-
-- summary_analysis.py:recover/advance check source capability before inspecting
-  stored cancellation. Given a valid unsupported-source dispatched attempt, the
-  reported refusal follows. The cancellation-retention contract is not disputed.
-- The missing premise is a supported producer of that record. Before C1,
-  app/domain/validation.py:validate_descriptor admitted only Jira jql or HSD
-  saved_query; both remain in supports_capture_query_kind. Verified against the
-  actual e6a6c66 parent, not inferred from current tests.
-- out/orm_repository.py:add_stage rejects definition changes; _stage verifies
-  stored descriptor/hash. app/domain/service.py:get_project changes source_status
-  only, never the stored query_kind. Archival, missing scope or registry drift
-  therefore cannot turn a dispatched jql/saved_query Stage into frozen_work_items.
-- Current submit, capture and prepare refuse frozen/unknown sources before
-  dispatch. Even before C5, the production JiraScopeResolver.resolve rejected
-  non-jql; ProviderAccessService.open_capture resolves before returning a lease,
-  and ProjectRunWorker.execute requires a complete capture before _analyze.
-  C1-C4 added immutable lists/catalog, not a production fixed-list capture producer.
-- The exposed low-level archive/summary APIs had fewer guards before ec896e7.
-  Therefore this review does NOT prove that arbitrary custom producers, manually
-  written state or future imports can never supply the condition. It establishes
-  no supported application producer in the inspected current/pre-C5 path, and
-  makes no assertion about actual user databases or all historical deployments.
-- A fake provider that newly supports frozen capture, a patched predicate or a
-  rewritten Stage would introduce the disputed premise, not prove current product
-  reachability. None was used. If an authentic supported producer/immutable input
-  is supplied, reopen this exact branch, reproduce without editing its identity,
-  and route cancellation under original contract/key/budget while retaining ordinary
-  unsupported recovery refusal. D/import/capability withdrawal must explicitly
-  carry this recovery case when their contract makes it reachable.
-- Reused control evidence: lists-c5-prepared-20261208-0840/pm-run/junit.xml has
-  six passing attempt-recovery cases, including both cancel-write-repair outcomes,
-  owner/revision/membership, absent lookup/original budget and undispatched refusal.
-  This file/its service inputs are unchanged. These six are not a reproduction
-  of the unsupported-source crossing; no new pass or full-consumer claim is made.
-
-**F2 accepted: integration is an earlier gate, not a runtime defect.**
-
-- .github/module-boundaries.exceptions.json has12 SUMMARY entries expiring
-  2026-12-09 and4 C1/OWN entries expiring2026-12-10.
-  check_module_boundaries.py:143-152 uses today <= expires_on for validity:
-  the first failure dates are Dec10 and Dec11 respectively, not the expiry dates.
-- Current local origin/main is0b4f3b880128bbcaacd68d385850f9898f7d45df;
-  HEAD33fb6c7 is36 commits ahead. No fetch was performed for this read-only
-  disposition, so this is not an assertion about the live remote.
-- Put the explicit integration decision before D product execution. When
-  publication is authorized, fetch/reconcile origin, run the current boundary
-  gate, integrate the approved candidate, then remove only transition exceptions
-  made unnecessary by that actual base. Do not pre-delete them against an old
-  base, extend dates, broaden a baseline or treat old G2's scoped approval as
-  permission to publish the36 later commits. Until authorized, integration stays
-  pending; a passed Dec8 gate cannot be carried across the expiry boundary.
-
-Follow-up after the14:20 resume: a fresh noninteractive `git fetch origin`
-confirms origin/main0b4f3b880128bbcaacd68d385850f9898f7d45df, an ancestor
-of88a849e with0 remote-only/37 local-only commits. Its module-boundaries config
-already contains the SUMMARY ownership/edge changes and the OWN edge. The exact
-config diff to HEAD has only the3 C1 file/public registrations.
-Therefore the13 older exceptions are genuinely post-integration debt and can
-be removed now without publishing the37 later commits, extending dates or
-loosening rules/baseline. The remaining3 C1 exceptions must stay until their
-actual integration; their first failing date is Dec11. The16-entry/Dec10
-failure statement above describes the pre-cleanup state, not the new frontier.
-No product behavior or current runtime evidence changes through this cleanup.
-Validation: the fetched-base boundary gate passes1499 files/62 baselined
-violations/0 problems. JSON comparison proves the3 retained exception objects
-equal the original first3 entries, including their original dates. Module
-rules and violation baseline are byte-unchanged; no product suite is warranted
-for removing these already-obsolete waivers.
-
-**F3 accepted: existing SoC semantics remain misleading, not fixed here.**
-
-- AIB orchestrator.py passes empty collateral to extraction/verification.
-  verification_agent.py marks ports >=0.9 and parameters >=0.85 as verified
-  using their original extraction citation; its prompt does not create an
-  independent evidence lookup, and token usage is0.
-- The selected Dashboard candidate does not promise SoC independent verification
-  or inherit SoC/AppPackage/profile qualification. The legacy field is only a
-  heuristic result and must not enter trusted fact acceptance.
-- This is an explicit capability exclusion for the narrow candidate, not a fix
-  to the still-existing SoC response or removal of the whole-topic finding.
-  A promised SoC entry needs a separately bounded semantic correction at the
-  producer and its consumers, or actual independent evidence. No RAG platform,
-  API rename, blanket App upgrade or AIB product edit is introduced in this packet.
-
-### Existing Dynamic-Source Candidate
-
-Candidate33fb6c70961b0d3ee8e6aa6dbf2e4dd637eab7dd, product delta through f8ba135;
-admitted ai-base-runtime0.1.1.dev12/source de8c007, wheel SHA256
-c90b1a7d6332ebbb701ae7fe9fd03d574983596d14abbe9f8de3c34c7d3639b9.
-Status PREPARED_NOT_ACCEPTED: selected identity and evidence scope, not a new
-packaged release, installation, live run or human acceptance.
-
-Its narrow user journey is existing Jira dynamic source -> report preparation ->
-editing/Save/reopen -> explicit Finalize -> next-day/week continuity.
-Retain original week/Save/RA68/inactivity evidence and the C5 changed-consumer
-checks under their existing composition limits; no new whole-week execution claim.
-Remaining actual provider/model, Outlook and human checks require named
-environments/targets and their own valid authority. No service starts here.
-D, attachments, historical import, M13 and all-App upgrades are not prerequisites
-for evaluating this narrow candidate; they remain requirements for their own
-promised scope and cannot disappear from whole-topic closure.
-
-### Remaining Work By Kind (Post-C Historical)
-
-| Kind | Retained scope | Smallest next disposition / exit |
-| --- | --- | --- |
-| Locally implemented and technically accepted | W3.LISTS.D: trusted list CLI and fixed-population capture | D.I1-I3 completed at product candidate73047e0, including current browser/visual proof and independent delta review. Publication and parent human acceptance remain separate; do not schedule another D implementation or broad suite. |
-| Contract plus implementation, not evidence-only | W3.DEPENDENCIES/ATTACHMENTS: grants and authorized linked-item/attachment bodies | Reuse existing capture/archive ports; define denied/revoked/partial coverage and limits before bodies can enter evidence. Current BODY_NOT_REQUESTED is honest exclusion, not completion. |
-| Contract plus implementation/proof unresolved | W3.REPLAN/W4.IMPORT; W7.DEPLOY/PROTECTION | Isolate source-closed import/original bytes, install/identity/rollback, backup/retention. Demonstrate the exact missing clause before coding; synthetic proof is allowed only under its approved packet. Real migration/remotes/activation remain separate. |
-| Existing core; exact evidence gaps or unreviewed wider clauses | W3.N1/R; W4.N1/INDEX/DELTA/EVIDENCE/R; W5.INPUT/APP/MIGRATE/CLIENT/ACCEPT/R; W6 rendering/publication; W7 manual run | Reuse the current bound proof and inspect only named unmatched assertions. Run a selector only for a demonstrably missing/invalidated claim. No automatic full205, full-week or full-family rerun; an unreviewed clause is not assumed implemented or absent. |
-| Independent artifact/consumer qualification | M13 and AIB Sample/RCA, SoC, Dashboard Query | Select exact intended consumer and immutable candidate identity first. Dashboard stays admitted dev12/de8c007; never overwrite dev12. Sample/RCA dev5 declarations are not installed proof. Legacy profiles use another engine; SoC stubs/confidence are not independent verification. Qualify or explicitly decide release applicability per consumer, not all-apps-on-HEAD. |
-| External authority or human outcome | RA12 HSD reference; RA38/40 Outlook/live; real provider/model/data; Checkpoint2 | Require authorized reference/environment and actual named acceptance. No policy workaround, invented HSD API, synthetic-as-live claim or automated human signoff. Code safe to prepare is distinct from permission to activate it. |
-| Explicit optional/deferred scope, still retained | W5.CHAT; W7.SCHEDULE/RA70-72; POST.CONTROL/OWNER | Do not put architecture cleanup before the user workflow. Scheduler/DST/missed work is not implemented by manual midnight. Any release exclusion needs explicit scope disposition; retained requirements do not disappear. |
-| Conditional environment proof, not a universal blocker | Remaining9 native L2 functions | Keep NOT_RUN_L2. Qualify in isolation only if the selected release consumes them; no shared-desktop PID/console run, no L2-zero prerequisite or ordinary Ctrl+C repeat. |
-
-### Execution Order And Stop Conditions
-
-1. Dispose F1 by reachability/contract evidence above; fix only if its valid producer
-   is established. Prepare the existing dynamic-source candidate and the near-term
-   F2 integration decision now, without waiting for D or broader new capabilities.
-2. Prepare the D-only contract and its producer/consumer acceptance mapping.
-   Keep bodies/import/protection and intended AIB consumers separate rather than
-   requiring all their decisions before the existing dynamic-source candidate.
-   Proposed next budget is three D increments: trusted CLI, fixed-population capture,
-   then joined UI/affected-consumer qualification and one delta review. This is a
-   proposal requiring one scope/oracle succession checkpoint; drafting and exact
-   safe preparation can continue under current authority without generic reapproval.
-3. Deliver retained authorized-body promises through existing capture/archive
-   boundaries: ungranted zero-read, revocation, redirects/limits and partial data
-   must be explicit before model evidence changes. Stop at missing provider authority;
-   do not turn BODY_NOT_REQUESTED into a completion claim.
-4. Locate the exact historical-import/data-protection gap, then implement only the
-   source-closed bytes/hash/idempotence/offline-read and synthetic restore delta.
-   Reuse the existing archive/migration scaffold; no real data or remote mutation.
-5. Qualify only intended AIB consumers with their immutable candidate identities;
-   keep source/wheel/integration/promotion/migration separate. Freeze the selected
-   user candidate, refresh only invalidated/missing selectors, perform one integration
-   delta review and the authorized external/human gates. Archive only after retained
-   requirements and Checkpoint2; no second runtime/daemon or new frontend.
-
-Resolve exact existing-core evidence gaps inside these packages, not as another
-full audit. Stop and replan after the three D increments, an exhausted bound or
-two equivalent failures. No unchecked requirement is relabelled deferred to meet
-a date; conditional scope exclusions apply only to their named candidate.
-
-Existing300s operation/5s failed cleanup and original creator ownership remain
-unchanged. Plan dates do not extend native deadlines. Passed product tests are not
-repeated for documentation edits; no new review is needed for unchanged backend code.
-
-### D Proposal Provenance
-
-The completed proposal-only draft/handoff is retained verbatim in this file at
-73047e0; its executable oracle originated at d7dc419. Current authority is
-provider-list-capture-approval.md and the15:13/16:36 checkpoints above, not that
-superseded draft. No additional history file or second ledger is introduced.
-Raw proposal packets remain `D:/AIGC/lists-d-proposal-20261208-1420`:
-cli-first exit3 before collection; cli-first-env1 one XFAIL; oracle-baseline24
-XFAIL; d6-kind-facts one revised XFAIL. These are historical failures/expected
-failures, never feature passes. Their commands, hashes and cleanup records remain
-in the original artifacts and Git record; no evidence was overwritten or rerun.
-
-### Approved D Execution Increments
-
-The15:13 checkpoint activates this bounded sequence, not another planning gate.
-One production writer; no parallel native jobs or input edits during a run.
-
-- [x] D.I1a / LISTS-D-1: implement trusted project_lists inspect/preview/confirm
-  via the existing public service, safe local-byte callback, safe JSON errors
-  and lowering-only limits. Own the command and narrowly required PM helpers,
-  focused implementation tests and current CLI/user docs. Verify the three D1
-  frozen nodes plus exact path-race/nonpositive-limit negatives; use original
-  Job300s/cleanup5s, no-dotenv nonhost/dev12. Remove only passing xfail markers.
-- [x] D.I1b / LISTS-D-2: qualify exact CLI replay before file/profile/deadline IO
-  with the fourth frozen CLI node. Keep original Stage/list/revision/audit and
-  confirm-byte authority; no compatibility branch or new replay journal.
-  This is the second substep of the same first increment, not a fourth increment.
-  I1 execution receipt,2026-12-08: code and four frozen assertions qualified
-  locally; the initial packet stopped at the module gate described below.
-  Evidence root `D:/AIGC/lists-d-cli-20261208/`: smoke1 PASS;
-  negatives-red14 failures at missing command in test bodies before production;
-  d1-first14 PASS/3 failures exposed Windows lstat/fstat ctime disagreement;
-  cross-SPI comparison now uses birthtime, while retained-fd change time is
-  checked before/after reading. d1-verified17 PASS; d2-verified1 PASS.
-  volume-red1 FAIL/1 PASS demonstrated missing mapped-network-drive rejection;
-  the private file loader now also checks Windows drive metadata.
-  cli-final29 PASS in6.72s pytest/9.777s Job: D1 three,D2 one,16 file/limit
-  regressions,8 foundation and1 unchanged C2 consumer. Each leaf retains
-  command.json,stdout.log,stderr.log,junit.xml,job.json. Green Jobs normal
-  complete-empty; failed Jobs exit1 with original-Job complete-empty cleanup.
-  All test inputs stayed unchanged during each300s/cleanup5s no-dotenv nonhost
-  selected-interpreter run; no real source/model/Git archive/console action.
-  compute_done on cli-final JUnit exits1: D1,D2 and the selected C2 consumer
-  available (3/17); other manifest IDs NOT_RUN in this packet,not regressed.
-  Isolated run_report_authoring_tests.py --django-check:0 issues,exit0.
-  boundary-first.json after fetch records exactly one new not_allowed edge:
-  project_management/management/commands/project_lists.py:17 ->
-  provider_sync/app/api/access_contracts.py. That failed packet changed no
-  rule/exception/baseline; its evidence remains immutable.
-  Initial size gate checked6 files,whitespace and strict OpenSpec PASS.
-  Frozen full-module AST differs only by the four xfail deletions; manifest,
-  both support files,C oracle and initial governance inputs matched HEAD.
-  cli-final JUnit SHA256:
-  1b773a9fc799ee10c6a647e11a74233364f2c30b1880ce5db27f3e6e2650e3fe.
-  The15:45 parent classification resolved the composition blocker without
-  changing product/tests or weakening the approved signature. Exact command
-  registration only; helper and all5 other management Python files remain
-  outside composition. No blanket allow,DTO re-export or violation waiver.
-  Fresh fetched boundary-composition-20261208-1545.json:1502 files,62 violations,
-  all baselined,0 problems. Config differs only by that composition path;
-  the one exact config_relaxed receipt expires2026-12-15,removable only after
-  authorized origin integration. Baseline Git blob039476fa56b46f43c4c9f55fba90861c755e717e
-  is unchanged; a raw git/working-byte probe first noticed existing CRLF,then
-  canonical Git blob comparison verified no baseline edit.
-  Reuse final29 and isolated Django check: only governance/docs changed since
-  those results. No product rerun or push. Final8-file size/whitespace and strict
-  OpenSpec gate precede the single bounded first-increment commit.
-- [x] D.I2: implement fixed lease/population/binding and archive/reuse in the
-  approved order D3 -> D5 -> D4, with separately identified owner checks.
-  Preserve worker partial stop, immutable principal and shared budget.
-  Stage capability succession atomically with its affected consumers; do not
-  publish an intermediate false capability or retire C5 before D6 qualifies.
-  Final integrated receipt,2026-12-08:
-  final-provider44 PASS (13 D producer nodes,8 authority negatives,9 gateway,
-  14 JQL adapter regressions),70.35s pytest/74.192s Job.
-  final-pm-capture5 PASS (3 partial,1 first binding,1 D6 HTTP),
-  153.33s pytest/156.399s Job. final-pm-reuse2 PASS (D4 worker/reuse and
-  unchanged complete-source batch reader),127.35s pytest/130.459s Job.
-  final-consumers22 PASS (7 C1-C4,6 admission,4 HTTP/form,5 dynamic capture),
-  129.93s pytest/132.872s Job. These four fresh strict packets total73 PASS,
-  no skips/XPASS. Every Job normal complete-empty, original300s/cleanup5s.
-  Parent d6-approved-cancellation5 PASS,93.01s pytest/96.277s Job, reused:
-  exact amended D6 plus4 deterministic cancel/budget nodes with --runxfail,
-  not XFAIL/XPASS. Product cancellation and its dependencies unchanged since;
-  removing the marker and retiring unrelated C5 functions requires no rerun.
-  Original d6-first failure remains evidence; the explicit16:36 oracle correction
-  removed an unsupported2s storage-settlement assumption, not a product fix.
-  authority-reuse-green3 PASS also retained: same product/test bytes for failed
-  final binding refusal and permitted missing-other-item reuse. This is carried
-  evidence, not added to the73 fresh count.
-  D1/D2 four-node evidence from cli-final29 at7e721fa remains valid: command,
-  list input/resolution, file helper and dependencies unchanged; no CLI rerun.
-  Scoped compute_done uses four final JUnits, parent D6 and cli-final:
-  exit1,10/17,C1-C4/D1-D6 available; SUMMARY1-7 NOT_RUN, not failures.
-  Thus19 D nodes are fresh in this packet plus1 parent-proven amended D6;
-  with4 unchanged CLI nodes all24 D nodes have dependency-bound evidence.
-  Only after these checks, retired the exact3 entire C5 functions:
-  test_cli_preflight_precedes_every_runtime_composition_boundary,
-  test_source_operations_refuse_without_business_or_external_effects,
-  test_local_bootstrap_series_and_workspace_remain_available_without_capture.
-  Historical bytes remain at7e721fa (and88a849e/C approval b66dbdb); no copy ledger.
-  SHA256 of UTF-8/LF def through final AST statement plus newline, respectively:
-  d615dab5dec6fdcc0fb947cd71dd4e88a21c98dc3c5babc19dce656c0dc3709c,
-  e088f9795ee8a22fda37bad8eaa503b885471f649ed4652f65e8833a4b1fc33b,
-  bc078a144dfae6f9c3b048f80bc5c786d781f2a8671d20ac333e4fc87b3748d0.
-  Full-module AST comparisons confirm only this retirement, xfail deletions
-  and the separately hash-verified approved D6 body. C1-C4/shared support,
-  SUMMARY files, manifest, cancellation code and all governance config unchanged.
-  Fetched module gate boundary-final.json:1506 files/62 baseline/0 problems;
-  isolated no-dotenv --django-check:0 issues. Size23 paths and strict OpenSpec
-  pass; first whitespace check found retirement trailing blanks, removed before
-  final gate. No new boundary exception or baseline change.
-  Docs impact:user/API/reference; current-baseline/project-reporting.md and
-  specs/project-reporting/spec.md now explain fixed capture, narrow partial reuse,
-  kind-vs-provider admission and pending-vs-canceled. Historical proposals retained.
-  Current HTTP HTML exports under final-consumers/pytest/:
-  test_supported_bound_error_pre0/workspace-frozen.html,workspace-frozen-zh.html,
-  workspace-bound-error.html; test_dynamic_workspace_keeps_c0/workspace-dynamic.html.
-  Browser file updated coherently but NOT_RUN. Parent I3 selectors are all3 nodes
-  in ui_web/tests/test_provider_list_workspace_browser.py: supported bound error
-  on load/swap, dynamic refresh/analysis and dynamic reprepare/manual controls.
-  Earlier attempts below are superseded, never relabelled PASS. All raw evidence
-  remains under `D:/AIGC/lists-d-capture-20261208/` (command/JUnit/logs/Job).
-  smoke15 PASS; d3-first2 XPASS; d3-volume-d5-red4 PASS/3 FAIL/1 XFAIL:
-  two intended fresh-profile REDs, plus implementation PartCoverage.reason_code
-  omission (not oracle damage). d3-volume-verified1 PASS/1 XPASS after fixing it.
-  d5-first9 PASS/10 XPASS/1 XFAIL exposed nullable offline display versus existing
-  archive identity contract. Stable-ID display fallback fixed it without changing
-  approval or public DTO; observed Jira keys remain actual provider values.
-  d5-archive-d4-red2 XPASS/3 XFAIL exposed full-membership/worker propagation gaps.
-  d4-first4 XPASS/170.59s established partial worker stop and narrow reuse.
-  d6-first1 HTTP XPASS/1 cancellation XFAIL: original test lines278-280 expected
-  canceled under2s/1s callback; actual cancel_requested. Retained observation
-  00000002.json records runtime_call_timeout, running snapshot,retry=observe,
-  no acknowledgement. summary_analysis.py:187-202 budgets local journal work;
-  guard193-194 correctly refused exhaustion. No blind rerun/product cancel fix.
-  Earlier conservative compute_done was2/17,D5/D6 pending,others NOT_RUN.
-  No C5 retirement occurred while blocked; original bytes remain at7e721fa.
-  authority-composition-red1 FAIL: unrelated default registry incorrectly caused
-  SOURCE_UNAVAILABLE. Original resolver plus PM catalog.registry_loader now owns
-  fresh records/settings/credential authority; no public constructor expansion,
-  fallback resolver/session or new config. authority-composition-green16 PASS/4.43s.
-  authority-reuse-red2 FAIL (DID NOT RAISE AnalysisError): actual final marker/
-  principal drift produced partial SOURCE_UNSTABLE/PRINCIPAL_CHANGED yet reused.
-  Reuse now allow-lists CAPTURE_DETAILS_PENDING and retains current snapshot,
-  complete membership/source key and verified accepted-material checks.
-  authority-reuse-green3 PASS/212.71s; both refusals and missing-other-item reuse
-  make no new archive/model effects. Strict dispatch/accept source checks unchanged.
-  All normal Jobs complete-empty; d3-volume-d5-red and both authority RED Jobs
-  retain exit1/emergency complete-empty within original5s. All operations300s.
-- [x] D.I3: parent-owned updated UI/browser qualification and one delta review.
-  D6 original cancellation/local configuration/HTTP kind facts/provider refusals
-  and JQL consumers already qualified in D.I2; approved C5 retirement is applied.
-  Run ui_web/tests/test_provider_list_workspace_browser.py, retain real rendered
-  page/theme/mobile QA and single independent delta review. No repeat of unrelated
-  C/SUMMARY/whole-topic suites; preserve C1-C4/SUMMARY bodies and original budgets.
-  Replan after this third increment, retaining body/import/protection/App/live
-  requirements rather than declaring parent completion.
-  Parent receipt,2026-12-08, product candidate73047e0:
-  `D:/AIGC/lists-d-ui-20261208/browser-controls`: all3 exact browser selectors
-  PASS35.68s pytest/39.048s Job, no skips/errors; actual report_daily.js load/swap,
-  supported frozen bound error and unchanged dynamic/reprepare/manual controls.
-  Parent authenticated all four final D.I2 JUnits (44/5/2/22) and normal Job
-  outcomes without rerunning them; D6 exact approved definition hash matched,
-  other D oracle ASTs changed only by xfail deletion, manifest/support unchanged.
-  `npm-check`: token/vendor/Milkdown/stylelint PASS;152 contrast pairs,0 failures.
-  `browser-qa` and `frontend/.qa/browser/report.json`:20/20 current-candidate
-  checks over5 routes,light/dark,1440x900/390x844; no reported overflow,console,
-  same-origin request or serious/critical accessibility failure.
-  `preview-data/manifest.json` binds original real Django response bytes/status:
-  frozen/en/zh and dynamic200; bound-error/reprepare400. Read-only visual preview
-  serves snapshots200 and rejects POST405; it is not end-to-end submission proof.
-  ego-lite2.2.1 TaskSpace5 captured all20 route/theme/width combinations without
-  screenshot retry; parent inspected every image plus full-page Chrome evidence.
-  Forms/error messages remain readable, controls stack at390 and current choices
-  remain visible; no candidate-specific visual blocker or styling change.
-  Browser-extension overlay in ego is not app UI or product acceptance evidence.
-  Own space finished with keep[], preview StopFile exit0 in80.502s, normal-empty.
-  All I3 owned Jobs use300s/cleanup5s, normal complete-empty, stable bound inputs.
-  Independent Architect Planner Reviewer d80aec6c reviewed d7dc419..73047e0:
-  no reachable scoped blocker, no concrete invalidation of carried evidence.
-  Its own `independent-review` packet:24 PASS,5.041s JUnit/8.114s Job,
-  root exit0,normal complete-empty,no emergency cleanup; parent verified raw files.
-  Review is independent-agent, not cross-vendor, and not whole-topic acceptance.
-  Pre-review size29 PASS over d7dc419 delta; whitespace and git diff --check PASS;
-  fetched boundary-pre-review.json1506 files/62 baseline/0 problems. An initial
-  unsupported whitespace --base argument was corrected, not a product failure.
-  Current human behavior docs remain correct from D.I2; I3 docs impact:none,
-  evidence/status only. No product tests rerun for this ledger update.
-
-Current-doc updates accompany each implemented behavior, not proposal-only
-status. D implementation stays local until separately authorized for publication.
-No product test is rerun merely for this checkpoint/manifest/status change;
-the24 proposal failures and unchanged prior proof keep their recorded scopes.
-
-### Post-P Budget Replan: Bounded Remaining Path
-
-The three P increments and scoped-read/raw-budget corrections are complete atfaa254a;
-origin/main was verified atfaa254aa235c37a345f459fa6656c47301661084.
-This is the required finite replan, not another P validation wave or full installation DR.
-C/D/E/F/G/H/P technical scopes are integrated; retained parent clauses remain open. Continuing
-owner authority covers planned decisions, not invented evidence or human outcomes.
-
-| Order / kind | Exact next boundary | Exit and limit |
-| --- | --- | --- |
-| Completed scope / do not repeat | W3.ATTACHMENTS H: observed primary Jira attachment custody, current raw access, original budgets and chosen-file output. | Integrateddf13084 with H41 and focused repair review; conditional direct-download subset only. No attachment AI purpose, parser, recursive expansion, universal Jira or live qualification inferred. |
-| Completed bounded protection / retained broader deployment | P project-only manual backup/inactive restore, CONTROL-bound historical reads, retention preview without deletion. | Integratedfaa254a with P22/Q8/QR3 and focused repair signoff. Installation/SDK-state recovery, actual encrypted target/adoption, network/MIG17, scheduling and deletion are not implied; qualify only if selected scope requires them. |
-| 3 / immutable consumer qualification | Intended AIB Sample/RCA, SoC, Dashboard Query and M13; Dashboard candidate stays dev12/de8c007. | Select and record each consumed artifact/engine before its focused check. Keep source/wheel/install/promotion separate. SoC verified semantics remain unresolved; profile presence or another consumer's PASS cannot qualify it. No blanket all-App upgrade or dev12 overwrite. |
-| 4 / evidence-only where still valid | Remaining W3-W7 existing-core assertions and SUMMARY1-7. | Reuse bound week/Save/RA68/ordinary-serve and existing consumer receipts at their actual layers. Refresh only a missing or invalidated assertion; final complete manifest is run once on the selected immutable candidate. No full205 rerun for this plan or fake-as-live substitution. |
-| 5 / external and human | HSD reference/RA12, actual provider/model/Outlook, named installation and Checkpoint2. | Existing private-reference denial remains a blocker, not a reason to try another access route. Require the permitted reference/environment and actual owner outcome. Automation cannot manufacture human acceptance or an unconditional closure date. |
-
-Each next implementation packet must name its acceptance IDs, owner, direct
-consumers, original execution bounds and stop condition before starting. Finish
-or return the packet after one implementation/verification/review increment;
-replan rather than appending unrelated verification work. Native L2 remains
-NOT_RUN unless needed by a selected consumer and explicitly isolated. Optional
-chat/scheduler and ownership redesign retain their recorded disposition; no
-silent scope deletion to claim overall closure.
-
-Publication is an independent integration action: C/D/E/F/G/H/P are now on origin/main.
-The eleven F registration receipts can retire against that actual remote baseline;
-none is extended. Previously retired C/D/E receipts stay retired.
-No product or environment change in this replan; current human docs need no update.
-
-### Timing And External Dependencies
-
-The Dec18 target and the invented Dec9/Dec10 prerequisite calendar in33fb6c7
-are withdrawn. There is no bounded estimate for D/bodies/import/protection from
-which that whole-topic date follows. The dates in the immutable prior frontier
-receipt are historical planning statements, not current execution authority.
-The old F2 Dec10/Dec11 failures are historical: all16 waivers were removed and
-published through2c276372. D/E and F registration receipts retired after their
-actual origin integration; no transition cutoff is a reason to revive or extend them.
-Prepare the dynamic-source candidate now; do not delay it to a guessed date.
-Give an engineering window only after the selected scope/oracle and work estimate
-exist. External reference, live/Outlook and human availability remain undated and
-cannot be replaced by synthetic results or another autonomous completion claim.
-
-Review-packet verification: size checked2 paths (including the untouched external
-feedback), whitespace/diff and strict OpenSpec pass. The local-reference boundary
-gate passes over1496 files with62 reported baseline/exception-governed violations;
-this is not a fetched-remote integration qualification or a post-expiry pass.
-Docs impact: none to shipped behavior; only this ledger's assessment/proposed
-sequence changes. Product code, frozen oracle and original receipts remain unchanged.
-No product/browser rerun, new accepted feature, whole-topic closure or archive.
-
+[Verbatim execution history](execution-history-2026-12-23-01.md).
 ## Fast Convergence Milestones
 
-The ordinary serve startup/page/one-Ctrl+C slice retains scoped human acceptance.
-The failed platform fixture experiment remains rolled back and is not resumed.
-Existing unaffected evidence may be carried only with explicit source/dependency
-binding. Historical test counts are not added to current candidate totals.
+Completed FC1-FC3 investigation/diagnostic history is preserved verbatim in
+`2d26f13:openspec/changes/add-provider-neutral-project-reporting/tasks.md` under this heading.
+Its intermediate "Next" instructions are historical, not new execution authority.
+Original failures, commands, source bindings and raw receipts remain unchanged.
 
-- [x] FC1 - Incremental review of c9cbdcc against f252308, with current evidence
-  hashes and a disposition for each of the nine remaining L2 functions. Keep
-  NOT_RUN for native L2; do not change production stop paths to clear a metric.
-  Verify: read-only delta review, exact selector/hash reconciliation and retained
-  seven-case receipt check. Exit: no unresolved delta blocker; gaps remain explicit.
-  Result: independent Architect Planner Reviewer after endpoint recovery accepted
-  the bounded delta with no blocking code findings. Static review verified11
-  original function ASTs,13 family hashes,9 L2 dispositions and the retained7-case
-  receipt. It did not rerun tests and is not cross-vendor/full-family acceptance.
-  The prior failed invocations remain failures, not reviews.
-- [x] FC2 - Consumer/capability/artifact matrix for Dashboard, runtime HEAD,
-  Sample/RCA AppPackages and legacy SoC/Query profiles. Distinguish declared,
-  installed and qualified identities; record SoC stub/trust limitations.
-  Verify: static source and manifest hashes, package declarations and engine wiring.
-  Exit: each consumer has an actual path, evidence boundary and explicit missing
-  qualification. This does not promote M13 or qualify an application by inspection.
-  Result: [matrix](consumer-qualification-matrix.md) and
-  [source bindings](evidence/fast-convergence-inventory.json);174 listed installed
-  files match, declarations and legacy/new execution chains remain distinguished.
-- [x] FC3 - Bind RA01-RA72 to current implementation and evidence; use the existing
-  39-row parent map rather than reimplementing completed children. Select only
-  missing, applicable, safe synthetic proofs with the repository runner and exact
-  nodes; separate host/nonhost and released/private runtime lanes.
-  Verify: complete unique RA mapping, existing-node checks, evidence dependency
-  checks, then focused tests only where justified. Exit: implemented-but-unproven,
-  missing implementation, deferred and external-only requirements are distinct.
-  Result: current-frontier classification plus independently reviewed
-  `evidence/fast-convergence-readonly-proof.json`; no whole-parent acceptance.
-  Inventory: [72 requirements](evidence/authoring-current-coverage.json) and
-  [current families](evidence/authoring-current-families.json). All mapped files
-  exist; family existence/46 overlapping G1 cases are not72 acceptance results.
-  Current bounded proofs: history3, authoring contract10, recovery7, all L0 for
-  process control with synthetic local IO and no native/provider/model dispatch.
-  Receipts: `fast-convergence-history-proof.json`, `fast-convergence-authoring-proof.json`,
-  `fast-convergence-recovery-proof.json` under evidence. Original assertions unchanged.
-  Remaining: exact mounted/joined dependency and assertion reconciliation;2 external
-  and3 scheduler cases stay separately unqualified/deferred.
-  Next packet: unchanged
-  `ui_web/tests/test_report_daily_ui_browser.py::TestReportDailyUiBrowser::test_shouldCarryEditablePersistentReferenceIntoActualNextDay`.
-  Reviewed fixture: temporary history Git/database, source/reference SPI doubles,
-  manual task calls forbidden, owned Playwright Chrome and retained Git Popen.
-  Repository runner inside original owned Job;300-second total plus5-second
-  failure cleanup, pinned Chrome executable, whitelist environment, no frame timer.
-  No legacy launcher/PID/console path; no user browser or shared service control.
-  Evidence root: `.tmp/fast-convergence-20261207-1739/two-day-mounted`;
-  inputs remain fixed during execution. This is not full RA67/week/live acceptance.
-  Result:1 setup failure, no page workflow reached, root exit1 in6.54s; original
-  Job emergency cleanup complete-empty, not normal qualification. All source and
-  Chrome bindings unchanged. [Failure receipt](evidence/fast-convergence-two-day-failure.json).
-  Local re-plan: an outside-checkout temporary root is the missing environment
-  prerequisite, not a product bug. Proposed fresh root
-  `D:\AIGC\m13-1207\fast-ad9eab6-two-day-v2` passes static ancestor/path checks.
-  Finish this failed wave before another dispatch; retain300s/5s and exact node.
-  Re-planned packet result:1 pass,0 failures/errors/skips; root exit0 and normal
-  complete-empty in145.73s, no emergency cleanup. Unchanged source/Chrome bindings,
-  20 UI/result artifacts,0 task calls and1 reference lookup. See
-  [two-day proof](evidence/fast-convergence-two-day-proof.json).
-  This establishes actual manual edit/save/reopen/finalize and next-day editable
-  reference inheritance, not AI-to-new-week/three-day/restart or all RA acceptance.
-  Next mounted selectors, all in `TestReportAssistBrowser`:
-  `test_shouldApplyDailyCandidateThenSaveItsProvenanceThroughMountedEditor`,
-  `test_shouldRejectCandidateAfterPaintOnlyChange`, and
-  `test_shouldKeepManualEditingAvailableWhenAiIsUnavailableInChinese`.
-  Fixtures exercise real mounted editors/services with a fake task SPI and fake
-  archive Git SPI; they do not prove embedded runtime/model execution.
-  Next persistence selector: `test_report_history_persistence_chain.py::`
-  `test_should_preserve_three_day_and_nextweek_semantics_and_original_six_files`.
-  This uses real temporary Git/ORM and a synthetic source, with retained Popen
-  cleanup. It proves service-layer continuity, not mounted full-week or restart.
-  Both are process-control L1; same released interpreter, no-dotenv repository
-  runner and owned Job as the successful two-day packet. No new product behavior
-  or current reader-document change is introduced by this evidence-only wave.
-  Result: mounted3 passed in22.93s pytest/26.09s Job; next-week1 passed in54.12s
-  pytest/56.62s Job. Each root exit0, normal complete-empty, no emergency cleanup;
-  1345 source bindings stable per packet. See
-  [receipt](evidence/fast-convergence-assist-nextweek-proof.json).
-  A distinct read-only Validation Engineer review of remaining acceptance gaps
-  failed at the same model endpoint; no review result and no further blind retry.
-  Source inspection: the week driver calls `project_full_stack.restart_app` and
-  `stop`; its ServiceLifecycleEngine defaults remain L2 on Windows. Do not execute
-  it merely because browser fixtures passed or an outer Job is present.
-  Supplementary RA43: new separate `TestReportAssistContinuityBrowser` proves
-  mounted AI Apply -> human replacement/red paint -> Save/reopen/browser Finalize,
-  then real-Git day2/day3 exact-note inheritance with DOM checks and immutable
-  original publication bytes. Task execution is synthetic; later Finalize calls
-  are service-level. This does not close full RA67/new-week or RA68/restart.
-  Successful packet:4 passed in102.68s pytest/105.85s Job, root exit0, normal
-  complete-empty, no emergency cleanup. Original assist class AST unchanged.
-  [Complete evidence](evidence/fast-convergence-joined43-proof.json) retains four
-  failed diagnostic packets: duplicate fixture catalog, protected FK, fake-SPI
-  metadata mismatch, and redirect-body diagnostics. All exited1 and completed
-  owned emergency cleanup; no product defect is inferred from these failures.
-  v3 stdout decoding also failed on a non-UTF8 error page; original bytes remain,
-  and later packets explicitly use UTF8 output without changing test assertions.
-  Resumed supplements: RA67 joined reference/day/week case passed once; RA68
-  two-process/cross-midnight recovery passed after one wrapper-only correction.
-  The original RA68 packet's test passed but its all-files stability check failed
-  on three coordinator documents; preserved as failed, not normal qualification.
-  No executing source/test changed between attempts. Independent Validation
-  Engineer then reviewed and reran exactly RA67+RA68 in one stable packet:
-  2 passed,185.12s pytest/188.49s Job, normal complete-empty, no emergency cleanup,
-  2512 inputs stable. [Independent receipt](evidence/fast-convergence-independent-workflow-proof.json).
-  RA67 preparation uses service API; AI/source/reference are synthetic. RA68 is
-  controlled exit after unknown submit, not power-loss/torn-write or live runtime.
-  The reviewer found no blocking defect in these supplements but explicitly kept
-  parent verdict NEEDS_FIX for remaining acceptance/retained-contract gaps.
-  Follow-up source assessment maps all72/39 rows without launching another suite.
-  [Completed assertion review](evidence/fast-convergence-assertion-review.json):
-  45 implemented-needs-evidence,19 partial assertions,1 partial implementation,
-  2 scoped proofs,2 external and3 deferred. None is automatically whole-RA PASS.
-  RA12 default HSD reference path is not established by Jira-only tests; RA29's
-  unavailable-AI test creates its draft before the failure injection. Original
-  RA67 appendix still requires a complete five-day/next-week flow, not only the
-  successful joined supplement. Fix/prove these exact gaps without weakening scope.
-  [Owner-boundary andRA29 proof](evidence/fast-convergence-owner-boundary-proof.json):
-  19 cases/12.72s Job and2 cases/4.27s Job, both normal complete-empty, no network,
-  no production changes;174 admitted runtime files match their manifest. Original
-  failed packets remain: relative selectors under outside cwd exited4 before tests;
-  newRA29 assertion initially named nonexistent RenderedReport.html. Fresh packets
-  fixed only absolute selectors/the new assertion's existing html_fragment field.
-  RA29 creates after AI-unavailability injection; fake source/archive still bound it
-  to service behavior rather than new native Git or full HTTP/browser qualification.
-  HSD reference authority fetch was explicitly denied for private-address policy.
-  No alternate retrieval or invented HSD API was attempted. RA12 stays blocked.
-  Full-week browser's legacy PID-based stop/restart remains L2; do not execute it
-  under an outer Job and call it safe. A retained-handle harness or isolated host
-  must be selected and verified separately before the mandatory full-week proof.
-  [RA29 independent delta review](evidence/fast-convergence-manual-create-review.json)
-  found no scoped blocker, preserved11 original ASTs and reran the2 exact cases:
-  1.42s pytest/3.606s Job, normal complete-empty,2515 stable inputs/no network.
-  The earlier static report stays a historical pre-supplement snapshot, not an
-  instruction to rerun these now-proven cases. Parent remains NOT CLOSED.
-  Coordinator selects the safe-supervisor route forRA67 rather than requesting
-  unsafe shared-desktop execution: retain original creation handles through normal
-  StopFile/restart, fail on foreign ownership, preserve all existing week assertions,
-  and independently review the controller before running any full-week native flow.
-  Implementation Engineer delivered `project_week_owned.py`, minimal week-browser
-  lifecycle injection,29 L0 model tests and current guide changes. No app/runtime or
-  engine edits. It holds original model/old-app/new-app Popen handles, signals unique
-  StopFiles and checks exit0 before restart. Old full-week CLI refuses unsafe use.
-  Its focused tests/Django/module/size/whitespace/OpenSpec gates passed; native
-  readiness/restart/cleanup and300s whole-week feasibility remain unverified.
-  The coordinator authorizes one independent synthetic native attempt only AFTER
-  the reviewer confirms ownership, unchanged oracle and no unresolved blocker.
-  First native attempt: independent review accepted ownership/oracle and reran29
-  model cases; native failed after25.09s before any day checkpoint because isolated
-  LOCALAPPDATA made Playwright channel discovery miss installed Chrome. Model/app
-  StopFiles both exited0, worker exited1 and outer emergency cleanup was complete-empty.
-  Raw record: `D:\AIGC\m13-1207\independent-ra67-owned-20261207-2020-9b2f`.
-  This is a harness environment failure, not a business defect or full-week pass.
-  The implementer added explicit approved executable/SHA binding and actual launch
-  argument positive/negative tests (35 L0 pass), preserving isolation and deadlines.
-  Coordinator permits one new packet only after independent delta review; no
-  restoration of ambient environment, old channel fallback or changed oracle.
-  Second attempt: explicit Chrome launched, but180000ms handshake timed out with
-  the non-default-data-directory warning. No day checkpoints; app/model stopped0,
-  outer failure cleanup empty. Raw: `independent-ra67-chrome-20261207-2028-6c8d`
-  under `D:\AIGC\m13-1207`. A policy warning alone was not assigned as root cause.
-  Exact-version Chromium158 source showed fail-closed handling of unavailable
-  default-directory resolution. Three controlled Win32 probes then established:
-  original layout and nonexistent standard layout return0x80070003; creating owned
-  USERPROFILE/AppData/Local andRoaming givesS_OK. The environment now uses those
-  coherent paths; no policies/security flags/user-profile data were changed.
-  One minimal blank-page Chrome handshake passed4.734s normal complete-empty;
-  policy-signature warning persisted without blocking. This is not a full-week pass.
-  Raw diagnosis: `D:\AIGC\m13-1207\ra67-known-folder-20261207-2037-impl`.
-  Coordinator authorizes one new week attempt only after independent layout review.
-- [ ] FC4 - Select the release/acceptance packet from FC1-FC3 facts. Complete
-  authorized safe implementation and consumer checks for retained contracts;
-  stop only at a concrete live/data/human or newly required contract decision.
-  M13 promotion requires a distinct immutable artifact and consumer/migration
-  qualification, never overwriting dev12. No full-parent archive while retained
-  requirements or required independent/human acceptance are open.
-  Priority: current Dashboard joined user workflow first; M13 immutable consumer
-  qualification second; other AppPackages/profile convergence remains explicit.
-  Full close still needs independent delta signoff and retained live/human gates.
-  Do not repeat ordinary Ctrl+C or call the two-day fake-provider/manual flow live AI.
-  M13 read-only preflight did not establish HEAD equivalence: wheel ea372942
-  matched its recorded hash, but comparison stopped at source mismatch
-  `ai_base_runtime/testkit/host_support/_resource_observer.py` against AIB6738dc8.
-  Complete difference attribution remains open; no private candidate was executed,
-  installed, promoted or modified. Do not equate version or source ancestor with
-  identical testkit behavior, and do not reactivate the old bounded qualification.
-  Complete attribution now supersedes that provisional uncertainty: all178 wheel
-  and private installed files match the original manifest; only4 source files
-  differ byCRLF/LF, with normalized content equal and no runtime-source Git delta
-  fromcc42b7a to6738dc8. [Attribution](evidence/fast-convergence-m13-attribution.json).
-  This is source/artifact analysis only, not candidate activation or qualification.
+- [x] FC1 - Bounded independent delta review and nine explicit L2 dispositions;
+  native L2 stays NOT_RUN unless a selected consumer requires an isolated check.
+- [x] FC2 - Actual engine/artifact/consumer identities distinguished; see
+  [matrix](consumer-qualification-matrix.md) and `evidence/fast-convergence-inventory.json`.
+- [x] FC3 - RA72/parent39 classification, not whole-requirement acceptance. Later
+  `evidence/fast-convergence-current-frontier.json`, `fast-convergence-readonly-proof.json`,
+  `fast-convergence-complete-week.json` and `fast-convergence-summary-manifest.json`
+  supersede the original pending week/RA29/SUMMARY statements within their scopes.
+  SUMMARY21/7of7, composed synthetic week, four mounted Save and separate RA68
+  proofs exist; retain their actual source/fixture/runtime boundaries, not a sum of counts.
+  Old M13 attribution did not readmit the contaminated environment; replacement receipts govern.
+- [ ] FC4 - Original-delivery acceptance, decomposed below. Full-parent completion
+  remains distinct; no feature/oracle removal or automatic archive.
 
-FC1-FC3 evidence changes use strict OpenSpec validation, size and whitespace gates.
-Behavior changes additionally use their focused tests and module/Django gates.
-Do not rerun product/browser suites merely because the plan or matrix changed.
-First resumed increment: strict OpenSpec, size9, whitespace and module boundaries
-(1472 files;62 existing baseline entries) passed. Static receipt inspection first
-failed because the shell-side checker decoded UTF-8 JSON with Windows cp1252;
-JSON byte decoding corrected that inspection only. No test or evidence was altered,
-and the subsequent hash/72-ID/9-selector/20-case check passed.
+## Current Delivery Convergence
+
+2026-12-12 owner selected original Dashboard+AIB delivery first and authorized plan
+correction/worktree consolidation. This section supersedes the execution order in
+Post-C/Post-P and historical FC1-FC3, not their contracts or evidence. One coordinator,
+`main_executor_cc`, owns both repositories; this file remains the only execution ledger.
+
+### Standing Goal And Continuation Authority
+
+Owner directive2026-12-12: keep this plan current and continue executing it until the
+original Dashboard+AIB topic is closed. `main_executor_cc` is the primary executor;
+selected-delivery readiness, green packets and handoff completion are intermediate results.
+The earlier original-delivery-first decision still stands: preserved SoC extraction
+and its full product roadmap are not silently reactivated by this standing goal.
+
+Closure requires all of the following, not a percentage or an accumulated test count:
+1. Every retained original requirement/consumer has accepted evidence or an explicit
+   owner-approved scope disposition; an open requirement cannot disappear behind a summary.
+2. Applicable implementation, immutable-artifact/consumer and final strict acceptance
+   gates pass with the required freshness and source/fixture/runtime binding.
+3. Required independent review findings are resolved; unavailable review is a blocker,
+   not a substitute PASS. Actual external qualification and human Checkpoint2 are recorded.
+4. Only then perform authorized integration/publication and R2 truth-sync/archive;
+   code publication, data-Git export and runtime/data activation retain separate authority.
+
+Continue ordinary in-scope implementation, diagnosis and local isolated verification
+without routine permission questions. At each packet boundary update this ledger and
+select the next ready packet. Re-plan at the existing budget boundary; do not expand
+the topic or weaken frozen oracles to maintain activity. When blocked on an external
+reference, authorization, review or human outcome, name the precise input/owner needed
+and continue independent ready work. If none remains, report BLOCKED with the next
+resume condition; never claim closure or manufacture human approval. This is durable
+session-to-session execution policy, not a promise of a background process after exit.
+
+### Assessment And Exit Boundaries
+
+Keep the modular monolith and public task-run boundary. Dashboard owns source eligibility,
+trusted-summary adoption and editorial publication; AIB owns execution facts. Keep
+source/analysis/editorial baselines separate. Do not add another engine, unify hosts,
+upgrade every consumer to HEAD or build new SoC features to qualify existing reporting.
+
+Two exits prevent indefinite scope growth without inventing completion:
+- **Selected delivery ready:** exact selected consumer/journey/artifact identities,
+  applicable existing acceptance clauses, bounded independent review and required
+  external/human outcomes are established; list every exclusion beside that claim.
+- **Parent change closed:** all retained requirements plus full fresh acceptance and
+  Checkpoint2 satisfy the existing R2 policy. Selected delivery readiness cannot archive it.
+  Explicit external blockers or deferred product work are not engineering PASS.
+
+| Surface | Current disposition | Necessary next check, not a new product programme |
+| --- | --- | --- |
+| Dashboard reporting | dev12/de8c007; C/D/E/F/G/H/P technical scopes integrated | Reconcile final-source evidence for capture/summary/adoption/edit/Save/Finalize/reopen/continuity and original-key recovery; do not reimplement completed children. |
+| Sample/RCA new Apps | Appdev3+SDKdev14 scoped installed/HTTP/browser proof | Verify exact consumed artifacts and changed dependencies; rerun only invalidated App assertions, not all SDK capabilities. |
+| Legacy RCA/SoC safety | Latest-review/finalize binding and honest unverifiable qualified | Preserve scoped safety results; neither new-App installation nor independent SoC verification is implied. |
+| Query, M13 promotion, Shell/legacy removal | Retained separate consumer/deployment obligations | Identify exact retained clause and selected entry; never infer a dependency on the reporting journey from their shared AIB name. No silent waiver or unqualified support claim. |
+| HSD/RA12, live/Outlook/RA38/40, real migration | HSD datasource temporarily parked by owner2026-12-17; selected Outlook sample qualified; Jira/live, applicable deployment and human gates remain separate | Evaluate the Jira-only delivery first. Preserve HSD refusal and evidence without requiring its activation; do not substitute synthetic proof for real Jira/model qualification or infer migration authority. |
+| SoC extraction/full pipeline, optional Chat/scheduler | Extraction preserved separately by owner decision; optional features remain disabled | No strict644 batch, new SDK/App artifact or downstream domain implementation on this delivery path. Existing frozen obligations remain. |
+
+### 快速收敛重排（owner指令2026-12-14）
+
+本节取代此前“所有补充反例齐备才进入I1”的执行顺序；不删原9场景或原47断言，不把任何适用发现延期为“已解决”。此前PREP过程记录及失败回执保留为历史，不再另设相互竞争的执行前沿。
+- 准备扩张立即停止。此前45/20/25/30分钟子包不构成可反复重置的阶段预算；不再因换节点、换包名或多写XFAIL续期。
+- 最后一次最小冻结收口的累计窗口固定为2026-12-14T11:58:47+08:00至12:28:47+08:00，包含核对、审查、修正和记录。到点按实际结果判断：满足最小冻结则进入I1；否则仅报告具体未决业务契约及最小处理动作，不另开广泛准备包、放宽断言或假称冻结。
+- 冻结前只解决身份/权限/恢复/预算/接受与读取语义，以及九场景可执行业务断言和必要profile/schema。内部类名、文件拆分、缓存/DTO装配属于实现绑定，不再成为新审批事项；其变更须保持冻结业务断言和接口语义。
+- 现有补充反例保留并按对应实现边界执行；可增加开发测试，但不能修改冻结业务断言。XFAIL只表示待实现，不进入完成分子。
+- I1先连通纵向路径，I2完成同一交付的剩余权限/恢复/预算/篡改义务。I1不实现的入口须fail-closed；不得把等待中的安全问题变成可执行旁路。
+- 准备或实现节点不能自行宣布审查关闭。每个适用发现须有修复及验证，或有明确依据的“不适用”判定；未验证的草案修正仍为open。
+- 首个实现包从第一次生产编辑开始计累计180分钟，含实现、诊断、验证、审查和回执；这是检查/重排上限，不是完成承诺。I2在I1实际结果基础上冻结自身预算；同一假设两次等价失败立即换证据/切片，不提高测试超时。
+
+| 收敛指标 | 本次重排基线 | 下一次更新条件 |
+| --- | --- | --- |
+| 新分片已关闭必需要求 | 0/9；旧47及其他限定证明另列，不混算 | 满足对应冻结断言及消费者/审查出口才增加 |
+| 已识别未决业务契约决定 | 0；已确定范围内的身份、授权、预算、投影与读取选择不再反复议案化 | 新发现真实业务歧义才增加；缺代码/补充测试不算新的owner决定 |
+| 新分片真实连通路径 | 0 | I1的primary-only installed-dev12完整闭环实际通过后记1 |
+| 阻塞分类及责任 | 实现/验证：main_executor_cc；外部/人工：owner | 只更新具体阻塞及解除证据，不按测试/节点数量记进度 |
+
+| 准备审查问题 | 处置及必需验证出口（不是关闭声明） |
+| --- | --- |
+| 历史同文引用／夹具误拒绝 | 保留全部历史与来源身份，修正夹具；I1连通后跑历史消费者反例 |
+| lossless覆盖及重算hash | 完整输入、实际发送区间和source绑定契约保留；基本覆盖在I1，补充破坏反例在I2 |
+| 投影与真实运行结果混淆 | schema/单值选择/refs映射已选；I1必须以原merge结果＋独立投影完成真实读回 |
+| reader信任自报候选/hash | 原始子journal绑定及重建是I1机制；篡改反例为I2必需出口，不能标为已修复 |
+| 新profile用途／历史材料旁路 | I1新fragment recipe的supplemental选择零dispatch拒绝，旧@4行为不变；I2完成双profile及历史/uncited用途证明才开放 |
+| primary权限／coverage/CAS | 入口和每次新dispatch/final-accept的基础拒绝从I1保留；所有适用窗口在I2闭合 |
+
+| 外部／人工门 | owner需要提供的最小决定或结果 | main可做但不越权的准备 |
+| --- | --- | --- |
+| HSD（owner暂时搁置） | 2026-12-17明确暂不作为数据源，当前先评估Jira功能；并非HSD通过或新调用授权 | 保留既有离线/有限读取证据与fail-closed边界，不追加HSD研究、请求或适配器实现；恢复该数据源另行明确 |
+| 已选本机部署／人工观察 | 已选D:/AIGC/reporting-deployment-20261216与空业务数据；限定启停/冷启动已验证，仍需真实用户操作及后续持续运行owner决定 | 当前安全停止，实例README提供明确持有SLE所有权的限时手动入口；其help已检查、未新增运行，不安装常驻服务/启动8017 |
+| 旧state／数据remote | 本次owner选择新空数据、旧store保留不动且不导出；后续任何迁移/remote目的地与actor仍须单独明确，不继承代码origin | 不删除、迁移或导出实际旧数据；本次限定新根操作不能证明任意旧store的恢复/退役 |
+| Outlook／live | 指定客户端与空草稿接收观察；真实provider/model另给账户/范围/成本边界 | 合成HTML/原生链路资格保持限定，不发送邮件或实模请求 |
+| Checkpoint2 | owner对明确候选和保留限制的实际接受结果 | 交付一页候选/证据/限制清单；不代替人工签核或自动归档 |
+
+### Bounded Execution Packets
+
+- [x] W5.FRAG.ENTRY.PREP - [Explicit entry contract](fragment-entry-contract-2026-12-18.md)定义五组入口验收，独立有界设计复核完成；现有九个fragment业务场景与56/242不改。基线smoke2正常通过；新请求16先2RED/14对照PASS，再按G1定向29通过。后续准入/worker用例均在其生产修复前建立真实RED；不是整项实现或最终资格完成。
+- [x] W5.FRAG.ENTRY.IMPL - Explicit ordinary request3/admission4, real profile pair, worker/recovery and bilingual UI implemented with original identity/budget guards. Common association/capture-fence construction replaces per-kind bypasses. Current135 unique cases/166 executions/15 normal-empty Jobs, installed dev12 and mounted UI passed; independent authority gate complete1/1 after3 retained FAILs. [Implementation receipt](evidence/jira-fragment-entry-implementation-2026-12-19.json). Original180min/replan clocks remain historical overruns, not reset; final qualification is separate.
+- [x] W5.FRAG.ENTRY.QUAL - Current135 unique direct/consumer/installed-runtime/mounted-UI cases and offline frontend checks passed; independent authority review complete1/1. Whole-clean34a4a52 then passed fresh242/242 and compute_done56/56 in242 normal-empty Jobs; source/runtime/environment/commit/tree/blob and unchanged27 frozen files independently verified. [New candidate proof](evidence/final-fragment-entry-acceptance-2026-12-19.json). Real provider/model and human acceptance remain separate.
+- [ ] JIRA.LIVE.20261218 - Original fixed1-item source capture complete; public archive readback verifies facts/comments/history, stable identity plus original snapshot key,1 snapshot/7 pages/453683bytes and exact Git receipt. Readback Job normal-empty; original capture wrapper and first readback failures remain failures with complete emergency cleanup. ARCHIVE_BUSY resolved through original owner partial-finalization, never marker deletion or intent rewrite. At the earlier source-only stage, cumulative15 Jira reservations/15MiB/0 model; old1-request recovery charge imported, no refunds/resets. [Source-only evidence](evidence/jira-source-capture-2026-12-21.json). Earlier [offline readiness](evidence/jira-live-readiness-2026-12-20.json) and [manual startup expiry](evidence/jira-manual-live-expiry-2026-12-20.json) retain their historical zero-call meanings; later manual recovery ended terminal RUN_INTERRUPTED. Source success is not live model/ordinary Run/report qualification. Auto subsequently permitted the concrete Run after scoped Environment configuration; it ended partial before analysis because link metadata was truncated. Historical cumulative22 Jira reservations/22MiB/0 model at that stop (current carry29/29MiB/0 is bound in the frontier); actual model/report qualification, human acceptance and main/archive remain open. See the 2026-12-22 resumption receipt; no policy bypass.
+- [x] W5.FRAG.PREP - 2026-12-14最小契约冻结完成（59+1预期XFAIL、原47相等、OpenSpec/size/whitespace/module gates；非feature PASS、非审查发现关闭）：原9业务场景、profile输入输出与身份、原key/deadline/预算、授权边界、接受投影与原执行事实分离、读取重建。保留原47行为/selector；核对已写断言与场景映射、最低必要schema/接口和original47 equality。内部类名/文件拆分/缓存组织不再单独阻塞冻结；补充开发反例随实现增加，不改已冻结业务断言。累计收口时限和发现处置见下方重排。
+- [x] W5.FRAG.I1 - 限定primary-only checkpoint已于303a5cfe1b764bc16b443fdeb438c7a493a3ce47提交并推送，2026-12-14T17:18:13Z核验远端同SHA；产品及元数据独立gate各1/1、0pending，资格与复用边界见evidence/w5-fragment-i1-qualification-2026-12-15.json。原窗口未完成，后续经owner逐次批准的修复/审查与睡眠期间自主授权收口，不回写原窗口成绩。原累计实现窗口2026-12-14T04:46:45Z至07:46:45Z（180min，包含诊断/验证/审查/证据；外部原始记录`D:/AIGC/reporting-convergence-20261212/w5-i1-original-budget.json`，重试不重置）。第一实现包改为真实primary-only纵向切片：一个>64KiB合成工单→两个fragment→claim-ID选择merge→一次接受→重开→生产report reader，installed dev12＋scripted模型。planner仍纯函数；复用现有journal/TaskRunPort。原身份/权限/一次dispatch/原key恢复/预算与不可变记录的基础保护必须同片实现；新fragment recipe尚未支持的supplemental输入在任何dispatch前明确拒绝，旧@4行为不变。TDD及聚焦独立审查后发布限定可运行包，不宣称9项或topic完成。
+- [x] W5.FRAG.I2 - 限定实现/聚焦资格/独立审查checkpoint a03fd2470fc069931189fcab49195d928940a43c已提交并推送，2026-12-14T23:11:20Z核验code-origin远端同SHA；同一I2gate complete1/1、0pending，两个授权P1真实关闭。之后的fresh56 compute_done及外部/人工门仍单列，不冒充本checkpoint。工作候选已实现同一retained grant/revision/capture/source/snapshot的精确fragment@1＋merge@1/profile-definition/model授权、历史重建、完整direct/inherited依赖及prepare/每次新dispatch/finalaccept当前检查；复用既有purpose owners，未新增运行引擎。真实producer RED→完整正向及installed dev12原生正向、双授权撤权/uncited、历史A→B、reader十四例、overflow和必要旧消费者已获限定证明，见D:/AIGC/reporting-convergence-20261212/w5-i2-handoff-01.json；首轮独立2个P1的同类修复和新限定资格另绑定w5-i2-authfix-handoff-01.json，实际fresh changed-class复核已关闭两类发现，不仅凭测试通过勾选。历史夹具仅经独立依据修正调度，四个冻结oracle文件全部Assert AST保持相等。I1未知/settlement/cancel/order未变分支按明确依赖复用。独立changed-authority gate及publication已实际收口；这不等于全九场景/topic或fresh56完成。所有适用审查发现须实际验证关闭；无第三实现包或放宽范围，除非按台账重新评估。真实provider/model/state及Checkpoint2仍独立。
+
+- [x] FC4.1 - **Evidence difference, once.** 2026-12-16：consumer matrix已逐项绑定当前profile5、新旧分支/fixture及外部具体动作；独立只读planning不是counted review，FC4.3审查仍独立。 Start from FC3 plus C/D/E/F/G/H/P and
+  current AIB receipts, not a new architecture sweep. For each selected journey,
+  record in the existing consumer matrix: retained clause/test id, actual producer
+  and consumer, source/test/fixture/runtime identity, reusable receipt and rationale,
+  exact missing observation or implementation, and its blocking/nonblocking disposition.
+  Verify current paths and receipt bindings; changed documentation alone does not
+  invalidate product evidence. Expensive runs require the smallest named gap first.
+  Exit: every selected clause has either usable proof or one concrete next action;
+  unresolved scope stays OPEN, never "probably complete". Budget: one reconciliation
+  session; after60 minutes on an unresolved boundary, report it rather than expanding scope.
+- [x] FC4.2 - **Only demonstrated gaps.** F1/helper/batch-only读取与CAS修正各有直接证明及独立门；最终8e81589工程候选已fresh242通过。当前对账未发现必须追加的产品实现或selector，不为纯元数据再起新实现包。 One contract/consumer outcome per packet,
+  TDD for a real behavior defect; add missing proof without changing correct code.
+  Preserve frozen assertions, keys, grants, deadlines and artifact identities.
+  Run direct plus affected-consumer checks using the existing isolated recipes;
+  keep host/nonhost lanes separate and retain each lane's approved operation/cleanup
+  bounds. No ambient pytest, shared8017, rewritten runner platform or blanket L2 sweep.
+  Exit each packet at its exact acceptance ids and independent changed-boundary review.
+  Budget: at most two new implementation packets before mandatory re-plan; no packet
+  if FC4.1 finds no product gap. Two equivalent failures without new facts change the
+  hypothesis, not the oracle. SDK work needs a reproduced public-seam deficit first.
+- [x] FC4.3 - **Bind the final selected candidate.** 2026-12-16：fresh242/56、输入及正常owned清理核验完成；独立发布gate complete1/1、零发现。外层detached shell退出未知保留，非owned测试Job结果替代。Freeze the final product/test/
+  fixture/runtime inputs after repairs. Stage no inherited SoC WIP. Run required
+  final acceptance with strict xfail, fresh per-lane JUnit and genuine cleanup proof.
+  The owner-amended Dashboard manifest has56 features/242 distinct selectors,
+  SHA25627cbf52ca1646af1451e5b62bf0186f65a1b2a4ac54373413ee40cf03ded8b34; its original47/189 remain unchanged.
+  Full-manifest claims require `scripts/compute_done.py <feature_list.json> <junit...>`
+  over every manifest selector; all shards must bind that same final candidate.
+  Scoped evidence stays scoped and cannot stand in for this gate or all RA72/parent39.
+  Reuse unaffected higher-layer receipts with explicit dependency rationale; refresh
+  invalidated mounted/joined consumers once after fixes, not after each docs edit.
+  Finish with one bounded independent release review, fixing only confirmed findings
+  and affected consumers. Do not claim exact-pass/cross-vendor review without its receipt.
+- [ ] FC4.4 - **External and human acceptance.** Present the selected candidate and
+  precise open HSD/live/Outlook/deployment/owner actions without waiting to disclose them
+  until engineering ends. Actual calls, migrations, exports and promotion require their
+  named authority. Record real human outcome, not a tool pass. No promised completion
+  date while those inputs or availability are unknown; no automatic parent archive.
+
+### Worktree Ownership And Integration
+
+| Role | Checkout | Branch / baseline |
+| --- | --- | --- |
+| Primary Dashboard writer | `C:/Users/lsheng2/orca/workspaces/scrum_dashboard/ponyfish` | `lsheng2/reporting-convergence`, renamed from `lsheng2/chore-hi`; baseline2d26f13 |
+| Clean AIB companion | `C:/Users/lsheng2/orca/workspaces/Report_creater_agent/aib-convergence` | `lsheng2/aib-convergence`; baseline91cf9e0; Orca child, no agent/setup activation |
+| Dashboard handoff source | `D:/AIGC/scrum_dashboard` | `main` at2d26f13; preserve dirty metadata/original feedback, no further execution-state writes |
+| AIB parked candidate | `D:/AIGC/Report_creater_agent` | `main` at91cf9e0 plus36 untouched SoC candidate paths; do not import into clean lane |
+
+The pause packet's `candidate_source` also matches all36 raw hashes. Branch refs alone
+cannot preserve untracked work; keep both candidate copies and the original sealed evidence.
+At takeover, dev12-consumer-unblock and f17/module-boundaries are clean ancestors of
+Dashboard main (403/405 commits behind, zero unique); both detached historical bases
+are also integrated. No merge is necessary. They are not new execution targets and are
+not deleted. Orca labels designate ownership; they neither stop an agent nor enforce OS read-only.
+For later integration, inspect divergence/dirty paths again, use an exact reviewed
+allowlist, and merge only qualified commits. Never reset/stash/clean the old main to
+make a merge convenient. This request allows necessary consolidation, not automatic
+push, data-Git export, real-state promotion or deleting original worktrees/evidence.
+No production commits were made during this assessment. Publication remains separate.
 
 ## G1: One Contract And Execution Package
 
@@ -1126,9 +677,12 @@ already describe the approved ordinary serve behavior.
 
 ## Stop Rules And Reporting
 
-- After three unsuccessful repairs of the same failure, stop and question the approach.
-  Do not use identical retries as diagnosis or erase earlier failures.
-- Stop when the approved total time cap is reached; report cause and remaining work.
+- Historical fixed repair-count and qualification-campaign wall-clock stops are superseded
+  prospectively by the 2026-12-24/25 owner directions; prior stops/receipts stay unchanged.
+  Change hypothesis or seek neutral review after equivalent failures; never use identical
+  retries as diagnosis, erase failures or extend an existing operation/request deadline.
+- Operation/cleanup/input/output/real-spend limits and tool/data/acceptance boundaries remain
+  binding. Stop the affected action on a permission denial; do not reroute it through a peer.
 - New prerequisites default to post-merge. Promote one only with evidence that omitting
   it would regress main, and explain that reason in the next report.
 - Report after each step: outcome, evidence paths, passed/failed/skipped by lane,
@@ -1198,3 +752,23 @@ unchecked summary. Historical source/runtime evidence is not blanket current acc
 - [ ] W7.PROTECTION - Backup/retention/remote/scheduling activation boundaries.
 - [ ] W7.SCHEDULE - Optional disabled scheduler; no automatic finalization.
 - [ ] CLOSE.R - Parent integration, separately authorized live qualification and unresolved items.
+
+### RC4 Follow-up Entry - One Newly Authorized Execution
+RC4 follow-up entry: f4cc6ac97b243f397df6bd8f72f407df5c8f6dfc; admitted dev12/profile/frozen assertions unchanged.
+Current qualification: fresh434 = new9 + consumer183 + exact242; compute56/56; committed raw bytes and origin SHA bound.
+Controller v5 sources32adcd49; fresh155/2 normal-empty Jobs parent verified; neutral scoped review PASS, no blockers.
+RC1/RC2: retained d401 evidence under explicit unchanged-dependency/current sentinel/environment applicability; no new timing median.
+New owner grant: carry Jira36/36MiB/model1; cumulative200 requests/46MiB/20models; this run added10MiB/model3/capture1 maximum.
+Original approved fixed Jira scope/principal/model only; fresh isolated project/stage/archive/native store in rc4-1225-02.
+Immutable window UTC 2026-12-25T10:58:06.183768+00:00 through 2026-12-25T11:13:06.183768+00:00; Job300/cleanup5 unchanged.
+Failure stops; no retry/second capture/refund/rekey/deadline reset. Old STOP unchanged. A5 only on new PASS; no Finalize/Checkpoint2/main/archive/email/scheduling/8017.
+
+### RC4 Current Entry - One Newly Authorized Execution
+RC4 current entry: engineering e2f99df564d48b150d1f8ebb96f56d0ff97b2b4e; dev12, original frozen242 and runtime bounds unchanged.
+Engineering qualification: linked644 normal cases, exact original242 compute56/56; publication/source binding and current fragment2/merge1 proved.
+Helper v6 final330 one normal Job and fresh independent51 checked; exact review clean1/1, zero pending; selected intent02 and controller04 pinned.
+Fresh readonly RC1 N2 and current private baseline481a5a3f: retained history/ACL/260 physical inputs/catalog25 rows rechecked; not fresh authentication.
+Actual owner grant: carry Jira43/43MiB/model2; cumulative200 requests/53MiB/20models; this run maximum10MiB/capture1/model3; no refunds.
+Original approved fixed source/principal/model only; fresh isolated project/stage/archive/native store at rc4-1227-01; no old key or deadline renewal.
+Immutable new window UTC 2026-12-27T05:02:49.024047+00:00 through 2026-12-27T05:17:49.024047+00:00; Job300/cleanup5 unchanged.
+Failure stops; no retry/second capture. A5 only on actual new RC4 PASS and machine migration0. No Finalize/Checkpoint2/main/archive/send/schedule/8017.

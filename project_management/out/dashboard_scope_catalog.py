@@ -6,6 +6,7 @@ from django.core.exceptions import ObjectDoesNotExist
 
 from bug_metrics.app.api import ApiForBugTrend
 from bug_metrics.app.api.provider_profile_registry import ProjectProviderProfileRegistry
+from bug_metrics.app.api.provider_connections import ConnectionError, ProviderConnectionResolver
 from project_management.app.domain.contracts import ProjectActor, ProjectError, ScopeDescriptor, ScopeSelection
 from project_management.app.domain.provider_list_values import list_descriptor
 from project_management.app.domain.validation import bounded_text, validate_actor, validate_descriptor, validate_selection
@@ -25,6 +26,15 @@ class DashboardScopeCatalog:
         validate_selection(selection)
         if selection.frozen_list_id is not None:
             metadata = self.lists.metadata(actor, project_id, selection.frozen_list_id)
+            try:
+                current = ProviderConnectionResolver(settings, self.registry_loader()).describe_profile(
+                    selection.profile_id, expected_provider_id=metadata.profile.provider_id,
+                )
+            except ConnectionError:
+                raise ProjectError('SOURCE_UNAVAILABLE') from None
+            if (current.endpoint.base_url != metadata.profile.endpoint_url
+                    or current.endpoint.endpoint_id != metadata.profile.endpoint_id):
+                raise ProjectError('SOURCE_UNAVAILABLE')
             descriptor = list_descriptor(
                 metadata.frozen_list_id, metadata.profile, metadata.approval_hash,
                 metadata.population_hash, metadata.count,

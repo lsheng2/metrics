@@ -12,6 +12,27 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+msgid "Summary processing"
+msgstr "摘要处理方式"
+
+msgid "Standard (single task)"
+msgstr "标准（单任务）"
+
+msgid "Bounded fragments (large input)"
+msgstr "有界分片（大输入）"
+
+msgid "No automatic fallback; bounded fragments use up to 16 fragments and one merge per item."
+msgstr "不会自动切换处理方式；每个工单的有界分片最多运行 16 个分片和 1 次合并。"
+
+msgid "Recovery may continue planned fragments within the original deadline and budget."
+msgstr "恢复可能在原截止时间和预算内继续执行已规划的分片。"
+
+msgid "Continue bounded analysis"
+msgstr "继续有界分析"
+
+msgid "An unresolved execution is not proof that risk has been cleared."
+msgstr "尚未确定的执行结果不能作为风险已解除的证明。"
+
 msgid "Project key"
 msgstr "项目键"
 
