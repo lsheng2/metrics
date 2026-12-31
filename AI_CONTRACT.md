@@ -1,254 +1,137 @@
 # Dashboard AI Development Contract
 
-Effective: 2026-11-05, following the user's approved delivery reassessment.
-This is the single repository-level development contract for Codex, Copilot and Claude.
-It does not grant permissions beyond the current user request or higher-level instructions.
+This is the shared development contract for Codex, Copilot and Claude. It does not grant
+permissions beyond the current user request or higher-level instructions. Detailed rules are
+loaded when their subject is involved; conditional loading does not make them optional.
 
-## 1. Read And Execute One Plan
+## 1. Goal, Scope And Change Level
 
-- Read this contract, the current task frontier, and the relevant module/specification before work.
-  Use [README](README.md) and the current guides for product context; load detailed history only
-  when it answers a concrete question. Do not repeatedly reload unchanged historical reports.
-- Pick a lane before work. R2 is any of: a public `app/api/` or AI Base contract change, a data
-  migration or durable-data semantics change, security/credential/permission work, cross-repository
-  work, or work expected to span more than one session or agent; it runs as an OpenSpec change with
-  the `r2-change-loop` skill. R1 adds or adjusts behavior inside one module: a one-page brief with
-  acceptance examples in the PR description or commit body, plus a minimal OpenSpec change only
-  when `openspec/specs/` behavior changes. R0 restores intended behavior: a test that fails first,
-  the fix, and a commit body naming symptom, root cause, fix and test id; no OpenSpec change. A
-  spike is time-boxed and ends in at most one page of findings that re-enters lane selection.
-- OpenSpec owns durable behavior contracts, so a change folder exists only when one changes; the
-  method rules in §4 supply implementation discipline; acceptance test ids decide done
-  (`scripts/compute_done.py` on an R2 change's `feature_list.json`).
-  One change has one authoritative `tasks.md`, one implementation coordinator and one evidence trail.
-  Every commit that implements an R2 change ends with the trailer `OpenSpec-Change: <change-id>`;
-  changes share one trunk, so tooling attributes commits by this trailer, not by branch.
-  Delta-spec and archive authoring rules are in
-  [repo context](.github/ai-governance/repo-context.md#openspec-authoring).
+- Start from the latest user request, the current task frontier and the relevant owner code/tests.
+  Use [README](README.md) for product context; retrieve history only to answer a concrete question.
+- A user pause stops the affected execution after safe owned cleanup. Analysis, documentation,
+  another agent's advice and automatic Goal/Stop reminders do not resume it. Resume only on the
+  user's explicit instruction; record paused/blocked honestly rather than claiming completion.
+- Reuse the task's actual authorization. Routine reversible steps inside it need no new approval;
+  new data/recipient/runtime/spend scope and irreversible actions retain their own boundaries.
+- Select the lane by what changes, not by session duration or the number of agents:
+  - **R0:** restore intended behavior; a causal regression and the focused fix.
+  - **R1:** add behavior inside one owner; a concise goal, examples and relevant verification.
+  - **R2:** change a public `app/api/` or AI Base contract, durable-data semantics, a security or
+    permission boundary, or a cross-repository contract. Use the `r2-change-loop` skill and OpenSpec.
+  Governance-contract changes use R2 tracking too. Multiple sessions or an independent reviewer
+  alone do not turn a local fix into a product-contract change.
+- OpenSpec owns durable product behavior. Docs/tooling-only changes may use the schema's
+  `skip_specs: true`; do not invent product requirements or acceptance oracles to fill a template.
+  A long task can retain a frontier without creating delta specs for unchanged behavior.
+- One change has one execution owner and one current `tasks.md`. Keep the frontier to current
+  goal, verified state, next action, blockers and evidence links; history stays in Git/evidence.
+  Do not create a second execution ledger. Existing DAG-backed changes may finish their approved
+  workflow; new work does not require a DAG or role-by-role plan.
 - The accepted reporting delivery is archived; its closure and independently open follow-ups are in
   [reporting closure](openspec/docs/reporting-closure-2026-12-31.md).
-  Skill-default plan/ledger locations must not create a second execution state. In-flight changes
-  that already cite `.github/skills/lsheng2-dag-based-planning/templates/project-profile.md` may
-  finish under it; new work, parallel multi-agent work included, does not start a DAG plan
-  (`r2-change-loop` > Parallel work).
-- Reuse approved decisions. Before a coding packet identify its user outcome, producer/consumers,
-  exact interface, owned files, environment, negative checks, expected cost and stopping condition.
-- Separate implementation, validation, external qualification and publication. An unchecked parent
-  summary is not an instruction to reimplement its completed children.
-- User pauses stop product execution after safe owned cleanup. Analysis or documentation requests
-  do not resume implementation; a later explicit resume does. Read the newest request at handoff.
+- Default to one executor owning implementation and relevant verification through a usable result.
+  Delegate only sizeable independent work, a needed fresh review or a real permission separation.
+  State the delegated scope and required result, not the entire history or a mandatory role chain.
 
-## 2. Preserve The Product Boundaries
+## 2. Product Boundaries
 
-- Dashboard is a modular monolith. Modules communicate through public `app/api/` boundaries.
-  The enforced boundary map is `.github/module-boundaries.json`; a framework-free library package
-  exposes only its package root. Domain logic stays framework-free; structured values use
-  `@dataclass(slots=True)`.
-- `project_management` owns projects/stages, accepted summaries, report editing and publication;
-  `provider_sync` and provider adapters own external access. Chiplet is an instance, not a default.
-- Reuse existing libraries and module APIs. Keep provider-specific authentication, IDs, queries and
-  pagination in adapters. Do not invent a parallel product module for each provider.
-- Use semantic HTML, htmx and the Meridian design system (DTCG tokens -> generated `theme.css`,
-  `css/foundation/` primitives, `css/shell/` + `shell.js` frame, `css/pages/<feature>.css` page
-  layers, one asset manifest in `ui_web/static_assets.py`). Every UI change follows the binding
-  [frontend design requirements](openspec/docs/current-baseline/frontend-design-requirements.md)
-  and its equally binding [recipes](openspec/docs/current-baseline/frontend-design-recipes.md)
-  and [delivery playbook](openspec/docs/current-baseline/frontend-delivery-playbook.md); §7 lists
-  the non-negotiables. Chart.js charts take colors from `DashboardCharts`; the approved locally
-  bundled Milkdown/ProseMirror adapter supports report editing. This editor is an explicit JS-library
-  exception, not permission to replace the application with a new frontend framework.
-- Keep source, accepted-analysis and editorial baselines separate. Save is not Finalize.
-  Only verified data-Git finalization advances the editorial baseline; weekly views do not.
-- Canonical rich-text fragments preserve human text, deletion, paint, links and provenance.
-  Markdown/plain/HTML are projections, not an excuse to round-trip away unsupported formatting.
-- Ticket status comes from the captured provider record, never the model. Current assignee,
-  explicit action owner and suggested owner remain distinct. Preserve one ticket per stable row.
-- UI supports English and Simplified Chinese. Canonical generated business output is English;
-  raw evidence and proper names retain their original text.
-- Keep comments focused on non-obvious invariants, compatibility or security constraints.
-  Prefer clear code; see [comment policy](.github/ai-governance/code-comment-policy.md).
+- Dashboard is a modular monolith. Modules communicate through public `app/api/` boundaries;
+  framework-free libraries expose their package root. Domain logic is framework-free and uses
+  `@dataclass(slots=True)` for structured values. The map is `.github/module-boundaries.json`.
+- `project_management` owns projects/stages, accepted analysis, report editing and publication;
+  `provider_sync` and adapters own external access. Chiplet is an instance, never a default.
+  Reuse libraries/seams; keep provider auth, IDs, queries and pagination in adapters, not parallel
+  provider-specific copies of the product.
+- Source, accepted-analysis and editorial baselines are distinct. AI Apply is a local edit; Save
+  validates the candidate/CAS boundary and is not Finalize. Only verified data-Git finalization
+  advances the editorial baseline. Preserve canonical rich-text edits and provenance.
+- Ticket status comes from captured provider facts, never the model. Assignee, explicit action
+  owner and suggested owner remain distinct; keep one ticket per stable row.
+- UI supports English and Simplified Chinese; generated business output is English. Preserve raw
+  evidence/proper names. UI work uses semantic HTML, htmx and Meridian; see §7 before changing it.
+- Specs describe intended behavior, code the implementation. Resolve a disagreement as a bug or
+  an approved design change; do not automatically rewrite the spec to match the code.
 
 ## 3. Development And Runtime AI Are Different
 
-- Runtime AI receives only its versioned task profile, bounded explicit input and output schema.
-  It must not load development instructions, planning skills or repository-wide authority.
-- AI Base owns execution facts and public embedded-runtime/API contracts. Dashboard owns source eligibility,
-  evidence validation, candidate acceptance, human acceptance and report publication.
-- Reuse the admitted `ai-base-runtime` package and its public task-run interfaces.
-  Do not build a second runtime journal, process manager or persistent task engine.
-  Summary and authoring have separate business profiles and acceptance rules.
-- Persist the exact request/key/store/profile/deadline before dispatch. Unknown submit is observed
-  by its original key; it is not permission for another POST, new deadline or refunded budget.
-- Schema/hash validity is not business acceptance. AI Apply only changes local dirty content;
-  Save verifies the server-owned candidate receipt under the existing revision/CAS boundary.
-- Changes to runtime/profile contracts require explicit candidate selection and consumer checks.
-  Never patch immutable released artifacts, old request bytes or historical receipts in place.
-- The repository is early-stage and keeps no backward compatibility: when a consumer migrates to the
-  embedded runtime, delete the legacy path with its settings, scripts, fixtures and tests in
-  the same change and drop it from current docs; do not keep a fallback, mode switch or shim (for
-  example the retired `embed=workbench` / `METRICS_AI_BASE_EMBED_MODE` path). User data, released
-  artifacts and historical receipts are not legacy paths; the rule above still applies to them.
+- Runtime AI receives only its versioned task profile, bounded input and output schema—not
+  development instructions, planning skills or repository-wide authority.
+- AI Base owns execution facts/public runtime contracts; Dashboard owns source eligibility,
+  evidence validation, candidate/human acceptance and publication. Use the admitted package and
+  public task-run interfaces, not a second runtime journal, process manager or persistent engine.
+- Persist request/key/store/profile/deadline before dispatch. Observe unknown submissions by
+  their original key; never infer permission for another POST, new deadline or refunded usage.
+- Runtime/profile changes need explicit candidate selection and consumer checks. Never patch
+  immutable release artifacts, old requests or historical receipts in place.
+- The early-stage codebase does not retain permanent legacy fallbacks after an approved consumer
+  migration: retire its obsolete code/settings/tests/docs together. User data, releases and
+  historical evidence are not disposable legacy code.
 
-## 4. Match Tests To The Risk
+## 4. Evidence And Validation
 
-- Use TDD for behavior changes: write the failing test at the real boundary first and watch it fail
-  for the right reason, make the smallest correct change, then run direct and affected-consumer
-  checks. Adding missing proof of existing behavior need not manufacture a product failure or change
-  already-correct code. Copy, style or config-only changes match test effort to risk and need no new
-  test when behavior does not change.
-- Debug from evidence: reproduce, name the root cause (`file:function`), then fix only that. Never
-  claim done without fresh evidence: name the command run and the test ids that passed. The pinned
-  `test-driven-development`, `systematic-debugging` and `verification-before-completion` skills
-  hold the long form; load them on demand.
-- After a failure-related fix, complete the mandatory
-  [impact-first resumption gates](.github/ai-governance/impact-first-test-resumption.md)
-  before post-fix qualification and before resuming the remainder. Bind the actual diff to
-  all scoped passed/failed/unrun selectors and shared or unmapped consumers; unknown is not
-  unaffected. Reopen the gates after execution-relevant edits. Keep the agreed final fresh
-  acceptance unchanged; this is coordinator workflow, not a claim that automatic hooks exist.
-- Test observable business contracts. One test may use several assertions for one user story or
-  invariant. Mock external/SPI boundaries, not the business logic being qualified.
-- HTTP/CSRF/owner validation, template coverage, schema/nullable values, dependency wiring and
-  mounted editor behavior are required where they carry a contract. There is no blanket ban on
-  testing views, templates, containers or validation rules.
-- Reporting uses its existing L0 pure, L1 storage/service, L2 HTTP, L3 mounted-browser and L4 joined
-  layers. Each layer answers a different question; pure field tests must not require a full Git,
-  database, browser or Base fixture. Mutable state remains isolated between scenarios.
-- Use explicit test paths: default pytest discovery does not cover all modules, including
-  `project_management` and `provider_sync`. Collection, empty selections and skips are not acceptance.
-  Keep `ai_host` in a separate pytest process from other modules; its file-backed database fixture
-  is part of the test contract. Follow the [validation lane policy](.github/ai-governance/validation-lane-policy.md)
-  before long runs; the supported reporting runner rejects mixed host/non-host selections.
-- Reporting, `ui_web` and `project_management` tests run with the selected runtime interpreter through
-  the isolated no-dotenv entry in [development and validation](docs/development/reporting-delivery.md).
-  Do not accidentally run migrated consumers in the retained legacy `.venv` or test against the
-  existing 8017 service.
-- Deleting or renaming a test, script or fixture updates every current regression list, guide and
-  command that names it in the same change (grep the old name). Archived changes and historical
-  receipts stay unchanged as evidence.
-- Inspect the actual HTTP result/state before waiting for navigation. Preserve failed responses,
-  screenshots and logs under unique names. A later pass does not explain an earlier failure.
-- Before review/commit, run the scoped size/whitespace gates and inspect staged bytes and paths.
-  Run the module boundary gate after `git fetch origin`:
-  `python -I scripts/check_module_boundaries.py --root . --gate --output <new.json>`. Its baseline
-  only shrinks, file moves need `--rename OLD=NEW`, and a new violation or relaxed rule needs a
-  dated entry in `.github/module-boundaries.exceptions.json`.
-  Django integration changes also require isolated `check` or its recorded equivalent.
-- UI changes also pass the frontend gates in §7 and the Definition of Done of the frontend design
-  requirements before any completion claim.
+- For behavior changes, start with a discriminating failure at the real boundary, then validate
+  the fix and affected consumers. Characterization of existing correct behavior need not invent
+  a product failure. Docs/config/copy-only changes use checks proportionate to actual behavior.
+  Preserve pre-existing work; missing test-first evidence is not permission to delete it.
+- Select checks by owner, consumer and claim. Shared method skills do not override the project's
+  interpreter, explicit paths, isolation or permissions. Use [impact-first resumption](.github/ai-governance/impact-first-test-resumption.md)
+  after a fix; scale the written analysis to the scope/cost, not every task to a full dossier.
+- Evidence is valid for its code, fixtures, environment and scope—not for a chat-message number.
+  Reuse unaffected evidence with a reason; relevant input changes require new verification.
+  Preserve the agreed final fresh acceptance; one run may satisfy multiple applicable gates.
+- Use explicit test paths: default pytest misses reporting modules. Reporting, `ui_web` and
+  `project_management` use the selected interpreter/no-dotenv entry in
+  [reporting validation](docs/development/reporting-delivery.md). Keep `ai_host` in a separate
+  process with its file-backed fixture. Do not substitute the legacy `.venv` or existing8017 service.
+- [Validation lanes](.github/ai-governance/validation-lane-policy.md) govern owned processes and
+  environment-sensitive runs. Test actual consumers; mock external/SPI boundaries, not the
+  behavior under test. Browser, HTTP, schema and resource checks apply when those are the claim.
+- Pure documentation changes do not trigger product/native/browser suites. Before review/commit,
+  run scoped size/whitespace checks and inspect owned paths. For module-boundary changes, run
+  `scripts/check_module_boundaries.py --gate` after the authorized fetch; never relax its baseline,
+  file-size rules or frozen assertions to get green. Django integration needs isolated `check`.
+- Ordinary review targets correctness and relevant boundaries; close blockers and disclose
+  justified residuals. Explicitly selected exact-pass protocols, safety reviews and human
+  acceptance are separate obligations, not replaced by an informal review. A read-only reviewer
+  can inspect execution evidence but cannot claim to have rerun it.
+- Collection, empty checks, skips, emergency cleanup and diagnostic success are not final
+  acceptance. State what passed, failed and was not run. A later PASS does not explain an old failure.
+  Product R2 closure uses its acceptance owner's feature list/JUnit and human acceptance; focused
+  checks are not a Full Local Gate. Docs/tooling-only changes use their declared document checks.
 
-## 5. Control Execution Cost
+## 5. Execution Judgment
 
-- Deliver a small complete user workflow before expanding another subsystem. A completed packet
-  should produce a scoped commit or an explicit reason it cannot yet be published.
-- Review implementation, evidence and the next dependency boundary together when appropriate.
-  Re-review only the changed findings/consumers; missing expected evidence is readiness, not
-  automatically a newly discovered product defect.
-- One production writer per repository. Use another agent only for a distinct independent task
-  or gate. Codex subagents explicitly use `gpt-5.5` with `xhigh`; do not alter the main model.
-- After two equivalent failures without new information, return your own edits to the last green
-  state and change the hypothesis or instrumentation.
-  Do not blindly retry, weaken checks, extend an existing operation deadline or invent progress.
-- Record setup, call and cleanup separately when measuring cost. Do not add overlapping timers,
-  equate pytest/JUnit duration with whole-turn wall time, or promise unmeasured savings.
-- At each packet boundary and after 60 minutes on the same question, decide continue, narrow the
-  experiment or return to local design. Do not disguise new architectural scope as endless cleanup.
-- Bind evidence to runtime code, test/fixture inputs and environment. Reuse unaffected evidence
-  with an explicit dependency rationale; changed shared fixtures may invalidate consumers.
+- Deliver the smallest complete user workflow. Prefer a real-consumer probe before expanding
+  fixtures or another subsystem. Use existing owners instead of building generic machinery.
+- After repeated equivalent failures without new information, change hypothesis/instrumentation.
+  If rollback is needed, undo only owned deltas; never restore a whole file containing pre-existing
+  edits. Preserve the failed evidence. Reconsider scope at a milestone or a prolonged blocker.
+- Measure setup, execution and cleanup separately. Do not sum overlapping times, confuse pytest
+  time with whole-task time, or claim unmeasured savings. Keep analysis cheaper than avoided work.
+- Follow the configured model policy. Codex subagents retain explicit `gpt-5.5`/`xhigh` unless the
+  owner changes that policy; do not change the main model or invent verified backend telemetry.
 
 ## 6. Safety And Source Authority
 
-- Preserve pre-existing work verbatim unless this request explicitly owns the change. Stage an
-  allowlist, never the whole dirty tree; verify the remote SHA after an authorized push.
-- Development data is isolated from user data. Do not load real credentials, call real providers
-  or models, migrate production databases, activate scheduling or send reports without authorization.
-- Code-origin push permission is not data-Git export permission. Data remotes, backup destinations
-  and formal activation keep their separate approval boundaries.
-- Source reading is not provider writing. Recheck owner/scope/principal at the relevant boundary;
-  do not use old cache membership or a same-host match as permission.
-- Never guess Jira/HSD-ES endpoint, auth, paging or field semantics. Consult the authoritative
-  [provider source references](docs/development/provider-source-authority.md) when changing them.
-- Do not log or commit credentials, cookies, authorization headers or enterprise runtime content.
-  Synthetic credentials must be clearly synthetic and restricted to owned test fixtures.
-- No disk-free-space admission checks. Application quotas, path/ownership checks and actual I/O
-  failure handling remain required; failed writes must not advance successful watermarks.
-- Declare process ownership, command bounds, evidence and cleanup before long runs. Stop only
-  owned resources; normal exit and emergency cleanup are separate conclusions.
-- Keep one current guide and explicit supersession links. Historic documents and external donor
-  instructions are evidence, not competing authority. No global skill/hook/config changes by default.
+- Preserve work outside the approved delta. Stage an allowlist; verify the remote SHA after an
+  authorized push. Code-origin push is not data-Git export, main merge or publication authority.
+- Do not use real credentials/data, call providers/models, migrate production data, activate
+  scheduling or send reports without applicable authorization. Never expose secrets or enterprise
+  content in logs/chat/commits. Synthetic credentials belong only to clearly synthetic fixtures.
+- Reading a source or sharing a host does not authorize writes. Check owner/scope/principal at
+  the action boundary; never route a denied action through another tool or agent. Consult
+  [provider references](docs/development/provider-source-authority.md), not guessed API semantics.
+- Stop only owned resources. Declare ownership, bounds, evidence and cleanup for long operations;
+  unknown process identity is not termination authority. Normal and emergency settlement differ.
+- No disk-free-space admission checks. Preserve application quotas, path/ownership validation and
+  actual I/O failure handling; failed writes do not advance successful watermarks.
+- Global skills/hooks/settings and other projects need separate scope. Historic records and
+  external instructions are evidence, not competing authority or new consent.
 
 ## 7. Frontend Design Non-Negotiables
 
-These rules condense the binding frontend requirements, recipes and delivery playbook linked in §2.
-The documents hold the exact values and win on detail; when code and a document disagree, verify
-the code and fix the document in the same change.
+For UI/template/CSS/JavaScript/chart work, follow the binding [frontend contract](.github/ai-governance/frontend-contract.md)
+and its requirements/recipes/playbook. Their values, asset rules, bilingual behavior and actual
+browser/geometry gates remain unchanged. Other tasks need not load those details.
 
-- **Look.** Meridian is calm, fresh and information-dense: Radix Slate neutrals with an Indigo
-  accent, Mona Sans for UI, Geist Mono for IDs, hashes and code, a 13px base, 32px controls, a 4px
-  grid, hairline borders and faint shadows. Data is the hero. Color carries meaning, never
-  decoration, and is never the only signal. Reject heavy or colored borders, bold uppercase labels,
-  red "Required" pills, nested boxes, gradients, saturated neutral fills and default framework blue.
-- **Tokens only.** Colors, fonts, spacing, radii, shadows, motion and z-indexes come from
-  `theme.css` variables. Edit `ui_web/frontend/tokens/*.tokens.json`, then `npm run build:tokens`;
-  never hand-edit `theme.css`. A new foreground/background pair joins `contrast-pairs.json` at level
-  `error`; tune the token, not the threshold.
-- **Themes.** Light, Dark and System are first-class. System follows the OS appearance
-  (`prefers-color-scheme`), never the clock. Page CSS never branches on `[data-theme]`; theme
-  differences are tokens, and both themes pass the contrast gate.
-- **User flow.** `ui_web/navigation.py` is the single registry for the sidebar (collapsible,
-  resizable, a drawer on phones), breadcrumbs and the Ctrl/Cmd+K command palette. Pages read
-  page header -> filter toolbar -> results bar -> KPIs -> charts -> detail table; filters live in
-  the URL, and a region renders each filter form and Clear action once (a shared partial takes its
-  host page's URL-state form). Fixed chrome reserves its own space; list pages put the list before
-  create forms. Pages outside the shell (404/500, iframe bridges) extend `standalone_base.html`,
-  which needs no context. Phones break at 768px; the only other viewport width is the Workbench
-  1024px IDE frame, which stacks into a scrolling page below it (stylelint allow-lists widths per file).
-- **Primitives first.** Compose `css/foundation/` primitives. Page CSS owns page layout only and
-  never overrides a primitive's display, size, padding or type, nor wins with `!important`
-  (stylelint rejects it outside `foundation/`; control states use the `forms.css` hooks
-  `is-dirty-control` and `is-required-missing-control`). The
-  Bulma compatibility layer is retired: templates use none of its layout, spacing, size or weight
-  classes, and every `is-*`/`has-*` class matches a stylesheet rule (design-system tests enforce
-  both; grep scripts and presenters before retiring a class). Every table carries
-  `dashboard-dense-table` or `responsive-admin-table`; empty values render as a muted dash through
-  `dashboard_format`. Long ids and values truncate (`truncatechars`, or `span.is-truncated` inside a
-  tag) with the full value in `title`; they never wrap the heading beside them or run under
-  neighbouring actions.
-  Menus and tips inside scroll boxes are fitted by script or placement, never by setting
-  `overflow: visible` on the scroll box; pinned table cells are opaque.
-- **Editors.** An editor is one card: the form carries the 2px `--provider-color` rail, provider
-  tabs sit on its top edge with a provider-colored underline, and every section lives in the tab
-  body divided by hairlines, never in nested boxes. Required hints are quiet right-aligned text
-  after the help tip; statuses use `status_tag`, messages `.message`, toggles `:has(> input:checked)`;
-  `is-light` is only the ghost `.button`; multi-value textareas join with `&#10;`, never `"\n"`.
-- **Charts and paper.** Chart colors come only from `DashboardCharts`; payloads carry semantic
-  slots and keys, never colors. Report `.paper` is a fixed-light surface isolated from primitives.
-- **Bilingual.** English and Simplified Chinese ship together: every user-visible string goes
-  through `{% trans %}`/`gettext` and gets its `zh_Hans` translation and recompiled `.mo` in the
-  same change (`ui_web/tests/test_i18n_catalog.py` gates it). Page names come from the navigation
-  registry; machine values stay in attributes; scripts read `data-message-*` without English
-  fallbacks; brand, product and key names, acronyms, commands and URLs stay verbatim, and
-  commands enter messages through placeholders. Times are 24-hour.
-- **Files and assets.** Primitives live in `css/foundation/`, the frame in `css/shell/`, page styles
-  in `css/pages/<feature>.css` and behavior in one-concern `js/<feature>.js` modules; there is no
-  catch-all page stylesheet or script. Register each shared file once in `ui_web/static_assets.py`:
-  no bundler, `@import` chain, second list or CDN. Only report pages load their own assets, through
-  `extra_css`/`extra_js`, and never a manifest file again (`test_frontend_assets.py` enforces both
-  directions). Feature modules self-initialise on DOMContentLoaded
-  and `htmx:afterSwap`, so `FEATURE_SCRIPTS` order is init order. Libraries, fonts and icons are
-  pinned and vendored by `npm run build:vendor`; icon classes are literal `iconoir-<name>`;
-  `npm run check` re-hashes every vendored file and the Milkdown report-editor bundle.
-- **Size gate.** Every tracked file is claimed by a rule in `.github/file-size-limits.json` or a
-  reasoned exemption (templates 300, CSS 400, browser JS 400 lines). Split by concern before a file
-  nears its cap; never raise a cap, add an exemption or minify to pass. A legacy allowance is a
-  temporary freeze, not a home: the file never grows, its owner splits it, then deletes the entry.
-- **Proof.** Read the constraining tests before rewriting a template. Pixel thresholds live once in
-  `ui_web/tests/ui_geometry_contract.py` (print them with `python ui_web/tests/ui_geometry_contract.py`):
-  tests compare against its constants or `limits.<KEY>`, never a literal, and a limit changes there
-  only with design approval. A UI change is done only after `npm run check`, focused tests, the size
-  and whitespace gates, `qa:browser` for touched routes on an isolated server, and a real-browser
-  review of every touched page in light, dark and at 390px.
-- **Learnings travel with the work.** Each completed UI round writes its new rules, values and
-  pitfalls into the requirements, recipes or playbook (and here when non-negotiable) and checks
-  off `tasks.md` in the same change. A rule kept only in chat, a session note or a handoff prompt
-  is lost at the next handoff; fix any stale statement found on the way against the code.
+Other task-specific references are indexed in [.github/ai-governance/README.md](.github/ai-governance/README.md).

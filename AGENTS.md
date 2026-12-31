@@ -1,13 +1,22 @@
-# Dashboard Agent Entry
+# Shared Repository Agent Entry
 
-Before design, coding, testing, review or development-document changes, read and follow
-[AI_CONTRACT.md](AI_CONTRACT.md). It is the single repository development contract.
+This is the common repository entry for Claude Code, Copilot and Codex.
+Read and follow [AI_CONTRACT.md](AI_CONTRACT.md), the single shared development contract.
+Client bootstrap files route here; they do not define separate development policies.
 
-Pick the lane in `AI_CONTRACT.md` §1. An R2 change uses its OpenSpec change, one `tasks.md` and the
-`r2-change-loop` skill; do not keep a second skill ledger.
-Current product context is in [README.md](README.md) and [repo context](.github/ai-governance/repo-context.md).
-Load only the relevant module, specification, tests and BKM after the contract.
+| Client | Shared entry |
+| --- | --- |
+| Claude Code | Native `AGENTS.md` support; the optional `CLAUDE.md` imports it with `@AGENTS.md` for modes that prefer CLAUDE files |
+| Copilot CLI | Native `AGENTS.md`; the `.github` pointer carries no additional policy |
+| Codex | Native `AGENTS.md` |
 
-For structural discovery use the installed `codebase-memory` skill, verify coverage/freshness,
-and fall back to focused source reads when the index misses current work. Never silently rebuild an index.
-Codex subagents use explicit `gpt-5.5` and `xhigh`; preserve unrelated work and runtime credentials.
+Native loading still depends on the client's version/settings and more-specific instruction files.
+The compatibility files are not required by every client and do not create additional contracts.
+
+Start from the latest request, current task frontier and relevant owner/tests. Use
+[README](README.md) for product context and the [on-demand index](.github/ai-governance/README.md)
+when domain details apply. [Custom roles](.github/custom-agents.md) share this entry and contract;
+a narrower module's `AGENTS.md` adds only its applicable local requirements.
+
+Answer this user in Chinese; keep code identifiers, proper names and raw evidence in their
+original form. Product/business-output language follows the shared contract, not this reply preference.

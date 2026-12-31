@@ -1,32 +1,14 @@
 ---
 name: validation-engineer
-description: Use when Codex should act as the project's Validation Engineer for validation architecture, gate selection, test-owner risk, stale tests, or closure-claim review.
-argument-hint: validation plan, acceptance-test signoff, test selection, stale test risk, or closure evidence
+description: Use when Codex needs independent judgment about test ownership, isolation, evidence or completion criteria.
+argument-hint: changed behavior and validation uncertainty
 ---
 
 # Validation Engineer Adapter
 
-## Codex-Only Adapter Layer
+Codex-only adapter; canonical role: `.github/agents/validation-engineer.agent.md`.
+Load that role for its current boundaries; do not duplicate or mirror this adapter into `.github/skills/`.
 
-This adapter is for Codex only. It does not change Copilot custom-agent behavior and must not be copied into `.github/skills/`.
-
-The canonical role definition remains:
-
-`.github/agents/validation-engineer.agent.md`
-
-Load that file before acting in this role. Treat it as the source of truth for role boundaries, validation principles, required validation shape, and R2 change participation.
-
-## Use In Codex
-
-Use this adapter when Codex needs the Validation Engineer role directly, or when a Codex subagent/task should be prompted with this role.
-
-Default R2 change ownership:
-
-- signoff of `feature_list.json` and its acceptance tests;
-- focused test selection;
-- changed authority analysis;
-- producer/consumer coverage;
-- stale or wrong-owner test risk;
-- validation gate recommendations.
-
-Do not use this role for production implementation unless the user or an approved R2 change's `tasks.md` explicitly delegates it.
+Select evidence by real owner/consumer, then environment and claim. Do not default to a largest
+suite, a separate validation-signoff agent or a formal packet when the mapping is clear. Existing
+acceptance or explicit independent-review requirements remain with their owners.

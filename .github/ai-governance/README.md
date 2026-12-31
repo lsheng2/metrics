@@ -1,27 +1,25 @@
-# AI Governance BKM
+# AI Governance References
 
-This directory is the repo-local BKM library for AI-assisted work. It adapts useful practices from the longer-running `system_integration_agent_ai` project to this Django metrics dashboard.
+[AI_CONTRACT.md](../../AI_CONTRACT.md) is the shared authority. This directory is an on-demand
+reference library, not a list to load for every task. A reference remains binding when its
+scope applies; it cannot grant a runtime action or override the latest user instruction.
 
-Use these files as small, focused references rather than loading every policy for every task.
-
-| File | Use When |
+| Reference | Load when |
 | --- | --- |
-| `behavioral-first-principles.md` | Starting nontrivial code, architecture, or debugging work |
-| `context-loading-policy.md` | Deciding what to read before editing |
-| `shell-execution-policy.md` | Running terminal commands, especially on Windows |
-| `closure-verification-policy.md` | Claiming a class of work is complete or review-ready |
-| `validation-lane-policy.md` | Selecting test processes, fixture environments and long-run preflight gates |
-| `impact-first-test-resumption.md` | Required failure/fix impact review, targeted regression and resumption gates; portable adoption prompt |
-| `code-comment-policy.md` | Adding, removing, or reviewing production comments |
-| `backlog-management-policy.md` | Capturing deferred work, backlog triage, and promotion to planned work |
-| `repo-context.md` | Needing a short machine-facing project summary |
+| [Repo context](repo-context.md) | Needing the module map or validation entrypoints |
+| [Context loading](context-loading-policy.md) | Deciding what information is needed |
+| [Behavior principles](behavioral-first-principles.md) | A nontrivial implementation/debugging choice needs clarification |
+| [Shell execution](shell-execution-policy.md) | Choosing shell syntax, interpreter or an execution boundary |
+| [Closure verification](closure-verification-policy.md) | Making completion/review claims |
+| [Validation lanes](validation-lane-policy.md) | Selecting tests with process, fixture or environment effects |
+| [Impact-first resumption](impact-first-test-resumption.md) | A fix may invalidate prior results or affect the remaining scope |
+| [Frontend contract](frontend-contract.md) | Changing UI, templates, CSS, browser JavaScript or charts |
+| [Code comments](code-comment-policy.md) | Writing/reviewing production comments |
+| [Backlog management](backlog-management-policy.md) | Recording or promoting deferred work |
+| [Reporting Windows qualification](references/reporting-windows-qualification.md) | Working inside its existing approved reporting/native qualification lane |
 
-`docs/development/llm-coding-bkm.zh.md` is the human-facing BKM: the old and new AI coding flow,
-multi-agent setup on one machine, and moving the setup to another machine. Agents follow
-`AI_CONTRACT.md` and need not load it.
-
-Keep this layer compact. `AI_CONTRACT.md` is the development authority; the root agent files
-are thin entrypoints. Product architecture lives in README and `openspec/docs/`.
-Reporting environment and validation routing are in `docs/development/reporting-delivery.md`.
-UI, template, CSS, JavaScript and chart work follows the binding
-`openspec/docs/current-baseline/frontend-design-requirements.md`, including its QA gates.
+Product architecture/specifications live in README and OpenSpec. Reporting commands and
+selected environments live in [reporting validation](../../docs/development/reporting-delivery.md).
+[AI validation profiles](../../openspec/docs/validation/ai-validation-operating-model.md) select evidence;
+their Jira/Grafana examples are not universal commands. The human-facing
+[BKM](../../docs/development/llm-coding-bkm.zh.md) is background, not another mandatory read.

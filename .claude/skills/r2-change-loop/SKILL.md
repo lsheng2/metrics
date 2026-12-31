@@ -1,179 +1,98 @@
 ---
 name: r2-change-loop
-description: Use when starting or executing an R2 OpenSpec change (public contract, data migration, security, cross-repo, or multi-session work) - drafting the change and its acceptance tests up to human approval, then opening sessions, running verified milestones, handing off, and closing with archive. Use instead of openspec-propose and openspec-apply-change for R2. Not for R0 bug fixes or R1 small changes; those follow the repository contract alone.
+description: Use for OpenSpec changes affecting public contracts, durable data, security/permissions or cross-repository contracts, and explicit governance changes. Session length or using another agent alone is not a trigger.
 ---
 
 # R2 Change Loop
 
-Take one R2 OpenSpec change from request to done: draft it and stop for human approval, then
-run it in small, verified, committed milestones.
-Done means `scripts/compute_done.py` exits 0 on fresh JUnit plus human acceptance, never prose.
-"The repository contract" below is AGENTS.md and the documents it links; it names the test
-commands and pre-commit gates. Use the `openspec` CLI directly instead of other OpenSpec skills.
+Deliver the approved change with applicable evidence and human acceptance. `AI_CONTRACT.md`
+selects the lane; this skill does not add runtime, data, publication or spending authority.
+One owner keeps one current `tasks.md`. Use the OpenSpec CLI for its declared schema.
 
-## Start a change
+## Start Or Resume
 
-One session drafts the change and its acceptance tests, then stops; it writes no product code.
-The acceptance tests are the oracle: written before the code, approved by a person, then frozen.
+For a new change, agree the goal, non-goals, meaningful acceptance examples and constraints before
+implementation. Follow `openspec status` / `openspec instructions <artifact>` for the schema's
+required and conditional artifacts; create design only when it resolves an actual design question.
 
-1. Name the R2 trigger from the repository contract. If none applies, the work is R0 or R1;
-   leave this skill.
-2. Collect the goal, 3-10 acceptance examples (Given / When / Then), non-goals, constraints
-   and a budget (milestones or sessions before a re-plan). If any is missing or vague,
-   pressure-test the request first (grilling skill). Never invent acceptance criteria.
-3. Read the code the change touches. Run `openspec new change "<id>"`, then write the
-   artifacts in the order `openspec status --change "<id>" --json` gives, each following
-   `openspec instructions <artifact> --change "<id>" --json`:
-   - proposal: at most one page, with `## Non-goals` and `## Budget`;
-   - delta specs: one scenario per acceptance example;
-   - design, only when its instructions call for one: decisions, interfaces, invariants and
-     rejected alternatives;
-   - tasks: milestones, each with its verify command, then `## Now / Next / Blockers`
-     (Next: the first milestone) and an empty `## Decisions`.
-4. Write `feature_list.json` (format below) and its acceptance tests, in test files of their
-   own. Mark each test as an expected failure, so trunk stays green and JUnit reports it skipped:
-   - pytest: `@pytest.mark.xfail(reason="<id> EXP-n")`, not strict. Import code that does not
-     exist yet inside the test body; a module-level import breaks collection.
-   - other runners: skip the test. Never use a marker that reports an expected failure as a
-     pass (for example vitest `test.fails`).
-   A test that cannot be written yet means an interface is undecided: decide it in the design,
-   or split the change.
-5. Run `openspec validate "<id>" --strict`, the pre-commit gates and the acceptance tests (each
-   xfailed or skipped, none erroring). Commit with the trailer `OpenSpec-Change: <id>`.
-6. Stop. Show the person the acceptance examples with their test ids, the non-goals, milestones,
-   budget and the commit. On feedback, revise, repeat step 5 and stop again. Only a person
-   approves; an approval that dictates exact edits covers the commit that applies just those
-   edits. Then add `Checkpoint 1: approved <date> (<approved sha>)` to `tasks.md` > Decisions
-   and commit it with the trailer. Execution starts at "Open a session", in this session or a
-   new one.
+Product behavior changes have delta specs and acceptance-owner tests/`feature_list.json`. Pending
+acceptance tests remain xfailed/skipped honestly until implemented; never encode expected failure
+as a passing feature. Obtain the human's approval of that contract, record its actual scope and
+approved source/plan identity, and preserve the frozen oracle. Do not invent approval from an
+agent's review or from an unrelated earlier change.
 
-`feature_list.json` belongs to the acceptance owner and has no status field; status is computed:
+Docs/tooling-only changes may set `skip_specs: true` when product spec behavior is unchanged.
+They use their declared document/tool checks and approved scope, not fictional product specs,
+feature lists or failure tests. Respect skipped/conditional artifacts rather than treating them
+as missing prerequisites. Record plan approval as such, not as approval of an unreviewed commit.
 
-    {"change": "<id>", "features": [{"id": "EXP-1", "behavior": "<one observable behavior>",
-      "spec": "openspec/specs/<capability>/spec.md", "scenario": "<scenario name>",
-      "acceptance_tests": ["<pytest node id, or classname::name for other runners>"]}]}
+For an in-flight change, keep its existing approved contracts, acceptance and task-specific limits.
+An updated skill is not a reason to repeat old approval phases. Inspect the working tree, preserve
+pre-existing changes, and read only the current frontier and evidence needed for the next step.
+A smoke check is useful when its environment/behavior is uncertain, not merely because a new
+message or session began.
 
-## Preconditions
+## Implement And Verify
 
-- `openspec/changes/<id>/` has `proposal.md`, `specs/`, `tasks.md` and `feature_list.json`,
-  its acceptance tests exist, and `tasks.md` > Decisions has a `Checkpoint 1: approved` line.
-  If anything is missing, finish "Start a change" first.
-- An in-flight change adopts this loop through Start steps 4-6 for its open work, before its
-  next milestone.
+Choose a small complete milestone with an observable consumer. Implementation and relevant
+verification stay with its execution owner; no mandatory role handoff or one-acceptance-id limit
+is imposed on a coherent change.
 
-## Open a session
+- For changed behavior, start from a discriminating failure and check the direct/affected paths.
+  Use the repository's selected interpreter, explicit selectors and isolation—not generic commands.
+- Apply impact-first resumption after a fix. Keep the map compact for ordinary scope; retain full
+  grouped accounting for an explicitly agreed qualification universe. Unknown is not unaffected.
+- Reuse unchanged valid evidence with its applicability reason. A related input change invalidates
+  that evidence; a chat-message or phase-label change does not. Run the agreed fresh final acceptance
+  once the engineering inputs are frozen; one run may satisfy multiple gates.
+- For product changes, `compute_done.py` reports aggregate progress from the supplied JUnit.
+  **OPEN features outside this milestone are expected progress, not a failed milestone.** The
+  milestone's own acceptance/regression must pass now; aggregate exit0 is required at final closure.
+  Pytest product-acceptance runs use `-o xfail_strict=true`; remove an implemented test's expected-
+  failure marker before counting it as passed. An unexpected strict XPASS is not acceptance.
+- Do not edit the acceptance owner's frozen tests/feature list except the expected-failure marker
+  of an implemented feature and imports used only by that marker. Contract changes require the
+  owner's decision; a test PASS does not grant that decision.
+- Update related docs and the current frontier. Check scoped size/whitespace, applicable boundaries
+  and `openspec validate <change> --strict`. Documentation alone does not trigger product/native/UI
+  suites. Explicitly selected release, exact-pass or safety gates retain their requirements.
 
-1. Run `git status --short` and `git log --oneline -20`. Leave changes you did not make alone.
-   This change's commits (keep every flag, so neither git config nor a replace ref changes
-   the match):
-   `git --no-replace-objects log --oneline --no-notes --basic-regexp --encoding=UTF-8 --grep "^OpenSpec-Change: <id>$"`.
-2. Read `tasks.md` > Now / Next / Blockers. It is the only session state. Do not create
-   another plan or ledger file (for example `plan.md` or `docs/superpowers/**`).
-3. Run `openspec instructions apply --change "<id>" --json` for the task list and context files.
-4. Run the focused smoke check the repository contract names. If it is red before you start,
-   report that first instead of building on it.
+Commit only within applicable authority. An R2 implementation commit includes its owned changes
+and task state, with `OpenSpec-Change: <id>`; stage an allowlist. Do not silently mix another owner's
+work or infer code/data publication authority from validation.
 
-## Milestone loop
+## Failure And Recovery
 
-One milestone = one verified increment = one green commit.
+Preserve failures and cleanup results; do not repeat equivalent attempts without new information.
+Change the hypothesis, instrumentation or scope when a line of attack stops producing evidence.
+If rollback is necessary, undo only deltas owned by this milestone. A file containing pre-existing
+edits must not be restored wholesale. If the owned delta cannot be safely isolated, retain the
+state and report the limitation. Never reset data, deadlines, usage or frozen assertions to get green.
 
-1. Take the next unchecked milestone in `tasks.md`. If it spans more than one module
-   boundary or more than one acceptance id, split it before coding.
-2. Acceptance tests come from their owner. Never edit the tests listed in
-   `feature_list.json` or `feature_list.json` itself, except to delete the expected-failure
-   marker of a test this milestone turns green (with any import only that marker used).
-   For behavior you add, write the focused failing test first.
-3. Implement the smallest change that turns those tests green.
-4. Verify the behavior, in this order:
-   - focused tests for the touched modules, with the commands the repository contract names;
-   - the acceptance tests with strict xfail (pytest `-o xfail_strict=true`) and
-     `--junitxml=<junit.xml>`, then
-     `python scripts/compute_done.py openspec/changes/<id>/feature_list.json <junit.xml>`
-     to see which acceptance ids are still open. A test that passes while still marked fails
-     as XPASS(strict): delete its marker.
-5. Green: record the state in the files you will commit. Tick the milestone, update any
-   status that mirrors it (for example a plan file the change's own checks read) and
-   overwrite Now / Next / Blockers. Then check that final tree:
-   - `openspec validate "<id>" --strict`;
-   - the change's own checks, if it has any;
-   - the repository's pre-commit gates (for example size and whitespace checks).
-6. All green: commit the code and the recorded state together. The message names the
-   milestone and the test ids and ends with the trailer `OpenSpec-Change: <id>`. Changes
-   share one trunk, so tooling attributes commits by this trailer; every milestone commit
-   also edits `tasks.md`, so a gate can catch a lost trailer.
-7. Red: fix forward, then verify again from step 4 (from step 5 if you changed only the
-   recorded state). The same hypothesis may fail at most twice; then go to Recovery.
+## Review And Coordination
 
-## Recovery
+Use another agent for sizeable independent work, a necessary fresh view or a permission boundary.
+Define its owned scope, inputs and result; keep one coordinator/frontier. Shared interfaces and
+integration checks matter more than a mandatory role table. Use isolation when concurrent writers
+need it; never discard another session's work.
 
-- Return to the last green commit by restoring only the files you changed since it
-  (`git restore -- <your files>`). Never stash, reset or restore work you did not create.
-- Change the hypothesis or split the milestone, then re-enter the loop.
-- Still stuck: hand off with the blocker stated.
+Before human acceptance, obtain the required independent review. Give it the relevant contract,
+diff and evidence, not a conclusion to endorse. Respect the selected model policy and actual
+reviewer tools: a source-only reviewer cannot rerun tests. Arrange independent execution only when
+it is required and separately available; do not invent cross-vendor/model telemetry.
 
-## Hand off
+Ordinary review closes blockers and discloses justified remaining observations. Explicitly
+selected exact-pass, safety review and human acceptance are different contracts and remain intact.
 
-Hand off at about 60% context use, at the end of a session, or when blocked.
-Overwrite this section of `tasks.md` (at most 15 lines):
+## Frontier And Close
 
-    ## Now / Next / Blockers
-    Now: <milestone> committed; <ids> green, <ids> red (<reason>)
-    Next: <one concrete next step>
-    Blockers: <blocker, or "none">
-    Assumptions: <decisions taken alone; list each one in the PR>
-    Files: <files touched this session>
+Keep current goal, verified state, next action, blockers and evidence links in `tasks.md`.
+History belongs in Git/evidence, not an ever-growing resume prompt. Record a pause as paused;
+automatic reminders cannot resume it or manufacture completion. No fixed context-percentage
+handoff is required when the host can compact safely.
 
-Durable decisions go to `tasks.md` > Decisions (one line with the commit sha) or to an
-ADR / `design.md`. History stays in git, not in `tasks.md`.
-
-## Parallel work
-
-One agent running the milestones in order is the default. Run agents in parallel only after a
-person approved the split as a `## Parallel split` table in `tasks.md`: one row per package
-with the paths it owns, the frozen interface it needs and the contract tests that judge it.
-Never create a DAG plan, role nodes or per-agent ledgers for it.
-
-1. First commit the contract tests that freeze the shared interfaces, green on trunk.
-2. Each agent works in its own worktree and runs this loop for its row only. It edits only the
-   paths its row owns plus its own milestone lines in `tasks.md` (list each package's
-   milestones under its own heading so the ticks merge cleanly), and it ends with the
-   "End every session with" block instead of overwriting Now / Next / Blockers.
-3. Merge the packages back one at a time. The checks of milestone step 5 and the acceptance
-   tests, run on the merged tree, decide each merge; the session that merges then overwrites
-   Now / Next / Blockers.
-
-## Stop and ask when
-
-- acceptance criteria or acceptance tests must change (once the person approves, record a new
-  `Checkpoint 1: approved` line);
-- a public contract outside the plan must change;
-- two consecutive milestones overrun, or the approved budget is spent;
-- an irreversible or destructive action is needed (running a data migration, force push,
-  deleting work you did not create, writing to external systems).
-
-## Review
-
-Before human acceptance, request one review from a model of a different vendor when one is
-available. Give it only the spec delta, the diff and the test results. The reviewer reruns
-the focused tests itself and reports blocking findings only. Fix blocking findings; record
-the rest as follow-ups in the PR.
-
-## Close
-
-1. `scripts/compute_done.py` exits 0 on the change's `feature_list.json` with fresh JUnit from
-   all its acceptance tests, run with strict xfail: in CI where the repository has one,
-   otherwise locally with the command and its summary line recorded in the PR or commit.
-   `git diff <sha in the last Checkpoint 1 line> -- <feature_list.json> <acceptance test files>`
-   only deletes expected-failure markers and the imports only they used.
-2. Human acceptance (checkpoint 2).
-3. `openspec archive "<id>" --yes` merges the delta into `openspec/specs/` (truth sync).
-   Archive within 7 days of acceptance; `openspec list --json` shows changes whose tasks are
-   all complete but which are not archived yet.
-4. Delete process-only scratch files (notes, temporary logs) unless the repository contract
-   keeps them as evidence.
-
-## End every session with
-
-    done: <acceptance ids or test ids now green>
-    not done: <remaining milestones or ids>
-    blockers: <blockers, or "none">
+Product closure requires applicable complete acceptance JUnit/`compute_done` exit0, unchanged
+frozen oracle except permitted markers, and human acceptance. Docs/tooling closure requires its
+approved checks and honest scope. Neither a counter nor source review establishes runtime or
+business acceptance on its own. Archive only when its acceptance and authorization are satisfied;
+do not merge main or archive another change implicitly. Report done, not done and blockers plainly.
