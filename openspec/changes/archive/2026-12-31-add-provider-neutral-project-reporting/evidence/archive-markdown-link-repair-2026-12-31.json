@@ -1,0 +1,399 @@
+{
+  "status": "ARCHIVED_MARKDOWN_LINKS_REBASED",
+  "changed_files": [
+    {
+      "path": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/ai-api-evolution.md",
+      "link_changes": [
+        {
+          "from": "../embed-ai-base-runtime-in-process/proposal.md",
+          "to": "../../embed-ai-base-runtime-in-process/proposal.md"
+        }
+      ]
+    },
+    {
+      "path": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/ai-base-enhancement-request.md",
+      "link_changes": [
+        {
+          "from": "../embed-ai-base-runtime-in-process/proposal.md",
+          "to": "../../embed-ai-base-runtime-in-process/proposal.md"
+        },
+        {
+          "from": "../../../docs/migration/legacy-workspace-retirement.md#今后查阅旧资料",
+          "to": "../../../../docs/migration/legacy-workspace-retirement.md#今后查阅旧资料"
+        }
+      ]
+    },
+    {
+      "path": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/ai-base-review-handoff.md",
+      "link_changes": [
+        {
+          "from": "../embed-ai-base-runtime-in-process/proposal.md",
+          "to": "../../embed-ai-base-runtime-in-process/proposal.md"
+        },
+        {
+          "from": "../../docs/current-baseline/project-reporting.md",
+          "to": "../../../docs/current-baseline/project-reporting.md"
+        }
+      ]
+    },
+    {
+      "path": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/ai-base-review-response.md",
+      "link_changes": [
+        {
+          "from": "../embed-ai-base-runtime-in-process/proposal.md",
+          "to": "../../embed-ai-base-runtime-in-process/proposal.md"
+        }
+      ]
+    },
+    {
+      "path": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/application-integration.md",
+      "link_changes": [
+        {
+          "from": "../embed-ai-base-runtime-in-process/proposal.md",
+          "to": "../../embed-ai-base-runtime-in-process/proposal.md"
+        },
+        {
+          "from": "../embed-ai-base-runtime-in-process/design.md",
+          "to": "../../embed-ai-base-runtime-in-process/design.md"
+        }
+      ]
+    },
+    {
+      "path": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/consumer-qualification-matrix.md",
+      "link_changes": [
+        {
+          "from": "../../docs/reporting-retained-followups-2026-12-31.md",
+          "to": "../../../docs/reporting-retained-followups-2026-12-31.md"
+        }
+      ]
+    },
+    {
+      "path": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/daily-delivery.md",
+      "link_changes": [
+        {
+          "from": "../../../docs/development/reporting-delivery.md",
+          "to": "../../../../docs/development/reporting-delivery.md"
+        }
+      ]
+    },
+    {
+      "path": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/delivery-acceptance-2026-12-31.md",
+      "link_changes": [
+        {
+          "from": "../../docs/reporting-retained-followups-2026-12-31.md",
+          "to": "../../../docs/reporting-retained-followups-2026-12-31.md"
+        }
+      ]
+    },
+    {
+      "path": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/delivery-sequence.md",
+      "link_changes": [
+        {
+          "from": "../embed-ai-base-runtime-in-process/proposal.md",
+          "to": "../../embed-ai-base-runtime-in-process/proposal.md"
+        }
+      ]
+    },
+    {
+      "path": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/design.md",
+      "link_changes": [
+        {
+          "from": "../embed-ai-base-runtime-in-process/design.md",
+          "to": "../../embed-ai-base-runtime-in-process/design.md"
+        }
+      ]
+    },
+    {
+      "path": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/early-ai-integration.md",
+      "link_changes": [
+        {
+          "from": "../embed-ai-base-runtime-in-process/proposal.md",
+          "to": "../../embed-ai-base-runtime-in-process/proposal.md"
+        },
+        {
+          "from": "../embed-ai-base-runtime-in-process/windows-live-acceptance.md#primary-issue-eligibility-repair",
+          "to": "../../embed-ai-base-runtime-in-process/windows-live-acceptance.md#primary-issue-eligibility-repair"
+        }
+      ]
+    },
+    {
+      "path": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/execution-handoff.md",
+      "link_changes": [
+        {
+          "from": "../embed-ai-base-runtime-in-process/proposal.md",
+          "to": "../../embed-ai-base-runtime-in-process/proposal.md"
+        }
+      ]
+    },
+    {
+      "path": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/execution-history-2026-12-07-01.md",
+      "link_changes": [
+        {
+          "from": "../../../docs/development/upstream-sync.md",
+          "to": "../../../../docs/development/upstream-sync.md"
+        },
+        {
+          "from": "../../../docs/onboarding/daily-standup-real-demo.zh.md",
+          "to": "../../../../docs/onboarding/daily-standup-real-demo.zh.md"
+        }
+      ]
+    },
+    {
+      "path": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/execution-history.md",
+      "link_changes": [
+        {
+          "from": "../../../docs/migration/legacy-workspace-retirement.md#今后查阅旧资料",
+          "to": "../../../../docs/migration/legacy-workspace-retirement.md#今后查阅旧资料"
+        }
+      ]
+    },
+    {
+      "path": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/html-report-authoring.md",
+      "link_changes": [
+        {
+          "from": "../../docs/current-baseline/project-reporting.md",
+          "to": "../../../docs/current-baseline/project-reporting.md"
+        }
+      ]
+    },
+    {
+      "path": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/integration-execution.md",
+      "link_changes": [
+        {
+          "from": "../embed-ai-base-runtime-in-process/proposal.md",
+          "to": "../../embed-ai-base-runtime-in-process/proposal.md"
+        }
+      ]
+    },
+    {
+      "path": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/meeting-skips.md",
+      "link_changes": [
+        {
+          "from": "../../docs/current-baseline/project-reporting.md",
+          "to": "../../../docs/current-baseline/project-reporting.md"
+        }
+      ]
+    },
+    {
+      "path": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/migration-catalog.md",
+      "link_changes": [
+        {
+          "from": "../retire-legacy-standup-workspace/proposal.md",
+          "to": "../../retire-legacy-standup-workspace/proposal.md"
+        },
+        {
+          "from": "../../../docs/migration/legacy-workspace-retirement.md",
+          "to": "../../../../docs/migration/legacy-workspace-retirement.md"
+        }
+      ]
+    },
+    {
+      "path": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/performance-delivery.md",
+      "link_changes": [
+        {
+          "from": "../../docs/current-baseline/project-reporting.md",
+          "to": "../../../docs/current-baseline/project-reporting.md"
+        },
+        {
+          "from": "../../../docs/development/reporting-delivery.md",
+          "to": "../../../../docs/development/reporting-delivery.md"
+        }
+      ]
+    },
+    {
+      "path": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/proposal.md",
+      "link_changes": [
+        {
+          "from": "../embed-ai-base-runtime-in-process/proposal.md",
+          "to": "../../embed-ai-base-runtime-in-process/proposal.md"
+        }
+      ]
+    },
+    {
+      "path": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/provider-api-evidence.md",
+      "link_changes": [
+        {
+          "from": "../../../docs/migration/legacy-workspace-retirement.md",
+          "to": "../../../../docs/migration/legacy-workspace-retirement.md"
+        }
+      ]
+    },
+    {
+      "path": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/provider-list-approval.md",
+      "link_changes": [
+        {
+          "from": "../../docs/current-baseline/project-reporting.md#固定列表审批基础",
+          "to": "../../../docs/current-baseline/project-reporting.md#固定列表审批基础"
+        }
+      ]
+    },
+    {
+      "path": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/report-authoring-validation.md",
+      "link_changes": [
+        {
+          "from": "../../../docs/development/reporting-delivery.md",
+          "to": "../../../../docs/development/reporting-delivery.md"
+        }
+      ]
+    },
+    {
+      "path": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/sdk-020-integration.md",
+      "link_changes": [
+        {
+          "from": "../embed-ai-base-runtime-in-process/proposal.md",
+          "to": "../../embed-ai-base-runtime-in-process/proposal.md"
+        }
+      ]
+    },
+    {
+      "path": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/sdk-020-post-integration.md",
+      "link_changes": [
+        {
+          "from": "../embed-ai-base-runtime-in-process/proposal.md",
+          "to": "../../embed-ai-base-runtime-in-process/proposal.md"
+        }
+      ]
+    },
+    {
+      "path": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/sdk-intake-plan.md",
+      "link_changes": [
+        {
+          "from": "../embed-ai-base-runtime-in-process/proposal.md",
+          "to": "../../embed-ai-base-runtime-in-process/proposal.md"
+        }
+      ]
+    },
+    {
+      "path": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/supplemental-input-approval.md",
+      "link_changes": [
+        {
+          "from": "../../../docs/development/provider-source-authority.md",
+          "to": "../../../../docs/development/provider-source-authority.md"
+        }
+      ]
+    },
+    {
+      "path": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/tasks.md",
+      "link_changes": [
+        {
+          "from": "../../docs/reporting-retained-followups-2026-12-31.md",
+          "to": "../../../docs/reporting-retained-followups-2026-12-31.md"
+        }
+      ]
+    },
+    {
+      "path": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/upstream-sync-review.md",
+      "link_changes": [
+        {
+          "from": "../../../docs/development/upstream-sync.md",
+          "to": "../../../../docs/development/upstream-sync.md"
+        }
+      ]
+    },
+    {
+      "path": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/w5-base-feedback.md",
+      "link_changes": [
+        {
+          "from": "../embed-ai-base-runtime-in-process/proposal.md",
+          "to": "../../embed-ai-base-runtime-in-process/proposal.md"
+        }
+      ]
+    }
+  ],
+  "preexisting_unresolved_local_references": [
+    {
+      "file": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/ai-base-enhancement-request.md",
+      "href": "../../../../Report_creater_agent/docs/common/AI-Base-Run-Interface-Spec.md"
+    },
+    {
+      "file": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/ai-base-enhancement-request.md",
+      "href": "../../../../Report_creater_agent/services/app-service/app/cli.py"
+    },
+    {
+      "file": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/ai-base-enhancement-request.md",
+      "href": "../../../../Report_creater_agent/packages/application-sdk/package.json"
+    },
+    {
+      "file": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/ai-base-enhancement-request.md",
+      "href": "../../../../Report_creater_agent/packages/application-sdk/src/index.ts"
+    },
+    {
+      "file": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/ai-base-enhancement-request.md",
+      "href": "../../../../Report_creater_agent/services/app-service/template_runtime/services/agent_runtime.py"
+    },
+    {
+      "file": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/ai-base-enhancement-request.md",
+      "href": "../../../../Report_creater_agent/services/app-service/app/main.py"
+    },
+    {
+      "file": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/ai-base-enhancement-request.md",
+      "href": "../../../../Report_creater_agent/services/app-service/app/services/chat_source_context.py"
+    },
+    {
+      "file": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/ai-base-enhancement-request.md",
+      "href": "../../../../Report_creater_agent/services/app-service/app/schemas.py"
+    },
+    {
+      "file": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/ai-base-enhancement-request.md",
+      "href": "../../../../Report_creater_agent/services/app-service/app/services/extension_startup.py"
+    },
+    {
+      "file": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/ai-base-enhancement-request.md",
+      "href": "../../../../Report_creater_agent/apps/desktop/src/profiles/reportCreator/workflow/RCAWorkflowPage.tsx"
+    },
+    {
+      "file": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/ai-base-enhancement-request.md",
+      "href": "../../../../Report_creater_agent/apps/desktop/src/components/chat/WorkflowChatPanel.tsx"
+    },
+    {
+      "file": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/ai-base-enhancement-request.md",
+      "href": "../../../../Report_creater_agent/services/app-service/app/services/review_agent_service.py"
+    },
+    {
+      "file": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/ai-base-enhancement-request.md",
+      "href": "../../../../Report_creater_agent/services/app-service/app/services/soc/pipeline/orchestrator.py"
+    },
+    {
+      "file": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/ai-base-enhancement-request.md",
+      "href": "../../../../Report_creater_agent/services/app-service/app/services/soc/pipeline/extraction_agent.py"
+    },
+    {
+      "file": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/ai-base-enhancement-request.md",
+      "href": "../../../../Report_creater_agent/services/app-service/app/routes/soc_sessions.py"
+    },
+    {
+      "file": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/ai-base-enhancement-request.md",
+      "href": "../../../../Report_creater_agent/docs/common/Dual-Repo-Co-Development-Governance-Manual.md"
+    },
+    {
+      "file": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/ai-base-enhancement-request.md",
+      "href": "../../../../Report_creater_agent/services/app-service/tests/test_draft_runtime_api.py"
+    },
+    {
+      "file": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/ai-base-enhancement-request.md",
+      "href": "../../../../Report_creater_agent/services/app-service/tests/test_soc_routes.py"
+    },
+    {
+      "file": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/ai-base-enhancement-request.md",
+      "href": "../../../../Report_creater_agent/services/app-service/tests/test_agent_backend_contracts.py"
+    },
+    {
+      "file": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/ai-base-enhancement-request.md",
+      "href": "../../../ui_web/ai_base_workbench_adapter.py"
+    },
+    {
+      "file": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/ai-base-review-response.md",
+      "href": "../../../../Report_creater_agent/docs/reviews/2026-11-01-project-reporting-ai-base-sdk-independent-review.md"
+    },
+    {
+      "file": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/ai-base-review-response.md",
+      "href": "../../../../Report_creater_agent/openspec/changes/define-app-scoped-task-run-contract/design.md"
+    },
+    {
+      "file": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/ai-base-review-response.md",
+      "href": "../../../../Report_creater_agent/openspec/changes/define-app-scoped-task-run-contract/design.md"
+    }
+  ],
+  "historical_JSON_and_fixtures_modified": false,
+  "changes": "Existing Markdown href relocation only; no requirement prose, thresholds, assertions or raw receipts rewritten"
+}

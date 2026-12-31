@@ -5,7 +5,7 @@
 正式数据迁移、现有服务重启、legacy launcher 的 PID 强制停止均不在范围内。
 
 执行状态只在
-[唯一台账](../../openspec/changes/add-provider-neutral-project-reporting/tasks.md)
+[唯一台账](../../openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/tasks.md)
 维护。人工结果不能用自动 StopFile 或 fake 测试替代。
 
 ## 首次尝试的纠正

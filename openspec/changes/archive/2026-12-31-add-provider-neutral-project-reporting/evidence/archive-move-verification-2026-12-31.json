@@ -1,0 +1,14 @@
+{
+  "status": "LOCAL_ARCHIVE_MOVE_VERIFIED",
+  "change": "add-provider-neutral-project-reporting",
+  "schema": "spec-driven",
+  "archive_path": "openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting",
+  "files_preserved_at_move": 300,
+  "openspec_yaml_preserved": false,
+  "all_move_bytes_match": true,
+  "specs_synced": 12,
+  "requirements_added": 98,
+  "incomplete_task_warning_retained": 44,
+  "owner_confirmed_warning": true,
+  "link_repair_and_publication": "PENDING"
+}

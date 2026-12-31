@@ -1,0 +1,141 @@
+{
+  "status": "CURRENT_ARCHIVE_REFERENCES_RELOCATED",
+  "current_markdown_files": [
+    {
+      "path": ".github/ai-governance/repo-context.md",
+      "changes": 1,
+      "only_change": "Archive path replacement"
+    },
+    {
+      "path": ".github/ai-governance/validation-lane-policy.md",
+      "changes": 1,
+      "only_change": "Archive path replacement"
+    },
+    {
+      "path": "AI_CONTRACT.md",
+      "changes": 1,
+      "only_change": "Archive path replacement"
+    },
+    {
+      "path": "README.md",
+      "changes": 5,
+      "only_change": "Archive path replacement"
+    },
+    {
+      "path": "docs/development/node-toolchain.md",
+      "changes": 1,
+      "only_change": "Archive path replacement"
+    },
+    {
+      "path": "docs/development/project-history-import.md",
+      "changes": 2,
+      "only_change": "Archive path replacement"
+    },
+    {
+      "path": "docs/development/report-meeting-diagnostics.md",
+      "changes": 1,
+      "only_change": "Archive path replacement"
+    },
+    {
+      "path": "docs/development/reporting-delivery.md",
+      "changes": 20,
+      "only_change": "Archive path replacement"
+    },
+    {
+      "path": "docs/development/upstream-sync.md",
+      "changes": 1,
+      "only_change": "Archive path replacement"
+    },
+    {
+      "path": "docs/development/windows-control-session.md",
+      "changes": 12,
+      "only_change": "Archive path replacement"
+    },
+    {
+      "path": "docs/migration/legacy-workspace-retirement.md",
+      "changes": 2,
+      "only_change": "Archive path replacement"
+    },
+    {
+      "path": "docs/operations/project-protection.md",
+      "changes": 1,
+      "only_change": "Archive path replacement"
+    },
+    {
+      "path": "docs/validation/dashboard-ai-e2e-runbook.zh.md",
+      "changes": 8,
+      "only_change": "Archive path replacement"
+    },
+    {
+      "path": "docs/validation/ordinary-serve-manual-acceptance.zh.md",
+      "changes": 1,
+      "only_change": "Archive path replacement"
+    },
+    {
+      "path": "openspec/docs/current-baseline/capture-archives.md",
+      "changes": 1,
+      "only_change": "Archive path replacement"
+    },
+    {
+      "path": "openspec/docs/current-baseline/performance-kpis.md",
+      "changes": 2,
+      "only_change": "Archive path replacement"
+    },
+    {
+      "path": "openspec/docs/current-baseline/project-reporting.md",
+      "changes": 38,
+      "only_change": "Archive path replacement"
+    },
+    {
+      "path": "openspec/docs/current-baseline/provider-capture.md",
+      "changes": 2,
+      "only_change": "Archive path replacement"
+    },
+    {
+      "path": "openspec/docs/current-baseline/provider-credentials.md",
+      "changes": 1,
+      "only_change": "Archive path replacement"
+    },
+    {
+      "path": "openspec/docs/current-baseline/sdk-020-integration.md",
+      "changes": 2,
+      "only_change": "Archive path replacement"
+    },
+    {
+      "path": "openspec/docs/current-baseline/spreadsheet-inputs.md",
+      "changes": 2,
+      "only_change": "Archive path replacement"
+    },
+    {
+      "path": "openspec/docs/current-baseline/supplemental-input-grants.md",
+      "changes": 3,
+      "only_change": "Archive path replacement"
+    },
+    {
+      "path": "openspec/docs/reporting-retained-followups-2026-12-31.md",
+      "changes": 2,
+      "only_change": "Archive path replacement"
+    },
+    {
+      "path": "openspec/docs/validation/performance-reports/README.md",
+      "changes": 1,
+      "only_change": "Archive path replacement"
+    }
+  ],
+  "current_test_support_path_only": "project_management/tests/supplemental_ai_schema_support.py",
+  "fixture_contents_unchanged": [
+    {
+      "name": "summary-profile-v4.patch.json",
+      "sha256": "4e28f0940e584184b594e48cd355d4a9177ad5b4504f76952f9128591db5510e"
+    },
+    {
+      "name": "upstream-produced-example.json",
+      "sha256": "662d2cf138d38d7f16ad30a43f2b035f7e939016af9c0c1b51f31ccc2ff68af1"
+    }
+  ],
+  "historical_utility_left_unchanged": {
+    "path": "project_management/tests/history_import_authoring_qualification.py",
+    "reason": "Explicit pre-append authoring qualification, excluded from normal discovery; its frozen23-feature/hash assertions and historical source reference are not current regression gates and remain unchanged"
+  },
+  "product_behavior_or_assertion_changes": false
+}

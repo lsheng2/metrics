@@ -3,7 +3,7 @@
 当前公共入口为 `project_management.app.api.spreadsheet`：
 `inspect_workbook` 检查工作表；`extract_workbook` 提取显式指定的表、列和起始行。
 只处理调用方提供的字节，不读取文件路径、调用 Jira/HSD 或批准 Stage。
-完整名单服务的实施状态见[任务清单](../../changes/add-provider-neutral-project-reporting/tasks.md)。
+完整名单服务的实施状态见[任务清单](../../changes/archive/2026-12-31-add-provider-neutral-project-reporting/tasks.md)。
 
 ## 原文和身份
 
@@ -35,7 +35,7 @@ Jira 接受数字 ID 或 Jira key 语法，HSD 只接受数字 article ID 语法
 移植自固定旧版本的 `spreadsheet_archive.py` 和 `spreadsheet.py`，
 只改错误类型、provider语法与返回字段。固定依赖为
 `openpyxl==3.1.5` 和 `et-xmlfile==2.0.0`。
-来源映射见[移植记录](../../changes/add-provider-neutral-project-reporting/provider-lists-source.json)。
+来源映射见[移植记录](../../changes/archive/2026-12-31-add-provider-neutral-project-reporting/provider-lists-source.json)。
 ## 在线身份解析
 
 内部公共入口 `provider_sync.app.api.list_identity.ProviderListIdentityResolver`

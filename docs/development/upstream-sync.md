@@ -33,7 +33,7 @@ git ls-remote --exit-code origin refs/heads/main
 - 74项无外网的定向回归通过；没有改变依赖或启动产品服务。
 
 逐提交收益、源码对照和证据hash见
-[OpenSpec评估记录](../../openspec/changes/add-provider-neutral-project-reporting/upstream-sync-review.md)。
+[OpenSpec评估记录](../../openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/upstream-sync-review.md)。
 这是2026-11-07的观测，之后需要重新检查，不能永久视为最新。
 
 ## 下次如何检查

@@ -20,7 +20,7 @@ identity must be read from each record before making a reuse claim.
 
 | Date | Evidence | Result And Boundary |
 | --- | --- | --- |
-| 2026-11-07 | [Reporting S0/S1 delivery](../../../changes/add-provider-neutral-project-reporting/performance-delivery.md) | Scoped historical reporting PASS; old candidate/source, not current dev10 timing proof |
+| 2026-11-07 | [Reporting S0/S1 delivery](../../../changes/archive/2026-12-31-add-provider-neutral-project-reporting/performance-delivery.md) | Scoped historical reporting PASS; old candidate/source, not current dev10 timing proof |
 | 2026-11-25 | `D:/AIGC/d9-1122/runs/certify-r3-1124d.json` | Complete r3 PASS at db00210; historical |
 | 2026-11-25 | `D:/AIGC/d9-1122/runs/certify-editor-sync-r3-1125a.json` | Complete FAIL at c845224: seq/development bug_trend ratio |
 | 2026-11-25 | `D:/AIGC/d9-1122/runs/diagnostic-perf-ref-refresh-r3-1125.json` | Receipt FAIL / collection INCOMPLETE at d7dd699: scheduled-slot integrity |

@@ -1,0 +1,105 @@
+{
+  "status": "SPEC_SYNC_VERIFIED",
+  "schema": "spec-driven",
+  "capabilities": [
+    {
+      "capability": "attachment-local-custody",
+      "state": "ALREADY_SYNCED",
+      "requirements": 6,
+      "delta_sha256": "c2274b8232fb947d908f29d186a4b43614aa02b7ea5ca751c491ae9b811de580",
+      "main_sha256": "1a3a6e4c7d5e04cb13aacc4ac64a9d8cfcf454b4e7d4bf3dca2d88699ad15fc8"
+    },
+    {
+      "capability": "host-entry-verifier",
+      "state": "ALREADY_SYNCED",
+      "requirements": 1,
+      "delta_sha256": "b482f6622155359bcf459b6ba95ac9406220c7c028b66ec3588dde9b12426643",
+      "main_sha256": "570d41b75b46792408bcaac1b8a9cb06a75c380f0da089cbc612be0bbde9f6da"
+    },
+    {
+      "capability": "host-owned-exit",
+      "state": "ALREADY_SYNCED",
+      "requirements": 3,
+      "delta_sha256": "bc49024ee95d94cf5a53dad0bf4416ba9f145185b6a65ee319dc1a909dc6369a",
+      "main_sha256": "7b42f752fc591e51c8ad122298799c60c869aa5ea91f7c9f9ef606916f3aca73"
+    },
+    {
+      "capability": "manual-project-protection",
+      "state": "ALREADY_SYNCED",
+      "requirements": 7,
+      "delta_sha256": "b9f0cb6fcbe602e8e7d9170d313b013180f6e1abdbea858913c0b704aa826f61",
+      "main_sha256": "81488f8f9565058210de0904ecd1b31c5b9d1104cc20818dfe9cf375d64ecfa7"
+    },
+    {
+      "capability": "ordinary-serve-entry",
+      "state": "ALREADY_SYNCED",
+      "requirements": 5,
+      "delta_sha256": "2815b426dfdaf14766d3501e44728864e4a6994b8bffc13d1bbcd727a03f7989",
+      "main_sha256": "efb9a4feb3086be8b4dbf3aed740ef89163cc6b4e8e3476f5bf95705b10e31b0"
+    },
+    {
+      "capability": "owned-workload-capabilities",
+      "state": "ALREADY_SYNCED",
+      "requirements": 11,
+      "delta_sha256": "8c45bda4e5d416e750b1af7480281dcb9b2c77f7e168895d7f5a4edb6f427fea",
+      "main_sha256": "1eeeb71a087ae7dc4f96c35e6a69e90db9737caedf61a6acc5cc6890410740b6"
+    },
+    {
+      "capability": "project-reporting",
+      "state": "ALREADY_SYNCED",
+      "requirements": 20,
+      "delta_sha256": "e1eaac2e6b89a0db46d4c13b7c3bd1ca270bc92a95b04619f683a92681481b27",
+      "main_sha256": "b9af8c074a1fc50144f2d64bcd97c2110f3f7a507f31ac30bd679c1a4d6d3b78"
+    },
+    {
+      "capability": "report-authoring",
+      "state": "ALREADY_SYNCED",
+      "requirements": 19,
+      "delta_sha256": "75ab3dc71d5b1080e6f516852adcb4c20ba0681e02a844ca8c117fdd70fbc907",
+      "main_sha256": "e0ec281308f94cc5ef067acf89e69b26f0eaba6b24e7d590d1532275055ed570"
+    },
+    {
+      "capability": "report-query-performance",
+      "state": "ALREADY_SYNCED",
+      "requirements": 4,
+      "delta_sha256": "09b7d2186e51892720204fcc1b29fcfea7626e6eaf7c5fde5c6a884521a99224",
+      "main_sha256": "8ca710533049a93e82679d4354d8706eae5b18439d775f244fbb2247befb73d0"
+    },
+    {
+      "capability": "summary-fragment-input",
+      "state": "ALREADY_SYNCED",
+      "requirements": 7,
+      "delta_sha256": "217bbea73bc6d04746e0bd62c8aa65665f7862bab6fe62dd9a8da8c75dea1072",
+      "main_sha256": "efbb826dba081025ef6749ce029d9b0ecaed619a4fe9ed910aaed3e6043285fd"
+    },
+    {
+      "capability": "summary-recovery-trust",
+      "state": "ALREADY_SYNCED",
+      "requirements": 6,
+      "delta_sha256": "cb6305ede295943257ff678905a1c73bbb37fbaead2e910d11c102d0679b46d2",
+      "main_sha256": "616598cddeca524aa8344d1acbba90518b611462ae6dcbd13ba3d5f3d15c3501"
+    },
+    {
+      "capability": "supplemental-summary-input",
+      "state": "ALREADY_SYNCED",
+      "requirements": 9,
+      "delta_sha256": "df4e3c9d83d81e4ee6726d011eca8263bb430c01c1c02b39eb10dfef8031c4a1",
+      "main_sha256": "7802592a7b87ab1dc63265863207121c0bc0ecbc4de356be30fae90c213bca1c"
+    }
+  ],
+  "ADDED": 98,
+  "MODIFIED": 0,
+  "REMOVED": 0,
+  "RENAMED": 0,
+  "strict_main_specs": {
+    "passed": 33,
+    "failed": 0
+  },
+  "strict_change_valid": true,
+  "Purpose_placeholders": 0,
+  "incomplete_tasks_retained": 44,
+  "archive_warning_confirmed_by_owner": true,
+  "product_behavior_or_frozen_assertions_changed": false,
+  "archive_move_performed": false,
+  "prior_failed_validation_preserved_in": "spec-sync-correction-2026-12-31.json"
+}

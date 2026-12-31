@@ -184,7 +184,7 @@ every page or discard the ratio rule. No universal browser-paint limit is inferr
 ## 5. Reporting Release KPIs
 
 Threshold provenance:
-[reporting performance execution](../../changes/add-provider-neutral-project-reporting/performance-execution.md#5-performance-gates).
+[reporting performance execution](../../changes/archive/2026-12-31-add-provider-neutral-project-reporting/performance-execution.md#5-performance-gates).
 Executable owners:
 [language](../../../scripts/validation/profile_report_language.py),
 [reads](../../../scripts/validation/profile_report_reads.py) and
@@ -353,7 +353,7 @@ source/policy/fixture identity before reusing evidence.
 | Provider C3-C5 | Required aspects found; explicit performance budgets incomplete | OPEN_DEFINITION; not silently exempted |
 
 Historical reporting evidence:
-[delivery report](../../changes/add-provider-neutral-project-reporting/performance-delivery.md).
+[delivery report](../../changes/archive/2026-12-31-add-provider-neutral-project-reporting/performance-delivery.md).
 Current observation record:
 [dated report](../validation/performance-reports/2026-11-26-low-event-calibration.md).
 Source receipts, review gates and future results are indexed in

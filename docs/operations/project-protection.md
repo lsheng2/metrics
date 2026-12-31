@@ -187,4 +187,4 @@ container; readonly cross-consumer readback is root orchestration, while capture
 owns restore/custody coordinators. Exact file registrations add no allow edge or
 baseline allowance.
 
-Contract history: [production refinement](../../openspec/changes/add-provider-neutral-project-reporting/protection-production-contract.md).
+Contract history: [production refinement](../../openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/protection-production-contract.md).

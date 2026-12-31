@@ -25,8 +25,8 @@ It does not grant permissions beyond the current user request or higher-level in
   changes share one trunk, so tooling attributes commits by this trailer, not by branch.
   Delta-spec and archive authoring rules are in
   [repo context](.github/ai-governance/repo-context.md#openspec-authoring).
-- The current reporting ledger is
-  [provider-neutral reporting tasks](openspec/changes/add-provider-neutral-project-reporting/tasks.md).
+- The accepted reporting delivery is archived; its closure and independently open follow-ups are in
+  [reporting closure](openspec/docs/reporting-closure-2026-12-31.md).
   Skill-default plan/ledger locations must not create a second execution state. In-flight changes
   that already cite `.github/skills/lsheng2-dag-based-planning/templates/project-profile.md` may
   finish under it; new work, parallel multi-agent work included, does not start a DAG plan

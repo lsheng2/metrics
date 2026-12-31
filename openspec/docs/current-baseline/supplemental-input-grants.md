@@ -128,7 +128,7 @@ external qualification and human acceptance remain separate gates.
 No attachment model purpose, extraction, rendering or recursive access is granted.
 Provider references describe the narrow Jira Server/Data Center **9.12** metadata
 contract; the separately retained mutable 10.3-family reference identifies **10.3.29**.
-See [original source references](../../changes/add-provider-neutral-project-reporting/evidence/attachment-provider-reference.json).
+See [original source references](../../changes/archive/2026-12-31-add-provider-neutral-project-reporting/evidence/attachment-provider-reference.json).
 Direct-200/identity/no-redirect restrictions are application policy, not universal
 Jira behavior; real deployment permission/login/proxy behavior remains unqualified.
 
@@ -374,6 +374,6 @@ The third increment qualifies in-flight revocation, original request/byte budget
 and source drift against the unchanged oracle. This is local synthetic qualification,
 not independent live-provider validation or eligibility for a supplemental AI profile.
 Current outcome and any release/gate blocker
-belong to the [sole task frontier](../../changes/add-provider-neutral-project-reporting/tasks.md).
-The [approved contract](../../changes/add-provider-neutral-project-reporting/supplemental-input-approval.md)
+belong to the [sole task frontier](../../changes/archive/2026-12-31-add-provider-neutral-project-reporting/tasks.md).
+The [approved contract](../../changes/archive/2026-12-31-add-provider-neutral-project-reporting/supplemental-input-approval.md)
 records the approved contract and remaining qualification/non-goals.

@@ -1,7 +1,7 @@
 # 原文采集归档
 
 当前实现提供阶段级原始材料归档 API，独立评审与执行结果见
-[任务清单](../../changes/add-provider-neutral-project-reporting/tasks.md)。
+[任务清单](../../changes/archive/2026-12-31-add-provider-neutral-project-reporting/tasks.md)。
 它不自行连接 Jira/HSD，不调用模型，不代表完整日报已经上线。
 归档基础 API 已完成独立评审；[采集网关](provider-capture.md)在后续工作包接线，
 其新增来源定义和失败封存接口已随采集工作包独立验收，不代表后续摘要接受或正式部署通过。

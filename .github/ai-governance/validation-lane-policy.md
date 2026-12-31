@@ -193,7 +193,7 @@ The owner-approved 2026-12-03 D2 packet has now qualified an isolated official
 CPython 3.13.10 environment for the bounded private-runtime lane. A deterministic,
 explicitly opted-in `code=0x5` model crashes 3.13.7 but is rejected safely by 3.13.10;
 unchanged ASGI and blocking-WSGI witnesses also finish within their original limits.
-See the [repair receipt](../../openspec/changes/add-provider-neutral-project-reporting/evidence/cpython-31310-repair.json)
+See the [repair receipt](../../openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/evidence/cpython-31310-repair.json)
 and [release-lane distinction](../../docs/development/reporting-delivery.md#environment).
 This does not permit asynchronous frame timers in ordinary qualification or
 substitute the private runtime for release-pinned dev12 checks.

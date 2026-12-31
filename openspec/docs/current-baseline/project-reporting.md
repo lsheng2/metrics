@@ -8,7 +8,7 @@ Chiplet不是生产代码中的固定项目。用户可以创建任意命名项�
 当前代码包含持久项目/阶段目录、本机CLI、经过认证的双语桌面表单、
 连接/凭据服务、Jira内部采集与Git归档，以及已跑通合成业务链路的严格摘要接入切片。
 各个已经通过的独立评审、实际候选、桌面验证和后续实施状态见
-[唯一任务清单](../../changes/add-provider-neutral-project-reporting/tasks.md)。
+[唯一任务清单](../../changes/archive/2026-12-31-add-provider-neutral-project-reporting/tasks.md)。
 采集到HTML下载、显式Git定稿、重启与无变化复用已通过本机合成全栈验证。
 富文本日常编辑、有界累计delta和显式AI辅助已通过限定本机合成资格；
 已保存报告支持派生Markdown/Excel导出；整周/跨周及未定稿gap操作闭环已通过合成验收。
@@ -28,7 +28,7 @@ baseline ticket、delta/source 与 evidence 绑定；原独立复核及P1复核�
 Dashboard当前消费的是manifest固定的embedded runtime，而不是AIB仓库HEAD。
 Sample/RCA AppPackage与旧SoC/Query profile属于不同执行链，不能互相继承资格。
 当前制品身份、多应用能力缺口和剩余native路径边界见
-[消费者资格矩阵](../../changes/add-provider-neutral-project-reporting/consumer-qualification-matrix.md)；
+[消费者资格矩阵](../../changes/archive/2026-12-31-add-provider-neutral-project-reporting/consumer-qualification-matrix.md)；
 该矩阵不表示完整产品或父级验收已经通过。
 
 当前代码的摘要 profile 为 `metrics.project_summary@4`：必须完整读取主工单的字段、评论和历史，
@@ -88,9 +88,9 @@ Save依然不是Finalize，旧页面的缓存不能绕过锁内revision/hash检�
 用户授权新建验证空间后，10次真实Ego切换均完整显示目标语言与五个列表，
 点击到内容就绪p95为3.101s，达到3.5s门槛；所有样本保留，冻结数据未改变。
 本机性能与正式部署资格不同。证据及收口状态见
-[交付回执](../../changes/add-provider-neutral-project-reporting/performance-delivery.md)、
-[执行计划](../../changes/add-provider-neutral-project-reporting/performance-execution.md)
-和[任务](../../changes/add-provider-neutral-project-reporting/tasks.md)。
+[交付回执](../../changes/archive/2026-12-31-add-provider-neutral-project-reporting/performance-delivery.md)、
+[执行计划](../../changes/archive/2026-12-31-add-provider-neutral-project-reporting/performance-execution.md)
+和[任务](../../changes/archive/2026-12-31-add-provider-neutral-project-reporting/tasks.md)。
 
 ### 历史演示与当前验证入口
 
@@ -99,8 +99,8 @@ Jira响应与模型输出均为明确的合成内容。首日三次派发产生�
 随后六个会议日期均复用；编辑、补全、保存和导出不产生新的模型调用。
 模板、逐日颜色/正文、保存冲突、正常重启、跨周seed和未定稿gap均有实际证据，
 最终重读七份发布的42个原文件hash一致。详见
-[整周交付回执](../../changes/add-provider-neutral-project-reporting/week-delivery.md)。
-原单票演示仍作为[历史证据](../../changes/add-provider-neutral-project-reporting/manual-workflow-delivery.json)保留，
+[整周交付回执](../../changes/archive/2026-12-31-add-provider-neutral-project-reporting/week-delivery.md)。
+原单票演示仍作为[历史证据](../../changes/archive/2026-12-31-add-provider-neutral-project-reporting/manual-workflow-delivery.json)保留，
 不再用旧`.venv`启动迁移后的报告代码。
 
 资格测试服务已正常停止。历史数据根
@@ -171,7 +171,7 @@ v3→显式v4可以推进真实语义revision；旧人工采纳narrative不改�
 升级须保留已准入版本，不能原地覆盖。未知版本或hash
 不匹配明确拒绝；新summary intent与历史读取使用同一支持目录，不依赖进程缓存。
 完整业务背景、从旧独立实现转向Dashboard/基座的原因和API需求映射，
-见[基座handoff第0节](../../changes/add-provider-neutral-project-reporting/ai-base-review-handoff.md)。
+见[基座handoff第0节](../../changes/archive/2026-12-31-add-provider-neutral-project-reporting/ai-base-review-handoff.md)。
 这些是后续交付目标，不扩大上文W1的已实现范围。
 
 ## 数据与范围
@@ -255,7 +255,7 @@ English/简体中文来自Django gettext静态资源。语言选择、页面`lan
 2026-11-04作者层已用Milkdown替代过渡textarea编辑，报告叙述与备注在正文就地修改，
 工单事实保持只读；不要求用户另找编辑器Agent。
 富文本、保存恢复、浏览器复制与整周作者工作流已有合成验收；Outlook接收端仍未验证，
-接口及交接清单见[编辑器handoff](../../changes/add-provider-neutral-project-reporting/rich-text-editor-handoff.md)。
+接口及交接清单见[编辑器handoff](../../changes/archive/2026-12-31-add-provider-neutral-project-reporting/rich-text-editor-handoff.md)。
 
 报告以可复制到邮件正文的HTML为主，提供每日站会和按日横向对比模板。
 已有的阶段工作台列出真实归档采集、草稿和定稿记录，可从已保存来源创建草稿，
@@ -287,8 +287,8 @@ WebView2 `156.0.4314.50 (Stable)`。版本信息已明确，但实际粘贴验�
 不能仅凭截图或Chrome剪贴板成功承诺Outlook格式保真。执行时记录实际版本及HTML撰写模式，
 不保存Session ID，也不扩大为所有邮件客户端的测试矩阵。
 详细API、存储/恢复和实施边界见
-[HTML报告设计](../../changes/add-provider-neutral-project-reporting/html-report-authoring.md)，
-测试场景见[HTML报告验收](../../changes/add-provider-neutral-project-reporting/html-report-validation.md)。
+[HTML报告设计](../../changes/archive/2026-12-31-add-provider-neutral-project-reporting/html-report-authoring.md)，
+测试场景见[HTML报告验收](../../changes/archive/2026-12-31-add-provider-neutral-project-reporting/html-report-validation.md)。
 已保存报告支持Markdown/Excel派生导出；Excel是文本表格，颜色以HTML/JSON为准。
 离线HTML修改回导仍不在当前范围。
 
@@ -297,9 +297,9 @@ WebView2 `156.0.4314.50 (Stable)`。版本信息已明确，但实际粘贴验�
 2026-11-03用户进一步确认：只需要所见即所得，不需要Markdown源码模式；
 仅输入`#ID`自动补全，无裸ID/URL/快捷键/按钮触发；并要求用户能自由创建报告模板，
 由人工或显式AI填写。完整提案见
-[Report Authoring V2](../../changes/add-provider-neutral-project-reporting/report-authoring-v2.md)，
-[接口与版本](../../changes/add-provider-neutral-project-reporting/report-authoring-contracts.md)、
-[错误矩阵](../../changes/add-provider-neutral-project-reporting/report-completion.md)。
+[Report Authoring V2](../../changes/archive/2026-12-31-add-provider-neutral-project-reporting/report-authoring-v2.md)，
+[接口与版本](../../changes/archive/2026-12-31-add-provider-neutral-project-reporting/report-authoring-contracts.md)、
+[错误矩阵](../../changes/archive/2026-12-31-add-provider-neutral-project-reporting/report-completion.md)。
 
 当前支持内置daily/weekly模板，以及项目内可视化用户模板库。
 业务层管理不可变模板版本、可填槽和受保护数据区；用户不编写Django/Jinja或Markdown源码。
@@ -309,7 +309,7 @@ schema2 standalone后端已通过专项测试、独立评审及真实临时Git�
 模板库人工填写、固定富文本预览和连续性矩阵页面已通过专项HTTP/桌面Chrome及独立评审。
 每日准备已接入页面、CLI和原运行器，并完成两天组合验证与限定独立评审；
 显式AI填写已通过限定合成资格，详见
-[交付回执](../../changes/add-provider-neutral-project-reporting/assist-delivery.md)；完整工作周也已完成独立合成验收。
+[交付回执](../../changes/archive/2026-12-31-add-provider-neutral-project-reporting/assist-delivery.md)；完整工作周也已完成独立合成验收。
 编辑器现已接入固定Milkdown7.23.0，正文中的叙述/备注可就地编辑，来源事实保持只读。
 颜色、高亮、格式链接、任务/表格/代码块、原生撤销和保存重开已通过专项桌面Chrome测试。
 网络结果不确定时重试原保存命令，较新的本地输入继续保留；离页/语言切换须明确处理
@@ -339,7 +339,7 @@ AI收据在Save时核验独立authoring候选，不复用summary结果冒充作�
 #### 连续性编辑
 
 用户随后确认的具体报告形态见
-[报告连续性架构](../../changes/add-provider-neutral-project-reporting/report-continuity.md)。
+[报告连续性架构](../../changes/archive/2026-12-31-add-provider-neutral-project-reporting/report-continuity.md)。
 连续性后端已通过三日/跨周临时Git链、重复保存、基线冲突、纠错和周视图专项验证及
 独立复查。矩阵页面支持当前日note/AR/常驻备注编辑、手动分组与移行、显式系列/周报选择、
 只读历史和关联纠错，并通过合成桌面验证。DAILY按钮已有人工和刷新浏览器链证据，
@@ -390,7 +390,7 @@ ww45.2(In Analysis): No source change
 v1/v2作者上下文、旧定稿文件和下载字节不迁移或反写。旧`pending`但有source hash的
 观察来自当时“先完整性检查、后摘要读取”的路径，可用于新日报比较；不完整或无hash
 的旧观察不可用作相等证明。完整当前观察定稿后，可成为下一次的比较基线。
-接口和验证边界见[源观察实施包](../../changes/add-provider-neutral-project-reporting/source-observation.md)。
+接口和验证边界见[源观察实施包](../../changes/archive/2026-12-31-add-provider-neutral-project-reporting/source-observation.md)。
 
 #### 会议历史和行动项
 
@@ -429,7 +429,7 @@ Save期间暂停本页定时恢复写入。恢复写入明确拒绝时仍允许S
 的恢复记录，不清除其他标签页或较新记录。敏感正文不写浏览器localStorage。
 
 以上功能不修改原v1/v2或已定稿字节，也不增加AI调用。
-当前接口、限制和验证见[站会工作流增强](../../changes/add-provider-neutral-project-reporting/standup-user-workflow.md)。
+当前接口、限制和验证见[站会工作流增强](../../changes/archive/2026-12-31-add-provider-neutral-project-reporting/standup-user-workflow.md)。
 
 #### 停会与恢复
 
@@ -462,7 +462,7 @@ Save期间暂停本页定时恢复写入。恢复写入明确拒绝时仍允许S
 请求阶段、失败证据及回归入口见[会议日历排障](../../../docs/development/report-meeting-diagnostics.md)。
 单次最多62天，查询和冻结窗口最多366天，原因最多240字符，每系列最多1,000条变更。
 数据库migration `0004_report_meeting_changes`与报告源码一起部署；开发测试仅使用隔离数据库。
-接口、并发准入和验收范围见[停会实施包](../../changes/add-provider-neutral-project-reporting/meeting-skips.md)。
+接口、并发准入和验收范围见[停会实施包](../../changes/archive/2026-12-31-add-provider-neutral-project-reporting/meeting-skips.md)。
 
 #### 手动准备入口
 
@@ -529,8 +529,8 @@ Markdown/plain不承担颜色恢复，Excel按受验证能力导出；JSON/HTML�
 因为尚未形成不可变publication；有未保存修改时仍禁止复制/定稿与草稿导出。
 附件缺失、损坏、无权限或超过32 MiB上限会明确失败，不返回截断包。
 
-实现接口和版本边界见[呈现设计](../../changes/add-provider-neutral-project-reporting/standup-presentation.md)，
-实际资格与限制见[呈现交付](../../changes/add-provider-neutral-project-reporting/presentation-delivery.md)。
+实现接口和版本边界见[呈现设计](../../changes/archive/2026-12-31-add-provider-neutral-project-reporting/standup-presentation.md)，
+实际资格与限制见[呈现交付](../../changes/archive/2026-12-31-add-provider-neutral-project-reporting/presentation-delivery.md)。
 
 HTML和纯文本下载读取已保存修订；已发布报告读取原六文件中的原始字节。
 新的“导出”控件提供Markdown和Excel文本表格。它们是有明确来源hash及
@@ -548,8 +548,8 @@ Markdown嵌套表及不支持结构明确失败；原HTML仍可下载。
 未保存、保存中或保存结果未确认时新导出控件不可用，成功保存后使用确认的修订。
 这不改变原HTML下载的回退用途。库缺失只影响新导出，手工编辑和原下载继续可用。
 
-实际接口和资格见[导出合同](../../changes/add-provider-neutral-project-reporting/export-execution.md)
-及[交付回执](../../changes/add-provider-neutral-project-reporting/export-delivery.md)。
+实际接口和资格见[导出合同](../../changes/archive/2026-12-31-add-provider-neutral-project-reporting/export-execution.md)
+及[交付回执](../../changes/archive/2026-12-31-add-provider-neutral-project-reporting/export-delivery.md)。
 浏览器Clipboard API的HTML/纯文本读回已验证，不等于Outlook接收端已通过。
 
 已完成的端到端验收覆盖人工增删/着色/补全、保存重开、定稿和新周继承；
@@ -569,7 +569,7 @@ AI填写是单独的候选操作，不是模板渲染或生成报告的默认副
 应用自有`metrics.report_authoring@1`与`metrics.project_summary@4`使用同一宿主的
 typed task-run端口，但分别验证自己的输入、输出与接受规则；合成资格不是正式模型资格。
 当前接线与限定证据见[开发验证指南](../../../docs/development/reporting-delivery.md#assist-validation)；
-[ASSIST合同](../../changes/add-provider-neutral-project-reporting/assist-execution.md)保留业务接受规则的历史依据。
+[ASSIST合同](../../changes/archive/2026-12-31-add-provider-neutral-project-reporting/assist-execution.md)保留业务接受规则的历史依据。
 原模板设计器backlog只提升为受控block/slot模板库；任意脚本/CSS/像素布局引擎仍非本次范围。
 
 #### 显式AI辅助
@@ -609,7 +609,7 @@ typed task-run端口，但分别验证自己的输入、输出与接受规则；
 目前该查询只支持最新capture的初始报告投影；跨天基线、历史publication选择由后续
 报告/增量接口逐步接入，不能把初始投影当作完整多日增量。
 该读取接口已用于上文的合成全栈验收，不代表多日或真实来源资格。
-精确边界与来源见[源码查询实施包](../../changes/add-provider-neutral-project-reporting/html-source-packet.md)。
+精确边界与来源见[源码查询实施包](../../changes/archive/2026-12-31-add-provider-neutral-project-reporting/html-source-packet.md)。
 
 内部`ReportRenderer`现已提供`daily-standup/1`与`weekly-timeline/1`模板、
 独立HTML正文/文件和纯文本输出。源字段、人工编辑显示和模板依赖哈希已通过专项与
@@ -800,7 +800,7 @@ Jira key需要显式`--online-resolve --deadline-at <UTC ISO8601>`；
 本机确认不是来源访问、固定成员采集、模型调用或日常运行的授权。
 
 `0005_project_frozen_list`只在隔离合成测试库中迁移，未迁移用户数据库。
-精确接口与实施边界见[列表审批契约](../../changes/add-provider-neutral-project-reporting/provider-list-approval.md)。
+精确接口与实施边界见[列表审批契约](../../changes/archive/2026-12-31-add-provider-neutral-project-reporting/provider-list-approval.md)。
 
 | 位置 | 职责 |
 | --- | --- |
@@ -825,8 +825,8 @@ secret canary、写失败、CLI及来源删除后的历史读取。测试数据�
 最终执行结果和未决门禁以tasks中的当前入口为准。
 W2验证包含CSRF、owner隔离、预览失效、错误输入、locale和专属测试库守卫。
 Ego桌面验证保留在本地`.tmp/project-reporting-w2/browser/`，不将合成UI结果当真实来源或报告资格。
-相关方案见[design](../../changes/add-provider-neutral-project-reporting/design.md)和
-[capability delta](../../changes/add-provider-neutral-project-reporting/specs/project-reporting/spec.md)。
+相关方案见[design](../../changes/archive/2026-12-31-add-provider-neutral-project-reporting/design.md)和
+[capability delta](../../changes/archive/2026-12-31-add-provider-neutral-project-reporting/specs/project-reporting/spec.md)。
 
 ## 接入状态与演进资料
 
@@ -840,14 +840,14 @@ Ego桌面验证保留在本地`.tmp/project-reporting-w2/browser/`，不将合�
 和[开发验证指南](../../../docs/development/reporting-delivery.md)为准。
 以下资料用于追溯此前的接入设计与迁移讨论，不代表当前接口或完成状态：
 
-- [应用AI接入包](../../changes/add-provider-neutral-project-reporting/application-integration.md)：哪些CLI/prompt/schema必须有，哪些skill/connector只是可选交互。
-- [Provider访问与凭据](../../changes/add-provider-neutral-project-reporting/provider-access.md)：复用Dashboard设置、显式站点绑定和受保护旧PAT采用，默认不复制token。
-- [旧实现移植清单](../../changes/add-provider-neutral-project-reporting/migration-catalog.md)：MIG-01至19的来源、目标、测试及不能直接搬的依赖。
-- [叶任务与验收](../../changes/add-provider-neutral-project-reporting/integration-execution.md)：W3-W7的API消费者、依赖、拒绝路径和原生资格。
-- [基座公共增强请求](../../changes/add-provider-neutral-project-reporting/ai-base-enhancement-request.md)：历史能力请求、消费者影响与回归门槛讨论。
-- [API演进与迁移记录](../../changes/add-provider-neutral-project-reporting/ai-api-evolution.md)：用户批准的API-EVO-01、breaking change记录格式及逐应用迁移要求。
-- [AI Base review与增强handoff](../../changes/add-provider-neutral-project-reporting/ai-base-review-handoff.md)：项目背景、日常流程、转向原因、业务到API映射，以及提示词、其他应用影响和返回产物。
-- [历史设计冻结回执与接入材料](../../changes/add-provider-neutral-project-reporting/ai-base-review-response.md)：保留FZ-01与BASE-A交付时的设计和schema证据，不作为当前嵌入运行时的配置或接口依据。
+- [应用AI接入包](../../changes/archive/2026-12-31-add-provider-neutral-project-reporting/application-integration.md)：哪些CLI/prompt/schema必须有，哪些skill/connector只是可选交互。
+- [Provider访问与凭据](../../changes/archive/2026-12-31-add-provider-neutral-project-reporting/provider-access.md)：复用Dashboard设置、显式站点绑定和受保护旧PAT采用，默认不复制token。
+- [旧实现移植清单](../../changes/archive/2026-12-31-add-provider-neutral-project-reporting/migration-catalog.md)：MIG-01至19的来源、目标、测试及不能直接搬的依赖。
+- [叶任务与验收](../../changes/archive/2026-12-31-add-provider-neutral-project-reporting/integration-execution.md)：W3-W7的API消费者、依赖、拒绝路径和原生资格。
+- [基座公共增强请求](../../changes/archive/2026-12-31-add-provider-neutral-project-reporting/ai-base-enhancement-request.md)：历史能力请求、消费者影响与回归门槛讨论。
+- [API演进与迁移记录](../../changes/archive/2026-12-31-add-provider-neutral-project-reporting/ai-api-evolution.md)：用户批准的API-EVO-01、breaking change记录格式及逐应用迁移要求。
+- [AI Base review与增强handoff](../../changes/archive/2026-12-31-add-provider-neutral-project-reporting/ai-base-review-handoff.md)：项目背景、日常流程、转向原因、业务到API映射，以及提示词、其他应用影响和返回产物。
+- [历史设计冻结回执与接入材料](../../changes/archive/2026-12-31-add-provider-neutral-project-reporting/ai-base-review-response.md)：保留FZ-01与BASE-A交付时的设计和schema证据，不作为当前嵌入运行时的配置或接口依据。
 
 Dashboard 通过 `ai_host` 在自身进程内托管一个 AIB runtime，使用同源 AI pane
 和 App-owned 同步 task-run 端口。候选 wheel 的精确版本、来源和 SHA256 由
@@ -881,7 +881,7 @@ Git归档、锁和空间占用配额，不另建一份attempt数据库。
 超长/超限多版本/未支持附件与依赖不会静默裁剪；完整索引、导入及大输入仍属后续W4/W5工作。
 旧已接受尝试不阻断新输入；未决提交保留原key/deadline/预算，已验证终态才允许不同输入。
 此前 HTTP 接入的有界增量证据保留在
-[delta-core](../../changes/add-provider-neutral-project-reporting/delta-core.md)，不作为当前接口说明。
+[delta-core](../../changes/archive/2026-12-31-add-provider-neutral-project-reporting/delta-core.md)，不作为当前接口说明。
 当前联合验证使用真实应用目录/归档、安装的 runtime 候选和确定性模型，
 覆盖单次执行、重复观察及恢复后的复用；真实模型解读质量仍需单独资格。
 
@@ -895,5 +895,5 @@ W5.JOIN时期的`project_summary_join.py`已于2026-11-10删除；其`--resume-s
 合成采集检查点，从未代表原生Run冷恢复。当前联合资格验证使用`project_full_stack.py`，见
 [验证指南](../../../docs/development/reporting-delivery.md)。
 精确接口、源码移植范围、资格边界及历史命令见
-[W5.JOIN实施包](../../changes/add-provider-neutral-project-reporting/early-ai-integration.md)。
+[W5.JOIN实施包](../../changes/archive/2026-12-31-add-provider-neutral-project-reporting/early-ai-integration.md)。
 手动Run按钮现已消费该切片并通过合成验证；定时任务、真实凭据采用及自动发布未启用。

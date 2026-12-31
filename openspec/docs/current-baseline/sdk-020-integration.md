@@ -15,7 +15,7 @@ Current behavior and commands:
 - [Runtime artifact identity](../../../ai_host/runtime_artifact.json)
 
 The former selection, review and joined-run results remain in
-[the historical integration specification](../../changes/add-provider-neutral-project-reporting/sdk-020-integration.md)
-and [its delivery receipt](../../changes/add-provider-neutral-project-reporting/sdk-020-join-delivery.json).
+[the historical integration specification](../../changes/archive/2026-12-31-add-provider-neutral-project-reporting/sdk-020-integration.md)
+and [its delivery receipt](../../changes/archive/2026-12-31-add-provider-neutral-project-reporting/sdk-020-join-delivery.json).
 Those results describe their original versions and do not qualify the current
 runtime, real models/providers or production deployment.

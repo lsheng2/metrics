@@ -14,7 +14,7 @@ from project_management.services.task_contracts import SummaryTaskContract
 
 
 FIXTURES = Path(__file__).resolve().parents[2] / (
-    'openspec/changes/add-provider-neutral-project-reporting/review-fixtures/supplemental-ai'
+    'openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/review-fixtures/supplemental-ai'
 )
 V3_DIGEST = '328c72f3e47dbf647e792d680c0d088c353d6e5fdf050f0d275e1aa0e5814fd6'
 

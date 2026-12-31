@@ -1,7 +1,7 @@
 # Provider 连接与凭据
 
 连接解析与受保护凭据采用已通过限定候选的独立评审；后续任务状态以
-[项目报告任务](../../changes/add-provider-neutral-project-reporting/tasks.md)为准。
+[项目报告任务](../../changes/archive/2026-12-31-add-provider-neutral-project-reporting/tasks.md)为准。
 这不代表真实Jira/HSD登录、完整采集或AI报告已经通过验收。
 
 ## 连接来源

@@ -55,9 +55,9 @@
 - 早期 Excel/Markdown 报告：`outputs/20261022_crc_2b_p1_ego9/`。
 
 旧文档中的暂停状态、路径、commit、source hash 均是历史事实，不覆盖当前
-[Dashboard 任务](../../openspec/changes/add-provider-neutral-project-reporting/tasks.md)。
+[Dashboard 任务](../../openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/tasks.md)。
 历史文档原字节不改写；旧相对链接按本表定位。
-完整 MIG-01..19 能力归属仍见[移植目录](../../openspec/changes/add-provider-neutral-project-reporting/migration-catalog.md)。
+完整 MIG-01..19 能力归属仍见[移植目录](../../openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/migration-catalog.md)。
 
 ## 校验与恢复
 

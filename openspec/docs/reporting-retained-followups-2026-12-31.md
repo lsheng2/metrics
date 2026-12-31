@@ -6,8 +6,8 @@ The owner explicitly split these unfinished obligations from the accepted select
 This register preserves them; it is not a completion waiver or a second execution ledger for the
 accepted change. A future execution owner and explicit task scope must be established before work.
 The source contract remains the retained requirements in `add-provider-neutral-project-reporting`;
-see its [consumer matrix](../changes/add-provider-neutral-project-reporting/consumer-qualification-matrix.md)
-and [scope decision](../changes/add-provider-neutral-project-reporting/evidence/selected-delivery-acceptance-2026-12-31.json).
+see its [consumer matrix](../changes/archive/2026-12-31-add-provider-neutral-project-reporting/consumer-qualification-matrix.md)
+and [scope decision](../changes/archive/2026-12-31-add-provider-neutral-project-reporting/evidence/selected-delivery-acceptance-2026-12-31.json).
 
 | ID | Unfinished obligation | Domain responsibility / execution owner | Required exit evidence or decision |
 | --- | --- | --- | --- |
@@ -34,3 +34,13 @@ none is silently upgraded into broader host, business or migration acceptance.
 - Close an item only on its applicable proof or an explicit future owner disposition. Until then,
   it remains OPEN even if the accepted selected-delivery change is later merged or archived.
 - No main merge, archive, Finalize/data publication or persistent service follows from this register.
+
+## 归档后的保留说明
+
+当前所选交付已经通过另行授权合并并归档，见[正式关闭记录](reporting-closure-2026-12-31.md)；
+本清单本身仍为OPEN，不因主topic归档自动获得执行许可。
+
+RF02继续保留旧 `POST.L2` 中未资格化的平台夹具；共享桌面上的L2操作仍禁止，未来须隔离
+或另行审查安全夹具。旧 `POST.CONTROL`／`POST.OWNER` 只是基于明确需求再评估的设计事项，
+不是借此新增进程管理器、控制协议或长期服务的任务。isolated-entry的N5/N6资格状态继续
+按真实证据处理，不能从普通启动或本次A5成功反推这些独立资格已完成。

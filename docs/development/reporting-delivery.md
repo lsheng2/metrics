@@ -10,9 +10,9 @@ The dated measurements below remain historical evidence for their named bytes.
 Current development rules: [AI Contract](../../AI_CONTRACT.md).
 Current behavior: [staged project protection](../operations/project-protection.md), the
 [reporting guide](../../openspec/docs/current-baseline/project-reporting.md) and
-[one task ledger](../../openspec/changes/add-provider-neutral-project-reporting/tasks.md).
+[one task ledger](../../openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/tasks.md).
 The approved delivery order and interfaces are in
-[delivery sequence](../../openspec/changes/add-provider-neutral-project-reporting/delivery-sequence.md).
+[delivery sequence](../../openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/delivery-sequence.md).
 
 ## Environment
 
@@ -25,7 +25,7 @@ Do not run this branch with released dev11 or add a compatibility fallback. Prom
 Owner approval covers dev12 candidate/pin/main admission after qualification, not real-state migration or existing runtime activation; [maintenance drain](../architecture/local-runtime-instance-isolation.md#fenced-maintenance-drain) is explicit and separately qualified.
 The candidate uses one submit-operation/code allowlist for rejection proof, not retry advice; summary and authoring share it on write/read.
 Conflicts, undetermined admission, timeout, absent lookup and unknown codes retain uncertainty; result-call failures are not submit refusal evidence.
-Windows remains the selected repair platform. Ordinary `python manage.py serve` now acquires read-only self-observation without qualification profiles, isolated flags or product console preparation. Do not issue a product profile as a workaround. See the [recovery contract](../../openspec/changes/add-provider-neutral-project-reporting/ordinary-serve-recovery.md) and [current validation lanes](../../.github/ai-governance/validation-lane-policy.md#current-windows-merge-profile). Business deadlines are unchanged; unsupported platforms refuse explicitly. Real ordinary-start/StopFile evidence remains a separate merge gate.
+Windows remains the selected repair platform. Ordinary `python manage.py serve` now acquires read-only self-observation without qualification profiles, isolated flags or product console preparation. Do not issue a product profile as a workaround. See the [recovery contract](../../openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/ordinary-serve-recovery.md) and [current validation lanes](../../.github/ai-governance/validation-lane-policy.md#current-windows-merge-profile). Business deadlines are unchanged; unsupported platforms refuse explicitly. Real ordinary-start/StopFile evidence remains a separate merge gate.
 `service_lifecycle_engine` exports immutable `LaunchSpec`/`StdioSpec`/`StopFile` values and factory-only `WorkloadScope`/`OwnedRoot`. The private Windows adapter uses an unnamed non-inheritable kill-on-close Job, atomic Job-list creation and retained root handles; caller-supplied identities cannot grant authority. Supply the complete child environment and an absent absolute StopFile in an exclusively owned instance directory, also passed in argv.
 `OwnedRoot.creation_pid` is read-only diagnostic metadata from the retained creation result, with no lookup or process reopening; a closed scope refuses access. A redirecting venv can give a different actor PID; the private direct symlink profile requires creation/actor identity to match. Keep both identities in audit and exact membership witnesses; neither metadata nor a handshake PID grants control. Poll/wait/abort still use the original capabilities.
 StopFile writes the existing UTF-8 monotonic timestamp once; requested is not stopped. Normal success requires own exit0, sealed admission and complete-empty membership without prior unknown/leak/abort. Abort requests and cleanup proof are separate; close invalidates operations immediately, retries retained failed releases on later close calls and never certifies cleanup. Ownership/output records precede native acquisition; creation interruptions retain handles, attempt independent cleanup, block normal success and re-raise the original interruption.
@@ -33,7 +33,7 @@ The [private Windows control-session guide](windows-control-session.md) defines 
 
 ### Ordinary Host Entry Recovery
 
-[Ordinary-entry recovery](../../openspec/changes/add-provider-neutral-project-reporting/ordinary-serve-recovery.md) is implemented at the entry boundary; consult current candidate receipts for actual startup/StopFile qualification.
+[Ordinary-entry recovery](../../openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/ordinary-serve-recovery.md) is implemented at the entry boundary; consult current candidate receipts for actual startup/StopFile qualification.
 
 The entry keeps capture-before-observation-before-Django ordering, project-root resolution and unchanged business arguments. It obtains a cached read-only self-Job observer; it does not require a signed path, bootstrap profile, `-I` or console restoration. Native failure remains terminal and identifies the API and Win32 error when supplied by Windows. Removing only the entry call is insufficient because exit inventory needs the original cached observer.
 Non-serve commands do not acquire the observer. Qualification fixtures that need a private console prepare it explicitly in validation code. `ControlSession` remains their safety scaffolding; ordinary product startup does not adopt it. The old owner/wire and controlled-entry implementation is archived at `archive/owner-core-cd2d14f`, not exposed by the current package.
@@ -98,7 +98,7 @@ Current code has deadline-bound observation, same-attempt recovery, separate
 system validation/human adoption, typed submit-refusal handling and fenced maintenance drain.
 These bounded repairs do not certify narrative truth, resolve every unknown execution,
 or provide an unlimited idempotency-record lifecycle. Current qualification and
-remaining gates belong to the [single ledger](../../openspec/changes/add-provider-neutral-project-reporting/tasks.md).
+remaining gates belong to the [single ledger](../../openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/tasks.md).
 Do not delete keys, change stage/store or treat timeout as provider termination
 to recover. The configured model name is not verified provider-reported identity.
 Git publication is neither human acceptance nor permission to expand usage.
@@ -887,7 +887,7 @@ Normal stop, emergency cleanup and still-running unrelated services are separate
 ## DAILY Evidence
 
 The current bounded packet is recorded in
-[DAILY delivery evidence](../../openspec/changes/add-provider-neutral-project-reporting/daily-delivery.md).
+[DAILY delivery evidence](../../openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/daily-delivery.md).
 The template counterexample exercises a single day's cell so another column cannot mask
 reversed history/current-note ordering. The browser chain additionally proves actual next-day
 creation, reference preservation, human text/paint and publication identity.
@@ -908,7 +908,7 @@ limitations, not implied fixes.
 
 ## ASSIST Validation
 
-The [ASSIST packet](../../openspec/changes/add-provider-neutral-project-reporting/assist-execution.md)
+The [ASSIST packet](../../openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/assist-execution.md)
 specifies the current profile, API, local receipt and editor contracts. Its task/qualification
 state remains in the single ledger. Use the selected runtime interpreter, not the legacy venv.
 
@@ -964,7 +964,7 @@ successful business operation alone does not prove successful service shutdown.
 
 ## Derived Export Validation
 
-[The export packet](../../openspec/changes/add-provider-neutral-project-reporting/export-execution.md)
+[The export packet](../../openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/export-execution.md)
 uses saved HTML as its source, with separate Markdown/Excel adapters and no new
 publication files. Pure compiler checks precede one real-Git sample and mounted
 browser downloads. The published path must pass with the renderer/source/finalize
@@ -979,14 +979,14 @@ reject content rather than rely on openpyxl's truncating string assignment.
 `ui_web/tests/test_report_export_browser.py` verifies actual downloaded files and
 browser Clipboard API readback after Save, including paint in HTML. That proves
 the browser route, not Outlook/native-app paste. Current evidence and limitations
-are in [export delivery](../../openspec/changes/add-provider-neutral-project-reporting/export-delivery.md).
-The [current synthetic full-week proof](../../openspec/changes/add-provider-neutral-project-reporting/evidence/fast-convergence-complete-week.json) covers the original journey, not whole-product/live/human acceptance.
+are in [export delivery](../../openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/export-delivery.md).
+The [current synthetic full-week proof](../../openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/evidence/fast-convergence-complete-week.json) covers the original journey, not whole-product/live/human acceptance.
 
 ## Full Week Qualification
 
 The owned entry requires independent delta review and a bounded run decision;
 L0 models do not qualify native lifecycle or RA67. The historical
-[week packet](../../openspec/changes/add-provider-neutral-project-reporting/week-qualification.md) does not authorize legacy PID controls.
+[week packet](../../openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/week-qualification.md) does not authorize legacy PID controls.
 The fixed `full-week` scenario uses three synthetic Jira records and the installed
 embedded runtime and loopback model, with actual source capture and accepted summaries on the first day.
 Later unchanged captures reuse those summaries. The driver uses real template/editor/Save/Finalize routes for six meeting dates.
@@ -1027,7 +1027,7 @@ formats retain their existing hash definitions. The shared producer/consumer rul
 is covered by `test_report_preparation_publication_guard.py`; stale, superseded,
 missing and downgraded bindings must continue to refuse publication.
 
-The historical [qualified week receipt](../../openspec/changes/add-provider-neutral-project-reporting/week-delivery.md)
+The historical [qualified week receipt](../../openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/week-delivery.md)
 binds six daily publications, a weekly view, explicit empty-note/gap handling and
 42 original-file rechecks. It is an operation/continuity qualification, not a
 performance qualification and does not qualify the new embedded composition.
@@ -1059,11 +1059,11 @@ before and after packaging. Runtime source/accepted/editorial authorities are
 unchanged; original-week public readback remains separate from preview generation.
 
 Evidence: `.tmp/dashboard-presentation-20261106/` and
-[presentation delivery](../../openspec/changes/add-provider-neutral-project-reporting/presentation-delivery.md).
+[presentation delivery](../../openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/presentation-delivery.md).
 
 ## Skipped Meetings
 
-The [skip packet](../../openspec/changes/add-provider-neutral-project-reporting/meeting-skips.md)
+The [skip packet](../../openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/meeting-skips.md)
 adds a local append-only Django calendar chain. It does not change the runtime/profile
 or start providers, scheduling or model work. Apply migration `0004` only in an
 authorized deployment; tests use the isolated runner database.
@@ -1090,7 +1090,7 @@ selection, original-byte downloads and missing-versus-skipped coverage separatel
 
 ## Source Observations
 
-[The source-observation packet](../../openspec/changes/add-provider-neutral-project-reporting/source-observation.md)
+[The source-observation packet](../../openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/source-observation.md)
 separates source comparison from accepted-summary note eligibility. It keeps the
 v1/v2 context shape and original source hashes. The source reader must continue
 to check completeness before emitting `summary_pending` or `summary_stale`;
@@ -1128,12 +1128,12 @@ receipts are historical measurements of their named candidates, not measured SLO
 for recovery checkpoint writes or the new controls.
 
 2026-11-06的症状与profile已固定为
-[性能基线](../../openspec/changes/add-provider-neutral-project-reporting/performance-baseline.json)：
+[性能基线](../../openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/performance-baseline.json)：
 语言POST为毫秒级，工作台GET的主要成本是169次串行Git读取及重复packet校验。
 这是历史单样本诊断，不是p95；原probe缺完整数据指纹，实施时需固定同一合成克隆做对照。
 
-[架构](../../openspec/changes/add-provider-neutral-project-reporting/report-read-performance.md)
-与[执行计划](../../openspec/changes/add-provider-neutral-project-reporting/performance-execution.md)
+[架构](../../openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/report-read-performance.md)
+与[执行计划](../../openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/performance-execution.md)
 已落实读取与窄操作入口，任务状态仍以唯一ledger为准，完整验收不等于源码复审通过。
 原始数据Git、权限、最新写锁校验和六文件bytes不变；不引入默认跨请求缓存或持久索引。
 
@@ -1161,12 +1161,12 @@ Git对象、checkout物化、六文件校验都恢复正常实现。不要用临
 该次只补浏览器门槛，运行代码和S0数据前后hash一致，未重跑整周或重建S1；
 旧测试与性能回执先核对文件hash和适用边界再复用，不冒充本次重新执行。
 具体原始样本、截图、代码/数据/环境指纹与正常清理记录见
-[性能交付回执](../../openspec/changes/add-provider-neutral-project-reporting/performance-delivery.md)。
+[性能交付回执](../../openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/performance-delivery.md)。
 此结果仅关闭本机限定性能门槛，不授权真实来源/模型、定时任务或生产服务切换。
 
 ## User Workflow Hardening
 
-[The workflow packet](../../openspec/changes/add-provider-neutral-project-reporting/standup-user-workflow.md)
+[The workflow packet](../../openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/standup-user-workflow.md)
 extends daily authoring to context v3. Legacy v1/v2 readers remain byte-preserving.
 The current editable observation set is not the cumulative read-only observation
 history. Period merge, skip snapshot freezing, reprepare preservation, both report

@@ -1,7 +1,7 @@
 # Meeting Calendar Failure Diagnosis
 
 Current behavior belongs to the [reporting guide](../../openspec/docs/current-baseline/project-reporting.md).
-The [original meeting design](../../openspec/changes/add-provider-neutral-project-reporting/meeting-skips.md)
+The [original meeting design](../../openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/meeting-skips.md)
 records the audit, occupancy and command-replay requirements. This document is a
 diagnostic reference, not another execution ledger.
 

@@ -1,7 +1,7 @@
 # Provider 采集接口
 
 当前实现把 Project/Stage、显式连接、已核验的上游身份、原始响应和 Git 归档连接起来。
-执行与评审状态以[唯一任务清单](../../changes/add-provider-neutral-project-reporting/tasks.md)为准。
+执行与评审状态以[唯一任务清单](../../changes/archive/2026-12-31-add-provider-neutral-project-reporting/tasks.md)为准。
 当前没有启用正式采集、模型、自动调度或远端数据备份。
 Jira 内部采集链路和诊断 CLI 已完成合成验证与独立评审；HSD 的准确响应资格、
 附件正文仍在后续工作包中。固定名单采集已有本地实现；显式授权的单跳关联工单
@@ -70,5 +70,5 @@ python manage.py provider_access item --project-id <uuid> --stage-id <uuid> --ca
 只在派生比较中处理已知且 schema 验证过的 Jira 插件对象地址，不改写原字段或 source hash。
 
 JQL bundle 和许可证从旧项目固定版本移植，运行时校验 manifest 和 Node 版本。
-来源及有意适配见[移植清单](../../changes/add-provider-neutral-project-reporting/provider-capture-source.json)。
+来源及有意适配见[移植清单](../../changes/archive/2026-12-31-add-provider-neutral-project-reporting/provider-capture-source.json)。
 无变化复用、累计 delta、摘要接受和报告发布属于后续 W4/W5/W6，不由此接口宣称完成。

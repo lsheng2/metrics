@@ -1,0 +1,151 @@
+{
+  "status": "MAIN_SPEC_SYNC_WRITTEN_PENDING_VALIDATION",
+  "change": "add-provider-neutral-project-reporting",
+  "schema": "spec-driven",
+  "capabilities": [
+    {
+      "capability": "attachment-local-custody",
+      "requirements": 6,
+      "scenarios": 6,
+      "original_worktree_delta_sha256": "790812a095e946a6e8c99e083fb4ce92c4b9fe033ae53922f12be1dd82c35bfa",
+      "delta_sha256": "c2274b8232fb947d908f29d186a4b43614aa02b7ea5ca751c491ae9b811de580",
+      "main_sha256": "1a3a6e4c7d5e04cb13aacc4ac64a9d8cfcf454b4e7d4bf3dca2d88699ad15fc8",
+      "purpose_added_from_existing_contract": true,
+      "requirement_and_scenario_headers_preserved": true,
+      "body_changes": "Only declared supporting-reference markup; other requirement text retained with LF normalization"
+    },
+    {
+      "capability": "host-entry-verifier",
+      "requirements": 1,
+      "scenarios": 3,
+      "original_worktree_delta_sha256": "a1f9789cd2461da96001ab7f7737991ca0c7a22ded8d49c9ba70ed12f5500a54",
+      "delta_sha256": "b482f6622155359bcf459b6ba95ac9406220c7c028b66ec3588dde9b12426643",
+      "main_sha256": "570d41b75b46792408bcaac1b8a9cb06a75c380f0da089cbc612be0bbde9f6da",
+      "purpose_added_from_existing_contract": true,
+      "requirement_and_scenario_headers_preserved": true,
+      "body_changes": "Only declared supporting-reference markup; other requirement text retained with LF normalization"
+    },
+    {
+      "capability": "host-owned-exit",
+      "requirements": 3,
+      "scenarios": 7,
+      "original_worktree_delta_sha256": "d4c23dc4f71aaeaf6d375840a628665e9626634cd9f9be096623d2d004c08180",
+      "delta_sha256": "b9516a4a70da836d3a2d0b76759f04c06e97b1ea8693f82682bf537876995160",
+      "main_sha256": "de03d0f7c74676e5eab8827b80394628fc57bcceab17e6b2e5408d4c94fb9d87",
+      "purpose_added_from_existing_contract": true,
+      "requirement_and_scenario_headers_preserved": true,
+      "body_changes": "Only declared supporting-reference markup; other requirement text retained with LF normalization"
+    },
+    {
+      "capability": "manual-project-protection",
+      "requirements": 7,
+      "scenarios": 8,
+      "original_worktree_delta_sha256": "0bd7fe794b008591eea1b12cf375ac090282c77a073bd2b48c22365a8381e4e7",
+      "delta_sha256": "b9f0cb6fcbe602e8e7d9170d313b013180f6e1abdbea858913c0b704aa826f61",
+      "main_sha256": "81488f8f9565058210de0904ecd1b31c5b9d1104cc20818dfe9cf375d64ecfa7",
+      "purpose_added_from_existing_contract": true,
+      "requirement_and_scenario_headers_preserved": true,
+      "body_changes": "Only declared supporting-reference markup; other requirement text retained with LF normalization"
+    },
+    {
+      "capability": "ordinary-serve-entry",
+      "requirements": 5,
+      "scenarios": 7,
+      "original_worktree_delta_sha256": "0788de62bac4d8358a9df301b581a06af62b3dc346bdb5bf36f199ffc6c95c47",
+      "delta_sha256": "2815b426dfdaf14766d3501e44728864e4a6994b8bffc13d1bbcd727a03f7989",
+      "main_sha256": "efb9a4feb3086be8b4dbf3aed740ef89163cc6b4e8e3476f5bf95705b10e31b0",
+      "purpose_added_from_existing_contract": true,
+      "requirement_and_scenario_headers_preserved": true,
+      "body_changes": "Only declared supporting-reference markup; other requirement text retained with LF normalization"
+    },
+    {
+      "capability": "owned-workload-capabilities",
+      "requirements": 11,
+      "scenarios": 18,
+      "original_worktree_delta_sha256": "27b32831eeb3cebe7312a1448427e67e78bc1ed40e1360cf6a44619b5f47f75c",
+      "delta_sha256": "bcfd1956976f426febc98426c916ed941af6ef0629124b1d426c2cabb8ca0e31",
+      "main_sha256": "bd8756953fdc1bc8756256793410b4f04ca259395805681782c90f866b43e3ce",
+      "purpose_added_from_existing_contract": true,
+      "requirement_and_scenario_headers_preserved": true,
+      "body_changes": "Only declared supporting-reference markup; other requirement text retained with LF normalization"
+    },
+    {
+      "capability": "project-reporting",
+      "requirements": 20,
+      "scenarios": 63,
+      "original_worktree_delta_sha256": "1a06a59cc25743c79d6396d47bc3b564c0784b184eae627bbcee899f496ee4b6",
+      "delta_sha256": "2bf23c31b60f775989fdb415dfc084b8f56b573e4d33e400e511255447b04ec3",
+      "main_sha256": "42542bdfecb90e1386c1ff7b5a427a42ff2cf3d9c168f7796ac906ee724a835e",
+      "purpose_added_from_existing_contract": true,
+      "requirement_and_scenario_headers_preserved": true,
+      "body_changes": "Only declared supporting-reference markup; other requirement text retained with LF normalization"
+    },
+    {
+      "capability": "report-authoring",
+      "requirements": 19,
+      "scenarios": 63,
+      "original_worktree_delta_sha256": "7801f663e28aa2f9e5cb0fd473ef751f71c043d46c91bb5ae963b9870c8cde52",
+      "delta_sha256": "765a5e70c8d829765bba053b76344f6907a1859e956c073f2f16afbf5d5f08ea",
+      "main_sha256": "8a71414e43dcd8ac3176083564852239d444c13ebc66affc77f71e6c56b90721",
+      "purpose_added_from_existing_contract": true,
+      "requirement_and_scenario_headers_preserved": true,
+      "body_changes": "Only declared supporting-reference markup; other requirement text retained with LF normalization"
+    },
+    {
+      "capability": "report-query-performance",
+      "requirements": 4,
+      "scenarios": 10,
+      "original_worktree_delta_sha256": "8f64e74f9a7493a08d5933ae35da2decf08ecdb5dfe75a16f2b2899706af751b",
+      "delta_sha256": "001bec20a9f23abf10689abc7f71070f066864efceaef7726b7ab462ef0aadf5",
+      "main_sha256": "da36bdfbb5a0d02d4e4a873a7e5cf5356ac349ef6cf0d54598ec5755cd7515fc",
+      "purpose_added_from_existing_contract": true,
+      "requirement_and_scenario_headers_preserved": true,
+      "body_changes": "Only declared supporting-reference markup; other requirement text retained with LF normalization"
+    },
+    {
+      "capability": "summary-fragment-input",
+      "requirements": 7,
+      "scenarios": 9,
+      "original_worktree_delta_sha256": "f0bcce1c8e1cae8e848ea4ae84a092477c318962018a3d005782efdc59d32b10",
+      "delta_sha256": "217bbea73bc6d04746e0bd62c8aa65665f7862bab6fe62dd9a8da8c75dea1072",
+      "main_sha256": "efbb826dba081025ef6749ce029d9b0ecaed619a4fe9ed910aaed3e6043285fd",
+      "purpose_added_from_existing_contract": true,
+      "requirement_and_scenario_headers_preserved": true,
+      "body_changes": "Only declared supporting-reference markup; other requirement text retained with LF normalization"
+    },
+    {
+      "capability": "summary-recovery-trust",
+      "requirements": 6,
+      "scenarios": 11,
+      "original_worktree_delta_sha256": "f8855a6a2fd645e2ae046b86f42b08f6dce0bc8e655ceab82ad0a6dc52cb1774",
+      "delta_sha256": "cb6305ede295943257ff678905a1c73bbb37fbaead2e910d11c102d0679b46d2",
+      "main_sha256": "616598cddeca524aa8344d1acbba90518b611462ae6dcbd13ba3d5f3d15c3501",
+      "purpose_added_from_existing_contract": true,
+      "requirement_and_scenario_headers_preserved": true,
+      "body_changes": "Only declared supporting-reference markup; other requirement text retained with LF normalization"
+    },
+    {
+      "capability": "supplemental-summary-input",
+      "requirements": 9,
+      "scenarios": 15,
+      "original_worktree_delta_sha256": "c10b9e2fed4542ecaecdc0c479eaff100069fe7916592e2eab073dc32347968b",
+      "delta_sha256": "df4e3c9d83d81e4ee6726d011eca8263bb430c01c1c02b39eb10dfef8031c4a1",
+      "main_sha256": "7802592a7b87ab1dc63265863207121c0bc0ecbc4de356be30fae90c213bca1c",
+      "purpose_added_from_existing_contract": true,
+      "requirement_and_scenario_headers_preserved": true,
+      "body_changes": "Only declared supporting-reference markup; other requirement text retained with LF normalization"
+    }
+  ],
+  "ADDED": 98,
+  "MODIFIED": 0,
+  "REMOVED": 0,
+  "RENAMED": 0,
+  "new_main_Purpose_placeholders": 0,
+  "existing_main_specs_modified": 0,
+  "artifact_rules_snapshot": "Reused earlier valid specs instructions; rules field absent",
+  "incomplete_task_markers_preserved": 44,
+  "owner_sync_with_warnings_confirmed": true,
+  "product_or_frozen_assertion_changes": false,
+  "archive_move_performed": false,
+  "preparation_failure": "First assertion expected LF but checkout used CRLF; no delta/main writes occurred. Corrected only document newline normalization; initial21-spec validation was baseline-only, not sync proof."
+}

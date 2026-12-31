@@ -57,7 +57,7 @@ new file in an existing owned directory.
 Qualification retains the exact parser bundle, licenses and donor build
 provenance. It is not a parser rebuild or a dependency-version upgrade.
 Historical source-import records, including
-`openspec/changes/add-provider-neutral-project-reporting/provider-capture-source.json`,
+`openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/provider-capture-source.json`,
 remain unchanged; their Node 22.18.0 field describes the original import.
 
 The production regression is `provider_sync/tests/test_jql_runtime.py`; the

@@ -4,6 +4,14 @@ A Django-based team velocity and task tracking dashboard that connects to JIRA a
 
 ## Project Management And Reporting
 
+**Selected Jira delivery closed (2026-12-31):** the owner accepted e2 and its disclosed
+limitations, REAL A5 completed normally, and the reporting change was merged and archived.
+See the [closure record](openspec/docs/reporting-closure-2026-12-31.md) and
+[independently open follow-ups](openspec/docs/reporting-retained-followups-2026-12-31.md).
+This is not full-provider qualification, a newly proved live fragment-to-editor journey,
+or permission to start persistent services or publish business data. The earlier staged
+implementation/qualification descriptions below retain their historical scope.
+
 Generic project/stage management is being implemented in this Dashboard checkout.
 Chiplet is a project instance, not the application boundary. The first slice provides
 a local `project_catalog` CLI and authenticated desktop project/stage forms with English
@@ -14,19 +22,19 @@ Hash-ID completion is implemented behind default-disabled provider qualification
 The visual template library supports versioned blocks/slots, pinned report
 creation, manual filling and explicit finalization. Its scoped synthetic
 desktop workflow is qualified. Explicit AI filling follows the
-[Authoring V2 design](openspec/changes/add-provider-neutral-project-reporting/report-authoring-v2.md),
+[Authoring V2 design](openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/report-authoring-v2.md),
 with the earlier scoped delivery recorded in the reporting ledger.
 The current embedded-runtime migration and its Windows qualification are tracked
 in [MDB-2](openspec/changes/embed-ai-base-runtime-in-process/tasks.md).
 Editor save/reopen and lifecycle scenarios passed scoped desktop Chrome tests;
 the full-week/cross-week authoring and pending-gap workflows are qualified with
-synthetic sources. [The evidence](openspec/changes/add-provider-neutral-project-reporting/week-delivery.md)
+synthetic sources. [The evidence](openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/week-delivery.md)
 records the original presentation and request-latency gaps. New **Concise daily/weekly
 standup** templates now keep effective notes, source status and ARs in the body;
 a separate **Audit bundle (ZIP)** retains the original publication files.
 Legacy templates and report downloads are unchanged. Request latency remains open.
 A single coordinator owns this lane; Outlook/native-client acceptance remains pending.
-The proposed [continuity design](openspec/changes/add-provider-neutral-project-reporting/report-continuity.md)
+The proposed [continuity design](openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/report-continuity.md)
 adds per-ticket stable rows, source-status date prefixes, preserved human rich-text
 edits, cumulative daily notes and weekly carry-forward. Daily preparation is manual
 by default; optional scheduling remains disabled and never finalizes reports.
@@ -35,13 +43,13 @@ and the matrix editor, explicit series/weekly views and linked corrections have
 scoped desktop qualification. Manual daily preparation has a qualified two-day
 chain. Derived Markdown/Excel downloads and browser formatted-copy readback have
 a separate qualified sample. The full-week/cross-week gate is recorded in the
-[week packet](openspec/changes/add-provider-neutral-project-reporting/week-qualification.md).
+[week packet](openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/week-qualification.md).
 Scheduling is still deferred and disabled. This is not complete product qualification.
 Jira/HSD-ES source
 definitions are previewed and frozen. Live reporting and the full delta pipeline are
 not yet qualified.
 See the [current guide](openspec/docs/current-baseline/project-reporting.md) and
-[execution plan](openspec/changes/add-provider-neutral-project-reporting/tasks.md).
+[execution plan](openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/tasks.md).
 Legacy standalone source, unpublished work and local history are preserved in a
 verified private archive outside the code repository. Use the [retirement and recovery guide](docs/migration/legacy-workspace-retirement.md)
 for the source locator and deletion prerequisites; retirement does not close

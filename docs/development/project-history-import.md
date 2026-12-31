@@ -136,6 +136,6 @@ The original independent review and its P1 finding follow-up are closed. Earlier
 empty-ticket fixture results remain historical evidence only. This qualification is
 not full donor parity, real provider/model qualification, human acceptance or permission
 to migrate user data.
-The [approved contract](../../openspec/changes/add-provider-neutral-project-reporting/history-import-approval.md)
-records rationale; the [original task ledger](../../openspec/changes/add-provider-neutral-project-reporting/tasks.md)
+The [approved contract](../../openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/history-import-approval.md)
+records rationale; the [original task ledger](../../openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/tasks.md)
 records current evidence and remaining obligations.

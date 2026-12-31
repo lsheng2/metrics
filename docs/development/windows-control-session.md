@@ -51,7 +51,7 @@ files under the frozen source. With all Python/PowerShell source bytes unchanged
 changing only `PATHEXT` to `.COM;.EXE;.BAT;.CMD` restored the three original cases
 with a normal empty Job and clean source closure.
 
-This [bounded evidence](../../openspec/changes/add-provider-neutral-project-reporting/evidence/powershell-pathext-sufficiency.json)
+This [bounded evidence](../../openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/evidence/powershell-pathext-sufficiency.json)
 supports an explicit executable-extension binding for that shell-enabled class.
 It does not qualify every Windows environment, archive tooling or real service.
 Keep the original Python-only six-probe validator unchanged; a new shell-enabled
@@ -309,7 +309,7 @@ Historical `run_safe_v3.py` and its receipts remain immutable and are not author
 for another run. Neither a Job receipt nor pure controller tests qualify a packet.
 
 The collected Windows selection is frozen in
-`openspec/changes/add-provider-neutral-project-reporting/evidence/owned-windows-selection.json`:
+`openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/evidence/owned-windows-selection.json`:
 six P2 probes, then host67 and nonhost64. Host ordering keeps57 ordinary cases
 before10 console cases; its first signal case is real SIGINT. Original59 host
 cases remain, with eight targeted signal/stream cases added. Nonhost is the
@@ -414,7 +414,7 @@ must remain blocked pending a reviewed entry/Job-composition decision, without
 enabling observer breakaway or treating external termination as natural cleanup.
 The reviewed correction chooses a nonredirecting CLI-only interpreter layout
 rather than an additional launcher or authority-transport layer. See the
-[profile amendment](../../openspec/changes/add-provider-neutral-project-reporting/process-ownership-decision.md#nonredirecting-windows-host-profile-amendment).
+[profile amendment](../../openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/process-ownership-decision.md#nonredirecting-windows-host-profile-amendment).
 The new candidate keeps exact native-image equality; its declared 41-image set
 removes only `apphelp.dll` from the four affected entry baselines and retains that
 artifact's hash. It is not evidence that all five entries have run successfully.
@@ -482,7 +482,7 @@ decision. Diagnostic evidence is never qualification. If an exactly pinned helpe
 is established, independently review and freeze the narrow oracle amendment;
 do not substitute a subset check. N6's final resources, expected exit3 and fresh
 post-host-exit child nonce remain distinct obligations, not consequences of N5.
-The [source-bound direction receipt](../../openspec/changes/add-provider-neutral-project-reporting/evidence/n5-inner-membership-review-6f339b9.json)
+The [source-bound direction receipt](../../openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/evidence/n5-inner-membership-review-6f339b9.json)
 records the proposed stages and unresolved approvals. It does not close ownership,
 historical-risk, human acceptance or publication gates.
 The owner subsequently approved that staged proposal after `90023b8` on
@@ -502,9 +502,9 @@ inside the original host Job, with exact frozen path/hash, same-handle birth and
 liveness rechecks, stable full snapshots and checked release. The unchanged
 actor-only assertion rejected that population. This establishes the current
 oracle mismatch, not a production query defect or the old unidentified PID's
-identity. The [live identity receipt](../../openspec/changes/add-provider-neutral-project-reporting/evidence/n5-inner-live-identity.json)
+identity. The [live identity receipt](../../openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/evidence/n5-inner-live-identity.json)
 retains the failed oracle and emergency cleanup as failures, not N5 acceptance.
-The [exact inner-oracle freeze](../../openspec/changes/add-provider-neutral-project-reporting/evidence/n5-n6-inner-oracle-freeze.json)
+The [exact inner-oracle freeze](../../openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/evidence/n5-n6-inner-oracle-freeze.json)
 approves the implemented test-only classified equality: every required actor and
 creator must match its pinned image, every extra member must match the existing
 frozen helper descriptor, and at most one helper is allowed. Missing roles,
@@ -531,7 +531,7 @@ and explicitly carried N1-N4 evidence. Its joined host lane stopped after57
 passing cases when the first console fixture's `AllocConsole` returned
 `WinError 5`; the remaining console cases and nonhost lane were not executed.
 The original Job's successful emergency cleanup is not normal qualification.
-See the [source-bound failure receipt](../../openspec/changes/add-provider-neutral-project-reporting/evidence/host-console-acquisition-failure.json).
+See the [source-bound failure receipt](../../openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/evidence/host-console-acquisition-failure.json).
 Window visibility, console association and authority to create/release a console
 are different questions. Do not infer the failed actor's console state from
 that error alone, reopen its historical PID, retry the failed packet, or detach
@@ -550,10 +550,10 @@ The separately reviewed same-creation probe has now observed a complete current
 console process list containing only the actor before application imports,
 despite window0 and redirected stdio; `AllocConsole` then refused with error5.
 Thus the selected ordinary headless launch does not meet the later allocator's
-unattached-process precondition. The [narrow creator-intent contract](../../openspec/changes/add-provider-neutral-project-reporting/console-creation-intent.md)
+unattached-process precondition. The [narrow creator-intent contract](../../openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/console-creation-intent.md)
 adds a declared allocator role at creation, not an ambient-console workaround.
 The exact acceptance freeze is recorded in the
-[console intent approval](../../openspec/changes/add-provider-neutral-project-reporting/evidence/console-intent-oracle-freeze.json);
+[console intent approval](../../openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/evidence/console-intent-oracle-freeze.json);
 the linked design remains its preserved preapproval snapshot.
 `LaunchSpec.console_role` is keyword-only, defaults to `worker`, and admits only
 `worker` or `allocator`. Allocators require non-inherited stdin/stdout/stderr and
@@ -585,7 +585,7 @@ full-CLI use at that eight-job checkpoint is6437.963230600134/9000 seconds.
 The separately approved mounted-UI packet later failed before Chrome startup and
 adds104.9630824 seconds, for the v2 subtotal6542.926313000134/9000.
 Its emergency cleanup proved empty, not normal UI qualification; see the
-[failed UI receipt](../../openspec/changes/add-provider-neutral-project-reporting/evidence/authoring-mounted-qualification.json).
+[failed UI receipt](../../openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/evidence/authoring-mounted-qualification.json).
 The original eight-job state is unchanged; unused budget authorizes no new run.
 The executable-authority repair now routes the frozen UI browser path/hash through
 one tooling LaunchSpec builder and validates it again before Playwright startup.
@@ -606,7 +606,7 @@ normal complete-empty original Job, no emergency, and independent bounded signof
 Its full CLI188.6511143 makes the current cumulative7906.730740100134/9000.
 This is not a full Release Gate, personal acceptance or historical waiver. See the
 [current UI qualification procedure](../validation/dashboard-ai-e2e-runbook.zh.md#独立-mounted-小包失败已停).
-The [source-bound receipt](../../openspec/changes/add-provider-neutral-project-reporting/evidence/console-ownership-qualification.json)
+The [source-bound receipt](../../openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/evidence/console-ownership-qualification.json)
 includes independent technical signoff and separates it from pending historical
 incident disposition and human Checkpoint2. Reporting/F17/AIB parent scope remains open.
 
@@ -619,5 +619,5 @@ do not remove markers or resume a failed packet. This is an approved invocation
 boundary, not protection against a hostile same-user bypass of the controller.
 
 See [environment and validation](reporting-delivery.md#environment) and the
-[ownership delta](../../openspec/changes/add-provider-neutral-project-reporting/specs/owned-workload-capabilities/spec.md)
+[ownership delta](../../openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/specs/owned-workload-capabilities/spec.md)
 for the acceptance contract and implementation rationale.

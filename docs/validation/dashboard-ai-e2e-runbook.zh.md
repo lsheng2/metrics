@@ -2,7 +2,7 @@
 
 ## Main 整合与扩展所有权 topic 的最终验收
 
-整体顺序以唯一 [执行计划](../../openspec/changes/add-provider-neutral-project-reporting/tasks.md#merge-first-topic-closure-plan-2026-12-06) 为准：
+整体顺序以唯一 [执行计划](../../openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/tasks.md#merge-first-topic-closure-plan-2026-12-06) 为准：
 优先完成当前候选必需的合并门禁、证据留存与 main 运行安全核对，再合并、迁移执行会话并清理旧工作树。
 合并不代表 owner 宿主/pipe、原生生命周期、Grafana/消费者迁移或人工验收已经完成。
 若其中某项实际阻塞当前合并门禁，只前置其完整依赖范围，不跳过必需测试来提前合并。
@@ -30,7 +30,7 @@ owner death/故障注入由已审查的有界自动化包执行，用户不需�
 ## 2026-12-05 限定所有权验收
 
 本节是当前 Windows ownership/qualification 子 topic 的人工验收入口，不是第二份执行清单。
-唯一状态以 [reporting tasks](../../openspec/changes/add-provider-neutral-project-reporting/tasks.md) 为准。
+唯一状态以 [reporting tasks](../../openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/tasks.md) 为准。
 已完成的技术签合为 `6814ea7`，被资格覆盖的产品源码为 `b1b60f7`；
 后续文档提交不会把运行中的其他环境变成这个候选。
 用户于17:24接受七项历史处置建议；H2-H7已记录。H1只读记录核对已完成，
@@ -42,7 +42,7 @@ Checkpoint2尚未签署，也没有记录用户亲自执行了 E2E。
 这条路径不启动服务、不调用 provider/model、不重新运行已消耗的八步 packet。
 它验收的是已执行技术资格的范围和证据，不冒充用户 UI E2E。
 
-1. 打开 [资格回执](../../openspec/changes/add-provider-neutral-project-reporting/evidence/console-ownership-qualification.json)。
+1. 打开 [资格回执](../../openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/evidence/console-ownership-qualification.json)。
    确认 `source_commit=b1b60f7`，packet SHA256 为
    `80be07d334024671393d85e1a3f2cc98c85cc8f42fe6668368003cbc37b3a540`。
 2. 核对八步：N1–N6 各1例、host67、nonhost64，共137例；每步 failures/errors/skipped 均为0，
@@ -105,9 +105,9 @@ Workbench/Grafana、真实多日增量、性能指标和其他 provider 不属�
 
 ### 历史处置进度与待签 Checkpoint2
 
-历史处置以 [逐项决定](../../openspec/changes/add-provider-neutral-project-reporting/process-ownership-decision.md#owner-accepted-historical-disposition-2026-12-05)
+历史处置以 [逐项决定](../../openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/process-ownership-decision.md#owner-accepted-historical-disposition-2026-12-05)
 为准，不能用一个总括句覆盖不同事件。用户17:24已接受七项建议，并于17:55授权有界只读调查。
-[H1核对回执](../../openspec/changes/add-provider-neutral-project-reporting/evidence/h1-retained-record-review.json)
+[H1核对回执](../../openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/evidence/h1-retained-record-review.json)
 记录了约6分18秒的调查：WER报告的PID/出生时间与80192精确对应，指向 Microsoft Copilot 桌面应用，
 不是 GitHub Copilot CLI；另外7个对象不能跟随推定。出生窗口内的JS错误早于清理约23分钟，
 不是清理导致它的证据。所查清理窗口没有应用崩溃/服务失败事件，也不能据此断言无影响。
@@ -133,7 +133,7 @@ ownership/qualification 限定技术交付。验收方式为证据审阅，不�
 
 ### 当前 authoring 证据适用性
 
-2026-12-05的 [W6.AUTHOR.R只读核对](../../openspec/changes/add-provider-neutral-project-reporting/evidence/authoring-evidence-applicability.json)
+2026-12-05的 [W6.AUTHOR.R只读核对](../../openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/evidence/authoring-evidence-applicability.json)
 完成了RA01–RA72静态映射和历史回执完整性检查，不是完整authoring验收。
 旧workflow的7份JUnit原hash匹配，199个case元素去重为179；dev10的PM973/UI773回执也仍有效，
 但都只证明各自旧候选。对当前私有候选，workflow47项指纹中32项仅换行规范化后相等、15项不同或未证明；
@@ -142,7 +142,7 @@ dev10限定1188项执行相关输入中598项原字节相等、430项仅规范�
 
 本轮137例ownership/SUMMARY/embedding资格没有任何`ui_web`节点，不能替代mounted编辑器证据。
 现有Django live-server/Playwright测试可证明实际编辑器交互，但不能自动证明private `serve` 的原始Job归属。
-后续 [completion补证](../../openspec/changes/add-provider-neutral-project-reporting/evidence/authoring-completion-proof.json)
+后续 [completion补证](../../openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/evidence/authoring-completion-proof.json)
 已通过9项Python与36项Node检查：实际synthetic HTTP403/404到公开`COMPLETION_ITEM_UNAVAILABLE`的L1链路、
 先成功再拒绝时不保留title/owner选项、原草稿不变，以及13种token拒绝上下文、有效token与防抖控制。
 测试缺失的依赖按原lockfile离线恢复；未改产品或旧bundle。故意移除关键守卫的进程内突变均触发预期断言失败。
@@ -155,7 +155,7 @@ Outlook接收端、真实provider及调度器分别属于RA38、RA40、RA70–RA
 ### 独立 mounted 小包：失败已停
 
 用户19:10批准的一次600秒工作＋5秒清理小包已执行，结果是
-[FAILED/STOP](../../openspec/changes/add-provider-neutral-project-reporting/evidence/authoring-mounted-qualification.json)，不是UI通过。
+[FAILED/STOP](../../openspec/changes/archive/2026-12-31-add-provider-neutral-project-reporting/evidence/authoring-mounted-qualification.json)，不是UI通过。
 冻结了Program Files中的Chrome，并不代表`channel='chrome'`实际使用它：隔离后的`LOCALAPPDATA`
 改变了Playwright发现路径，manifest中的绝对路径未传入launcher，首个浏览器启动解析即失败。
 此外，`unittest.subTest`吞异常导致同一测试内继续四个失败子场景，甚至打印了成功样式marker。
