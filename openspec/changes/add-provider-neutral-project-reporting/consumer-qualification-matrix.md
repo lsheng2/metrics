@@ -1,13 +1,66 @@
 # 消费者与资格边界
 
-矩阵起始日期：2026-12-12；最新差异见2026-12-16小节。AIB held-dispatch source `e4814cd`；Dashboard仍固定 dev12/de8c007。
+矩阵起始日期：2026-12-12；最新差异见2026-12-30–31小节。AIB held-dispatch source `e4814cd`；Dashboard仍固定 dev12/de8c007。
 这是当前消费事实与证据边界，不是第二份执行计划；状态只由 [tasks](tasks.md) 管理。
 原 12-07 [核对记录](evidence/fast-convergence-inventory.json)及下方补证按各自时点保留；
 当前变更以 [HTTP 资格](evidence/aib-http-admission-amendment.json)、
 [project 制品](evidence/aib-soc-project-source.json)和
 [session 决策及 source 回执](evidence/aib-soc-session-decision.json)为准。
 
-## 消费矩阵
+## 2026-12-31：限定交付的人工接受与范围处置
+
+owner已实际接受e2候选及披露限制作为所选Jira交付的Checkpoint2，并明确将未完成父级义务移入
+[独立后续清单](../../docs/reporting-retained-followups-2026-12-31.md)，不冒称已实现。已授权的集成
+方式仅为reporting白名单提交/推送及面向main的PR，不包括自动merge/archive、Finalize或常驻服务。
+见[接受记录](evidence/selected-delivery-acceptance-2026-12-31.json)和[交付说明](delivery-acceptance-2026-12-31.md)。
+RC4的conditional TIMEOUT、单一live fragment到editor证明缺口及既有延期范围均保留。
+
+## 2026-12-30–31：e2f99df 恢复对账
+
+本节覆盖下方历史候选的“当前”措辞，不改写旧结果。工程候选为
+`e2f99df564d48b150d1f8ebb96f56d0ff97b2b4e`，本机部署现已选择同一 e2；dev12 未升级。实际验证已正常结束，未保留常驻服务。
+证据根为 `D:/AIGC/jira-fragment-entry-20261218/helper-private-readiness-20261224-01/a5-e2f99df-20261227-01`。
+本节只是消费者适用性说明；执行、失败和下一步仍由 `tasks.md` 管理。
+
+| 消费者／保留条款 | 已核对的当前依据 | 当前缺口与限定出口 |
+| --- | --- | --- |
+| 普通 fragment Run／恢复 → accepted reader／draft | `native-service-entry-01/consumer-evidence-resume-01.json` 核对原 e2 两个 worker selector 的 Job/JUnit：原 key 恢复不重发、大输入分片生成可读草稿；属于原644内的限定证据 | 不是新执行、mounted editor 或真实 provider/model 验收；原644不含 APP09/browser。早期 service-API-only 描述不能继续代表当前生产入口。 |
+| Apply／Save／手工编辑／reopen／跨日跨周 continuity | `336d5d6..e2f99df` 实际改变 `report_sources`、`archive_reads`、report rendering 及运行入口依赖；不能仅因 browser test 字节未变复用全部旧结论 | 4个原 mounted selector 已分别完成 e2 适用的实际执行，normal/complete-empty、无 emergency；`mounted-consumer-resume-01/parent-verification-02.json` 绑定原 Job/JUnit/输入。原 SPI 和业务断言未改；不是实模或单个全链路 fragment/editor证明。 |
+| Workbench APP09 session／frame／embed | 原 `metrics-workbench-qualification-2026-12-13.json` 是实际浏览器证据；dev12 和25个原断言的历史范围保留 | 原 APP09 selector 已在新绑定 Chrome 上实际通过，原25个断言保留；`mounted-consumer-resume-01/app09-02/parent-verification.json` 核对页面错误0、5个cold assets均200、原服务exit0/非forced。仍不证明新 fragment 操作界面或整个 topic。 |
+| 已选 Sample／RCA AppPackage | `consumer-evidence-resume-02.json` 已复核 SDKdev14、Appdev3 三个 immutable wheel 及 installed/browser/正常旅程 packet hashes | 此次只读核对新增测试0、runtime调用0；保留原7个依赖限定正常旅程及原错误态证明，不推广到 Dashboard、AIB HEAD、legacy迁移或所有真实模型。 |
+| Query／W5.MIGRATE；M13／EXP-30–31 | `/workbench/` 已选 METRICS_APP；旧 Query 属于不同 `template_runtime` 消费者。Dashboard维持dev12，未选择新的 M13 安装候选 | 保留独立旧消费者/恢复/迁移义务；不是此次两个依赖修复的前置，也没有 owner waiver 或新的迁移/推广许可。不能标为父级已关闭。 |
+| W3.SHELL／W4.REMOVE／GATE.DATA | 原条款要求入口切换、旧状态保全与删除负例；现有选择是新空数据根、保留旧 store、不导出 | 当前没有旧数据删除或任意 store 迁移授权；保留为独立未关闭义务，不以新 App 安装或安全修复代替退役。 |
+| SYN lifecycle／A5／人工接受 | 2026-12-31：`native-existing-recovery-01/actual-recovery-01/parent-lifecycle-verification.json` 及原 guarded outcome 核实 old-serve-04：匿名401、原 StopFile/drain、内外 Job exit0/normal/complete-empty、无 emergency、原 cleanup errors[]，原 owner 写 safe_transition/epoch2；catalog 不变。poststop 原 schema 检查为5个domain表0、audit_outbox0。old-serve-01/02/03失败全部保留 | 恢复 one-shot 已消耗，不重跑。launcher CLI1 是空 tuple/list 整字典比较的汇总误报，原错误回执保留并单列更正；不是服务失败。M1不计Job1/2。后续真实M2的Job1已正常安装3182文件（253.652s），但Job2 OLD child在exit capture初始化处失败、emergency-empty，整次episode停止而非通过。原guard复核native仍safe2、空工作表/outbox、selector OLD及catalog不变；已安装target保留。owner随后明确批准历史安装provenance＋新只读Job1/生命周期Job2；该新episode已在357.207s内正常完成（168.423s＋188.519s），两Job及内层roles均normal-empty。原guard确认target e2 selector、active_dirty/epoch4、domain/outbox0、catalog不变；target130次HTTP为3×401、127×200，含122静态资源响应。证据见syn-m2-requalification-01/actual-episode-01/parent-normal-episode-verification-01.json。原失败不改标，旧clock不续；SYN不授予REAL或人工credit。后续独立REAL A5已按owner修订完成（见下文），Checkpoint2已按上方披露限制由owner接受。 |
+
+REAL 的完整只读准入现已单独验证：`real-readonly-admission-01/readonly-run-01/parent-verification-01.json`
+核对真实 `Ports.admit → target/dependencies → memory probe → native` 及前后检查；owned Job179.612s、
+exit0/normal/complete-empty、无 emergency。原配置/catalog/selector 哈希不变，OLD/active_dirty4、
+target 不存在，migration-plan0、provider_clients0、5个domain表总行数0、audit_outbox0。
+这是已修 schema owner/source-holder 接线的实际只读消费者证明，不是安装、维护、HTTP或未来准入；
+没有创建 episode、runtime claim 或新端口。原REAL1/REAL2失败与已消耗claims保留；下一次实际
+安装／维护的新限定续行由owner另行批准（`owner-real-same-port-continuation-authorization-02.json`），不是只读PASS授予。随后REAL03已消耗该授权：Job1正常安装3182文件（281.375s，normal/complete-empty），Job2在OLD启动前被拒绝（144.152s，emergency-empty）。原capture确认scope未打开、没有OLD process创建；原guard下停后native/config/catalog/selector哈希不变，仍OLD/active_dirty4、空工作和audit，但target现已存在并保留。证据在`real-a5-episode-03/actual-episode-03/{parent-stopped-verification-01,parent-poststop-verification-01}.json`。整体REAL A5仍未通过；不得重装或将历史安装计入另一个episode。owner在暂停后明确恢复，并另行批准REAL自己的existing-target只读Job1/同episode生命周期Job2修订（`owner-real-existing-target-requalification-authorization-01.json`），不是套用SYN决定。新回执必须明确未在本episode安装，历史安装仅作provenance；新canonical组装、当前源码的focused22/gate4/PUBLIC3/cold1及独立复核已完成；本packet实际安装后只读Job219.396s正常，完整target、plan0、空工作/audit及原config/catalog/selector哈希通过父核（`real-existing-target-requalification-01/readonly-run-01/parent-verification-01.json`）。其自身不提供Job1/2 credit。随后获准的新episode `1e7e41aeb1514b26988411b222ee6abd` 已正常完成：新readonly Job1为227.338s、OLD→target Job2为198.009s，episode起点至最后Job结算426.092s，原600秒不变；两外层Job及两内层role均normal/complete-empty，无emergency。原guard下父核capture、owner exit/drain、source/network事实和当前状态：e2 selector、target profile active_dirty/epoch6、domain/audit0、config/catalog不变；OLD1×401、target3×401+127×200（含原5 pages/APIs及122 static响应），两role的DNS/external attempts均0。最终证明为`real-existing-target-requalification-01/actual-episode-01/parent-normal-episode-verification-01.json`（SHA64732ee05df63548e9e698660f99296e801a71906a647aa76bfbd9ae5839e386）。新episode没有安装/发布，历史安装仅provenance；A5技术范围通过不是人类Checkpoint2或全父级关闭。
+
+这里没有重跑644/242、重建 App 制品或启动真实业务。5个 mounted Job各自绑定2894个source输入和174个runtime文件；Job间只有tasks.md不同，不声称全输入快照完全相同。保留首个APP09缺临时父目录、首个跨周Git init128两次失败；后者由相同GitRunner的长/短路径对照定位，以新的短TEMP/TMP修复夹具，原Git设置/产品/断言不变。
+Waitress/natsort 的局部源码测试不替代这些真实 mounted 检查；各层数字不相加为整体 PASS。
+
+### 2026-12-31：父级关闭条款的限定对账
+
+只读对账未发现需为当前 Jira 交付重新实现 Query、HSD 或 SoC 的新缺陷；这不等于父级义务已豁免。
+`aib-consumer-qualification.md` 的选定入口矩阵明确将 legacy Query 排除在该次 App-wheel release 外；
+`evidence/retained-input-and-open-gates-2026-12-14.json` 仍保留 Shell 入口/host、retirement/data 决策。
+因此 Query/W5.MIGRATE、W3.SHELL、W4.REMOVE/GATE.DATA、M13/EXP-30–31 在父级关闭时仍需适用证明
+或明确 owner disposition；不因共享 AIB 名称变为当前 REAL A5 的额外实现前置。
+
+已存在的 HT30 选定 Outlook 样本证据（`evidence/current-outlook-qualification-2026-12-17.json`）
+与 synthetic human ordinary-start/page/Ctrl+C 接受（`evidence/parent-applicability-2026-12-07.json`）
+保持各自范围，不默认重复索取。当前 fragment 入口和5个 mounted 消费者已补证，旧“入口未实现”
+或“浏览器未跑”叙述不再代表当前缺口；单一 live fragment→editor 旅程仍不能由分开通过的接缝拼成。
+
+最终 Checkpoint2 应对明确候选及这些证据限制作实际人类接受，并明确 selected-delivery 与全父级关闭
+的范围处置。原 RC4 条件接受及 A5 例外不重问、不扩大成 normal business PASS。持续服务、业务
+Finalize/数据发布、main 集成与 archive 仍是不同动作；本对账不是这些动作的授权或第二份执行计划。
+
+## 消费矩阵（历史分层身份；当前适用性见上节）
 
 | 消费路径 | 执行引擎与身份 | 已建立的边界 | 尚未建立的资格 |
 | --- | --- | --- | --- |

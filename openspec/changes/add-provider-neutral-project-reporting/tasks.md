@@ -1,5 +1,97 @@
 # Provider-Neutral Reporting: Current Execution Ledger
 
+This is the selected-delivery execution ledger. The current frontier supersedes historical status text.
+
+## Current Frontier — Selected Delivery Accepted, PR Handoff Authorized (2026-12-31)
+
+Owner's earlier answer to the pending REAL existing-target amendment question was
+“先保存现场，我要重启一下机器”, a pause and **not approval of that amendment**.
+The owner has now explicitly said “请继续”, then separately approved the REAL existing-target
+READONLY_REQUALIFICATION amendment and one new bounded episode through an actual interactive
+answer. The exact decision is `owner-real-existing-target-requalification-authorization-01.json`;
+this is new authority, not renewal of a consumed claim or authority inferred from Goal reminders.
+Selected Python/SQLite and candidate/frozen source hashes were rechecked unchanged. The packet's
+new actual installed-target readonly admission is parent-verified normal219.396s, with original
+config/catalog/selector hashes,3182 target members,plan0 and empty native work/audit. It created no
+runtime/episode and has no Job1/2 credit. A host reboot itself has not been independently established.
+The new33py canonical assembly is parent-verified at
+seal3003c9041c183f2918103f41afab06111fb0246dc67008591a4b0a174364b845: final-source focused22,
+gate4, separate PUBLIC3 and cold1 are normal/complete-empty. The first focused22 preceded a
+real_episode gate delta and is preserved, not reused as current proof; parent-final-focused-01
+reran only that affected group. Independent source review is SCOPED_AGREE. The packet's
+standalone `readonly-run-01` completed normal/complete-empty/no emergency under original300/cleanup5;
+its receipt49f2feda7beb38af256bebafa8675b3331d5f4fe5e04f74676dd9ac656eb7d56 and raw Job
+055233961253219e8f14281cadfc31830cc5fa1696de2584e6e2427b789e5011 are parent-joined. Exact parent
+records and preexecution-source-01 are preserved. New episode1e7e41aeb1514b26988411b222ee6abd
+completed with both outer Jobs parent-verified normal/complete-empty/no emergency: readonlyJob1
+227.338s and Job2 198.009s; episode-start to final Job settlement426.092s within600. The reported
+HTTP counts are OLD1×401 and target3×401+127×200. Original-guard parent verification now confirms
+both inner normal captures, child source/network/exit facts, OLD drain, current e2 selector and
+target profile active_dirty/epoch6, five empty domain tables/audit0 and unchanged config/catalog.
+The corrected readonly verifier was normal13.577s, with guard/readers closed; no service was replayed.
+Its first failed9.229s verifier and source are retained: the parent had added an invalid PID-equality
+condition whereas the original owner requires both PIDs in its observed scope. That prestop
+observation was enforced by the original caller, not reconstructed from the final empty capture.
+**RESUME.2.REAL and the owner-amended conditional A5 scope are verified.** Consolidated proof:
+`real-existing-target-requalification-01/actual-episode-01/parent-normal-episode-verification-01.json`,
+SHA64732ee05df63548e9e698660f99296e801a71906a647aa76bfbd9ae5839e386. No new installation/publication
+or inherited Job1 credit; RC4 remains conditional TIMEOUT rather than normal business PASS.
+
+- **Current deployment:** e2f99df is selected; native target profile is active_dirty/epoch6,
+  domain/audit0, catalog/config unchanged, verification processes normally stopped. This native
+  state is the target's ordinary-stop contract, not evidence of a remaining process. No persistent
+  service was left running; existing8017 and shared Python/dev12 installations were not changed.
+- **Preserved history:** REAL03 normally installed3182 members, then failed before OLD launch;
+  its pre-requalification point was OLD/active4. The new successful requalification did not
+  reinstall/reset target or reinterpret that failed episode as success.
+- **Fixed-component qualification:** `real-fixed-endpoint-consumer-fix-01`, source-pins
+  `5987bac7ca860dd04ab9b4ca4274a6580f9deeea2847d6a8746faa4ed503a90c`;
+  final37 components, separate PUBLIC2/cold1 are parent-verified normal; independent source-only
+  SCOPED_AGREE is preserved in `parent-source-review-01.json`. Not an assembled episode.
+- **Actual authority:** the three failed REAL attempts and the successful requalification
+  one-shot are consumed. NewJob1 states installation_performed=false, publication_performed=false,
+  NOT_INSTALLED_THIS_EPISODE; historical installation remains provenance only. No new runtime,
+  capture/model call, persistent service or automatic retry follows from these successful receipts.
+- **Owner closure decisions:** the actual owner accepted e2f99df with the disclosed limitations
+  as the selected-delivery Checkpoint2, approved independent tracking of unfinished parent
+  obligations, and authorized a reporting-only branch commit/push and PR to main. The exact
+  selections are in [the acceptance record](evidence/selected-delivery-acceptance-2026-12-31.json).
+- **Handoff boundary:** prepare the scoped PR, then leave main merge and archive to the owner.
+  Neither action is authorized. Finalize/data publication, persistent service, new provider/model
+  calls and parked HSD/SoC/assistant/scheduler work remain outside this decision.
+- **Retained obligations:** [the independent follow-up register](../../docs/reporting-retained-followups-2026-12-31.md)
+  keeps Query/W5.MIGRATE, full Shell/host, retirement/data, M13/EXP and the single live
+  fragment-to-editor proof OPEN. This is an owner-approved delivery-scope amendment, not a claim
+  that those obligations were implemented or that separate seams form one live workflow.
+  Technical consensus uses installed target+PUBLIC full trees in readonly Job1, with OLD full
+  inventory fresh-verified and inventory+12 consumed OLD sources held; Job2 uses full OLD+installed
+  target plus PUBLIC72/cache3/schema3/common owners. PUBLIC72 is not the memory-probe closure.
+- **Settlement:** the standalone readonly, successful episode and final guarded verification
+  are settled; no owned execution remains running. No stash/reset/deletion or unrelated governance publication is authorized; the selected
+  reporting-only commit/push/PR handoff is the current publication task. Existing dirty governance files, immutable candidates, installed
+  target, all failures and consumed claims remain preserved.
+- **Pause/resume evidence:** `owner-pause-before-reboot-20261231-01.json` and
+  `owner-resume-after-pause-20261231-01.json` in the existing A5 helper root. Selected-delivery Checkpoint2
+  is now accepted; the full original obligations remain tracked separately. Main/Finalize/archive
+  are not authorized by the selected PR-only handoff.
+
+## Selected Delivery Acceptance And Handoff
+
+- [x] RESUME.1 — Genuine OLD SYN owner/lifecycle qualification, within its recorded scope.
+- [x] RESUME.2 — SYN and owner-amended REAL A5 verified; e2 selected, normal bounded shutdown.
+- [x] RESUME.3 — Selected consumers reconciled and unfinished obligations explicitly transferred
+  to the independent follow-up register by the owner; no new live-fragment PASS is claimed.
+- [x] RESUME.4 — Actual selected-delivery Checkpoint2 and scope disposition recorded.
+- **Authorized publication:** one reporting-only commit on `lsheng2/reporting-convergence`, push
+  and PR to `main`. This document is the submission record; GitHub records the actual PR identity.
+- **Not authorized:** automatic main merge, archive, Finalize/data publication or persistent serve.
+
+See [delivery acceptance](delivery-acceptance-2026-12-31.md). Historical unchecked requirements
+below are not silently completed; retained work is OPEN in the follow-up register.
+
+## Previously Committed Execution Record (Historical)
+
+
 This is the sole execution authority; historical checkboxes are not current tasks. Prior: [original history](execution-history.md), [verbatim pre-directive volume](execution-history-2026-12-07-01.md), [completed G1/G2 execution](execution-history-2026-12-07-02.md). [2026-12-23 history](execution-history-2026-12-23-01.md).
 
 ## Now / Next / Blockers

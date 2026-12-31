@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-31",
+  "source": "Actual interactive owner answers after verified REAL A5 and independent closure review",
+  "engineering_candidate": "e2f99df564d48b150d1f8ebb96f56d0ff97b2b4e",
+  "checkpoint2_answer": "接受披露限制的候选",
+  "checkpoint2_scope": "Selected Jira Workbench/reporting delivery with disclosed limitations",
+  "scope_answer": "拆分并保留后续义务（推荐）",
+  "unfinished_obligations": [
+    "Query/W5.MIGRATE",
+    "Full Shell/host",
+    "Retirement/data",
+    "M13/EXP",
+    "Single live fragment-to-editor proof"
+  ],
+  "publication_answer": "提交分支并创建PR（推荐）",
+  "authorized_branch": "lsheng2/reporting-convergence",
+  "PR_base": "main",
+  "main_merge_authorized": false,
+  "archive_authorized": false,
+  "Finalize_or_business_data_publication_authorized": false,
+  "persistent_service_authorized": false,
+  "new_provider_model_calls_authorized": false,
+  "parked_work_reactivated": false,
+  "unrelated_governance_WIP_included": false,
+  "limitations": [
+    "RC4 remains a conditionally accepted TIMEOUT, not normal business PASS",
+    "No additional single live fragment-to-editor proof",
+    "No new human operational walkthrough is claimed",
+    "No persistent service remains running",
+    "Unfinished parent obligations stay OPEN in independent tracking"
+  ],
+  "REAL_parent_proof_sha256": "64732ee05df63548e9e698660f99296e801a71906a647aa76bfbd9ae5839e386",
+  "REAL_episode_id": "1e7e41aeb1514b26988411b222ee6abd",
+  "current_topic_scope_amended": true
+}
