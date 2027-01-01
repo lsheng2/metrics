@@ -237,6 +237,52 @@ def test_run_install_rechecks_wheelhouse_lock_before_environment_creation(instal
     assert not request.environment.exists()
 
 
+def test_installed_host_uses_the_owned_console_actor_entry(install_input, monkeypatch):
+    installer, data, path, root, _ = install_input
+    dependency = root / 'wheels/django-6.0.7-py3-none-any.whl'
+    with zipfile.ZipFile(dependency, 'w') as archive:
+        archive.writestr('django-6.0.7.dist-info/METADATA',
+                         'Metadata-Version: 2.3\nName: django\nVersion: 6.0.7\n')
+    lock = Path(data['wheelhouse']['manifest']['path'])
+    data['wheelhouse']['manifest']['sha256'] = write_lock(lock, {
+        item.name: hashlib.sha256(item.read_bytes()).hexdigest() for item in (root / 'wheels').glob('*.whl')
+    })
+    path.write_text(json.dumps(data), encoding='utf-8')
+    output = root / 'evidence/result.json'
+    request = installer.load_request(path, output)
+    site = request.environment / 'Lib/site-packages'
+    probe = {
+        'prefix': str(request.environment), 'base_prefix': str(request.bootstrap.parent),
+        'user_site': False, 'paths': [str(site)], 'versions': dict(PINS), 'legacy_sdk': False,
+        'modules': {name: str(site / name / '__init__.py') for name in PINS},
+        'distributions': {name: str(site) for name in PINS}, 'unowned_pth': [],
+    }
+    host_commands = []
+
+    def invoke(argv, **kwargs):
+        if any('empty-wheelhouse' in arg for arg in argv):
+            raise subprocess.CalledProcessError(1, argv)
+        if '--probe' in argv:
+            kwargs['stdout'].write(json.dumps(probe).encode('utf-8'))
+        if any(arg.endswith('run_report_authoring_tests.py') for arg in argv):
+            host_commands.append(argv)
+            temporary = Path(argv[argv.index('--basetemp') + 1])
+            temporary.mkdir()
+            (temporary / 'serve-evidence.json').write_text(
+                json.dumps({'returncode': 0, 'forced_cleanup': False}), encoding='utf-8',
+            )
+        return subprocess.CompletedProcess(argv, 0)
+
+    monkeypatch.setattr(installer.shutil, 'which', lambda name: 'C:/Windows/System32/git.exe')
+    monkeypatch.setattr(installer, 'source_fingerprints', lambda: {'inventory': [], 'hashes': {}})
+    monkeypatch.setattr(installer.subprocess, 'run', invoke)
+    assert installer.run_install(request) == 0
+    assert len(host_commands) == 1
+    runner_index = next(index for index, arg in enumerate(host_commands[0])
+                        if arg.endswith('run_report_authoring_tests.py'))
+    assert host_commands[0][runner_index + 1] == '--owned-console-actor'
+
+
 def test_network_acquisition_keeps_proxy_but_not_user_configuration_or_credentials():
     installer = module()
     clean = {'HOME': 'private', 'PIP_CONFIG_FILE': 'nul'}
@@ -274,14 +320,16 @@ def test_source_guard_detects_unexpected_untracked_download_cache(tmp_path, monk
 @pytest.mark.parametrize('mutation', [
     'clean', 'shared-site', 'outside-module', 'user-site', 'legacy-sdk', 'legacy-sdk-distribution',
     'wrong-version', 'unowned-pth', 'outside-distribution', 'missing-distributions', 'legitimate-stdlib',
+    'other-stdlib-version',
 ])
 def test_import_probe_rejects_shared_or_wrong_environment(tmp_path, mutation):
     installer = module()
     prefix, base, source = tmp_path / 'venv', tmp_path / 'python', tmp_path / 'source'
     site = prefix / 'Lib/site-packages'
+    stdlib_zip = base / f'python{sys.version_info.major}{sys.version_info.minor}.zip'
     result = {
         'prefix': str(prefix), 'base_prefix': str(base), 'user_site': False,
-        'paths': [str(site), str(base / 'Lib'), str(base / 'python313.zip'), str(source)],
+        'paths': [str(site), str(base / 'Lib'), str(stdlib_zip), str(source)],
         'versions': dict(PINS), 'legacy_sdk': False,
         'modules': {name: str(site / name.replace('-', '_') / '__init__.py') for name in PINS},
         'distributions': {name: str(site) for name in PINS},
@@ -307,6 +355,8 @@ def test_import_probe_rejects_shared_or_wrong_environment(tmp_path, mutation):
         del result['distributions']
     elif mutation == 'legitimate-stdlib':
         result['paths'].append(str(base))
+    elif mutation == 'other-stdlib-version':
+        result['paths'].append(str(base / 'python999.zip'))
     if mutation in {'clean', 'legitimate-stdlib'}:
         installer.validate_import_probe(result, prefix, source)
     else:

@@ -56,7 +56,7 @@ for the source locator and deletion prerequisites; retirement does not close
 the remaining product migration or deployment tasks.
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
-![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)
+![Python 3.14.11](https://img.shields.io/badge/python-3.14.11-blue.svg)
 ![Django 6.0+](https://img.shields.io/badge/django-6.0+-green.svg)
 ![HTMX](https://img.shields.io/badge/htmx-2.0.11-blue)
 ![Chart.js](https://img.shields.io/badge/Chart.js-4.6.1-orange)
@@ -168,12 +168,14 @@ git clone <repository-url>
 cd metrics
 ```
 
-Create a **new** Python 3.13 environment using the approved Windows wheelhouse
-and the [offline installation procedure](docs/development/reporting-delivery.md#windows-offline-installation).
+Prefer a **new** Python 3.14.11 Windows environment using the verified interpreter,
+locked wheelhouse and [qualified installation guide](docs/development/python-314-qualification.md).
 Install the verified `ai-base-runtime` wheel by file path before the named
 requirements. A requirements-only installation does not establish the runtime
-provenance required by `serve`. Keep any retained legacy `.venv` unchanged;
-select the new interpreter explicitly.
+provenance required by `serve`. Keep existing Python 3.13 release-pinned environments
+and any retained legacy `.venv` unchanged; select the new interpreter explicitly.
+The linked guide distinguishes the checks passed by this candidate from unchanged
+release-specific and production qualification.
 
 Linux/container definitions above are retained for later qualification. They
 are not validated installation paths for the current embedded-runtime candidate.
@@ -789,7 +791,7 @@ This ensures battle-tested metric calculations while maintaining clean architect
 
 ## Requirements
 
-- Python 3.13+ with the selected runtime environment
+- Python 3.14.11 preferred for new Windows development environments; the runtime package minimum remains 3.13. See [version selection and qualification scope](docs/development/python-314-qualification.md).
 - Node.js 26.13.1 for JQL and frontend tooling; see the [Node toolchain guide](docs/development/node-toolchain.md)
 - JIRA or Azure DevOps access with API permissions
 - Virtual environment (recommended)

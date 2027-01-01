@@ -322,7 +322,7 @@ def run_install(request):
         validate_import_probe(result, request.environment, ROOT)
         receipt['environment'] = result
         command([python, '-I', ROOT / 'scripts/validation/run_report_authoring_tests.py',
-                 ROOT / 'ai_host/tests/test_admission.py', ROOT / 'ai_host/tests/test_workbench_package.py',
+                 '--owned-console-actor', ROOT / 'ai_host/tests/test_admission.py', ROOT / 'ai_host/tests/test_workbench_package.py',
                  ROOT / 'ai_host/tests/test_metrics_tools.py',
                  ROOT / 'ai_host/tests/test_serve_process.py', '-q', '--tb=short', '-p', 'no:cacheprovider',
                  '-o', 'asyncio_default_fixture_loop_scope=function', '--basetemp', run / 'pytest',
